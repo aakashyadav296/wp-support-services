@@ -6,12 +6,17 @@ var chat='https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 function ensure(){
   if(modal) return;
-  var nav=document.querySelector('nav .nav-inner')||document.querySelector('nav');
-  var b=document.createElement('button');
-  b.className='wps-find-btn';b.type='button';
-  b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a service</span><kbd>⌘K</kbd>';
-  if(nav) nav.appendChild(b); else document.body.appendChild(b);
-  b.addEventListener('click',function(){toggle(true);});
+  // Reuse an existing trigger when the page supplies one (the Apple nav has its own
+  // pill button); never append a second button outside the nav flex container.
+  var b = document.querySelector('.wps-open-finder');
+  if (!b) {
+    var nav = document.querySelector('nav .nav-inner') || document.querySelector('nav .in') || document.querySelector('nav');
+    b = document.createElement('button');
+    b.className = 'wps-find-btn'; b.type = 'button';
+    b.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Find a service</span><kbd>⌘K</kbd>';
+    if (nav) nav.appendChild(b); else document.body.appendChild(b);
+  }
+  b.addEventListener('click', function () { toggle(true); });
 
   modal=document.createElement('div');modal.className='wps-finder';modal.setAttribute('role','dialog');
   modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Service finder');

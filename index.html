@@ -380,9 +380,7 @@ document.getElementById('stackTiles').innerHTML=tileHtml(STACK,'');
 document.getElementById('catgrid').innerHTML=CATS.map(function(c){
   return '<a class="catcard" href="services.html#all-services"><b>'+c[0]+'</b><span>'+c[1]+' services ›</span></a>';
 }).join('');
-/* finder button opens the command palette (listener attached by finder.js) */
-var fb=document.getElementById('findBtn');
-if(fb) fb.addEventListener('click',function(){window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));});
+/* finder.js attaches the click listener to the nav pill directly. */
 /* reveal on scroll */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
 document.querySelectorAll('.reveal').forEach(function(n){io.observe(n);});
