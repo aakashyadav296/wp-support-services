@@ -10,19 +10,19 @@
 <link rel="canonical" href="https://wpsupportpro.com/blog/">
 <meta property="og:title" content="WordPress Support Blog — Tips & Guides">
 <meta property="og:description" content="Expert WordPress guides on troubleshooting, security, performance, SEO, and more.">
-<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="/wp-support/css/style.css">
 </head>
 <body>
 <nav class="nav">
   <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
     <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
     </div>
     <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
   </div>
@@ -45,7 +45,7 @@
           <h3>How to Fix the WordPress White Screen of Death</h3>
           <p>The white screen of death (WSOD) is one of the most common WordPress errors. Learn what causes it and step-by-step methods to fix it quickly.</p>
           <span class="blog-tag">Troubleshooting</span>
-          <a href="../blog/how-to-fix-wordpress-white-screen-of-death.html" style="display:block;margin-top:12px;">Read more →</a>
+          <a href="/wp-support/blog/how-to-fix-wordpress-white-screen-of-death.html" style="display:block;margin-top:12px;">Read more →</a>
         </div>
       </div>
       <div class="blog-card">
@@ -54,7 +54,7 @@
           <h3>10 Essential WordPress Security Best Practices for 2026</h3>
           <p>Protect your WordPress site from hackers with these proven security measures — from firewalls to file permissions.</p>
           <span class="blog-tag">Security</span>
-          <a href="../blog/wordpress-security-best-practices-2026.html" style="display:block;margin-top:12px;">Read more →</a>
+          <a href="/wp-support/blog/wordpress-security-best-practices-2026.html" style="display:block;margin-top:12px;">Read more →</a>
         </div>
       </div>
       <div class="blog-card">
@@ -63,7 +63,7 @@
           <h3>How to Speed Up Your WordPress Site: Complete Guide</h3>
           <p>Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast.</p>
           <span class="blog-tag">Performance</span>
-          <a href="../blog/how-to-speed-up-wordpress-site.html" style="display:block;margin-top:12px;">Read more →</a>
+          <a href="/wp-support/blog/how-to-speed-up-wordpress-site.html" style="display:block;margin-top:12px;">Read more →</a>
         </div>
       </div>
     </div>
@@ -74,24 +74,24 @@
 <div class="cta-banner container">
   <h2>Need WordPress Help?</h2>
   <p>Our experts are available 24/7. Get a free diagnosis today.</p>
-  <a href="../contact.html" class="btn">Get Free Diagnosis →</a>
+  <a href="/wp-support/contact.html" class="btn">Get Free Diagnosis →</a>
 </div>
 
 <footer class="footer">
   <div class="container">
     <div class="footer-grid">
       <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
     </div>
     <div class="footer-bottom">© 2026 WP Support Pro. All rights reserved. 30-day money-back guarantee.</div>
   </div>
 </footer>
-<script src="../js/main.js"></script>
+<script src="/wp-support/js/main.js"></script>
 <script>
 // Load additional posts from posts.json if available
-fetch('../blog/posts.json')
+fetch('/wp-support/blog/posts.json')
   .then(r => { if (!r.ok) throw new Error('no posts.json'); return r.json(); })
   .then(posts => {
     const grid = document.getElementById('blog-grid');
@@ -105,7 +105,7 @@ fetch('../blog/posts.json')
         <h3>${p.title}</h3>
         <p>${p.excerpt}</p>
         <span class="blog-tag">${p.category}</span>
-        <a href="../blog/${p.slug}.html" style="display:block;margin-top:12px;">Read more →</a>
+        <a href="/wp-support/blog/${p.slug}.html" style="display:block;margin-top:12px;">Read more →</a>
       </div>`;
       more.appendChild(card);
     });
