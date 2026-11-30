@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Fix the WordPress White Screen of Death (WSOD) | WP Support Pro</title>
+<meta name="description" content="Fix the WordPress white screen of death (WSOD) with this step-by-step guide. Learn causes, debugging methods, and permanent solutions.">
+<meta name="keywords" content="white screen of death, wordpress wsod, wordpress blank page, wordpress white screen fix, wordpress error">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://wpsupportpro.com/blog/how-to-fix-wordpress-white-screen-of-death.html">
+<meta property="og:title" content="How to Fix the WordPress White Screen of Death (WSOD)">
+<meta property="og:description" content="The white screen of death is one of the most frustrating WordPress errors. Learn what causes it and step-by-step methods to fix it.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-17">
+<link rel="stylesheet" href="/wp-support/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Fix the WordPress White Screen of Death (WSOD)",
+  "description": "The white screen of death is one of the most frustrating WordPress errors. Learn what causes it and step-by-step methods to fix it.",
+  "datePublished": "2026-11-17",
+  "author": {"@type":"Organization","name":"WP Support Pro"},
+  "publisher": {"@type":"Organization","name":"WP Support Pro"},
+  "mainEntityOfPage": {"@type":"WebPage","@id":"https://wpsupportpro.com/blog/how-to-fix-wordpress-white-screen-of-death.html"}
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+    </div>
+    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+      <h1 style="margin-top:12px;">How to Fix the WordPress White Screen of Death (WSOD)</h1>
+      <div class="meta">By WP Support Pro Team · November 17, 2026 · <span class="blog-tag">Troubleshooting</span></div>
+      <h2>What Is the WordPress White Screen of Death?</h2>
+<p>The White Screen of Death (WSOD) occurs when your WordPress site displays a completely blank white page instead of your content. No error message, no warning — just a blank screen. This happens because a PHP error occurs but error display is suppressed, so WordPress fails silently.</p>
+
+<h2>Common Causes of the WSOD</h2>
+<ul>
+<li><strong>Plugin conflicts:</strong> A poorly coded or incompatible plugin triggers a fatal error</li>
+<li><strong>Theme issues:</strong> A function in your theme's functions.php file is broken</li>
+<li><strong>PHP memory limit:</strong> Your server runs out of memory during execution</li>
+<li><strong>Corrupted WordPress core files:</strong> A failed update left incomplete files</li>
+<li><strong>PHP version incompatibility:</strong> Your code uses functions deprecated in your PHP version</li>
+</ul>
+
+<h2>Step-by-Step: How to Fix the White Screen of Death</h2>
+
+<h3>Step 1: Enable WordPress Debug Mode</h3>
+<p>First, find out what the actual error is. Edit your <code>wp-config.php</code> file and add:</p>
+<pre><code>define('WP_DEBUG', true);
+define('WP_DEBUG_LOG', true);
+define('WP_DEBUG_DISPLAY', false);</code></pre>
+<p>This writes errors to <code>wp-content/debug.log</code> instead of showing them on screen. Check this file for the exact error.</p>
+
+<h3>Step 2: Disable All Plugins</h3>
+<p>If you can't access the admin dashboard, use FTP or your hosting file manager to rename the <code>wp-content/plugins</code> folder to <code>wp-content/plugins.old</code>. This disables all plugins at once. If the site loads, a plugin is the culprit. Rename the folder back, then reactivate plugins one by one to find the problematic one.</p>
+
+<h3>Step 3: Switch to a Default Theme</h3>
+<p>If plugins aren't the issue, your theme might be. Rename your active theme's folder (under <code>wp-content/themes/</code>) to force WordPress to fall back to a default theme like Twenty Twenty-Four. If the site loads, your theme has a coding error.</p>
+
+<h3>Step 4: Increase PHP Memory Limit</h3>
+<p>If you see a memory exhausted error in debug.log, add this to <code>wp-config.php</code>:</p>
+<pre><code>define('WP_MEMORY_LIMIT', '256M');</code></pre>
+<p>You may also need to increase the limit in your <code>php.ini</code> or <code>.htaccess</code> file.</p>
+
+<h3>Step 5: Reinstall WordPress Core</h3>
+<p>If none of the above works, your core files may be corrupted. Go to Dashboard → Updates and click "Re-install Now." Or download WordPress from wordpress.org and replace all core files (except <code>wp-content</code> and <code>wp-config.php</code>).</p>
+
+<h2>Preventing the WSOD in the Future</h2>
+<ul>
+<li>Keep WordPress, themes, and plugins updated</li>
+<li>Test updates on a staging site first</li>
+<li>Only install plugins from reputable sources with good reviews</li>
+<li>Maintain regular backups so you can quickly restore</li>
+<li>Use a PHP error monitoring plugin</li>
+</ul>
+
+<div class="cta-box">
+<h3>Can't Fix It Yourself?</h3>
+<p>Our WordPress troubleshooting experts can diagnose and fix the white screen of death in under 30 minutes. From $29/30-min.</p>
+<a href="/wp-support/contact.html" class="btn btn-primary">Get Help Now →</a>
+</div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 WP Support Pro. All rights reserved. 30-day money-back guarantee.</div>
+  </div>
+</footer>
+<script src="/wp-support/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /wp-admin/
+Disallow: /wp-content/cache/
+
+Sitemap: https://wpsupportpro.com/sitemap.xml
