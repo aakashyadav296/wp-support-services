@@ -281,7 +281,10 @@
           msg.appendChild(a); msg.appendChild(document.createTextNode(' · '));
           var m = el('a', '', 'Email'); m.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(id + ': ' + d.subject) + '&body=' + encodeURIComponent(text);
           msg.appendChild(m);
-          try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (err) {}
+          try { if (navigator.clipboard && navigator.clipboard.writeText) {
+            var cp = navigator.clipboard.writeText(text);
+            if (cp && cp.catch) cp.catch(function () {});
+          } } catch (err) {}
           try { msg.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e) {}
           toast('Saved on this device. Send it on Teams.', 'err');
         })
