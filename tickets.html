@@ -3,107 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support Ticket Queue - WP Support Pro</title>
-<link rel="stylesheet" href="css/style.css">
-<style>
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg,#fff); color:var(--text,#1d1d1f); }
-  .wrap { max-width:1000px; margin:0 auto; padding:40px 24px 80px; }
-  .top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:32px; }
-  .top h1 { font-size:2rem; margin:0 0 6px; }
-  .top p { color:var(--text-muted,#86868b); margin:0; }
-  .teams-btn { font-size:.85rem; padding:10px 18px; }
-  .queue-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
-  .queue-head h2 { font-size:1.2rem; margin:0; }
-  .queue-head small { color:var(--text-muted,#86868b); }
-  #wps-ticket-list { min-height:120px; }
-  .notice { padding:12px 16px; border-radius:10px; background:rgba(0,113,227,.08); font-size:.88rem; margin-bottom:20px; }
-</style>
-<link rel="stylesheet" href="css/animations.css">
+<title>Support desk | WP Support Pro</title>
+<meta name="description" content="Your website requests and live chat messages in one place. Ask for help, see every reply, and mark things fixed.">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/tickets.html">
 <link rel="stylesheet" href="css/support.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/animations.css">
 <link rel="stylesheet" href="css/apple.css">
+<link rel="stylesheet" href="css/console.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <div>
-      <h1>Support Ticket Queue</h1>
-      <p>Live tickets from the website form and chat handoff.</p>
-    </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams Chat</a>
-      <a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams Call</a>
-      <a class="teams-btn secondary" href="">Back to site</a>
-    </div>
-  </div>
-  <div class="notice">Ticket events are also sent to the n8n webhook at <code>/webhook/wp-support-ticket</code>. Change a status below to update the queue live.</div>
-  <div class="queue-head"><h2>Open &amp; recent tickets</h2><small id="wps-queue-count"></small></div>
-  <div id="wps-ticket-list">Loading tickets…</div>
+<div class="wps-progress"></div>
 
-  <div class="queue-head" style="margin-top:40px;"><h2>Live chat conversations</h2><small id="wps-chat-count"></small></div>
-  <div id="wps-chat-console">Loading conversations…</div>
-</div>
+<nav class="ap"><div class="in">
+  <a href="index.html" class="brand">WP Support Pro</a>
+  <a href="index.html" class="hide-sm">Website</a>
+  <a href="services.html" class="hide-sm">All services</a>
+  <a href="reference.html" class="hide-sm">Help articles</a>
+  <span class="sp"></span>
+  <a href="tickets.html" class="navbtn active">Support desk</a>
+  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="navbtn">Connect on Teams</a>
+</div></nav>
+
+<header class="desk-hero"><div class="wrap">
+  <h1>Support desk</h1>
+  <p class="lead">Every request and every chat message from your website, in one place. If something is broken, tell us below. No training needed.</p>
+  <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
+</div></header>
+
+<main class="wrap">
+  <div id="mode-banner" class="banner hidden" role="status"></div>
+
+  <section class="stats" aria-label="At a glance">
+    <div class="stat accent"><div class="n" id="stat-open">0</div><div class="l">New requests</div></div>
+    <div class="stat"><div class="n" id="stat-progress">0</div><div class="l">Being worked on</div></div>
+    <div class="stat"><div class="n" id="stat-resolved">0</div><div class="l">Fixed</div></div>
+    <div class="stat"><div class="n" id="stat-total">0</div><div class="l">All requests</div></div>
+  </section>
+
+  <section class="panel" id="new-ticket">
+    <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
+    <form id="console-ticket-form" novalidate>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
+        <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
+      </div>
+      <div class="field"><label for="f-subject">What is wrong? <span class="req">required</span></label><input id="f-subject" name="subject" type="text" placeholder="e.g. White screen after an update"><div class="err">Please tell us what is wrong in a few words.</div></div>
+      <div class="field"><label for="f-desc">Tell us a bit more <span class="req">required</span></label><textarea id="f-desc" name="description" rows="3" placeholder="What did you see? When did it start?"></textarea><div class="err">Please add a short description so we can help.</div></div>
+      <div class="field-row">
+        <div class="field"><label for="f-priority">How urgent is it?</label><select id="f-priority" name="priority"><option value="normal">Normal</option><option value="low">Low - no rush</option><option value="high">High - the site is broken</option><option value="urgent">Urgent - losing orders</option></select></div>
+        <div class="field"><label for="f-site">Website address <span class="opt">optional</span></label><input id="f-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="cta blue" id="submit-ticket">Send my request</button>
+        <a class="cta outline" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a>
+        <a class="cta outline" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a>
+      </div>
+      <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head with-controls">
+      <div><h2>Requests</h2><p id="queue-sub">Loading requests…</p></div>
+      <div class="controls">
+        <input id="ticket-search" type="search" placeholder="Search requests" aria-label="Search requests">
+        <select id="ticket-filter" aria-label="Filter requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
+        <button type="button" class="icon-btn" id="refresh-btn">Refresh</button>
+      </div>
+    </div>
+    <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching your requests.</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Live chat</h2><p>Messages from the blue chat button on the website. Type a reply and press Enter.</p></div>
+    <div id="console-chats" class="chat-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching conversations.</div></div>
+  </section>
+
+  <p class="footnote">This page is the internal desk. The blue chat button in the corner opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
+</main>
+
+<footer class="desk"><div class="wrap">
+  <strong>WP Support Pro</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
+  &nbsp;·&nbsp; <a href="index.html">Back to the website</a>
+</div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
 <script src="js/support.js"></script>
-<script>
-  // Mirror the ticket count into the header without touching the shared renderer.
-  setInterval(function () {
-    fetch('api/tickets').then(function (r) { return r.json(); })
-      .then(function (d) {
-        var n = document.getElementById('wps-queue-count');
-        if (n) n.textContent = (d.total || 0) + ' ticket(s)';
-      }).catch(function () {});
-  }, 30000);
-function renderChats() {
-    fetch('api/chats').then(function (r) { return r.json(); })
-      .then(function (d) {
-        var box = document.getElementById('wps-chat-console');
-        var count = document.getElementById('wps-chat-count');
-        if (count) count.textContent = (d.total || 0) + ' conversation(s)';
-        if (!box) return;
-        box.innerHTML = '';
-        (d.sessions || []).forEach(function (s) {
-          var card = document.createElement('div');
-          card.className = 'wps-ticket';
-          var h = document.createElement('div');
-          h.className = 'wps-ticket-head';
-          var strong = document.createElement('strong');
-          strong.textContent = s.session;
-          h.appendChild(strong);
-          card.appendChild(h);
-          var msgs = document.createElement('div');
-          msgs.style.cssText = 'margin:10px 0;font-size:.86rem;line-height:1.5;';
-          s.messages.forEach(function (m) {
-            var line = document.createElement('div');
-            line.textContent = (m.from === 'visitor' ? '👤 ' : '🟦 ') + m.text;
-            msgs.appendChild(line);
-          });
-          card.appendChild(msgs);
-          var row = document.createElement('div');
-          row.style.cssText = 'display:flex;gap:8px;';
-          var input = document.createElement('input');
-          input.type = 'text'; input.placeholder = 'Reply to this visitor…';
-          input.style.cssText = 'flex:1;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;font-family:inherit;';
-          var btn = document.createElement('button');
-          btn.className = 'teams-btn'; btn.textContent = 'Send'; btn.style.cssText = 'padding:9px 16px;font-size:.85rem;';
-          btn.addEventListener('click', function () {
-            if (!input.value.trim()) return;
-            fetch('api/chat/reply', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ session: s.session, message: input.value.trim() })
-            }).then(function () { input.value = ''; renderChats(); });
-          });
-          row.appendChild(input); row.appendChild(btn);
-          card.appendChild(row);
-          box.appendChild(card);
-        });
-        if (!(d.sessions || []).length) box.textContent = 'No conversations yet.';
-      }).catch(function () { document.getElementById('wps-chat-console').textContent = 'Chat service unavailable.'; });
-  }
-  renderChats();
-  setInterval(renderChats, 8000);
-</script>
+<script src="js/console.js"></script>
+<script src="js/finder.js"></script>
 <script src="js/mega.js"></script>
 <script src="js/motion.js"></script>
-<script src="js/finder.js"></script>
 </body>
 </html>
