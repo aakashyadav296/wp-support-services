@@ -1,0 +1,71 @@
+/* ── Microsoft Teams + live chat + ticketing ── */
+.teams-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
+.teams-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:200px;
+  font-weight:600; font-size:.95rem; text-decoration:none; border:1px solid transparent;
+  background:#5059C9; color:#fff; transition:transform .2s ease, box-shadow .2s ease; }
+.teams-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(80,89,201,.28); color:#fff; }
+.teams-btn.secondary { background:transparent; color:var(--accent,#0071e3); border-color:var(--border,#d2d2d7); }
+.teams-btn.secondary:hover { box-shadow:0 8px 20px rgba(0,0,0,.08); }
+
+#wps-chat { position:fixed; right:24px; bottom:24px; z-index:9999; font-family:inherit; }
+.wps-launch { width:58px; height:58px; border-radius:50%; border:none; cursor:pointer;
+  background:var(--accent,#0071e3); color:#fff; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 8px 28px rgba(0,113,227,.34); transition:transform .2s ease; margin-left:auto; position:relative; }
+.wps-launch:hover { transform:scale(1.06); }
+.wps-launch.wps-hidden { display:none; }
+.wps-dot { position:absolute; bottom:4px; right:4px; width:12px; height:12px; border-radius:50%;
+  background:#9ca3af; border:2px solid #fff; }
+.wps-dot.wps-online { background:#22c55e; }
+.wps-panel { width:350px; max-width:calc(100vw - 32px); height:460px; max-height:calc(100vh - 110px);
+  background:var(--card,#fff); color:var(--fg,#1d1d1f); border:1px solid var(--border,#d2d2d7);
+  border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.18); display:none; flex-direction:column;
+  overflow:hidden; margin-bottom:12px; }
+.wps-panel.wps-open { display:flex; }
+.wps-head { display:flex; align-items:center; justify-content:space-between; padding:14px 16px;
+  background:var(--accent,#0071e3); color:#fff; }
+.wps-title strong { display:block; font-size:1rem; }
+.wps-title small { display:block; opacity:.85; font-size:.75rem; margin-top:2px; }
+.wps-close { background:none; border:none; color:#fff; font-size:1.5rem; line-height:1; cursor:pointer; }
+.wps-messages { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:8px; }
+.wps-bubble { max-width:85%; padding:10px 12px; border-radius:14px; font-size:.86rem; line-height:1.45;
+  background:var(--bg-secondary,#f5f5f7); color:var(--fg,#1d1d1f); align-self:flex-start; }
+.wps-bubble-me { align-self:flex-end; background:var(--accent,#0071e3); color:#fff; }
+.wps-time { display:block; opacity:.65; font-size:.68rem; margin-top:4px; }
+.wps-teams { display:flex; gap:8px; padding:0 14px 10px; }
+.wps-teams-btn { flex:1; text-align:center; padding:9px 6px; border-radius:9px; font-size:.8rem;
+  font-weight:600; text-decoration:none; background:#5059C9; color:#fff; }
+.wps-teams-btn-alt { background:transparent; color:#5059C9; border:1px solid #5059C9; }
+.wps-form { display:flex; gap:8px; padding:0 14px 8px; }
+.wps-input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--border,#d2d2d7);
+  background:transparent; color:inherit; font-size:.86rem; font-family:inherit; }
+.wps-send { padding:10px 16px; border-radius:10px; border:none; background:var(--accent,#0071e3);
+  color:#fff; font-weight:600; cursor:pointer; font-family:inherit; }
+.wps-foot { text-align:center; padding:8px 0 12px; font-size:.78rem; }
+.wps-foot a { color:var(--accent,#0071e3); }
+
+.ticket-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:860px;
+  margin:0 auto; text-align:left; }
+.ticket-grid label { display:block; font-size:.85rem; font-weight:600; margin-bottom:6px; }
+.ticket-grid input, .ticket-grid select, .ticket-grid textarea { width:100%; padding:12px;
+  border-radius:10px; border:1px solid var(--border,#d2d2d7); background:transparent;
+  color:inherit; font-family:inherit; font-size:.9rem; box-sizing:border-box; }
+.ticket-grid .full { grid-column:1 / -1; }
+.ticket-grid textarea { min-height:120px; resize:vertical; }
+.ticket-submit { grid-column:1 / -1; padding:14px 28px; border-radius:200px; border:none;
+  background:var(--accent,#0071e3); color:#fff; font-weight:600; cursor:pointer; font-size:1rem; }
+.wps-result { grid-column:1 / -1; padding:12px 14px; border-radius:10px; font-size:.88rem; }
+.wps-result.ok { background:rgba(34,197,94,.12); color:#15803d; }
+.wps-result.err { background:rgba(239,68,68,.12); color:#b91c1c; }
+.wps-result.pending { background:rgba(148,163,184,.14); }
+@media (max-width:640px) { .ticket-grid { grid-template-columns:1fr; } }
+
+.wps-ticket { border:1px solid var(--border,#d2d2d7); border-radius:14px; padding:16px; margin-bottom:14px; text-align:left; }
+.wps-ticket-head { display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.wps-ticket-meta { color:var(--fg-secondary,#86868b); font-size:.8rem; margin:6px 0 10px; }
+.wps-ticket-desc { font-size:.9rem; line-height:1.5; white-space:pre-wrap; }
+.wps-badge { font-size:.72rem; padding:4px 10px; border-radius:200px; background:rgba(148,163,184,.2); text-transform:capitalize; }
+.wps-badge.wps-open { background:rgba(0,113,227,.14); }
+.wps-badge.wps-in_progress { background:rgba(234,179,8,.18); }
+.wps-badge.wps-resolved { background:rgba(34,197,94,.18); }
+.wps-status { margin-top:12px; padding:8px 12px; border-radius:8px; border:1px solid var(--border,#d2d2d7);
+  background:transparent; color:inherit; font-family:inherit; }

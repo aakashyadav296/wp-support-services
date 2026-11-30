@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/wp-support/css/support.css">
 <style>
   :root {
     --bg: #ffffff;
@@ -257,8 +258,12 @@
       <h1>WordPress Support That <span style="color:var(--accent);">Never Sleeps</span></h1>
       <p>Expert developers fixing themes, plugins, migrations, WooCommerce, and security issues — 24/7, worldwide. 112,000+ issues resolved.</p>
       <div class="hero-ctas">
-        <a href="#contact" class="btn btn-primary pulse">Get Help Now</a>
-        <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn btn-primary pulse">Schedule a Meeting — Teams</a>
+        <a href="#contact" class="btn btn-secondary">Submit a Ticket</a>
+      </div>
+      <div class="teams-actions">
+        <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Call on Microsoft Teams</a>
+        <button type="button" class="teams-btn secondary wps-open-chat">Open Live Chat</button>
       </div>
     </div>
   </section>
@@ -429,8 +434,30 @@
   <section class="cta-section" id="contact">
     <div class="cta-card reveal">
       <h2>Ready to Fix Your WordPress?</h2>
-      <p>Submit your issue now. Our team starts diagnosing within 12 minutes — 24/7, worldwide.</p>
-      <a href="https://aakashyadav296.github.io/wp-support-services/" target="_blank" class="btn btn-block">Get Help Now</a>
+      <p>Submit a ticket, start a live chat, or talk to us right now on Microsoft Teams — 24/7, worldwide.</p>
+      <div class="teams-actions">
+        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn">Schedule a Meeting — Teams</a>
+        <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Call on Teams</a>
+      </div>
+      <p style="margin-top:14px;font-size:.9rem;">Prefer email? <a href="mailto:aakashyadav2963@gmail.com" style="color:var(--accent);">aakashyadav2963@gmail.com</a></p>
+    </div>
+    <div class="cta-card reveal" style="margin-top:24px;">
+      <h2 style="font-size:1.6rem;">Open a Support Ticket</h2>
+      <p>You will get a ticket ID instantly. Our team replies by email and follows up on Teams.</p>
+      <form id="wps-ticket-form" class="ticket-grid">
+        <div><label for="wps-name">Your name</label><input id="wps-name" name="name" placeholder="Jane Doe" required></div>
+        <div><label for="wps-email">Email address</label><input id="wps-email" name="email" type="email" placeholder="you@company.com" required></div>
+        <div><label for="wps-subject">Subject</label><input id="wps-subject" name="subject" placeholder="White screen after plugin update" required></div>
+        <div><label for="wps-priority">Priority</label><select id="wps-priority" name="priority">
+          <option value="normal">Normal</option><option value="high">High</option>
+          <option value="urgent">Urgent — site down</option><option value="low">Low</option>
+        </select></div>
+        <div class="full"><label for="wps-url">Your site URL (optional)</label><input id="wps-url" name="site_url" placeholder="https://yoursite.com"></div>
+        <div class="full"><label for="wps-desc">What is happening?</label><textarea id="wps-desc" name="description" placeholder="Describe the issue and when it started..." required></textarea></div>
+        <button type="submit" class="ticket-submit">Submit Ticket</button>
+        <div id="wps-ticket-result" aria-live="polite"></div>
+      </form>
+      <p style="margin-top:14px;font-size:.85rem;"><a href="/wp-support/tickets.html" style="color:var(--accent);">View ticket queue →</a></p>
     </div>
   </section>
 
@@ -515,5 +542,6 @@
       else nav.style.background = 'rgba(255,255,255,0.72)';
     });
   </script>
+  <script src="/wp-support/js/support.js"></script>
 </body>
 </html>
