@@ -115,6 +115,7 @@
 <link rel="stylesheet" href="css/animations.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/apple.css">
+<link rel="stylesheet" href="css/art.css">
 </head>
 <body>
 <div class="progress" id="progress"></div>
@@ -140,9 +141,13 @@
       <button type="button" class="cta outline-w wps-open-chat">Start Live Chat</button>
       <a href="services.html" class="cta outline-w">Explore all services ›</a>
     </div>
-    <p class="sub" style="margin-top:26px;">From $49/hour · 30-day money-back guarantee · Self-hosted WordPress only</p>
+    <p class="sub" style="margin-top:26px;">From $49/hour · 30-day money-back guarantee · Self-hosted WordPress only</p><div class="art-band"><div class="art-frame" style="aspect-ratio:16/7;"><img src="img/hero-orb.jpg" alt="Abstract obsidian sphere with blue rim light" loading="lazy" width="1600" height="900"><div class="art-chips"><span class="art-chip"><b>24/7</b> standby</span><span class="art-chip"><b>12-min</b> average response</span><span class="art-chip"><b>105</b> services</span></div></div></div>
   </div>
 </header>
+
+
+<!-- IMAGE GALLERY : animated frames -->
+<section class="sec dark"><div class="wrap"><h2 style="text-align:center;">Inside the machine.</h2><p class="lead" style="text-align:center;max-width:640px;margin:0 auto 12px;">The stack behind every fix: automation flows, retrieval meshes and live signals, rendered as light.</p><div class="art-gallery"><div class="art-frame"><img src="img/hero-flow.jpg" alt="Glowing automation flow lines" loading="lazy"></div><div class="art-frame"><img src="img/hero-mesh.jpg" alt="Neural mesh constellation" loading="lazy"></div><div class="art-frame"><img src="img/hero-pulse.jpg" alt="Signal pulse rings" loading="lazy"></div></div></div></section>
 
 <!-- 9 SERVICE AREAS : light gray, real reference copy -->
 <section class="sec gray" id="services"><div class="wrap">
@@ -280,6 +285,8 @@
   <p class="eyebrow">How we deliver</p>
   <h2>Powered by our own Docker stack.</h2>
   <p class="lead" style="max-width:720px;">Self-hosted, zero paid APIs. Live chat, ticketing, workflow automation, WhatsApp, AI assistants and search all run on containers we control.</p>
+  <div class="art-cube-scene"><div class="art-cube" data-labels="n8n,Redis,API,Docker,LibreChat,Chroma" aria-hidden="true"></div></div>
+
   <div class="tiles" id="stackTiles"></div>
   <p class="sub" style="margin-top:28px;">Zero-token architecture: recurring work runs as <code style="color:var(--link-dark)">no_agent</code> script jobs such as <code style="color:var(--link-dark)">wp-support-service-daily → wp_support_service_daily.json</code> (14 nodes: search → qualify → draft → save → send → SEO pack). The Hermes visual workflow builder is a separate, token-heavy LLM mode and is deliberately not used for these pipelines.</p>
 </div></section>
@@ -397,5 +404,6 @@ window.addEventListener('scroll',function(){
 <script src="js/finder.js"></script>
 <script src="js/mega.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/art.js"></script>
 </body>
 </html>

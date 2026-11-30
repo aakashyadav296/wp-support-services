@@ -1,0 +1,115 @@
+/* WP Support Pro — art system: animated scenes, image frames, floating chips.
+   One accent #0071e3 (+#2997ff on black). All motion is transform/opacity only,
+   GPU-friendly, and fully disabled under prefers-reduced-motion. */
+
+/* ── auto-injected hero scene ── */
+.wps-art-host { position: relative; }
+.wps-art-host > *:not(.wps-art) { position: relative; z-index: 1; }
+.wps-art { position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: hidden; pointer-events: none; z-index: 0; }
+.wps-art .ab { transform-box: fill-box; transform-origin: center; filter: blur(42px); opacity: .55; }
+.wps-art .ab1 { animation: artBlobA 26s ease-in-out infinite alternate; }
+.wps-art .ab2 { animation: artBlobB 32s ease-in-out infinite alternate; }
+.wps-art .ab3 { animation: artBlobC 38s ease-in-out infinite alternate; }
+.wps-art .rings { transform-box: fill-box; transform-origin: center; animation: artSpin 46s linear infinite; }
+.wps-art .ring { fill: none; stroke-width: 1.1; stroke-dasharray: 2 10; animation: artDash 9s linear infinite; }
+.wps-art .p { animation: artFloat 6.5s ease-in-out infinite alternate; transform-box: fill-box; }
+.wps-art-dark .ab1 { fill: rgba(0,113,227,.5); }
+.wps-art-dark .ab2 { fill: rgba(41,151,255,.34); }
+.wps-art-dark .ab3 { fill: rgba(0,80,200,.34); }
+.wps-art-dark .ring { stroke: rgba(41,151,255,.36); }
+.wps-art-dark .p { fill: rgba(140,190,255,.75); }
+.wps-art-light .ab { opacity: .30; filter: blur(48px); }
+.wps-art-light .ab1 { fill: rgba(0,113,227,.30); }
+.wps-art-light .ab2 { fill: rgba(0,113,227,.16); }
+.wps-art-light .ab3 { fill: rgba(120,120,128,.18); }
+.wps-art-light .ring { stroke: rgba(0,113,227,.28); }
+.wps-art-light .p { fill: rgba(0,113,227,.34); }
+@keyframes artBlobA { from { transform: translate(0,0) scale(1); } to { transform: translate(9%,14%) scale(1.18); } }
+@keyframes artBlobB { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-12%,-9%) scale(.92); } }
+@keyframes artBlobC { from { transform: translate(0,0); } to { transform: translate(7%,-12%) scale(1.12); } }
+@keyframes artSpin { to { transform: rotate(360deg); } }
+@keyframes artDash { to { stroke-dashoffset: -96; } }
+@keyframes artFloat { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+
+/* ── category icon badge (service pages) ── */
+.wps-icon-badge { position: absolute; top: 20px; right: 26px; width: 72px; height: 72px;
+  color: #2997ff; opacity: .85; pointer-events: none; z-index: 1; }
+.wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: #0071e3; }
+.wps-icon-badge svg { width: 100%; height: 100%; }
+.wps-icon-badge .spin { transform-box: fill-box; transform-origin: center; animation: artSpin 30s linear infinite; }
+.wps-icon-badge .pulse { transform-box: fill-box; transform-origin: center; animation: artPulse 3.4s ease-in-out infinite; }
+.wps-icon-badge .flick { animation: artFlick 3.8s ease-in-out infinite; }
+.wps-icon-badge .bob { animation: artFloat 5.5s ease-in-out infinite alternate; transform-box: fill-box; }
+@keyframes artPulse { 0%,100% { opacity:.45; transform: scale(1); } 50% { opacity:1; transform: scale(1.14); } }
+@keyframes artFlick { 0%,100% { opacity:.5; } 45% { opacity:1; } 60% { opacity:.75; } }
+@media (max-width:700px){ .wps-icon-badge{ display:none; } }
+
+/* ── image frames ── */
+.art-band { max-width: 980px; margin: 34px auto 0; }
+.art-frame { position: relative; border-radius: 24px; overflow: hidden; background: #000;
+  box-shadow: 0 24px 70px rgba(0,0,0,.45); transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
+.art-frame:hover { transform: translateY(-5px); box-shadow: 0 34px 90px rgba(0,0,0,.55); }
+.art-frame img { width: 100%; height: 100%; object-fit: cover; display: block;
+  animation: artKen 18s ease-in-out infinite alternate; will-change: transform; }
+.art-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,.5)); }
+.art-frame.on-light::after { background: linear-gradient(180deg, transparent 70%, rgba(0,0,0,.22)); }
+@keyframes artKen { from { transform: scale(1) translate(0,0); } to { transform: scale(1.09) translate(-1.2%,-1%); } }
+
+/* ── floating glass chips over art ── */
+.art-chips { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
+.art-chip { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
+  background: rgba(20,24,34,.42); border: 1px solid rgba(255,255,255,.26); color: #fff;
+  font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 980px; letter-spacing: .01em;
+  animation: artFloat 6s ease-in-out infinite alternate; }
+.art-chip:nth-child(2) { animation-delay: .8s; }
+.art-chip:nth-child(3) { animation-delay: 1.6s; }
+.art-chip b { color: #2997ff; font-weight: 600; }
+.art-chips.right { left: auto; right: 20px; }
+
+/* ── gallery grid ── */
+.art-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.art-gallery .art-frame { aspect-ratio: 16 / 10; }
+.art-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; margin-top: 38px; }
+.art-split .art-frame { aspect-ratio: 16 / 10; }
+@media (max-width: 834px) { .art-gallery { grid-template-columns: 1fr; } .art-split { grid-template-columns: 1fr; } }
+
+/* ── animated section divider ── */
+.art-divider { height: 1px; border: 0; margin: 0;
+  background: linear-gradient(90deg, transparent, rgba(0,113,227,.55), transparent);
+  background-size: 40% 100%; background-repeat: no-repeat; animation: artSweep 7s ease-in-out infinite alternate; }
+@keyframes artSweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+
+/* ── reduced motion: everything holds its end state ── */
+@media (prefers-reduced-motion: reduce) {
+  .wps-art .ab, .wps-art .rings, .wps-art .ring, .wps-art .p,
+  .art-frame img, .art-chip, .art-divider, .wps-icon-badge .spin,
+  .wps-icon-badge .pulse, .wps-icon-badge .flick, .wps-icon-badge .bob { animation: none !important; }
+  .art-frame, .art-frame:hover { transform: none !important; transition: none !important; }
+}
+
+/* ── pure-CSS 3D cube (technology sections) ── */
+.art-cube-scene { perspective: 900px; width: 190px; height: 190px; margin: 30px auto 0; }
+.art-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
+  animation: artCubeSpin 18s linear infinite; }
+.art-cube .f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(41,151,255,.55); background: rgba(0,113,227,.08); color: #2997ff;
+  font-size: 13px; font-weight: 600; letter-spacing: .07em; border-radius: 12px;
+  backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.art-cube .front  { transform: rotateY(  0deg) translateZ(95px); }
+.art-cube .back   { transform: rotateY(180deg) translateZ(95px); }
+.art-cube .right  { transform: rotateY( 90deg) translateZ(95px); }
+.art-cube .left   { transform: rotateY(-90deg) translateZ(95px); }
+.art-cube .top    { transform: rotateX( 90deg) translateZ(95px); }
+.art-cube .bottom { transform: rotateX(-90deg) translateZ(95px); }
+@keyframes artCubeSpin { from { transform: rotateX(-18deg) rotateY(0deg); } to { transform: rotateX(-18deg) rotateY(360deg); } }
+@media (max-width: 600px) { .art-cube-scene { width: 140px; height: 140px; }
+  .art-cube .f { font-size: 11px; border-radius: 9px; }
+  .art-cube .front  { transform: rotateY(  0deg) translateZ(70px); }
+  .art-cube .back   { transform: rotateY(180deg) translateZ(70px); }
+  .art-cube .right  { transform: rotateY( 90deg) translateZ(70px); }
+  .art-cube .left   { transform: rotateY(-90deg) translateZ(70px); }
+  .art-cube .top    { transform: rotateX( 90deg) translateZ(70px); }
+  .art-cube .bottom { transform: rotateX(-90deg) translateZ(70px); } }
+@media (prefers-reduced-motion: reduce) { .art-cube { animation: none !important; } }
