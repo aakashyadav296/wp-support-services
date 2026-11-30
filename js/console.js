@@ -293,8 +293,15 @@
     var r = $('refresh-btn'); if (r) r.addEventListener('click', function () { toast('Refreshing…'); loadAll(); });
   }
 
+  function refreshChats() {
+    if (document.activeElement && document.activeElement.classList.contains('reply-input')) return;
+    api('/chats').then(function (d) { state.sessions = d.sessions || []; renderChats(); }).catch(function () {});
+  }
+
   function init() {
     wireForm(); wireControls(); loadAll();
+    // A new visitor message must appear within a few seconds, not on the slow full refresh.
+    setInterval(refreshChats, 4000);
     setInterval(function () { if (!document.hidden) loadAll(); }, 12000);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAll(); });
   }
