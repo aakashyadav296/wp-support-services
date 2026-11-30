@@ -1,0 +1,36 @@
+/* The People Meet — WebGL/3D technology layer and animated brand mark. */
+.tpm-tech-host { position: relative; isolation: isolate; }
+.tpm-tech-host > *:not(.tpm-webgl) { position: relative; z-index: 2; }
+.tpm-webgl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+  pointer-events: none; opacity: .95; }
+.tpm-webgl canvas { display: block; width: 100%; height: 100%; }
+.tpm-tech-host::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.86) 0%, rgba(0,0,0,.44) 42%, rgba(0,0,0,.12) 100%); }
+.tpm-tech-host .lead, .tpm-tech-host .sub { text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+@media (max-width: 700px) { .tpm-webgl { opacity: .46; } }
+
+/* 3D logo: a real CSS-3D monogram, text remains readable with no JS. */
+.tpm-brand { display: inline-flex !important; align-items: center; gap: 10px; white-space: nowrap;
+  text-decoration: none; letter-spacing: -.02em; }
+.tpm-brand-text { font-weight: 650; font-size: 14px; line-height: 1; }
+.tpm-brand-mark { position: relative; width: 26px; height: 26px; perspective: 480px;
+  display: inline-block; flex: 0 0 auto; }
+.tpm-brand-cube { position: absolute; inset: 3px; transform-style: preserve-3d;
+  animation: tpmLogoSpin 9s linear infinite; }
+.tpm-brand-cube i { position: absolute; inset: 0; border: 1px solid #2997ff;
+  background: rgba(0,113,227,.18); box-shadow: inset 0 0 12px rgba(41,151,255,.2); }
+.tpm-brand-cube i:nth-child(1) { transform: translateZ(10px); }
+.tpm-brand-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(10px); }
+.tpm-brand-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(10px); }
+.tpm-brand-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(10px); }
+.tpm-brand-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(10px); }
+.tpm-brand-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(10px); }
+.tpm-brand-dot { position: absolute; width: 5px; height: 5px; left: 10px; top: 10px;
+  border-radius: 50%; background: #2997ff; box-shadow: 0 0 10px #2997ff; z-index: 2;
+  animation: tpmLogoPulse 2.6s ease-in-out infinite; }
+@keyframes tpmLogoSpin { from { transform: rotateX(-18deg) rotateY(0deg); }
+  to { transform: rotateX(-18deg) rotateY(360deg); } }
+@keyframes tpmLogoPulse { 0%,100% { opacity: .65; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.2); } }
+@media (prefers-reduced-motion: reduce) {
+  .tpm-brand-cube, .tpm-brand-dot { animation: none !important; }
+}

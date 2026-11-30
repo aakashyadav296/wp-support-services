@@ -79,7 +79,7 @@
     var hosts = document.querySelectorAll('.page-header, header.sec.dark, .desk-hero, .hero');
     for (var i = 0; i < hosts.length; i++) {
       var h = hosts[i];
-      if (h.querySelector('.wps-art')) continue;
+      if (h.querySelector('.wps-art') || h.dataset.webgl) continue;
       if (h.offsetHeight < 90) continue;
       buildScene(h, lum(h) < 128);
       if (/(^| )page-header( |$)|hero/.test(h.className)) buildBadge(h);
