@@ -1,0 +1,99 @@
+/* WP Support Pro - motion + mega menu + chat states.
+   Apple tokens: black / #f5f5f7 / #1d1d1f, single accent #0071e3.
+   Motion: CSS view-timeline + View Transitions, reduced-motion aware. */
+@view-transition { navigation: auto; }
+:root { color-scheme: light dark; }
+::selection { background: rgba(0,113,227,.22); color: inherit; }
+:focus-visible { outline: 2px solid #0071e3; outline-offset: 3px; }
+html { scrollbar-color: rgba(120,120,128,.5) transparent; }
+body { font-variant-numeric: tabular-nums; }
+h1,h2,h3,h4 { text-wrap: balance; }
+p,li { text-wrap: pretty; }
+/* craft floor: no eyebrows / kickers above headings */
+.eyebrow { display: none !important; }
+
+/* one authored focal entrance, exponential ease */
+@keyframes wpsRise { from { opacity:0; transform: translateY(26px); } to { opacity:1; transform:none; } }
+@keyframes wpsWord { from { opacity:0; transform: translateY(.5em); } to { opacity:1; transform:none; } }
+.hero .hero-kicker > * { animation: wpsWord .7s cubic-bezier(.16,1,.3,1) both; }
+.hero .hero-kicker > *:nth-child(2){animation-delay:.08s}
+.hero .hero-kicker > *:nth-child(3){animation-delay:.16s}
+.hero .hero-kicker > *:nth-child(4){animation-delay:.24s}
+.reveal { opacity:0; transform: translateY(18px); }
+.reveal.in { opacity:1; transform:none; transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: wpsRise linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .reveal.in { animation: none; opacity:1; transform:none; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+  .reveal { opacity:1 !important; transform:none !important; }
+}
+/* bento rhythm: first tile spans two, no empty cells */
+.tiles > .tile:nth-child(1) { grid-column: span 2; }
+.tiles > .tile:nth-child(1) h4 { font-size: 24px; }
+@media (max-width:834px){ .tiles > .tile:nth-child(1){ grid-column: span 1; } }
+/* spotlight border + hover (child carries motion, element stays still) */
+.tile { position:relative; overflow:hidden; }
+.tile::before { content:''; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
+  background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(0,113,227,.16), transparent 62%);
+  opacity:0; transition:opacity .3s ease; }
+.tile:hover::before { opacity:1; }
+.tile:hover .tile-lift { transform: translateY(-2px); }
+.tile-lift { transition: transform .28s cubic-bezier(.16,1,.3,1); }
+/* magnetic CTA, subtle */
+.cta { transition: transform .18s cubic-bezier(.16,1,.3,1), filter .18s ease; }
+.cta:active { transform: scale(.98) translateY(1px); }
+/* scroll progress path */
+.wps-progress { position:fixed; top:0; left:0; height:2px; width:0; z-index:1000;
+  background:var(--blue,#0071e3); box-shadow:0 0 12px rgba(0,113,227,.5); }
+/* counters */
+[data-count] { font-variant-numeric: tabular-nums; }
+
+/* ── MEGA MENU (full-screen Apple reveal) ── */
+.mega-trigger { border:0; background:transparent; color:inherit; cursor:pointer; font:inherit;
+  font-size:12px; letter-spacing:-.12px; padding:6px 10px; border-radius:980px; transition:background .2s ease; }
+.mega-trigger:hover { background:rgba(127,127,127,.16); }
+.mega-overlay { position:fixed; inset:0; z-index:9500; display:none; background:rgba(0,0,0,.86);
+  backdrop-filter:saturate(180%) blur(26px); -webkit-backdrop-filter:saturate(180%) blur(26px);
+  color:#fff; overflow-y:auto; overscroll-behavior:contain; }
+.mega-overlay.is-open { display:block; animation:wpsFade .22s ease both; }
+@keyframes wpsFade { from{opacity:0} to{opacity:1} }
+.mega-inner { max-width:1200px; margin:0 auto; padding:26px 24px 70px; }
+.mega-top { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.mega-top h2 { font-size:28px; letter-spacing:-.02em; margin:0; font-weight:600; }
+.mega-count { font-size:12px; color:rgba(255,255,255,.62); }
+.mega-sp { flex:1; }
+.mega-search { width:min(360px,70vw); padding:10px 14px; border-radius:11px; border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.08); color:#fff; font:inherit; font-size:14px; outline:none; }
+.mega-search::placeholder { color:rgba(255,255,255,.56); }
+.mega-close { border:1px solid rgba(255,255,255,.3); background:transparent; color:#fff; border-radius:980px;
+  padding:7px 16px; cursor:pointer; font:inherit; font-size:12px; }
+.mega-actions { display:flex; gap:10px; margin:18px 0 26px; flex-wrap:wrap; }
+.mega-actions a { color:#2997ff; text-decoration:none; font-size:14px; border:1px solid rgba(41,151,255,.4);
+  padding:8px 16px; border-radius:980px; }
+.mega-actions a:hover { background:rgba(41,151,255,.14); }
+.mega-cats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px 40px; }
+@media (max-width:900px){ .mega-cats{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:600px){ .mega-cats{grid-template-columns:1fr} }
+.mega-cat { opacity:0; transform:translateY(12px); animation:wpsRise .5s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--ci,0) * 45ms); }
+.mega-cat h3 { font-size:13px; font-weight:600; color:#2997ff; margin:0 0 10px; letter-spacing:-.01em; }
+.mega-cat ul { list-style:none; padding:0; margin:0; }
+.mega-cat li { margin:0; }
+.mega-cat a { display:block; padding:5px 0; color:rgba(255,255,255,.86); text-decoration:none;
+  font-size:13px; line-height:1.35; border-bottom:1px solid rgba(255,255,255,.07); }
+.mega-cat a:hover { color:#2997ff; padding-left:6px; }
+.mega-empty { color:rgba(255,255,255,.6); padding:30px 0; }
+
+/* ── CHAT handoff states (no dead-end errors) ── */
+.wps-mode { padding:10px 12px; font-size:.78rem; line-height:1.45; color:#0b3d75;
+  background:rgba(0,113,227,.09); border-bottom:1px solid rgba(0,113,227,.16); }
+.wps-mode-hidden { display:none; }
+.wps-handoff { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+.wps-handoff-btn { display:inline-block; padding:7px 12px; border-radius:980px; font-size:.76rem;
+  text-decoration:none; background:#0071e3; color:#fff; }
+.wps-handoff-btn.alt { background:transparent; color:#0071e3; border:1px solid #0071e3; }
+.wps-result a { color:#0071e3; }

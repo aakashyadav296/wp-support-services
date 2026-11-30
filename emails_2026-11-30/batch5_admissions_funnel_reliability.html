@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch5 Admissions Funnel Reliability | WP Support Pro</title>
+<link rel="stylesheet" href="../css/support.css"><link rel="stylesheet" href="../css/animations.css">
+<style>body{{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;line-height:1.6;letter-spacing:-.37px;background:#fff}}
+.wrap{{max-width:820px;margin:0 auto;padding:0 24px}} header{{background:#000;color:#fff;padding:52px 0}}
+h1{{font-size:clamp(1.8rem,1.2rem+2.2vw,2.8rem);letter-spacing:-.03em;margin:0 0 10px}} .lead{{color:rgba(255,255,255,.65);font-size:16px}}
+article{{padding:34px 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}} article h2{{font-size:1.4rem;letter-spacing:-.02em;white-space:normal}}
+a{{color:#0066cc}} footer{{background:#f5f5f7;padding:30px 0;margin-top:30px}} .sub{{color:#86868b;font-size:14px}}
+</style><link rel="stylesheet" href="../css/apple.css">
+</head><body><div class="wps-progress"></div>
+<header><div class="wrap"><h1>Batch5 Admissions Funnel Reliability</h1><p class="lead">Generated artifact from the WP Support Pro automation stack.</p>
+<a href="../index.html" style="color:#2997ff">Home</a> &nbsp;·&nbsp; <a href="../deliverables.html" style="color:#2997ff">All deliverables</a></div></header>
+<div class="wrap"><article>STATUS: DRAFT — NOT SENT (review gate: TESTER + SPECIALIST approval required before any send)
+
+Segment: Community-college admissions teams running peak application season
+Target criteria: Application windows opening soon, seasonal funnel spikes, admissions staff who inherit form/portal outages mid-cycle
+TO: admissions@jwcc.edu
+Send path (when approved): Gmail CDP 9223 only; cap guard 350/rolling-24h.
+Recipient basis: published address in state/real_contacts_index.json (https://www.jwcc.edu/directory/). No pattern-generated addresses. No claims made about the recipient&#x27;s site stack.
+
+Subject: Keeps application season from wobbling
+
+Hi,
+
+Application season is the one window where a funnel hiccup turns into lost applicants — a form that stops submitting for an afternoon costs real enrollment. The teams I work with run a simple reliability cycle around that window:
+
+1. Nightly backup + staging clone of the public site, so every change is rehearsed before it touches production
+2. Peak-day monitoring on the application pages and portal links, with alerting tuned to form submission failures — not just downtime
+3. CRM/n8n handoff checks: application data verified end-to-end into Slate or SFMC the same day, so no applicant sits in limbo
+4. A named rollback path for each update window, with the previous version restored in minutes if anything shifts
+
+The reliability work itself runs on the 30-min fix tier ($29); the season-long cadence on the $49/hr maintenance tier.
+
+15-minute no-deck audit — bring your application calendar and the last outage you remember; I bring the monitoring + rollback plan for it. Most of my days are spent behind partner-run programs: lifecycle journeys for MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge courses, and admissions-automation governance alongside 200+ colleges as a preferred partner.
+
+Best regards,
+Aakash Yadav
+Marketing Automation Architect — WordPress Support Team
+Reply-to: aakashyadav2963@gmail.com
+
+STATUS: APPROVED by TESTER+SPECIALIST (2026-11-29 23:45 UTC)
+</article></div>
+<footer><div class="wrap"><b>WP Support Pro</b><p class="sub">24/7 WordPress support and self-hosted automation.</p></div></footer>
+<script src="../js/support.js"></script><script src="../js/finder.js"></script><script src="../js/mega.js"></script><script src="../js/motion.js"></script>
+</body></html>

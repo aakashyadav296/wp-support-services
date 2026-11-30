@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wp Woocommerce 20261129 103024 | WP Support Pro</title>
+<link rel="stylesheet" href="../css/support.css"><link rel="stylesheet" href="../css/animations.css">
+<style>body{{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;line-height:1.6;letter-spacing:-.37px;background:#fff}}
+.wrap{{max-width:820px;margin:0 auto;padding:0 24px}} header{{background:#000;color:#fff;padding:52px 0}}
+h1{{font-size:clamp(1.8rem,1.2rem+2.2vw,2.8rem);letter-spacing:-.03em;margin:0 0 10px}} .lead{{color:rgba(255,255,255,.65);font-size:16px}}
+article{{padding:34px 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}} article h2{{font-size:1.4rem;letter-spacing:-.02em;white-space:normal}}
+a{{color:#0066cc}} footer{{background:#f5f5f7;padding:30px 0;margin-top:30px}} .sub{{color:#86868b;font-size:14px}}
+</style><link rel="stylesheet" href="../css/apple.css">
+</head><body><div class="wps-progress"></div>
+<header><div class="wrap"><h1>Wp Woocommerce 20261129 103024</h1><p class="lead">Generated artifact from the WP Support Pro automation stack.</p>
+<a href="../index.html" style="color:#2997ff">Home</a> &nbsp;·&nbsp; <a href="../deliverables.html" style="color:#2997ff">All deliverables</a></div></header>
+<div class="wrap"><article># WooCommerce Support SubAgent
+
+STATUS: DRAFT — review-gated, NOT sent/published
+
+- **Service:** WooCommerce Support
+- **SubAgent:** wp_woocommerce
+- **Generated:** 2026-11-29T10:30:24.567766+00:00
+- **Brief:** WooCommerce checkout is not processing payments - customers get error on payment gateway
+
+## Service description
+Plugin installation, payment gateway enablement, theme customization, content uploads, site optimization, functionality fixes.
+
+## Diagnostic checklist
+- [ ] Reproduce / capture the exact symptom + error message
+- [ ] Identify affected component (core / theme / plugin / server)
+- [ ] Note current WP + PHP + plugin versions
+- [ ] Staging/backup taken before any change
+- [ ] Test checkout in sandbox/test mode with gateway logs enabled
+- [ ] Check WooCommerce → Status → Logs for gateway errors
+- [ ] Verify currency settings match gateway requirements
+- [ ] Confirm SSL/HTTPS on checkout pages
+
+## Action plan
+1. Enable WooCommerce logging: WooCommerce → Settings → Advanced → Enable debug log
+2. Test checkout with gateway in test/sandbox mode; capture exact error from gateway logs
+3. Verify gateway plugin is latest version and supports current WC/WP versions
+4. Check currency, country, and SSL settings match gateway requirements
+5. If payment fails: review gateway error codes, adjust webhook URLs, test with different card
+6. Document configuration changes and provide client with test transaction proof
+
+## Rollback / safety
+- Revert gateway plugin to previous version if update caused regression
+- Restore checkout page template from backup if customizations broken
+- Disable problematic gateway and re-enable previous working one
+
+## Pricing reference
+- Matched against 24x7wpsupport.com tiers (30-min fix $29 → Platinum $2849/5yr)
+- Select tier based on estimated hours from action plan above
+
+## Escalation note
+- Hand to human (Aakash) to execute in minutes. All steps are WP-CLI / admin-UI actions — no SSH/credentials required.</article></div>
+<footer><div class="wrap"><b>WP Support Pro</b><p class="sub">24/7 WordPress support and self-hosted automation.</p></div></footer>
+<script src="../js/support.js"></script><script src="../js/finder.js"></script><script src="../js/mega.js"></script><script src="../js/motion.js"></script>
+</body></html>

@@ -37,6 +37,10 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/support.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css">
 </head>
 <body>
 <nav class="nav">
@@ -74,7 +78,7 @@
 
 <h2>1. WordPress White Screen of Death (WSoD)</h2>
 
-<p>The White Screen of Death is perhaps the most frustrating WordPress error. You visit your site and see nothing but a blank white page—no error message, no content, no clues. This error typically occurs due to PHP errors, exhausted memory limits, or plugin/theme conflicts.</p>
+<p>The White Screen of Death is perhaps the most frustrating WordPress error. You visit your site and see nothing but a blank white page-no error message, no content, no clues. This error typically occurs due to PHP errors, exhausted memory limits, or plugin/theme conflicts.</p>
 
 <h3>Enable Debug Mode to Reveal Hidden Errors</h3>
 
@@ -126,7 +130,7 @@ define('WP_MAX_MEMORY_LIMIT', '512M');</code></pre>
 <ol>
 <li>Connect via FTP to your root WordPress directory</li>
 <li>Rename <code>.htaccess</code> to <code>.htaccess_old</code></li>
-<li>Visit your site—if it loads, your .htaccess was corrupted</li>
+<li>Visit your site-if it loads, your .htaccess was corrupted</li>
 <li>Log into WordPress admin, go to Settings → Permalinks</li>
 <li>Click "Save Changes" to regenerate a clean .htaccess file</li>
 </ol>
@@ -256,7 +260,7 @@ add_shortcode('php_version', 'display_php_version');</code></pre>
 <h3>Common Plugin Conflict Scenarios</h3>
 
 <ul>
-<li><strong>Caching plugins</strong> serving stale content—clear cache after updates</li>
+<li><strong>Caching plugins</strong> serving stale content-clear cache after updates</li>
 <li><strong>SEO plugins</strong> conflicting with theme meta tags</li>
 <li><strong>Security plugins</strong> blocking legitimate AJAX requests</li>
 <li><strong>Page builders</strong> conflicting with theme templates</li>
@@ -330,7 +334,7 @@ function my_theme_enqueue_styles() {
 
 <h3>Use a Staging Environment</h3>
 
-<p>Many hosts offer staging environments—clones of your live site for testing. Apply fixes in staging first, then push to production. This prevents downtime and visitor disruption during WordPress troubleshooting.</p>
+<p>Many hosts offer staging environments-clones of your live site for testing. Apply fixes in staging first, then push to production. This prevents downtime and visitor disruption during WordPress troubleshooting.</p>
 
 <h3>Keep Everything Updated</h3>
 
@@ -384,15 +388,15 @@ define('WP_DEBUG_DISPLAY', false);</code></pre>
 <li>Custom plugin or theme development errors</li>
 </ul>
 
-<p>Contact your hosting provider's support team first—they often resolve server-related issues quickly. For complex WordPress troubleshooting, consider hiring a WordPress developer or contacting plugin/theme developers directly.</p>
+<p>Contact your hosting provider's support team first-they often resolve server-related issues quickly. For complex WordPress troubleshooting, consider hiring a WordPress developer or contacting plugin/theme developers directly.</p>
 
 <h2>Conclusion</h2>
 
-<p>WordPress troubleshooting doesn't have to be overwhelming. By following this systematic approach to the five most common WordPress errors—White Screen of Death, HTTP 500, database connection errors, plugin conflicts, and parse errors—you can quickly identify and resolve issues that would otherwise disrupt your website.</p>
+<p>WordPress troubleshooting doesn't have to be overwhelming. By following this systematic approach to the five most common WordPress errors-White Screen of Death, HTTP 500, database connection errors, plugin conflicts, and parse errors-you can quickly identify and resolve issues that would otherwise disrupt your website.</p>
 
 <p>Remember: always backup before making changes, enable debug logging to reveal hidden errors, and tackle problems methodically. Start with the simplest solutions (like renaming .htaccess) before moving to more complex fixes (like reinstalling core files).</p>
 
-<p>Regular maintenance—updates, backups, and quality hosting—prevents most WordPress errors before they occur. Bookmark this WordPress troubleshooting guide for quick reference when errors strike, and you'll minimize downtime and keep your site running smoothly.</p>
+<p>Regular maintenance-updates, backups, and quality hosting-prevents most WordPress errors before they occur. Bookmark this WordPress troubleshooting guide for quick reference when errors strike, and you'll minimize downtime and keep your site running smoothly.</p>
       
     <div class="cta-box">
       <h3>Need Expert WordPress Help?</h3>
@@ -414,5 +418,9 @@ define('WP_DEBUG_DISPLAY', false);</code></pre>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/mega.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/support.js"></script>
+<script src="../js/finder.js"></script>
 </body>
 </html>

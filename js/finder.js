@@ -21,7 +21,7 @@ function ensure(){
   modal=document.createElement('div');modal.className='wps-finder';modal.setAttribute('role','dialog');
   modal.setAttribute('aria-modal','true');modal.setAttribute('aria-label','Service finder');
   modal.innerHTML='<div class="wps-finder-backdrop"></div><div class="wps-finder-panel">'+
-   '<div class="wps-finder-top"><span class="wps-finder-mark">WP</span><input class="wps-finder-input" type="search" placeholder="Search all 78 services…  Try: WooCommerce, n8n, SFMC, malware" aria-label="Search services"><button class="wps-finder-close" type="button" aria-label="Close">esc</button></div>'+
+   '<div class="wps-finder-top"><span class="wps-finder-mark">WP</span><input class="wps-finder-input" type="search" placeholder="Search all services…  Try: WooCommerce, n8n, SFMC, malware" aria-label="Search services"><button class="wps-finder-close" type="button" aria-label="Close">esc</button></div>'+
    '<div class="wps-finder-chips"></div><div class="wps-finder-meta"></div><div class="wps-finder-list"></div>'+
    '<div class="wps-finder-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open service</span><a href="'+chat+'" target="_blank" rel="noopener">Talk to us on Teams →</a></div></div>';
   document.body.appendChild(modal);

@@ -1,15 +1,21 @@
 /* WP Support Pro — live chat + ticketing UI.
-   Talks to the wp-support-api container through nginx at /wp-support/api/.
-   If the API is unreachable (e.g. static GitHub Pages), every action falls
-   back to the real Microsoft Teams chat/call links — no dead buttons. */
+   Dual-mode: on the Docker origin it talks to wp-support-api; on static
+   GitHub Pages (no backend) it degrades to real Microsoft Teams handoff with
+   a locally saved transcript. There is NO dead-end error message. */
 (function () {
   'use strict';
 
-  var API = (function(){var s=document.currentScript;if(!s){for(var a=document.getElementsByTagName('script'),i=a.length-1;i>=0;i--){if(/support\.js/.test(a[i].src)){s=a[i];break;}}}var b=s?s.src.replace(/\/js\/support\.js.*$/,''):'';return b+'/api';})();
+  var BASE = (function () {
+    var s = document.currentScript;
+    if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/support\.js/.test(a[i].src)) { s = a[i]; break; } } }
+    return s ? s.src.replace(/\/js\/support\.js.*$/, '') : '';
+  })();
+  var API = BASE + '/api';
   var TEAMS_CHAT = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
   var TEAMS_CALL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
   var EMAIL = 'aakashyadav2963@gmail.com';
-  var cfg = { teams_chat: TEAMS_CHAT, teams_call: TEAMS_CALL, email: EMAIL, agent_online: true };
+  var mode = 'checking';
+  var transcriptKey = 'wps_transcript';
 
   function $(s, root) { return (root || document).querySelector(s); }
   function el(tag, cls, text) {
@@ -27,12 +33,49 @@
     }
     return s;
   }
-  function api(path, opts) {
-    return fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {}))
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  function api(path, opts, ms) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 3500) : null;
+    return fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined }, opts || {}))
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .finally(function () { if (timer) clearTimeout(timer); });
+  }
+  function localPush(rec) {
+    try {
+      var all = JSON.parse(localStorage.getItem(transcriptKey) || '[]');
+      all.push(rec); if (all.length > 60) all = all.slice(-60);
+      localStorage.setItem(transcriptKey, JSON.stringify(all));
+    } catch (e) {}
+  }
+  function localAll() {
+    try { return JSON.parse(localStorage.getItem(transcriptKey) || '[]'); } catch (e) { return []; }
+  }
+  function teamsWith(text) {
+    return TEAMS_CHAT + '&message=' + encodeURIComponent(String(text || '').slice(0, 900));
+  }
+  function copy(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+      else {
+        var ta = document.createElement('textarea'); ta.value = text;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      }
+    } catch (e) {}
+  }
+  function detectMode() {
+    // GitHub Pages is static: there is no /api backend, so go straight to handoff
+    // instead of a failing request that would log a 404 in the console.
+    if (/github\.io$/.test(location.hostname) || location.protocol === 'file:' ||
+        (location.port && location.port !== '8088')) {
+      mode = 'handoff';
+      return Promise.resolve(null);
+    }
+    return api('/config', {}, 2500)
+      .then(function (c) { mode = 'live'; return c || {}; })
+      .catch(function () { mode = 'handoff'; return null; });
   }
 
-  function buildWidget() {
+  function buildWidget(cfg) {
     if ($('#wps-chat')) return;
     var root = el('div'); root.id = 'wps-chat';
 
@@ -46,22 +89,22 @@
     panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Live support chat');
     var head = el('div', 'wps-head');
     var title = el('div', 'wps-title');
-    title.innerHTML = '<strong>Live Support</strong><small id="wps-presence">Typical reply: 12 min</small>';
+    title.innerHTML = '<strong>Live Support</strong><small id="wps-presence">Connecting…</small>';
     var close = el('button', 'wps-close', '\u00d7'); close.type = 'button';
     close.setAttribute('aria-label', 'Close chat');
     head.appendChild(title); head.appendChild(close);
 
+    var banner = el('div', 'wps-mode wps-mode-hidden'); banner.id = 'wps-mode';
     var body = el('div', 'wps-messages'); body.id = 'wps-messages';
     var sys = el('div', 'wps-bubble wps-bubble-bot');
-    sys.textContent = 'Hi! Tell us what is happening with your WordPress site. ' +
-      'For an instant human reply, you can also chat or call us on Microsoft Teams.';
+    sys.textContent = 'Hi! Tell us what is happening with your WordPress site. A specialist replies here or on Microsoft Teams.';
     body.appendChild(sys);
 
     var teams = el('div', 'wps-teams');
     var aChat = el('a', 'wps-teams-btn', 'Chat on Teams');
-    aChat.href = TEAMS_CHAT; aChat.target = '_blank'; aChat.rel = 'noopener';
+    aChat.href = (cfg && cfg.teams_chat) || TEAMS_CHAT; aChat.target = '_blank'; aChat.rel = 'noopener';
     var aCall = el('a', 'wps-teams-btn wps-teams-btn-alt', 'Call on Teams');
-    aCall.href = TEAMS_CALL; aCall.target = '_blank'; aCall.rel = 'noopener';
+    aCall.href = (cfg && cfg.teams_call) || TEAMS_CALL; aCall.target = '_blank'; aCall.rel = 'noopener';
     teams.appendChild(aChat); teams.appendChild(aCall);
 
     var form = el('form', 'wps-form');
@@ -72,28 +115,37 @@
     form.appendChild(input); form.appendChild(send);
 
     var foot = el('div', 'wps-foot');
-    var tLink = el('a', '', 'Open a support ticket');
-    tLink.href = '#wps-ticket-form';
+    var tLink = el('a', '', 'Open a support ticket'); tLink.href = '#wps-ticket-form';
     foot.appendChild(tLink);
 
-    panel.appendChild(head); panel.appendChild(body); panel.appendChild(teams);
-    panel.appendChild(form); panel.appendChild(foot);
+    panel.appendChild(head); panel.appendChild(banner); panel.appendChild(body);
+    panel.appendChild(teams); panel.appendChild(form); panel.appendChild(foot);
     root.appendChild(panel); root.appendChild(launch);
     document.body.appendChild(root);
+
+    function setMode() {
+      var p = $('#wps-presence');
+      if (mode === 'live') {
+        if (p) p.textContent = (cfg && cfg.agent_online) ? 'Online now · typical reply 12 min' : 'Typical reply: 12 min';
+        dot.classList.add('wps-online'); banner.classList.add('wps-mode-hidden');
+      } else {
+        if (p) p.textContent = 'Teams handoff · 24/7';
+        dot.classList.add('wps-online');
+        banner.className = 'wps-mode';
+        banner.innerHTML = '<strong>Public site — Teams handoff.</strong> Messages are saved here and opened in Microsoft Teams so a real engineer replies instantly.';
+      }
+    }
+    setMode();
 
     var poll = null;
     function open(on) {
       panel.classList.toggle('wps-open', !!on);
       launch.classList.toggle('wps-hidden', !!on);
-      if (on) {
-        input.focus(); loadMessages();
-        if (!poll) poll = setInterval(loadMessages, 4000);
-      } else if (poll) { clearInterval(poll); poll = null; }
+      if (on) { input.focus(); loadMessages(); if (!poll && mode === 'live') poll = setInterval(loadMessages, 4000); }
+      else if (poll) { clearInterval(poll); poll = null; }
     }
     launch.addEventListener('click', function () { open(true); });
-    document.querySelectorAll('.wps-open-chat').forEach(function (b) {
-      b.addEventListener('click', function () { open(true); });
-    });
+    document.querySelectorAll('.wps-open-chat').forEach(function (b) { b.addEventListener('click', function () { open(true); }); });
     close.addEventListener('click', function () { open(false); });
     tLink.addEventListener('click', function () { open(false); });
 
@@ -101,18 +153,35 @@
       var b = el('div', 'wps-bubble ' + (msg.from === 'visitor' ? 'wps-bubble-me' : 'wps-bubble-bot'));
       b.textContent = msg.text;
       var t = el('small', 'wps-time', new Date(msg.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-      b.appendChild(t);
-      body.appendChild(b);
-      body.scrollTop = body.scrollHeight;
+      b.appendChild(t); body.appendChild(b); body.scrollTop = body.scrollHeight;
+    }
+    function handoff(text) {
+      copy(text);
+      var b = el('div', 'wps-bubble wps-bubble-bot');
+      b.appendChild(el('strong', '', 'Message saved.'));
+      b.appendChild(el('br'));
+      b.appendChild(document.createTextNode('Your message was copied. Continue in Microsoft Teams so an engineer can reply right now.'));
+      var row = el('div', 'wps-handoff');
+      var go = el('a', 'wps-handoff-btn', 'Open in Teams →');
+      go.href = teamsWith(text); go.target = '_blank'; go.rel = 'noopener';
+      var call = el('a', 'wps-handoff-btn alt', 'Call instead');
+      call.href = TEAMS_CALL; call.target = '_blank'; call.rel = 'noopener';
+      row.appendChild(go); row.appendChild(call); b.appendChild(row);
+      body.appendChild(b); body.scrollTop = body.scrollHeight;
+      localPush({ from: 'visitor', text: text, ts: new Date().toISOString(), mode: 'handoff' });
     }
     function loadMessages() {
+      if (mode === 'handoff') {
+        var saved = localAll().filter(function (m) { return m.from === 'visitor'; });
+        if (saved.length) {
+          body.innerHTML = ''; body.appendChild(sys);
+          saved.slice(-12).forEach(function (m) { bubble({ from: 'visitor', text: m.text, ts: m.ts }); });
+        }
+        return;
+      }
       api('/chat?session=' + encodeURIComponent(session()))
-        .then(function (d) {
-          if (!d.messages || !d.messages.length) return;
-          body.innerHTML = '';
-          d.messages.forEach(bubble);
-        })
-        .catch(function () { /* offline: Teams links above remain usable */ });
+        .then(function (d) { if (!d.messages || !d.messages.length) return; body.innerHTML = ''; d.messages.forEach(bubble); })
+        .catch(function () {});
     }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -120,27 +189,11 @@
       if (!text) return;
       input.value = '';
       bubble({ from: 'visitor', text: text, ts: new Date().toISOString() });
-      api('/chat', {
-        method: 'POST',
-        body: JSON.stringify({ session: session(), name: 'Website visitor', message: text }),
-      }).then(function (d) {
-        if (d.messages && d.messages.length) {
-          body.innerHTML = '';
-          d.messages.forEach(bubble);
-        }
-      }).catch(function () {
-        bubble({ from: 'bot', text: 'Could not reach the chat service. Please use the Teams buttons above or email ' + EMAIL + '.', ts: new Date().toISOString() });
-      });
+      if (mode === 'handoff') { handoff(text); return; }
+      api('/chat', { method: 'POST', body: JSON.stringify({ session: session(), name: 'Website visitor', message: text }) })
+        .then(function (d) { if (d.messages && d.messages.length) { body.innerHTML = ''; d.messages.forEach(bubble); } })
+        .catch(function () { mode = 'handoff'; setMode(); handoff(text); });
     });
-
-    api('/config').then(function (c) {
-      cfg = Object.assign(cfg, c);
-      aChat.href = c.teams_chat || TEAMS_CHAT;
-      aCall.href = c.teams_call || TEAMS_CALL;
-      dot.classList.toggle('wps-online', !!c.agent_online);
-      var p = $('#wps-presence');
-      if (p) p.textContent = c.agent_online ? 'Online now \u00b7 typical reply 12 min' : 'Typical reply: 12 min';
-    }).catch(function () {});
   }
 
   function wireTicketForm() {
@@ -148,32 +201,49 @@
     if (!form || form.dataset.wired) return;
     form.dataset.wired = '1';
     var out = $('#wps-ticket-result');
+    function localTicket(data) {
+      var n = 1;
+      try {
+        var prev = JSON.parse(localStorage.getItem('wps_tickets') || '[]');
+        n = prev.length + 1; prev.push(data); localStorage.setItem('wps_tickets', JSON.stringify(prev));
+      } catch (e) {}
+      var d = new Date();
+      return 'WPS-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-L' + String(n).padStart(3, '0');
+    }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (out) { out.textContent = 'Submitting...'; out.className = 'wps-result pending'; }
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      var summary = 'Support request: ' + (data.subject || '') + '\nPriority: ' + (data.priority || 'normal') +
+        '\nFrom: ' + (data.name || '') + ' <' + (data.email || '') + '>\nSite: ' + (data.site_url || '-') +
+        '\n\n' + (data.description || '');
+      function handoffResult(id) {
+        if (!out) return;
+        out.className = 'wps-result ok'; out.innerHTML = '';
+        out.appendChild(el('strong', '', 'Ticket ' + id + ' saved.'));
+        out.appendChild(el('br'));
+        out.appendChild(document.createTextNode('Public site mode — send it to an engineer on Teams or by email. '));
+        var a = el('a', '', 'Open Teams'); a.href = teamsWith(summary); a.target = '_blank'; a.rel = 'noopener';
+        out.appendChild(a); out.appendChild(document.createTextNode(' · '));
+        var m = el('a', '', 'Email'); m.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Ticket ' + id + ': ' + (data.subject || '')) + '&body=' + encodeURIComponent(summary);
+        out.appendChild(m);
+        form.reset(); copy(summary);
+      }
       api('/tickets', { method: 'POST', body: JSON.stringify(data) })
         .then(function (d) {
-          if (!d.ticket) throw new Error('no ticket returned');
+          if (!d.ticket) throw new Error('no ticket');
           if (out) {
-            out.className = 'wps-result ok';
-            out.innerHTML = '';
+            out.className = 'wps-result ok'; out.innerHTML = '';
             out.appendChild(el('strong', '', 'Ticket ' + d.ticket.id + ' created.'));
             out.appendChild(el('br'));
             out.appendChild(document.createTextNode('We will email ' + d.ticket.email + '. Need help now? '));
-            var a = el('a', '', 'Chat on Teams');
-            a.href = d.tickets_chat || d.teams_chat || TEAMS_CHAT; a.target = '_blank'; a.rel = 'noopener';
+            var a = el('a', '', 'Chat on Teams'); a.href = d.teams_chat || TEAMS_CHAT; a.target = '_blank'; a.rel = 'noopener';
             out.appendChild(a);
           }
           form.reset();
         })
-        .catch(function (err) {
-          if (out) {
-            out.className = 'wps-result err';
-            out.textContent = 'Could not submit (' + err.message + '). Email ' + EMAIL + ' or use the Teams chat button.';
-          }
-        });
+        .catch(function () { mode = 'handoff'; handoffResult(localTicket(data)); });
     });
   }
 
@@ -183,22 +253,18 @@
     function render() {
       api('/tickets').then(function (d) {
         list.innerHTML = '';
-        if (!d.tickets || !d.tickets.length) {
-          list.appendChild(el('p', '', 'No tickets yet.'));
-          return;
-        }
+        if (!d.tickets || !d.tickets.length) { list.appendChild(el('p', '', 'No tickets yet.')); return; }
         d.tickets.forEach(function (t) {
           var card = el('div', 'wps-ticket');
           var h = el('div', 'wps-ticket-head');
-          h.appendChild(el('strong', '', t.id + ' \u2014 ' + t.subject));
+          h.appendChild(el('strong', '', t.id + ' - ' + t.subject));
           h.appendChild(el('span', 'wps-badge wps-' + t.status, t.status.replace('_', ' ')));
           var meta = el('div', 'wps-ticket-meta', t.name + ' <' + t.email + '> \u00b7 ' + t.priority + ' \u00b7 ' + new Date(t.ts).toLocaleString());
           var desc = el('div', 'wps-ticket-desc', t.description);
           var sel = el('select', 'wps-status');
           ['open', 'in_progress', 'resolved', 'closed'].forEach(function (s) {
             var o = el('option', '', s.replace('_', ' ')); o.value = s;
-            if (s === t.status) o.selected = true;
-            sel.appendChild(o);
+            if (s === t.status) o.selected = true; sel.appendChild(o);
           });
           sel.addEventListener('change', function () {
             api('/tickets/' + encodeURIComponent(t.id), { method: 'PATCH', body: JSON.stringify({ status: sel.value }) })
@@ -208,14 +274,18 @@
           list.appendChild(card);
         });
       }).catch(function () {
-        list.textContent = 'Ticket service unavailable. The site is likely running on static hosting without the API container.';
+        list.textContent = 'Public site mode: the live ticket queue lives in the Docker console. Open the local site for the live queue.';
       });
     }
-    render();
-    setInterval(render, 30000);
+    render(); setInterval(render, 30000);
   }
 
-  function init() { buildWidget(); wireTicketForm(); wireAdmin(); }
+  function init() {
+    detectMode().then(function (c) {
+      buildWidget(c); wireTicketForm(); wireAdmin();
+      document.documentElement.setAttribute('data-wps-mode', mode);
+    });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

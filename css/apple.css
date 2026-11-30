@@ -1,0 +1,80 @@
+/* Apple normalization layer — loaded LAST on every page.
+   Unifies the original navy/purple service pages with the Apple design system:
+   one accent #0071e3, black / #f5f5f7 surfaces, pill buttons, tight type. */
+:root {
+  --bg: #ffffff; --bg-2: #f5f5f7; --card: #ffffff; --card-2: #f5f5f7;
+  --accent: #0071e3; --accent-2: #0071e3; --accent-3: #0071e3;
+  --text: #1d1d1f; --text-dim: #515154; --text-muted: #86868b;
+  --border: #d2d2d7; --radius: 18px;
+}
+body { background:#fff; color:#1d1d1f; letter-spacing:-.374px; line-height:1.47;
+       -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
+h1,h2,h3,h4,h5 { font-weight:600; letter-spacing:-.028em; text-wrap:balance; }
+p,li { text-wrap:pretty; }
+a { color:#0066cc; } a:hover { color:#0071e3; }
+.nav { background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(20px);
+       -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid #d2d2d7; }
+.nav-inner { height:48px; }
+.nav-logo, .nav-links a { color:#1d1d1f; }
+.nav-links a { font-size:12px; font-weight:400; }
+.nav-burger { color:#1d1d1f; }
+.nav-logo span { color:#0071e3; }
+.nav-cta { background:#0071e3 !important; background-image:none !important; color:#fff !important;
+           border-radius:980px !important; box-shadow:none !important; }
+.hero, .page-header { background:#000 !important; color:#fff; }
+.hero h1, .hero p, .hero h1 .grad, .page-header h1, .page-header p { color:#fff;
+  -webkit-text-fill-color:#fff; background-image:none; }
+.hero .section-sub, .page-header .section-sub { color:rgba(255,255,255,.7); }
+.btn, .btn-primary, .btn-secondary, .teams-btn, .wps-launch {
+  border-radius:980px !important; box-shadow:none !important;
+}
+.btn-primary, .teams-btn:not(.secondary), .btn:not(.btn-secondary):not(.teams-btn) {
+  background:#0071e3 !important; background-image:none !important; color:#fff !important;
+  border:1px solid #0071e3 !important;
+}
+.btn-secondary, .teams-btn.secondary {
+  background:transparent !important; background-image:none !important;
+  color:#0066cc !important; border:1px solid #0066cc !important;
+}
+.nav-links a.teams-btn, .nav-links a.teams-btn:hover { color:#fff !important; }
+.teams-btn:hover { box-shadow:none !important; transform:none; }
+.section { background:#fff; }
+.section-title, .section-sub { color:#1d1d1f; }
+.section-sub { color:#515154; }
+.card, .service-card, .feature-card, .pricing-card, .flow-note {
+  background:#fff !important; border:1px solid #d2d2d7 !important;
+  box-shadow:0 3px 5px rgba(0,0,0,.22), 0 5px 30px rgba(0,0,0,.04) !important;
+  background-image:none !important;
+}
+.flow-note { border-radius:14px; padding:22px; }
+.footer { background:#f5f5f7; border-top:1px solid #d2d2d7; }
+.footer-brand, .footer-col h5 { color:#1d1d1f; }
+.footer p, .footer-col a, .footer-bottom { color:#86868b; }
+.footer-brand span { color:#0071e3; }
+/* chat widget + finder: drop the purple, use the single accent */
+.wps-launch { background:#0071e3 !important; background-image:none !important; }
+.wps-teams-btn, .wps-send, .wps-handoff-btn { background:#0071e3 !important; background-image:none !important;
+  color:#fff !important; border:1px solid #0071e3 !important; }
+.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0066cc !important;
+  border:1px solid #0066cc !important; }
+.wps-finder-mark { background:#0071e3 !important; background-image:none !important; }
+.wps-finder-foot a { color:#2997ff; }
+.wps-find-btn, .wps-open-finder { border-color:#d2d2d7 !important; color:#1d1d1f !important; }
+/* black Apple nav: finder pill must be light */
+nav.ap .wps-find-btn, nav.ap .wps-open-finder { color:#f5f5f7 !important;
+  border-color:rgba(255,255,255,.4) !important; }
+nav.ap .wps-find-btn kbd { color:#f5f5f7 !important; background:rgba(255,255,255,.16); }
+nav.ap .wps-find-btn:hover { color:#fff !important; border-color:#2997ff !important; }
+.mega-trigger { font-size:12px; }
+/* no decorative gradient text / glows */
+.hero h1 .grad { -webkit-text-fill-color:#2997ff; }
+::selection { background:rgba(0,113,227,.22); }
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation-duration:.001ms !important; transition-duration:.001ms !important; }
+}
+
+/* emoji icon slots become a quiet blue rule */
+.service-icon { width:28px !important; height:3px !important; padding:0 !important; margin:0 0 16px !important;
+  background:#0071e3 !important; border-radius:2px !important; overflow:hidden !important;
+  font-size:0 !important; color:transparent !important; line-height:0 !important; }
+.service-icon::before, .service-icon::after { content:none !important; }

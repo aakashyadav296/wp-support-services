@@ -25,6 +25,10 @@
   "mainEntityOfPage": {"@type":"WebPage","@id":"https://wpsupportpro.com/blog/how-to-speed-up-wordpress-site.html"}
 }
 </script>
+<link rel="stylesheet" href="../css/animations.css">
+<link rel="stylesheet" href="../css/support.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css">
 </head>
 <body>
 <nav class="nav">
@@ -53,17 +57,17 @@
 <h2>1. Choose Quality Hosting</h2>
 <p>Your hosting is the foundation of site speed. Shared hosting may be cheap, but it's slow. Consider:</p>
 <ul>
-<li><strong>Managed WordPress hosting</strong> — server-level caching, optimized stack (Kinsta, WP Engine, SiteGround)</li>
-<li><strong>VPS hosting</strong> — dedicated resources, full control</li>
+<li><strong>Managed WordPress hosting</strong> - server-level caching, optimized stack (Kinsta, WP Engine, SiteGround)</li>
+<li><strong>VPS hosting</strong> - dedicated resources, full control</li>
 <li>Ensure your host uses PHP 8.1+ and HTTP/2 or HTTP/3</li>
 </ul>
 
 <h2>2. Implement Caching</h2>
 <p>Caching stores pre-rendered pages so they don't need to be generated from scratch on each visit. Use a caching plugin:</p>
 <ul>
-<li><strong>WP Rocket</strong> (premium) — easiest to configure, excellent results</li>
-<li><strong>W3 Total Cache</strong> (free) — powerful but complex</li>
-<li><strong>WP Super Cache</strong> (free) — simple and reliable</li>
+<li><strong>WP Rocket</strong> (premium) - easiest to configure, excellent results</li>
+<li><strong>W3 Total Cache</strong> (free) - powerful but complex</li>
+<li><strong>WP Super Cache</strong> (free) - simple and reliable</li>
 </ul>
 <p>Configure page caching, browser caching, and Gzip compression. If your host offers server-level caching (like LiteSpeed), use that instead of a plugin.</p>
 
@@ -80,15 +84,15 @@
 <h2>4. Use a Content Delivery Network (CDN)</h2>
 <p>A CDN serves your static assets from servers closest to each visitor, dramatically reducing load time for global audiences. Top choices:</p>
 <ul>
-<li><strong>Cloudflare</strong> — free plan, DNS-level caching, DDoS protection</li>
-<li><strong>BunnyCDN</strong> — very affordable, excellent performance</li>
-<li><strong>KeyCDN</strong> — pay-as-you-go pricing</li>
+<li><strong>Cloudflare</strong> - free plan, DNS-level caching, DDoS protection</li>
+<li><strong>BunnyCDN</strong> - very affordable, excellent performance</li>
+<li><strong>KeyCDN</strong> - pay-as-you-go pricing</li>
 </ul>
 
 <h2>5. Optimize Your Database</h2>
 <p>Over time, your WordPress database accumulates post revisions, spam comments, and transient data. Clean it up with:</p>
 <ul>
-<li>WP-Optimize plugin — removes unnecessary data, optimizes tables</li>
+<li>WP-Optimize plugin - removes unnecessary data, optimizes tables</li>
 <li>Limit post revisions in wp-config.php: <code>define('WP_POST_REVISIONS', 5);</code></li>
 <li>Delete spam comments and unused tags regularly</li>
 </ul>
@@ -108,13 +112,13 @@
 <h2>8. Pass Core Web Vitals</h2>
 <p>Google's Core Web Vitals measure real-world user experience:</p>
 <ul>
-<li><strong>LCP (Largest Contentful Paint):</strong> &lt; 2.5 seconds — optimize your largest above-the-fold element</li>
-<li><strong>FID (First Input Delay) / INP:</strong> &lt; 100ms — reduce JavaScript execution time</li>
-<li><strong>CLS (Cumulative Layout Shift):</strong> &lt; 0.1 — set dimensions on images and ads</li>
+<li><strong>LCP (Largest Contentful Paint):</strong> &lt; 2.5 seconds - optimize your largest above-the-fold element</li>
+<li><strong>FID (First Input Delay) / INP:</strong> &lt; 100ms - reduce JavaScript execution time</li>
+<li><strong>CLS (Cumulative Layout Shift):</strong> &lt; 0.1 - set dimensions on images and ads</li>
 </ul>
 
 <h2>9. Limit Plugins</h2>
-<p>Every plugin adds code that must load. Audit your plugins regularly — remove what you don't need, and replace multiple single-purpose plugins with one comprehensive one where possible.</p>
+<p>Every plugin adds code that must load. Audit your plugins regularly - remove what you don't need, and replace multiple single-purpose plugins with one comprehensive one where possible.</p>
 
 <h2>10. Use Gzip Compression</h2>
 <p>Gzip compresses your web pages and CSS files before sending them to the browser, reducing transfer size by 60-80%. Most caching plugins handle this, or add to .htaccess:</p>
@@ -142,5 +146,9 @@
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/mega.js"></script>
+<script src="../js/motion.js"></script>
+<script src="../js/support.js"></script>
+<script src="../js/finder.js"></script>
 </body>
 </html>

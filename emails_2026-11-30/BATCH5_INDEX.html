@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batch5 Index | WP Support Pro</title>
+<link rel="stylesheet" href="../css/support.css"><link rel="stylesheet" href="../css/animations.css">
+<style>body{{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;line-height:1.6;letter-spacing:-.37px;background:#fff}}
+.wrap{{max-width:820px;margin:0 auto;padding:0 24px}} header{{background:#000;color:#fff;padding:52px 0}}
+h1{{font-size:clamp(1.8rem,1.2rem+2.2vw,2.8rem);letter-spacing:-.03em;margin:0 0 10px}} .lead{{color:rgba(255,255,255,.65);font-size:16px}}
+article{{padding:34px 0;white-space:pre-wrap;word-break:break-word;font-size:15.5px}} article h2{{font-size:1.4rem;letter-spacing:-.02em;white-space:normal}}
+a{{color:#0066cc}} footer{{background:#f5f5f7;padding:30px 0;margin-top:30px}} .sub{{color:#86868b;font-size:14px}}
+</style><link rel="stylesheet" href="../css/apple.css">
+</head><body><div class="wps-progress"></div>
+<header><div class="wrap"><h1>Batch5 Index</h1><p class="lead">Generated artifact from the WP Support Pro automation stack.</p>
+<a href="../index.html" style="color:#2997ff">Home</a> &nbsp;·&nbsp; <a href="../deliverables.html" style="color:#2997ff">All deliverables</a></div></header>
+<div class="wrap"><article># WP Support Cold Outreach — Batch 5 (2026-11-30 ~05:15 IST run)
+
+STATUS: DRAFT — NOT SENT (review gate: TESTER + SPECIALIST approval required before any send)
+GATE OUTCOME: all 5 drafts APPROVED by TESTER+SPECIALIST (2026-11-29 23:45 UTC stamps on files; rows in state/review_queue.jsonl). Approval does NOT send — sends run only through the approved-dispatch path (Gmail CDP 9223 + cap guard), gated on TOP of these verdicts.
+
+## What this batch is
+Five segment cold-email drafts promoting the WordPress Support agent team services
+(fixes $29/30min, maintenance $49/hr). V4 style: soft, credibility-by-example,
+15-min no-deck audit offer, 3 revenue movers, automation stack per lever,
+no employer branding (no &#x27;Capgemini&#x27; anywhere).
+
+Distinct from Batches 1–4: admissions application-funnel reliability (peak-season),
+district webmaster maintenance cadence, advancement/alumni lifecycle nudges,
+accessibility-office backstop, and contact-center compliance CRM guardrails
+(a brand-new vertical). No angle overlap with batch1 (gambling/phishing/cyber/TX-gov/UK-construction),
+batch2 (DTC checkout/education/agency/publishers CWV/local recovery/Shopify→WP),
+batch3 (plugin-WSOD/hospitality CWV/Wix-Squarespace), batch4 (HPOS/membership/nonprofit/real-estate/restaurants/SaaS).
+
+## Files (all in emails_2026-11-30/) — recipients RESOLVED (published addresses only)
+| file | segment | recipient (state/real_contacts_index.json evidence) |
+|---|---|---|
+| batch5_admissions_funnel_reliability.md | admissions-season funnel reliability | admissions@jwcc.edu (jwcc.edu/directory/) |
+| batch5_webmaster_district_upkeep.md | district webmaster upkeep cadence | dst-webmaster@alamo.edu (alamo.edu offices-departments) |
+| batch5_alumni_lifecycle_nudges.md | advancement/alumni lifecycle + CRM journeys | advancement@kwc.edu (kwc.edu/leadership/advancement/) |
+| batch5_site_accessibility_comms.md | accessibility-page remediation backstop | web-accessibility@tsu.edu (tsu.edu ombudsman page) |
+| batch5_contactcenter_compliance_crm.md | contact-center compliance guardrails (new vertical) | ninfo@dnc.com (LinkedIn company feed evidence) |
+
+## Recipient provenance (binding rules honored)
+- Every TO: comes from state/real_contacts_index.json PUBLISHED addresses (no pattern
+  generation). Each draft cites its evidence URL.
+- Exclusions applied at selection time: already-sent (state/gmail_send_log.jsonl all
+  3,867 addresses), bounced (state/bounced_emails.jsonl 87), suppressed
+  (state/suppressed_contacts.json 470), self domains, GUS subsidiaries (excluded
+  target), never Capgemini.
+- WP-claim rule honored: 0 WP-fingerprint candidates exist in the index
+  (scan: agents/marketing/wp_support/scan_wp_recipients.py — &quot;WP-fingerprinted
+  eligible candidates: 0&quot;), so NO draft claims anything about a prospect&#x27;s site tech.
+  The batch3 WSOD/hospitality/wix-squarespace templates stay TO: TBD-REJECTED until
+  WP-fingerprinted candidates exist; they were NOT resolved artificially.
+
+## Send rules (binding when approved)
+- Send path: Gmail CDP 9223 (User Data_cdp9223) only, through
+  agents/scripts/cdp_gmail_send2.py with gmail_cap_guard (350/rolling-24h).
+- Opt-outs honored: state/opt-outs and suppressed_contacts.json precede any send list.
+- One send per address (address-level dedupe in the senders).
+- Log all sends in state/wp_support_log.jsonl.
+
+## Pipeline defect fixed this run (stale third copy)
+- The wp-ticket-drain profile&#x27;s 2h job (id c1987ed8f615, `0 */2 * * *`, 462 completed)
+  resolved `wp_support_cron.py` from ITS OWN scripts dir
+  (AppData/Local/hermes/profiles/wp-ticket-drain/scripts/) — a STALE Nov-10 17,982-byte
+  pre-dedup copy that neither known sync path covered. It reprocessed the unchanged
+  queue every run (40+ duplicate deliverables logged on 2026-11-29 evening / 11-30
+  early morning alone, after the ledger went live at 16:48 IST).
+- Fix: all three copies synced to sha256 7742bab69990abb9 (agents/marketing/wp_support/,
+  ~/.hermes/scripts/, profiles/wp-ticket-drain/scripts/). segments.py +
+  wp_support_orchestrator.py also synced to the profile.
+- Idempotency proof (double-run): RUN1 and RUN2 both printed
+  &quot;5 ticket(s) already processed, 0 new deliverables&quot;; ledger stayed at 5 lines;
+  zero new deliverable files.
+- Duplicate retire: 1,911 stale duplicated .md deliverables removed from
+  output/wp_support/{troubleshooting,woocommerce,security,performance,migration}/
+  (470/473/470/469/29); each dir now holds exactly its canonical ledger-referenced
+  deliverable (the 20261129_103024 set). Tool: agents/marketing/wp_support/
+  retire_duplicate_deliverables.py (pattern-scoped, delete-before-verify, ledger intact).
+
+## Verdicts
+- batch5_admissions_funnel_reliability.md — APPROVED
+- batch5_webmaster_district_upkeep.md — APPROVED
+- batch5_alumni_lifecycle_nudges.md — APPROVED
+- batch5_site_accessibility_comms.md — APPROVED
+- batch5_contactcenter_compliance_crm.md — APPROVED
+</article></div>
+<footer><div class="wrap"><b>WP Support Pro</b><p class="sub">24/7 WordPress support and self-hosted automation.</p></div></footer>
+<script src="../js/support.js"></script><script src="../js/finder.js"></script><script src="../js/mega.js"></script><script src="../js/motion.js"></script>
+</body></html>
