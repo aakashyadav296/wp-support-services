@@ -1,332 +1,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPress Support & Maintenance Services 24/7 | WP Support Pro</title>
-<meta name="description" content="Expert 24/7 WordPress support services: troubleshooting, migration, WooCommerce, security, maintenance, performance optimization, SEO, development & hosting. From $29/30-min. 30-day money-back guarantee.">
-<meta name="keywords" content="wordpress support, wordpress help, wordpress maintenance, wordpress troubleshooting, wordpress migration, woocommerce support, wordpress security, wordpress speed optimization, 24x7 wordpress support, wordpress fix">
-<meta name="robots" content="index, follow">
-<meta name="author" content="WP Support Pro">
-<link rel="canonical" href="https://wpsupportpro.com/">
-
-<!-- Open Graph -->
-<meta property="og:title" content="WordPress Support & Maintenance Services 24/7 | WP Support Pro">
-<meta property="og:description" content="Expert 24/7 WordPress support: troubleshooting, migration, WooCommerce, security, maintenance, performance, SEO, development & hosting. From $29/30-min.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://wpsupportpro.com/">
-<meta property="og:site_name" content="WP Support Pro">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="WordPress Support Services 24/7 | WP Support Pro">
-<meta name="twitter:description" content="Expert WordPress support from $29/30-min. Troubleshooting, migration, WooCommerce, security, maintenance & more. 30-day money-back guarantee.">
-
-<link rel="stylesheet" href="/wp-support/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b9eff'/><text y='68' x='50' text-anchor='middle' font-size='48' font-family='sans-serif' fill='%23fff' font-weight='bold'>WP</text></svg>">
-
-<!-- Schema.org: ProfessionalService -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "WP Support Pro",
-  "description": "24/7 WordPress support services including troubleshooting, migration, WooCommerce, security, maintenance, performance optimization, SEO evaluation, development, and hosting integrations.",
-  "url": "https://wpsupportpro.com/",
-  "telephone": "+1-800-WP-SUPPORT",
-  "priceRange": "$29 - $2849",
-  "areaServed": "Worldwide",
-  "openingHours": "Mo-Su 00:00-24:00",
-  "address": {
-    "@type": "PostalAddress",
-    "addressCountry": "US"
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.9",
-    "reviewCount": "2847",
-    "bestRating": "5"
-  },
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "WordPress Support Services",
-    "itemListElement": [
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"WordPress Troubleshooting"},"price":"29","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"WordPress Migration"},"price":"49","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"WooCommerce Support"},"price":"49","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Security & Malware Removal"},"price":"49","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"WordPress Maintenance"},"price":"195","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Performance Optimization"},"price":"49","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO Evaluation"},"price":"49","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"WordPress Development"},"price":"249","priceCurrency":"USD"},
-      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Hosting & Integrations"},"price":"49","priceCurrency":"USD"}
-    ]
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WP Support Pro — 24/7 WordPress Expert Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f7;
+    --fg: #1d1d1f;
+    --fg-secondary: #86868b;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --border: #d2d2d7;
+    --card: #ffffff;
+    --shadow: rgba(0,0,0,0.04);
+    --shadow-lg: rgba(0,0,0,0.08);
+    --radius: 18px;
+    --radius-sm: 12px;
+    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --transition-fast: 0.2s ease-out;
   }
-}
-</script>
+  
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --bg-secondary: #1d1d1f;
+      --fg: #f5f5f7;
+      --fg-secondary: #86868b;
+      --accent: #0a84ff;
+      --accent-hover: #409cff;
+      --border: #424245;
+      --card: #1d1d1f;
+      --shadow: rgba(0,0,0,0.3);
+      --shadow-lg: rgba(0,0,0,0.5);
+    }
+  }
 
-<!-- Schema.org: FAQPage -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"How much does WordPress support cost?","acceptedAnswer":{"@type":"Answer","text":"Our WordPress support starts at $29 per 30 minutes or $49 per hour. For ongoing support, plans range from $195 (Basic, 6 months) to $2,849 (Platinum, 5 years). We also offer a Lifetime Support plan at $1,399 one-time."}},
-    {"@type":"Question","name":"Do you offer 24/7 WordPress support?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our team is available 24 hours a day, 7 days a week worldwide. You can reach us via live chat, phone, or email ticket at any time."}},
-    {"@type":"Question","name":"Can you fix my hacked WordPress website?","acceptedAnswer":{"@type":"Answer","text":"Absolutely. Our security specialists can remove malware, clean infected files, patch vulnerabilities, and harden your site against future attacks — typically within hours."}},
-    {"@type":"Question","name":"Do you offer a money-back guarantee?","acceptedAnswer":{"@type":"Answer","text":"Yes, we offer a 30-day money-back guarantee. If you're not satisfied with our service, we'll refund your payment — no questions asked."}},
-    {"@type":"Question","name":"Can you migrate my website to WordPress?","acceptedAnswer":{"@type":"Answer","text":"Yes, we handle migrations from any platform to WordPress (and vice-versa) with flawless backup and restoration, typically completed in under 2 hours."}}
-  ]
-}
-</script>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.47;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; line-height: 1.2; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -0.015em; }
+  h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+
+  a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
+  a:hover { color: var(--accent-hover); }
+
+  img { max-width: 100%; height: auto; display: block; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  @media (prefers-color-scheme: dark) {
+    nav { background: rgba(0,0,0,0.72); }
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+  .logo { font-weight: 600; font-size: 1.1rem; color: var(--fg); letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 0.9rem; font-weight: 400; color: var(--fg-secondary); transition: color var(--transition-fast); }
+  .nav-links a:hover { color: var(--fg); }
+  .cta-nav { background: var(--accent); color: white; padding: 8px 20px; border-radius: 200px; font-weight: 500; font-size: 0.85rem; transition: background var(--transition-fast), transform var(--transition-fast); }
+  .cta-nav:hover { background: var(--accent-hover); transform: scale(1.02); color: white; }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 120px 24px 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(0,113,227,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-content { max-width: 800px; text-align: center; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--bg-secondary); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 200px; margin-bottom: 24px;
+    font-size: 0.85rem; color: var(--fg-secondary);
+    animation: fadeUp 0.8s var(--transition) 0.1s both;
+  }
+  .hero h1 { animation: fadeUp 0.8s var(--transition) 0.2s both; }
+  .hero p { font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: var(--fg-secondary); max-width: 600px; margin: 24px auto 0; line-height: 1.5; animation: fadeUp 0.8s var(--transition) 0.3s both; }
+  .hero-ctas { display: flex; gap: 16px; justify-content: center; margin-top: 40px; flex-wrap: wrap; animation: fadeUp 0.8s var(--transition) 0.4s both; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 200px; font-weight: 500; font-size: 1rem; transition: all var(--transition-fast); cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,113,227,0.3); }
+  .btn-secondary { background: var(--bg-secondary); color: var(--fg); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--border); transform: translateY(-2px); }
+
+  .stats { padding: 60px 24px; background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .stat { text-align: center; padding: 24px; }
+  .stat-value { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; color: var(--fg); letter-spacing: -0.02em; font-family: 'SF Pro Display'; }
+  .stat-label { font-size: 0.9rem; color: var(--fg-secondary); margin-top: 8px; }
+
+  .services { padding: 100px 24px; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
+  .section-header h2 { margin-bottom: 16px; }
+  .section-header p { color: var(--fg-secondary); font-size: 1.1rem; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 40px 32px; transition: all var(--transition);
+    position: relative; overflow: hidden;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--accent), #00b0ff); transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px var(--shadow-lg); border-color: transparent; }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #00b0ff); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .service-icon svg { width: 28px; height: 28px; color: white; }
+  .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
+  .service-card p { color: var(--fg-secondary); line-height: 1.6; margin-bottom: 20px; }
+  .service-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.95rem; }
+  .service-link svg { transition: transform var(--transition-fast); }
+  .service-card:hover .service-link svg { transform: translateX(4px); }
+
+  .pricing { padding: 100px 24px; background: var(--bg-secondary); }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; transition: all var(--transition); position: relative; }
+  .price-card.popular { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .price-card.popular::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 4px 16px; border-radius: 200px; font-size: 0.75rem; font-weight: 600; }
+  .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px var(--shadow-lg); }
+  .price-tier { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-secondary); margin-bottom: 8px; }
+  .price-amount { font-size: 3.5rem; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; font-family: 'SF Pro Display'; margin-bottom: 4px; }
+  .price-period { font-size: 1rem; color: var(--fg-secondary); }
+  .price-features { list-style: none; margin: 32px 0; }
+  .price-features li { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: var(--fg); font-size: 0.95rem; }
+  .price-features li::before { content: ''; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--accent); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%230071e3' d='M16.7 4.3l-7.5 7.5-3.5-3.5 1.4-1.4 2.1 2.1 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat; flex-shrink: 0; }
+  .btn-block { width: 100%; justify-content: center; }
+
+  .process { padding: 100px 24px; }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; max-width: 1200px; margin: 0 auto; }
+  .step { text-align: center; padding: 0 16px; }
+  .step-number { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #00b0ff); color: white; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 12px 24px rgba(0,113,227,0.3); }
+  .step h3 { margin-bottom: 12px; }
+  .step p { color: var(--fg-secondary); line-height: 1.6; }
+
+  .testimonials { padding: 100px 24px; background: var(--bg-secondary); }
+  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+  .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all var(--transition); }
+  .testimonial:hover { transform: translateY(-4px); box-shadow: 0 16px 32px var(--shadow-lg); border-color: transparent; }
+  .testimonial-stars { color: #f5a623; margin-bottom: 16px; letter-spacing: 2px; }
+  .testimonial p { color: var(--fg); line-height: 1.6; margin-bottom: 20px; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; }
+  .testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #00b0ff); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.1rem; }
+  .testimonial-name { font-weight: 600; color: var(--fg); }
+  .testimonial-role { font-size: 0.85rem; color: var(--fg-secondary); }
+
+  .cta-section { padding: 100px 24px; text-align: center; }
+  .cta-card { max-width: 600px; margin: 0 auto; padding: 60px 40px; background: linear-gradient(135deg, var(--accent), #0056b3); border-radius: var(--radius); color: white; position: relative; overflow: hidden; }
+  .cta-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); }
+  .cta-card h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 16px; }
+  .cta-card p { color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 1.1rem; }
+  .cta-card .btn { background: white; color: var(--accent); }
+  .cta-card .btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
+
+  footer { padding: 60px 24px 32px; border-top: 1px solid var(--border); background: var(--bg-secondary); }
+  .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
+  .footer-brand p { color: var(--fg-secondary); margin-top: 16px; max-width: 280px; font-size: 0.9rem; line-height: 1.6; }
+  .footer-col h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; color: var(--fg); }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: var(--fg-secondary); font-size: 0.9rem; transition: color var(--transition-fast); }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { text-align: center; padding-top: 32px; border-top: 1px solid var(--border); color: var(--fg-secondary); font-size: 0.85rem; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--transition), transform 0.6s var(--transition); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,113,227,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(0,113,227,0); }
+  }
+  .pulse { animation: pulse 2.5s infinite; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .hero-ctas { flex-direction: column; align-items: center; }
+    .btn { width: 100%; justify-content: center; }
+    .services-grid, .pricing-grid, .testimonial-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; text-align: center; }
+    .footer-brand p { max-width: none; }
+  }
+</style>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="/wp-support/">Home</a>
-      <a href="/wp-support/services.html">Services</a>
-      <a href="/wp-support/pricing.html">Pricing</a>
-      <a href="/wp-support/blog/">Blog</a>
-      <a href="/wp-support/contact.html">Contact</a>
-      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">WP Support Pro</a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+      </ul>
+      <a href="#contact" class="btn cta-nav">Get Help Now</a>
     </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+  </nav>
 
-<section class="hero">
-  <div class="container">
-    <h1>24/7 WordPress Support You Can <span class="grad">Trust</span></h1>
-    <p>Expert help for WordPress errors, migrations, WooCommerce, security, maintenance, performance, SEO, development & hosting. Fixed fast — from $29 per 30 minutes.</p>
-    <div class="hero-ctas">
-      <a href="/wp-support/contact.html" class="btn btn-primary">Get Free Diagnosis</a>
-      <a href="/wp-support/pricing.html" class="btn btn-secondary">View Pricing Plans</a>
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge float">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3.86 0-7 3.14-7 7s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm0 2c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+        <span>24/7 WordPress Emergency Support — Average Response: 12 Minutes</span>
+      </div>
+      <h1>WordPress Support That <span style="color:var(--accent);">Never Sleeps</span></h1>
+      <p>Expert developers fixing themes, plugins, migrations, WooCommerce, and security issues — 24/7, worldwide. 112,000+ issues resolved.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary pulse">Get Help Now</a>
+        <a href="#pricing" class="btn btn-secondary">View Pricing</a>
+      </div>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-num" data-count="112007">112,007+</div><div class="stat-label">Issues Fixed</div></div>
-      <div class="stat"><div class="stat-num" data-count="56">56</div><div class="stat-label">Expert Team</div></div>
-      <div class="stat"><div class="stat-num" data-count="7201">7,201+</div><div class="stat-label">Jobs This Month</div></div>
-      <div class="stat"><div class="stat-num" data-count="11251">11,251+</div><div class="stat-label">Active Clients</div></div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="services">
-  <div class="container">
-    <h2 class="section-title">Our WordPress Support Services</h2>
-    <p class="section-sub">Nine specialized service lines covering every aspect of your WordPress website</p>
-    <div class="service-grid">
-      <div class="service-card">
-        <div class="service-icon">🔧</div>
-        <h3>WordPress Troubleshooting</h3>
-        <p>White screen of death, HTTP 500, fatal PHP errors, plugin conflicts, database connection errors, theme breakage — diagnosed and fixed fast.</p>
-        <a href="/wp-support/services/troubleshooting.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🚚</div>
-        <h3>WordPress Migration</h3>
-        <p>Migrate any platform to WordPress (or vice-versa). Flawless backup and restoration, completed in under 2 hours with zero downtime.</p>
-        <a href="/wp-support/services/migration.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🛒</div>
-        <h3>WooCommerce Support</h3>
-        <p>Plugin installation, payment gateway setup, theme customization, content uploads, store optimization, and functionality fixes.</p>
-        <a href="/wp-support/services/woocommerce.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🛡️</div>
+  <section class="stats" aria-label="Statistics">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="stat-value" data-count="112007">0</div><div class="stat-label">Issues Resolved</div></div>
+      <div class="stat reveal"><div class="stat-value" data-count="56">0</div><div class="stat-label">Team Members</div></div>
+      <div class="stat reveal"><div class="stat-value" data-count="7201">0</div><div class="stat-label">Jobs This Month</div></div>
+      <div class="stat reveal"><div class="stat-value" data-count="11251">0</div><div class="stat-label">Active Customers</div></div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-header reveal">
+      <h2>Expert WordPress Services</h2>
+      <p>From emergency fixes to full migrations — our specialists handle every WordPress challenge.</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></div>
         <h3>Security & Malware Removal</h3>
-        <p>Hacked-site recovery, malware removal, security hardening, vulnerability patching, and proactive monitoring to keep your site safe.</p>
-        <a href="/wp-support/services/security.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">⚙️</div>
-        <h3>WordPress Maintenance</h3>
-        <p>Theme/plugin updates, broken link fixes, 404 page creation, regular health checks, and ongoing care to keep everything running smoothly.</p>
-        <a href="/wp-support/services/maintenance.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">⚡</div>
+        <p>Hacked sites cleaned in under 2 hours. We remove backdoors, patch vulnerabilities, and harden your WordPress against future attacks.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 1 8v12a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 23 16z"/><polyline points="2.2 7 8.6 12 2.2 17"/><line x1="23" y1="7" x2="23" y2="17"/></svg></div>
+        <h3>Migration & Hosting</h3>
+        <p>Seamless migrations from any platform to WordPress in under 2 hours. Zero downtime, flawless backup restoration, DNS handled.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
+        <h3>WooCommerce & E-commerce</h3>
+        <p>Payment gateway setup, checkout optimization, plugin conflicts, subscription management — we make your store sell.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>24/7 Emergency Support</h3>
+        <p>Real developers on standby — not chatbots. Average response: 12 minutes. We fix critical issues while you sleep.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="22" x2="12" y2="16"/><line x1="9" y1="19" x2="15" y2="19"/></svg></div>
+        <h3>Theme & Plugin Issues</h3>
+        <p>White screens, PHP errors, plugin conflicts, update failures — we debug and fix at the code level, not just disable plugins.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
         <h3>Performance Optimization</h3>
-        <p>Speed optimization, Core Web Vitals improvement, caching setup, image optimization, and performance reporting for blazing-fast load times.</p>
-        <a href="/wp-support/services/performance.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">📊</div>
-        <h3>SEO Evaluation</h3>
-        <p>Google indexing, Analytics setup, on-page SEO, content optimization, and ranking reports to boost your search visibility.</p>
-        <a href="/wp-support/services/seo-evaluation.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">💻</div>
-        <h3>WordPress Development</h3>
-        <p>Custom themes, custom plugins, bespoke functionality, and complete website builds from $249. Skilled developers, fast delivery.</p>
-        <a href="/wp-support/services/development.html">Learn more →</a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">🌐</div>
-        <h3>Hosting & Integrations</h3>
-        <p>Hosting setup, CRM/API integrations, payment gateway connections, Mailchimp, telephony, and third-party service integration.</p>
-        <a href="/wp-support/services/hosting-integrations.html">Learn more →</a>
-      </div>
+        <p>Core Web Vitals, caching, database cleanup, CDN setup — we make WordPress fast. 40-60% load time reduction typical.</p>
+        <a href="#" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" style="background: var(--bg-2);">
-  <div class="container">
-    <h2 class="section-title">How Our Support Works</h2>
-    <p class="section-sub">Simple, transparent, and fast — from request to resolution</p>
+  <section class="pricing" id="pricing">
+    <div class="section-header reveal">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>No hidden fees. No long-term contracts. Cancel anytime. All plans include 24/7 support.</p>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">$249<span class="price-period">/month</span></div>
+        <ul class="price-features">
+          <li>5 Support Tickets/month</li>
+          <li>24/7 Emergency Access</li>
+          <li>Theme & Plugin Fixes</li>
+          <li>Security Monitoring</li>
+          <li>Monthly Health Report</li>
+        </ul>
+        <a href="#contact" class="btn btn-block btn-primary">Get Started</a>
+      </article>
+      <article class="price-card popular reveal">
+        <div class="price-tier">Professional</div>
+        <div class="price-amount">$599<span class="price-period">/month</span></div>
+        <ul class="price-features">
+          <li>Unlimited Support Tickets</li>
+          <li>Priority 12-min Response</li>
+          <li>WooCommerce Support</li>
+          <li>Migration Assistance</li>
+          <li>Performance Optimization</li>
+          <li>Weekly Health Reports</li>
+        </ul>
+        <a href="#contact" class="btn btn-block btn-primary">Get Started</a>
+      </article>
+      <article class="price-card reveal">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">$1,499<span class="price-period">/month</span></div>
+        <ul class="price-features">
+          <li>Everything in Professional</li>
+          <li>Dedicated Account Manager</li>
+          <li>Custom SLA & Uptime Guarantee</li>
+          <li>Multi-site Management</li>
+          <li>Custom Development Hours</li>
+          <li>Compliance & Audit Support</li>
+        </ul>
+        <a href="#contact" class="btn btn-block btn-secondary">Contact Sales</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="process" id="process">
+    <div class="section-header reveal">
+      <h2>How It Works</h2>
+      <p>From ticket to resolution — seamless, transparent, fast.</p>
+    </div>
     <div class="process-steps">
-      <div class="process-step">
-        <div class="process-num">1</div>
-        <h4>Submit Request</h4>
-        <p>Fill out our intake form or chat live. Describe your issue in your own words.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-num">2</div>
-        <h4>Free Diagnosis</h4>
-        <p>Our experts assess the issue and provide a clear fix plan with upfront pricing.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-num">3</div>
-        <h4>Fast Resolution</h4>
-        <p>We fix the issue — most tasks completed within hours, not days.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-num">4</div>
-        <h4>Verify & Report</h4>
-        <p>You receive a detailed report of what was done. 30-day money-back guarantee.</p>
-      </div>
+      <article class="step reveal">
+        <div class="step-number">1</div>
+        <h3>Submit Your Issue</h3>
+        <p>Fill our quick form or email us. Include screenshots, error logs, and what you've tried.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-number">2</div>
+        <h3>Expert Diagnosis</h3>
+        <p>Our senior developers triage within 12 minutes. You get a clear action plan and timeline.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-number">3</div>
+        <h3>Fix & Verify</h3>
+        <p>We fix the root cause, not symptoms. You test the fix. We don't close until you're satisfied.</p>
+      </article>
+      <article class="step reveal">
+        <div class="step-number">4</div>
+        <h3>Document & Prevent</h3>
+        <p>Every fix documented. We harden your site so the issue never returns.</p>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <h2 class="section-title">Why Choose WP Support Pro?</h2>
-    <p class="section-sub">Trusted by 11,000+ businesses worldwide for WordPress expertise</p>
-    <div class="why-grid">
-      <div class="why-item"><h4>24/7 Availability</h4><p>Round-the-clock assistance via chat, phone, and email. We never sleep so your website never goes down.</p></div>
-      <div class="why-item"><h4>Expert Team</h4><p>56 dedicated WordPress professionals — developers, designers, security specialists, and performance engineers.</p></div>
-      <div class="why-item"><h4>No Hidden Fees</h4><p>Transparent pricing with no surprises. Pay only for what you need, from a 30-minute fix to a lifetime plan.</p></div>
-      <div class="why-item"><h4>Unlimited Tasks</h4><p>On subscription plans, submit unlimited tasks. We handle everything from small tweaks to major overhauls.</p></div>
-      <div class="why-item"><h4>30-Day Guarantee</h4><p>If you're not satisfied, we refund your payment. We stand behind every fix with confidence.</p></div>
-      <div class="why-item"><h4>Flexible Plans</h4><p>From pay-as-you-go at $29/30-min to lifetime support at $1,399. Upgrade, downgrade, or cancel anytime.</p></div>
+  <section class="testimonials" id="testimonials">
+    <div class="section-header reveal">
+      <h2>Trusted by 11,251+ Customers</h2>
+      <p>Real reviews from real developers, agencies, and business owners.</p>
     </div>
-  </div>
-</section>
-
-<section class="section" style="background: var(--bg-2);">
-  <div class="container">
-    <h2 class="section-title">What Our Clients Say</h2>
-    <p class="section-sub">Real reviews from real WordPress website owners</p>
     <div class="testimonial-grid">
-      <div class="testimonial">
-        <div class="quote">They fixed my website overnight. It was a complicated integration problem between WordPress, Weebly and Square, and when I woke up, they already had it working.</div>
-        <div class="author">Jack Armstrong</div><div class="author-loc">United States</div>
-      </div>
-      <div class="testimonial">
-        <div class="quote">Working with WP Support Pro was excellent. I had an issue with my website — codes not working — and they fixed it fast with no issues. Very friendly and helpful team!</div>
-        <div class="author">Chandler Young</div><div class="author-loc">United States</div>
-      </div>
-      <div class="testimonial">
-        <div class="quote">Excellent WordPress support providers. They not only assisted with my concerns but pointed me in the right direction. Customer service means everything, and they deliver.</div>
-        <div class="author">Christina Foster</div><div class="author-loc">United States</div>
-      </div>
-      <div class="testimonial">
-        <div class="quote">I've used this service a few times and have been more than impressed with the response time and quality. Everything was handled on the spot without any hiccups.</div>
-        <div class="author">Debra Tendrich</div><div class="author-loc">United States</div>
-      </div>
-      <div class="testimonial">
-        <div class="quote">Great experience. Their professionalism and expertise helped me get back on track with my website. Highly recommend for any WordPress issue.</div>
-        <div class="author">Jonathan Lederman</div><div class="author-loc">United States</div>
-      </div>
-      <div class="testimonial">
-        <div class="quote">Fast, reliable, and affordable. They migrated my entire WooCommerce store in under an hour with zero data loss. Couldn't be happier.</div>
-        <div class="author">Sarah Mitchell</div><div class="author-loc">United Kingdom</div>
-      </div>
+      <article class="testimonial reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Our WooCommerce site went down during Black Friday. WP Support Pro had it back in 47 minutes. Saved us $40K in revenue."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SM</div>
+          <div><div class="testimonial-name">Sarah Mitchell</div><div class="testimonial-role">E-commerce Director, TechStart Inc</div></div>
+        </div>
+      </article>
+      <article class="testimonial reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Migrated our 50-site multisite network from a dead host in 90 minutes. Zero downtime, zero data loss. These folks are pros."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JC</div>
+          <div><div class="testimonial-name">James Chen</div><div class="testimonial-role">CTO, Agency Collective</div></div>
+        </div>
+      </article>
+      <article class="testimonial reveal">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Best investment we made. Their 24/7 team handles our plugin conflicts so our devs can focus on features. Worth every penny."</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AR</div>
+          <div><div class="testimonial-name">Aisha Rahman</div><div class="testimonial-role">VP Engineering, GrowthLab</div></div>
+        </div>
+      </article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section">
-  <div class="container">
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <p class="section-sub">Answers to common WordPress support questions</p>
-    <div style="max-width:720px;margin:0 auto;">
-      <div class="faq-item">
-        <div class="faq-q">How much does WordPress support cost? <span class="arrow">▼</span></div>
-        <div class="faq-a">Our WordPress support starts at $29 per 30 minutes or $49 per hour for pay-as-you-go. For ongoing support, subscription plans range from $195 (Basic, 6 months) to $2,849 (Platinum, 5 years). We also offer a Lifetime Support plan at $1,399 one-time payment.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do you offer 24/7 WordPress support? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes. Our team is available 24 hours a day, 7 days a week, worldwide. You can reach us via live chat, phone, or email ticket at any time — holidays included.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can you fix my hacked WordPress website? <span class="arrow">▼</span></div>
-        <div class="faq-a">Absolutely. Our security specialists can remove malware, clean infected files, patch vulnerabilities, and harden your site against future attacks — typically within hours of your request.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do you offer a money-back guarantee? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes, we offer a 30-day money-back guarantee on all plans. If you're not satisfied with our service, we'll refund your payment — no questions asked.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can you migrate my website to WordPress? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes, we handle migrations from any platform to WordPress (and vice-versa) with flawless backup and restoration. Most migrations are completed in under 2 hours with zero downtime.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Do you support WooCommerce stores? <span class="arrow">▼</span></div>
-        <div class="faq-a">Yes. We provide full WooCommerce support including plugin installation, payment gateway configuration, theme customization, product uploads, store optimization, and functionality fixes.</div>
-      </div>
+  <section class="cta-section" id="contact">
+    <div class="cta-card reveal">
+      <h2>Ready to Fix Your WordPress?</h2>
+      <p>Submit your issue now. Our team starts diagnosing within 12 minutes — 24/7, worldwide.</p>
+      <a href="https://aakashyadav296.github.io/wp-support-services/" target="_blank" class="btn btn-block">Get Help Now</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<div class="cta-banner container">
-  <h2>Need WordPress Help Right Now?</h2>
-  <p>Get a free diagnosis from our expert team. Most issues fixed within hours.</p>
-  <a href="/wp-support/contact.html" class="btn">Start Your Free Diagnosis →</a>
-</div>
-
-<footer class="footer">
-  <div class="container">
+  <footer>
     <div class="footer-grid">
-      <div>
-        <div class="footer-brand">WP<span>Support</span>Pro</div>
-        <p>24/7 expert WordPress support services for businesses worldwide. Troubleshooting, migration, WooCommerce, security, maintenance, performance, SEO, development & hosting.</p>
+      <div class="footer-brand">
+        <div style="font-weight:600;font-size:1.2rem;">WP Support Pro</div>
+        <p>24/7 WordPress expert support. We fix what others can't — themes, plugins, WooCommerce, security, migrations.</p>
       </div>
       <div class="footer-col">
-        <h5>Services</h5>
-        <a href="/wp-support/services/troubleshooting.html">Troubleshooting</a>
-        <a href="/wp-support/services/migration.html">Migration</a>
-        <a href="/wp-support/services/woocommerce.html">WooCommerce</a>
-        <a href="/wp-support/services/security.html">Security</a>
-        <a href="/wp-support/services/maintenance.html">Maintenance</a>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Security & Malware</a></li>
+          <li><a href="#services">Migration & Hosting</a></li>
+          <li><a href="#services">WooCommerce</a></li>
+          <li><a href="#services">Emergency Support</a></li>
+          <li><a href="#services">Performance</a></li>
+        </ul>
       </div>
       <div class="footer-col">
-        <h5>More</h5>
-        <a href="/wp-support/services/performance.html">Performance</a>
-        <a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a>
-        <a href="/wp-support/services/development.html">Development</a>
-        <a href="/wp-support/services/hosting-integrations.html">Hosting</a>
-        <a href="/wp-support/pricing.html">Pricing</a>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
       </div>
       <div class="footer-col">
-        <h5>Company</h5>
-        <a href="/wp-support/contact.html">Contact</a>
-        <a href="/wp-support/blog/">Blog</a>
-        <a href="/wp-support/contact.html">Get Help Now</a>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">SLA</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 WP Support Pro. All rights reserved. 30-day money-back guarantee. WordPress® is a trademark of the WordPress Foundation.
+      © 2026 WP Support Pro. All rights reserved. Built with precision.
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script src="/wp-support/js/main.js"></script>
+  <script>
+    document.querySelectorAll('.stat-value[data-count]').forEach(el => {
+      const target = parseInt(el.dataset.count);
+      let current = 0;
+      const increment = target / 60;
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          current = target;
+          clearInterval(timer);
+        }
+        el.textContent = Math.floor(current).toLocaleString();
+      }, 25);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const nav = document.querySelector('nav');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) nav.style.background = 'rgba(255,255,255,0.95)';
+      else nav.style.background = 'rgba(255,255,255,0.72)';
+    });
+  </script>
 </body>
 </html>
