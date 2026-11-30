@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
     q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
   });
 
-  // Contact form handler
+  // Contact form handler — creates a REAL support ticket (offline -> Teams/email).
   const form = document.getElementById('intake-form');
   if (form) {
     form.addEventListener('submit', async (e) => {
@@ -20,20 +20,57 @@ document.addEventListener('DOMContentLoaded', () => {
       const origText = btn.textContent;
       btn.textContent = 'Submitting…';
       btn.disabled = true;
+      const payload = Object.fromEntries(new FormData(form).entries());
+      const pick = (id) => {
+        const s = form.querySelector(id);
+        return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].text.trim() : '';
+      };
+      const ticket = {
+        name: payload.name || '',
+        email: payload.email || '',
+        subject: pick('#service') || 'Support request',
+        description: (payload.description || '') +
+          (pick('#plan') ? '\nPreferred plan: ' + pick('#plan') : '') +
+          (payload.phone ? '\nPhone: ' + payload.phone : ''),
+        priority: 'normal',
+        site_url: payload.website || ''
+      };
       try {
-        const data = new FormData(form);
-        const payload = Object.fromEntries(data.entries());
-        // Store locally (no backend) and open mailto fallback
-        const submissions = JSON.parse(localStorage.getItem('wp_intake_submissions') || '[]');
-        submissions.push({ ...payload, ts: new Date().toISOString() });
-        localStorage.setItem('wp_intake_submissions', JSON.stringify(submissions));
+        const r = await fetch('api/tickets', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(ticket)
+        });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const out = await r.json();
+        if (!out.ticket) throw new Error('no ticket');
+        try {
+          const subs = JSON.parse(localStorage.getItem('wp_intake_submissions') || '[]');
+          subs.push({ ...payload, ticket: out.ticket.id, ts: new Date().toISOString() });
+          localStorage.setItem('wp_intake_submissions', JSON.stringify(subs));
+        } catch (_) {}
         msg.className = 'form-msg success';
-        msg.textContent = '✓ Thank you! Your request has been recorded. Our team will reach out within 30 minutes.';
+        msg.textContent = '✓ Thank you! Your request is ' + out.ticket.id +
+          '. We will email ' + out.ticket.email + ' shortly. Need us right now? Use the Teams button above.';
         form.reset();
-        setTimeout(() => { msg.className = 'form-msg'; }, 6000);
+        setTimeout(() => { msg.className = 'form-msg'; }, 8000);
       } catch (err) {
-        msg.className = 'form-msg error';
-        msg.textContent = 'Something went wrong. Please email support@wpsupportpro.com directly.';
+        const summary = 'Support request: ' + ticket.subject + '\nFrom: ' + ticket.name +
+          ' <' + ticket.email + '>\nSite: ' + (ticket.site_url || '-') + '\n\n' + ticket.description;
+        const teams = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com&message=' +
+          encodeURIComponent(summary.slice(0, 900));
+        const mail = 'mailto:aakashyadav2963@gmail.com?subject=' +
+          encodeURIComponent('Support request: ' + ticket.subject) + '&body=' + encodeURIComponent(summary);
+        try {
+          const subs = JSON.parse(localStorage.getItem('wp_intake_submissions') || '[]');
+          subs.push({ ...payload, ts: new Date().toISOString(), offline: true });
+          localStorage.setItem('wp_intake_submissions', JSON.stringify(subs));
+        } catch (_) {}
+        msg.className = 'form-msg success';
+        msg.textContent = '';
+        msg.appendChild(document.createTextNode('Saved on this device. The desk is offline right now, but nothing was lost. Send it to an engineer: '));
+        const a = document.createElement('a'); a.href = teams; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Chat on Teams';
+        const b = document.createElement('a'); b.href = mail; b.textContent = 'Email us';
+        msg.appendChild(a); msg.appendChild(document.createTextNode(' · ')); msg.appendChild(b);
       } finally {
         btn.textContent = origText;
         btn.disabled = false;
