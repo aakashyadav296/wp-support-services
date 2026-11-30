@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var BASE='/wp-support';
+var BASE=(function(){var s=document.currentScript;if(!s){for(var a=document.getElementsByTagName('script'),i=a.length-1;i>=0;i--){if(/finder\.js/.test(a[i].src)){s=a[i];break;}}}if(!s)return '';var u=s.src.replace(/\/js\/finder\.js.*$/,'');return u||'';})();
 var data=[], filtered=[], active=0, cat='All', modal=null, input=null, list=null, chips=null, open=false;
 var chat='https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}

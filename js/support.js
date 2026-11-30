@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var API = '/wp-support/api';
+  var API = (function(){var s=document.currentScript;if(!s){for(var a=document.getElementsByTagName('script'),i=a.length-1;i>=0;i--){if(/support\.js/.test(a[i].src)){s=a[i];break;}}}var b=s?s.src.replace(/\/js\/support\.js.*$/,''):'';return b+'/api';})();
   var TEAMS_CHAT = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
   var TEAMS_CALL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
   var EMAIL = 'aakashyadav2963@gmail.com';

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Support Ticket Queue — WP Support Pro</title>
-<link rel="stylesheet" href="/wp-support/css/style.css">
+<link rel="stylesheet" href="css/style.css">
 <style>
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg,#fff); color:var(--text,#1d1d1f); }
   .wrap { max-width:1000px; margin:0 auto; padding:40px 24px 80px; }
@@ -29,7 +29,7 @@
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams Chat</a>
       <a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams Call</a>
-      <a class="teams-btn secondary" href="/wp-support/">Back to site</a>
+      <a class="teams-btn secondary" href="">Back to site</a>
     </div>
   </div>
   <div class="notice">Ticket events are also sent to the n8n webhook at <code>/webhook/wp-support-ticket</code>. Change a status below to update the queue live.</div>
@@ -39,18 +39,18 @@
   <div class="queue-head" style="margin-top:40px;"><h2>Live chat conversations</h2><small id="wps-chat-count"></small></div>
   <div id="wps-chat-console">Loading conversations…</div>
 </div>
-<script src="/wp-support/js/support.js"></script>
+<script src="js/support.js"></script>
 <script>
   // Mirror the ticket count into the header without touching the shared renderer.
   setInterval(function () {
-    fetch('/wp-support/api/tickets').then(function (r) { return r.json(); })
+    fetch('api/tickets').then(function (r) { return r.json(); })
       .then(function (d) {
         var n = document.getElementById('wps-queue-count');
         if (n) n.textContent = (d.total || 0) + ' ticket(s)';
       }).catch(function () {});
   }, 30000);
 function renderChats() {
-    fetch('/wp-support/api/chats').then(function (r) { return r.json(); })
+    fetch('api/chats').then(function (r) { return r.json(); })
       .then(function (d) {
         var box = document.getElementById('wps-chat-console');
         var count = document.getElementById('wps-chat-count');
@@ -83,7 +83,7 @@ function renderChats() {
           btn.className = 'teams-btn'; btn.textContent = 'Send'; btn.style.cssText = 'padding:9px 16px;font-size:.85rem;';
           btn.addEventListener('click', function () {
             if (!input.value.trim()) return;
-            fetch('/wp-support/api/chat/reply', {
+            fetch('api/chat/reply', {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ session: s.session, message: input.value.trim() })
             }).then(function () { input.value = ''; renderChats(); });
