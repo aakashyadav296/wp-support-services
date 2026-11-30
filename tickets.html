@@ -22,7 +22,7 @@
   <a href="reference.html" class="hide-sm">Help articles</a>
   <span class="sp"></span>
   <a href="tickets.html" class="navbtn active">Support desk</a>
-  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="navbtn">Connect on Teams</a>
+  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="navbtn">Teams</a>
 </div></nav>
 
 <header class="desk-hero"><div class="wrap">
@@ -44,6 +44,7 @@
   <section class="panel" id="new-ticket">
     <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
     <form id="console-ticket-form" novalidate>
+      <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
       <div class="field-row">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
         <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
@@ -58,8 +59,8 @@
         <button type="submit" class="cta blue" id="submit-ticket">Send my request</button>
         <a class="cta outline" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a>
         <a class="cta outline" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a>
+        <button type="button" class="cta outline" id="open-visitor-chat">Open live chat</button>
       </div>
-      <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
     </form>
   </section>
 
@@ -80,7 +81,7 @@
     <div id="console-chats" class="chat-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching conversations.</div></div>
   </section>
 
-  <p class="footnote">This page is the internal desk. The blue chat button in the corner opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
+  <p class="footnote">This page is the internal desk. The "Open live chat" button (and the blue circle in the corner on a computer) opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
 </main>
 
 <footer class="desk"><div class="wrap">

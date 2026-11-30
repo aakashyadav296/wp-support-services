@@ -33,7 +33,7 @@
   function teamsWith(text) { return TEAMS_CHAT + '&message=' + encodeURIComponent(String(text || '').slice(0, 900)); }
   function toast(msg, kind) {
     var t = $('toast'); if (!t) return;
-    t.textContent = msg; t.className = 'toast show' + (kind === 'err' ? ' err' : '');
+    t.textContent = msg; t.className = 'toast show' + (kind === 'err' ? ' err' : (kind === 'ok' ? ' ok' : ''));
     clearTimeout(t._timer); t._timer = setTimeout(function () { t.className = 'toast'; }, 3600);
   }
   function api(path, opts, ms) {
@@ -266,7 +266,8 @@
           var a = el('a', '', 'Chat on Teams'); a.href = r.teams_chat || TEAMS_CHAT; a.target = '_blank'; a.rel = 'noopener';
           msg.appendChild(a);
           form.reset(); Object.keys(state.drafts).forEach(function (k) { delete state.drafts[k]; });
-          toast('Request sent.'); return loadAll();
+          try { msg.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e) {}
+          toast('Request sent.', 'ok'); return loadAll();
         })
         .catch(function () {
           var id = 'WPS-LOCAL-' + Date.now().toString(36).toUpperCase();
@@ -281,6 +282,7 @@
           var m = el('a', '', 'Email'); m.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(id + ': ' + d.subject) + '&body=' + encodeURIComponent(text);
           msg.appendChild(m);
           try { if (navigator.clipboard) navigator.clipboard.writeText(text); } catch (err) {}
+          try { msg.scrollIntoView({ behavior:'smooth', block:'center' }); } catch (e) {}
           toast('Saved on this device. Send it on Teams.', 'err');
         })
         .finally(function () { btn.disabled = false; });
@@ -298,8 +300,18 @@
     api('/chats').then(function (d) { state.sessions = d.sessions || []; renderChats(); }).catch(function () {});
   }
 
+  function wireChatOpener() {
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('#open-visitor-chat');
+      if (!b) return;
+      var l = document.querySelector('#wps-launch');
+      if (l) { l.click(); return; }
+      setTimeout(function () { var x = document.querySelector('#wps-launch'); if (x) x.click(); }, 500);
+    });
+  }
+
   function init() {
-    wireForm(); wireControls(); loadAll();
+    wireForm(); wireControls(); wireChatOpener(); loadAll();
     // A new visitor message must appear within a few seconds, not on the slow full refresh.
     setInterval(refreshChats, 4000);
     setInterval(function () { if (!document.hidden) loadAll(); }, 12000);
