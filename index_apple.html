@@ -3,552 +3,396 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WP Support Pro — 24/7 WordPress Expert Services</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<title>WP Support Pro — 24/7 WordPress Support &amp; Automation</title>
+<meta name="description" content="We fix every issue of your WordPress website. 24/7 emergency support, WooCommerce, migration, security, speed, development, SEO and Docker-powered automation.">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/">
 <link rel="stylesheet" href="/wp-support/css/support.css">
 <style>
-  :root {
-    --bg: #ffffff;
-    --bg-secondary: #f5f5f7;
-    --fg: #1d1d1f;
-    --fg-secondary: #86868b;
-    --accent: #0071e3;
-    --accent-hover: #0077ed;
-    --border: #d2d2d7;
-    --card: #ffffff;
-    --shadow: rgba(0,0,0,0.04);
-    --shadow-lg: rgba(0,0,0,0.08);
-    --radius: 18px;
-    --radius-sm: 12px;
-    --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    --transition-fast: 0.2s ease-out;
+  /* Apple design system — popular-web-designs/templates/apple.md */
+  :root{
+    --black:#000000; --gray:#f5f5f7; --ink:#1d1d1f; --white:#ffffff;
+    --blue:#0071e3; --link:#0066cc; --link-dark:#2997ff;
+    --muted:rgba(0,0,0,.56); --muted-dark:rgba(255,255,255,.72);
+    --dark-card:#272729; --card:#ffffff; --border:#d2d2d7;
+    --display: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --shadow: rgba(0,0,0,.22) 3px 5px 30px 0px;
   }
-  
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000000;
-      --bg-secondary: #1d1d1f;
-      --fg: #f5f5f7;
-      --fg-secondary: #86868b;
-      --accent: #0a84ff;
-      --accent-hover: #409cff;
-      --border: #424245;
-      --card: #1d1d1f;
-      --shadow: rgba(0,0,0,0.3);
-      --shadow-lg: rgba(0,0,0,0.5);
-    }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--white);color:var(--ink);font-family:var(--display);
+       -webkit-font-smoothing:antialiased;letter-spacing:-.374px;line-height:1.47;}
+  a{color:var(--link);}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+  /* glass nav */
+  nav.ap{position:sticky;top:0;z-index:900;height:48px;background:rgba(0,0,0,.8);
+    backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);}
+  nav.ap .in{max-width:1000px;height:48px;margin:0 auto;padding:0 22px;display:flex;
+    align-items:center;gap:26px;}
+  nav.ap a{color:var(--white);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:-.12px;opacity:.92;}
+  nav.ap a:hover{opacity:1;text-decoration:underline;}
+  nav.ap .brand{font-size:14px;font-weight:600;letter-spacing:-.28px;}
+  nav.ap .sp{flex:1;}
+  nav.ap .navbtn{border:1px solid rgba(255,255,255,.4);border-radius:980px;padding:5px 13px;}
+  /* sections */
+  .sec{padding:110px 0;}
+  .sec.dark{background:var(--black);color:var(--white);}
+  .sec.gray{background:var(--gray);}
+  .sec.white{background:var(--white);}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--blue);margin:0 0 14px;}
+  .dark .eyebrow{color:var(--link-dark);}
+  h1.hero{font-size:56px;line-height:1.07;font-weight:600;letter-spacing:-.28px;margin:0 0 18px;}
+  h2{font-size:40px;line-height:1.10;font-weight:600;letter-spacing:-.28px;margin:0 0 14px;}
+  h3{font-size:28px;line-height:1.14;font-weight:400;letter-spacing:.196px;margin:0 0 10px;}
+  .lead{font-size:21px;line-height:1.19;font-weight:400;letter-spacing:.231px;color:var(--muted);margin:0 0 28px;}
+  .dark .lead{color:var(--muted-dark);}
+  p{font-size:17px;line-height:1.47;}
+  .sub{font-size:14px;line-height:1.43;color:var(--muted);}
+  .dark .sub{color:var(--muted-dark);}
+  /* pill CTAs */
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:980px;padding:10px 20px;font-size:14px;font-weight:400;letter-spacing:-.224px;
+    text-decoration:none;cursor:pointer;font-family:inherit;transition:transform .2s ease,filter .2s ease;}
+  .cta:hover{transform:translateY(-1px);}
+  .cta.blue{background:var(--blue);color:#fff;border:1px solid var(--blue);}
+  .cta.outline{background:transparent;color:var(--link);border:1px solid var(--link);}
+  .cta.outline-w{background:transparent;color:#fff;border:1px solid #fff;}
+  .cta.ghost{background:#fafafc;color:rgba(0,0,0,.8);border:3px solid rgba(0,0,0,.04);}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
+  /* product-grid tiles, no icon toppers */
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:44px;}
+  .tile{background:#fff;border-radius:8px;padding:26px;box-shadow:var(--shadow);}
+  .gray .tile{background:#fff;}
+  .dark .tile{background:var(--dark-card);box-shadow:none;}
+  .tile .num{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:.04em;}
+  .dark .tile .num{color:var(--link-dark);}
+  .tile h4{font-size:21px;line-height:1.19;font-weight:700;letter-spacing:.231px;margin:12px 0 8px;}
+  .tile p{font-size:14px;line-height:1.43;color:var(--muted);margin:0 0 14px;}
+  .dark .tile p{color:var(--muted-dark);}
+  .tile a{font-size:14px;letter-spacing:-.224px;}
+  .dark .tile a{color:var(--link-dark);}
+  /* split feature block */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .list{list-style:none;padding:0;margin:22px 0 0;}
+  .list li{font-size:17px;line-height:1.47;padding:9px 0 9px 26px;position:relative;}
+  .list li::before{content:'';position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:50%;background:var(--blue);}
+  .dark .list li::before{background:var(--link-dark);}
+  .metric{font-size:80px;line-height:1;font-weight:600;letter-spacing:-.28px;color:var(--blue);}
+  .dark .metric{color:var(--link-dark);}
+  /* compare / pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;}
+  .plan{background:#fff;border-radius:12px;padding:26px;border:1px solid var(--border);}
+  .plan.hi{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .plan .price{font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.28px;margin:8px 0 2px;}
+  .plan .per{font-size:14px;color:var(--muted);}
+  .plan.hi .per{color:var(--muted-dark);}
+  .plan ul{list-style:none;padding:0;margin:16px 0 22px;font-size:14px;line-height:1.9;}
+  /* catalog */
+  .catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px;}
+  .catcard{display:block;padding:18px;border-radius:8px;background:var(--gray);text-decoration:none;color:var(--ink);}
+  .catcard b{display:block;font-size:17px;font-weight:600;}
+  .catcard span{font-size:12px;color:var(--muted);}
+  .catcard:hover{background:#e8e8ed;}
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  @media(max-width:834px){
+    h1.hero{font-size:40px;} h2{font-size:32px;}
+    .tiles,.plans,.catgrid{grid-template-columns:repeat(2,1fr);}
+    .split,.contact-grid{grid-template-columns:1fr;gap:24px;}
+    .sec{padding:72px 0;}
   }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  html { scroll-behavior: smooth; }
-  
-  body {
-    font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--fg);
-    line-height: 1.47;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  @media(max-width:480px){
+    .tiles,.plans,.catgrid{grid-template-columns:1fr;}
+    h1.hero{font-size:32px;}
+    nav.ap .hide-sm{display:none;}
   }
-
-  h1, h2, h3, h4 { font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; line-height: 1.2; }
-  h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); letter-spacing: -0.02em; }
-  h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -0.015em; }
-  h3 { font-size: clamp(1.2rem, 2vw, 1.5rem); }
-
-  a { color: var(--accent); text-decoration: none; transition: color var(--transition-fast); }
-  a:hover { color: var(--accent-hover); }
-
-  img { max-width: 100%; height: auto; display: block; }
-
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    background: rgba(255,255,255,0.72);
-    backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid var(--border);
-    transition: background var(--transition), border-color var(--transition);
-  }
-  @media (prefers-color-scheme: dark) {
-    nav { background: rgba(0,0,0,0.72); }
-  }
-  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 52px; }
-  .logo { font-weight: 600; font-size: 1.1rem; color: var(--fg); letter-spacing: -0.01em; }
-  .nav-links { display: flex; gap: 32px; list-style: none; }
-  .nav-links a { font-size: 0.9rem; font-weight: 400; color: var(--fg-secondary); transition: color var(--transition-fast); }
-  .nav-links a:hover { color: var(--fg); }
-  .cta-nav { background: var(--accent); color: white; padding: 8px 20px; border-radius: 200px; font-weight: 500; font-size: 0.85rem; transition: background var(--transition-fast), transform var(--transition-fast); }
-  .cta-nav:hover { background: var(--accent-hover); transform: scale(1.02); color: white; }
-
-  .hero {
-    min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    padding: 120px 24px 80px; position: relative; overflow: hidden;
-  }
-  .hero::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(0,113,227,0.08) 0%, transparent 60%);
-    pointer-events: none;
-  }
-  .hero-content { max-width: 800px; text-align: center; z-index: 1; }
-  .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--bg-secondary); border: 1px solid var(--border);
-    padding: 8px 16px; border-radius: 200px; margin-bottom: 24px;
-    font-size: 0.85rem; color: var(--fg-secondary);
-    animation: fadeUp 0.8s var(--transition) 0.1s both;
-  }
-  .hero h1 { animation: fadeUp 0.8s var(--transition) 0.2s both; }
-  .hero p { font-size: clamp(1.1rem, 1.8vw, 1.4rem); color: var(--fg-secondary); max-width: 600px; margin: 24px auto 0; line-height: 1.5; animation: fadeUp 0.8s var(--transition) 0.3s both; }
-  .hero-ctas { display: flex; gap: 16px; justify-content: center; margin-top: 40px; flex-wrap: wrap; animation: fadeUp 0.8s var(--transition) 0.4s both; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border-radius: 200px; font-weight: 500; font-size: 1rem; transition: all var(--transition-fast); cursor: pointer; border: none; }
-  .btn-primary { background: var(--accent); color: white; }
-  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(0,113,227,0.3); }
-  .btn-secondary { background: var(--bg-secondary); color: var(--fg); border: 1px solid var(--border); }
-  .btn-secondary:hover { background: var(--border); transform: translateY(-2px); }
-
-  .stats { padding: 60px 24px; background: var(--bg-secondary); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
-  .stat { text-align: center; padding: 24px; }
-  .stat-value { font-size: clamp(2.5rem, 4vw, 3.5rem); font-weight: 700; color: var(--fg); letter-spacing: -0.02em; font-family: 'SF Pro Display'; }
-  .stat-label { font-size: 0.9rem; color: var(--fg-secondary); margin-top: 8px; }
-
-  .services { padding: 100px 24px; }
-  .section-header { text-align: center; max-width: 700px; margin: 0 auto 60px; }
-  .section-header h2 { margin-bottom: 16px; }
-  .section-header p { color: var(--fg-secondary); font-size: 1.1rem; }
-
-  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; max-width: 1200px; margin: 0 auto; }
-  .service-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 40px 32px; transition: all var(--transition);
-    position: relative; overflow: hidden;
-  }
-  .service-card::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
-    background: linear-gradient(90deg, var(--accent), #00b0ff); transform: scaleX(0); transform-origin: left;
-    transition: transform var(--transition);
-  }
-  .service-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px var(--shadow-lg); border-color: transparent; }
-  .service-card:hover::before { transform: scaleX(1); }
-  .service-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #00b0ff); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-  .service-icon svg { width: 28px; height: 28px; color: white; }
-  .service-card h3 { font-size: 1.3rem; margin-bottom: 12px; }
-  .service-card p { color: var(--fg-secondary); line-height: 1.6; margin-bottom: 20px; }
-  .service-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; font-size: 0.95rem; }
-  .service-link svg { transition: transform var(--transition-fast); }
-  .service-card:hover .service-link svg { transform: translateX(4px); }
-
-  .pricing { padding: 100px 24px; background: var(--bg-secondary); }
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
-  .price-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px 32px; transition: all var(--transition); position: relative; }
-  .price-card.popular { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
-  .price-card.popular::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--accent); color: white; padding: 4px 16px; border-radius: 200px; font-size: 0.75rem; font-weight: 600; }
-  .price-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px var(--shadow-lg); }
-  .price-tier { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg-secondary); margin-bottom: 8px; }
-  .price-amount { font-size: 3.5rem; font-weight: 700; color: var(--fg); letter-spacing: -0.02em; font-family: 'SF Pro Display'; margin-bottom: 4px; }
-  .price-period { font-size: 1rem; color: var(--fg-secondary); }
-  .price-features { list-style: none; margin: 32px 0; }
-  .price-features li { display: flex; align-items: center; gap: 12px; padding: 10px 0; color: var(--fg); font-size: 0.95rem; }
-  .price-features li::before { content: ''; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--accent); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%230071e3' d='M16.7 4.3l-7.5 7.5-3.5-3.5 1.4-1.4 2.1 2.1 5.6-5.6 1.4 1.4z'/%3E%3C/svg%3E") center/contain no-repeat; flex-shrink: 0; }
-  .btn-block { width: 100%; justify-content: center; }
-
-  .process { padding: 100px 24px; }
-  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; max-width: 1200px; margin: 0 auto; }
-  .step { text-align: center; padding: 0 16px; }
-  .step-number { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #00b0ff); color: white; font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; box-shadow: 0 12px 24px rgba(0,113,227,0.3); }
-  .step h3 { margin-bottom: 12px; }
-  .step p { color: var(--fg-secondary); line-height: 1.6; }
-
-  .testimonials { padding: 100px 24px; background: var(--bg-secondary); }
-  .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
-  .testimonial { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; transition: all var(--transition); }
-  .testimonial:hover { transform: translateY(-4px); box-shadow: 0 16px 32px var(--shadow-lg); border-color: transparent; }
-  .testimonial-stars { color: #f5a623; margin-bottom: 16px; letter-spacing: 2px; }
-  .testimonial p { color: var(--fg); line-height: 1.6; margin-bottom: 20px; }
-  .testimonial-author { display: flex; align-items: center; gap: 12px; }
-  .testimonial-avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), #00b0ff); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 1.1rem; }
-  .testimonial-name { font-weight: 600; color: var(--fg); }
-  .testimonial-role { font-size: 0.85rem; color: var(--fg-secondary); }
-
-  .cta-section { padding: 100px 24px; text-align: center; }
-  .cta-card { max-width: 600px; margin: 0 auto; padding: 60px 40px; background: linear-gradient(135deg, var(--accent), #0056b3); border-radius: var(--radius); color: white; position: relative; overflow: hidden; }
-  .cta-card::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%); }
-  .cta-card h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 16px; }
-  .cta-card p { color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 1.1rem; }
-  .cta-card .btn { background: white; color: var(--accent); }
-  .cta-card .btn:hover { background: rgba(255,255,255,0.9); transform: translateY(-2px); }
-
-  footer { padding: 60px 24px 32px; border-top: 1px solid var(--border); background: var(--bg-secondary); }
-  .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 40px; max-width: 1200px; margin: 0 auto 40px; }
-  .footer-brand p { color: var(--fg-secondary); margin-top: 16px; max-width: 280px; font-size: 0.9rem; line-height: 1.6; }
-  .footer-col h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; color: var(--fg); }
-  .footer-col ul { list-style: none; }
-  .footer-col li { margin-bottom: 10px; }
-  .footer-col a { color: var(--fg-secondary); font-size: 0.9rem; transition: color var(--transition-fast); }
-  .footer-col a:hover { color: var(--accent); }
-  .footer-bottom { text-align: center; padding-top: 32px; border-top: 1px solid var(--border); color: var(--fg-secondary); font-size: 0.85rem; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-  @keyframes slideInRight {
-    from { opacity: 0; transform: translateX(20px); }
-    to { opacity: 1; transform: translateX(0); }
-  }
-
-  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s var(--transition), transform 0.6s var(--transition); }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
-  }
-  .float { animation: float 6s ease-in-out infinite; }
-
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(0,113,227,0.4); }
-    50% { box-shadow: 0 0 0 12px rgba(0,113,227,0); }
-  }
-  .pulse { animation: pulse 2.5s infinite; }
-
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .hero { padding: 100px 20px 60px; }
-    .hero-ctas { flex-direction: column; align-items: center; }
-    .btn { width: 100%; justify-content: center; }
-    .services-grid, .pricing-grid, .testimonial-grid { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; text-align: center; }
-    .footer-brand p { max-width: none; }
-  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}html{scroll-behavior:auto;}}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  .progress{position:fixed;top:0;left:0;height:2px;background:var(--blue);width:0;z-index:1000;}
 </style>
 </head>
 <body>
-  <nav>
-    <div class="container nav-inner">
-      <a href="/wp-support/" class="logo">WP Support Pro</a>
-      <ul class="nav-links">
-        <li><a href="#services">Services</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#process">How It Works</a></li>
-        <li><a href="#testimonials">Reviews</a></li>
-      </ul>
-      <a href="#contact" class="btn cta-nav">Get Help Now</a>
-    </div>
-  </nav>
+<div class="progress" id="progress"></div>
+<nav class="ap"><div class="in">
+  <a href="/wp-support/" class="brand">WP Support Pro</a>
+  <a href="#services" class="hide-sm">Services</a>
+  <a href="/wp-support/services.html" class="hide-sm">All 78</a>
+  <a href="#plans" class="hide-sm">Plans</a>
+  <a href="#stack" class="hide-sm">Stack</a>
+  <span class="sp"></span>
+  <button type="button" class="cta outline-w wps-open-finder navbtn" id="findBtn" style="font-size:12px;padding:4px 12px;">Find a service</button>
+  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="navbtn">Connect on Teams</a>
+</div></nav>
 
-  <section class="hero" id="hero">
-    <div class="hero-content">
-      <div class="hero-badge float">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1c-3.86 0-7 3.14-7 7s3.14 7 7 7 7-3.14 7-7-3.14-7-7-7zm0 2c2.76 0 5 2.24 5 5s-2.24 5-5 5-5-2.24-5-5 2.24-5 5-5zm0 2c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-        <span>24/7 WordPress Emergency Support — Average Response: 12 Minutes</span>
-      </div>
-      <h1>WordPress Support That <span style="color:var(--accent);">Never Sleeps</span></h1>
-      <p>Expert developers fixing themes, plugins, migrations, WooCommerce, and security issues — 24/7, worldwide. 112,000+ issues resolved.</p>
-      <div class="hero-ctas">
-        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn btn-primary pulse">Schedule a Meeting — Teams</a>
-        <a href="#contact" class="btn btn-secondary">Submit a Ticket</a>
-      </div>
-      <div class="teams-actions">
-        <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Call on Microsoft Teams</a>
-        <button type="button" class="teams-btn secondary wps-open-chat">Open Live Chat</button>
-      </div>
+<!-- HERO : black, product-as-hero, single message -->
+<header class="sec dark" style="padding:130px 0 120px;">
+  <div class="wrap" style="text-align:center;">
+    <p class="eyebrow">24/7 Worldwide · 56 Team Members · 12-minute average response</p>
+    <h1 class="hero">We fix every issue<br>of your WordPress website.</h1>
+    <p class="lead" style="max-width:660px;margin:0 auto 34px;">Themes. Plugins. Errors. Migrations. WooCommerce. Security. Speed. Real developers on standby — not chatbots.</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="cta blue">Schedule a Meeting — Teams</a>
+      <button type="button" class="cta outline-w wps-open-chat">Start Live Chat</button>
+      <a href="/wp-support/services.html" class="cta outline-w">Explore all 78 services ›</a>
     </div>
-  </section>
+    <p class="sub" style="margin-top:26px;">From $49/hour · 30-day money-back guarantee · Self-hosted WordPress only</p>
+  </div>
+</header>
 
-  <section class="stats" aria-label="Statistics">
-    <div class="stats-grid">
-      <div class="stat reveal"><div class="stat-value" data-count="112007">0</div><div class="stat-label">Issues Resolved</div></div>
-      <div class="stat reveal"><div class="stat-value" data-count="56">0</div><div class="stat-label">Team Members</div></div>
-      <div class="stat reveal"><div class="stat-value" data-count="7201">0</div><div class="stat-label">Jobs This Month</div></div>
-      <div class="stat reveal"><div class="stat-value" data-count="11251">0</div><div class="stat-label">Active Customers</div></div>
-    </div>
-  </section>
+<!-- 9 SERVICE AREAS : light gray, real reference copy -->
+<section class="sec gray" id="services"><div class="wrap">
+  <p class="eyebrow">What we support</p>
+  <h2>Expert help for every WordPress problem.</h2>
+  <p class="lead">If you are facing any problem with your WordPress or WooCommerce website/blog, no sweat. Our developers, designers and specialists assist in no time.</p>
+  <div class="tiles" id="tiles"></div>
+</div></section>
 
-  <section class="services" id="services">
-    <div class="section-header reveal">
-      <h2>Expert WordPress Services</h2>
-      <p>From emergency fixes to full migrations — our specialists handle every WordPress challenge.</p>
-    </div>
-    <div class="services-grid">
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg></div>
-        <h3>Security & Malware Removal</h3>
-        <p>Hacked sites cleaned in under 2 hours. We remove backdoors, patch vulnerabilities, and harden your WordPress against future attacks.</p>
-        <a href="/wp-support/services/security.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 1 8v12a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 23 16z"/><polyline points="2.2 7 8.6 12 2.2 17"/><line x1="23" y1="7" x2="23" y2="17"/></svg></div>
-        <h3>Migration & Hosting</h3>
-        <p>Seamless migrations from any platform to WordPress in under 2 hours. Zero downtime, flawless backup restoration, DNS handled.</p>
-        <a href="/wp-support/services/migration.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></div>
-        <h3>WooCommerce & E-commerce</h3>
-        <p>Payment gateway setup, checkout optimization, plugin conflicts, subscription management — we make your store sell.</p>
-        <a href="/wp-support/services/woocommerce.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3>24/7 Emergency Support</h3>
-        <p>Real developers on standby — not chatbots. Average response: 12 minutes. We fix critical issues while you sleep.</p>
-        <a href="/wp-support/services/catalog/wordpress-emergency-support.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="22" x2="12" y2="16"/><line x1="9" y1="19" x2="15" y2="19"/></svg></div>
-        <h3>Theme & Plugin Issues</h3>
-        <p>White screens, PHP errors, plugin conflicts, update failures — we debug and fix at the code level, not just disable plugins.</p>
-        <a href="/wp-support/services/troubleshooting.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg></div>
-        <h3>Performance Optimization</h3>
-        <p>Core Web Vitals, caching, database cleanup, CDN setup — we make WordPress fast. 40-60% load time reduction typical.</p>
-        <a href="/wp-support/services/performance.html" class="service-link">Learn more <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-      <article class="service-card reveal">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></div>
-        <h3>Docker-Powered Automation</h3>
-        <p>n8n workflows, WhatsApp API, LibreChat and Chroma RAG — self-hosted automation with zero paid APIs.</p>
-        <a href="/wp-support/services.html#docker" class="service-link">Explore the stack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></a>
-      </article>
-    </div>
-  </section>
+<!-- SPEED : black split -->
+<section class="sec dark"><div class="wrap split">
+  <div class="reveal">
+    <p class="eyebrow">Speed &amp; performance</p>
+    <h2>A 1-second delay can cost you 7% in conversions.</h2>
+    <p class="lead">WordPress, like every internet resource, is prone to slowdowns. When issues arise the results can be devastating.</p>
+    <ul class="list">
+      <li>Correct browsing cache setup</li>
+      <li>Image optimisation</li>
+      <li>Core WordPress upgrades</li>
+      <li>Removing wasteful, unnecessary plugins</li>
+      <li>Removing unnecessary eye-candy</li>
+    </ul>
+    <p style="margin-top:26px;"><a href="/wp-support/services/performance.html" class="cta outline-w">Speed optimisation ›</a></p>
+  </div>
+  <div class="reveal" style="text-align:center;">
+    <div class="metric">40–60<span style="font-size:32px;">%</span></div>
+    <p class="lead" style="margin-top:12px;">Typical load-time reduction after caching, cleanup and CDN setup.</p>
+    <p class="sub">Core Web Vitals · database cleanup · performance reports</p>
+  </div>
+</div></section>
 
-  <section class="pricing" id="pricing">
-    <div class="section-header reveal">
-      <h2>Simple, Transparent Pricing</h2>
-      <p>No hidden fees. No long-term contracts. Cancel anytime. All plans include 24/7 support.</p>
-    </div>
-    <div class="pricing-grid">
-      <article class="price-card reveal">
-        <div class="price-tier">Starter</div>
-        <div class="price-amount">$249<span class="price-period">/month</span></div>
-        <ul class="price-features">
-          <li>5 Support Tickets/month</li>
-          <li>24/7 Emergency Access</li>
-          <li>Theme & Plugin Fixes</li>
-          <li>Security Monitoring</li>
-          <li>Monthly Health Report</li>
-        </ul>
-        <a href="#contact" class="btn btn-block btn-primary">Get Started</a>
-      </article>
-      <article class="price-card popular reveal">
-        <div class="price-tier">Professional</div>
-        <div class="price-amount">$599<span class="price-period">/month</span></div>
-        <ul class="price-features">
-          <li>Unlimited Support Tickets</li>
-          <li>Priority 12-min Response</li>
-          <li>WooCommerce Support</li>
-          <li>Migration Assistance</li>
-          <li>Performance Optimization</li>
-          <li>Weekly Health Reports</li>
-        </ul>
-        <a href="#contact" class="btn btn-block btn-primary">Get Started</a>
-      </article>
-      <article class="price-card reveal">
-        <div class="price-tier">Enterprise</div>
-        <div class="price-amount">$1,499<span class="price-period">/month</span></div>
-        <ul class="price-features">
-          <li>Everything in Professional</li>
-          <li>Dedicated Account Manager</li>
-          <li>Custom SLA & Uptime Guarantee</li>
-          <li>Multi-site Management</li>
-          <li>Custom Development Hours</li>
-          <li>Compliance & Audit Support</li>
-        </ul>
-        <a href="#contact" class="btn btn-block btn-secondary">Contact Sales</a>
-      </article>
-    </div>
-  </section>
+<!-- SECURITY : white split -->
+<section class="sec white"><div class="wrap split">
+  <div class="reveal">
+    <p class="eyebrow">Malware &amp; hacking support</p>
+    <h2>Site got hacked? We don't waste a second.</h2>
+    <p class="lead">Once at it, we prevent things from going more serious and resolve WordPress security issues in time.</p>
+    <ul class="list">
+      <li>Outdated WordPress core is more exposed to attack</li>
+      <li>Plugins, themes and add-ons leave a site open</li>
+      <li>Back-door attacks via poorly coded themes or old installs</li>
+      <li>Full cleanup, patching, hardening and monitoring</li>
+    </ul>
+    <p style="margin-top:26px;"><a href="/wp-support/services/security.html" class="cta outline">Security &amp; malware removal ›</a></p>
+  </div>
+  <div class="reveal tile" style="background:var(--gray);box-shadow:var(--shadow);">
+    <p class="eyebrow" style="color:var(--blue);">SSL Certificate · $99/year</p>
+    <h3>Enthuse trust &amp; authenticity.</h3>
+    <p class="sub">Browsers flag websites that aren't secured. Users quit pages that lack a padlock. Add layered security and gate-lock vital information from hackers.</p>
+    <ul class="list" style="font-size:14px;">
+      <li>Compatible with all major browsers</li>
+      <li>Displays a Security Seal on your site</li>
+      <li>30-day money-back guarantee</li>
+    </ul>
+    <a href="/wp-support/services/catalog/ssl-certificate-installation-renewal.html" class="cta outline" style="margin-top:18px;">SSL details ›</a>
+  </div>
+</div></section>
 
-  <section class="process" id="process">
-    <div class="section-header reveal">
-      <h2>How It Works</h2>
-      <p>From ticket to resolution — seamless, transparent, fast.</p>
-    </div>
-    <div class="process-steps">
-      <article class="step reveal">
-        <div class="step-number">1</div>
-        <h3>Submit Your Issue</h3>
-        <p>Fill our quick form or email us. Include screenshots, error logs, and what you've tried.</p>
-      </article>
-      <article class="step reveal">
-        <div class="step-number">2</div>
-        <h3>Expert Diagnosis</h3>
-        <p>Our senior developers triage within 12 minutes. You get a clear action plan and timeline.</p>
-      </article>
-      <article class="step reveal">
-        <div class="step-number">3</div>
-        <h3>Fix & Verify</h3>
-        <p>We fix the root cause, not symptoms. You test the fix. We don't close until you're satisfied.</p>
-      </article>
-      <article class="step reveal">
-        <div class="step-number">4</div>
-        <h3>Document & Prevent</h3>
-        <p>Every fix documented. We harden your site so the issue never returns.</p>
-      </article>
-    </div>
-  </section>
+<!-- WOOCOMMERCE : gray -->
+<section class="sec gray"><div class="wrap">
+  <p class="eyebrow">Support for WooCommerce</p>
+  <h2>Launch and manage a store, stress-free.</h2>
+  <p class="lead" style="max-width:720px;">WooCommerce is a flexible and reliable way to transform your WordPress website into a full-featured online store — digital products, subscriptions and everything in between.</p>
+  <div class="tiles" id="wooTiles"></div>
+</div></section>
 
-  <section class="testimonials" id="testimonials">
-    <div class="section-header reveal">
-      <h2>Trusted by 11,251+ Customers</h2>
-      <p>Real reviews from real developers, agencies, and business owners.</p>
+<!-- DEVELOPMENT + SEO : black -->
+<section class="sec dark"><div class="wrap split">
+  <div class="reveal">
+    <p class="eyebrow">Website development</p>
+    <h2>Build it right, from $249.</h2>
+    <p class="lead">Are you planning to build a new website or restructure an existing one? Custom-fit designs, relentless support.</p>
+    <ul class="list">
+      <li>50 themes to choose from (Starter plan)</li>
+      <li>Free domain for the 1st year</li>
+      <li>Free hosting for the 1st year</li>
+    </ul>
+    <p style="margin-top:26px;"><a href="/wp-support/services/development.html" class="cta outline-w">Development plans ›</a></p>
+  </div>
+  <div class="reveal">
+    <p class="eyebrow">SEO packages</p>
+    <h2>Traffic that actually converts.</h2>
+    <p class="lead">Working on websites and adding top-notch content is excellent — but are you receiving the expected traffic?</p>
+    <ul class="list">
+      <li>Canonical URL optimisation</li>
+      <li>Mobile responsive analysis</li>
+      <li>Keyword research &amp; mapping</li>
+    </ul>
+    <p style="margin-top:26px;"><a href="/wp-support/services/seo-evaluation.html" class="cta outline-w">SEO evaluation ›</a></p>
+  </div>
+</div></section>
+
+<!-- PLANS : compare surface -->
+<section class="sec white" id="plans"><div class="wrap">
+  <p class="eyebrow">Simple pricing</p>
+  <h2>Pick the way you want help.</h2>
+  <p class="lead">Round-the-clock WordPress support at nominal rates. No hidden fees, no long-term contracts.</p>
+  <div class="plans">
+    <div class="plan">
+      <b>Hourly Support</b>
+      <div class="price">$49<span style="font-size:18px;">/hr</span></div>
+      <div class="per">One-time fix, pay as you go</div>
+      <ul><li>Minor to major issue debugging</li><li>Expert back-end professionals</li><li>30-day money-back guarantee</li></ul>
+      <a href="/wp-support/pricing.html" class="cta outline">See pricing</a>
     </div>
-    <div class="testimonial-grid">
-      <article class="testimonial reveal">
-        <div class="testimonial-stars">★★★★★</div>
-        <p>"Our WooCommerce site went down during Black Friday. WP Support Pro had it back in 47 minutes. Saved us $40K in revenue."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">SM</div>
-          <div><div class="testimonial-name">Sarah Mitchell</div><div class="testimonial-role">E-commerce Director, TechStart Inc</div></div>
-        </div>
-      </article>
-      <article class="testimonial reveal">
-        <div class="testimonial-stars">★★★★★</div>
-        <p>"Migrated our 50-site multisite network from a dead host in 90 minutes. Zero downtime, zero data loss. These folks are pros."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">JC</div>
-          <div><div class="testimonial-name">James Chen</div><div class="testimonial-role">CTO, Agency Collective</div></div>
-        </div>
-      </article>
-      <article class="testimonial reveal">
-        <div class="testimonial-stars">★★★★★</div>
-        <p>"Best investment we made. Their 24/7 team handles our plugin conflicts so our devs can focus on features. Worth every penny."</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">AR</div>
-          <div><div class="testimonial-name">Aisha Rahman</div><div class="testimonial-role">VP Engineering, GrowthLab</div></div>
-        </div>
-      </article>
+    <div class="plan hi">
+      <b>All-in-One Package</b>
+      <div class="price">$99<span style="font-size:18px;">/yr</span></div>
+      <div class="per">One-stop-shop for your web hosting</div>
+      <ul><li>More than 400 themes</li><li>Fully owned cPanel access</li><li>A domain name of your choice</li></ul>
+      <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="cta blue">Talk to us on Teams</a>
     </div>
-  </section>
-
-  <section class="cta-section" id="contact">
-    <div class="cta-card reveal">
-      <h2>Ready to Fix Your WordPress?</h2>
-      <p>Submit a ticket, start a live chat, or talk to us right now on Microsoft Teams — 24/7, worldwide.</p>
-      <div class="teams-actions">
-        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn">Schedule a Meeting — Teams</a>
-        <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Call on Teams</a>
-      </div>
-      <p style="margin-top:14px;font-size:.9rem;">Prefer email? <a href="mailto:aakashyadav2963@gmail.com" style="color:var(--accent);">aakashyadav2963@gmail.com</a></p>
+    <div class="plan">
+      <b>PLATINUM Lifetime Hosting</b>
+      <div class="price">Pay once</div>
+      <div class="per">Host forever — no renewals</div>
+      <ul><li>Lifetime hosting &amp; support</li><li>Managed or dedicated options</li><li>Scale and upgrade anytime</li></ul>
+      <a href="/wp-support/services/hosting-integrations.html" class="cta outline">Hosting details</a>
     </div>
-    <div class="cta-card reveal" style="margin-top:24px;">
-      <h2 style="font-size:1.6rem;">Open a Support Ticket</h2>
-      <p>You will get a ticket ID instantly. Our team replies by email and follows up on Teams.</p>
-      <form id="wps-ticket-form" class="ticket-grid">
-        <div><label for="wps-name">Your name</label><input id="wps-name" name="name" placeholder="Jane Doe" required></div>
-        <div><label for="wps-email">Email address</label><input id="wps-email" name="email" type="email" placeholder="you@company.com" required></div>
-        <div><label for="wps-subject">Subject</label><input id="wps-subject" name="subject" placeholder="White screen after plugin update" required></div>
-        <div><label for="wps-priority">Priority</label><select id="wps-priority" name="priority">
-          <option value="normal">Normal</option><option value="high">High</option>
-          <option value="urgent">Urgent — site down</option><option value="low">Low</option>
-        </select></div>
-        <div class="full"><label for="wps-url">Your site URL (optional)</label><input id="wps-url" name="site_url" placeholder="https://yoursite.com"></div>
-        <div class="full"><label for="wps-desc">What is happening?</label><textarea id="wps-desc" name="description" placeholder="Describe the issue and when it started..." required></textarea></div>
-        <button type="submit" class="ticket-submit">Submit Ticket</button>
-        <div id="wps-ticket-result" aria-live="polite"></div>
-      </form>
-      <p style="margin-top:14px;font-size:.85rem;"><a href="/wp-support/tickets.html" style="color:var(--accent);">View ticket queue →</a></p>
+  </div>
+  <p class="sub" style="margin-top:22px;">Also available: One Time Fix · Monthly WP Support Plans · Starter / Business / Deluxe website builds · WordPress SEO packages.</p>
+</div></section>
+
+<!-- 78 SERVICES CATALOG : gray -->
+<section class="sec gray" id="catalog"><div class="wrap">
+  <p class="eyebrow">Every service, one place</p>
+  <h2>78 services. All connected.</h2>
+  <p class="lead">WordPress, WooCommerce, security, migration, development, SEO, marketing/CRM, n8n, WhatsApp, AI/RAG and Docker infrastructure — each with its own page and a direct Teams link.</p>
+  <div class="catgrid" id="catgrid"></div>
+  <p style="margin-top:30px;"><a href="/wp-support/services.html" class="cta blue">Browse the full 78-service catalog ›</a></p>
+</div></section>
+
+<!-- DOCKER STACK : black -->
+<section class="sec dark" id="stack"><div class="wrap">
+  <p class="eyebrow">How we deliver</p>
+  <h2>Powered by our own Docker stack.</h2>
+  <p class="lead" style="max-width:720px;">Self-hosted, zero paid APIs. Live chat, ticketing, workflow automation, WhatsApp, AI assistants and search all run on containers we control.</p>
+  <div class="tiles" id="stackTiles"></div>
+  <p class="sub" style="margin-top:28px;">Zero-token architecture: recurring work runs as <code style="color:var(--link-dark)">no_agent</code> script jobs such as <code style="color:var(--link-dark)">wp-support-service-daily → wp_support_service_daily.json</code> (14 nodes: search → qualify → draft → save → send → SEO pack). The Hermes visual workflow builder is a separate, token-heavy LLM mode and is deliberately not used for these pipelines.</p>
+</div></section>
+
+<!-- CONTACT : white -->
+<section class="sec white" id="contact"><div class="wrap contact-grid">
+  <div>
+    <p class="eyebrow">Talk to us now</p>
+    <h2>Get a free diagnosis.</h2>
+    <p class="lead">Chat or call on Microsoft Teams, start a live chat, or open a support ticket. We respond to all inquiries within 30 minutes, 24/7. For critical issues (site down, hacked), we prioritise immediately.</p>
+    <div class="cta-row" style="margin-top:26px;">
+      <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="cta blue">Schedule a Meeting — Teams</a>
+      <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="cta outline">Call on Teams</a>
+      <button type="button" class="cta outline wps-open-chat">Live Chat</button>
     </div>
-  </section>
+    <p class="sub" style="margin-top:20px;">Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a> · <a href="/wp-support/tickets.html">Ticket console</a> · <a href="/wp-support/contact.html">Contact page</a></p>
+    <p class="sub">We fix issues in self-hosted WordPress websites only.</p>
+  </div>
+  <div class="tile" style="box-shadow:var(--shadow);">
+    <h3 style="font-size:21px;font-weight:600;">Open a Support Ticket</h3>
+    <p class="sub" style="margin-bottom:16px;">You get a ticket ID instantly. We reply by email and follow up on Teams.</p>
+    <form id="wps-ticket-form" class="ticket-grid" style="grid-template-columns:1fr;">
+      <div><label for="wps-name" style="font-size:.85rem;font-weight:600;">Your name</label><input id="wps-name" name="name" placeholder="Jane Doe" required></div>
+      <div><label for="wps-email" style="font-size:.85rem;font-weight:600;">Email</label><input id="wps-email" name="email" type="email" placeholder="you@company.com" required></div>
+      <div><label for="wps-subject" style="font-size:.85rem;font-weight:600;">Subject</label><input id="wps-subject" name="subject" placeholder="White screen after plugin update" required></div>
+      <div><label for="wps-priority" style="font-size:.85rem;font-weight:600;">Priority</label><select id="wps-priority" name="priority"><option value="normal">Normal</option><option value="high">High</option><option value="urgent">Urgent — site down</option><option value="low">Low</option></select></div>
+      <div><label for="wps-desc" style="font-size:.85rem;font-weight:600;">What is happening?</label><textarea id="wps-desc" name="description" placeholder="Describe the issue and when it started..." required></textarea></div>
+      <button type="submit" class="ticket-submit">Submit Ticket</button>
+      <div id="wps-ticket-result" aria-live="polite"></div>
+    </form>
+  </div>
+</div></section>
 
-  <footer>
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <div style="font-weight:600;font-size:1.2rem;">WP Support Pro</div>
-        <p>24/7 WordPress expert support. We fix what others can't — themes, plugins, WooCommerce, security, migrations.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="#services">Security & Malware</a></li>
-          <li><a href="#services">Migration & Hosting</a></li>
-          <li><a href="#services">WooCommerce</a></li>
-          <li><a href="#services">Emergency Support</a></li>
-          <li><a href="#services">Performance</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/wp-support/contact.html">About Us</a></li>
-          <li><a href="/wp-support/contact.html">Our Team</a></li>
-          <li><a href="/wp-support/contact.html">Careers</a></li>
-          <li><a href="/wp-support/blog/">Blog</a></li>
-          <li><a href="/wp-support/contact.html">Press</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="/wp-support/contact.html">Privacy Policy</a></li>
-          <li><a href="/wp-support/contact.html">Terms of Service</a></li>
-          <li><a href="/wp-support/contact.html">SLA</a></li>
-          <li><a href="/wp-support/contact.html">Cookie Policy</a></li>
-        </ul>
-      </div>
+<footer style="background:var(--gray);padding:44px 0 34px;">
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;">
+      <div style="max-width:340px;"><div style="font-weight:600;font-size:17px;">WP Support Pro</div>
+        <p class="sub">24/7 expert WordPress support and self-hosted automation. Built on Docker, zero paid APIs.</p></div>
+      <div><b style="font-size:14px;">WordPress</b><br>
+        <a href="/wp-support/services/troubleshooting.html" class="sub">Troubleshooting</a><br>
+        <a href="/wp-support/services/migration.html" class="sub">Migration</a><br>
+        <a href="/wp-support/services/woocommerce.html" class="sub">WooCommerce</a><br>
+        <a href="/wp-support/services/security.html" class="sub">Security</a><br>
+        <a href="/wp-support/services/maintenance.html" class="sub">Maintenance</a></div>
+      <div><b style="font-size:14px;">Plans &amp; more</b><br>
+        <a href="/wp-support/pricing.html" class="sub">Pricing</a><br>
+        <a href="/wp-support/services.html" class="sub">All 78 services</a><br>
+        <a href="/wp-support/reference.html" class="sub">Support knowledge base</a><br>
+        <a href="/wp-support/tickets.html" class="sub">Ticket console</a><br>
+        <a href="/wp-support/blog/" class="sub">Blog</a></div>
+      <div><b style="font-size:14px;">Connect</b><br>
+        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="sub">Teams chat</a><br>
+        <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="sub">Teams call</a><br>
+        <a href="mailto:aakashyadav2963@gmail.com" class="sub">Email</a><br>
+        <a href="/wp-support/contact.html" class="sub">Contact</a></div>
     </div>
-    <div class="footer-bottom">
-      © 2026 WP Support Pro. All rights reserved. Built with precision.
-    </div>
-  </footer>
+    <p class="sub" style="margin:28px 0 0;border-top:1px solid var(--border);padding-top:18px;">© 2026 WP Support Pro. 30-day money-back guarantee. We are not affiliated with Automattic, WordPress.org, Google or any plugin vendor.</p>
+  </div>
+</footer>
 
-  <script>
-    document.querySelectorAll('.stat-value[data-count]').forEach(el => {
-      const target = parseInt(el.dataset.count);
-      let current = 0;
-      const increment = target / 60;
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-          current = target;
-          clearInterval(timer);
-        }
-        el.textContent = Math.floor(current).toLocaleString();
-      }, 25);
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 20) nav.style.background = 'rgba(255,255,255,0.95)';
-      else nav.style.background = 'rgba(255,255,255,0.72)';
-    });
-  </script>
-  <script src="/wp-support/js/support.js"></script>
+<script>
+/* Real content from the reference site's nine service areas */
+var SERVICES = [
+ ['WordPress Issues','If you are facing any problem with your WordPress or WooCommerce website/blog, no sweat! Developers, designers and specialists assist in no time.','services/troubleshooting.html'],
+ ['Migration Support','Whether migrating for business reasons, host issues or other causes — we move design, database, content and plugins, with flawless backup and restoration, in under 2 hours.','services/migration.html'],
+ ['Trouble-free Hosting','Managed or dedicated hosting, plus user and employee training. Switch from WordPress.com to self-hosted WordPress.org with an end-to-end hosting partner.','services/hosting-integrations.html'],
+ ['Full-fledged Web Development','Hire WordPress developers & designers. Robust solutions and eye-catching designs, with development starting at $249.','services/development.html'],
+ ['Support of WooCommerce','Plugin installation, payment enablement, theme customisation, content uploads, site optimisation and functionality troubleshooting.','services/woocommerce.html'],
+ ['Malware or Security Issues','Site got hacked or taken over by malware? Instant response to prevent things getting more serious and to resolve security issues in time.','services/security.html'],
+ ['WordPress Theme Maintenance','WordPress errors, theme issues, plugin-change problems, broken links, updating themes & plugins, and 404 pages.','services/maintenance.html'],
+ ['Website Evaluation','Speed optimisation, performance reports, Google Analytics and Google indexing support.','services/seo-evaluation.html'],
+ ['Integrations','Round-the-clock WordPress support aligning the latest technology with reliable business strategies to reach your customers.','services/hosting-integrations.html']
+];
+var WOO = [
+ ['Store setup','Launch a WooCommerce store simply, professionally and stress-free — from digital products to subscriptions.','services/catalog/woocommerce-setup-configuration.html'],
+ ['Checkout optimisation','Cart abandonment, one-page checkout and conversion tuning.','services/catalog/woocommerce-checkout-optimization.html'],
+ ['Payments & products','Payment gateways, shipping, tax, variations, stock sync and bulk imports.','services/catalog/woocommerce-payment-gateway-integration.html']
+];
+var STACK = [
+ ['n8n workflows','Self-hosted automation: lead capture, qualification, outreach drafts and SEO content loops.','services.html#docker'],
+ ['Evolution API','Multi-session WhatsApp Business API with webhooks for alerts and support replies.','services.html#docker'],
+ ['LibreChat + Chroma','Multi-model AI chat with RAG over your own docs — no per-user licence.','services.html#docker'],
+ ['Live chat & tickets','Two-way chat, instant ticket IDs and an agent console with Teams handoff.','tickets.html'],
+ ['Data & search','PostgreSQL, pgvector, MongoDB, Redis and Meilisearch on a private network.','services.html#docker'],
+ ['Zero-token cron','Hermes no_agent script jobs run discovery and outreach without LLM turns.','services.html#docker']
+];
+var CATS = [
+ ['WordPress Core',10],['WooCommerce & E-commerce',7],['Security & Maintenance',7],['Migration & Development',7],
+ ['Performance & SEO',6],['Integrations',6],['Marketing Automation & CRM',8],['n8n & Workflows',7],
+ ['WhatsApp & Messaging',6],['AI Chat, RAG & LibreChat',7],['Data, Search & Infrastructure',7],['Enterprise services',25]
+];
+function tileHtml(items, base){
+  return items.map(function(x,i){
+    return '<div class="tile reveal"><div class="num">'+String(i+1).padStart(2,'0')+'</div><h4>'+x[0]+'</h4><p>'+x[1]+'</p>'+
+      '<a href="'+base+x[2]+'">Learn more ›</a></div>';
+  }).join('');
+}
+document.getElementById('tiles').innerHTML=tileHtml(SERVICES,'/wp-support/');
+document.getElementById('wooTiles').innerHTML=tileHtml(WOO,'/wp-support/');
+document.getElementById('stackTiles').innerHTML=tileHtml(STACK,'/wp-support/');
+document.getElementById('catgrid').innerHTML=CATS.map(function(c){
+  return '<a class="catcard" href="/wp-support/services.html#all-services"><b>'+c[0]+'</b><span>'+c[1]+' services ›</span></a>';
+}).join('');
+/* finder button opens the command palette (listener attached by finder.js) */
+var fb=document.getElementById('findBtn');
+if(fb) fb.addEventListener('click',function(){window.dispatchEvent(new KeyboardEvent('keydown',{key:'k',ctrlKey:true,bubbles:true}));});
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(n){io.observe(n);});
+/* scroll progress */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  document.getElementById('progress').style.width=(h>0?(scrollY/h*100):0)+'%';
+},{passive:true});
+</script>
+<script src="/wp-support/js/support.js"></script>
 <script src="/wp-support/js/finder.js"></script>
 </body>
 </html>
