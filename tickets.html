@@ -35,6 +35,9 @@
   <div class="notice">Ticket events are also sent to the n8n webhook at <code>/webhook/wp-support-ticket</code>. Change a status below to update the queue live.</div>
   <div class="queue-head"><h2>Open &amp; recent tickets</h2><small id="wps-queue-count"></small></div>
   <div id="wps-ticket-list">Loading tickets…</div>
+
+  <div class="queue-head" style="margin-top:40px;"><h2>Live chat conversations</h2><small id="wps-chat-count"></small></div>
+  <div id="wps-chat-console">Loading conversations…</div>
 </div>
 <script src="/wp-support/js/support.js"></script>
 <script>
@@ -46,6 +49,54 @@
         if (n) n.textContent = (d.total || 0) + ' ticket(s)';
       }).catch(function () {});
   }, 30000);
+function renderChats() {
+    fetch('/wp-support/api/chats').then(function (r) { return r.json(); })
+      .then(function (d) {
+        var box = document.getElementById('wps-chat-console');
+        var count = document.getElementById('wps-chat-count');
+        if (count) count.textContent = (d.total || 0) + ' conversation(s)';
+        if (!box) return;
+        box.innerHTML = '';
+        (d.sessions || []).forEach(function (s) {
+          var card = document.createElement('div');
+          card.className = 'wps-ticket';
+          var h = document.createElement('div');
+          h.className = 'wps-ticket-head';
+          var strong = document.createElement('strong');
+          strong.textContent = s.session;
+          h.appendChild(strong);
+          card.appendChild(h);
+          var msgs = document.createElement('div');
+          msgs.style.cssText = 'margin:10px 0;font-size:.86rem;line-height:1.5;';
+          s.messages.forEach(function (m) {
+            var line = document.createElement('div');
+            line.textContent = (m.from === 'visitor' ? '👤 ' : '🟦 ') + m.text;
+            msgs.appendChild(line);
+          });
+          card.appendChild(msgs);
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex;gap:8px;';
+          var input = document.createElement('input');
+          input.type = 'text'; input.placeholder = 'Reply to this visitor…';
+          input.style.cssText = 'flex:1;padding:9px 11px;border-radius:8px;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;font-family:inherit;';
+          var btn = document.createElement('button');
+          btn.className = 'teams-btn'; btn.textContent = 'Send'; btn.style.cssText = 'padding:9px 16px;font-size:.85rem;';
+          btn.addEventListener('click', function () {
+            if (!input.value.trim()) return;
+            fetch('/wp-support/api/chat/reply', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ session: s.session, message: input.value.trim() })
+            }).then(function () { input.value = ''; renderChats(); });
+          });
+          row.appendChild(input); row.appendChild(btn);
+          card.appendChild(row);
+          box.appendChild(card);
+        });
+        if (!(d.sessions || []).length) box.textContent = 'No conversations yet.';
+      }).catch(function () { document.getElementById('wps-chat-console').textContent = 'Chat service unavailable.'; });
+  }
+  renderChats();
+  setInterval(renderChats, 8000);
 </script>
 </body>
 </html>

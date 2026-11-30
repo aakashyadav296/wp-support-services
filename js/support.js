@@ -81,10 +81,14 @@
     root.appendChild(panel); root.appendChild(launch);
     document.body.appendChild(root);
 
+    var poll = null;
     function open(on) {
       panel.classList.toggle('wps-open', !!on);
       launch.classList.toggle('wps-hidden', !!on);
-      if (on) { input.focus(); loadMessages(); }
+      if (on) {
+        input.focus(); loadMessages();
+        if (!poll) poll = setInterval(loadMessages, 4000);
+      } else if (poll) { clearInterval(poll); poll = null; }
     }
     launch.addEventListener('click', function () { open(true); });
     document.querySelectorAll('.wps-open-chat').forEach(function (b) {
