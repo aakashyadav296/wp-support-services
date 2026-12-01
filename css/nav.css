@@ -60,3 +60,32 @@
 }
 html,body{overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){.tpm-nav{scrollbar-gutter:stable}}
+
+/* ── language pill + dropdown + banner (js/lang.js) v20261201g ── */
+.tpm-nav .lang-wrap{display:inline-flex;align-items:center}
+.tpm-nav .lang-pill{border:1px solid rgba(255,255,255,.35);border-radius:980px;background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;font-weight:600;letter-spacing:.03em;padding:6px 12px;cursor:pointer;text-transform:uppercase;white-space:nowrap;opacity:.95}
+.tpm-nav .lang-pill:hover{background:rgba(255,255,255,.14);opacity:1}
+.tpm-nav .lang-pill:focus-visible,.lang-banner button:focus-visible,.lang-drop button:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
+.tpm-nav .lang-drop{display:none;position:absolute;top:calc(100% + 8px);right:16px;width:min(560px,92vw);max-height:340px;overflow:auto;background:#fff;color:#1d1d1f;border-radius:14px;
+  box-shadow:0 24px 70px rgba(0,0,0,.30),0 0 0 1px rgba(0,0,0,.06);z-index:1000;padding:16px 18px 14px;font-size:13px;line-height:1.4}
+.tpm-nav .lang-drop.open{display:block}
+.lang-drop .lang-sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6e6e73;margin:2px 0 10px}
+.lang-drop .lang-official{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px}
+.lang-drop .lang-official a{display:inline-flex;align-items:center;gap:6px;color:#1d1d1f;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);border-radius:980px;padding:6px 13px;font-size:13px;text-decoration:none}
+.lang-drop .lang-official a:hover{background:#e8e8ed;color:#0071e3 !important}
+.lang-drop .lang-official a[aria-current="page"]{background:#0071e3;border-color:#0071e3;color:#fff !important;opacity:1}
+.lang-drop .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
+.lang-drop .lang-grid button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;color:#1d1d1f;font:inherit;font-size:13px;padding:7px 8px;border-radius:8px;cursor:pointer;text-align:left}
+.lang-drop .lang-grid button:hover{background:rgba(0,113,227,.08);color:#0071e3}
+.lang-drop .lang-grid button.active{color:#0071e3;font-weight:600}
+.lang-drop .lng-code{font-size:10px;letter-spacing:.05em;color:#86868b}
+.lang-drop .lang-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:11px;color:#6e6e73}
+.lang-banner{background:#f5f5f7;border-bottom:1px solid rgba(0,0,0,.08);color:#1d1d1f;font-size:13px}
+.lang-banner-inner{max-width:1200px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
+.lang-banner-msg{flex:1 1 auto;min-width:220px}
+.lang-banner a.lang-banner-go,.lang-banner button.lang-banner-go{background:#0071e3;color:#fff !important;border:0;border-radius:980px;padding:6px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;opacity:1 !important}
+.lang-banner a.lang-banner-go:hover,.lang-banner button.lang-banner-go:hover{background:#0077ed}
+.lang-banner button.lang-banner-x{background:none;border:0;color:#6e6e73;font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:980px;white-space:nowrap}
+.lang-banner button.lang-banner-x:hover{color:#1d1d1f;background:rgba(0,0,0,.05)}
+@media (max-width:700px){.tpm-nav .lang-drop{right:14px}.tpm-nav .lang-pill{padding:5px 10px;font-size:11px}}
+@media (prefers-reduced-motion:reduce){.tpm-nav .lang-drop,.lang-banner,.tpm-nav .lang-pill,.lang-drop .lang-official a,.lang-drop .lang-grid button{transition:none !important;animation:none !important;scroll-behavior:auto !important}}

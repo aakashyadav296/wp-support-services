@@ -28,6 +28,52 @@ var sp=document.createElement('span');sp.className='sp';wrap.appendChild(sp);
 var find=document.createElement('button');find.type='button';find.className='wps-open-finder';
 find.setAttribute('aria-label','Find a service');find.textContent='Find a service';inner.appendChild(find);
 var cta=document.createElement('a');cta.className='nav-cta';cta.href=L('contact.html');cta.textContent='Get Help Now';inner.appendChild(cta);
+/* language pill (v20261201g): renders on every page; lang.js supplies the dropdown + banner when present */
+var langPill=document.createElement('button');langPill.type='button';langPill.className='lang-pill';
+langPill.setAttribute('aria-haspopup','true');langPill.setAttribute('aria-expanded','false');
+langPill.setAttribute('aria-label','Site language');langPill.textContent=langLabel();
+var langWrap=document.createElement('span');langWrap.className='lang-wrap';langWrap.appendChild(langPill);
+inner.insertBefore(langWrap,cta);
+langPill.dataset.tpmBound='nav'; /* nav.js owns the click; lang.js must not double-bind */
+langPill.addEventListener('click',function(e){
+ e.stopPropagation();
+ if(window.tpmLang&&typeof window.tpmLang.toggleDrop==='function'){window.tpmLang.toggleDrop();}
+ else{fallbackDrop();}
+});
+function langLabel(){
+ var m=document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
+ if(m){var c=decodeURIComponent(m[1]).split('/');var code=c.length?c[c.length-1]:'';if(code&&code!=='en')return code.toUpperCase();}
+ return ((document.documentElement.getAttribute('lang')||'en').slice(0,5)||'en').toUpperCase();
+}
+function tpmPrefixNav(){
+ try{
+  var bp=BASE?new URL(BASE,location.href).pathname:'';
+  bp=bp.replace(/\/+$/,'');
+  var cur=decodeURIComponent(location.pathname);
+  var rest=null;
+  if(bp&&cur.indexOf(bp+'/')===0)rest=cur.slice(bp.length+1);
+  else if(!bp)rest=cur.replace(/^\//,'');
+  if(rest===null)return '';
+  var parts=rest.split('/');var d=parts.length-1;
+  return d>0?new Array(d+1).join('../'):'';
+ }catch(_e){return '';}
+}
+function fallbackDrop(){
+ var nav=document.getElementById('tpm-nav');if(!nav)return;
+ var drop=nav.querySelector('.lang-drop');
+ if(!drop){
+  drop=document.createElement('div');drop.className='lang-drop';drop.dataset.tpmFallback='1';
+  var pre=tpmPrefixNav();
+  var cur=(location.pathname.split('/').pop()||'index.html');
+  var same=['index.html','contact.html','pricing.html','services.html','site-check.html','author.html'].indexOf(cur)>=0?cur:'index.html';
+  drop.innerHTML='<div class="lang-sec">Official editions</div><div class="lang-official">'
+   +'<a href="'+pre+'index.html">English</a><a href="'+pre+'hi/'+same+'">हिन्दी</a><a href="'+pre+'es/'+same+'">Español</a><a href="'+pre+'ar/'+same+'">العربية</a>'
+   +'</div><div class="lang-foot">Machine translation by Google; quality may vary</div>';
+  nav.appendChild(drop);
+ }
+ var open=!drop.classList.contains('open');drop.classList.toggle('open',open);
+ langPill.setAttribute('aria-expanded',open?'true':'false');
+}
 nav.appendChild(inner);
 burger.addEventListener('click',function(){var open=wrap.classList.toggle('open');
  burger.setAttribute('aria-expanded',open?'true':'false');});
