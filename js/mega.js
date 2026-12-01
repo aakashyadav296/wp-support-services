@@ -60,7 +60,12 @@ function build(data){
   trigger.textContent='Services \u25be';trigger.setAttribute('aria-label','Open all services menu');
   trigger.addEventListener('click',function(){open(true)});
   if(nav){
-    var sp=nav.querySelector('.sp'); if(sp) nav.insertBefore(trigger,sp); else nav.appendChild(trigger);
+    var sp=nav.querySelector('.sp');
+    try{
+      if(sp && sp.parentNode===nav) nav.insertBefore(trigger,sp);
+      else if(sp) sp.parentNode.insertBefore(trigger,sp);
+      else nav.appendChild(trigger);
+    }catch(_e){ nav.appendChild(trigger); }
     try{
       var navEl=(nav&&nav.tagName==='NAV')?nav:((nav&&nav.closest&&nav.closest('nav'))||nav);
       var bg=getComputedStyle(navEl).backgroundColor||'';
