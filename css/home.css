@@ -55,3 +55,6 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
 @media(max-width:900px){.split{grid-template-columns:1fr;gap:32px}.process{grid-template-columns:1fr 1fr}.tiles,.price-grid{grid-template-columns:1fr 1fr}.hero{min-height:660px}}
 @media(max-width:600px){.sec{padding:66px 0}.hero{min-height:640px;padding:86px 0 72px}.hero .lead{font-size:19px}.tiles,.price-grid,.process,.form-grid{grid-template-columns:1fr}footer .grid{grid-template-columns:1fr}nav.ap a.hide-sm{display:none}nav.ap .in{gap:12px;padding:0 14px}.contact-panel{padding:26px 20px}.stack-list{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
+
+/* MOBILE-HERO-FIX */
+@media (max-width:600px){ .hero .copy{max-width:100%} h1{font-size:clamp(2.1rem,1.4rem + 5vw,3rem)} .cta-row{gap:10px} }
