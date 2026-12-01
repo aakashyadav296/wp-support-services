@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Support Console — The People Meet (Admin)</title>
+<link rel="stylesheet" href="css/style.css?v=20261201f">
+<link rel="stylesheet" href="css/admin.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+</head>
+<body class="admin-body">
+
+<!-- ── passcode gate (courtesy gate; the API is bound to the local Docker origin) ── -->
+<div class="adm-gate" id="adm-gate">
+  <form class="adm-gate-card" id="adm-gate-form">
+    <div class="adm-gate-logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="44" height="44"><rect width="64" height="64" rx="14" fill="#0071e3"/><path d="M18 34l10 10 18-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h1>Support Console</h1>
+    <p class="adm-gate-sub">The People Meet — live chat & ticket replies</p>
+    <label for="adm-key">Console passcode</label>
+    <input id="adm-key" type="password" autocomplete="current-password" placeholder="••••••••" required>
+    <p class="adm-gate-err" id="adm-gate-err" role="alert"></p>
+    <button type="submit" class="adm-gate-btn">Enter console</button>
+    <p class="adm-gate-note">Default passcode: <code>tpm-admin</code> — change <code>ADMIN_KEY</code> in this file.</p>
+  </form>
+</div>
+
+<!-- ── console ── -->
+<main class="adm" id="adm" hidden>
+  <header class="adm-top">
+    <div class="adm-top-left">
+      <strong>Support Console</strong>
+      <span class="adm-origin" id="adm-origin">origin: —</span>
+    </div>
+    <div class="adm-top-right">
+      <span class="adm-live" id="adm-live"><span class="adm-dot" aria-hidden="true"></span>live</span>
+      <button class="adm-refresh" id="adm-refresh" type="button">Refresh</button>
+    </div>
+  </header>
+
+  <div class="adm-banner" id="adm-banner" hidden>
+    <strong>Admin API not reachable on this origin.</strong>
+    The chat/ticket API runs on the local Docker stack. Open
+    <code>http://127.0.0.1:8088/wp-support/admin.html</code> — the public GitHub Pages
+    copy cannot reach it.
+  </div>
+
+  <section class="adm-stats adm-stats-5" id="adm-stats" aria-label="Console statistics">
+    <div class="adm-stat"><b id="st-tickets">—</b><span>tickets total</span></div>
+    <div class="adm-stat"><b id="st-open">—</b><span>open</span></div>
+    <div class="adm-stat"><b id="st-messages">—</b><span>messages</span></div>
+    <div class="adm-stat"><b id="st-sessions">—</b><span>chat sessions</span></div>
+    <div class="adm-stat"><b id="st-leads">—</b><span>leads captured</span></div>
+  </section>
+
+  <div class="adm-grid">
+    <!-- live chat -->
+    <section class="adm-panel" id="adm-chat-panel">
+      <h2>Live chat</h2>
+      <div class="adm-chat">
+        <div class="adm-sessions" id="adm-sessions" role="listbox" aria-label="Chat sessions">
+          <p class="adm-empty">No sessions yet.</p>
+        </div>
+        <div class="adm-thread-wrap">
+          <div class="adm-thread" id="adm-thread" aria-live="polite">
+            <p class="adm-empty">Select a session to read and reply.</p>
+          </div>
+          <form class="adm-reply" id="adm-reply-form">
+            <label class="adm-sr" for="adm-reply-input">Reply</label>
+            <textarea id="adm-reply-input" rows="2" maxlength="1500" placeholder="Reply to this session…" disabled></textarea>
+            <button type="submit" id="adm-reply-btn" disabled>Send reply</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- lead capture -->
+    <section class="adm-panel" id="adm-leads-panel">
+      <h2>Lead capture</h2>
+      <form class="adm-lead-form" id="adm-lead-form">
+        <div class="adm-lead-row">
+          <div class="adm-field">
+            <label for="lead-name">Name *</label>
+            <input id="lead-name" type="text" maxlength="100" placeholder="Priya Sharma" required>
+          </div>
+          <div class="adm-field">
+            <label for="lead-email">Email *</label>
+            <input id="lead-email" type="email" maxlength="160" placeholder="priya@company.com" required>
+          </div>
+        </div>
+        <div class="adm-lead-row">
+          <div class="adm-field">
+            <label for="lead-source">Source *</label>
+            <select id="lead-source">
+              <option>LinkedIn feed</option>
+              <option>Microsoft Teams</option>
+              <option>Phone call</option>
+              <option>Referral</option>
+              <option>Site check</option>
+              <option>Ads landing page</option>
+              <option>Contact form</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="adm-field">
+            <label for="lead-url">Site URL (optional)</label>
+            <input id="lead-url" type="url" maxlength="300" placeholder="https://their site.com">
+          </div>
+        </div>
+        <div class="adm-field">
+          <label for="lead-notes">Notes</label>
+          <textarea id="lead-notes" rows="2" maxlength="2000" placeholder="What do they need? Which stack? When did they say?"></textarea>
+        </div>
+        <div class="adm-lead-foot">
+          <button type="submit" class="adm-lead-btn" id="adm-lead-btn">Capture lead</button>
+          <span class="adm-lead-msg" id="adm-lead-msg" role="status"></span>
+        </div>
+      </form>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>Name</th><th>Email</th><th>Source</th><th>Status</th><th>When</th></tr></thead>
+          <tbody id="adm-leads"><tr><td colspan="5" class="adm-empty">Loading leads…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- tickets -->
+      <h2>Tickets</h2>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>ID</th><th>From</th><th>Subject</th><th>Status</th><th>When</th></tr></thead>
+          <tbody id="adm-tickets"><tr><td colspan="5" class="adm-empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <footer class="adm-foot">
+    Replies post as <strong>Support Agent</strong> and appear in the visitor's chat widget within
+    ~4 seconds. Tickets arrive via the contact form, ads pages, and the n8n webhook.
+  </footer>
+</main>
+
+<script>
+/* ── config ───────────────────────────────────────────────── */
+var ADMIN_KEY = 'tpm-admin';          // change this; courtesy gate only (API is local-bound)
+var API = (function () {
+  var m = location.pathname.replace(/(index\.html)?$/, '');
+  return (m.replace(/[^/]*$/, '') + 'api/').replace(/\/wp-support\/+$/, '/wp-support/');
+})();
+
+/* ── elements ─────────────────────────────────────────────── */
+var $ = function (id) { return document.getElementById(id); };
+
+/* ── gate ────────────────────────────────────────────────── */
+if (sessionStorage.getItem('tpm_admin_ok') === '1') { showConsole(); }
+$('adm-gate-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  if ($('adm-key').value === ADMIN_KEY) {
+    sessionStorage.setItem('tpm_admin_ok', '1');
+    showConsole();
+  } else {
+    $('adm-gate-err').textContent = 'Wrong passcode.';
+  }
+});
+function showConsole() {
+  $('adm-gate').hidden = true;
+  $('adm').hidden = false;
+  boot();
+}
+
+/* ── data ────────────────────────────────────────────────── */
+var current = null;      // active session id
+var timer = null;
+
+function api(path, opts) {
+  return fetch(API + path, opts).then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  });
+}
+
+function boot() {
+  $('adm-origin').textContent = 'origin: ' + location.host;
+  refresh();
+  if (timer) clearInterval(timer);
+  timer = setInterval(refresh, 10000);
+  $('adm-refresh').addEventListener('click', refresh);
+  $('adm-reply-form').addEventListener('submit', sendReply);
+  $('adm-lead-form').addEventListener('submit', captureLead);
+}
+
+function refresh() {
+  api('stats').then(renderStats).catch(function () { flagOrigin(true); });
+  api('chats').then(function (d) { renderSessions(d.sessions || []); }).catch(function () {});
+  api('tickets').then(function (d) { renderTickets(d.tickets || []); }).catch(function () {});
+  api('leads').then(function (d) { renderLeads(d.leads || []); }).catch(leadsFallback);
+}
+
+function leadsFallback() {
+  var tb = $('adm-leads');
+  tb.innerHTML = '<tr><td colspan="5" class="adm-empty">Leads API pending — the API container is running its previous build (needs a restart to expose /api/leads).</td></tr>';
+  $('st-leads').textContent = '—';
+}
+
+function flagOrigin(bad) {
+  $('adm-banner').hidden = !bad;
+  $('adm-live').className = 'adm-live' + (bad ? ' adm-dead' : '');
+}
+
+function renderStats(s) {
+  flagOrigin(false);
+  $('st-tickets').textContent = s.tickets;
+  $('st-open').textContent = (s.by_status || {}).open || 0;
+  $('st-messages').textContent = s.messages;
+  $('st-sessions').textContent = '—';   // filled by renderSessions
+  $('st-leads').textContent = (s.leads == null) ? '—' : s.leads;
+}
+
+function renderSessions(sessions) {
+  var box = $('adm-sessions');
+  $('st-sessions').textContent = sessions.length;
+  if (!sessions.length) { box.innerHTML = '<p class="adm-empty">No sessions yet.</p>'; return; }
+  // newest activity first
+  sessions.sort(function (a, b) {
+    var ta = a.messages[a.messages.length - 1], tb = b.messages[b.messages.length - 1];
+    return new Date(tb.ts) - new Date(ta.ts);
+  });
+  box.innerHTML = '';
+  sessions.forEach(function (s) {
+    var last = s.messages[s.messages.length - 1];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'adm-session' + (s.session === current ? ' active' : '');
+    b.setAttribute('role', 'option');
+    b.setAttribute('aria-selected', s.session === current ? 'true' : 'false');
+    var who = last.name || (last.from === 'agent' ? 'Support Agent' : 'Visitor');
+    b.innerHTML = '<b>' + esc(s.session) + '</b>' +
+      '<span class="adm-session-last">' + esc(who) + ': ' + esc(String(last.text).slice(0, 48)) + '</span>' +
+      '<span class="adm-session-meta">' + s.messages.length + ' msgs · ' + timeAgo(last.ts) + '</span>';
+    b.addEventListener('click', function () {
+      current = s.session;
+      renderThread(s);
+      renderSessions(sessions);
+      $('adm-reply-input').disabled = false;
+      $('adm-reply-btn').disabled = false;
+      $('adm-reply-input').focus();
+    });
+    box.appendChild(b);
+  });
+}
+
+function renderThread(s) {
+  var t = $('adm-thread');
+  t.innerHTML = '';
+  s.messages.forEach(function (m) {
+    var mine = m.from === 'agent';
+    var row = document.createElement('div');
+    row.className = 'adm-msg' + (mine ? ' adm-msg-agent' : ' adm-msg-visitor');
+    var who = m.name || (mine ? 'Support Agent' : 'Visitor');
+    row.innerHTML = '<b>' + esc(who) + '</b>' +
+      '<p>' + esc(m.text) + '</p>' +
+      '<small>' + esc(new Date(m.ts).toLocaleString()) + '</small>';
+    t.appendChild(row);
+  });
+  t.scrollTop = t.scrollHeight;
+}
+
+function sendReply(e) {
+  e.preventDefault();
+  if (!current) return;
+  var input = $('adm-reply-input');
+  var text = input.value.trim();
+  if (!text) return;
+  $('adm-reply-btn').disabled = true;
+  api('chat/reply', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session: current, message: text })
+  }).then(function () {
+    input.value = '';
+    refresh();
+  }).catch(function (err) {
+    alert('Reply failed: ' + err.message);
+  }).then(function () {
+    $('adm-reply-btn').disabled = false;
+  });
+}
+
+function renderTickets(tickets) {
+  var tb = $('adm-tickets');
+  if (!tickets.length) { tb.innerHTML = '<tr><td colspan="5" class="adm-empty">No tickets.</td></tr>'; return; }
+  tickets.slice().reverse().forEach(function (t) {
+    var tr = document.createElement('tr');
+    var chat = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com&message=' +
+      encodeURIComponent('Ticket ' + t.id + ' from ' + (t.email || 'unknown') + ': ' + (t.subject || ''));
+    tr.innerHTML =
+      '<td><a href="' + esc(chat) + '" target="_blank" rel="noopener">' + esc(t.id) + '</a></td>' +
+      '<td>' + esc(t.name || '—') + '<small>' + esc(t.email || '') + '</small></td>' +
+      '<td>' + esc(t.subject || '') + '</td>' +
+      '<td><span class="adm-chip adm-chip-' + esc(t.status || 'open') + '">' + esc(t.status || 'open') + '</span></td>' +
+      '<td>' + timeAgo(t.ts) + '</td>';
+    tb.appendChild(tr);
+  });
+}
+
+
+var LEAD_STATUSES = ['new', 'contacted', 'replied', 'qualified', 'dead'];
+function renderLeads(leads) {
+  var tb = $('adm-leads');
+  if (!leads.length) { tb.innerHTML = '<tr><td colspan="5" class="adm-empty">No leads captured yet.</td></tr>'; return; }
+  tb.innerHTML = '';
+  leads.forEach(function (l) {
+    var tr = document.createElement('tr');
+    var chat = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com&message=' +
+      encodeURIComponent('Lead ' + l.id + ': ' + (l.name || '') + ' <' + (l.email || '') + '> source=' + (l.source || '?'));
+    var opts = LEAD_STATUSES.map(function (s) {
+      return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + s + '</option>';
+    }).join('');
+    tr.innerHTML =
+      '<td>' + esc(l.name || '—') + '</td>' +
+      '<td><a href="' + esc(chat) + '" target="_blank" rel="noopener">' + esc(l.email) + '</a></td>' +
+      '<td>' + esc(l.source || '—') + '</td>' +
+      '<td><select class="adm-lead-status" data-id="' + esc(l.id) + '" aria-label="Lead status">' + opts + '</select></td>' +
+      '<td>' + timeAgo(l.ts) + '</td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll('.adm-lead-status').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      api('leads/' + sel.dataset.id, {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: sel.value })
+      }).then(refresh).catch(function (e) { alert('Status update failed: ' + e.message); });
+    });
+  });
+}
+
+function captureLead(e) {
+  e.preventDefault();
+  var name = $('lead-name').value.trim();
+  var email = $('lead-email').value.trim();
+  var msg = $('adm-lead-msg');
+  if (!name || !email) return;
+  $('adm-lead-btn').disabled = true;
+  api('leads', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: name, email: email,
+      source: $('lead-source').value,
+      notes: $('lead-notes').value.trim(),
+      site_url: $('lead-url').value.trim()
+    })
+  }).then(function (d) {
+    msg.textContent = d.duplicate ? ('Already captured: ' + email) : ('Captured: ' + (d.lead && d.lead.id));
+    msg.className = 'adm-lead-msg' + (d.duplicate ? ' dup' : ' ok');
+    $('adm-lead-form').reset();
+    refresh();
+  }).catch(function (err) {
+    msg.textContent = 'Failed: ' + err.message;
+    msg.className = 'adm-lead-msg bad';
+  }).then(function () { $('adm-lead-btn').disabled = false; });
+}
+
+/* ── helpers ─────────────────────────────────────────────── */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c];
+  });
+}
+function timeAgo(ts) {
+  var d = (Date.now() - new Date(ts)) / 1000;
+  if (d < 60) return 'just now';
+  if (d < 3600) return Math.floor(d / 60) + 'm ago';
+  if (d < 86400) return Math.floor(d / 3600) + 'h ago';
+  return Math.floor(d / 86400) + 'd ago';
+}
+</script>
+</body>
+</html>
