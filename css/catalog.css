@@ -1,0 +1,90 @@
+/* ─────────────────────────────────────────────────────────────
+   CATALOG REDESIGN — upgrades bare bullet lists into the same
+   Apple-style component language used on the main pages.
+   Loaded after style.css / support.css on services/catalog/*.
+   ───────────────────────────────────────────────────────────── */
+
+/* 1. TOPIC TAG CLOUD — replaces the bare <ul> "what this service covers" */
+.cat-tags{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.cat-tags .cat-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13.5px;font-weight:500;color:var(--text,#1d1d1f);
+  background:var(--card,#f5f5f7);border:1px solid var(--border,#e8e8ed);
+  border-radius:980px;padding:8px 16px;line-height:1.3;
+  transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s ease,box-shadow .25s ease
+}
+.cat-tags .cat-tag:hover{transform:translateY(-2px);border-color:var(--accent,#0071e3);box-shadow:0 6px 18px rgba(0,113,227,.12)}
+.cat-tags .cat-tag .ic{width:15px;height:15px;stroke-width:2.6;stroke:var(--accent,#0071e3)}
+
+/* 2. SECTION INTRO CALLOUT — the "What X covers" paragraph */
+.cat-intro{
+  font-size:16.5px;line-height:1.65;color:var(--text-dim,#515154);
+  border-left:3px solid var(--accent,#0071e3);
+  padding:2px 0 2px 22px;margin:0 0 30px
+}
+
+/* 3. DELIVERABLE CARDS — 2-col grid for "What you get at handover" */
+.cat-deliver{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0 8px}
+.cat-deliver .cat-d-item{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--card,#fff);border:1px solid var(--border,#e8e8ed);
+  border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.5;
+  color:var(--text,#1d1d1f);
+  transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease
+}
+.cat-deliver .cat-d-item:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.cat-deliver .cat-d-item .ic{width:20px;height:20px;margin-top:1px;stroke:#34c759;stroke-width:3}
+.cat-deliver .cat-d-item strong{display:block;font-weight:600;margin-bottom:2px}
+
+/* 4. PROCESS STRIP — "How the work is delivered" 4 steps */
+.cat-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 10px;counter-reset:catstep}
+.cat-process .cat-p-step{
+  position:relative;background:var(--card,#f5f5f7);
+  border:1px solid var(--border,#e8e8ed);border-radius:14px;padding:18px 16px 16px;
+}
+.cat-process .cat-p-step::before{
+  counter-increment:catstep;content:counter(catstep);
+  display:flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--accent,#0071e3);color:#fff;
+  font-size:13px;font-weight:700;margin-bottom:10px
+}
+.cat-process .cat-p-step h4{margin:0 0 5px;font-size:14.5px;font-weight:600;color:var(--text,#1d1d1f)}
+.cat-process .cat-p-step p{margin:0;font-size:13px;line-height:1.5;color:var(--text-dim,#515154)}
+
+/* 5. BOUNDARY / START CARDS — "Good fit" and "Start with a real example" */
+.cat-notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 8px}
+.cat-notes .cat-n-card{
+  background:var(--card,#f5f5f7);border:1px solid var(--border,#e8e8ed);
+  border-radius:14px;padding:20px
+}
+.cat-notes .cat-n-card h3{margin:0 0 8px;font-size:15.5px;font-weight:600;color:var(--text,#1d1d1f);display:flex;align-items:center;gap:8px}
+.cat-notes .cat-n-card h3 .ic{width:18px;height:18px;stroke:var(--accent,#0071e3)}
+.cat-notes .cat-n-card p{margin:0;font-size:14px;line-height:1.6;color:var(--text-dim,#515154)}
+
+/* 6. HEADING RHYTHM — service-detail headings get consistent spacing */
+.service-detail h2{font-size:26px;letter-spacing:-.02em;margin:44px 0 14px}
+.service-detail h3{font-size:16px;font-weight:600;margin:26px 0 12px;color:var(--text,#1d1d1f)}
+.service-detail h2:first-of-type{margin-top:8px}
+
+/* 7. CTA BLOCK — teams actions inside service-detail get elevation */
+.service-detail .teams-actions{
+  background:var(--card,#f5f5f7);border:1px solid var(--border,#e8e8ed);
+  border-radius:18px;padding:22px;margin-top:32px
+}
+
+/* 8. MOBILE COLLAPSE */
+@media(max-width:834px){
+  .cat-deliver,.cat-notes{grid-template-columns:1fr}
+  .cat-process{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .cat-process{grid-template-columns:1fr}
+  .service-detail h2{font-size:22px}
+}
+
+/* 9. REDUCED MOTION — honor prefers-reduced-motion */
+@media(prefers-reduced-motion:reduce){
+  .cat-tags .cat-tag,.cat-deliver .cat-d-item{transition:none}
+  .cat-tags .cat-tag:hover,.cat-deliver .cat-d-item:hover{transform:none}
+}

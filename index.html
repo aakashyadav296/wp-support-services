@@ -30,7 +30,7 @@
 <link rel="alternate" hreflang="x-default" href="https://aakashyadav296.github.io/wp-support-services/index.html">
 </head>
 <body style="scroll-padding-top: 80px;">
-<defs>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
 <symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
 <symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
 <symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
@@ -42,7 +42,7 @@
 <symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
 <symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
 <symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
-</defs>
+</defs></svg>
 </svg>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
 <script src="js/nav.js?v=20261201f"></script>
@@ -68,6 +68,10 @@
  <h2>Numbers we stand behind.</h2>
  <p class="lead" style="color:var(--muted);">Real production history, not vanity metrics.</p>
  <div class="proof-grid">
+  <div class="proof-stat"><div class="num"><span data-count="112000"></span>+</div><div class="lbl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg>WordPress issues fixed</div></div>
+  <div class="proof-stat"><div class="num"><span data-count="56"></span></div><div class="lbl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>Engineers on standby</div></div>
+  <div class="proof-stat"><div class="num"><span data-count="200"></span>+</div><div class="lbl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg>College deployments delivered</div></div>
+  <div class="proof-stat"><div class="num">&le;<span data-count="12"></span> min</div><div class="lbl"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg>Median first response</div></div>
  </div>
  <div class="proof-cases">
   <div class="proof-case">
@@ -98,6 +102,24 @@
  <h2>One team for the whole technology stack.</h2>
  <p class="lead" style="color:var(--muted);">A broken checkout, a slow database, a missed lead, and an AI assistant that cannot find your documents are all the same kind of problem: work that should flow and does not. We work across those boundaries instead of passing you between vendors.</p>
  <div class="tiles">
+  <div class="tile">
+    <span class="tag">WordPress engineering</span>
+    <h3>Keep the site healthy.</h3>
+    <p>White screens, plugin conflicts, PHP errors, update failures, hacked pages, and payment problems are diagnosed at the failing component. You get the fix, the evidence, and a safe way to update again.</p>
+    <a href="services/troubleshooting.html">WordPress troubleshooting &rarr;</a>
+  </div>
+  <div class="tile">
+    <span class="tag">Infrastructure</span>
+    <h3>Make the platform dependable.</h3>
+    <p>Hosting transfers, DNS cutovers, SSL, backups, container health, reverse proxies, monitoring, and staging environments. I document the changes so the next change is safer than the last.</p>
+    <a href="services/hosting-integrations.html">Hosting & integrations &rarr;</a>
+  </div>
+  <div class="tile">
+    <span class="tag">Automation & agentic AI</span>
+    <h3>Remove the repetitive work.</h3>
+    <p>n8n workflows, WhatsApp integrations, retrieval over your own documents, and agents that can use tools with a human review gate before anything ships. A smaller workload for your team, not another dashboard to maintain.</p>
+    <a href="services/agentic-ai-automation.html">Automation & agentic AI &rarr;</a>
+  </div>
  </div>
 </div></section>
 
@@ -179,6 +201,10 @@
  </div>
  <p class="hbar-caption">Time from report to verified fix on recent production work.</p>
  <div class="process">
+  <div class="process-step"><div class="process-num">1</div><h4>Describe</h4><p>You tell me what stopped working, when it started, and what visitors see. No ticket queue rotation.</p></div>
+  <div class="process-step"><div class="process-num">2</div><h4>Reproduce</h4><p>I reproduce the failure in a safe environment and isolate the failing component before proposing anything.</p></div>
+  <div class="process-step"><div class="process-num">3</div><h4>Repair</h4><p>The smallest safe change, with a backup and rollback path when the work touches production data.</p></div>
+  <div class="process-step"><div class="process-num">4</div><h4>Verify</h4><p>The original scenario is tested again, and you get the evidence, the runbook, and a safe way to update.</p></div>
  </div>
 </div><div class="art-frame on-light" style="aspect-ratio:16/9;margin-top:30px;"><img src="img/hero-handshake.jpg" alt="Two engineers collaborating over a fixed workflow, matching the request-to-report process" width="1200" height="675" loading="lazy"><div class="art-chips"><span class="art-chip">Reproduce</span><span class="art-chip">Repair</span><span class="art-chip">Verify</span></div></div>
 </section>
