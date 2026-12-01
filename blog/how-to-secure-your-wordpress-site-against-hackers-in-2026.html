@@ -15,26 +15,26 @@
 <link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "How to Secure Your WordPress Site Against Hackers in 2026",
-  "description": "WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and r...",
-  "datePublished": "2026-11-30",
-  "author": {"@type": "Organization", "name": "The People Meet"},
-  "publisher": {"@type": "Organization", "name": "The People Meet"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-secure-your-wordpress-site-against-hackers-in-2026.html"},
-  "keywords": "wordpress security"
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Secure Your WordPress Site Against Hackers in 2026",
+ "description": "WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and r...",
+ "datePublished": "2026-11-30",
+ "author": {"@type": "Organization", "name": "The People Meet"},
+ "publisher": {"@type": "Organization", "name": "The People Meet"},
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-secure-your-wordpress-site-against-hackers-in-2026.html"},
+ "keywords": "wordpress security"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
-    {"@type": "ListItem", "position": 3, "name": "How to Secure Your WordPress Site Against Hackers in 2026", "item": "https://wpsupportpro.com/blog/how-to-secure-your-wordpress-site-against-hackers-in-2026.html"}
-  ]
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
+  {"@type": "ListItem", "position": 3, "name": "How to Secure Your WordPress Site Against Hackers in 2026", "item": "https://wpsupportpro.com/blog/how-to-secure-your-wordpress-site-against-hackers-in-2026.html"}
+ ]
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css">
@@ -44,29 +44,18 @@
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
+<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
 <section class="section">
-  <div class="container">
-    <div class="article">
-      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
-      <h1 style="margin-top:12px;">How to Secure Your WordPress Site Against Hackers in 2026</h1>
-      <div class="meta">By The People Meet Team &middot; November 30, 2026 &middot; <span class="blog-tag">Security</span></div>
-      <h1>The Ultimate Guide to WordPress Security: Protecting Your Website from Hackers</h1>
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Secure Your WordPress Site Against Hackers in 2026</h1>
+   <div class="meta">By The People Meet Team &middot; November 30, 2026 &middot; <span class="blog-tag">Security</span></div>
+   <h1>The Ultimate Guide to WordPress Security: Protecting Your Website from Hackers</h1>
 
 <p>WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and regularly updated by a dedicated team of developers, the ecosystem of plugins, themes, and user configurations introduces vulnerabilities. Implementing a robust <strong>WordPress security</strong> strategy is no longer optional; it is a critical necessity for anyone running a website.</p>
 
@@ -98,9 +87,9 @@
 
 <p>A WAF protects against:</p>
 <ul>
-    <li><strong>SQL Injection:</strong> Blocking requests containing known malicious SQL syntax.</li>
-    <li><strong>XSS:</strong> Filtering out malicious JavaScript payloads.</li>
-    <li><strong>Brute Force Attacks:</strong> Rate-limiting login attempts and blocking offending IP addresses.</li>
+  <li><strong>SQL Injection:</strong> Blocking requests containing known malicious SQL syntax.</li>
+  <li><strong>XSS:</strong> Filtering out malicious JavaScript payloads.</li>
+  <li><strong>Brute Force Attacks:</strong> Rate-limiting login attempts and blocking offending IP addresses.</li>
 </ul>
 
 <p>You can implement a WAF at the server level (using tools like Cloudflare or Sucuri’s Cloud Proxy) or via a plugin. Cloud-based WAFs are generally preferred because they block traffic before it consumes your server resources, effectively mitigating Distributed Denial of Service (DDoS) attacks.</p>
@@ -137,9 +126,9 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 <p>For a standard WordPress installation, you should follow the principle of least privilege. Here are the recommended file permissions:</p>
 
 <ul>
-    <li><strong>Directories:</strong> 755 or 750</li>
-    <li><strong>Files:</strong> 644 or 640</li>
-    <li><strong>wp-config.php:</strong> 440 or 400 (Read-only)</li>
+  <li><strong>Directories:</strong> 755 or 750</li>
+  <li><strong>Files:</strong> 644 or 640</li>
+  <li><strong>wp-config.php:</strong> 440 or 400 (Read-only)</li>
 </ul>
 
 <p>You can set these permissions via SSH using the following commands. Navigate to your WordPress root directory and execute:</p>
@@ -159,8 +148,8 @@ chmod 440 wp-config.php
 <p>The <code>wp-config.php</code> file contains your database credentials. Protecting it is paramount. In addition to setting strict permissions, you can deny direct access to it via your <code>.htaccess</code> file:</p>
 
 <pre><code>&lt;Files wp-config.php&gt;
-    Order Allow,Deny
-    Deny from all
+  Order Allow,Deny
+  Deny from all
 &lt;/Files&gt;
 </code></pre>
 
@@ -204,14 +193,14 @@ chmod 440 wp-config.php
 
 <p>You can generate a new set of security keys from the <a href="https://api.wordpress.org/secret-key/1.1/salt/">WordPress Secret Key Generator</a>. Replace the existing lines in your <code>wp-config.php</code> file:</p>
 
-<pre><code>define('AUTH_KEY',         'your-unique-string-here');
-define('SECURE_AUTH_KEY',  'your-unique-string-here');
-define('LOGGED_IN_KEY',    'your-unique-string-here');
-define('NONCE_KEY',        'your-unique-string-here');
-define('AUTH_SALT',        'your-unique-string-here');
+<pre><code>define('AUTH_KEY',     'your-unique-string-here');
+define('SECURE_AUTH_KEY', 'your-unique-string-here');
+define('LOGGED_IN_KEY',  'your-unique-string-here');
+define('NONCE_KEY',    'your-unique-string-here');
+define('AUTH_SALT',    'your-unique-string-here');
 define('SECURE_AUTH_SALT', 'your-unique-string-here');
-define('LOGGED_IN_SALT',   'your-unique-string-here');
-define('NONCE_SALT',       'your-unique-string-here');
+define('LOGGED_IN_SALT',  'your-unique-string-here');
+define('NONCE_SALT',    'your-unique-string-here');
 </code></pre>
 
 <h3>Step 5: Update Everything and Request a Review</h3>
@@ -220,25 +209,25 @@ define('NONCE_SALT',       'your-unique-string-here');
 <h2>Conclusion</h2>
 
 <p>Effective WordPress security is not a set-it-and-forget-it task; it is an ongoing process. By understanding common attack vectors, implementing a robust firewall, enforcing SSL and 2FA, maintaining strict file permissions, and utilizing top-tier security plugins, you can build a formidable defense against hackers. Furthermore, maintaining regular backups and knowing how to execute a swift recovery plan ensures that, even in the face of a breach, your website can bounce back with minimal downtime and reputational damage. Take action today to secure your WordPress site and protect your digital assets.</p>
-      
-    <div class="cta-box">
-      <h3>Need Expert WordPress Help?</h3>
-      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
-      <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
-    </div>
-    </div>
+   
+  <div class="cta-box">
+   <h3>Need Expert WordPress Help?</h3>
+   <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+   <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
   </div>
+  </div>
+ </div>
 </section>
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
-    </div>
-    <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="../js/mega.js"></script>

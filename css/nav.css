@@ -1,0 +1,27 @@
+.tpm-nav{position:sticky;top:0;z-index:900;height:52px;background:rgba(0,0,0,.86);
+  -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
+  box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.tpm-nav .nav-inner{max-width:1120px;height:52px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:22px}
+.tpm-nav a{color:#f5f5f7;text-decoration:none;font-size:13px;letter-spacing:-.1px;opacity:.92}
+.tpm-nav a:hover{opacity:1;color:#2997ff}
+.tpm-nav .brand{font-size:15px;font-weight:650;letter-spacing:-.2px;opacity:1}
+.tpm-nav .links{display:flex;align-items:center;gap:22px}
+.tpm-nav .sp{flex:1}
+.tpm-nav .nav-find{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);
+  border-radius:980px;background:transparent;color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;cursor:pointer;opacity:.9}
+.tpm-nav .nav-find:hover{background:rgba(255,255,255,.12);opacity:1}
+.tpm-nav .nav-find::before{content:'';width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;
+  margin-right:-1px;box-shadow:14px 8px 0 -3px currentColor;transform:translate(-3px,-3px) rotate(45deg)}
+.tpm-nav .nav-cta{background:#0071e3;border-radius:980px;padding:6px 15px;color:#fff !important;font-weight:550}
+.tpm-nav .nav-cta:hover{background:#0077ed;color:#fff !important}
+.tpm-nav .burger{display:none;border:0;background:transparent;color:#f5f5f7;font-size:20px;cursor:pointer;line-height:1;padding:4px 6px}
+@media (max-width:880px){
+  .tpm-nav .links{display:none;position:absolute;top:52px;left:0;right:0;background:rgba(0,0,0,.96);
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;
+    gap:0;padding:10px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .tpm-nav .links a{padding:11px 0;font-size:15px;width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
+  .tpm-nav .links.open{display:flex}
+  .tpm-nav .burger{display:block}
+  .tpm-nav .nav-find{display:none}
+}
+@media (prefers-reduced-motion:reduce){.tpm-nav *{transition:none !important}}

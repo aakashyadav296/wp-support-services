@@ -15,14 +15,14 @@
 <link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "10 Essential WordPress Security Best Practices for 2026",
-  "description": "Protect your WordPress site from hackers with these proven security measures - from firewalls to file permissions.",
-  "datePublished": "2026-11-17",
-  "author": {"@type":"Organization","name":"The People Meet"},
-  "publisher": {"@type":"Organization","name":"The People Meet"},
-  "mainEntityOfPage": {"@type":"WebPage","@id":"https://wpsupportpro.com/blog/wordpress-security-best-practices-2026.html"}
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "10 Essential WordPress Security Best Practices for 2026",
+ "description": "Protect your WordPress site from hackers with these proven security measures - from firewalls to file permissions.",
+ "datePublished": "2026-11-17",
+ "author": {"@type":"Organization","name":"The People Meet"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://wpsupportpro.com/blog/wordpress-security-best-practices-2026.html"}
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css">
@@ -32,29 +32,18 @@
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
+<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
 <section class="section">
-  <div class="container">
-    <div class="article">
-      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
-      <h1 style="margin-top:12px;">10 Essential WordPress Security Best Practices for 2026</h1>
-      <div class="meta">By The People Meet Team · November 16, 2026 · <span class="blog-tag">Security</span></div>
-      <h2>Why WordPress Security Matters in 2026</h2>
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">10 Essential WordPress Security Best Practices for 2026</h1>
+   <div class="meta">By The People Meet Team · November 16, 2026 · <span class="blog-tag">Security</span></div>
+   <h2>Why WordPress Security Matters in 2026</h2>
 <p>WordPress powers over 43% of all websites, making it the biggest target for hackers. Every day, thousands of WordPress sites are compromised through known vulnerabilities that could have been prevented. Here are the 10 most important security practices to protect your site.</p>
 
 <h2>1. Keep Everything Updated</h2>
@@ -94,8 +83,8 @@ wp-config.php: 600
 <h2>8. Harden wp-config.php</h3>
 <p>Move wp-config.php one directory above your WordPress root (if possible). Add this to .htaccess to prevent direct access:</p>
 <pre><code>&lt;Files wp-config.php&gt;
-  Order Allow,Deny
-  Deny from all
+ Order Allow,Deny
+ Deny from all
 &lt;/Files&gt;</code></pre>
 
 <h2>9. Disable File Editing</h2>
@@ -110,19 +99,19 @@ wp-config.php: 600
 <p>Our security experts can audit, harden, and monitor your WordPress site. From $49/hour or included in all subscription plans.</p>
 <a href="../contact.html" class="btn btn-primary">Get Security Audit →</a>
 </div>
-    </div>
   </div>
+ </div>
 </section>
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
-    </div>
-    <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="../js/mega.js"></script>

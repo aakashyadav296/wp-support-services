@@ -15,26 +15,26 @@
 <link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "WooCommerce Not Working? Common Issues and How to Fix Them",
-  "description": "WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...",
-  "datePublished": "2026-11-29",
-  "author": {"@type": "Organization", "name": "The People Meet"},
-  "publisher": {"@type": "Organization", "name": "The People Meet"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"},
-  "keywords": "woocommerce support"
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WooCommerce Not Working? Common Issues and How to Fix Them",
+ "description": "WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...",
+ "datePublished": "2026-11-29",
+ "author": {"@type": "Organization", "name": "The People Meet"},
+ "publisher": {"@type": "Organization", "name": "The People Meet"},
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"},
+ "keywords": "woocommerce support"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
-    {"@type": "ListItem", "position": 3, "name": "WooCommerce Not Working? Common Issues and How to Fix Them", "item": "https://wpsupportpro.com/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"}
-  ]
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
+  {"@type": "ListItem", "position": 3, "name": "WooCommerce Not Working? Common Issues and How to Fix Them", "item": "https://wpsupportpro.com/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"}
+ ]
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css">
@@ -44,29 +44,18 @@
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
+<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
 <section class="section">
-  <div class="container">
-    <div class="article">
-      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
-      <h1 style="margin-top:12px;">WooCommerce Not Working? Common Issues and How to Fix Them</h1>
-      <div class="meta">By The People Meet Team &middot; November 29, 2026 &middot; <span class="blog-tag">WooCommerce</span></div>
-      <h2>Ultimate Guide to Common WooCommerce Problems and How to Fix Them</h2>
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+   <h1 style="margin-top:12px;">WooCommerce Not Working? Common Issues and How to Fix Them</h1>
+   <div class="meta">By The People Meet Team &middot; November 29, 2026 &middot; <span class="blog-tag">WooCommerce</span></div>
+   <h2>Ultimate Guide to Common WooCommerce Problems and How to Fix Them</h2>
 
 <p>WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and themes mean that technical hiccups are inevitable. When your store goes down, every minute of downtime costs you money. That is why having access to reliable <strong>woocommerce support</strong>-whether through official channels, community forums, or your own technical know-how-is critical for maintaining a healthy revenue stream.</p>
 
@@ -82,9 +71,9 @@
 
 <p><strong>Solutions:</strong></p>
 <ul>
-    <li><strong>Exclude Checkout from Caching:</strong> If you are using caching plugins like WP Rocket or W3 Total Cache, ensure you exclude the checkout page from the cache. Also, disable "Minify JavaScript" temporarily to see if it resolves the issue.</li>
-    <li><strong>Check for Plugin Conflicts:</strong> Deactivate all plugins except WooCommerce. If the checkout works, reactivate them one by one until the issue returns. Checkout field editor plugins are common culprits.</li>
-    <li><strong>Enable Debug Logging:</strong> Turn on debugging in your <code>wp-config.php</code> file to catch silent errors.</li>
+  <li><strong>Exclude Checkout from Caching:</strong> If you are using caching plugins like WP Rocket or W3 Total Cache, ensure you exclude the checkout page from the cache. Also, disable "Minify JavaScript" temporarily to see if it resolves the issue.</li>
+  <li><strong>Check for Plugin Conflicts:</strong> Deactivate all plugins except WooCommerce. If the checkout works, reactivate them one by one until the issue returns. Checkout field editor plugins are common culprits.</li>
+  <li><strong>Enable Debug Logging:</strong> Turn on debugging in your <code>wp-config.php</code> file to catch silent errors.</li>
 </ul>
 
 <pre><code>define( 'WP_DEBUG', true );
@@ -115,9 +104,9 @@ define( 'WP_DEBUG_DISPLAY', false );
 
 <p><strong>Solutions:</strong></p>
 <ul>
-    <li><strong>Verify API Keys:</strong> Double-check your Publishable and Secret keys in the payment gateway settings. Ensure you are not using live keys in test mode, or vice versa.</li>
-    <li><strong>Check Currency Compatibility:</strong> Ensure your WooCommerce base currency (<strong>WooCommerce > Settings > General</strong>) is supported by your chosen payment gateway. For example, some local gateways do not support USD.</li>
-    <li><strong>Review WooCommerce Logs:</strong> Go to <strong>WooCommerce > Status > Logs</strong> and select the payment gateway log file (e.g., <code>stripe-2023-10-01-xxxx.log</code>). This file will provide the exact error message returned by the payment processor.</li>
+  <li><strong>Verify API Keys:</strong> Double-check your Publishable and Secret keys in the payment gateway settings. Ensure you are not using live keys in test mode, or vice versa.</li>
+  <li><strong>Check Currency Compatibility:</strong> Ensure your WooCommerce base currency (<strong>WooCommerce > Settings > General</strong>) is supported by your chosen payment gateway. For example, some local gateways do not support USD.</li>
+  <li><strong>Review WooCommerce Logs:</strong> Go to <strong>WooCommerce > Status > Logs</strong> and select the payment gateway log file (e.g., <code>stripe-2023-10-01-xxxx.log</code>). This file will provide the exact error message returned by the payment processor.</li>
 </ul>
 
 <h3>SSL and HTTPS Configuration Issues</h3>
@@ -143,9 +132,9 @@ if ($_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') $_SERVER['HTTPS']='on';
 
 <p><strong>Solutions:</strong></p>
 <ul>
-    <li><strong>Check WordPress URLs:</strong> Go to <strong>Settings > General</strong>. The "WordPress Address (URL)" and "Site Address (URL)" must match exactly. If one has <code>www.</code> and the other does not, cookies will be rejected, and the cart will empty.</li>
-    <li><strong>Session Save Path:</strong> Ensure your server's PHP session save path is writable. You can check this under <strong>WooCommerce > Status</strong>. If it is not writable, contact your hosting provider.</li>
-    <li><strong>Cache Exclusions:</strong> Never cache the cart or checkout pages. In your caching plugin, add <code>/cart/</code> and <code>/checkout/</code> to the exclusion list.</li>
+  <li><strong>Check WordPress URLs:</strong> Go to <strong>Settings > General</strong>. The "WordPress Address (URL)" and "Site Address (URL)" must match exactly. If one has <code>www.</code> and the other does not, cookies will be rejected, and the cart will empty.</li>
+  <li><strong>Session Save Path:</strong> Ensure your server's PHP session save path is writable. You can check this under <strong>WooCommerce > Status</strong>. If it is not writable, contact your hosting provider.</li>
+  <li><strong>Cache Exclusions:</strong> Never cache the cart or checkout pages. In your caching plugin, add <code>/cart/</code> and <code>/checkout/</code> to the exclusion list.</li>
 </ul>
 
 <h3>"Cart is Empty" Even with Items Added</h3>
@@ -165,9 +154,9 @@ if ($_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') $_SERVER['HTTPS']='on';
 
 <p><strong>Solutions:</strong></p>
 <ul>
-    <li><strong>Check Visibility Settings:</strong> Edit the product and look at the "Catalog visibility" meta box in the sidebar. Ensure it is set to "Shop and search results" and not "Hidden".</li>
-    <li><strong>Clear WooCommerce Transients:</strong> WooCommerce caches product queries using transients. Sometimes these get stuck. Go to <strong>WooCommerce > Status > Tools</strong> and click "Clear transients".</li>
-    <li><strong>Verify Stock Status:</strong> If a product is out of stock and your settings are configured to hide out-of-stock items, it will vanish from the shop page. Check <strong>WooCommerce > Settings > Products > Inventory</strong> for the "Hide out of stock items from the catalog" setting.</li>
+  <li><strong>Check Visibility Settings:</strong> Edit the product and look at the "Catalog visibility" meta box in the sidebar. Ensure it is set to "Shop and search results" and not "Hidden".</li>
+  <li><strong>Clear WooCommerce Transients:</strong> WooCommerce caches product queries using transients. Sometimes these get stuck. Go to <strong>WooCommerce > Status > Tools</strong> and click "Clear transients".</li>
+  <li><strong>Verify Stock Status:</strong> If a product is out of stock and your settings are configured to hide out-of-stock items, it will vanish from the shop page. Check <strong>WooCommerce > Settings > Products > Inventory</strong> for the "Hide out of stock items from the catalog" setting.</li>
 </ul>
 
 <h3>Incorrect Product Images or Broken Thumbnails</h3>
@@ -191,15 +180,15 @@ if ($_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') $_SERVER['HTTPS']='on';
 
 <p><strong>Solutions:</strong></p>
 <ul>
-    <li><strong>Database Cleanup:</strong> Use a plugin like WP-Optimize to remove orphaned post meta, spam comments, and expired transients. A leaner database dramatically speeds up admin queries.</li>
-    <li><strong>Disable WooCommerce Cart Fragments:</strong> The <code>wc-cart-fragments.js</code> script runs on every page load to update the cart total in the header. It is notoriously slow. You can dequeue it on non-WooCommerce pages by adding the following to your theme's <code>functions.php</code> file:</li>
+  <li><strong>Database Cleanup:</strong> Use a plugin like WP-Optimize to remove orphaned post meta, spam comments, and expired transients. A leaner database dramatically speeds up admin queries.</li>
+  <li><strong>Disable WooCommerce Cart Fragments:</strong> The <code>wc-cart-fragments.js</code> script runs on every page load to update the cart total in the header. It is notoriously slow. You can dequeue it on non-WooCommerce pages by adding the following to your theme's <code>functions.php</code> file:</li>
 </ul>
 
 <pre><code>add_action( 'wp_enqueue_scripts', 'dequeue_woocommerce_cart_fragments', 11 );
 function dequeue_woocommerce_cart_fragments() {
-    if ( ! is_woocommerce() && ! is_cart() && ! is_checkout() ) {
-        wp_dequeue_script( 'wc-cart-fragments' );
-    }
+  if ( ! is_woocommerce() && ! is_cart() && ! is_checkout() ) {
+    wp_dequeue_script( 'wc-cart-fragments' );
+  }
 }
 </code></pre>
 
@@ -225,26 +214,26 @@ function dequeue_woocommerce_cart_fragments() {
 
 <p>Professional support can provide:</p>
 <ul>
-    <li><strong>Code
-      
-    <div class="cta-box">
-      <h3>Need Expert WordPress Help?</h3>
-      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
-      <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
-    </div>
-    </div>
+  <li><strong>Code
+   
+  <div class="cta-box">
+   <h3>Need Expert WordPress Help?</h3>
+   <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+   <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
   </div>
+  </div>
+ </div>
 </section>
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
-    </div>
-    <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="../js/mega.js"></script>

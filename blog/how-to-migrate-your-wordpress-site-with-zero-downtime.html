@@ -15,26 +15,26 @@
 <link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "How to Migrate Your WordPress Site with Zero Downtime",
-  "description": "Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a <strong>WordPress migration</strong...",
-  "datePublished": "2026-11-26",
-  "author": {"@type": "Organization", "name": "The People Meet"},
-  "publisher": {"@type": "Organization", "name": "The People Meet"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-migrate-your-wordpress-site-with-zero-downtime.html"},
-  "keywords": "wordpress migration"
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Migrate Your WordPress Site with Zero Downtime",
+ "description": "Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a <strong>WordPress migration</strong...",
+ "datePublished": "2026-11-26",
+ "author": {"@type": "Organization", "name": "The People Meet"},
+ "publisher": {"@type": "Organization", "name": "The People Meet"},
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-migrate-your-wordpress-site-with-zero-downtime.html"},
+ "keywords": "wordpress migration"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
-    {"@type": "ListItem", "position": 3, "name": "How to Migrate Your WordPress Site with Zero Downtime", "item": "https://wpsupportpro.com/blog/how-to-migrate-your-wordpress-site-with-zero-downtime.html"}
-  ]
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
+  {"@type": "ListItem", "position": 3, "name": "How to Migrate Your WordPress Site with Zero Downtime", "item": "https://wpsupportpro.com/blog/how-to-migrate-your-wordpress-site-with-zero-downtime.html"}
+ ]
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css">
@@ -44,29 +44,18 @@
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
+<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
 <section class="section">
-  <div class="container">
-    <div class="article">
-      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
-      <h1 style="margin-top:12px;">How to Migrate Your WordPress Site with Zero Downtime</h1>
-      <div class="meta">By The People Meet Team &middot; November 26, 2026 &middot; <span class="blog-tag">Migration</span></div>
-      <h1>The Ultimate Guide to a Flawless WordPress Migration</h1>
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Migrate Your WordPress Site with Zero Downtime</h1>
+   <div class="meta">By The People Meet Team &middot; November 26, 2026 &middot; <span class="blog-tag">Migration</span></div>
+   <h1>The Ultimate Guide to a Flawless WordPress Migration</h1>
 
 <p>Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a <strong>WordPress migration</strong> is a critical operation. Done correctly, it results in zero downtime and a seamless experience for your visitors. Done poorly, it can lead to broken links, missing images, and lost search engine rankings.</p>
 
@@ -82,9 +71,9 @@
 <h3>2. Back Up Your Current Site</h3>
 <p>Never attempt a migration without a complete, verified backup. Your backup must include:</p>
 <ul>
-    <li><strong>WordPress Core Files:</strong> Though easily replaceable, good to have.</li>
-    <li><strong>wp-content Directory:</strong> This contains your themes, plugins, uploads, and customizations.</li>
-    <li><strong>Database:</strong> All your posts, pages, comments, and settings.</li>
+  <li><strong>WordPress Core Files:</strong> Though easily replaceable, good to have.</li>
+  <li><strong>wp-content Directory:</strong> This contains your themes, plugins, uploads, and customizations.</li>
+  <li><strong>Database:</strong> All your posts, pages, comments, and settings.</li>
 </ul>
 <p>You can use plugins like UpdraftPlus or BackWPup, or manually export your database via phpMyAdmin and download your files via SFTP/SSH.</p>
 
@@ -132,17 +121,17 @@ define('DB_HOST', 'localhost'); // Usually localhost, but check your host
 
 <h3>Top Migration Plugins to Consider</h3>
 <ul>
-    <li><strong>Duplicator:</strong> Excellent for small to medium sites. Packages the site into a zip file and provides an installer script.</li>
-    <li><strong>All-in-One WP Migration:</strong> Extremely user-friendly. Exports the site to a single file that you import via the plugin on the new site.</li>
-    <li><strong>Migrate Guru:</strong> Great for large sites. It migrates data directly from server to server without consuming your local bandwidth.</li>
+  <li><strong>Duplicator:</strong> Excellent for small to medium sites. Packages the site into a zip file and provides an installer script.</li>
+  <li><strong>All-in-One WP Migration:</strong> Extremely user-friendly. Exports the site to a single file that you import via the plugin on the new site.</li>
+  <li><strong>Migrate Guru:</strong> Great for large sites. It migrates data directly from server to server without consuming your local bandwidth.</li>
 </ul>
 
 <h3>Step-by-Step Plugin Migration (Using Duplicator)</h3>
 <ol>
-    <li><strong>Build the Package:</strong> Install and activate Duplicator on your old site. Click "Create New" and let the plugin scan your site. If no issues are found, build the package. This generates an <code>archive.zip</code> file and an <code>installer.php</code> file.</li>
-    <li><strong>Upload to New Server:</strong> Connect to your new host via SFTP. Upload both <code>archive.zip</code> and <code>installer.php</code> directly into the root directory of your new, empty hosting environment.</li>
-    <li><strong>Run the Installer:</strong> Open your browser and navigate to <code>http://newdomain.com/installer.php</code>. Follow the on-screen prompts. Duplicator will ask for your new database credentials, unpack the archive, and update the URLs automatically.</li>
-    <li><strong>Test:</strong> Duplicator provides a final screen to test the new site before logging in.</li>
+  <li><strong>Build the Package:</strong> Install and activate Duplicator on your old site. Click "Create New" and let the plugin scan your site. If no issues are found, build the package. This generates an <code>archive.zip</code> file and an <code>installer.php</code> file.</li>
+  <li><strong>Upload to New Server:</strong> Connect to your new host via SFTP. Upload both <code>archive.zip</code> and <code>installer.php</code> directly into the root directory of your new, empty hosting environment.</li>
+  <li><strong>Run the Installer:</strong> Open your browser and navigate to <code>http://newdomain.com/installer.php</code>. Follow the on-screen prompts. Duplicator will ask for your new database credentials, unpack the archive, and update the URLs automatically.</li>
+  <li><strong>Test:</strong> Duplicator provides a final screen to test the new site before logging in.</li>
 </ol>
 
 <h2>The DNS Cutover: Making Your Site Live</h2>
@@ -155,8 +144,8 @@ define('DB_HOST', 'localhost'); // Usually localhost, but check your host
 <h3>2. Updating Nameservers or A Records</h3>
 <p>There are two ways to point your domain:</p>
 <ul>
-    <li><strong>A Record:</strong> Update the IP address to point to your new server. This is the best method if you only want to point the website but keep email hosting elsewhere.</li>
-    <li><strong>Nameservers:</strong> Change the nameservers to your new host. This transfers all DNS management (including MX records for email) to the new host.</li>
+  <li><strong>A Record:</strong> Update the IP address to point to your new server. This is the best method if you only want to point the website but keep email hosting elsewhere.</li>
+  <li><strong>Nameservers:</strong> Change the nameservers to your new host. This transfers all DNS management (including MX records for email) to the new host.</li>
 </ul>
 
 <h3>3. The Propagation Period</h3>
@@ -168,17 +157,17 @@ define('DB_HOST', 'localhost'); // Usually localhost, but check your host
 
 <h3>Functional Testing</h3>
 <ul>
-    <li><strong>Permalinks:</strong> Go to Settings > Permalinks and click "Save Changes" twice. This regenerates your <code>.htaccess</code> file and prevents 404 errors on internal pages.</li>
-    <li><strong>Internal Links:</strong> Click through your main navigation, footer links, and sidebar widgets to ensure they point to the correct domain.</li>
-    <li><strong>Forms:</strong> Test all contact, subscription, and checkout forms to ensure they send emails and save data correctly.</li>
-    <li><strong>Media Library:</strong> Check that all images, videos, and PDFs are loading. Right-click on a few images and select "Open image in new tab" to verify the URL structure.</li>
+  <li><strong>Permalinks:</strong> Go to Settings > Permalinks and click "Save Changes" twice. This regenerates your <code>.htaccess</code> file and prevents 404 errors on internal pages.</li>
+  <li><strong>Internal Links:</strong> Click through your main navigation, footer links, and sidebar widgets to ensure they point to the correct domain.</li>
+  <li><strong>Forms:</strong> Test all contact, subscription, and checkout forms to ensure they send emails and save data correctly.</li>
+  <li><strong>Media Library:</strong> Check that all images, videos, and PDFs are loading. Right-click on a few images and select "Open image in new tab" to verify the URL structure.</li>
 </ul>
 
 <h3>Performance and SEO Testing</h3>
 <ul>
-    <li><strong>SSL Certificate:</strong> Ensure your site loads with a padlock icon. Fix any mixed content warnings.</li>
-    <li><strong>Speed Test:</strong> Run the site through Google PageSpeed Insights or GTmetrix to ensure the new server is performing optimally.</li>
-    <li><strong>Search Console:</strong> If you changed domains, use Google Search Console's "Change of Address" tool to notify Google of the WordPress migration.</li>
+  <li><strong>SSL Certificate:</strong> Ensure your site loads with a padlock icon. Fix any mixed content warnings.</li>
+  <li><strong>Speed Test:</strong> Run the site through Google PageSpeed Insights or GTmetrix to ensure the new server is performing optimally.</li>
+  <li><strong>Search Console:</strong> If you changed domains, use Google Search Console's "Change of Address" tool to notify Google of the WordPress migration.</li>
 </ul>
 
 <h2>Common WordPress Migration Pitfalls to Avoid</h2>
@@ -191,9 +180,9 @@ define('DB_HOST', 'localhost'); // Usually localhost, but check your host
 <h3>2. White Screen of Death (WSOD)</h3>
 <p>A blank white screen usually indicates a PHP fatal error. During a WordPress migration, this is often caused by:</p>
 <ul>
-    <li>PHP version mismatch between old and new servers.</li>
-    <li>Exhausted memory limit on the new host.</li>
-    <li>A plugin that hardcoded the old server's file paths.</li>
+  <li>PHP version mismatch between old and new servers.</li>
+  <li>Exhausted memory limit on the new host.</li>
+  <li>A plugin that hardcoded the old server's file paths.</li>
 </ul>
 <p>Fix this by enabling <code>WP_DEBUG</code> in your <code>wp-config.php</code> file to identify the exact error:</p>
 <pre><code>define('WP_DEBUG', true);
@@ -206,25 +195,25 @@ define('WP_DEBUG_DISPLAY', false);
 
 <h3>4. Email Delivery Issues (MX Records)</h3>
 <p>A frequent oversight during
-      
-    <div class="cta-box">
-      <h3>Need Expert WordPress Help?</h3>
-      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
-      <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
-    </div>
-    </div>
+   
+  <div class="cta-box">
+   <h3>Need Expert WordPress Help?</h3>
+   <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+   <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
   </div>
+  </div>
+ </div>
 </section>
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
-    </div>
-    <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="../js/mega.js"></script>

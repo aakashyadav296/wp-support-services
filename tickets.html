@@ -14,84 +14,78 @@
 <link rel="stylesheet" href="css/art.css">
 <link rel="stylesheet" href="css/tech3d.css">
 <link rel="stylesheet" href="css/cookie.css">
+<link rel="stylesheet" href="css/nav.css">
 </head>
 <body>
 <div class="wps-progress"></div>
 
-<nav class="ap"><div class="in">
-  <a href="index.html" class="brand">The People Meet</a>
-  <a href="index.html" class="hide-sm">Website</a>
-  <a href="services.html" class="hide-sm">All services</a>
-  <a href="reference.html" class="hide-sm">Help articles</a>
-  <span class="sp"></span>
-  <a href="tickets.html" class="navbtn active">Support desk</a>
-  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="navbtn">Teams</a>
-</div></nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="js/nav.js"></script>
 
 <header class="desk-hero"><div class="wrap">
-  <h1>Support desk</h1>
-  <p class="lead">Every request and every chat message from your website, in one place. If something is broken, tell us below. No training needed.</p>
-  <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
-  <div class="art-band"><div class="art-frame" style="aspect-ratio:16/8;"><img src="img/hero-pulse.jpg" alt="Signal pulse rings artwork" loading="lazy" width="1600" height="900"><div class="art-chips"><span class="art-chip"><b>Live</b> two-way chat</span><span class="art-chip"><b>12s</b> auto refresh</span><span class="art-chip"><b>Teams</b> handoff</span></div></div></div>
+ <h1>Support desk</h1>
+ <p class="lead">Every request and every chat message from your website, in one place. If something is broken, tell us below. No training needed.</p>
+ <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
+ <div class="art-band"><div class="art-frame" style="aspect-ratio:16/8;"><img src="img/hero-pulse.jpg" alt="Signal pulse rings artwork" loading="lazy" width="1600" height="900"><div class="art-chips"><span class="art-chip"><b>Live</b> two-way chat</span><span class="art-chip"><b>12s</b> auto refresh</span><span class="art-chip"><b>Teams</b> handoff</span></div></div></div>
 
 </div></header>
 
 <main class="wrap">
-  <div id="mode-banner" class="banner hidden" role="status"></div>
+ <div id="mode-banner" class="banner hidden" role="status"></div>
 
-  <section class="stats" aria-label="At a glance">
-    <div class="stat accent"><div class="n" id="stat-open">0</div><div class="l">New requests</div></div>
-    <div class="stat"><div class="n" id="stat-progress">0</div><div class="l">Being worked on</div></div>
-    <div class="stat"><div class="n" id="stat-resolved">0</div><div class="l">Fixed</div></div>
-    <div class="stat"><div class="n" id="stat-total">0</div><div class="l">All requests</div></div>
-  </section>
+ <section class="stats" aria-label="At a glance">
+  <div class="stat accent"><div class="n" id="stat-open">0</div><div class="l">New requests</div></div>
+  <div class="stat"><div class="n" id="stat-progress">0</div><div class="l">Being worked on</div></div>
+  <div class="stat"><div class="n" id="stat-resolved">0</div><div class="l">Fixed</div></div>
+  <div class="stat"><div class="n" id="stat-total">0</div><div class="l">All requests</div></div>
+ </section>
 
-  <section class="panel" id="new-ticket">
-    <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
-    <form id="console-ticket-form" novalidate>
-      <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
-      <div class="field-row">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
-        <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
-      </div>
-      <div class="field"><label for="f-subject">What is wrong? <span class="req">required</span></label><input id="f-subject" name="subject" type="text" placeholder="e.g. White screen after an update"><div class="err">Please tell us what is wrong in a few words.</div></div>
-      <div class="field"><label for="f-desc">Tell us a bit more <span class="req">required</span></label><textarea id="f-desc" name="description" rows="3" placeholder="What did you see? When did it start?"></textarea><div class="err">Please add a short description so we can help.</div></div>
-      <div class="field-row">
-        <div class="field"><label for="f-priority">How urgent is it?</label><select id="f-priority" name="priority"><option value="normal">Normal</option><option value="low">Low - no rush</option><option value="high">High - the site is broken</option><option value="urgent">Urgent - losing orders</option></select></div>
-        <div class="field"><label for="f-site">Website address <span class="opt">optional</span></label><input id="f-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
-      </div>
-      <div class="form-actions">
-        <button type="submit" class="cta blue" id="submit-ticket">Send my request</button>
-        <a class="cta outline" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a>
-        <a class="cta outline" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a>
-        <button type="button" class="cta outline" id="open-visitor-chat">Open live chat</button>
-      </div>
-    </form>
-  </section>
+ <section class="panel" id="new-ticket">
+  <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
+  <form id="console-ticket-form" novalidate>
+   <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
+   <div class="field-row">
+    <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
+    <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
+   </div>
+   <div class="field"><label for="f-subject">What is wrong? <span class="req">required</span></label><input id="f-subject" name="subject" type="text" placeholder="e.g. White screen after an update"><div class="err">Please tell us what is wrong in a few words.</div></div>
+   <div class="field"><label for="f-desc">Tell us a bit more <span class="req">required</span></label><textarea id="f-desc" name="description" rows="3" placeholder="What did you see? When did it start?"></textarea><div class="err">Please add a short description so we can help.</div></div>
+   <div class="field-row">
+    <div class="field"><label for="f-priority">How urgent is it?</label><select id="f-priority" name="priority"><option value="normal">Normal</option><option value="low">Low - no rush</option><option value="high">High - the site is broken</option><option value="urgent">Urgent - losing orders</option></select></div>
+    <div class="field"><label for="f-site">Website address <span class="opt">optional</span></label><input id="f-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
+   </div>
+   <div class="form-actions">
+    <button type="submit" class="cta blue" id="submit-ticket">Send my request</button>
+    <a class="cta outline" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a>
+    <a class="cta outline" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a>
+    <button type="button" class="cta outline" id="open-visitor-chat">Open live chat</button>
+   </div>
+  </form>
+ </section>
 
-  <section class="panel">
-    <div class="panel-head with-controls">
-      <div><h2>Requests</h2><p id="queue-sub">Loading requests…</p></div>
-      <div class="controls">
-        <input id="ticket-search" type="search" placeholder="Search requests" aria-label="Search requests">
-        <select id="ticket-filter" aria-label="Filter requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
-        <button type="button" class="icon-btn" id="refresh-btn">Refresh</button>
-      </div>
-    </div>
-    <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching your requests.</div></div>
-  </section>
+ <section class="panel">
+  <div class="panel-head with-controls">
+   <div><h2>Requests</h2><p id="queue-sub">Loading requests…</p></div>
+   <div class="controls">
+    <input id="ticket-search" type="search" placeholder="Search requests" aria-label="Search requests">
+    <select id="ticket-filter" aria-label="Filter requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
+    <button type="button" class="icon-btn" id="refresh-btn">Refresh</button>
+   </div>
+  </div>
+  <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching your requests.</div></div>
+ </section>
 
-  <section class="panel">
-    <div class="panel-head"><h2>Live chat</h2><p>Messages from the blue chat button on the website. Type a reply and press Enter.</p></div>
-    <div id="console-chats" class="chat-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching conversations.</div></div>
-  </section>
+ <section class="panel">
+  <div class="panel-head"><h2>Live chat</h2><p>Messages from the blue chat button on the website. Type a reply and press Enter.</p></div>
+  <div id="console-chats" class="chat-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching conversations.</div></div>
+ </section>
 
-  <p class="footnote">This page is the internal desk. The "Open live chat" button (and the blue circle in the corner on a computer) opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
+ <p class="footnote">This page is the internal desk. The "Open live chat" button (and the blue circle in the corner on a computer) opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
 </main>
 
 <footer class="desk"><div class="wrap">
-  <strong>The People Meet</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
-  &nbsp;·&nbsp; <a href="index.html">Back to the website</a>
+ <strong>The People Meet</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
+ &nbsp;·&nbsp; <a href="index.html">Back to the website</a>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

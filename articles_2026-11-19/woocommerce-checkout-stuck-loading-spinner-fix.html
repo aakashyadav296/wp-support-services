@@ -11,7 +11,11 @@ a{{color:#0066cc}} footer{{background:#f5f5f7;padding:30px 0;margin-top:30px}} .
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
-</head><body><div class="wps-progress"></div>
+<link rel="stylesheet" href="../css/nav.css">
+</head><body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
+<div class="wps-progress"></div>
 <header><div class="wrap"><h1>Woocommerce-Checkout-Stuck-Loading-Spinner-Fix</h1><p class="lead">Generated artifact from the The People Meet automation stack.</p>
 <a href="../index.html" style="color:#2997ff">Home</a> &nbsp;·&nbsp; <a href="../deliverables.html" style="color:#2997ff">All deliverables</a></div></header>
 <div class="wrap"><article>STATUS: DRAFT — NOT SENT
@@ -67,8 +71,8 @@ define(&#x27;WP_DEBUG_DISPLAY&#x27;, false);
 
 // WooCommerce-specific logging
 add_filter(&#x27;woocommerce_log_levels&#x27;, function($levels) {
-    $levels[&#x27;critical&#x27;] = &#x27;Critical&#x27;;
-    return $levels;
+  $levels[&#x27;critical&#x27;] = &#x27;Critical&#x27;;
+  return $levels;
 });
 ```
 Check `/wp-content/uploads/wc-logs/` for `fatal-errors-*.log` — it names the exact file and line.
@@ -86,8 +90,8 @@ Common false positives: `wc-ajax=checkout`, `wc-ajax=update_order_review`, payme
 Add to `functions.php` temporarily:
 ```php
 add_action(&#x27;woocommerce_checkout_process&#x27;, function() {
-    error_log(&#x27;Checkout nonce: &#x27; . (isset($_POST[&#x27;woocommerce-process-checkout-nonce&#x27;]) ? &#x27;present&#x27; : &#x27;MISSING&#x27;));
-    error_log(&#x27;WC Session: &#x27; . (WC()-&gt;session ? &#x27;active&#x27; : &#x27;NULL&#x27;));
+  error_log(&#x27;Checkout nonce: &#x27; . (isset($_POST[&#x27;woocommerce-process-checkout-nonce&#x27;]) ? &#x27;present&#x27; : &#x27;MISSING&#x27;));
+  error_log(&#x27;WC Session: &#x27; . (WC()-&gt;session ? &#x27;active&#x27; : &#x27;NULL&#x27;));
 });
 ```
 If nonce missing or session NULL → cookie/domain mismatch or cache plugin stripping cookies.

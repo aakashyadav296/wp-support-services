@@ -15,26 +15,26 @@
 <link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide",
-  "description": "WordPress powers over 40% of all websites, but even the most reliable platform isn't immune to errors. Whether you're a beginner or an experienced developer, en...",
-  "datePublished": "2026-11-25",
-  "author": {"@type": "Organization", "name": "The People Meet"},
-  "publisher": {"@type": "Organization", "name": "The People Meet"},
-  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html"},
-  "keywords": "wordpress troubleshooting"
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide",
+ "description": "WordPress powers over 40% of all websites, but even the most reliable platform isn't immune to errors. Whether you're a beginner or an experienced developer, en...",
+ "datePublished": "2026-11-25",
+ "author": {"@type": "Organization", "name": "The People Meet"},
+ "publisher": {"@type": "Organization", "name": "The People Meet"},
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://wpsupportpro.com/blog/how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html"},
+ "keywords": "wordpress troubleshooting"
 }
 </script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
-    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
-    {"@type": "ListItem", "position": 3, "name": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide", "item": "https://wpsupportpro.com/blog/how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html"}
-  ]
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wpsupportpro.com/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://wpsupportpro.com/blog/"},
+  {"@type": "ListItem", "position": 3, "name": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide", "item": "https://wpsupportpro.com/blog/how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html"}
+ ]
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css">
@@ -44,29 +44,18 @@
 <link rel="stylesheet" href="../css/art.css">
 <link rel="stylesheet" href="../css/tech3d.css">
 <link rel="stylesheet" href="../css/cookie.css">
+<link rel="stylesheet" href="../css/nav.css">
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
-    <div class="nav-links" id="navLinks">
-      <a href="../">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js"></script>
 <section class="section">
-  <div class="container">
-    <div class="article">
-      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
-      <h1 style="margin-top:12px;">How to Fix Common WordPress Errors: A Complete Troubleshooting Guide</h1>
-      <div class="meta">By The People Meet Team &middot; November 25, 2026 &middot; <span class="blog-tag">Troubleshooting</span></div>
-      <h2>Complete WordPress Troubleshooting Guide: Fix 5 Common WordPress Errors</h2>
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Fix Common WordPress Errors: A Complete Troubleshooting Guide</h1>
+   <div class="meta">By The People Meet Team &middot; November 25, 2026 &middot; <span class="blog-tag">Troubleshooting</span></div>
+   <h2>Complete WordPress Troubleshooting Guide: Fix 5 Common WordPress Errors</h2>
 
 <p>WordPress powers over 40% of all websites, but even the most reliable platform isn't immune to errors. Whether you're a beginner or an experienced developer, encountering WordPress errors is inevitable. This comprehensive WordPress troubleshooting guide covers the five most common WordPress errors and provides step-by-step solutions to get your site back online quickly.</p>
 
@@ -246,7 +235,7 @@ define('DB_HOST', 'localhost');</code></pre>
 <p>Outdated plugins may not support newer PHP versions. Check your PHP version in cPanel or by adding this to your theme's <code>functions.php</code>:</p>
 
 <pre><code>function display_php_version() {
-    return 'Current PHP Version: ' . phpversion();
+  return 'Current PHP Version: ' . phpversion();
 }
 add_shortcode('php_version', 'display_php_version');</code></pre>
 
@@ -256,7 +245,7 @@ add_shortcode('php_version', 'display_php_version');</code></pre>
 
 <p>Enable WordPress debug logging (as shown in the WSoD section) and check <code>/wp-content/debug.log</code> for plugin-specific errors. Look for entries like:</p>
 
-<pre><code>[date] PHP Fatal error:  Uncaught Error: Call to undefined function plugin_name_function() in /path/to/file.php:123</code></pre>
+<pre><code>[date] PHP Fatal error: Uncaught Error: Call to undefined function plugin_name_function() in /path/to/file.php:123</code></pre>
 
 <p>This identifies both the plugin and the specific file causing the error.</p>
 
@@ -314,16 +303,16 @@ function my_function() {</code></pre>
 
 <pre><code>// Create wp-content/themes/mytheme-child/style.css
 /*
-Theme Name:   My Theme Child
-Template:     mytheme
-Version:      1.0
+Theme Name:  My Theme Child
+Template:   mytheme
+Version:   1.0
 */</code></pre>
 
 <pre><code>// Create wp-content/themes/mytheme-child/functions.php
 &lt;?php
 add_action('wp_enqueue_scripts', 'my_theme_enqueue_styles');
 function my_theme_enqueue_styles() {
-    wp_enqueue_style('parent-style', get_template_directory_uri() . '/style.php');
+  wp_enqueue_style('parent-style', get_template_directory_uri() . '/style.php');
 }
 ?&gt;</code></pre>
 
@@ -400,25 +389,25 @@ define('WP_DEBUG_DISPLAY', false);</code></pre>
 <p>Remember: always backup before making changes, enable debug logging to reveal hidden errors, and tackle problems methodically. Start with the simplest solutions (like renaming .htaccess) before moving to more complex fixes (like reinstalling core files).</p>
 
 <p>Regular maintenance-updates, backups, and quality hosting-prevents most WordPress errors before they occur. Bookmark this WordPress troubleshooting guide for quick reference when errors strike, and you'll minimize downtime and keep your site running smoothly.</p>
-      
-    <div class="cta-box">
-      <h3>Need Expert WordPress Help?</h3>
-      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
-      <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
-    </div>
-    </div>
+   
+  <div class="cta-box">
+   <h3>Need Expert WordPress Help?</h3>
+   <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+   <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
   </div>
+  </div>
+ </div>
 </section>
 <footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
-    </div>
-    <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
 </footer>
 <script src="../js/main.js"></script>
 <script src="../js/mega.js"></script>
