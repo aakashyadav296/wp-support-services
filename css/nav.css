@@ -1,21 +1,24 @@
-.tpm-nav{position:sticky;top:0;z-index:900;height:52px;background:rgba(0,0,0,.86);
+.tpm-nav{position:sticky;top:0;z-index:900;height:56px;background:rgba(0,0,0,.88);
   -webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);
   box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.tpm-nav .nav-inner{max-width:1200px;height:52px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px}
+.tpm-nav .nav-inner{max-width:1200px;height:56px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px}
 .tpm-nav a{color:#f5f5f7;text-decoration:none;font-size:13px;letter-spacing:-.1px;opacity:.92;white-space:nowrap}
 .tpm-nav a:hover{opacity:1;color:#2997ff}
 .tpm-nav .brand{font-size:15px;font-weight:650;letter-spacing:-.2px;opacity:1}
-.tpm-nav .links{display:flex;align-items:center;gap:16px}
+.tpm-nav .links{display:flex;align-items:center;gap:20px}
 .tpm-nav .sp{flex:1}
-.tpm-nav .nav-find,.tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:980px;background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;cursor:pointer;opacity:.95}
-.tpm-nav .nav-find:hover{background:rgba(255,255,255,.12);opacity:1}
+.tpm-nav .nav-find{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:980px;background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;cursor:pointer;opacity:.72;transition:opacity .18s ease,background .18s ease}
+.tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-top-right-radius:980px;border-bottom-right-radius:980px;border-top-left-radius:0;border-bottom-left-radius:0;border-left:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;margin-left:14px;cursor:pointer;opacity:.72;transition:opacity .18s ease,background .18s ease}
+.tpm-nav .nav-find:hover,.tpm-nav button.wps-open-finder:hover{background:rgba(255,255,255,.12);opacity:1}
 .tpm-nav .nav-find::before{content:'';width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;
   margin-right:-1px;box-shadow:14px 8px 0 -3px currentColor;transform:translate(-3px,-3px) rotate(45deg)}
-.tpm-nav .nav-cta{background:#0071e3;border-radius:980px;padding:6px 15px;color:#fff !important;font-weight:550}
-.tpm-nav .nav-cta:hover{background:#0077ed;color:#fff !important}
+.tpm-nav .nav-cta{background:#0071e3;border-radius:980px;padding:7px 16px;color:#fff !important;font-weight:600;font-size:13px;letter-spacing:-.1px;
+  box-shadow:0 2px 10px rgba(0,113,227,.32);transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.tpm-nav .nav-cta:hover{background:#0077ed;color:#fff !important;box-shadow:0 4px 14px rgba(0,113,227,.42)}
+.tpm-nav .nav-cta:active{transform:scale(.97)}
 .tpm-nav .burger{display:none;border:0;background:transparent;color:#f5f5f7;font-size:20px;cursor:pointer;line-height:1;padding:4px 6px}
 @media (max-width:880px){
-  .tpm-nav .links{display:none;position:absolute;top:52px;left:0;right:0;background:rgba(0,0,0,.96);
+  .tpm-nav .links{display:none;position:absolute;top:56px;left:0;right:0;background:rgba(0,0,0,.96);
     -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;
     gap:0;padding:10px 22px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
   .tpm-nav .links a{padding:11px 0;font-size:15px;width:100%;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -62,7 +65,7 @@ html,body{overflow-x:hidden}
 @media (prefers-reduced-motion:no-preference){.tpm-nav{scrollbar-gutter:stable}}
 
 /* ── language pill + dropdown + banner (js/lang.js) v20261201g ── */
-.tpm-nav .lang-wrap{display:inline-flex;align-items:center}
+.tpm-nav .lang-wrap{display:inline-flex;align-items:center;margin-left:4px}
 .tpm-nav .lang-pill{border:1px solid rgba(255,255,255,.35);border-radius:980px;background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;font-weight:600;letter-spacing:.03em;padding:6px 12px;cursor:pointer;text-transform:uppercase;white-space:nowrap;opacity:.95}
 .tpm-nav .lang-pill:hover{background:rgba(255,255,255,.14);opacity:1}
 .tpm-nav .lang-pill:focus-visible,.lang-banner button:focus-visible,.lang-drop button:focus-visible{outline:2px solid #2997ff;outline-offset:2px}
