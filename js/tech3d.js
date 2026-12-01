@@ -32,6 +32,7 @@
     var hosts = document.querySelectorAll('.page-header, header.sec.dark, .desk-hero, .hero');
     Array.prototype.forEach.call(hosts, function (host) {
       if (host.offsetHeight < 100 || host.dataset.tpm3d) return;
+      try { if (host.querySelector('.wps-art') || host.querySelector('.tpm-webgl')) return; } catch(_e) {}
       host.dataset.tpm3d = '1';
       try { createScene(host); }
       catch (e) { host.classList.add('tpm-webgl-fallback'); }
