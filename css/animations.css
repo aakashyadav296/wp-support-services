@@ -28,10 +28,9 @@ p,li { text-wrap: pretty; }
   *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
   .reveal { opacity:1 !important; transform:none !important; }
 }
-/* bento rhythm: first tile spans two, no empty cells */
-.tiles > .tile:nth-child(1) { grid-column: span 2; }
-.tiles > .tile:nth-child(1) h4 { font-size: 24px; }
-@media (max-width:834px){ .tiles > .tile:nth-child(1){ grid-column: span 1; } }
+/* bento rhythm: REMOVED 2026-12-01 — every page using .tiles has exactly 3
+   tiles, and span-2 on the first produced a 2+1 ragged layout with an empty
+   cell (the opposite of the intent). .tiles is a clean repeat(3,1fr) grid. */
 /* spotlight border + hover (child carries motion, element stays still) */
 .tile { position:relative; overflow:hidden; }
 .tile::before { content:''; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;

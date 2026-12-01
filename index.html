@@ -184,9 +184,22 @@
 </div></section>
 
 <section class="sec dark" id="stack"><div class="wrap">
- <h2>One stack. No per-seat tax.</h2>
+ <h2>Managed services, on a stack we run.</h2>
  <p class="lead" style="max-width:720px;">The same self-hosted architecture powers this site's live chat, ticket IDs, agent replies, and status updates. Docker, nginx, Redis, Node, n8n, LibreChat, Chroma, and Evolution API are connected on a private network. Nothing important depends on a paid SaaS seat.</p>
- <div class="stack-list"><div>n8n workflows and webhooks</div><div>Redis presence and counters</div><div>Node ticket and chat API</div><div>Docker containers with health checks</div><div>LibreChat and local model routing</div><div>Chroma retrieval and semantic search</div></div>
+ <div class="ms-grid">
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><div><h3>n8n workflows and webhooks</h3><p>Ticket routing, lead capture, and daily reporting run as version-controlled workflows you can inspect, not a black box.</p></div></div>
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><div><h3>Redis presence and counters</h3><p>Engineer-online presence, session counters, and rate limiting live in Redis, so the live chat knows when a human is actually available.</p></div></div>
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><div><h3>Node ticket and chat API</h3><p>Ticket IDs, agent replies, and status updates are served by a small Node API behind nginx — the console you are browsing is the same one we work from.</p></div></div>
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><div><h3>Docker containers with health checks</h3><p>Every service runs in a container with health checks and a restart policy. A crashed component comes back without a human incident.</p></div></div>
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><div><h3>LibreChat and local model routing</h3><p>Assistants and model routing run on infrastructure you control, with an explicit human review gate before anything sends or publishes.</p></div></div>
+  <div class="ms-card"><svg class="ic ms-ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><div><h3>Chroma retrieval and semantic search</h3><p>Retrieval over your own documents, tickets, and runbooks — grounded answers with citations, not model improvisation.</p></div></div>
+ </div>
+ <div class="ms-proof">
+  <span><b>Live</b> chat + ticket IDs</span>
+  <span><b>Agent</b> replies in minutes</span>
+  <span><b>Status</b> updates you can watch</span>
+  <span><b>Zero</b> paid SaaS seats</span>
+ </div>
 </div></section>
 
 <section class="sec gray"><div class="wrap">
