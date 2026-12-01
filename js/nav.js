@@ -25,4 +25,12 @@ wrap.addEventListener('click',function(e){if(e.target.tagName==='A'&&wrap.classL
  wrap.classList.remove('open');burger.setAttribute('aria-expanded','false');}});
 wrap.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-mega]');if(!a)return;
  var t=document.querySelector('.mega-trigger');if(t){e.preventDefault();t.click();}});
+try{
+ var here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+ wrap.querySelectorAll('a').forEach(function(a){
+   var target=(a.getAttribute('href')||'').split('/').pop()||'index.html';
+   if(target===here){a.setAttribute('aria-current','page');}
+ });
+ if(here==='index.html'||here===''){var b=wrap.querySelector('a[href$="index.html"]');if(b)b.setAttribute('aria-current','page');}
+}catch(_e){}
 })();
