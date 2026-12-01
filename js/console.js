@@ -322,4 +322,25 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+
+/* connectionWatchdog: never leave the desk stuck on "Checking connection".
+   Static hosts have no backend; after 3s flip to the offline banner with Teams/email. */
+(function(){var started=Date.now();
+ var iv=setInterval(function(){
+   var el=document.querySelector('[data-desk-status],[data-connect-status],#desk-status,.desk-status,.wps-mode');
+   var t=document.body?document.body.innerText:'';
+   if(el&&/connected online live/i.test(el.textContent)){clearInterval(iv);return;}
+   if(t&&/checking connection/i.test(t)&&Date.now()-started>3000){
+     clearInterval(iv);
+     var node=document.querySelector('.wps-mode');var offline=document.createElement('div');
+     offline.className='wps-mode';
+     offline.innerHTML='This host has no live chat backend. Your request is still deliverable: '
+      +'<a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams</a>'
+      +' or <a href="mailto:aakashyadav2963@gmail.com">email us</a>, or submit the form below.';
+     if(node)node.replaceWith(offline);else document.body.prepend(offline);
+   }
+   if(Date.now()-started>9000){clearInterval(iv);}
+ },500);
+})();
 })();

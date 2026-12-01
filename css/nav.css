@@ -7,8 +7,7 @@
 .tpm-nav .brand{font-size:15px;font-weight:650;letter-spacing:-.2px;opacity:1}
 .tpm-nav .links{display:flex;align-items:center;gap:16px}
 .tpm-nav .sp{flex:1}
-.tpm-nav .nav-find{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);
-  border-radius:980px;background:transparent;color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;cursor:pointer;opacity:.9}
+.tpm-nav .nav-find,.tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.35);border-radius:980px;background:rgba(255,255,255,.08);color:#f5f5f7;font:inherit;font-size:12px;padding:6px 14px;cursor:pointer;opacity:.95}
 .tpm-nav .nav-find:hover{background:rgba(255,255,255,.12);opacity:1}
 .tpm-nav .nav-find::before{content:'';width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;
   margin-right:-1px;box-shadow:14px 8px 0 -3px currentColor;transform:translate(-3px,-3px) rotate(45deg)}
