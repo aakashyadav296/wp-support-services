@@ -40,3 +40,13 @@
 @media (max-width:880px){.tpm-nav .links .only-m{display:block}}
 
 .tpm-nav .mega-trigger{display:none !important}
+
+/* CSS href-guard: n8n / Agentic AI / Help articles stay out of the desktop bar */
+.tpm-nav .links a[href*="n8n.html"],
+.tpm-nav .links a[href*="agentic-ai.html"],
+.tpm-nav .links a[href*="reference.html"]{display:none !important}
+@media (max-width:880px){
+  .tpm-nav .links.open a[href*="n8n.html"],
+  .tpm-nav .links.open a[href*="agentic-ai.html"],
+  .tpm-nav .links.open a[href*="reference.html"]{display:block !important}
+}

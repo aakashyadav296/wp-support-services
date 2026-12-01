@@ -16,6 +16,14 @@ links.forEach(function(l){var a=document.createElement('a');a.href=l[1].indexOf(
  a.textContent=l[0];if(l[2]==='mega'){a.dataset.mega='1';a.setAttribute('aria-haspopup','true');}
  if(l[3]==='only-m'){a.className='only-m';}
  wrap.appendChild(a);});
+/* href-guard: mobile-only trio is enforced by href, not by array position */
+ try{
+   wrap.querySelectorAll('a').forEach(function(a){
+     var h=a.getAttribute('href')||'';
+     if(/n8n\.html|agentic-ai\.html|reference\.html/.test(h)){a.classList.add('only-m');a.setAttribute('data-mobile-only','1');}
+   });
+ }catch(_e){}
+/* href-guard end */
 var sp=document.createElement('span');sp.className='sp';wrap.appendChild(sp);
 var find=document.createElement('button');find.type='button';find.className='wps-open-finder';
 find.setAttribute('aria-label','Find a service');find.textContent='Find a service';inner.appendChild(find);
