@@ -34,3 +34,7 @@
 .tpm-nav .mega-trigger:hover{background:rgba(41,151,255,.18);color:#fff !important}
 .tpm-nav:focus-within{box-shadow:0 1px 0 rgba(41,151,255,.6)}
 @media (max-width:880px){.tpm-nav a[aria-current="page"]{border-bottom:0;background:rgba(41,151,255,.16);border-radius:8px;padding:10px 12px}}
+
+/* header-minimal: extra links live in the mobile panel only */
+.tpm-nav .links .only-m{display:none}
+@media (max-width:880px){.tpm-nav .links .only-m{display:block}}

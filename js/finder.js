@@ -83,5 +83,5 @@ function render(){
   });
   mark();
 }
-fetch(BASE+'/js/services_catalog\.json?v=20261201b').then(function(r){return r.json();}).then(function(d){data=d||[];ensure();}).catch(function(){data=[];ensure();});
+fetch(BASE+'/js/services_catalog\.json?v=20261201c').then(function(r){return r.json();}).then(function(d){data=d||[];ensure();}).catch(function(){data=[];ensure();});
 })();
