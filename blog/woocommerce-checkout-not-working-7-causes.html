@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Checkout Not Working: 7 Causes and Fixes | The People Meet</title>
+<meta name="description" content="Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="woocommerce checkout not working">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-checkout-not-working-7-causes.html">
+<meta property="og:title" content="WooCommerce Checkout Not Working: 7 Causes and Fixes">
+<meta property="og:description" content="Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-01">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WooCommerce Checkout Not Working: 7 Causes and Fixes",
+ "description": "Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr.",
+ "datePublished": "2026-12-01",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-checkout-not-working-7-causes.html"}
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261201f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WooCommerce Checkout Not Working: 7 Causes and Fixes</h1>
+   <div class="meta">By The People Meet Team · December 1, 2026 · <span class="blog-tag">WooCommerce</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>WooCommerce checkout that hangs on a spinner, returns to an empty cart, or silently fails at "Place order" is almost always one of seven things: a cache layer intercepting AJAX, a JavaScript conflict, an HTTPS mismatch, a gateway timeout, broken shipping or tax data, a session-handling fault, or a server that is running out of headroom.</strong></p>
+
+<h2>Reproduce it first: capture the failing request</h2>
+<p>Use a private browsing window so you are not logged in as an admin, add a low-priced product, and walk to checkout. Open the browser developer tools, switch to the Network panel, filter to Fetch/XHR, and enable "Preserve log" if your browser offers it. Clear the log, then repeat the failing action.</p>
+<p>What you are looking for is one request that stays "pending" forever or comes back with an error status. A long-pending request points at slow PHP or an external API call. A 403 points at a firewall rule, security plugin, or expired nonce. A 500 points at a PHP fatal error, which you confirm in your hosting error log at the same timestamp. A response that contains HTML instead of JSON is the classic cache signature. If the failure is after "Place order", check WooCommerce → Orders first — the order may exist even though the customer saw a spinner.</p>
+<p>Keep notes: which request, which status, guest or logged-in, classic or Checkout block — those four facts shortlist the cause before you touch a plugin.</p>
+
+<h2>Cause 1 and 2: cache and CDN layers intercepting wc-ajax</h2>
+<p>WooCommerce checkout depends on AJAX endpoints under <code>/wp-admin/admin-ajax.php</code> and <code>/?wc-ajax=</code> URLs. Full-page caches and CDNs love to cache or HTML-rewrite exactly those requests, because the cache does not know a cart update is user-specific. The tell-tale is a request that returns HTML, a login page, or a redirect rather than JSON.</p>
+<p>Fix it at the layer, not by disabling your cache forever. On the host or CDN, exclude admin-ajax and <code>wc-ajax</code> routes from caching. In WordPress cache plugins, enable the "do not cache pages with query strings" / logged-in exception, and turn off JavaScript minification or combination for the checkout page first, then sitewide if needed. If you use Cloudflare, switch Rocket Loader off; then clear cache on all layers — plugin, server, CDN — and retest the same product.</p>
+
+<h2>Cause 3: a JavaScript conflict on the checkout page</h2>
+<p>The checkout page is the most crowded JavaScript environment in the store: theme scripts, cart fragments, gateway JS, marketing pixels, chat widgets, minifiers. One broken script can stop the checkout script from finishing its work.</p>
+<p>The isolation test is boring and reliable. On a staging clone — not production — switch to a default theme such as Storefront and deactivate every plugin except WooCommerce and your payment gateway. Reload checkout. If it works, re-enable plugins in small batches until the spinner returns; the batch that breaks it contains the culprit. Common offenders we find: one-click upsell, cart-drawer, popup and analytics wrapper plugins. The durable fix is to unload that plugin's scripts everywhere except the pages that need them.</p>
+
+<h2>Cause 4 and 5: HTTPS mismatches and gateway timeouts</h2>
+<p>Two different failures look identical to a customer. First, mixed content: the page is HTTPS but the AJAX target is HTTP, or a security plugin's "force SSL" rule is rewriting only some URLs. The console shows a blocked or mixed-content error; fix the canonical site URL in Settings → General, and make sure the gateway library posts to the same scheme.</p>
+<p>Second, the gateway itself: the request goes out, the provider never answers in time, PHP gives up, and the customer sees a spinner or a generic failure. Open the order notes on failed orders — WooCommerce writes the gateway's rejection reason there — then open the gateway's own logs and set them to maximum verbosity. Check API keys and mode switches — a leftover test-mode toggle is a weekly occurrence — and retest with a low-value product, in test mode first, confirming exactly one order per attempt.</p>
+
+<h2>Cause 6: shipping, tax or session data breaking the order update</h2>
+<p>The order-review AJAX call recalculates shipping, tax, fees, and totals. A shipping zone with no matching method, a tax rule referencing a deleted rate table, or a fee plugin throwing on a specific cart can stall that exact request while other pages look fine.</p>
+<p>Reproduce with the customer's own address and, where possible, their cart contents. In WooCommerce → Status → Logs, look for entries at the failure timestamp. Disable fee/discount plugins one at a time and watch the totals update. Sessions can stall the review panel too — expired carts or object-cache eviction after a hosting migration; clear expired sessions under WooCommerce → Status → Tools last, after the evidence-gathering checks.</p>
+
+<h2>Cause 7: server limits, PHP drift and HPOS migration side effects</h2>
+<p>When everything above looks healthy, look under the server. A 64M memory_limit on a busy store, PHP 7.4 on a store built for 8.x, an unswept database, or a cron queue full of pending webhooks can all present as "checkout randomly hangs".</p>
+<p>Check WooCommerce → Status for PHP version and memory, review the last 200 lines of the error log for repetition patterns, and look at whether the slowness correlates with import jobs or email floods. If the store recently upgraded to High-Performance Order Storage, check plugin compatibility and keep a rollback plan. Then apply the cheap, permanent fixes: sane PHP memory, a supported PHP version, a cleaned database.</p>
+
+<p><strong>Keep reading on the site:</strong> the dedicated <a href="../services/catalog/woocommerce-checkout-optimization.html">WooCommerce checkout optimization</a> page covers what we tune after the immediate fix; <a href="../services/catalog/woocommerce-payment-gateway-integration.html">payment gateway integration</a> is where we handle the provider half; and our <a href="./woocommerce-not-working-common-issues-and-how-to-fix-them.html">general WooCommerce issues guide</a> lists the routine failures that are less urgent than a dead checkout.</p>
+
+<p><strong>Need a second pair of eyes today?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we scope checkout repairs on a short call, then fix at $49/hr targeted.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: How do I know whether it is a plugin conflict or a cache problem?</h3>
+<p>HTML where JSON should be means cache or redirect; a console script error means JS conflict. If unsure, exclude wc-ajax from cache first (a two-minute test), then run plugin isolation on staging.</p>
+<h3>Q2: Should I deactivate plugins on the live store during business hours?</h3>
+<p>No. Deactivating a payment or shipping plugin on live can break checkout in a new way. Clone to staging; if that is impossible, change only reversible settings and schedule plugin isolation for a quiet window with a rollback note.</p>
+<h3>Q3: Customers say checkout worked yesterday — what changed most often?</h3>
+<p>In practice: a plugin auto-update, a new marketing script, a gateway credential change, or an expired TLS certificate on a callback. Compare yesterday's changes before deep debugging; a one-line changelog often saves an hour.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>woocommerce.com/document/endless-loadingspinner-on-the-checkout-page — official diagnostic flow for the endless spinner</li>
+<li>woocommerce.com/posts/troubleshooting-failed-orders — failed order status and gateway notes</li>
+<li>wordpress.org/support/topic/checkout-page-not-loading-orders-not-processing — real-world isolation walkthrough (staging, theme switch, shipping zones)</li>
+<li>codeable.io/blog/woocommerce-checkout-errors — AJAX/SSL failure patterns on checkout pages</li>
+<li>reddit.com/r/woocommerce/comments/12cohvm/endless_loading_in_checkout — community triage checklist (cache, permalinks, forced HTTPS)</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+/* ads.css — PPC landing page styles, brand The People Meet */
+:root {
+  --primary: #0071e3;
+  --primary-hover: #0066cc;
+  --ink: #1a1a1a;
+  --muted: #5a5a5a;
+  --success: #28a745;
+  --bg-light: #f8f9fa;
+}
+
+/* --- Header: brand + ONE CTA only, NO nav --- */
+.ads-header {
+  background: var(--bg-light);
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.ads-header .wrap {
+  max-width: 1200px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ads-header .brand {
+  font-size: 1.5rem; font-weight: 700; color: var(--ink);
+  text-decoration: none; display: flex; align-items: center; gap: 8px;
+}
+.ads-header .cta {
+  display: inline-block; background: var(--primary); color: #fff;
+  padding: 10px 20px; border-radius: 4px; text-decoration: none;
+  font-weight: 600; transition: background .2s;
+}
+.ads-header .cta:hover { background: var(--primary-hover); }
+.ads-header .cta-secondary {
+  background: transparent; color: var(--primary); border: 1px solid var(--primary);
+  padding: 10px 20px; border-radius: 4px; text-decoration: none;
+  font-weight: 600; margin-left: 12px;
+}
+.ads-header .cta-secondary:hover { background: var(--primary); color: #fff; }
+
+/* --- Hero / H1 + subheadline --- */
+.ads-hero {
+  background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+  color: #fff; padding: 60px 20px; text-align: center;
+}
+.ads-hero h1 { font-size: 2.5rem; margin-bottom: 16px; line-height: 1.2; }
+.ads-hero p { font-size: 1.2rem; margin-bottom: 32px; opacity: .9; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+/* --- Pain cards --- */
+.pain-cards { max-width: 1200px; margin: 40px auto 0; padding: 0 20px; }
+.pain-card {
+  background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;
+  padding: 24px; margin-bottom: 24px; transition: box-shadow .2s;
+}
+.pain-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+.pain-card h3 { margin-top: 0; margin-bottom: 12px; color: var(--primary); }
+.pain-card p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+
+/* --- Proof line --- */
+.proof-line {
+  background: var(--bg-light); padding: 32px 20px; margin: 40px 0;
+}
+.proof-line .wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+.proof-stat { text-align: center; }
+.proof-stat .num { font-size: 2.2rem; font-weight: 700; color: var(--primary); display: block; }
+.proof-stat .lbl { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+
+/* --- Frictionless 3-field form --- */
+.form-block { max-width: 1200px; margin: 40px auto 0; padding: 0 20px; }
+.form-block h2 { margin-top: 0; margin-bottom: 24px; color: var(--ink); }
+.form-block form { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 32px; }
+.form-block .field { margin-bottom: 20px; }
+.form-block label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--ink); }
+.form-block input, .form-block select, .form-block textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 4px;
+  font-size: 1rem; box-sizing: border-box;
+}
+.form-block textarea { min-height: 120px; resize: vertical; }
+.form-block .cta { width: 100%; background: var(--primary); color: #fff;
+  padding: 12px; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600;
+  cursor: pointer; margin-top: 16px; }
+.form-block .cta:hover { background: var(--primary-hover); }
+.form-block .fallback-links { margin-top: 16px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.form-block .fallback-links a {
+  color: var(--primary); text-decoration: underline; font-size: .9rem;
+}
+.form-block .microcopy {
+  margin-top: 16px; font-size: .85rem; color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.form-block .microcopy span { color: var(--success); }
+
+/* --- FAQ accordion --- */
+.faq-accordion { max-width: 1200px; margin: 40px auto 0; padding: 0 20px; }
+.faq-accordion details { margin-bottom: 12px; border: 1px solid #e0e0e0; border-radius: 4px; }
+.faq-accordion summary {
+  padding: 16px 20px; cursor: pointer; list-style: none;
+  user-select: none; display: flex; justify-content: space-between; align-items: center;
+  font-weight: 500; color: var(--ink);
+}
+.faq-accordion summary::after { content: '▼'; color: var(--primary); font-size: .8rem; }
+.faq-accordion details[open] summary::after { content: '▲'; color: var(--primary); font-size: .8rem; }
+.faq-accordion p { margin: 0; padding: 0 20px 16px; color: var(--muted); font-size: .9rem; }
+
+/* --- Sticky mobile CTA bar --- */
+#ads-sticky-cta {
+  background: var(--primary); color: #fff; padding: 12px 16px;
+  text-align: center; font-size: .9rem; z-index: 1000;
+  bottom: 0; left: 0; right: 0;
+}
+#ads-sticky-cta .sticky-cta-link { color: #fff; text-decoration: underline; margin-right: 12px; }
+#ads-sticky-cta .sticky-cta-btn { background: #fff; color: var(--primary); border: none;
+  padding: 6px 12px; border-radius: 4px; font-weight: 600; margin-left: 12px; }
+
+/* --- Hidden gclid/UTM inputs --- */
+#ads-gclid, #ads-utm-source, #ads-utm-medium, #ads-utm-campaign {
+  display: none; }

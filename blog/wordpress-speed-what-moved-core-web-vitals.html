@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Speed: What Actually Moves Core Web Vitals | The People Meet</title>
+<meta name="description" content="What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="core web vitals wordpress checklist">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-speed-what-moved-core-web-vitals.html">
+<meta property="og:title" content="WordPress Speed: What Actually Moves Core Web Vitals">
+<meta property="og:description" content="What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-01">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Speed: What Actually Moves Core Web Vitals",
+ "description": "What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds.",
+ "datePublished": "2026-12-01",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-speed-what-moved-core-web-vitals.html"}
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261201f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Speed: What Actually Moves Core Web Vitals</h1>
+   <div class="meta">By The People Meet Team · December 1, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>On WordPress, Core Web Vitals move when you fix things in this order: Time-to-First-Byte first (page cache, hosting, PHP version), then the LCP image (preload, dimensions, lazy-load exceptions), then the JavaScript budget behind INP, then layout stability behind CLS — and you judge success on real-user field data at the 75th percentile, not on a Lighthouse score from your desk.</strong> This is the field-first checklist we run on live WordPress sites.</p>
+
+<h2>Field data first: where Core Web Vitals are measured</h2>
+<p>Separate the two data sources first — optimizing against the wrong one is the most common wasted effort. Field data comes from real visitors via the Chrome User Experience Report — what Google uses, at the 75th percentile per page, mobile and desktop separate. Lab data is a single test run — useful for naming the failing element, useless as a success metric by itself.</p>
+<p>Where to look: PageSpeed Insights per URL, and Search Console's Core Web Vitals report sitewide. Fix the pages that fail, not the site-wide average — product pages, the home page, and checkout typically fail independently. INP also needs a minimum volume of interaction data — unmeasured pages are not failing.</p>
+
+<h2>LCP on WordPress starts with TTFB, not the hero image</h2>
+<p>LCP is the render time of the largest first-viewport element, built from four parts: TTFB, discovery delay, load time, render delay. On WordPress the first part is usually the largest — the server is still generating HTML while the visitor stares at a blank screen. Hence the highest-leverage fix is boring: a working page cache.</p>
+<p>In practice: confirm an HTML page cache actually serves repeats (check response headers on a second visit), ensure PHP runs a supported version, and give the database a hand — prune <code>wp_options</code> autoloaded entries and clean transients when the site has years of churn. A CDN in front of an uncacheable page just moves the slow origin closer — fix cache correctness first. If cacheable pages are still slow on repeat visits, the cache is bypassed, and nothing else you tune that week will matter.</p>
+
+<h2>The LCP image: preload, dimensions and lazy-loading rules</h2>
+<p>Once the server answers in time, the hero image owns the metric. Identify the actual LCP element in the lab report (it is named) — usually the featured image or banner. Preload it, set fetchpriority="high", and make sure no plugin lazy-loads it; lazy-loading your own LCP image is a self-inflicted failure, because the browser waits for a viewport approach that never comes.</p>
+<p>Then set width and height on images so the browser can lay out correctly before bytes arrive, and serve right-sized responsive variants (WebP/AVIF where the pipeline supports it — format conversion alone rarely fixes LCP because the request still begins late). Fonts join this story: self-host fonts with font-display set, preload the one or two families the first screen needs, and stop importing multiple weights nobody renders.</p>
+
+<h2>INP is a JavaScript budget, not a delay setting</h2>
+<p>INP measures how quickly the page responds to real taps, clicks and key presses across the whole visit, reporting the worst interactions at the 75th percentile. A slow tap on WordPress is a script the browser must download and run before the UI responds: chat widgets, popups, analytics wrappers, cart fragments, page-builder stacks.</p>
+<p>The honest fix is subtraction: unload scripts from pages that never need them (a form plugin's bundle on product pages, a slider sitewide), and replace analytics wrapper plugins with ones loading the platform's small official tag. Skip "delay JavaScript until interaction" settings — they improve lab scores because tests never tap; real visitors tap, and INP records that wait. Deferral in original order plus removing scripts outright is the durable path. If a tap stays slow, take a devtools trace — the fix is usually one plugin you can name.</p>
+
+<h2>CLS: reserve space for everything that arrives late</h2>
+<p>Layout shift is mostly a discipline problem: anything whose final size is unknown at layout time will push content. WordPress-specific offenders in the field are lazy-loaded images without width and height, ad slots, embeds and iframes inserted by plugins, web fonts swapping in late, and dynamic banners injected above content.</p>
+<p>The fix set: explicit dimensions on every image and iframe (WordPress adds them for media-library images automatically; hand-added ones and third-party embeds lack them), a reserved box of fixed min-height for ad units and banners, aspect-ratio wrappers around embeds, and <code>size-adjust</code> or preload strategies for fonts that currently swap late. Test on a mid-range phone, not just desktop. CLS is also the one metric that a single plugin update can regress overnight — a banner plugin that starts injecting above the fold — which is why the vitals check belongs in your post-update smoke test rather than an annual audit.</p>
+
+<h2>A fix order that holds up</h2>
+<p>Put together, the sequence that pays is: page cache and TTFB; LCP image handling; script subtraction for INP; CLS reservations; then database and hosting cleanups that keep the first two stable. Re-measure field data after each block, and stop when the 75th percentile passes on the money pages — perfect Lighthouse is not the deliverable. Then keep it passing: vitals belong in the post-update checklist and a monthly report review.</p>
+
+<p><strong>Keep reading on the site:</strong> the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals &amp; speed optimization</a> service page is where this becomes an engagement; the <a href="../services/catalog/caching-cdn-configuration.html">caching &amp; CDN configuration</a> page covers the layer that moves TTFB; and our <a href="../services/performance.html">WordPress performance optimization</a> practice pairs it with <a href="../services/catalog/wordpress-database-optimization.html">database optimization</a> for the autoload and query cleanup.</p>
+
+<p><strong>Want the failing pages named, not guessed?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we audit field data first, then fix in the order that pays, at $49/hr targeted.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Do I even need Core Web Vitals if my site is small?</h3>
+<p>The same fixes — cache, images, fewer scripts — also cut hosting costs and conversion friction; treat vitals as hygiene unless you rely on search traffic.</p>
+<h3>Q2: My Lighthouse score is 95 but Search Console shows failing URLs — which is true?</h3>
+<p>Search Console's field data. Lighthouse is one lab run on a clean laptop; field data is your real traffic at the 75th percentile. Accept field data as the score of record.</p>
+<h3>Q3: Which single change helps most on a slow WordPress site?</h3>
+<p>A correctly configured page cache that actually serves HTML on repeat visits. It directly moves TTFB, which is the first and usually largest part of LCP, and it costs minutes rather than a rebuild.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>web.dev/articles/vitals — official metric definitions and thresholds (LCP 2.5s, INP 200ms, CLS 0.1, 75th percentile)</li>
+<li>web.dev/articles/defining-core-web-vitals-thresholds — how thresholds and percentile methodology were defined</li>
+<li>corewebvitals.io/core-web-vitals/wordpress-guide — WordPress-specific LCP/TTFB and INP plugin findings</li>
+<li>wpministry.co/blog/improve-wordpress-core-web-vitals — field vs lab distinction and per-metric WordPress fixes</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

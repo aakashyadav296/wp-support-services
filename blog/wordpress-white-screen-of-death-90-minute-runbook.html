@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress White Screen of Death: A 90-Minute Runbook | The People Meet</title>
+<meta name="description" content="A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress white screen fix">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-white-screen-of-death-90-minute-runbook.html">
+<meta property="og:title" content="WordPress White Screen of Death: A 90-Minute Runbook">
+<meta property="og:description" content="A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-01">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress White Screen of Death: A 90-Minute Runbook",
+ "description": "A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.",
+ "datePublished": "2026-12-01",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-white-screen-of-death-90-minute-runbook.html"}
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261201f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress White Screen of Death: A 90-Minute Runbook</h1>
+   <div class="meta">By The People Meet Team · December 1, 2026 · <span class="blog-tag">Troubleshooting</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>The WordPress white screen of death is a PHP fatal error or memory exhaustion, and a disciplined 90-minute sequence — triage, debug logging, plugin/theme isolation, memory and core checks, restore, verify — recovers most sites without losing a single post.</strong> The white page is scary; the fix is not. The reason teams stay white-screened for days is poking at plugins in a random order, on production, with no notes. Minute-box the repair, and timestamp everything as you go.</p>
+
+<h2>Minutes 0-10: triage scope before touching anything</h2>
+<p>First, establish what still works. Does wp-admin load while the front end is white? Does one page break while others render? Does the site work on mobile data but not your office network (a CDN or DNS story, not PHP)?</p>
+<p>Check three things in the first ten minutes. One: what changed last — a plugin update, a new theme, a host migration, an expired certificate, a cron import? A recent change list is usually the culprit list. Two: can you reach the server over SFTP, and do you know where wp-config.php sits? Three: when did the last backup run? Do not restore yet — restoring early can destroy the evidence you need to prevent the next one. WordPress 5.2 and later print "There has been a critical error on this website" with an email link — if you see that instead of white, the recovery email often names the exact file.</p>
+
+<h2>Minutes 10-25: turn on WP_DEBUG and read the truth</h2>
+<p>White screens hide the error; debugging prints it. Edit wp-config.php and set:</p>
+<pre><code>define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );</code></pre>
+<p>With display off, errors land in wp-content/debug.log instead of the visitor's screen — safer on a live site. Reload the broken page twice, then open debug.log and read the last lines. You are looking for one line — "PHP Fatal error: ... in /path/wp-content/plugins/&lt;name&gt;/file.php on line N" — which usually names the culprit outright.</p>
+<p>"Cannot redeclare ..." means a duplicate function across plugins; "Allowed memory size exhausted" means limits, treated later. If debug.log stays empty after two reloads, check the host's PHP error log — some hosts route fatals there. Turn display back off when done; error text on a public page is a security gift to attackers.</p>
+
+<h2>Minutes 25-45: isolate plugins and theme</h2>
+<p>The error named a folder in wp-content? Fix that plugin specifically first: rename its directory over SFTP (for example <code>plugins/seo-plug</code> to <code>seo-plug-off</code>) and reload. Renaming is better than deleting; it disables the code and preserves it for post-mortem.</p>
+<p>If no plugin was named, do the bulk test: rename the whole <code>plugins</code> folder to <code>plugins-off</code> and reload. If the site renders, the conflict was inside plugins. Rename it back, then bisect — rename half the plugins inside, reload, repeat. Five rounds of halving isolates one plugin from a hundred in minutes. While you are in there, check mu-plugins (must-use plugins load before everything and often hide here), and drop-ins like advanced-cache.php or object-cache.php in wp-content — a stale Redis or Memcached drop-in from a host migration whitescreens entire installs because it still points at a cache that no longer exists.</p>
+<p>If plugins test clean, rename the active theme folder over SFTP so WordPress falls back to a default theme; a broken theme functions file whitescreens both front end and admin.</p>
+
+<h2>Minutes 45-60: memory limits and a corrupted-core rebuild</h2>
+<p>Raise the limit in wp-config.php — <code>define( 'WP_MEMORY_LIMIT', '256M' );</code> — and in the host's php.ini panel where allowed. The honest caveat: a raise buys service, not a fix. If a plugin burns 512M, the log keeps pointing at it; raising limits is the stabilizer, isolation is the cure.</p>
+<p>If memory was not the issue and isolation failed, rebuild core the clean way. Download a fresh WordPress archive for your major version, unzip locally, delete the wp-content folder and wp-config.php sample from your copy, then upload wp-includes and wp-admin over the server's copies. This replaces potentially corrupted or modified core files without touching your content, themes, or plugins. This documented practice does not reset your site and resolves the modified-core-file failures that resurface during updates.</p>
+
+<h2>Minutes 60-75: restore from the last known-good backup, carefully</h2>
+<p>If the site is still down and production pressure is rising, restore — but restore with a plan. Restore to staging or a temporary subdomain first, and verify it boots cleanly: admin login, front page, one product, one form submission.</p>
+<p>Only then promote to production: either point the domain or copy files and database forward. Staging-first is what separates a restore that works from one that reveals a second broken layer at the worst moment. If the white screen appeared during a migration or update batch, a pre-failure backup usually boots fine on staging.</p>
+
+<h2>Minutes 75-90: verify, harden and close the loop</h2>
+<p>Recovery is not the last step; prevention is. Before closing: update plugins/themes one release at a time with debugging still on so the next failure names its file; back up the healthy state; write five lines in your notes — cause, fix, detection gap, owner, next check.</p>
+<p>Harden the patterns that caused this: add a staging environment for update testing if every incident starts at update time, install a lightweight uptime monitor so failures page within minutes instead of days, and cap risky plugins (page-builders-on-every-page is the classic).</p>
+
+<p><strong>Keep reading on the site:</strong> our <a href="../services/catalog/wordpress-emergency-support.html">WordPress emergency support</a> page explains same-day response; the <a href="./how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">full error troubleshooting guide</a> covers the database-connection and 500 class of errors; and <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> is the habit that prevents most update-day WSODs.</p>
+
+<p><strong>Site white right now?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we triage on a short call and usually hand you back a live site, targeted fixes at $49/hr.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Why turn on debugging instead of just reinstalling WordPress first?</h3>
+<p>Because reinstalling deletes the error message you need. WP_DEBUG_LOG writes the exact file and line into wp-content/debug.log; five minutes of reading replaces hours of blind reinstalling.</p>
+<h3>Q2: Is raising the memory limit cheating?</h3>
+<p>It is a stabilizer, not a cure. Exhaustion is frequently a symptom of a runaway plugin, a huge import, or a cache drop-in pointing at a dead service. Raise the limit to restore service, then read the log again to find what was consuming it.</p>
+<h3>Q3: Can I test this on production without a staging site?</h3>
+<p>Partially. Debug logging and renaming plugin folders are low-risk; bulk-installing themes and restoring databases are not. If you have no staging clone, do the safe subset, and schedule the risky part for a quiet window with a fresh backup and a rollback note.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>kinsta.com/blog/wordpress-white-screen-of-death — WSOD causes and WP_DEBUG walkthrough</li>
+<li>wpengine.com/blog/wordpress-white-screen-of-death — debug constants, memory exhaustion, HTTP 500 context</li>
+<li>fixed.net/blog/how-to-fix-the-wordpress-white-screen-of-death — memory limits, fatal error protection (WordPress 5.2+)</li>
+<li>docs.vultr.com/troubleshooting-the-wordpress-white-screen-of-death — server-side debug and memory-limit steps</li>
+<li>wordpress.org/documentation/article/debugging-in-wordpress — official WP_DEBUG / WP_DEBUG_LOG reference</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

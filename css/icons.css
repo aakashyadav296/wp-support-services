@@ -1,0 +1,12 @@
+/* Icon system — one inline SVG sprite per page, referenced with <use href="#i-...">.
+   Stroke/fill live on .ic so every instance re-colors via CSS (dark theme override below). */
+.ic{width:22px;height:22px;vertical-align:-4px;fill:none;stroke:#0071e3;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dark .ic{stroke:#2997ff}
+.tag .ic{margin-right:6px}
+.lbl .ic{margin-right:6px}
+.ic-wrap{display:block;margin-bottom:8px}
+
+/* Arrow connectors between process steps (desktop 4-up only) */
+.process > div{position:relative}
+.process > div:not(:last-child)::after{content:'';position:absolute;top:22px;right:-16px;width:14px;height:14px;border-right:2.5px solid #0071e3;border-bottom:2.5px solid #0071e3;transform:rotate(-45deg)}
+@media(max-width:900px){.process > div:not(:last-child)::after{display:none}}
