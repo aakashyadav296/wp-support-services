@@ -79,5 +79,5 @@ function build(data){
     document.body.appendChild(trigger);
   }
 }
-fetch(BASE+'/js/all_services\.json?v=20261201c').then(function(r){return r.json()}).then(build).catch(function(){build([])});
+fetch(BASE+'/js/all_services\.json?v=20261201d').then(function(r){return r.json()}).then(build).catch(function(){build([])});
 })();

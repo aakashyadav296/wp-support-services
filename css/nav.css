@@ -38,3 +38,5 @@
 /* header-minimal: extra links live in the mobile panel only */
 .tpm-nav .links .only-m{display:none}
 @media (max-width:880px){.tpm-nav .links .only-m{display:block}}
+
+.tpm-nav .mega-trigger{display:none !important}
