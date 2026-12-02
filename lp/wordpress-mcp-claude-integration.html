@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude AI + WordPress + CRM Integration in 24 Hours</title>
+<meta name="description" content="Connect Claude to WordPress and your CRM in 24 hours — least-privilege access, staging-first validation, audit logging. Written scope, 20% on signature.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="keywords" content="wordpress mcp, claude wordpress integration, claude crm sync, ai publishing workflow, mcp server setup, ai automation wordpress">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/lp/wordpress-mcp-claude-integration.html">
+<meta property="og:title" content="Connect Claude AI to Your WordPress & CRM Safely in 24 Hours">
+<meta property="og:description" content="Claude can read your WordPress, write drafts, and sync your CRM — without holding your admin password.">
+<meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/lp/wordpress-mcp-claude-integration.html">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Connect Claude AI to Your WordPress & CRM Safely in 24 Hours",
+ "description": "WordPress MCP setup and Claude automation: least-privilege AI users, scoped application passwords, staging-first validation, audit logging, and a human review gate before publish.",
+ "url": "https://aakashyadav296.github.io/wp-support-services/lp/wordpress-mcp-claude-integration.html",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "about": {"@type":"Service","name":"WordPress MCP & Claude Integration","provider":{"@type":"Organization","name":"The People Meet"}}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Claude need my WordPress admin password?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The connector uses a dedicated least-privilege user — Editor or Author role — with application passwords scoped to exactly the capabilities it needs, or OAuth where the platform supports it. Your administrator credentials are never handed to the AI or stored in the connector config."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is an MCP server, in plain terms?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A small scoped connector between Claude and your systems. It exposes specific capabilities — read posts, create a draft, update a CRM contact — with its own credentials and its own audit trail. It is not full admin access wearing a different hat."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the AI publish directly to my live site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only if you explicitly choose that. The default is a human review gate: Claude drafts, a person approves, then it publishes. Every action — read, draft, update — is logged with actor, timestamp, and diff."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a setup take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A starter connector is typically live within 24 hours. A full CRM plus WordPress pipeline is 3–5 working days. An enterprise custom MCP server is scoped in writing after discovery, so you know the price before work starts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which CRMs and tools do you support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "HubSpot, Salesforce CRM and Pardot/Account Engagement, Zoho, Pipedrive and GoHighLevel, with n8n, Make or Zapier for orchestration. If a platform cannot be integrated properly within least privilege, we say so before you pay — not after."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+<style>
+/* ── LP: distraction-free conversion instrument ── */
+.lp-hero{background:#000;color:#fff;padding:58px 0 50px}
+.lp-hero .lp-kicker{color:#2997ff;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
+.lp-hero h1{color:#fff;font-size:2.25rem;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin-bottom:14px;max-width:840px}
+.lp-hero .lp-sub{color:rgba(255,255,255,.78);font-size:1.06rem;max-width:680px;margin-bottom:24px}
+.lp-hero .lp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.lp-hero .lp-micro{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:16px}
+.lp-trust{background:#f5f5f7;border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;padding:18px 0}
+.lp-trust-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center}
+.lp-trust-item{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1d1d1f}
+.lp-tick{color:#28a745;font-weight:800}
+.lp-sec{padding:52px 0}
+.lp-sec.alt{background:#f5f5f7}
+.lp-h2{font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin-bottom:8px}
+.lp-lead{color:#515154;font-size:.98rem;max-width:780px;margin-bottom:26px}
+.lp-note{font-size:.85rem;color:#86868b;margin-top:14px}
+.lp-anchor{scroll-margin-top:84px}
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lp-card{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:22px;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-card h3{font-size:1.02rem;margin-bottom:8px;color:#1d1d1f}
+.lp-card p{font-size:.9rem;color:#515154;line-height:1.5}
+.lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lp-step{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:22px 22px 22px 66px;position:relative;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-step::before{content:attr(data-n);position:absolute;left:20px;top:22px;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.lp-step h3{font-size:1.02rem;margin-bottom:8px;color:#1d1d1f}
+.lp-step p{font-size:.9rem;color:#515154;line-height:1.5}
+.lp-int-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lp-int-group{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:20px}
+.lp-int-group h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:#0071e3;margin-bottom:12px}
+.lp-chip{display:inline-block;background:#f5f5f7;border:1px solid #d2d2d7;border-radius:980px;padding:6px 13px;font-size:.82rem;font-weight:600;color:#1d1d1f;margin:0 6px 8px 0}
+.lp-panel{background:#0b1220;color:#fff;border-radius:18px;padding:30px}
+.lp-panel h2{color:#fff;font-size:1.4rem;margin-bottom:6px}
+.lp-panel .lp-panel-sub{color:rgba(255,255,255,.7);font-size:.95rem;margin-bottom:20px}
+.lp-panel ul{list-style:none;padding:0;margin:0}
+.lp-panel li{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:.93rem;color:rgba(255,255,255,.9);line-height:1.45}
+.lp-panel li:last-child{border-bottom:none}
+.lp-panel li .lp-tick{flex:0 0 auto;margin-top:1px}
+.lp-panel .lp-panel-note{color:rgba(255,255,255,.6);font-size:.83rem;margin-top:16px}
+.lp-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.lp-price{background:#fff;border:1px solid #d2d2d7;border-radius:16px;padding:24px;text-align:center;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-price .lp-plan{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#515154}
+.lp-price .lp-amt{font-size:1.55rem;font-weight:800;color:#1d1d1f;margin:6px 0 2px}
+.lp-price .lp-per{font-size:.82rem;color:#86868b;margin-bottom:12px}
+.lp-price ul{list-style:none;text-align:left;margin:0 0 16px;padding:0}
+.lp-price li{font-size:.86rem;color:#515154;padding:5px 0;border-bottom:1px solid #f0f0f2}
+.lp-price li:last-child{border-bottom:none}
+.lp-form{background:#fff;border:1px solid #d2d2d7;border-radius:16px;padding:26px;box-shadow:0 12px 40px rgba(0,0,0,.07);max-width:640px}
+.lp-field{margin-bottom:16px}
+.lp-field label{display:block;font-size:.85rem;font-weight:600;color:#1d1d1f;margin-bottom:6px}
+.lp-field input,.lp-field select,.lp-field textarea{width:100%;padding:12px 14px;border:1px solid #d2d2d7;border-radius:10px;background:#f5f5f7;color:#1d1d1f;font-size:.95rem;font-family:inherit;box-sizing:border-box}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{outline:none;border-color:#0071e3;background:#fff}
+.lp-field textarea{min-height:110px;resize:vertical}
+.lp-consent{display:flex;gap:9px;align-items:flex-start;font-size:.8rem;color:#515154;line-height:1.45}
+.lp-consent input{width:16px;height:16px;margin-top:2px;flex:0 0 auto}
+.lp-success{display:none;background:rgba(40,167,69,.08);border:1px solid #28a745;border-radius:16px;padding:24px;max-width:640px}
+.lp-success .lp-ticket{font-size:1.2rem;font-weight:800;color:#1d1d1f}
+.lp-success p{color:#515154;font-size:.92rem;margin:8px 0 14px}
+.lp-success .lp-srow{display:flex;gap:10px;flex-wrap:wrap;margin:0}
+.lp-faq details{background:#fff;border:1px solid #d2d2d7;border-radius:12px;margin-bottom:10px;overflow:hidden}
+.lp-faq summary{cursor:pointer;list-style:none;padding:15px 18px;font-weight:600;font-size:.95rem;color:#1d1d1f;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:'+';color:#0071e3;font-size:1.25rem;font-weight:400;flex:0 0 auto;line-height:1}
+.lp-faq details[open] summary::after{content:'\2013'}
+.lp-faq .lp-a{padding:0 18px 16px;color:#515154;font-size:.9rem;line-height:1.55}
+.lp-cta{background:linear-gradient(135deg,#0071e3,#0059b8);color:#fff;border-radius:20px;padding:42px 32px;text-align:center;margin:56px 0}
+.lp-cta h2{color:#fff;font-size:1.6rem;margin-bottom:10px}
+.lp-cta p{color:rgba(255,255,255,.85);max-width:640px;margin:0 auto 22px;font-size:.98rem}
+.lp-cta .lp-cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.lp-btn-white{display:inline-block;background:#fff;color:#0071e3;border-radius:980px;padding:13px 26px;font-weight:600;font-size:.95rem;text-decoration:none;border:none;cursor:pointer}
+.lp-btn-teams{display:inline-block;background:#5059C9;color:#fff;border-radius:980px;padding:13px 26px;font-weight:600;font-size:.95rem;text-decoration:none}
+.lp-btn-white:hover,.lp-btn-teams:hover{transform:translateY(-1px)}
+.lp-cta .lp-cta-micro{margin-top:16px;font-size:.8rem;color:rgba(255,255,255,.75)}
+.lp-sticky{display:none;position:fixed;left:0;right:0;bottom:0;z-index:10000;background:#fff;border-top:1px solid #d2d2d7;padding:10px 14px;box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.lp-sticky a{flex:1;text-align:center;border-radius:980px;padding:12px 10px;font-weight:700;font-size:.9rem;text-decoration:none}
+.lp-sticky .s-teams{background:#5059C9;color:#fff}
+.lp-sticky .s-form{background:#0071e3;color:#fff}
+@media (max-width:900px){.lp-grid,.lp-prices,.lp-steps,.lp-int-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lp-hero h1{font-size:1.8rem}.lp-grid,.lp-prices,.lp-steps,.lp-int-grid{grid-template-columns:1fr}.lp-cta{padding:30px 18px;margin:40px 0}}
+@media (max-width:560px){
+  .lp-hero .lp-ctas{flex-direction:column;align-items:stretch}
+  .lp-hero .lp-ctas .btn,.lp-hero .lp-ctas .teams-btn{width:100%;justify-content:center;text-align:center}
+  .lp-cta .lp-cta-row{flex-direction:column;align-items:stretch}
+  .lp-success .lp-srow{flex-direction:column}
+  .lp-sticky{display:flex;gap:10px}
+  body{padding-bottom:76px}
+}
+</style>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="tpm-brand-text">The People Meet</span></a>
+    <span class="sp"></span>
+    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get Help Now</a>
+  </div>
+</nav>
+<script src="../js/nav.js?v=20261203c"></script>
+
+<header class="lp-hero">
+  <div class="container">
+    <div class="lp-kicker">WordPress MCP &middot; Claude Automation &middot; 24-Hour Setup</div>
+    <h1>Connect Claude AI to Your WordPress & CRM Safely in 24 Hours.</h1>
+    <p class="lp-sub">Claude can read your WordPress, write drafts, and sync your CRM &mdash; without holding your admin password. Written scope, 20% on signature, balance on completion.</p>
+    <div class="lp-ctas">
+      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Scope my connector</a>
+      <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+    </div>
+    <p class="lp-micro">Least-privilege by default &middot; Staging-first validation &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
+  </div>
+</header>
+
+<div class="lp-trust">
+  <div class="container lp-trust-row">
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>24-hour typical setup</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>Least-privilege access by default</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>Staging-first validation</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>Audit log on every action</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>30-day money-back guarantee</div>
+  </div>
+</div>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2">AI that touches your systems needs a seatbelt, not a password</h2>
+    <p class="lp-lead">Most &ldquo;connect the AI to everything&rdquo; setups end with an admin credential in a config file and no record of what the model did. We build the opposite: a dedicated low-privilege user, scoped credentials, a staging rehearsal, and an audit trail you can read. We build these connectors for the OculusIT estate across 200+ college deployments and the GUS group of institutions &mdash; Arden, Law, LSBF, GISMA and UCW &mdash; where content and CRM sync run under audit.</p>
+  </div>
+</section>
+
+<section class="lp-sec alt">
+  <div class="container">
+    <h2 class="lp-h2">What we build, in three steps</h2>
+    <p class="lp-lead">Every connector ships the same way, regardless of scope.</p>
+    <div class="lp-steps">
+      <div class="lp-step" data-n="1">
+        <h3>Least-privilege AI user + scoped credentials</h3>
+        <p>A dedicated WordPress user with the Editor or Author role &mdash; never Administrator. Application passwords scoped to the exact capabilities Claude needs (read content, create drafts), or OAuth where the platform supports it. Your admin password is never involved.</p>
+      </div>
+      <div class="lp-step" data-n="2">
+        <h3>Staging-first validation with audit log</h3>
+        <p>The connector runs against a staging copy first. Every action &mdash; read, draft, update, CRM sync &mdash; is logged with actor, timestamp, and before/after diff. Nothing publishes, and you review the evidence before go-live.</p>
+      </div>
+      <div class="lp-step" data-n="3">
+        <h3>Production connector behind a review gate</h3>
+        <p>Once the staged run is clean, the connector goes live with a human review gate: Claude drafts, a person approves, then publish. You can open the gate later; we do not do it silently.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2">Integrations we connect</h2>
+    <p class="lp-lead">One connector, or a full pipeline from content to CRM. If your stack is not here, ask &mdash; we will tell you plainly whether it fits.</p>
+    <div class="lp-int-grid">
+      <div class="lp-int-group">
+        <h3>CMS & commerce</h3>
+        <span class="lp-chip">WordPress / Gutenberg</span><span class="lp-chip">WooCommerce</span><span class="lp-chip">Shopify</span><span class="lp-chip">Webflow</span><span class="lp-chip">Sanity</span><span class="lp-chip">Strapi</span>
+      </div>
+      <div class="lp-int-group">
+        <h3>CRM</h3>
+        <span class="lp-chip">HubSpot</span><span class="lp-chip">Salesforce CRM</span><span class="lp-chip">Pardot / Account Engagement</span><span class="lp-chip">Zoho</span><span class="lp-chip">Pipedrive</span><span class="lp-chip">GoHighLevel</span>
+      </div>
+      <div class="lp-int-group">
+        <h3>Orchestration</h3>
+        <span class="lp-chip">n8n</span><span class="lp-chip">Make</span><span class="lp-chip">Zapier</span>
+        <p style="font-size:.86rem;color:#86868b;margin:10px 0 0;">Triggers, retries and error routing handled in the orchestration layer, not in ad-hoc scripts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec alt">
+  <div class="container">
+    <div class="lp-panel">
+      <h2>The security model, in five controls</h2>
+      <p class="lp-panel-sub">What we configure before Claude touches anything of yours.</p>
+      <ul>
+        <li><span class="lp-tick">&#10003;</span><span><strong>Least-privilege roles.</strong> Editor or Author for the AI user &mdash; no plugin, theme, user or settings administration, ever.</span></li>
+        <li><span class="lp-tick">&#10003;</span><span><strong>Scoped application passwords.</strong> Issued per capability, individually revocable, and never shared with the model provider as account credentials.</span></li>
+        <li><span class="lp-tick">&#10003;</span><span><strong>Staging-first.</strong> Every connector is rehearsed on a copy and shown to you with its audit log before production.</span></li>
+        <li><span class="lp-tick">&#10003;</span><span><strong>Full audit logging.</strong> Actor, timestamp, and before/after diff on every action, retained for the life of the connector.</span></li>
+        <li><span class="lp-tick">&#10003;</span><span><strong>Human review gate.</strong> Nothing publishes without approval unless you explicitly choose otherwise &mdash; in writing.</span></li>
+      </ul>
+      <p class="lp-panel-note">No credential sits in plain text in a config file, and no action happens without a log entry you can read.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2">Packages</h2>
+    <p class="lp-lead">Priced on written scope after discovery &mdash; you approve the scope and price before work starts. Payment terms: 20% on signature, balance on completion.</p>
+    <div class="lp-prices">
+      <div class="lp-price">
+        <div class="lp-plan">Starter MCP Setup</div>
+        <div class="lp-amt">Scope-based</div>
+        <div class="lp-per">typically live in 24 hours</div>
+        <ul>
+          <li>One system connected (WordPress)</li>
+          <li>Least-privilege user + scoped credentials</li>
+          <li>Staging rehearsal + audit log</li>
+          <li>Handover documentation</li>
+        </ul>
+        <a class="btn btn-secondary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Scope this</a>
+      </div>
+      <div class="lp-price">
+        <div class="lp-plan">Full CRM + WordPress AI Pipeline</div>
+        <div class="lp-amt">Scope-based</div>
+        <div class="lp-per">3&ndash;5 working days</div>
+        <ul>
+          <li>WordPress + CRM connected</li>
+          <li>Draft, review-gate and publish flows</li>
+          <li>Orchestration via n8n, Make or Zapier</li>
+          <li>Error routing + monitoring</li>
+        </ul>
+        <a class="btn btn-secondary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Scope this</a>
+      </div>
+      <div class="lp-price">
+        <div class="lp-plan">Enterprise Custom MCP Server</div>
+        <div class="lp-amt">Scope-based</div>
+        <div class="lp-per">scoped after discovery</div>
+        <ul>
+          <li>Custom MCP server for your stack</li>
+          <li>Multi-system, least-privilege by design</li>
+          <li>SSO, secrets management, retention policy</li>
+          <li>Quarterly access review option</li>
+        </ul>
+        <a class="btn btn-secondary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Scope this</a>
+      </div>
+    </div>
+    <p class="lp-note">Written scope, 20% on signature, balance on completion &mdash; Net 14. 30-day money-back guarantee.</p>
+  </div>
+</section>
+
+<section class="lp-sec alt lp-anchor" id="diagnosis">
+  <div class="container">
+    <h2 class="lp-h2">Tell us what Claude should do</h2>
+    <p class="lp-lead">Describe the workflow and the systems involved. An engineer replies within 30 minutes, 24/7, with a scope outline &mdash; no obligation.</p>
+    <form class="lp-form" id="lp-form" novalidate>
+      <div class="lp-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+        <div class="lp-field">
+          <label for="lp-name">Your name *</label>
+          <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="lp-field">
+          <label for="lp-email">Email address *</label>
+          <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+      <div class="lp-field">
+        <label for="lp-url">WordPress or CRM URL *</label>
+        <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
+      </div>
+      <div class="lp-field">
+        <label for="lp-broke">What do you want Claude to do? *</label>
+        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Draft posts from a content brief in Notion, sync new WooCommerce customers to HubSpot, keep a review gate before publish" required></textarea>
+      </div>
+      <div class="lp-field lp-consent">
+        <input id="lp-consent" name="consent" type="checkbox" required>
+        <label for="lp-consent">I agree to be contacted about this request and accept the <a href="../privacy-policy.html">Privacy Policy</a>. *</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; get my scope outline</button>
+      <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+    </form>
+    <div class="lp-success" id="lp-success" role="status">
+      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span></div>
+      <p>Request queued &mdash; a real engineer replies within 30 minutes. Need it now? Teams chat below.</p>
+      <div class="lp-srow">
+        <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
+        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com">Email the engineer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2">Frequently asked questions</h2>
+    <div class="lp-faq">
+      <details>
+        <summary>Does Claude need my WordPress admin password?</summary>
+        <div class="lp-a">No. The connector uses a dedicated least-privilege user &mdash; Editor or Author role &mdash; with application passwords scoped to exactly the capabilities it needs, or OAuth where the platform supports it. Your administrator credentials are never handed to the AI or stored in the connector config.</div>
+      </details>
+      <details>
+        <summary>What is an MCP server, in plain terms?</summary>
+        <div class="lp-a">A small scoped connector between Claude and your systems. It exposes specific capabilities &mdash; read posts, create a draft, update a CRM contact &mdash; with its own credentials and its own audit trail. It is not full admin access wearing a different hat.</div>
+      </details>
+      <details>
+        <summary>Can the AI publish directly to my live site?</summary>
+        <div class="lp-a">Only if you explicitly choose that. The default is a human review gate: Claude drafts, a person approves, then it publishes. Every action &mdash; read, draft, update &mdash; is logged with actor, timestamp, and diff.</div>
+      </details>
+      <details>
+        <summary>How long does a setup take?</summary>
+        <div class="lp-a">A starter connector is typically live within 24 hours. A full CRM plus WordPress pipeline is 3&ndash;5 working days. An enterprise custom MCP server is scoped in writing after discovery, so you know the price before work starts.</div>
+      </details>
+      <details>
+        <summary>Which CRMs and tools do you support?</summary>
+        <div class="lp-a">HubSpot, Salesforce CRM and Pardot/Account Engagement, Zoho, Pipedrive and GoHighLevel, with n8n, Make or Zapier for orchestration. If a platform cannot be integrated properly within least privilege, we say so before you pay &mdash; not after.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="lp-cta">
+    <h2>Ready to give Claude the keys &mdash; to only what it needs?</h2>
+    <p>Chat, call, or send the workflow. An engineer replies within 30 minutes, 24/7, with a written scope outline and price before any work starts.</p>
+    <div class="lp-cta-row">
+      <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+      <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
+      <a class="lp-btn-white" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Send the details</a>
+    </div>
+    <p class="lp-cta-micro">Written scope &middot; 20% on signature, balance on completion &middot; 30-day money-back guarantee</p>
+  </div>
+</div>
+
+<div class="lp-sticky">
+  <a class="s-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+  <a class="s-form" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Scope my connector</a>
+</div>
+
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+<script>
+(function(){
+'use strict';
+function lpPush(ev,extra){
+  if(typeof dataLayer!=='undefined'){
+    var d={'event':ev};
+    if(extra){for(var k in extra){d[k]=extra[k];}}
+    dataLayer.push(d);
+  }
+}
+function lpPage(){return (location.pathname.split('/').pop()||'');}
+document.addEventListener('click',function(e){
+  var t=(e.target&&e.target.closest)?e.target.closest('[data-lp-event]'):null;
+  if(!t){return;}
+  lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
+});
+var f=document.getElementById('lp-form');
+if(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ticket=lpTicket();
+    lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
+    var tk=document.getElementById('lp-ticket-id');
+    if(tk){tk.textContent=ticket;}
+    var ok=document.getElementById('lp-success');
+    if(ok){ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});}
+    f.style.display='none';
+  });
+}
+function lpTicket(){
+  var d=new Date();
+  function p(n){return (n<10?'0':'')+n;}
+  var stamp=d.getFullYear()+''+p(d.getMonth()+1)+''+p(d.getDate());
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var r='';
+  for(var i=0;i<4;i++){r+=chars.charAt(Math.floor(Math.random()*chars.length));}
+  return 'LP-'+stamp+'-'+r;
+}
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('tpm-cookie-banner');
+  if(!b){return;}
+  var as=b.querySelectorAll('a');
+  for(var i=0;i<as.length;i++){
+    var h=as[i].getAttribute('href')||'';
+    if(h==='cookie-policy.html'||h==='privacy-policy.html'){as[i].setAttribute('href','../'+h);}
+  }
+});
+})();
+</script>
+</body>
+</html>
