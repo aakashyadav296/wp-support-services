@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WordPress MCP & Claude Integration | The People Meet</title>
+<meta name="description" content="WordPress MCP and Claude integration - secure setup of the WordPress 6.9+ MCP Adapter and Easy MCP AI with Claude Desktop, Claude Code, HubSpot, Salesforce and n8n. Staging-first, audit-logged.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f"><link rel="stylesheet" href="../../css/animations.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"WordPress MCP & Claude Integration","description":"Secure setup of the WordPress Model Context Protocol adapter with Claude Desktop, Claude Code, and CRM/CMS integrations — least-privilege, staging-first, audit-logged.","provider":{"@type":"Organization","name":"The People Meet"},"areaServed":"Worldwide","serviceType":"AI Integration"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is giving an AI access to my WordPress site safe?","acceptedAnswer":{"@type":"Answer","text":"With the right architecture, yes. The AI gets a dedicated least-privilege user — Author or Editor role with only the capabilities it needs — authenticated through a scoped application password or OAuth 2.1, never an admin login. Every action runs on staging first, and every connector action is written to an audit log. An AI agent can only break what its role permits it to touch."}},
+{"@type":"Question","name":"What is the WordPress MCP Adapter?","acceptedAnswer":{"@type":"Answer","text":"It is the bridge that exposes your WordPress content, media, and settings to Model Context Protocol clients such as Claude Desktop and Claude Code. With WordPress 6.9+ the Abilities API and the MCP Adapter let an assistant read pages, draft posts, and manage media through defined, permissioned abilities instead of raw admin access."}},
+{"@type":"Question","name":"Which CRMs can Claude sync with through MCP?","acceptedAnswer":{"@type":"Answer","text":"HubSpot, Salesforce CRM and Account Engagement (Pardot), Zoho CRM, Pipedrive, and GoHighLevel all connect through scoped API credentials. Leads from WordPress forms and WooCommerce orders can be mapped, enriched, and routed into lifecycle journeys — SFMC and Braze environments run through the same n8n orchestration layer."}},
+{"@type":"Question","name":"How long does the setup take?","acceptedAnswer":{"@type":"Answer","text":"A Starter MCP Setup is normally live within 24 hours of scope confirmation. Full pipelines with CRM sync and n8n orchestration run to a written milestone plan — typically one to two weeks depending on how many systems are in scope."}},
+{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour."}}
+]}
+</script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+</defs></svg>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0071e3);font-size:.85rem;letter-spacing:.08em;">Agentic AI & Automation</p>
+<h1>WordPress MCP & Claude Integration</h1><p>Claude reads your WordPress, drafts your content, and syncs your CRM — without holding your admin password.</p>
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Schedule a Meeting - Teams Chat</a>
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Microsoft Teams</a>
+<button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div></div></div>
+<section class="section"><div class="container" style="max-width:820px;">
+<h2>What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Least-privilege AI access, never an admin login</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>Staging-first with a full audit log</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Live in 24 hours for the starter scope</span></span></div>
+<div class="flow-note" style="margin-top:28px;"><strong>Connect directly on Microsoft Teams.</strong>
+Chat: <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com</a><br>
+Call: <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com</a><br>
+Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+<div style="margin-top:24px;"><a href="../../services.html" class="btn">&larr; All services</a></div>
+</div></section>
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+<h2>What WordPress MCP & Claude Integration covers</h2>
+<p class="cat-intro">This service connects Claude — Claude Desktop, Claude.ai, or Claude Code — to your WordPress site and your CRM through the Model Context Protocol, with the security posture an enterprise actually needs. On WordPress 6.9+ that means the Abilities API and the MCP Adapter: the assistant works through defined, permissioned abilities (read a page, draft a post, list media) rather than raw database access. On any stack, the Easy MCP AI plugin runs an OAuth server for the same outcome. Every connector is scoped, staged, logged, and human-reviewed before anything publishes.</p>
+<h3>Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Claude Desktop &#8596; WordPress connector setup</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>WordPress 6.9+ MCP Adapter / Abilities API</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Easy MCP AI OAuth server</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Form leads &rarr; HubSpot / Salesforce / Pardot</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>WooCommerce order sync</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>n8n / Make / Zapier orchestration</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Multi-CMS content operations</span></span></div>
+
+<h2>The security architecture</h2>
+<p>An AI agent can only break what its role permits it to touch. That single rule drives the whole design:</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>A dedicated AI user, least privilege</strong> — a new WordPress user in the Author or Editor role with only the capabilities the workflow needs. Never an administrator, never your own login.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Scoped credentials</strong> — application passwords limited to the exact capabilities in use, or OAuth 2.1 scopes through the Easy MCP server. Revocation is one click when a project ends.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Staging first, production last</strong> — every ability is validated on a staging clone. Production cutover happens only after the audit log shows clean, expected behaviour.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Audit logging and a human gate</strong> — every connector action is logged with actor, timestamp, and payload. Nothing publishes to production without human review.</span></div>
+</div>
+
+<h2>Integrations that connect</h2>
+<h3>CRM & marketing platforms</h3><div class="cat-tags">
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>HubSpot (forms, deals, workflows)</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Salesforce CRM & Account Engagement (Pardot)</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Salesforce Marketing Cloud & Braze (via n8n)</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Zoho CRM</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Pipedrive</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>GoHighLevel</span></span>
+</div>
+<h3>CMS & commerce</h3><div class="cat-tags">
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>WordPress — Gutenberg blocks, custom post types</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>WooCommerce — products, orders, coupons</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>Shopify</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Webflow · Sanity · Strapi</span></span>
+</div>
+<h3>Workflow orchestration</h3><div class="cat-tags">
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>n8n (self-hosted, version-controlled)</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>Make · Zapier · direct REST APIs</span></span>
+</div>
+
+<h2>Setup packages</h2>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Starter MCP Setup</strong> — Claude Desktop or Claude Code connected to one WordPress site: least-privilege user, scoped credentials, staging validation, audit log. Live within 24 hours of scope.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Full CRM + WordPress AI Pipeline</strong> — the starter scope plus form and WooCommerce lead sync into your CRM, enrichment and routing through n8n, and SFMC/Braze lifecycle handoff. Milestone plan, one to two weeks.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Enterprise Custom MCP Server</strong> — a purpose-built MCP server over your internal systems with role mapping per team, custom abilities, and an audit pipeline your compliance team can read.</span></div>
+</div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px;">Every package starts with a written scope and a fixed quote: 20% on signature, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+
+<h2>How the work is delivered</h2>
+<p>Scope first — which systems, which abilities, which human gates. Then the environment: staging clone, AI user with least privilege, scoped credentials. Then validation: every ability exercised on staging, results checked against the audit log, rollback confirmed. Then production cutover, with a runbook that documents what the agent may and may not touch. The handover includes the credential inventory, the audit-log location, and the exact revocation steps.</p>
+<h3>What you get at handover</h3><div class="cat-deliver"><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>A tested, scoped MCP connection</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Security documentation: roles, scopes, revocation</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Audit log and verification evidence</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>A runbook your team can operate without me</strong></span></div></div>
+<h2>Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>You publish frequently enough that AI drafting pays for itself, your CRM data matters, and someone on your team can review output before it ships. If your WordPress runs an outdated PHP or unmaintained plugins, that is fixed first — an agent on an unstable base amplifies the instability.</p></div>
+<div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Tell me the task you want the AI to do every week — the content type, the destination CRM, and who approves the output. That is enough to scope the smallest safe first step.</p></div></div>
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Discuss WordPress MCP setup on Teams</a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div></div></footer>
+<script src="../../js/support.js?v=20261201f"></script><script src="../../js/mega.js?v=20261201f"></script>
+<script src="../../js/motion.js?v=20261201f"></script>
+<script src="../../js/finder.js?v=20261201f"></script>
+<script src="../../js/art.js?v=20261201f"></script>
+<script src="../../js/three.min.js?v=20261201f"></script>
+<script src="../../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../../privacy-policy.html">Privacy Policy</a> · <a href="../../terms.html">Terms</a> · <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../cookie-policy.html">Cookie Policy</a> · <a href="../../gdpr.html">GDPR</a> · <a href="../../author.html">About</a> · <a href="../../archive.html">Site Archive</a></div>
+<script src="../../js/popup.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>
