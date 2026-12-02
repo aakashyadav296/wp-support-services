@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM MCP Integrations with Claude & AI Agents | The People Meet</title>
+<meta name="description" content="CRM MCP integrations: connect Claude and AI agents to Salesforce CRM, Pardot, SFMC, Data Cloud, HubSpot, Zoho, Pipedrive, GoHighLevel, Marketo and Dynamics 365 with least-privilege, audit-logged access.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-bridge.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-bridge.jpg">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f"><link rel="stylesheet" href="../../css/animations.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"CRM MCP Integrations with Claude","description":"Model Context Protocol integrations connecting Claude and AI agents to Salesforce (CRM, Pardot, SFMC, Data Cloud), HubSpot, Zoho, Pipedrive, GoHighLevel, Marketo and Dynamics 365 — least-privilege, audit-logged, staging-first.","provider":{"@type":"Organization","name":"The People Meet"},"areaServed":"Worldwide","serviceType":"AI Integration"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which CRMs support MCP connections with Claude today?","acceptedAnswer":{"@type":"Answer","text":"Salesforce (CRM, Account Engagement/Pardot, Marketing Cloud and Data Cloud), HubSpot, Zoho CRM, Pipedrive, GoHighLevel, Adobe Marketo Engage, and Microsoft Dynamics 365 all expose REST APIs that an MCP server can wrap as scoped tools. Where a vendor ships an official connector we use it; where it does not, the MCP server runs against the vendor's own REST endpoints on infrastructure you control."}},
+{"@type":"Question","name":"Can an AI agent really be trusted with write access to my CRM?","acceptedAnswer":{"@type":"Answer","text":"With the right boundaries, yes. The agent works through scoped OAuth 2.1 permissions and a dedicated integration user — never a personal admin login. Every write goes to staging first, dry-run previews show the exact payload before commit, and every action lands in an audit log with actor, timestamp, and diff. Sensitive objects (permissions, sharing rules, financial fields) stay outside the agent's scope entirely."}},
+{"@type":"Question","name":"What agentic CRM workflows are worth building first?","acceptedAnswer":{"@type":"Answer","text":"The three that pay for themselves fastest: lead triage and routing (classification, dedupe, scoring, owner assignment), enrichment and hygiene (fill missing firmographics, flag decay), and journey triggers (moving a record into the right SFMC journey, Braze canvas, or HubSpot workflow based on evidence rather than guesses). All three are auditable, which is what makes them safe to automate."}},
+{"@type":"Question","name":"How does this handle data privacy and consent?","acceptedAnswer":{"@type":"Answer","text":"Consent state travels with the record, not with the message. The agent checks suppression and consent fields before any outbound action, logs the decision, and refuses the action on conflict instead of guessing. GDPR and HIPAA-adjacent deployments get field-level scoping so regulated attributes never enter the agent's context window."}},
+{"@type":"Question","name":"What does a CRM MCP project cost?","acceptedAnswer":{"@type":"Answer","text":"Quoted in writing before work starts: 20% on signature of the statement of work, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour, with a 30-day money-back guarantee on eligible support work."}}
+]}
+</script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+</defs></svg>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0071e3);font-size:.85rem;letter-spacing:.08em;">Agentic CRM Operations</p>
+<h1>CRM MCP Integrations with Claude</h1><p>Claude reads, enriches, and routes your CRM records — on scoped, audit-logged access, never an admin login.</p>
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Schedule a Meeting - Teams Chat</a>
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Microsoft Teams</a>
+<button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div></div></div>
+<section class="section"><div class="container" style="max-width:820px;">
+<h2>What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Least-privilege OAuth scopes, never admin</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>Dry-run previews before every commit</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Audit log your compliance team can read</span></span></div>
+<div class="flow-note" style="margin-top:28px;"><strong>Connect directly on Microsoft Teams.</strong>
+Chat: <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com</a><br>
+Call: <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com</a><br>
+Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+<div style="margin-top:24px;"><a href="../../services.html" class="btn">&larr; All services</a></div>
+</div></section>
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+<h2>What CRM MCP Integration covers</h2>
+<p class="cat-intro">This service connects Claude — Claude Desktop, Claude Code, or your own agents — to your CRM through the Model Context Protocol. The MCP server wraps your CRM's REST API as scoped tools: search records, read objects, propose updates, trigger journeys. The agent acts through a dedicated integration identity with least-privilege OAuth 2.1 scopes, every write previews as a dry-run before commit, and every action lands in an audit log. Sensitive surfaces — permissions, sharing rules, financial fields — stay outside the agent's scope entirely.</p>
+<h3>Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Claude &#8596; Salesforce CRM</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Pardot / Account Engagement</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>SFMC & Data Cloud</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>HubSpot · Zoho · Pipedrive · GoHighLevel</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Marketo · Dynamics 365</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Lead triage & routing agents</span></span></div>
+
+<h2>Platform coverage</h2>
+<h3>Salesforce family</h3><div class="cat-tags">
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Salesforce CRM — leads, contacts, accounts, opportunities, tasks</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span>Account Engagement (Pardot) — lists, engagement programs, scoring</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>Marketing Cloud — data extensions, journeys, sends (via scoped API)</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Data Cloud — identity resolution, unified profiles, segments</span></span>
+</div>
+<h3>Other CRMs & marketing platforms</h3><div class="cat-tags">
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>HubSpot — contacts, deals, workflows, tickets</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>Zoho CRM — modules, layouts, automation rules</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>Pipedrive — pipelines, activities, filters</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>GoHighLevel — pipelines, calendars, automations</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Adobe Marketo Engage — programs, smart campaigns</span></span>
+<span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Microsoft Dynamics 365 — entities, views, plugins</span></span>
+</div>
+
+<h2>The agentic workflows this unlocks</h2>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Lead triage and routing</strong> — classify, dedupe, score, and assign by evidence: source, firmographics, behaviour, and stated intent. The agent writes the reasoning into the record, not just the outcome.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Enrichment and hygiene</strong> — fill missing fields from public sources, flag decay, propose conservative merges with a pre-merge diff for human approval.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Journey triggers</strong> — move records into the right SFMC journey, Braze canvas, or HubSpot workflow based on evidence rather than guesses, with consent checked before any outbound action.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Reporting and analysis</strong> — natural-language queries against pipeline, campaign, and lifecycle data, answered with the query that produced the number so results are reproducible.</span></div>
+</div>
+
+<h2>The security architecture</h2>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>Dedicated integration user</strong> — a named, permission-limited identity. Never a personal admin account, never shared credentials.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Scoped OAuth 2.1</strong> — only the objects and fields the workflow needs. Certificates and secrets live in your vault, revocation is one call.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Staging-first, dry-run commits</strong> — sandbox validation, payload preview, rollback plan, then production.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Audit log and human gate</strong> — every action recorded with actor, timestamp, payload hash, and diff. Regulated fields (health data, financials) never enter the agent's context.</span></div>
+</div>
+
+<h2>Setup packages</h2>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Connector Setup</strong> — one CRM connected: integration user, scoped OAuth, dry-run mode, audit log, Claude connector. Live within 24 hours of scope.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Agentic CRM Pipeline</strong> — the connector plus triage, enrichment, and journey-trigger workflows with review gates and rollback. Milestone plan, one to two weeks.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Multi-CRM Command Layer</strong> — one Claude workspace across CRM, CMS, and ESP with a unified identity model, governed writes, and a single audit trail.</span></div>
+</div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px;">Every package starts with a written scope and a fixed quote: 20% on signature, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+
+<h2>How the work is delivered</h2>
+<p>Scope first — which systems, which objects, which agent abilities, which human gates. Then the environment: sandbox, integration user, scoped credentials. Then validation: every tool exercised against sandbox records, results checked against the audit log, rollback confirmed. Then production cutover with a runbook covering allowed scopes, dry-run replay, and revocation. The handover includes the credential inventory, the audit-log location, and the exact revocation steps.</p>
+<h3>What you get at handover</h3><div class="cat-deliver"><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>A tested, scoped CRM MCP connection</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Security documentation: users, scopes, revocation</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Audit log and verification evidence</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>A runbook your team can operate without me</strong></span></div></div>
+<h2>Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>Your CRM data matters, records change often enough to justify automation, and a named person reviews output before it ships. If your instance has unresolved identity conflicts (one contact, three emails), that is fixed first — an agent on dirty data amplifies the dirt.</p></div>
+<div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Tell me the task the agent should do every week — the object it touches, the destination journey, and who approves the write. That is enough to scope the smallest safe first step.</p></div></div>
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Discuss CRM MCP setup on Teams</a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div></div></footer>
+<script src="../../js/support.js?v=20261201f"></script><script src="../../js/mega.js?v=20261201f"></script>
+<script src="../../js/motion.js?v=20261201f"></script>
+<script src="../../js/finder.js?v=20261201f"></script>
+<script src="../../js/art.js?v=20261201f"></script>
+<script src="../../js/three.min.js?v=20261201f"></script>
+<script src="../../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../../privacy-policy.html">Privacy Policy</a> · <a href="../../terms.html">Terms</a> · <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../cookie-policy.html">Cookie Policy</a> · <a href="../../gdpr.html">GDPR</a> · <a href="../../author.html">About</a> · <a href="../../archive.html">Site Archive</a></div>
+<script src="../../js/popup.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>
