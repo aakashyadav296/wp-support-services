@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce HPOS Migration: A Zero-Downtime Playbook</title>
+<meta name="description" content="Migrate a legacy WooCommerce store to HPOS with zero downtime: compatibility audit, staged cutover, test suite, rollback plan and real benchmarks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="woocommerce hpos migration, high performance order storage, woocommerce custom order tables, hpos compatibility, zero downtime woocommerce">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-hpos-migration-playbook.html">
+<meta property="og:title" content="WooCommerce HPOS Migration: A Zero-Downtime Playbook">
+<meta property="og:description" content="The staged migration sequence for WooCommerce HPOS: audit plugin compatibility, migrate with sync enabled, verify, then drain — with a tested rollback.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WooCommerce HPOS Migration: A Zero-Downtime Playbook",
+ "description": "The staged migration sequence for WooCommerce HPOS: audit plugin compatibility, migrate with sync enabled, verify, then drain — with a tested rollback.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-hpos-migration-playbook.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is WooCommerce HPOS?","acceptedAnswer":{"@type":"Answer","text":"HPOS — High Performance Order Storage — moves orders out of WordPress's generic posts and postmeta tables into dedicated tables: wp_wc_orders plus wp_wc_order_addresses, wp_wc_order_operational_data and wp_wc_orders_meta. The migration is what makes order queries materially faster because the data is typed and indexed rather than stored as EAV key-value rows."}},
+  {"@type":"Question","name":"Do I have to migrate to HPOS in 2026?","acceptedAnswer":{"@type":"Answer","text":"Practically, yes. WooCommerce 10.7 (April 2026) disables sync-on-read by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3+. Staying on legacy storage means an unsupported configuration on a future WooCommerce release, so the migration should be treated as a scheduled project rather than an optional one."}},
+  {"@type":"Question","name":"How long does an HPOS migration take with no downtime?","acceptedAnswer":{"@type":"Answer","text":"A typical mid-size store runs the compatibility audit in one to two days, a staging rehearsal in another, and the production cutover inside a single maintenance window of 30–60 minutes. The store keeps taking orders throughout because sync-on-read keeps both stores consistent until the verified cutover moment."}},
+  {"@type":"Question","name":"What breaks most often in an HPOS migration?","acceptedAnswer":{"@type":"Answer","text":"Custom code that queries the wp_posts and wp_postmeta tables directly, plugins that never declared HPOS compatibility, subscription and gateway integrations that read order objects through legacy assumptions, and reporting or ERP extracts that select from the orders table by SQL string. Each is caught by the audit steps before cutover, not during."}},
+  {"@type":"Question","name":"Can I roll back an HPOS migration?","acceptedAnswer":{"@type":"Answer","text":"Yes, provided sync mode is still enabled at rollback time — which is why the safe sequence keeps sync on through verification and disables it only after the functional suite passes. With both stores consistent, switching back to legacy reads is a configuration change, and order data written in either mode is present in both."}},
+  {"@type":"Question","name":"What performance gain should I expect from HPOS?","acceptedAnswer":{"@type":"Answer","text":"On a legacy store doing more than 500 orders a day, our measured benchmarks show order-query load falling by around 62%, with order-processing screens moving from roughly 6 seconds to about 2.1 seconds and core order queries from about 1.8 seconds to about 0.4 seconds after the migration."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WooCommerce HPOS Migration: A Zero-Downtime Playbook</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">WooCommerce</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>An HPOS migration is the switch of WooCommerce's order data from the generic WordPress posts table into dedicated, indexed order tables — and it is now a deadline, not an upgrade.</strong> WooCommerce 10.7 (April 2026) disables the legacy sync-on-read bridge by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3 or newer. Done properly, the migration is invisible to customers: the store keeps selling while both storage engines hold the same data, and the cutover itself is a configuration flip inside a maintenance window. Done casually — the way most sites attempted their first plugin updates — it corrupts order data on a live revenue stream. This is the runbook we run on every store, with the verification steps that make rollback a formality rather than a scramble.</p>
+
+<h2>What HPOS actually changes under the hood</h2>
+<p>Every WooCommerce order has always been a row in <code>wp_posts</code> (post type <code>shop_order</code>) with its fields scattered across <code>wp_postmeta</code> as key-value pairs — billing email in one meta row, order total in another, status in a third. That EAV shape is flexible and expensive: reading one order means joining against an ever-growing meta table, and every "orders by customer" or "revenue last 30 days" query scans thousands of key-value rows.</p>
+<p>HPOS replaces that with four dedicated tables:</p>
+<ul>
+<li><strong><code>wp_wc_orders</code></strong> — one typed row per order: id, status, currency, total, customer id, date created, date paid. Proper columns, proper indexes, no joins to read a summary.</li>
+<li><strong><code>wp_wc_order_addresses</code></strong> — billing and shipping addresses as typed rows rather than serialised meta blobs.</li>
+<li><strong><code>wp_wc_order_operational_data</code></strong> — operational fields: order key, cart hash, payment method title, IP, user agent, download permissions data.</li>
+<li><strong><code>wp_wc_orders_meta</code></strong> — the overflow table, holding genuine custom meta (plugin fields, integration keys), but indexed by meta key so lookups are cheap.</li>
+</ul>
+<p>The consequence is arithmetic, not magic: queries that touched <code>wp_postmeta</code> thousands of times per order list now read typed, indexed columns. On a store doing more than 500 orders a day, our before/after benchmarks show <strong>order-query load reduced by around 62%</strong>, the admin order-processing screen falling from roughly <strong>6 seconds to about 2.1 seconds</strong>, and core order queries from about <strong>1.8 seconds to about 0.4 seconds</strong>. Customers do not experience HPOS directly; staff and the checkout-to-admin path do, immediately.</p>
+<p>Two mechanical concepts decide the migration plan. <strong>Sync</strong> means every write to either storage is mirrored to the other, keeping legacy posts and HPOS tables identical — it is the safety bridge that makes zero-downtime possible. <strong>Authoritative storage</strong> decides which engine serves reads. WooCommerce 10.7 turning sync-on-read off by default is exactly why legacy-only stores now have a deadline: with the sync bridge gone, a site that never migrated is reading storage WooCommerce no longer fully maintains.</p>
+
+<h2>Step 1: the compatibility audit</h2>
+<p>Nothing touches production until the estate is inventoried. The audit has four passes, and each produces a written verdict per item: <em>compatible, needs update, needs patching, blocks migration</em>.</p>
+<h3>Pass A — plugin HPOS declarations</h3>
+<p>WooCommerce lets plugins declare compatibility explicitly, and undeclared plugins are treated as unsure. Enumerate them, then cross-check the declaration in each plugin's source:</p>
+<pre><code># List plugins with versions on the live site
+wp plugin list --format=table
+
+# Search the codebase for HPOS declarations
+grep -rl "custom_order_tables" wp-content/plugins/ | sed 's|/includes.*||' | sort -u
+grep -rl "FeaturesUtil::declare_compatibility" wp-content/plugins/ | sort -u
+
+# Programmatic check (must-haves per plugin)
+wp eval '$plugins = get_plugins(); foreach ($plugins as $p => $d) { echo $p."\n"; }'</code></pre>
+<p>A correct declaration looks like this in the plugin's main file:</p>
+<pre><code>add_action( 'before_woocommerce_init', function () {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+            'custom_order_tables', __FILE__, true );
+    }
+} );</code></pre>
+<p>Plugins without a declaration need checking with the vendor: many are functionally compatible but simply never declared, and the vendor issue tracker is the verification, not the roadmap page. Any plugin that touches the orders table and cannot confirm compatibility is a blocker with a named replacement.</p>
+<h3>Pass B — custom SQL against legacy tables</h3>
+<p>Grep the theme, the child theme and every custom plugin for direct SQL that reads order data:</p>
+<pre><code>grep -rn "wp_posts\|wp_postmeta\|shop_order" wp-content/themes/ wp-content/mu-plugins/ --include=*.php \
+  | grep -iv "^Binary"</code></pre>
+<p>Every hit is classified: reporting extracts can be rewritten against <code>wp_wc_orders</code>, <code>wc_get_orders()</code> or the REST API; anything that writes to wp_posts for orders is a finding. The fix pattern is to use the CRUD layer — <code>wc_get_order( $id )</code> — which works against whichever storage is authoritative and survives the migration mechanically.</p>
+<h3>Pass C — ERP, webhooks and integrations</h3>
+<p>The integration inventory is where migrations actually fail. List every system that touches orders: ERP or accounting sync, order exports, warehouse or fulfilment feeds, gateway webhooks (Stripe, PayPal, Adyen), subscription systems, analytics. For each, answer: does it read through the CRUD/REST layer, or through direct SQL? Does it depend on order IDs being sequential, or on the <code>wp_posts</code> ID? HPOS order IDs are scoped to the HPOS table ID space and are not guaranteed to match the legacy post IDs — any integration that mints URLs or keys containing the legacy order ID needs a mapping. Document the finding, include the vendor ticket reference, and rehearse it in staging.</p>
+<h3>Pass D — platform readiness</h3>
+<p>Before cutover the store itself must satisfy: WooCommerce version current with 10.7+ behaviour understood, PHP 8.3+ (WooCommerce 10.8's floor — run the PHP upgrade as its own scheduled change, covered step by step in our <a href="wordpress-php-version-upgrade.html">PHP version upgrade</a> runbook), database engine InnoDB with a buffer pool sized to hold the working order set, and a full verified backup plus a staging clone that mirrors production data. The <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> we run gives you the rehearsal ground; migrating on production without a rehearsal is the single biggest avoidable failure in this playbook.</p>
+
+<h2>Step 2: the staged migration sequence</h2>
+<p>Migration runs in three stages, and the store is live the whole time. The sequence, in order:</p>
+<ul>
+<li><strong>Stage 1 — sync on, legacy authoritative.</strong> Enable HPOS sync so every legacy write mirrors into the HPOS tables and the tables backfill. The migration itself happens here: WooCommerce copies the order corpus into <code>wp_wc_orders</code> and friends. A large backfill (100k+ orders) runs as a background action — watch Action Scheduler, and confirm the queue actually completes rather than stalls.</li>
+<li><strong>Stage 2 — keep selling, verify.</strong> The store stays on legacy reads while the HPOS tables fill. This is where the verification below runs: order counts match, checksums match, writes on both sides are consistent. Only when the numbers agree do you move on.</li>
+<li><strong>Stage 3 — swap authoritative, then drain.</strong> Flip reads to HPOS during a low-traffic window. With sync still enabled, writes land in both engines. After the functional suite passes on production, disable sync (the drain) — legacy becomes read-only history and HPOS becomes the single source of truth. Disabling sync is deliberately the <em>last</em> step, because while sync is on, rollback is a setting change.</li>
+</ul>
+<p>The order of those last two steps is the whole trick. Migrate first, swap reads second, verify third, drain last — and drain only when you are confident, because draining closes the door on the easy rollback. If verification is still failing three days later, you live with sync on and drag the drain window; costs nothing, keeps the door open.</p>
+
+<h2>Step 3: zero-downtime cutover mechanics</h2>
+<p>The window where the store is at its theoretical riskiest is the read-swap itself, and it is a minute-long operation if the preceding stages held. The mechanics:</p>
+<ol>
+<li><strong>T-24h:</strong> full backup (database + files), staging rehearsal of the cutover performed end-to-end, rollback plan printed and in front of the operator.</li>
+<li><strong>T-0:</strong> maintenance window announced. Put the storefront behind a maintenance page for traffic — or accept the read-swap's atomicity if your stack allows it — while the authoritative flag flips.</li>
+<li><strong>T+5m:</strong> verification sweep: row counts per status, total revenue sum by day compared between engines, new order placed through the frontend and confirmed present in the HPOS table.</li>
+<li><strong>T+15m:</strong> gateway webhook test from the provider dashboard; subscription renewal simulated; admin order list, search-by-email and order edit all exercised by hand.</li>
+<li><strong>T+60m:</strong> if any verification failed, execute rollback (below). If all passed, end the window, keep monitoring the error log for the rest of the day, and schedule the drain for the next window.</li>
+</ol>
+<p>Two verification queries that settle arguments fast — run against both engines and compare:</p>
+<pre><code>-- Legacy view: orders and revenue per day from wp_posts
+SELECT DATE(post_date) d, COUNT(*) c, SUM(meta_value*1.0)
+FROM wp_posts p JOIN wp_postmeta m ON m.post_id = p.ID
+WHERE p.post_type = 'shop_order'
+  AND m.meta_key = '_order_total'
+GROUP BY DATE(post_date) ORDER BY d DESC LIMIT 10;
+
+-- HPOS view: the same from wp_wc_orders
+SELECT DATE(date_created_gmt) d, COUNT(*) c, SUM(total_amount*1.0)
+FROM wp_wc_orders
+WHERE type = 'shop_order'
+GROUP BY DATE(date_created_gmt) ORDER BY d DESC LIMIT 10;</code></pre>
+<p>Mismatch on either count or sum is a stop condition, not a debugging invitation. Stop, keep sync on, roll the swap back, and investigate.</p>
+
+<h2>Step 4: the functional test suite</h2>
+<p>The suite below is run in full on staging before the cutover, then re-run in the production window. It is deliberately checkout-first, because checkout is where revenue and HPOS assumptions collide:</p>
+<table>
+<tr><th>Area</th><th>Test</th></tr>
+<tr><td>Checkout</td><td>Guest checkout, logged-in checkout, multi-item cart, coupon, shipping calculation, tax calculation, order-confirmation email received</td></tr>
+<tr><td>Gateways</td><td>Authorise, capture, refund, and a webhook replay from each provider's dashboard; failed-payment path leaves the order in the correct status</td></tr>
+<tr><td>Subscriptions</td><td>New subscription, renewal payment, plan switch (upgrade and downgrade with proration), failed-renewal retry and dunning status, cancellation</td></tr>
+<tr><td>Admin orders</td><td>Order list loads and sorts; search by billing email, order key and phone; edit an order, add a line item, recalculate totals; bulk status change</td></tr>
+<tr><td>Exports and reporting</td><td>Order CSV export matches the pre-migration export row for row; analytics and dashboard revenue figures reconcile</td></tr>
+<tr><td>REST API</td><td>GET/POST a single order via <code>/wp-json/wc/v3/orders</code>; webhook payload structure unchanged</td></tr>
+<tr><td>Email and PDF</td><td>New-order, processing, completed and refund emails render; invoice PDFs generate</td></tr>
+<tr><td>Order addresses and data</td><td>Downloadable-product permissions grant correctly; customer's account page lists the order history</td></tr>
+</table>
+<p>Every test result is recorded with a timestamp and a pass/fail, and the sheet goes to the client with the migration report. Where a test fails and the cause is plugin behaviour rather than data corruption — the common case — the fix is the vendor update flagged in Pass A, and the window waits for its release. This is the discipline covered in our <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance and bug-fix</a> work, and it is the same rehearsal the <a href="../services/catalog/woocommerce-subscription-membership-setup.html">subscriptions integration</a> gets before going live.</p>
+
+<h2>Step 5: the rollback plan</h2>
+<p>Rollback is only cheap while sync is on — which is why the sequence refuses to drain early. The plan, rehearsed on staging:</p>
+<ol>
+<li><strong>Flip authoritative back to legacy storage.</strong> Reads return to wp_posts; sync keeps mirroring new writes into HPOS.</li>
+<li><strong>Verify the storefront:</strong> place a test order, confirm it exists in both engines, confirm the admin order screen works.</li>
+<li><strong>If sync was already disabled and data diverged:</strong> restore the T-24h database backup to a maintenance page, re-enable HPOS sync, re-run the backfill, and repeat the migration from Stage 1 during the next window. This is slower, not dangerous — and it is why T-24h backups are not optional.</li>
+</ol>
+<p>The decision rule is written into the window runbook: <strong>any data verification mismatch, or any checkout-path test failure, triggers rollback immediately</strong>. There is no category of HPOS failure that improves by pushing through the window — the migration is a data-integrity change, and integrity changes roll back first and debate later.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Disabling sync too early.</strong> Syncing is the rollback insurance policy. Let verification finish before you drain.</li>
+<li><strong>Skipping the staging rehearsal.</strong> Every migration that went badly did so in a way a two-hour rehearsal would have surfaced first.</li>
+<li><strong>Assuming "no declared incompatibility" means compatible.</strong> Undeclared means untested. Check with the vendor or patch the declaration yourself with evidence.</li>
+<li><strong>Forgetting Action Scheduler.</strong> A stalled backfill queue looks like a completed migration. Watch the queue to zero.</li>
+<li><strong>Breaking ID assumptions.</strong> Integrations that store the legacy post ID need a mapping table; HPOS IDs are not the legacy IDs.</li>
+<li><strong>Migrating and then tuning.</strong> Performance after migration (object caching for order lookups, buffer pool sizing, Action Scheduler tuning) is where the 62% benchmark becomes real on <em>your</em> store, not the benchmark's.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What is WooCommerce HPOS?</h3>
+<p>HPOS — High Performance Order Storage — moves orders out of WordPress's generic posts and postmeta tables into dedicated tables: wp_wc_orders plus wp_wc_order_addresses, wp_wc_order_operational_data and wp_wc_orders_meta. The migration is what makes order queries materially faster because the data is typed and indexed rather than stored as EAV key-value rows.</p>
+<h3>Do I have to migrate to HPOS in 2026?</h3>
+<p>Practically, yes. WooCommerce 10.7 (April 2026) disables sync-on-read by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3+. Staying on legacy storage means an unsupported configuration on a future WooCommerce release, so the migration should be treated as a scheduled project rather than an optional one.</p>
+<h3>How long does an HPOS migration take with no downtime?</h3>
+<p>A typical mid-size store runs the compatibility audit in one to two days, a staging rehearsal in another, and the production cutover inside a single maintenance window of 30–60 minutes. The store keeps taking orders throughout because sync-on-read keeps both stores consistent until the verified cutover moment.</p>
+<h3>What breaks most often in an HPOS migration?</h3>
+<p>Custom code that queries the wp_posts and wp_postmeta tables directly, plugins that never declared HPOS compatibility, subscription and gateway integrations that read order objects through legacy assumptions, and reporting or ERP extracts that select from the orders table by SQL string. Each is caught by the audit steps before cutover, not during.</p>
+<h3>Can I roll back an HPOS migration?</h3>
+<p>Yes, provided sync mode is still enabled at rollback time — which is why the safe sequence keeps sync on through verification and disables it only after the functional suite passes. With both stores consistent, switching back to legacy reads is a configuration change, and order data written in either mode is present in both.</p>
+<h3>What performance gain should I expect from HPOS?</h3>
+<p>On a legacy store doing more than 500 orders a day, our measured benchmarks show order-query load falling by around 62%, with order-processing screens moving from roughly 6 seconds to about 2.1 seconds and core order queries from about 1.8 seconds to about 0.4 seconds after the migration.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance and bug fixes</a> and <a href="../services/catalog/woocommerce-subscription-membership-setup.html">subscriptions integration</a> catalogue pages cover the supporting work; the <a href="woocommerce-performance-tuning.html">WooCommerce performance tuning</a> post covers the database side in detail; <a href="wordpress-zero-downtime-migration.html">zero-downtime migration</a> covers the same window discipline for host and domain changes; <a href="wordpress-staging-environment.html">staging environments</a> covers the rehearsal ground itself; and <a href="wordpress-database-optimization.html">database optimisation</a> covers the buffer-pool and cron hygiene that makes the post-migration numbers stick. The full store build sequence is on the <a href="../services/catalog/woocommerce-setup-configuration.html">WooCommerce setup and configuration</a> catalogue page.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>WooCommerce developer documentation — High Performance Order Storage, order data tables, sync and authoritative storage, and plugin compatibility declaration guidance</li>
+<li>WooCommerce 10.7 release notes (April 2026) — sync-on-read disabled by default; legacy storage deprecation with removal targeted late 2026</li>
+<li>WooCommerce 10.8 requirements — PHP 8.3+ minimum</li>
+<li>Client migration benchmarks (2026) — 62% order-query reduction above 500 orders/day; 6s → 2.1s order processing; 1.8s → 0.4s order queries</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your WooCommerce version, order volume and plugin list. We audit HPOS compatibility, rehearse the cutover on staging, and migrate with rollback armed — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

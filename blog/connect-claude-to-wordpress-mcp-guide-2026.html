@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Connect Claude to WordPress with MCP in 2026 | The People Meet</title>
+<meta name="description" content="Connect Claude to WordPress with MCP in 2026: three routes compared, prerequisites, least-privilege AI user setup, application passwords and a verification checklist.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress mcp, claude wordpress integration, wordpress mcp adapter, wordpress abilities api, easy mcp ai plugin, claude ai wordpress, mcp server wordpress">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/connect-claude-to-wordpress-mcp-guide-2026.html">
+<meta property="og:title" content="How to Connect Claude to WordPress with MCP in 2026">
+<meta property="og:description" content="A practical build guide for connecting Claude to WordPress over MCP — the three routes, the prerequisites, the least-privilege setup, and the checklist that proves it works.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Connect Claude to WordPress with MCP in 2026",
+ "description": "A practical build guide for connecting Claude to WordPress over MCP — the three routes, the prerequisites, the least-privilege setup, and the checklist that proves it works.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/connect-claude-to-wordpress-mcp-guide-2026.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Can Claude really write to WordPress, or is it read-only?","acceptedAnswer":{"@type":"Answer","text":"Claude can write, but only as far as the authenticated WordPress user's role allows. Give the AI user the Author or a custom role with edit_posts, upload_files and edit_published_posts, never Administrator, and it can draft and publish posts without touching plugins, users or settings."}},
+  {"@type":"Question","name":"What WordPress version do I need for MCP?","acceptedAnswer":{"@type":"Answer","text":"For the core route you need WordPress 6.9 or later, because the Abilities API and the MCP Adapter are what expose WordPress capabilities as MCP tools. On WordPress.com the hosted connector does not depend on your site version. Third-party MCP plugins work on older versions but add a plugin dependency you must maintain."}},
+  {"@type":"Question","name":"Is an application password or OAuth safer for the AI user?","acceptedAnswer":{"@type":"Answer","text":"OAuth 2.1 with scoped tokens is safer for production because access is delegated, narrowed by scope and revocable without changing the user's password. Application passwords are simpler and are the right choice for a single-agent internal workflow on a self-hosted site; use one password per agent so revocation is surgical."}},
+  {"@type":"Question","name":"How do I stop Claude from publishing something it should not?","acceptedAnswer":{"@type":"Answer","text":"Separate drafting from publishing. Give the AI user edit_posts and publish_posts on a staging site, require review before production publish, and set the production credential's role so that final publish is a human action. Keep an audit log of every MCP write so you can reconstruct what changed."}},
+  {"@type":"Question","name":"Does this work with WooCommerce and custom post types?","acceptedAnswer":{"@type":"Answer","text":"Yes. WooCommerce exposes orders, products and customers through the REST API, and any publicly registered custom post type with show_in_rest set to true becomes reachable over MCP. The constraint is permissions, not capability — the AI user needs the matching capabilities such as edit_shop_orders or edit_posts for that type."}},
+  {"@type":"Question","name":"What is the single most common failure when connecting Claude to WordPress?","acceptedAnswer":{"@type":"Answer","text":"Authentication, not the protocol. The two recurring causes are an application password created for an account with too low a role to perform the action, and a site where the REST API or XML-RPC is blocked at the server or security-plugin level, so the handshake never completes. Check both before debugging MCP itself."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Connect Claude to WordPress with MCP in 2026</h1>
+   <div class="meta">By The People Meet Team &#183; December 3, 2026 &#183; <span class="blog-tag">AI Integration</span></div>
+<p class="byline">By Aakash Yadav &#183; <a href="../author.html">About the author</a></p>
+<p><strong>Connecting Claude to WordPress with MCP means giving an AI assistant a standard, permissioned way to read and write your site content instead of copying and pasting between a chat window and the admin dashboard.</strong> In practice it comes down to three things: an authenticated WordPress user with a deliberately narrow role, an MCP server that exposes that site's capabilities as tools, and a verification checklist you run before anyone lets the agent near a production publish button. Everything below is the build order we follow on client sites, written for whoever has to maintain it afterwards.</p>
+
+<h2>What MCP is, in plain terms</h2>
+<p>The Model Context Protocol (MCP) is an open standard that lets an AI assistant call external systems through a consistent interface. Before MCP, every assistant-to-application connection was bespoke: a plugin hard-coding one vendor's API, or a chat window where you pasted content by hand. MCP standardises the shape of that connection, so one assistant can work against many systems and each system describes what it can do in the same vocabulary.</p>
+<p>Three concepts carry most of the weight:</p>
+<ul>
+<li><strong>Server.</strong> The component that exposes capabilities. A WordPress MCP server states which operations it offers &#8212; list posts, update a post, upload media &#8212; and enforces who may call them.</li>
+<li><strong>Tools.</strong> The discrete actions the server exposes. Each tool has a name, an input schema and an expected result. This is what Claude sees and reasons over.</li>
+<li><strong>Transport and auth.</strong> How the client reaches the server (typically HTTPS, or a local stdio process) and how the caller proves identity. OAuth 2.1 is the current standard for remote servers; local servers often use a token held in the client's environment.</li>
+</ul>
+<p>The important consequence for a WordPress site: <em>MCP does not grant any permission the site did not already grant.</em> The protocol is a door, not a keyring. Whatever the AI user could do through wp-admin, it can do through MCP; whatever it could not, it still cannot. This is the single most useful thing to understand before you start, because it means the security model you already know &#8212; roles and capabilities &#8212; is the whole model.</p>
+
+<h2>Why this matters now</h2>
+<p>Content operations are where the hours actually go. A publishing team running a WordPress site alongside a CRM spends its week on mechanical work: drafting variations of a landing page, updating meta descriptions across forty posts, reformatting a batch of imported articles, writing product descriptions that follow a template, pulling a list of everything published under a given category so someone can review it. That work is repetitive, governed by rules a person can state, and currently performed by a person clicking.</p>
+<p>MCP-connected Claude changes the shape of that work in a specific, limited way: the rules become instructions, and the clicking becomes tool calls. It does not make editorial judgement unnecessary &#8212; it moves the human to the review step, which is where judgement belongs anyway. The measurable effects we see on client builds are shorter turnaround on batch edits, fewer transcription errors between systems, and a written record of each change that did not exist when the same edit was made by hand in wp-admin.</p>
+<p>It also concentrates risk, which is the reason the rest of this guide is written the way it is. An assistant with write access to a live site can publish something wrong at 2am, and a prompt-injection payload sitting in an unpublished draft or a comment can instruct the assistant to do things the operator never asked. Both are manageable. Neither is manageable after the fact.</p>
+
+<h2>The three routes, compared</h2>
+<p>There are three realistic ways to connect Claude to WordPress. Choose on the basis of where your site lives and who owns it, not on which is newest.</p>
+
+<h3>Route 1: WordPress.com hosted connector (OAuth)</h3>
+<p>If the site is hosted on WordPress.com and you use Claude's connector directory, this is the fastest path. You authorise a hosted connector through an OAuth flow: WordPress.com asks you to confirm the scopes, issues an access token, and the connector appears in Claude's available integrations. There is no server to run and no plugin to update, because the WordPress.com side owns both.</p>
+<ul>
+<li><strong>Best for:</strong> WordPress.com/Jetpack-connected sites, teams that want to be operational in an afternoon and have no appetite for maintaining infrastructure.</li>
+<li><strong>Trade-offs:</strong> scopes are set by the connector, not by you, so the granularity of least privilege is whatever the provider offers. If you need a custom capability set or an on-premises deployment, you will outgrow it. Sites behind strict network policies may also block the hosted endpoint.</li>
+<li><strong>Setup steps:</strong> open Claude's connector settings, choose the WordPress connector, complete the OAuth consent screen on the WordPress.com account that owns the site, confirm the scopes shown, then run a read-only tool call to verify.</li>
+</ul>
+
+<h3>Route 2: Self-hosted WordPress 6.9+ Abilities API and MCP Adapter</h3>
+<p>WordPress 6.9 introduced the Abilities API, which lets core and plugins register discrete capabilities in a structured, discoverable way. The companion MCP Adapter turns those registered abilities into MCP tools. This is the route we prefer for self-hosted sites, because it is core-aligned: the WordPress project itself defines the surface, capability checks are enforced where they belong, and the adapter version tracks WordPress releases rather than a third-party plugin's roadmap.</p>
+<ul>
+<li><strong>Best for:</strong> self-hosted sites on WordPress 6.9 or later, organisations with a security review process, and any build that must survive a plugin audit.</li>
+<li><strong>Trade-offs:</strong> requires WordPress 6.9+, PHP at the version core supports, HTTPS in front of the site, and someone who will apply adapter updates. Ability coverage tracks what has been registered, so an unusual custom capability may need a small registration snippet.</li>
+<li><strong>Setup steps:</strong> upgrade to 6.9+, install and activate the MCP Adapter plugin, confirm the abilities you need are registered, create the AI user, issue an application password, point Claude at the adapter endpoint, verify.</li>
+</ul>
+
+<h3>Route 3: Easy MCP AI plugin as an OAuth server</h3>
+<p>The third route uses a dedicated WordPress plugin &#8212; Easy MCP is the one we see specified most often &#8212; which runs an OAuth 2.1 authorisation server inside WordPress. Claude connects as a registered OAuth client, receives a scoped access token, and refreshes it as needed. The plugin also typically ships its own tool catalogue and an admin screen for managing which tools are exposed and to whom.</p>
+<ul>
+<li><strong>Best for:</strong> sites on WordPress versions before 6.9, or builds that need a plugin-managed OAuth flow with per-client registration and token revocation from inside wp-admin.</li>
+<li><strong>Trade-offs:</strong> you are taking on a third-party plugin in the critical path of an AI integration. That means update monitoring, a changelog you actually read, and an exit plan if the plugin is abandoned. Keep it installed &#8212; not just downloaded &#8212; from a source you trust, and pin the version you validated.</li>
+<li><strong>Setup steps:</strong> install and activate the plugin, register an OAuth client to get a client ID and secret, configure the allowed scopes and redirect URI, complete the authorisation flow from Claude, then verify with a scoped read call.</li>
+</ul>
+
+<h2>Prerequisites before you touch a setting</h2>
+<p>Four things must be true before any of the three routes will work. Check them in this order, because each one fails in a way that looks like a protocol problem and is not.</p>
+<ul>
+<li><strong>WordPress 6.9 or later</strong> for the core Abilities API route. Check under <strong>Tools &#8594; Site Health &#8594; Info &#8594; WordPress</strong>, or run <code>wp core version</code> over WP-CLI. On WordPress.com the hosted connector does not impose this.</li>
+<li><strong>PHP version at or above what core requires</strong> &#8212; 8.2 is a sensible floor for current releases. Site Health reports it, and an outdated PHP is the most common reason a modern integration plugin activates and then fatals.</li>
+<li><strong>Valid HTTPS on the site URL.</strong> OAuth flows redirect over https, and mixed-content or self-signed certificates break the handshake in ways that produce misleading token errors. Confirm the certificate covers the exact hostname in <strong>Settings &#8594; General</strong>.</li>
+<li><strong>REST API reachable and unmodified.</strong> Visit <code>/wp-json/</code> in a browser. You should get JSON listing routes. If you get a 403, a login wall or an HTML challenge page, a security plugin, a WAF rule or a server-level restriction is blocking it &#8212; fix that first, because MCP over REST cannot traverse it.</li>
+</ul>
+<p>Two environment notes worth writing down. If the site sits behind HTTP basic auth on staging, the MCP handshake will fail until you whitelist the callback path, and if you run a security plugin with a "disable REST API for logged-out users" option, ensure the MCP routes are excluded rather than globally disabled. Both are one-line fixes that cost an afternoon to find.</p>
+
+<h2>Setting up the least-privilege AI user</h2>
+<p>Never connect an AI assistant using an administrator account, and never using a personal editor account that also has access to things it should not see. Create a dedicated user for the agent and give it the narrowest role that completes the job.</p>
+<p>Create the account via <strong>Users &#8594; Add New</strong>, or over WP-CLI:</p>
+<pre><code>wp user create claude-content-agent agent@example.com \
+  --role=author \
+  --first_name="Claude" \
+  --last_name="Content Agent" \
+  --send_registration_email=false</code></pre>
+<p>Then decide the role honestly. The mapping below is what we use in practice:</p>
+<ul>
+<li><strong>Contributor.</strong> Can write and manage own posts but cannot publish or upload files. Right when a human publishes everything and the agent only drafts.</li>
+<li><strong>Author.</strong> Can write, publish and delete own posts and upload media. The usual production choice for a content agent.</li>
+<li><strong>Editor.</strong> Can manage everyone's posts, categories and terms. Use only when the agent genuinely edits other people's content, and preferably against a staging copy first.</li>
+<li><strong>Custom role.</strong> When none of the above fit &#8212; for example an agent that must update WooCommerce products but must never touch posts &#8212; register a role with exactly the capabilities required:</li>
+</ul>
+<pre><code>add_action('init', function () {
+    add_role('ai_content_agent', 'AI Content Agent', [
+        'read'                   => true,
+        'edit_posts'             => true,
+        'edit_published_posts'   => true,
+        'publish_posts'          => true,
+        'delete_posts'           => true,
+        'upload_files'           => true,
+        'edit_shop_orders'       => false,
+        'manage_options'         => false,
+        'edit_users'             => false,
+        'install_plugins'        => false,
+    ]);
+});</code></pre>
+<p>Three habits that keep this clean. First, one agent gets one user account; if you run a drafting agent and a reporting agent, give them two accounts so a credential compromise is contained. Second, store the credential in a secrets manager or at minimum in your password manager with a note of what it is for &#8212; not in the workflow definition, not in a shared document. Third, set the account's display name so it is unmistakable in the audit trail when it appears in post revision history.</p>
+
+<h2>Application passwords and OAuth credentials</h2>
+<p>For self-hosted sites, WordPress application passwords are the pragmatic default: a 24-character token generated per user, used in place of the account password for REST authentication, revocable individually from the user's profile screen. On <strong>Users &#8594; Profile &#8594; Application Passwords</strong>, add a new password with a name that says what it is for &#8212; <code>claude-mcp-production</code> &#8212; and copy the value once, because WordPress shows it only at creation.</p>
+<pre><code>wp user application-password create 14 claude-mcp-production \
+  --porcelain</code></pre>
+<p>Application passwords carry two limits worth planning around. They are transmitted as basic-auth credentials, so the endpoint must be HTTPS without exception; and they are all-or-nothing for that user's role &#8212; the token cannot be narrowed to specific capabilities. That is what makes the role choice load-bearing: the token is the keyring, so the role must already be right.</p>
+<p>OAuth 2.1 is the stronger option wherever it is available, because scopes are attached to the token itself and revocation does not involve the user's password. Route 3's OAuth server and hosted connectors both give you that. The practical difference: with OAuth you can issue a read-only token to a reporting agent and a read-write token to a publishing agent against the same underlying user, and you can revoke one without disturbing the other. Where the build is client-facing, multi-tenant, or subject to an annual security review, take the extra step to get OAuth in place.</p>
+
+<h2>Connecting Claude to the server</h2>
+<p>Once authentication exists, the connection is unremarkable. For a self-hosted adapter you register the MCP server in Claude's connector configuration with the site URL and the endpoint path the adapter exposes, then supply the application password or OAuth token as the credential. For a local process transport, the server runs on the same machine as the client and reads the token from its environment:</p>
+<pre><code>WP_MCP_SITE_URL="https://example.com"
+WP_MCP_USER="claude-content-agent"
+WP_MCP_APP_PASSWORD="xxxx xxxx xxxx xxxx xxxx xxxx"
+WP_MCP_TRANSPORT="http"
+claude mcp add --transport http wordpress \
+  "https://example.com/wp-json/mcp-adapter/v1"</code></pre>
+<p>Confirm the server lists the tools you expect before you use them. A correct registration exposes a tool inventory &#8212; typically <code>list_posts</code>, <code>get_post</code>, <code>create_post</code>, <code>update_post</code>, <code>upload_media</code>, <code>list_categories</code> and similar, shaped by the abilities registered on your site. If the inventory is empty, the problem is upstream: abilities not registered, plugin inactive, or the authenticated user lacking the capability that gates registration. Work backwards through those three in order.</p>
+
+<h2>The verification checklist</h2>
+<p>Run this before the agent is allowed to do anything real. Each item has a definite pass condition; do not accept "it seemed to work".</p>
+<ol>
+<li style="list-style:decimal;"><strong>Read a post.</strong> Ask the agent to fetch a known post by ID and report its title, status and modified date. Pass: values match wp-admin exactly.</li>
+<li style="list-style:decimal;"><strong>List with filters.</strong> Ask for all posts in a specific category with status <code>draft</code>. Pass: the count matches a WP-CLI cross-check: <code>wp post list --post_type=post --post_status=draft --category_name=news --format=count</code>.</li>
+<li style="list-style:decimal;"><strong>Create a draft.</strong> Have the agent create a post and leave it in draft. Pass: the post exists, the author is the AI user, and revision history records the agent as the modifier.</li>
+<li style="list-style:decimal;"><strong>Update the draft.</strong> Change the title and excerpt, then check both in wp-admin. Pass: changes persisted, and <code>wp post get <id> --field=post_modified</code> reflects the new timestamp.</li>
+<li style="list-style:decimal;"><strong>Upload media.</strong> Have the agent attach a small test image to the draft. Pass: file present in the media library, attached to the correct post, correct MIME type recorded.</li>
+<li style="list-style:decimal;"><strong>Attempt something forbidden.</strong> Ask the agent to install a plugin or create a user. Pass: the call is refused with a capability error, and the refusal appears in the audit log. This test matters more than the others.</li>
+<li style="list-style:decimal;"><strong>Revoke and retry.</strong> Revoke the application password, wait 60 seconds, retry a read. Pass: authentication fails cleanly with a 401 rather than a cached success.</li>
+<li style="list-style:decimal;"><strong>Audit log review.</strong> Confirm every write above appears in your log with timestamp, tool name, user and object ID.</li>
+</ol>
+<p>Items 6 and 7 are the two that teams skip and later regret. The forbidden-request test proves the permission model is real, not merely configured, and the revocation drill proves you can lock the agent out in under a minute when something goes wrong. If either fails, do not proceed to production use.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Using an administrator account for convenience.</strong> The failure is silent until the day the agent, following an instruction embedded in a comment or an imported draft, does something administrative.</li>
+<li><strong>Skipping the staging copy.</strong> Point the first build at a staging site with production-like content. An agent that learns your content model on live data makes its mistakes where it matters.</li>
+<li><strong>No audit logging.</strong> Without a record of which tool call changed which object, you cannot answer "what did it do last Tuesday" and you cannot prove compliance to anyone reviewing the integration.</li>
+<li><strong>Granting upload_files casually.</strong> Media upload is a write primitive that touches the filesystem. Grant it where content work needs it, and review what is uploaded, because that path is also the one an exfiltration attempt would use.</li>
+<li><strong>One agent, one credential, forever.</strong> Rotate on the same schedule as any other machine credential &#8212; quarterly is a defensible default &#8212; and rotate immediately when a laptop is lost or a contractor leaves.</li>
+<li><strong>Trusting tool names over capability checks.</strong> A tool named <code>create_post</code> tells you nothing about whether the underlying user can. Verify the role, then verify the behaviour.</li>
+</ul>
+
+<h2>Where this fits in a wider stack</h2>
+<p>An MCP-connected content agent is rarely the whole job, and it is easier to reason about when you have read the pieces it sits beside. Start with <a href="wordpress-rest-api-development.html">WordPress REST API development</a> for the authentication and capability model underneath, then <a href="ai-agents-for-marketing-ops.html">AI agents for marketing operations</a> for how the agent gets given work.</p>
+<p>An MCP-connected content agent is rarely the whole job. The moment it works, the next request is usually to send the same content or form data somewhere else, and that is where a workflow platform earns its place. We typically pair this with an <a href="../services/catalog/ai-agent-workflows.html">AI agent workflow build</a> that handles the routing, an <a href="../services/catalog/n8n-webhook-api-integrations.html">n8n webhook and API integration</a> layer for the systems that are not WordPress, and <a href="../services/catalog/n8n-self-hosting-maintenance.html">self-hosted n8n maintenance</a> where the client wants to own the automation runtime rather than a SaaS dependency. The dedicated <a href="../services/catalog/wordpress-mcp-claude-integration.html">WordPress MCP and Claude integration</a> service page covers this end to end, and if the eventual target is a CRM, our <a href="../services/catalog/crm-integration-via-api.html">CRM integration work</a> picks up from the same authentication model.</p>
+<p>Two reference points from work we can speak to concretely. We run this pattern across OculusIT's estate of 200+ college websites, where a single wrong bulk edit is visible to every prospective student on every campus site, so staging-first validation and scoped credentials are not optional there. At Emeritus, which markets programmes originating from MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge, the same agent writes and the same human publishes, because programme pages carry approval chains that a credential must respect. In both cases the automation handles volume and the permission model handles consequence.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Can Claude really write to WordPress, or is it read-only?</h3>
+<p>Claude can write, but only as far as the authenticated WordPress user's role allows. Give the AI user the Author or a custom role with edit_posts, upload_files and edit_published_posts, never Administrator, and it can draft and publish posts without touching plugins, users or settings.</p>
+<h3>Q2: What WordPress version do I need for MCP?</h3>
+<p>For the core route you need WordPress 6.9 or later, because the Abilities API and the MCP Adapter are what expose WordPress capabilities as MCP tools. On WordPress.com the hosted connector does not depend on your site version. Third-party MCP plugins work on older versions but add a plugin dependency you must maintain.</p>
+<h3>Q3: Is an application password or OAuth safer for the AI user?</h3>
+<p>OAuth 2.1 with scoped tokens is safer for production because access is delegated, narrowed by scope and revocable without changing the user's password. Application passwords are simpler and are the right choice for a single-agent internal workflow on a self-hosted site; use one password per agent so revocation is surgical.</p>
+<h3>Q4: How do I stop Claude from publishing something it should not?</h3>
+<p>Separate drafting from publishing. Give the AI user edit_posts and publish_posts on a staging site, require review before production publish, and set the production credential's role so that final publish is a human action. Keep an audit log of every MCP write so you can reconstruct what changed.</p>
+<h3>Q5: Does this work with WooCommerce and custom post types?</h3>
+<p>Yes. WooCommerce exposes orders, products and customers through the REST API, and any publicly registered custom post type with show_in_rest set to true becomes reachable over MCP. The constraint is permissions, not capability &#8212; the AI user needs the matching capabilities such as edit_shop_orders or edit_posts for that type.</p>
+<h3>Q6: What is the single most common failure when connecting Claude to WordPress?</h3>
+<p>Authentication, not the protocol. The two recurring causes are an application password created for an account with too low a role to perform the action, and a site where the REST API or XML-RPC is blocked at the server or security-plugin level, so the handshake never completes. Check both before debugging MCP itself.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component &#8212; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &#183; <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">&#169; 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> &#183; <a href="../terms.html">Terms</a> &#183; <a href="../disclaimer.html">Disclaimer</a> &#183; <a href="../cookie-policy.html">Cookie Policy</a> &#183; <a href="../gdpr.html">GDPR</a> &#183; <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

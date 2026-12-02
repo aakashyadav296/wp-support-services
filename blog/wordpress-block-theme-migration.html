@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic to Block Theme Migration: The Phased Sequence</title>
+<meta name="description" content="The phased classic-to-block theme migration sequence: content audit, theme.json build, page-builder rebuilds, SEO parity and rollback safety.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="block theme migration, classic to block theme, full site editing migration, theme.json, wordpress fse, elementor to gutenberg">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-block-theme-migration.html">
+<meta property="og:title" content="Classic to Block Theme Migration: The Phased Sequence">
+<meta property="og:description" content="Convert a classic theme to a block theme without breaking traffic: audit, hybrid phase, templates and patterns, SEO parity checks, client training, rollback.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Classic to Block Theme Migration: The Phased Sequence",
+ "description": "Convert a classic theme to a block theme without breaking traffic: audit, hybrid phase, templates and patterns, SEO parity checks, client training, rollback.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-block-theme-migration.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the difference between a classic theme and a block theme?","acceptedAnswer":{"@type":"Answer","text":"A classic theme renders every page through PHP templates and widgets, with design controlled by CSS and theme options. A block theme renders through HTML templates and template parts edited in the Site Editor, with design tokens declared in a theme.json file at the theme root. Block themes make the site's styling editable by the client without code; classic themes make it editable only by a developer."}},
+  {"@type":"Question","name":"Can I switch my WordPress site to a block theme without losing SEO rankings?","acceptedAnswer":{"@type":"Answer","text":"Yes, if URLs stay unchanged and output parity is verified. Keep the same slugs, the same title and canonical tags, the same schema markup and an unchanged XML sitemap, then crawl the site before and after and diff the HTML. The risk to rankings comes from changed URLs, dropped structured data and slower rendering, not from the theme's underlying architecture."}},
+  {"@type":"Question","name":"What happens to my Elementor or WPBakery pages in a block theme?","acceptedAnswer":{"@type":"Answer","text":"Page-builder content is stored as proprietary markup in post meta, so it does not simply become blocks. The safest path is a hybrid phase: the site runs a block theme while builder pages keep rendering through their own plugin, then pages are rebuilt as blocks progressively, most valuable template first. Rebuilding all pages in one release is how these projects produce downtime and content loss."}},
+  {"@type":"Question","name":"How long does a classic-to-block migration take?","acceptedAnswer":{"@type":"Answer","text":"For a typical business site: one to two weeks of audit and design-token mapping, a hybrid theme phase where both systems run, then progressive conversions at a few templates per sprint, with SEO parity checks and client training between phases. WP VIP sells this as a phased Block Editor Transition service precisely because it is a programme, not a plugin install."}},
+  {"@type":"Question","name":"Do I need to rewrite my custom theme features in blocks?","acceptedAnswer":{"@type":"Answer","text":"Not everything. Custom post types, taxonomies, REST routes and most PHP behaviour are theme-independent and survive the migration untouched. What changes is the presentation layer: PHP templates become HTML templates, widget areas become template parts or block patterns, and Customizer settings become theme.json tokens or block styles."}},
+  {"@type":"Question","name":"What is a hybrid block theme?","acceptedAnswer":{"@type":"Answer","text":"A hybrid theme sits between the two worlds: it ships theme.json and block template parts so the Site Editor is active, while classic PHP templates still render the older parts of the site. It is the recommended first phase of a migration because it lets the site go live in the block paradigm without a big-bang conversion of every template."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Classic to Block Theme Migration: The Phased Sequence</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Development</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A classic-to-block theme migration is the conversion of a PHP-template WordPress theme into a block theme — templates, template parts, patterns and design tokens — converted in phases so the site never goes dark and no URL changes.</strong> The reason to do it is control: after the migration the client edits layout and styles in the Site Editor instead of filing tickets for a heading colour, and the presentation layer stops depending on a single developer's PHP. The reason to do it <em>in phases</em> is the state of the market: block themes accounted for 44.2% of new 2026 theme submissions, yet classic themes still hold 91.7% of non-default installs — an enormous, mostly legacy estate that exists because big-bang conversions keep going wrong. WP VIP sells a phased Block Editor Transition service for exactly this reason: the migration is a programme, not a plugin install, and this is the sequence we run.</p>
+
+<h2>Why classic themes dominate, and why that is ending</h2>
+<p>Classic themes dominate because the entire plugin ecosystem was built for them. Widget areas, Customizer settings, page builders, option frameworks: fifteen years of tooling that assumes PHP templates and hooks. Change any one of those and something breaks — hence the 91.7% figure.</p>
+<p>The pressure is coming from the other direction. WordPress core development is now almost entirely block-first: template and part editing, global styles, patterns directory, block-based widgets, and the deprecated trajectory of the old Customizer and PHP-widgets subsystems. A theme built on classic architecture is slowly becoming a theme built on a deprecated substrate — not unusable, but progressively harder to extend as new core features are block-only. The 44.2% of new submissions that are block themes is where the ecosystem's development attention — Twenty Twenty-Six onward, premium vendors, the pattern directory — has already moved.</p>
+<p>Two consequences drive a client's decision to migrate. First, <strong>the editing surface</strong>: a client with a block theme can rebuild a landing page from patterns in an afternoon; with a classic theme they file a ticket. Second, <strong>portability</strong>: block content stored in post_content is portable between block themes in a way Elementor's <code>_elementor_data</code> meta blobs never are. Owners looking ten years out are migrating now.</p>
+
+<h2>Phase 1: the audit</h2>
+<p>Nothing is built before the audit, and the audit is a written inventory in five parts. Budget two days for a mid-size site.</p>
+<ul>
+<li><strong>Template map.</strong> List every template in the classic theme and its FSE equivalent. This table is the migration plan itself:</li>
+</ul>
+<table>
+<tr><th>Classic file</th><th>Block theme equivalent</th></tr>
+<tr><td><code>header.php</code></td><td><code>parts/header.html</code></td></tr>
+<tr><td><code>footer.php</code></td><td><code>parts/footer.html</code></td></tr>
+<tr><td><code>sidebar.php</code></td><td>Block pattern or template part referenced with <code><!-- wp:pattern {"slug":"theme/sidebar"} /--></code></td></tr>
+<tr><td><code>index.php</code></td><td><code>templates/index.html</code></td></tr>
+<tr><td><code>single.php</code></td><td><code>templates/single.html</code></td></tr>
+<tr><td><code>page.php</code>, <code>front-page.php</code></td><td><code>templates/page.html</code>, <code>templates/front-page.html</code></td></tr>
+<tr><td><code>archive.php</code>, <code>category.php</code>, <code>tag.php</code></td><td><code>templates/archive.html</code> (+ custom templates where needed)</td></tr>
+<tr><td><code>search.php</code></td><td><code>templates/search.html</code></td></tr>
+<tr><td><code>404.php</code></td><td><code>templates/404.html</code></td></tr>
+<tr><td><code>comments.php</code></td><td><code>parts/comments.html</code> (or the core comments block variation)</td></tr>
+<tr><td><code>functions.php</code> theme setup</td><td><code>theme.json</code> tokens + <code>functions.php</code> for registrations only</td></tr>
+</table>
+<ul>
+<li><strong>Widget areas.</strong> Every <code>register_sidebar()</code> call and every widget's contents (from the <code>widget_*</code> options tables) is inventoried. Footer menus, CTA strips and sidebar promos each map to a block pattern — and the content, not just the layout, must be carried across.</li>
+<li><strong>Shortcodes.</strong> Grep content and theme for <code>add_shortcode</code> and <code>[…]</code> usage. Shortcodes keep working, but the experience of editing them inside the block editor is poor; anything a client edits monthly deserves a block equivalent.</li>
+<li><strong>Builder lock-in.</strong> For each page-builder instance, record: plugin and version, number of pages built, whether content is also stored anywhere portable, and how much of the page is builder-owned layout versus content. Elementor stores its layout in the <code>_elementor_data</code> post meta as JSON; WPBakery stores shortcode soup in post content. Both are non-portable in opposite directions, and both need different conversion strategies.</li>
+<li><strong>Functionality inventory.</strong> Custom post types, taxonomies, REST routes, custom fields (ACF field groups), hooks and filters — presentation-adjacent vs pure logic. The pure logic moves to a companion plugin and survives any theme change; that separation is the single most valuable architectural decision in the project, and it is the standard we build to on the <a href="../services/catalog/custom-wordpress-theme-development.html">custom WordPress theme development</a> side.</li>
+</ul>
+
+<h2>Phase 2: build the theme foundation</h2>
+<p>The block theme is built in parallel, on staging, from the audit — while the classic theme continues to serve production. The theme skeleton:</p>
+<pre><code>mytheme/
+  style.css                # theme header only (stylesheet + metadata)
+  theme.json               # design tokens: color, typography, spacing, layout
+  functions.php            # enqueue + pattern registration + CPT support flags
+  templates/
+    index.html  single.html  page.html  front-page.html
+    archive.html  search.html  404.html
+  parts/
+    header.html  footer.html  comments.html
+  patterns/
+    hero.php  cta-band.php  faq.php  sidebar-promo.php  footer-columns.php</code></pre>
+<h3>theme.json — the design token layer</h3>
+<p>theme.json replaces the Customizer and most of the CSS file. A working excerpt showing the parts that matter most in migrations:</p>
+<pre><code>{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": true,
+    "useCustomSpacing": true,
+    "layout": {
+      "contentSize": "720px",
+      "wideSize": "1160px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "base", "color": "#ffffff", "name": "Base" },
+        { "slug": "ink",  "color": "#1d1d1f", "name": "Ink" },
+        { "slug": "brand","color": "#0071e3", "name": "Brand" },
+        { "slug": "brand-accent", "color": "#00c853", "name": "Accent" }
+      ],
+      "custom": true
+    },
+    "typography": {
+      "fluid": true,
+      "defaultFontSizes": false,
+      "fontSizes": [
+        { "slug": "small", "size": "0.875rem", "name": "Small" },
+        { "slug": "body",  "size": "1.0625rem", "name": "Body" },
+        { "slug": "h3", "size": "1.5rem", "name": "H3" },
+        { "slug": "h2", "size": "2rem", "name": "H2" },
+        { "slug": "h1", "size": "clamp(2.25rem, 4vw, 3.25rem)", "name": "H1" }
+      ],
+      "custom": true
+    },
+    "spacing": {
+      "units": ["px", "rem", "%", "vw"],
+      "spacingSizes": [
+        { "slug": "30", "size": "1.25rem", "name": "S" },
+        { "slug": "50", "size": "2.5rem", "name": "M" },
+        { "slug": "70", "size": "4.5rem", "name": "L" }
+      ]
+    }
+  },
+  "styles": {
+    "color": { "background": "var(--wp--preset--color--base)", "text": "var(--wp--preset--color--ink)" },
+    "typography": { "fontSize": "var(--wp--preset--font-size--body)", "lineHeight": "1.65" },
+    "elements": {
+      "link": { "color": { "text": "var(--wp--preset--color--brand)" } },
+      "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--h1)" } }
+    }
+  }
+}</code></pre>
+<p>Three notes from doing this on real estates. Setting <code>"defaultPalette": false</code> is what forces the brand palette and stops clients drifting to arbitrary hex values — the guardrail principle from the pattern-locking section below. Fluid <code>clamp()</code> font sizes in the token layer replace the theme's responsive CSS entirely. And the audit's colour list must come from the <em>actual</em> computed styles of the live site (grab them with the browser inspector across 20 representative pages), not from the client's brand PDF, because brand PDFodies are always more optimistic than the shipped site.</p>
+<h3>Templates, parts and patterns</h3>
+<p>The templates are block markup — HTML comments that declare blocks. A single post template with the query-loop blocks:</p>
+<pre><code><!-- wp:template-part {"slug":"header","tag":"header"} /-->
+
+<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
+<div class="wp-block-group has-global-padding is-layout-constrained">
+  <!-- wp:post-title {"level":1,"isLink":true} /-->
+  <!-- wp:post-featured-image {"isLink":true,"align":"wide"} /-->
+  <!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
+  <!-- wp:post-content {"layout":{"inherit":true}} /-->
+</div>
+<!-- /wp:group -->
+
+<!-- wp:comments -->
+<div class="wp-block-comments"><!-- wp:comment-template /--></div>
+<!-- /wp:comments -->
+
+<!-- wp:template-part {"slug":"footer","tag":"footer"} /--></code></pre>
+<p>Patterns are registered blocks of block markup, the true replacement for widget areas and the page builder's section library:</p>
+<pre><code>// functions.php
+register_block_pattern( 'mytheme/hero', [
+  'title'      => __( 'Hero band', 'mytheme' ),
+  'categories' => [ 'mytheme' ],
+  'content'    => '<!-- wp:cover {"overlayColor":"brand","minHeight":420} -->
+    <span class="wp-block-cover">
+      <!-- wp:paragraph {"align":"center","placeholder":"Kicker"} --><p></p><!-- /wp:paragraph -->
+    </span><!-- /wp:cover -->',
+] );</code></pre>
+<p>Patterns carry the design language the audit catalogued: hero bands, CTA strips, FAQ accordions, footer columns, card grids. They are also the client's editing vocabulary, which is why they are built with locked regions (below) and named per the client's content vocabulary, not per the developer's block names.</p>
+
+<h2>Phase 3: the hybrid phase</h2>
+<p>The hybrid theme is the phase that makes the migration safe. The site keeps the classic theme's PHP available, while block templates and parts are introduced for the areas that are ready:</p>
+<ul>
+<li><strong>Ship the hybrid first.</strong> A hybrid theme has theme.json and block parts but also falls back to PHP templates for anything not yet converted. The Site Editor works; the site never had to stop.</li>
+<li><strong>Convert by value, not by template order.</strong> Start with the templates clients regenerate most — front page, landing template, blog archive — and leave long-tail templates on classic PHP until their turn comes. One conversion per sprint is a rhythm; twelve conversions per release is an outage waiting for a bad afternoon.</li>
+<li><strong>Keep the classic theme installed and inactive</strong> on the same site for the entire programme. It is the rollback, and it costs nothing to keep.</li>
+</ul>
+
+<h2>Phase 4: page-builder content conversion</h2>
+<p>This is the phase that fails when improvised, because builder content is not HTML — it is proprietary data. Our sequence:</p>
+<ol>
+<li><strong>Inventory and classify each builder page:</strong> template-like layouts (headers, footers, archive pages) versus content pages. Template-like layouts die with the theme — a page builder rendering a header inside a page is duplicated layout and should not survive. Content pages get rebuilt.</li>
+<li><strong>Rebuild content pages as patterns, not raw blocks.</strong> The page's sections become the theme's pattern vocabulary, so the rebuilt page teaches the client the system rather than being a one-off.</li>
+<li><strong>Keep the builder plugin active during the hybrid phase</strong> so unconverted pages render exactly as they always have. Removing the plugin is the last step of the last page's conversion, never a phase-one cleanup.</li>
+<li><strong>Rebuild, do not "import".</strong> Automated Elementor-to-block converters produce bloated, uneditable markup: correct-looking output the client cannot touch. We rebuild pages by hand against the audit's inventory — slower, and the only approach that produces a maintainable result. The exception is trivial text-and-image pages, where a manual rebuild is fast anyway.</li>
+<li><strong>Test rendering parity per URL</strong> before switching over: screenshot diff the staging rebuild against the live page at desktop and mobile widths.</li>
+</ol>
+<p>Two structural traps to name. Elementor global widgets and theme styles (kits) have no automatic block equivalent — their design tokens must be re-entered into theme.json, which is exactly why the audit records the computed colours and font sizes. WPBakery's shortcode content inside post content renders only while the plugin is active, so a WPBakery page converted by deleting the plugin loses its content, not just its styling. The <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance programme</a> we run keeps both plugin inventories under watch during the entire transition.</p>
+
+<h2>Phase 5: SEO parity</h2>
+<p>The SEO requirement is equality of output, not equality of method. Before any conversion goes live, run the parity checks:</p>
+<ul>
+<li><strong>URL continuity:</strong> identical slugs, identical internal links, no new query-string variants. A theme migration must not be a redesign that silently changes URLs — that is a 301 project, not a theme project.</li>
+<li><strong>Titles and canonicals:</strong> crawl both versions with Screaming Frog (or any crawler) and diff title, meta description, canonical and hreflang per URL. The output must match character for character.</li>
+<li><strong>Structured data:</strong> compare JSON-LD blocks before/after — Article, BreadcrumbList, Organization, FAQ where present. Global schema injected by the old theme via PHP must be re-injected by the new one, and missed schema is the most common invisible regression.</li>
+<li><strong>Sitemap and robots:</strong> unchanged, and resubmit only if URLs moved. Monitor Search Console coverage for two weeks post-phase: any spike in "excluded" or "crawled, not indexed" is investigated before the next conversion sprint.</li>
+<li><strong>Rendering speed:</strong> Core Web Vitals per template, because a block theme with heavier markup can regress LCP if images and layout shifts are not budgeted. Compare lab data on five representative templates at each phase gate.</li>
+</ul>
+<p>The parity discipline is documented on our <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema markup</a> catalogue page; the audits we run on the institutional sites we look after — the higher-education platform we maintain for GUS across its education brands — treat any schema divergence as a release blocker, and the same rule applies to any site whose traffic depends on organic search.</p>
+
+<h2>Phase 6: client training</h2>
+<p>A block theme changes what the client can do, and untrained clients break fresh themes in a week. The training session is part of the deliverable:</p>
+<ul>
+<li><strong>Styles panel:</strong> global styles (theme.json tokens) versus per-block overrides — what a client may change and what lives in the system.</li>
+<li><strong>Patterns:</strong> the pattern vocabulary, where to insert, and the rule that pages are assembled from patterns, not from free-form styling.</li>
+<li><strong>Templates:</strong> what a template is, why editing a template affects every page, and why template edits go through us, not through a click.</li>
+<li><strong>Roles:</strong> the editing role can edit content and insert patterns; template editing and plugin installation stay with the admin role.</li>
+</ul>
+<h3>Locking the design down</h3>
+<p>Block supports and template locking are the guardrails, set at build time so training is a formality:</p>
+<pre><code>// Lock a pattern's hero heading to the theme's H1 style, forbid padding overrides
+<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"var(--wp--preset--font-size--h1)"}},
+     "lock":{"move":true,"remove":true}} -->
+  <h1 class="wp-block-heading">Headline</h1>
+<!-- /wp:heading -->
+
+// Lock the whole hero group's inner blocks in place
+<!-- wp:group {"templateLock":"all","lock":{"move":false,"remove":true}} -->
+  ...inner blocks cannot be moved or removed...
+<!-- /wp:group --></code></pre>
+<p>Locked blocks plus a constrained palette (the <code>defaultPalette: false</code> choice from theme.json) is what lets a client self-serve landing pages without the theme looking assembled by committee in six months.</p>
+
+<h2>Rollback safety</h2>
+<p>The rollback plan is built into the phases rather than bolted on:</p>
+<ul>
+<li><strong>Classic theme stays installed</strong> through the entire programme; reactivating it restores the old presentation instantly.</li>
+<li><strong>Per-sprint database snapshots</strong> before every conversion batch, plus a full file+DB backup at each phase gate.</li>
+<li><strong>Batch by URL set</strong> — one template's worth of pages per sprint — so a rollback is one template's pages, not the site.</li>
+<li><strong>Staging review gate:</strong> no conversion reaches production until the SEO parity crawl and the screenshot diffs pass on staging.</li>
+<li><strong>Builder plugin stays active</strong> until its last page is converted and verified; its removal is the final release note, not a cleanup task.</li>
+</ul>
+<p>The one-way doors are few and explicit: removing the page-builder plugin, deleting the old theme, and deleting legacy widget data. Each happens last, after a green monitoring fortnight, and each is a named decision in the release plan.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>The big-bang conversion.</strong> Converting every template and page in one release guarantees one release contains every bug.</li>
+<li><strong>Converting before auditing.</strong> The audit is where cost is discovered; skipping it is how a "two-week migration" becomes a two-month rebuild with a client watching the clock.</li>
+<li><strong>Leaving widget data unexamined.</strong> Menus, promos and CTAs in widget areas are content, and content lost in migration is the one failure clients never forgive.</li>
+<li><strong>Trusting automated builder converters.</strong> The output renders but cannot be edited — you buy maintenance debt at exactly the moment the theme became maintainable.</li>
+<li><strong>Dropping theme-PHP schema during conversion.</strong> Invisible until rankings fall; the parity crawl exists to catch it.</li>
+<li><strong>Training the client at handover.</strong> Train at the hybrid phase, when they can practise on the live system with the safety net still in place.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What is the difference between a classic theme and a block theme?</h3>
+<p>A classic theme renders every page through PHP templates and widgets, with design controlled by CSS and theme options. A block theme renders through HTML templates and template parts edited in the Site Editor, with design tokens declared in a theme.json file at the theme root. Block themes make the site's styling editable by the client without code; classic themes make it editable only by a developer.</p>
+<h3>Can I switch my WordPress site to a block theme without losing SEO rankings?</h3>
+<p>Yes, if URLs stay unchanged and output parity is verified. Keep the same slugs, the same title and canonical tags, the same schema markup and an unchanged XML sitemap, then crawl the site before and after and diff the HTML. The risk to rankings comes from changed URLs, dropped structured data and slower rendering, not from the theme's underlying architecture.</p>
+<h3>What happens to my Elementor or WPBakery pages in a block theme?</h3>
+<p>Page-builder content is stored as proprietary markup in post meta, so it does not simply become blocks. The safest path is a hybrid phase: the site runs a block theme while builder pages keep rendering through their own plugin, then pages are rebuilt as blocks progressively, most valuable template first. Rebuilding all pages in one release is how these projects produce downtime and content loss.</p>
+<h3>How long does a classic-to-block migration take?</h3>
+<p>For a typical business site: one to two weeks of audit and design-token mapping, a hybrid theme phase where both systems run, then progressive conversions at a few templates per sprint, with SEO parity checks and client training between phases. WP VIP sells this as a phased Block Editor Transition service precisely because it is a programme, not a plugin install.</p>
+<h3>Do I need to rewrite my custom theme features in blocks?</h3>
+<p>Not everything. Custom post types, taxonomies, REST routes and most PHP behaviour are theme-independent and survive the migration untouched. What changes is the presentation layer: PHP templates become HTML templates, widget areas become template parts or block patterns, and Customizer settings become theme.json tokens or block styles.</p>
+<h3>What is a hybrid block theme?</h3>
+<p>A hybrid theme sits between the two worlds: it ships theme.json and block template parts so the Site Editor is active, while classic PHP templates still render the older parts of the site. It is the recommended first phase of a migration because it lets the site go live in the block paradigm without a big-bang conversion of every template.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance</a> catalogue pages describe the build and the ongoing programme; the <a href="wordpress-theme-development-best-practices.html">theme development best practices</a> post covers the build standards we hold to; <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> covers custom blocks for functionality the core blocks do not cover; and <a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026</a> covers the performance budgets each conversion sprint is measured against. The staging discipline behind every phase gate is on the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment</a> catalogue page, and the parity checks are documented on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema</a> page.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>WordPress theme directory composition data — block themes at 44.2% of new 2026 submissions; classic themes at 91.7% of non-default installs</li>
+<li>WP VIP — Block Editor Transition service (phased conversion offering) and Core theme development practice</li>
+<li>WordPress developer documentation — theme.json schema v3, templates, template parts, block patterns, template locking and block supports (lock.move/remove, templateLock)</li>
+<li>WooCommerce/Elementor and WPBakery documentation — storage of page-builder layouts in post meta (_elementor_data) and shortcode content</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your theme, builder and template list. We scope the phased conversion with SEO parity checks and a rollback plan — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

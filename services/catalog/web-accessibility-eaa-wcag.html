@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Accessibility Audit (EAA / WCAG 2.2) | The People Meet</title>
+<meta name="description" content="European Accessibility Act audit against EN 301 549 (WCAG 2.2 AA): axe baseline, keyboard and screen-reader testing, remediation roadmap, retest report.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f"><link rel="stylesheet" href="../../css/animations.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Web Accessibility Audit (EAA / WCAG 2.2)","description":"Accessibility audit of websites and web stores against the European Accessibility Act and EN 301 549 v4.1.1 (WCAG 2.2 AA): applicability review, automated axe and Lighthouse baseline, manual keyboard and screen-reader testing, remediation roadmap, accessibility statement, retest, and VPAT/ACR alignment.","provider":{"@type":"Organization","name":"The People Meet"},"areaServed":"Worldwide, with European Accessibility Act focus","serviceType":"Accessibility Audit"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does the European Accessibility Act apply to us if we are outside the EU?","acceptedAnswer":{"@type":"Answer","text":"If you sell products or services to EU consumers, yes. The Act is enforceable since 28 June 2025 and reaches businesses established outside the EU that offer covered services in the EU market; the transition period for certain service providers runs to 28 June 2030. The scope and applicability review is the first deliverable, so you know where you stand before testing starts."}},
+{"@type":"Question","name":"Which standard do you test against?","acceptedAnswer":{"@type":"Answer","text":"EN 301 549 v4.1.1, published on 2 September 2026, which adopts WCAG 2.2 Level AA. Every finding is cited to the EN 301 549 clause and the WCAG 2.2 success criterion, which is the form procurement teams and assessors expect when they check your evidence."}},
+{"@type":"Question","name":"How is manual testing done?","acceptedAnswer":{"@type":"Answer","text":"Automated axe and Lighthouse scans establish the baseline, then the journeys that matter are tested by hand: full keyboard operation including focus order and visible focus, and screen-reader passes with NVDA, JAWS, and VoiceOver across browse and forms modes. Automated tools catch roughly a third of issues; the barriers that stop a purchase are almost always found in the manual passes."}},
+{"@type":"Question","name":"What do we receive at the end of the audit?","acceptedAnswer":{"@type":"Answer","text":"A findings report mapped to EN 301 549 clause and WCAG 2.2 success criterion with severity and fix guidance, a prioritised remediation roadmap, an accessibility statement with a feedback channel, a retest report once fixes land, and a VPAT/ACR aligned to your evidence for procurement questions."}},
+{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour."}}
+]}
+</script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+</defs></svg>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0071e3);font-size:.85rem;letter-spacing:.08em;">Accessibility & Compliance</p>
+<h1>Web Accessibility Audit (EAA / WCAG 2.2)</h1><p>The European Accessibility Act has been enforceable since 28 June 2025 &mdash; and it reaches non-EU businesses selling to EU consumers.</p>
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Schedule a Meeting - Teams Chat</a>
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Microsoft Teams</a>
+<button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div></div></div>
+<section class="section"><div class="container" style="max-width:820px;">
+<h2>What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Scope and EAA applicability review first</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>axe/Lighthouse baseline plus manual keyboard and screen-reader testing</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Findings mapped to EN 301 549 and WCAG 2.2 SC</span></span></div>
+<div class="flow-note" style="margin-top:28px;"><strong>Connect directly on Microsoft Teams.</strong>
+Chat: <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a><br>
+Call: <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a><br>
+Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+<div style="margin-top:24px;"><a href="../../services.html" class="btn">&larr; All services</a></div>
+</div></section>
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+<h2>What Web Accessibility Audit (EAA / WCAG 2.2) covers</h2>
+<p class="cat-intro">This is a compliance-grade accessibility audit, not a plugin score. The European Accessibility Act has been enforceable since 28 June 2025, with the transition period for certain service providers running to 28 June 2030, and it applies to businesses established outside the EU that sell to EU consumers. The harmonised presumption of conformity runs through EN 301 549 v4.1.1, published 2 September 2026, which adopts WCAG 2.2 Level AA. Market audits run from $500 to $2,000, and the difference between them is evidence: what was tested, by which method, against which clause, and what the retest showed. This service is built to produce that evidence.</p>
+<p style="margin-top:10px;color:var(--muted);font-size:14px;">Delivered by <strong>Aakash Yadav</strong>, Lead Marketing Automation Architect &mdash; accessibility and WCAG work across OculusIT&rsquo;s 200+ college network and the GUS portfolio (Arden, University of Law, LSBF, GISMA, UCW), where EU and UK learners are the audience.</p>
+<h3>Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>E-commerce checkout blocking keyboard users</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Forms no screen reader can complete</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Procurement asking for a VPAT/ACR</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>EU customers and an unclear EAA position</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Theme and builder markup with no landmarks</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Previous audit with no severity or fix guidance</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Fixed issues that were never retested</span></span></div>
+
+<h2>Who is in scope</h2>
+<p>Scope is settled before a single test runs, because EAA applicability depends on what you sell, to whom, and how. The review covers your services and products against the Act's covered categories, the EU consumer relationship (including when you are established outside the EU), and any carve-outs that apply &mdash; with microenterprise situations documented rather than assumed. In-scope digital services are listed with their owners, so the audit covers the journeys that carry legal and commercial weight: account creation, checkout or application, and content your customers rely on to decide.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>Applicability review</strong> &mdash; which of your services and products fall under the Act, given where you are established and who you sell to.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span><strong>Journey selection</strong> &mdash; the purchase, enrolment, application, and contact paths that get the full manual test pass.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Boundaries documented</strong> &mdash; what is out of scope and why, so the audit report cannot be read as covering more than it does.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>Timeline against the law</strong> &mdash; enforceability from 28 June 2025 and the transition period to 28 June 2030 mapped onto your remediation runway.</span></div>
+</div>
+
+<h2>What the audit covers</h2>
+<p>Every in-scope journey goes through two layers. Automated axe and Lighthouse scans establish the baseline and catch machine-detectable issues. Then the manual layer does what automation cannot: full keyboard operation (tab order, focus visibility, no traps, no keyboard-only dead ends) and screen-reader passes with NVDA, JAWS, and VoiceOver across browse and forms modes. Automated tooling alone misses the majority of real barriers; the journeys that stop a purchase are almost always found in the manual passes.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Automated baseline</strong> &mdash; axe and Lighthouse runs across all in-scope templates, with raw output retained as evidence.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Keyboard testing</strong> &mdash; every interactive element reachable and operable without a mouse, with visible focus and logical order.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span><strong>Screen-reader testing</strong> &mdash; NVDA, JAWS, and VoiceOver on the key journeys: names, roles, states, and instructions announced correctly.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Content and media checks</strong> &mdash; contrast, text resizing to 200%, captions and transcripts, and meaningful sequence on real content.</span></div>
+</div>
+
+<h2>Findings format</h2>
+<p>An audit is only worth what a developer and an assessor can both read. Every finding is written up with the failing element or behaviour, the reproduction steps, the affected journey, and a severity that reflects user impact and legal exposure rather than a generic score. Each finding is mapped to the EN 301 549 clause and the WCAG 2.2 success criterion it violates, with fix guidance specific to your stack &mdash; theme template, builder output, or custom component.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Clause-level mapping</strong> &mdash; every finding cited to its EN 301 549 clause and WCAG 2.2 success criterion.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span><strong>Severity with reasoning</strong> &mdash; critical, major, or minor, justified by the barrier it creates for a real user task.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Fix guidance per finding</strong> &mdash; the concrete change, at template or component level, with the expected retest.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Evidence pack</strong> &mdash; scan exports, screen-reader transcripts, and screenshots attached to the record for each finding.</span></div>
+</div>
+
+<h2>The remediation path</h2>
+<p>Findings turn into a prioritised remediation roadmap ordered by user impact and effort, so the blockers ship first. As fixes land, the affected journeys are retested and a retest report closes each item &mdash; the retest is what converts a completed fix list into audited conformance evidence. The engagement closes with an accessibility statement and feedback channel published on your site, and a VPAT/ACR assembled from your evidence so procurement questions are answered from your own record. Ongoing monitoring is available as a care plan for regressions after updates.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>Remediation roadmap</strong> &mdash; prioritised fixes with effort, owner, and sequence across your release calendar.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Retest report</strong> &mdash; every fixed finding re-verified against the same method that found it, with a pass/fail record.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span><strong>Accessibility statement and feedback channel</strong> &mdash; conformance position stated plainly, with a monitored route for users to report barriers.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>VPAT/ACR alignment</strong> &mdash; your evidence organised into the format procurement teams request, updated after each retest.</span></div>
+</div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px;">Every audit starts with a written scope and a fixed quote: 20% on signature, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does the European Accessibility Act apply to us if we are outside the EU?</h3>
+<p>If you sell products or services to EU consumers, yes. The Act is enforceable since 28 June 2025 and reaches businesses established outside the EU that offer covered services in the EU market; the transition period for certain service providers runs to 28 June 2030. The scope and applicability review is the first deliverable, so you know where you stand before testing starts.</p>
+<h3>Which standard do you test against?</h3>
+<p>EN 301 549 v4.1.1, published on 2 September 2026, which adopts WCAG 2.2 Level AA. Every finding is cited to the EN 301 549 clause and the WCAG 2.2 success criterion, which is the form procurement teams and assessors expect when they check your evidence.</p>
+<h3>How is manual testing done?</h3>
+<p>Automated axe and Lighthouse scans establish the baseline, then the journeys that matter are tested by hand: full keyboard operation including focus order and visible focus, and screen-reader passes with NVDA, JAWS, and VoiceOver across browse and forms modes. Automated tools catch roughly a third of issues; the barriers that stop a purchase are almost always found in the manual passes.</p>
+<h3>What do we receive at the end of the audit?</h3>
+<p>A findings report mapped to EN 301 549 clause and WCAG 2.2 success criterion with severity and fix guidance, a prioritised remediation roadmap, an accessibility statement with a feedback channel, a retest report once fixes land, and a VPAT/ACR aligned to your evidence for procurement questions.</p>
+<h3>What does it cost?</h3>
+<p>Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>You sell to EU consumers, procurement or compliance is asking for evidence you cannot yet produce, or a customer has already reported a barrier. An audit is also the right first step before a rebuild &mdash; fixing the old markup is sometimes cheaper than carrying it forward.</p></div>
+<div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Send the journey that matters most to your revenue &mdash; checkout, enrolment, or application &mdash; and the ask that triggered this: an EAA question from procurement, a customer complaint, or an upcoming tender. That is enough to scope the applicability review and the test set.</p></div></div>
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Discuss an accessibility audit on Teams</a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div></div></footer>
+<script src="../../js/support.js?v=20261201f"></script><script src="../../js/mega.js?v=20261201f"></script>
+<script src="../../js/motion.js?v=20261201f"></script>
+<script src="../../js/finder.js?v=20261201f"></script>
+<script src="../../js/art.js?v=20261201f"></script>
+<script src="../../js/three.min.js?v=20261201f"></script>
+<script src="../../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../../privacy-policy.html">Privacy Policy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../disclaimer.html">Disclaimer</a> &middot; <a href="../../cookie-policy.html">Cookie Policy</a> &middot; <a href="../../gdpr.html">GDPR</a> &middot; <a href="../../author.html">About</a> &middot; <a href="../../archive.html">Site Archive</a></div>
+<script src="../../js/popup.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>

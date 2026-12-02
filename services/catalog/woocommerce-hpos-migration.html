@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WooCommerce HPOS Migration | The People Meet</title>
+<meta name="description" content="WooCommerce HPOS migration: legacy-storage audit, staged migration with sync verification, zero-downtime cutover, checkout test suite, benchmarks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f"><link rel="stylesheet" href="../../css/animations.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"WooCommerce HPOS Migration","description":"Staged migration of WooCommerce order storage from legacy posts tables to High-Performance Order Storage, with compatibility audit, sync verification, zero-downtime cutover, checkout and gateway test suite, and before/after benchmarks.","provider":{"@type":"Organization","name":"The People Meet"},"areaServed":"Worldwide","serviceType":"WooCommerce Migration"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is HPOS and why migrate now?","acceptedAnswer":{"@type":"Answer","text":"HPOS is High-Performance Order Storage: WooCommerce's dedicated order tables that replace posts-based storage. WooCommerce 10.7, released 14 April 2026, disables sync-on-read by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3 or later. Migrating while both stores can still be kept in sync is the low-risk window."}},
+{"@type":"Question","name":"Will my plugins keep working after the migration?","acceptedAnswer":{"@type":"Answer","text":"That is decided by an audit before any work starts. I check every plugin's HPOS compatibility declaration, any custom SQL that reads wp_posts and wp_postmeta directly, and hooks into ERP or fulfilment systems. Plugins that declare HPOS support are cleared; incompatible ones run through WooCommerce's back-compatibility mode or are replaced before cutover."}},
+{"@type":"Question","name":"Does the migration cause downtime?","acceptedAnswer":{"@type":"Answer","text":"No. The migration runs on a staging clone first, is verified order-by-order, and is kept in sync with production before cutover. The final switch happens in a short low-traffic window after the test suite passes, with the legacy path documented as a rollback. Checkout, order emails, and admin order screens stay available throughout."}},
+{"@type":"Question","name":"How much faster will the store be?","acceptedAnswer":{"@type":"Answer","text":"Stores processing more than 500 orders a day have seen a 62% reduction in order queries after HPOS, and published benchmarks put order processing at 2.1 seconds against 6 seconds before, with order queries at 0.4 seconds against 1.8 (progressus.io). Individual results depend on order volume and query patterns, which is why every migration ships with a before/after benchmark report of your own store."}},
+{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour."}}
+]}
+</script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+</defs></svg>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0071e3);font-size:.85rem;letter-spacing:.08em;">WooCommerce Performance & Upgrades</p>
+<h1>WooCommerce HPOS Migration</h1><p>Move orders onto High-Performance Order Storage before WooCommerce removes the legacy path &mdash; with a verified, zero-downtime cutover.</p>
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Schedule a Meeting - Teams Chat</a>
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Microsoft Teams</a>
+<button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div></div></div>
+<section class="section"><div class="container" style="max-width:820px;">
+<h2>What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>Legacy-storage compatibility audit before any change</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Staged migration with order-by-order sync verification</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Zero-downtime cutover in a low-traffic window</span></span></div>
+<div class="flow-note" style="margin-top:28px;"><strong>Connect directly on Microsoft Teams.</strong>
+Chat: <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a><br>
+Call: <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a><br>
+Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+<div style="margin-top:24px;"><a href="../../services.html" class="btn">&larr; All services</a></div>
+</div></section>
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+<h2>What WooCommerce HPOS Migration covers</h2>
+<p class="cat-intro">HPOS &mdash; High-Performance Order Storage &mdash; moves orders out of WordPress posts tables into dedicated order tables, and the clock is now on a deadline rather than a preference. WooCommerce 10.7, released 14 April 2026, disables sync-on-read by default; legacy order storage is deprecated with removal targeted for late 2026; and WooCommerce 10.8 requires PHP 8.3 or later. Stores above roughly 500 orders a day have seen a 62% reduction in order queries after migration, with published benchmarks putting order processing at 2.1 seconds against 6 seconds and order queries at 0.4 seconds against 1.8 (progressus.io). This migration is sequenced so your store never stops selling: audit, staged verify, test, cutover, benchmark.</p>
+<p style="margin-top:10px;color:var(--muted);font-size:14px;">Delivered by <strong>Aakash Yadav</strong>, Lead Marketing Automation Architect &mdash; WooCommerce store work across OculusIT&rsquo;s 200+ college network and the GUS retail and programme units (Arden, University of Law, LSBF, GISMA, UCW).</p>
+<h3>Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>Order admin slow above 500 orders/day</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>Plugins with unknown HPOS compatibility</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Custom SQL reading wp_posts / wp_postmeta</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>ERP or fulfilment hooks on order data</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>Subscriptions and renewal processing</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>PHP 8.3 upgrade ahead of WooCommerce 10.8</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Block-checkout readiness review</span></span></div>
+
+<h2>What HPOS changes</h2>
+<p>Under legacy storage, every order is a row in wp_posts with its metadata spread across wp_postmeta &mdash; the table that also holds the rest of the site. As order volume grows, order queries compete with the whole content layer and admin screens crawl. HPOS gives orders their own tables with proper indexing. The functional surface stays the same: the same order objects, the same CRUD, the same REST API. What changes is performance, and the risk profile of anything that assumed the old storage layout. WooCommerce 10.7 removes the sync-on-read safety net by default, which is exactly why migration is being sequenced now rather than after legacy storage disappears.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Query profile before and after</strong> &mdash; order queries, admin load, and checkout timing measured on your store, not on a benchmark.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Storage impact review</strong> &mdash; how much of the posts-table bloat is orders, and what HPOS hands back.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span><strong>Compatibility surface mapped</strong> &mdash; every plugin, custom query, and integration that touches order data.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>Version runway</strong> &mdash; a PHP 8.3 plan so WooCommerce 10.8 is an upgrade, not an emergency.</span></div>
+</div>
+
+<h2>The migration sequence</h2>
+<p>Nothing touches production until staging has proven the store. The migration runs as a staged sequence with sync verification at every step, so the two order stores stay identical until you decide to cut over.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>1. Compatibility audit</strong> &mdash; plugin HPOS declarations, custom SQL against wp_posts and wp_postmeta, ERP and fulfilment hooks, gateway and subscription plugins, with a written verdict per component.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>2. Remediation on staging</strong> &mdash; incompatible plugins updated, replaced, or run through the back-compatibility mode; custom queries rewritten against the order tables.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>3. Staged migration with sync verification</strong> &mdash; HPOS enabled on the staging clone, then order counts, statuses, refunds, and metadata reconciled record-by-record between legacy and HPOS.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>4. Production cutover</strong> &mdash; HPOS enabled on live after the test suite passes, with sync kept on until the rollback window closes.</span></div>
+</div>
+
+<h2>The test suite</h2>
+<p>A migration is only as safe as the journeys it has been tested against. The functional suite runs on staging before cutover and again on live immediately after &mdash; checkout and payment gateways, subscription renewals and status changes, order emails and invoices, refunds, admin order screens and search, and any third-party reporting that reads order data.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span><strong>Checkout and gateways</strong> &mdash; a paid order end-to-end per active gateway, including failure and refund paths.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span><strong>Subscriptions</strong> &mdash; renewal processing, status transitions, and customer-facing account pages.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><span><strong>Notifications</strong> &mdash; order emails, invoices, and CRM or ERP order sync firing against HPOS data.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Before/after benchmark report</strong> &mdash; order processing and query timings on your store, before and after, alongside the 62% order-query reduction reported by stores above 500 orders/day.</span></div>
+</div>
+
+<h2>Zero-downtime cutover</h2>
+<p>Cutover is a controlled switch, not an event your customers can see. Production keeps serving orders throughout; the final steps run in a short window chosen around your traffic pattern, with rollback documented before the first step is taken. After cutover, a care-plan onboarding pass monitors order flow, error logs, and query performance for the first days, and the block-checkout readiness review closes out the remaining WooCommerce roadmap items.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>Rollback path</strong> &mdash; the legacy route back is documented and tested before cutover, and kept open until the retest passes.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>Low-traffic window</strong> &mdash; scheduled around your order pattern, with a checklist run in order and a named decision-maker on call.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span><strong>Block-checkout readiness</strong> &mdash; the checkout surface reviewed against the block-based checkout so the next WooCommerce step is already prepared.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Care-plan onboarding</strong> &mdash; post-cutover monitoring of orders, errors, and query times, then handover to a monthly care plan if you want one.</span></div>
+</div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px;">Every migration starts with a written scope and a fixed quote: 20% on signature, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is HPOS and why migrate now?</h3>
+<p>HPOS is High-Performance Order Storage: WooCommerce's dedicated order tables that replace posts-based storage. WooCommerce 10.7, released 14 April 2026, disables sync-on-read by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3 or later. Migrating while both stores can still be kept in sync is the low-risk window.</p>
+<h3>Will my plugins keep working after the migration?</h3>
+<p>That is decided by an audit before any work starts. I check every plugin's HPOS compatibility declaration, any custom SQL that reads wp_posts and wp_postmeta directly, and hooks into ERP or fulfilment systems. Plugins that declare HPOS support are cleared; incompatible ones run through WooCommerce's back-compatibility mode or are replaced before cutover.</p>
+<h3>Does the migration cause downtime?</h3>
+<p>No. The migration runs on a staging clone first, is verified order-by-order, and is kept in sync with production before cutover. The final switch happens in a short low-traffic window after the test suite passes, with the legacy path documented as a rollback. Checkout, order emails, and admin order screens stay available throughout.</p>
+<h3>How much faster will the store be?</h3>
+<p>Stores processing more than 500 orders a day have seen a 62% reduction in order queries after HPOS, and published benchmarks put order processing at 2.1 seconds against 6 seconds before, with order queries at 0.4 seconds against 1.8 (progressus.io). Individual results depend on order volume and query patterns, which is why every migration ships with a before/after benchmark report of your own store.</p>
+<h3>What does it cost?</h3>
+<p>Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>Your store takes orders daily, some order-screen or query slowness is already visible, and you would rather migrate on a schedule than be forced by a deprecated code path. If the store runs plugins that are already unmaintained, the audit will say so &mdash; those are replaced or isolated before the migration, not discovered during cutover.</p></div>
+<div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Tell me your daily order volume, the plugins that touch orders (subscriptions, gateways, ERP sync), and the slowest screen in your admin. That is enough to scope the compatibility audit and quote the migration.</p></div></div>
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Discuss HPOS migration on Teams</a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div></div></footer>
+<script src="../../js/support.js?v=20261201f"></script><script src="../../js/mega.js?v=20261201f"></script>
+<script src="../../js/motion.js?v=20261201f"></script>
+<script src="../../js/finder.js?v=20261201f"></script>
+<script src="../../js/art.js?v=20261201f"></script>
+<script src="../../js/three.min.js?v=20261201f"></script>
+<script src="../../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../../privacy-policy.html">Privacy Policy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../disclaimer.html">Disclaimer</a> &middot; <a href="../../cookie-policy.html">Cookie Policy</a> &middot; <a href="../../gdpr.html">GDPR</a> &middot; <a href="../../author.html">About</a> &middot; <a href="../../archive.html">Site Archive</a></div>
+<script src="../../js/popup.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>

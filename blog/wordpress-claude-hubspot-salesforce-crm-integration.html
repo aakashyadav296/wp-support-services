@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syncing WordPress and WooCommerce to HubSpot and Salesforce | The People Meet</title>
+<meta name="description" content="How form submissions, WooCommerce orders and AI-drafted content flow from WordPress to HubSpot and Salesforce over Claude MCP plus n8n, with field mapping and idempotent sync.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress hubspot salesforce sync, woocommerce crm integration, claude mcp crm, n8n hubspot workflow, woocommerce salesforce connector, crm field mapping">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-claude-hubspot-salesforce-crm-integration.html">
+<meta property="og:title" content="Syncing WordPress and WooCommerce to HubSpot and Salesforce with Claude MCP">
+<meta property="og:description" content="A build guide for moving WordPress forms, WooCommerce orders and AI-drafted content into HubSpot and Salesforce over MCP and n8n — mapping, dedupe, consent and verification SQL.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Syncing WordPress and WooCommerce to HubSpot and Salesforce with Claude MCP",
+ "description": "A build guide for moving WordPress forms, WooCommerce orders and AI-drafted content into HubSpot and Salesforce over MCP and n8n — mapping, dedupe, consent and verification SQL.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-claude-hubspot-salesforce-crm-integration.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Should WooCommerce orders go to HubSpot, Salesforce, or both?","acceptedAnswer":{"@type":"Answer","text":"Send orders to the system that owns the record downstream. HubSpot suits marketing-led motion where lifecycle stages drive nurture; Salesforce suits sales-owned pipeline where opportunities and forecast matter. In dual-CRM setups, designate one as system of record and push a reduced record to the other, never a full copy of both directions."}},
+  {"@type":"Question","name":"How do I avoid duplicate contacts when three sources write to the same CRM?","acceptedAnswer":{"@type":"Answer","text":"Resolve identity before you write. Look up the contact by email using the CRM's search endpoint, then branch: exact email match updates the existing record, a variant such as gmail.com versus googlemail.com normalises first, and no match creates a new contact inside a single workflow acquisition so a burst cannot race two creators."}},
+  {"@type":"Question","name":"What consent data must the sync carry?","acceptedAnswer":{"@type":"Answer","text":"Capture the lawful basis, the timestamp, the source form or page, and the exact wording shown at collection. Store it in the CRM contact or the consent object the platform provides, and use it as a gate: no consent, no marketing email regardless of what the workflow would otherwise do."}},
+  {"@type":"Question","name":"When should a WooCommerce order create a Salesforce opportunity?","acceptedAnswer":{"@type":"Answer","text":"Only above a value threshold or for configured product types. Low-value self-service orders belong on the contact as purchase history; opportunities should represent something a salesperson will work, so creating 400 one-off opportunities a month destroys pipeline hygiene."}},
+  {"@type":"Question","name":"Do I still need n8n if Claude can write to the CRM directly?","acceptedAnswer":{"@type":"Answer","text":"Yes. n8n holds the durable parts the chat assistant should not own: scheduled retries, idempotency keys, dead-letter queues, error workflows and audit records. Claude drafts and enriches; n8n guarantees delivery and can re-drive a failed batch without the assistant in the loop."}},
+  {"@type":"Question","name":"How do I prove the sync is correct after a batch runs?","acceptedAnswer":{"@type":"Answer","text":"Reconcile with SQL against both sides: count WordPress entries created in the window, count CRM contacts created in the same window, and diff the sets on the idempotency key. Anything on the WordPress side without a CRM match is a silent failure that dashboards will not show you."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">Syncing WordPress and WooCommerce to HubSpot and Salesforce with Claude MCP</h1>
+   <div class="meta">By The People Meet Team &#183; December 3, 2026 &#183; <span class="blog-tag">CRM Integration</span></div>
+<p class="byline">By Aakash Yadav &#183; <a href="../author.html">About the author</a></p>
+<p><strong>Syncing WordPress and WooCommerce to HubSpot and Salesforce with Claude MCP means one authenticated path from your site's forms, orders and draft content into the CRM record a salesperson or marketer actually works, with the AI layer handling classification and drafting while a workflow platform guarantees delivery.</strong> The pattern that holds up in production has five parts: a field mapping written down and versioned, identity resolution before every write, consent captured at the source and enforced downstream, deal-creation rules that keep pipeline clean, and reconciliation SQL that proves the batch landed. The rest of this guide is those five parts in order, with the configuration that makes each one real.</p>
+
+<h2>What the sync actually is</h2>
+<p>A CRM sync is not "data goes to HubSpot". It is a set of independent event streams with different reliability requirements, each carrying a small payload from a WordPress-owned source to a CRM-owned destination, mediated by something that survives retries. In a WooCommerce plus forms installation there are at least four streams, and treating them as one job is why so many integrations fail:</p>
+<ul>
+<li><strong>Form submissions</strong> (contact, demo request, newsletter) &#8212; low value each, high volume, identity-resolved on email.</li>
+<li><strong>WooCommerce orders</strong> &#8212; transactional, financially meaningful, must be exactly-once against the CRM.</li>
+<li><strong>Product and customer records</strong> &#8212; slower-moving reference data, updated rather than created.</li>
+<li><strong>AI-drafted content</strong> &#8212; posts, page variants and product copy written by Claude, published to WordPress, optionally surfaced into the CRM as campaign assets.</li>
+</ul>
+<p>Each stream has its own failure mode. A duplicate form submission is an annoyance; a duplicate order is an accounting problem. A missed newsletter sign-up is a lost lead; a missed order means a customer who paid and does not exist in your reporting. Design the reliability per stream rather than one global setting.</p>
+
+<h2>Why this matters</h2>
+<p>Marketing ops teams lose the most time not to writing the integration but to the second-order work it creates: contacts in the CRM that do not match the person who filled the form, orders attributed to the wrong lifecycle stage because the sync wrote them in the wrong order, and AI-drafted copy that was published on the site but never tracked as an asset, so nobody can report on it.</p>
+<p>The integration work we run for education and marketing-ops clients has the same shape whether the system of record is HubSpot, Salesforce or Pardot, and the same failure list. Across OculusIT's estate of 200+ college websites, an applicant form submission eventually becomes an enquiry a regional admissions team works, so identity resolution is not a data-quality nicety, it is the difference between an applicant having a record and having three. At Emeritus, which markets programmes originating from MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge, WooCommerce orders and form enquiries both feed the same programme marketing operation, and the lifecycle handoff to SFMC and Braze decides whether the enquiry gets followed up this week or next quarter. In both cases the automation handles volume and the permission model handles consequence.</p>
+
+<h2>Architecture: where each component sits</h2>
+<p>The build has three layers, and it is worth being explicit about who owns what.</p>
+<ul>
+<li><strong>WordPress (source of capture).</strong> Forms via a form plugin's REST or webhook output, WooCommerce via its own REST endpoints and webhook topics (<code>woocommerce_order_created</code>, <code>woocommerce_order_status_changed</code>, <code>woocommerce_new_customer</code>). Nothing clever happens here; capture, timestamp, consent wording.</li>
+<li><strong>n8n (delivery and durability).</strong> The workflow platform owns idempotency keys, retries, dead-letter queues, error alerting and audit logging. It receives WordPress events and calls the CRM APIs, and it hosts the classification and drafting calls to Claude. If a destination is down for four hours, n8n is what re-drives the batch; the assistant is not in that loop.</li>
+<li><strong>Claude over MCP (intelligence and drafting).</strong> Reads WordPress content and CRM context through MCP tools, writes drafts back, classifies enquiries, and performs the judgement steps: which product line an enquiry maps to, which campaign a new page belongs to, what the deal should be called. It does not own the durable guarantees.</li>
+</ul>
+<p>One rule that prevents most of the mess: <strong>the CRM is the system of record for people and opportunities, WordPress is the system of record for content, and no record crosses the line without a deterministic key.</strong> The key for a contact is the normalised email; the key for an order is <code>wc_<order_id></code>; the key for a piece of content is the post ID. Every write in every stream checks that key first.</p>
+
+<h2>Field mapping, written down</h2>
+<p>Mapping is the document you will be asked for in an audit and the thing everyone skips. Write it as a table, keep it in the repository alongside the workflow, and version it. The three mapping sets that matter:</p>
+<h3>WordPress form to HubSpot contact</h3>
+<ul>
+<li><code>email</code> &#8594; <code>email</code> (identity key; never overwrite silently &#8212; log the change)</li>
+<li><code>first_name</code> / <code>last_name</code> &#8594; <code>firstname</code> / <code>lastname</code></li>
+<li><code>phone</code> &#8594; <code>phone</code></li>
+<li><code>company</code> &#8594; <code>company</code> (backend-only; may be blank for consumers)</li>
+<li><code>form_name</code> &#8594; <code>hs_lead_source_detail</code> or a custom <code>original_source_form</code></li>
+<li><code>page_url</code> and UTM parameters &#8594; <code>hs_analytics_source</code> / custom UTM fields, or via the HubSpot <strong>Forms API</strong> submission endpoint so HubSpot's own attribution applies</li>
+<li><code>consent_text</code>, <code>consent_timestamp</code>, <code>consent_basis</code> &#8594; custom properties; feed HubSpot <strong>Workflows</strong> for the lawful-basis gate</li>
+<li><code>interest_area</code> &#8594; an enumeration property, mapped to HubSpot lifecycle stage through a workflow rather than written directly</li>
+</ul>
+<p>Prefer the HubSpot <strong>Forms API</strong> (<code>POST /submissions/v3/integration/submit/:portalId/:formGuid</code>) over contact create for marketing forms: HubSpot applies the form's own field mapping, list membership and workflow triggers, and you keep one source of truth for the mapping. Use contact create only for forms that are not HubSpot-native.</p>
+<h3>WordPress form to Salesforce lead</h3>
+<ul>
+<li><code>email</code> &#8594; <code>Lead.Email</code> (identity key, with duplicate matching via Salesforce matching rules rather than blind insert)</li>
+<li><code>full_name</code> &#8594; <code>Lead.FirstName</code> / <code>Lead.LastName</code> (split at the last space; handle single-token names explicitly)</li>
+<li><code>company</code> &#8594; <code>Lead.Company</code> (required field &#8212; default it to a configured constant rather than failing the insert, and flag the record for enrichment)</li>
+<li><code>phone</code> &#8594; <code>Lead.Phone</code>; <code>job_title</code> &#8594; <code>Lead.Title</code></li>
+<li><code>interest_area</code> &#8594; <code>Lead.LeadSource</code> (picklist &#8212; map to existing values, do not invent new ones without a change request)</li>
+<li><code>description</code> / form body &#8594; <code>Lead.Description</code>, truncated to the field's 32,000-character limit</li>
+<li><code>consent_*</code> &#8594; custom fields on Lead, and a checkbox for the subscription that governs marketing email</li>
+</ul>
+<p>Two Salesforce-specific rules. Write through the <strong>Salesforce REST API</strong> composite endpoints (<code>/services/data/vXX.X/composite</code>) so a related contact, lead and task land in one transaction or none at all; and never hard-code the API version &#8212; read <code>/services/data/</code> for the latest supported version and store it in configuration.</p>
+<h3>WooCommerce order to CRM</h3>
+<ul>
+<li><code>order_id</code> &#8594; HubSpot custom object instance or a contact property <code>last_order_id</code>; to Salesforce <code>Opportunity</code> external ID or a custom Order object</li>
+<li><code>total</code>, <code>currency</code>, <code>tax</code>, <code>discount_total</code> &#8594; amount fields; always send currency explicitly, never let the CRM assume</li>
+<li><code>status</code> (<code>processing</code>, <code>completed</code>, <code>refunded</code>, <code>cancelled</code>) &#8594; lifecycle stage or stage name, with a written mapping because WooCommerce status vocabulary and CRM lifecycle vocabulary do not coincide</li>
+<li><code>line_items</code> &#8594; product records plus the order's line properties; keep the SKU as the join key between WooCommerce and the CRM product catalogue</li>
+<li><code>billing_email</code> &#8594; identity resolution against the existing contact, with <code>order_key</code> stored as the idempotency key</li>
+<li><code>date_paid</code>, <code>payment_method</code> &#8594; close date and payment fields, with refunds written as a separate event rather than editing the original order amount</li>
+</ul>
+
+<h2>Identity resolution and dedupe</h2>
+<p>Every stream resolves identity before it writes. The algorithm is short enough to state: normalise the email (lowercase, trim, strip plus-addressing, treat <code>googlemail.com</code> as <code>gmail.com</code> only where you have decided that is safe), search the CRM by that address, then branch:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Exact match found</strong> &#8594; update the existing record, appending new source detail rather than overwriting attribution fields.</li>
+<li style="list-style:decimal;"><strong>Match on phone or company+name but not email</strong> &#8594; park the record for human review, or apply a documented merge rule. Do not auto-merge.</li>
+<li style="list-style:decimal;"><strong>No match</strong> &#8594; create, inside a workflow-scoped mutex so two simultaneous deliveries of the same email cannot both create.</li>
+</ol>
+<p>Salesforce additionally has org-level duplicate rules and matching rules; leave them on and let them catch what your workflow misses, but design so they rarely fire. In HubSpot, prefer the search-before-write pattern and, where volume justifies it, a nightly reconciliation job that flags records sharing a normalised email so the data team can merge deliberately.</p>
+<p>WooCommerce adds a wrinkle: guest checkout means the same person can place three orders with three slightly different emails. Store the customer user ID when one exists and use <code>wc_<order_id></code> as the order key regardless, so the order is exactly-once even when the person is not. Never let a customer's identity ambiguity block the order write.</p>
+
+<h2>Consent capture and the lifecycle handoff</h2>
+<p>Capture consent where it is given &#8212; at the form &#8212; and store four things: the basis (consent, contract, legitimate interest), the timestamp in UTC, the source (form name and page URL), and the exact wording the person saw. That last one is what an auditor asks for and what everyone loses.</p>
+<p>Downstream, treat consent as a gate on the marketing handoff, not a field to populate and ignore. The handoff sequence for a marketing-qualified WordPress enquiry:</p>
+<ol>
+<li style="list-style:decimal;">Form lands in WordPress with consent recorded, timestamped.</li>
+<li style="list-style:decimal;">n8n writes the contact to the CRM with the consent fields, and sets the subscription flag from the consent basis &#8212; marketing email only where the basis permits.</li>
+<li style="list-style:decimal;">CRM <strong>Workflows</strong> (HubSpot) or an automation entry criteria check (Salesforce/Pardot) enrols the contact in the nurture path.</li>
+<li style="list-style:decimal;">When the contact qualifies, the CRM hands off to the ESP/SFMC/Braze layer for send-side execution &#8212; the CRM stays the system of record for consent and stage, the ESP holds the sending reputation.</li>
+<li style="list-style:decimal;">Engagement (opens, clicks, unsubscribes) flows back to the CRM as activity, and an unsubscribe is honoured within one sync cycle, not one batch cycle.</li>
+</ol>
+<p>The handoff boundary matters: courts in the UK, EU regulators and US state privacy laws all care about whether the consent travelled with the record. If the ESP is a different vendor from the CRM, the sync must carry the consent basis explicitly or the marketing team is sending to people who never agreed.</p>
+<p>For WooCommerce, the transactional dimension is separate. Order confirmations and shipping notices are contractual, not marketing, and must not be blocked by a marketing consent flag. Keep the two paths separated in the workflow, and keep transactional templates out of the nurture workflow entirely.</p>
+
+<h2>Deal creation rules</h2>
+<p>Not every enquiry deserves an opportunity. Write the rule down and enforce it in the workflow before the CRM ever sees the record:</p>
+<ul>
+<li><strong>HubSpot:</strong> create a deal when the enquiry carries a qualifying signal &#8212; a pricing-page form, a demo request, or a WooCommerce order above the configured threshold. Below the threshold, the contact stays in nurture and the order is recorded as activity.</li>
+<li><strong>Salesforce:</strong> create an opportunity only for orders above threshold or for leads with a populated <code>LeadSource</code> from the qualifying set, with <code>CloseDate</code> set to a configured offset (typically 30 or 60 days) and stage set to the documented entry stage. Assign owner from territory or round-robin configured in the workflow, never left blank for later manual triage.</li>
+<li><strong>Products:</strong> attach opportunity line items from the WooCommerce line items by SKU, with quantity and unit price from the order, so the pipeline reflects what was actually sold rather than a manual summary.</li>
+</ul>
+<p>The threshold is a business decision, not a technical one; the workflow's job is to make it configurable and consistent. A client selling a $20 ebook should not generate a Salesforce opportunity; a client selling a £40,000 training contract should not leave the CRM to infer it.</p>
+
+<h2>Idempotent sync patterns in n8n</h2>
+<p>Delivery durability belongs to n8n, and the pattern is the one described in our <a href="n8n-workflow-automation-patterns.html">n8n workflow patterns</a> piece &#8212; restated here for the CRM context because it is where the duplicates actually happen.</p>
+<h3>The idempotency key</h3>
+<ul>
+<li>Form submission: <code>form:{{ form_submission_id }}</code> or, where the form plugin gives no ID, <code>contact:{{ email }}:form:{{ form_name }}:{{ timestamp truncated to the minute }}</code>.</li>
+<li>Order: <code>wc:{{ order_id }}:{{ event }}</code> where event is <code>created</code>, <code>status:completed</code>, <code>refunded</code>. The order can generate several legitimate writes; each is its own key.</li>
+<li>Draft content: <code>wp:{{ post_id }}:rev:{{ modified_gmt }}</code> so re-syncing an unchanged post is a no-op.</li>
+</ul>
+<h3>Storage and ordering</h3>
+<p>Store keys in Redis with <code>SET key value EX 604800 NX</code> for high-volume dedupe, or in Postgres with a unique constraint if you want the ledger queryable next to the data. The ordering is fixed: <strong>claim the key, perform the CRM write, delete the key only if the write failed</strong>. A key claimed and never released blocks retries; a key claimed after the write permits duplicates. Both have happened in production, which is why the rule is stated as a sequence rather than a principle.</p>
+<h3>Retries and re-drive</h3>
+<p>CRM APIs rate-limit. HubSpot's limits differ per endpoint tier and per account age, and Salesforce enforces both an API-request ceiling and a daily allocation against your org's edition. Set node-level retries to 4 tries at 2,000&#8211;5,000 ms, add jitter so a batch does not synchronise into a 429 wall, and route exhausted attempts to a dead-letter table with status <code>new</code> / <code>re-driving</code> / <code>resolved</code>. Re-drive from the dead-letter table in batches of 25&#8211;50, never as one bulk replay, and let the idempotency check do its job.</p>
+
+<h2>Verification SQL</h2>
+<p>Reconcile both sides after every batch. WordPress exposes its tables directly, so the left side of every check is a query against <code>wp_posts</code>, <code>wp_postmeta</code>, <code>wp_wc_order_coupon_lookup</code> and WooCommerce's HPOS order tables; the right side is the CRM. The queries below are the ones that catch silent failure, which is the kind that dashboards do not show.</p>
+<h3>Forms: count and match</h3>
+<pre><code>-- Form submissions captured in the window (adjust to your form storage)
+SELECT COUNT(*) AS wp_submissions
+FROM wp_posts
+WHERE post_type = 'form_submission'
+  AND post_status = 'publish'
+  AND post_date >= '2026-12-01 00:00:00'
+  AND post_date <  '2026-12-02 00:00:00';
+
+-- Same window on the CRM side, via the n8n sync ledger
+SELECT COUNT(*) AS crm_contacts_created
+FROM sync_ledger
+WHERE stream = 'form_to_crm'
+  AND status = 'success'
+  AND created_at >= '2026-12-01 00:00:00'
+  AND created_at <  '2026-12-02 00:00:00';
+
+-- The check that matters: captured but never delivered
+SELECT f.ID, f.post_title
+FROM wp_posts f
+LEFT JOIN sync_ledger l
+  ON l.idempotency_key = CONCAT('form:', f.ID)
+WHERE f.post_type = 'form_submission'
+  AND f.post_date >= '2026-12-01 00:00:00'
+  AND l.idempotency_key IS NULL;</code></pre>
+<h3>Orders: value and count</h3>
+<pre><code>-- WooCommerce HPOS: orders created in window with status and total
+SELECT COUNT(*) AS order_count, SUM(meta_total.meta_value) AS gross_total
+FROM wp_wc_orders o
+JOIN wp_wc_orders_meta m ON m.order_id = o.id AND m.meta_key = '_order_total'
+JOIN wp_wc_orders_meta meta_total
+  ON meta_total.order_id = o.id AND meta_total.meta_key = '_order_total'
+WHERE o.date_created_gmt >= '2026-12-01 00:00:00'
+  AND o.date_created_gmt <  '2026-12-02 00:00:00';
+
+-- Reconcile against the sync ledger on order keys
+SELECT o.id, meta_total.meta_value AS wp_total, l.crm_amount
+FROM wp_wc_orders o
+JOIN wp_wc_orders_meta meta_total
+  ON meta_total.order_id = o.id AND meta_total.meta_key = '_order_total'
+LEFT JOIN sync_ledger l
+  ON l.idempotency_key = CONCAT('wc:', o.id, ':created')
+WHERE o.date_created_gmt >= '2026-12-01 00:00:00'
+  AND (l.crm_amount IS NULL
+       OR ABS(CAST(l.crm_amount AS DECIMAL(20,6))
+              - CAST(meta_total.meta_value AS DECIMAL(20,6))) > 0.01);</code></pre>
+<p>The second query is the one to run weekly. It surfaces three classes of problem at once: orders with no CRM record (silent failure), orders with no recorded amount (mapping dropped the field), and orders where the CRM amount disagrees with WordPress by more than a rounding cent (currency or tax handling). Fix the causes in that order, because each masks the next.</p>
+<h3>Content: published but untracked</h3>
+<pre><code>-- Posts published in window that never reached the CRM asset list
+SELECT p.ID, p.post_title, p.post_date_gmt
+FROM wp_posts p
+LEFT JOIN sync_ledger l
+  ON l.idempotency_key = CONCAT('wp:', p.ID, ':rev:', p.post_modified_gmt)
+WHERE p.post_type = 'post'
+  AND p.post_status = 'publish'
+  AND p.post_date_gmt >= '2026-12-01 00:00:00'
+  AND l.idempotency_key IS NULL;</code></pre>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Overwriting attribution on update.</strong> When a contact submits a second form, first-touch attribution is destroyed if the update writes blindly. Append to a source history; overwrite only contact details the person corrected.</li>
+<li><strong>Assuming WooCommerce status maps to CRM lifecycle.</strong> Write the mapping down. <code>processing</code> is not <code>customer</code> in every business, and guessing produces mass enrolment into the wrong nurture track.</li>
+<li><strong>No idempotency on webhook writes.</strong> The single most common cause of duplicate CRM records. The provider retries; the workflow complies.</li>
+<li><strong>Consent stored but not enforced.</strong> A consent field nobody gates on is a compliance artefact, not a control.</li>
+<li><strong>Bypassing HubSpot's own form handling.</strong> Rebuilding mapping in n8n when the Forms API already applies it doubles the mapping surface you must maintain.</li>
+<li><strong>Hard-coded Salesforce API version.</strong> Versions retire; read <code>/services/data/</code> and pin in configuration.</li>
+<li><strong>No audit log.</strong> Without a per-write ledger you cannot run any of the verification queries above, and you cannot answer "did this order sync?" without a manual search in both systems.</li>
+</ul>
+
+<h2>Where these integration points live in our work</h2>
+<p>The reference stack for this build: <a href="../services/catalog/wordpress-mcp-claude-integration.html">WordPress MCP and Claude integration</a> for the site-side agent, <a href="../services/catalog/hubspot-crm-marketing-hub.html">HubSpot CRM and Marketing Hub</a> for the forms, workflows and lifecycle side, <a href="../services/catalog/salesforce-marketing-cloud.html">Salesforce Marketing Cloud</a> and <a href="../services/catalog/salesforce-pardot-account-engagement.html">Salesforce Pardot / Account Engagement</a> for the Salesforce-family handoffs, and <a href="../services/catalog/rest-api-webhook-integrations.html">REST API and webhook integrations</a> for the custom connectors that are neither. Read <a href="connect-claude-to-wordpress-mcp-guide-2026.html">How to Connect Claude to WordPress with MCP</a> first if you have not built the WordPress side yet, and <a href="crm-data-quality-automation.html">CRM data quality automation</a> for what to run against the records once they land. For the sales-enablement end of the same pipe, <a href="hubspot-lead-scoring-model.html">HubSpot lead scoring</a> and <a href="pardot-salesforce-sync-architecture.html">Pardot&#8211;Salesforce sync architecture</a> cover the rules that decide what happens after the record exists.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Should WooCommerce orders go to HubSpot, Salesforce, or both?</h3>
+<p>Send orders to the system that owns the record downstream. HubSpot suits marketing-led motion where lifecycle stages drive nurture; Salesforce suits sales-owned pipeline where opportunities and forecast matter. In dual-CRM setups, designate one as system of record and push a reduced record to the other, never a full copy of both directions.</p>
+<h3>Q2: How do I avoid duplicate contacts when three sources write to the same CRM?</h3>
+<p>Resolve identity before you write. Look up the contact by email using the CRM's search endpoint, then branch: exact email match updates the existing record, a variant such as gmail.com versus googlemail.com normalises first, and no match creates a new contact inside a single workflow acquisition so a burst cannot race two creators.</p>
+<h3>Q3: What consent data must the sync carry?</h3>
+<p>Capture the lawful basis, the timestamp, the source form or page, and the exact wording shown at collection. Store it in the CRM contact or the consent object the platform provides, and use it as a gate: no consent, no marketing email regardless of what the workflow would otherwise do.</p>
+<h3>Q4: When should a WooCommerce order create a Salesforce opportunity?</h3>
+<p>Only above a value threshold or for configured product types. Low-value self-service orders belong on the contact as purchase history; opportunities should represent something a salesperson will work, so creating 400 one-off opportunities a month destroys pipeline hygiene.</p>
+<h3>Q5: Do I still need n8n if Claude can write to the CRM directly?</h3>
+<p>Yes. n8n holds the durable parts the chat assistant should not own: scheduled retries, idempotency keys, dead-letter queues, error workflows and audit records. Claude drafts and enriches; n8n guarantees delivery and can re-drive a failed batch without the assistant in the loop.</p>
+<h3>Q6: How do I prove the sync is correct after a batch runs?</h3>
+<p>Reconcile with SQL against both sides: count WordPress entries created in the window, count CRM contacts created in the same window, and diff the sets on the idempotency key. Anything on the WordPress side without a CRM match is a silent failure that dashboards will not show you.</p>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component &#8212; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &#183; <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">&#169; 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> &#183; <a href="../terms.html">Terms</a> &#183; <a href="../disclaimer.html">Disclaimer</a> &#183; <a href="../cookie-policy.html">Cookie Policy</a> &#183; <a href="../gdpr.html">GDPR</a> &#183; <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

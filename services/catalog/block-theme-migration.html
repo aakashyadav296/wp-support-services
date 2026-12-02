@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classic to Block Theme Migration | The People Meet</title>
+<meta name="description" content="Classic to block theme migration for WordPress: theme and content audit, block theme build on theme.json, SEO parity check, phased rebuild, rollback.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-code.jpg">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f"><link rel="stylesheet" href="../../css/animations.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"Classic to Block Theme Migration","description":"Phased migration from a classic WordPress theme to a block theme: theme and content audit, block theme build on theme.json with templates, parts and a pattern library, page-builder content rebuild, SEO parity check with a 301 map, accessibility pass, client training, and the classic theme kept as rollback.","provider":{"@type":"Organization","name":"The People Meet"},"areaServed":"Worldwide","serviceType":"WordPress Development"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a block theme?","acceptedAnswer":{"@type":"Answer","text":"A block theme is built from theme.json plus block templates and template parts, with styles defined as presets instead of PHP stylesheets. Editing happens in the site editor: layouts, colours, and reusable patterns are edited as blocks, not as code. Classic themes rely on PHP templates, widget areas, and the customizer, which is where most of the migration effort sits."}},
+{"@type":"Question","name":"Will my site look different after the migration?","acceptedAnswer":{"@type":"Answer","text":"Visual parity is a deliverable, not a side effect. The audit records the current design, and the block build reproduces it with theme.json styles, templates, parts, and a pattern library. Where a deliberate refresh is wanted, it happens inside the same phased sequence so nothing about the design changes by accident."}},
+{"@type":"Question","name":"What happens to page-builder content?","acceptedAnswer":{"@type":"Answer","text":"Page-builder content is either rebuilt into native blocks or kept in a phased hybrid while the builder stays active, depending on effort and risk. The audit identifies the shortcodes, custom fields, and builder lock-in first, so the decision is made from evidence. The goal is content your team can edit in the site editor without paying a licence for the privilege."}},
+{"@type":"Question","name":"How do you protect SEO during the migration?","acceptedAnswer":{"@type":"Answer","text":"An SEO parity check compares titles, canonicals, schema, and the sitemap before and after, and any URL that has to move gets a 301 mapping. Crawl behaviour is verified on staging before cutover so search engines never see a temporarily broken structure. Rankings should hold; content and user experience are where you gain."}},
+{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour."}}
+]}
+</script>
+</head>
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="3"/><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/></g></symbol>
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+</defs></svg>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0071e3);font-size:.85rem;letter-spacing:.08em;">WordPress Modernisation</p>
+<h1>Classic to Block Theme Migration</h1><p>Get onto theme.json, block templates, and patterns &mdash; with the classic theme kept live as a rollback.</p>
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Schedule a Meeting - Teams Chat</a>
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Microsoft Teams</a>
+<button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div></div></div>
+<section class="section"><div class="container" style="max-width:820px;">
+<h2>What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>Theme and content audit before any rebuild</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>SEO parity check with a 301 map where URLs move</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Classic theme kept as a live rollback</span></span></div>
+<div class="flow-note" style="margin-top:28px;"><strong>Connect directly on Microsoft Teams.</strong>
+Chat: <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a><br>
+Call: <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a><br>
+Email: <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+<div style="margin-top:24px;"><a href="../../services.html" class="btn">&larr; All services</a></div>
+</div></section>
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+<h2>What Classic to Block Theme Migration covers</h2>
+<p class="cat-intro">Block themes are the future default, but the installed base has not caught up: block themes are 44.2% of new 2026 theme submissions, while classic themes still hold 91.7% of non-default installs (wp-content.co, State of WordPress Themes) &mdash; a backlog of well over a million sites. Enterprise demand is already proven: WP VIP sells a phased Block Editor Transition service, because large estates cannot migrate a visual identity overnight. This service is the same phased discipline for a single site: audit what you actually run, rebuild on theme.json and patterns, verify SEO parity and accessibility, and keep the classic theme installed as a rollback until the last retest passes.</p>
+<p style="margin-top:10px;color:var(--muted);font-size:14px;">Delivered by <strong>Aakash Yadav</strong>, Lead Marketing Automation Architect &mdash; WordPress builds and theme work across OculusIT&rsquo;s 200+ college network and Emeritus&rsquo;s university-branded programme platforms (MIT Sloan, Columbia, Wharton, Berkeley, Cambridge Judge).</p>
+<h3>Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span>PHP template theme with years of customisations</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>Widget areas the marketing team still edits</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span>Page-builder content behind a licence</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>Shortcodes embedded in hundreds of posts</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>Customizer settings nobody wants to lose</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>Editing experience split across three tools</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span>Full-site editing seen as all-or-nothing risk</span></span></div>
+
+<h2>Why migrate</h2>
+<p>A classic theme encodes the design in PHP templates, a functions.php of behaviours, widget areas, and customizer settings. Every layout change is a developer ticket, and styling lives in a stylesheet no editor can safely touch. A block theme inverts that: theme.json holds the design tokens, templates and template parts are HTML, and the site editor lets your team change layout, colour, and content without code. The migration is worth doing when editing speed, design consistency, and independence from a builder licence matter more than the cost of getting there &mdash; and the numbers show the ecosystem has already moved in that direction.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Editing independence</strong> &mdash; marketing edits pages from the site editor instead of queueing a developer ticket per layout change.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Design system in theme.json</strong> &mdash; colours, spacing, typography, and layout presets defined once and applied everywhere.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span><strong>Builder licence exit</strong> &mdash; content in native blocks means page-builder fees and lock-in can be retired.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span><strong>Cleaner maintenance</strong> &mdash; fewer plugin dependencies, template files you can read, and a pattern library instead of one-off pages.</span></div>
+</div>
+
+<h2>The phased sequence</h2>
+<p>Nothing is rebuilt before it is understood. The audit inventories templates, widget areas, shortcodes, custom post types, custom fields, and builder lock-in, then the rebuild proceeds in phases your team can review &mdash; each phase is previewable on staging before the next begins.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>1. Theme and content audit</strong> &mdash; every template, widget area, shortcode, custom field, and builder dependency inventoried with a migration verdict per item.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-code"/></svg><span><strong>2. Block theme build</strong> &mdash; theme.json design tokens, block templates, template parts, and a pattern library covering every page type the audit found.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg><span><strong>3. Content rebuild or phased hybrid</strong> &mdash; page-builder content rebuilt into native blocks, or a documented hybrid where speed matters more than purity.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>4. Accessibility pass and training</strong> &mdash; new markup tested to WCAG 2.2 AA, then your team trained on the site editor with written edit documentation.</span></div>
+</div>
+
+<h2>SEO parity and risk</h2>
+<p>A theme migration touches the markup, the linking, and sometimes the URLs &mdash; the three things a search engine notices. Parity is verified, not assumed: titles, canonicals, structured data, and the sitemap are compared before and after, and every URL that has to move gets a 301 mapping crawlable in staging before cutover. Structured content keeps its fields, internal links keep their targets, and the template changes are reviewed for rendering issues that could hide content from crawlers.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span><strong>Parity check</strong> &mdash; titles, canonicals, meta descriptions, schema markup, and the XML sitemap compared before and after.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>301 map where URLs move</strong> &mdash; every changed URL mapped to its replacement and verified on staging before go-live.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span><strong>Render audit</strong> &mdash; content, headings, and internal links crawl-render correctly in the new templates before cutover.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span><strong>Structured data continuity</strong> &mdash; Article, Service, FAQ, and breadcrumb schema re-validated so rich results are not lost mid-flight.</span></div>
+</div>
+
+<h2>Rollback safety</h2>
+<p>The classic theme stays installed &mdash; not deleted &mdash; until the final retest passes, and switching back is a documented step rather than an emergency rebuild. Cutover happens on a preview URL first, then the live switch behind a maintenance window, with monitoring on error logs, Core Web Vitals, and crawl behaviour for the days that follow. Your team leaves with the pattern library documented and the editing workflows written down, so the next campaign page does not need me.</p>
+<div class="cat-deliver">
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span><strong>Classic theme retained</strong> &mdash; the original theme stays installed as the rollback path until the last retest passes.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><span><strong>Preview-first cutover</strong> &mdash; the block theme is reviewed on a staging preview URL before the live switch.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span><strong>Post-cutover monitoring</strong> &mdash; error logs, Core Web Vitals, and crawl behaviour watched through the first days.</span></div>
+<div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong>Training and documentation</strong> &mdash; site-editor training plus written edit documentation for every pattern in the library.</span></div>
+</div>
+<p style="margin-top:16px;color:var(--muted);font-size:15px;">Every migration starts with a written scope and a fixed quote: 20% on signature, balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is a block theme?</h3>
+<p>A block theme is built from theme.json plus block templates and template parts, with styles defined as presets instead of PHP stylesheets. Editing happens in the site editor: layouts, colours, and reusable patterns are edited as blocks, not as code. Classic themes rely on PHP templates, widget areas, and the customizer, which is where most of the migration effort sits.</p>
+<h3>Will my site look different after the migration?</h3>
+<p>Visual parity is a deliverable, not a side effect. The audit records the current design, and the block build reproduces it with theme.json styles, templates, parts, and a pattern library. Where a deliberate refresh is wanted, it happens inside the same phased sequence so nothing about the design changes by accident.</p>
+<h3>What happens to page-builder content?</h3>
+<p>Page-builder content is either rebuilt into native blocks or kept in a phased hybrid while the builder stays active, depending on effort and risk. The audit identifies the shortcodes, custom fields, and builder lock-in first, so the decision is made from evidence. The goal is content your team can edit in the site editor without paying a licence for the privilege.</p>
+<h3>How do you protect SEO during the migration?</h3>
+<p>An SEO parity check compares titles, canonicals, schema, and the sitemap before and after, and any URL that has to move gets a 301 mapping. Crawl behaviour is verified on staging before cutover so search engines never see a temporarily broken structure. Rankings should hold; content and user experience are where you gain.</p>
+<h3>What does it cost?</h3>
+<p>Projects are quoted in writing before any work starts: 20% on signature of the statement of work, the balance on completion (Net 14). Ongoing care plans are billed monthly in advance. One-off emergency work is $29 per 30-minute block or $49 per hour.</p>
+
+<h2>Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>Your team wants to edit pages without a developer, your classic theme is accumulating workarounds, or a builder licence is costing more every year. If the site is mid-redesign, we run the migration as part of that project instead of as a separate one.</p></div>
+<div class="cat-n-card"><h3><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Tell me which theme you run, what the last three page-change requests were, and who had to make them. That is enough to scope the audit and price the phased rebuild.</p></div></div>
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Discuss block theme migration on Teams</a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+</div></section>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div></div></footer>
+<script src="../../js/support.js?v=20261201f"></script><script src="../../js/mega.js?v=20261201f"></script>
+<script src="../../js/motion.js?v=20261201f"></script>
+<script src="../../js/finder.js?v=20261201f"></script>
+<script src="../../js/art.js?v=20261201f"></script>
+<script src="../../js/three.min.js?v=20261201f"></script>
+<script src="../../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../../privacy-policy.html">Privacy Policy</a> &middot; <a href="../../terms.html">Terms</a> &middot; <a href="../../disclaimer.html">Disclaimer</a> &middot; <a href="../../cookie-policy.html">Cookie Policy</a> &middot; <a href="../../gdpr.html">GDPR</a> &middot; <a href="../../author.html">About</a> &middot; <a href="../../archive.html">Site Archive</a></div>
+<script src="../../js/popup.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>
