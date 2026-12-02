@@ -1,0 +1,4 @@
+{
+  "api_base": "https://egg-require-computing-poems.trycloudflare.com",
+  "note": "Public API base for the ticket/chat desk (Cloudflare quick tunnel -> local wp-support-api). If the tunnel URL changes, update this file only; all page JS reads it at runtime. Local/Docker origins (localhost, :8088, :8090) still use the same-origin API and ignore this file."
+}

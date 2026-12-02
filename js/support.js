@@ -6,11 +6,48 @@
   'use strict';
 
   var BASE = (function () {
-    var s = document.currentScript;
-    if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/support\.js/.test(a[i].src)) { s = a[i]; break; } } }
-    return s ? s.src.replace(/\/js\/support\.js.*$/, '') : '';
-  })();
-  var API = BASE + '/api';
+      var s = document.currentScript;
+      if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/support\.js/.test(a[i].src)) { s = a[i]; break; } } }
+      return s ? s.src.replace(/\/js\/support\.js.*$/, '') : '';
+    })();
+    /* Public-origin API routing: the ticket desk API lives on the private Docker
+       host. On static origins (GitHub Pages) api-base.json points at the public
+       tunnel; local origins (:8088/:8090/localhost) keep the same-origin API. */
+    var API = null, apiResolving = null;
+    function isLocalOrigin() {
+      return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+             location.port === '8088' || location.port === '8090';
+    }
+    function resolveApi() {
+      if (API) return Promise.resolve(API);
+      if (apiResolving) return apiResolving;
+      if (isLocalOrigin()) { API = BASE + '/api'; return Promise.resolve(API); }
+      var seg = location.pathname.match(/^\/[^/]+\//);
+      apiResolving = (function () {
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var t = ctl ? setTimeout(function () { ctl.abort(); }, 3000) : null;
+      return fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .finally(function () { if (t) clearTimeout(t); });
+    })()
+        .then(function (r) { if (!r.ok) throw new Error('no api-base.json'); return r.json(); })
+        .then(function (j) {
+          if (!j || !j.api_base) throw new Error('api_base missing');
+          API = String(j.api_base).replace(/\/+$/, '') + '/api';
+          return API;
+        })
+        .catch(function () { API = BASE + '/api'; return API; });
+      return apiResolving;
+    }
+    function api(path, opts, ms) {
+      return resolveApi().then(function (base) {
+        var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 3500) : null;
+        return fetch(base + path, Object.assign({ headers: { 'Content-Type': 'application/json' },
+          signal: ctl ? ctl.signal : undefined }, opts || {}))
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .finally(function () { if (timer) clearTimeout(timer); });
+      });
+    }
   var TEAMS_CHAT = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
   var TEAMS_CALL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
   var EMAIL = 'aakashyadav2963@gmail.com';
@@ -32,13 +69,6 @@
       try { localStorage.setItem('wps_session', s); } catch (e) {}
     }
     return s;
-  }
-  function api(path, opts, ms) {
-    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 3500) : null;
-    return fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined }, opts || {}))
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .finally(function () { if (timer) clearTimeout(timer); });
   }
   function localPush(rec) {
     try {

@@ -36,7 +36,22 @@ document.addEventListener('DOMContentLoaded', () => {
         site_url: payload.website || ''
       };
       try {
-        const r = await fetch('api/tickets', {
+              // Resolve the API base: local Docker origin (same-origin) or the public
+              // tunnel from api-base.json. Falls back to the relative path (local only).
+              let apiUrl = 'api/tickets';
+              const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
+                            location.port === '8088' || location.port === '8090';
+              if (!local) {
+                try {
+                  const seg = location.pathname.match(/^\/[^/]+\//);
+                  const cfg = await fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' });
+                  if (cfg.ok) {
+                    const j = await cfg.json();
+                    if (j && j.api_base) apiUrl = String(j.api_base).replace(/\/+$/, '') + '/api/tickets';
+                  }
+                } catch (_) {}
+              }
+              const r = await fetch(apiUrl, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(ticket)
         });

@@ -7,7 +7,41 @@
     if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/console\.js/.test(a[i].src)) { s = a[i]; break; } } }
     return s ? s.src.replace(/\/js\/console\.js.*$/, '') : '';
   })();
-  var API = BASE + '/api';
+  var API = null, apiResolving = null;
+  function isLocalOrigin() {
+    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+           location.port === '8088' || location.port === '8090';
+  }
+  function resolveApi() {
+    if (API) return Promise.resolve(API);
+    if (apiResolving) return apiResolving;
+    if (isLocalOrigin()) { API = BASE + '/api'; return Promise.resolve(API); }
+    var seg = location.pathname.match(/^\/[^/]+\//);
+    apiResolving = (function () {
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var t = ctl ? setTimeout(function () { ctl.abort(); }, 3000) : null;
+      return fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+        .finally(function () { if (t) clearTimeout(t); });
+    })()
+      .then(function (r) { if (!r.ok) throw new Error('no api-base.json'); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.api_base) throw new Error('api_base missing');
+        API = String(j.api_base).replace(/\/+$/, '') + '/api';
+        return API;
+      })
+      .catch(function () { API = BASE + '/api'; return API; });
+    return apiResolving;
+  }
+  function api(path, opts, ms) {
+    return resolveApi().then(function (base) {
+      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 6000) : null;
+      return fetch(base + path, Object.assign({ headers: { 'Content-Type': 'application/json' },
+        signal: ctl ? ctl.signal : undefined }, opts || {}))
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .finally(function () { if (timer) clearTimeout(timer); });
+    });
+  }
   var TEAMS_CHAT = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
   var TEAMS_CALL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
   var EMAIL = 'aakashyadav2963@gmail.com';
@@ -35,14 +69,6 @@
     var t = $('toast'); if (!t) return;
     t.textContent = msg; t.className = 'toast show' + (kind === 'err' ? ' err' : (kind === 'ok' ? ' ok' : ''));
     clearTimeout(t._timer); t._timer = setTimeout(function () { t.className = 'toast'; }, 3600);
-  }
-  function api(path, opts, ms) {
-    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 6000) : null;
-    return fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json' },
-      signal: ctl ? ctl.signal : undefined }, opts || {}))
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .finally(function () { if (timer) clearTimeout(timer); });
   }
   function localSave(key, rec) {
     try { var a = JSON.parse(localStorage.getItem(key) || '[]'); a.push(rec); localStorage.setItem(key, JSON.stringify(a)); } catch (e) {}
