@@ -21,8 +21,6 @@
 <link rel="stylesheet" href="css/nav.css?v=20261201f">
 </head>
 <body>
-<div class="wps-progress"></div>
-
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
 <script src="js/nav.js?v=20261201f"></script>
 
@@ -30,13 +28,11 @@
  <h1>Support desk</h1>
  <p class="lead">Every request and every chat message from your website, in one place. If something is broken, tell us below. No training needed.</p>
  <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
- <div class="art-band"><div class="art-frame" style="aspect-ratio:16/8;"><img src="img/hero-pulse.jpg" alt="Signal pulse rings artwork" loading="lazy" width="1200" height="675"><div class="art-chips"><span class="art-chip"><b>Live</b> two-way chat</span><span class="art-chip"><b>12s</b> auto refresh</span><span class="art-chip"><b>Teams</b> handoff</span></div></div></div>
+ 
 
 </div></header>
 
 <main class="wrap">
- <div id="mode-banner" class="banner hidden" role="status"></div>
-
  <section class="stats" aria-label="At a glance">
   <div class="stat accent"><div class="n" id="stat-open">0</div><div class="l">New requests</div></div>
   <div class="stat"><div class="n" id="stat-progress">0</div><div class="l">Being worked on</div></div>
@@ -47,7 +43,6 @@
  <section class="panel" id="new-ticket">
   <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
   <form id="console-ticket-form" novalidate>
-   <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
    <div class="field-row">
     <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
     <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
@@ -91,8 +86,6 @@
  <strong>The People Meet</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
  &nbsp;·&nbsp; <a href="index.html">Back to the website</a>
 </div></footer>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-
 <script src="js/support.js?v=20261201f"></script>
 <script src="js/console.js?v=20261201f"></script>
 <script src="js/finder.js?v=20261201f"></script>

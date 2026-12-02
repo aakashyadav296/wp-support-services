@@ -166,7 +166,7 @@
 <section class="sec dark" id="stack"><div class="wrap">
  <h2>One stack. No per-seat tax.</h2>
  <p class="lead" style="max-width:720px;">The same self-hosted architecture powers this site's live chat, ticket IDs, agent replies, and status updates. Docker, nginx, Redis, Node, n8n, LibreChat, Chroma, and Evolution API are connected on a private network. Nothing important depends on a paid SaaS seat.</p>
- <div class="art-cube-scene"><div class="art-cube" data-labels="n8n,Redis,API,Docker,LibreChat,Chroma" aria-hidden="true"></div></div>
+ 
  <div class="stack-list"><div>n8n workflows and webhooks</div><div>Redis presence and counters</div><div>Node ticket and chat API</div><div>Docker containers with health checks</div><div>LibreChat and local model routing</div><div>Chroma retrieval and semantic search</div></div>
 </div></section>
 
@@ -187,7 +187,7 @@
   <div><div class="ic-wrap"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></div><h3>We fix or build</h3><p>A scoped repair, migration, workflow, or AI integration with backups and a rollback path before the change.</p></div>
   <div><div class="ic-wrap"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div><h3>We verify and report</h3><p>You get the result, the evidence, what changed, and what to do next. If a human decision is needed, we ask instead of guessing.</p></div>
  </div>
-</div><div class="art-frame on-light" style="aspect-ratio:16/9;margin-top:30px;"><img src="img/hero-handshake.jpg" alt="Two engineers collaborating over a fixed workflow, matching the request-to-report process" width="1200" height="675" loading="lazy"><div class="art-chips"><span class="art-chip">Reproduce</span><span class="art-chip">Repair</span><span class="art-chip">Verify</span></div></div>
+</div>
 </section>
 
 <section class="sec white" id="plans"><div class="wrap">
@@ -223,8 +223,7 @@
    <div class="field"><label for="contact-site">Website address (optional)</label><input id="contact-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
    <div class="full cta-row" style="margin-top:8px;"><button class="cta blue" type="submit">Send my request</button><a class="cta outline-w" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a><a class="cta outline-w" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a></div>
   </form>
-  <div id="wps-ticket-result" class="wps-result" role="status" aria-live="polite"></div>
- </div>
+  </div>
 </div></section>
 
 <section class="sec white" id="crm-logos"><div class="wrap">
