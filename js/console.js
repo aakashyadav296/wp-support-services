@@ -54,10 +54,25 @@
   }
 
   function setStatus(kind, text) {
-    var s = $('desk-status'); if (!s) return;
-    s.className = 'desk-status ' + kind; s.innerHTML = '';
-    s.appendChild(el('span', 'dot')); s.appendChild(document.createTextNode(text));
-  }
+      var s = $('desk-status'); if (!s) return;
+      s.className = 'desk-status ' + kind; s.innerHTML = '';
+      s.appendChild(el('span', 'dot')); s.appendChild(document.createTextNode(text));
+    }
+    /* ensureNodes: the form/banner/toast hooks must exist or submit feedback dies
+       silently (msg.className on null = TypeError, user sees nothing happen).
+       Self-heal: create any missing node once, before any handler runs. */
+    function ensureNodes() {
+      if (!$('toast')) { var t = el('div', 'toast'); t.id = 'toast'; document.body.appendChild(t); }
+      var form = $('console-ticket-form');
+      if (form && !$('form-msg')) {
+        var m = el('div', 'form-msg'); m.id = 'form-msg'; form.appendChild(m);
+      }
+      if (!$('mode-banner')) {
+        var b = el('div', 'banner hidden'); b.id = 'mode-banner';
+        var main = document.querySelector('main') || document.body;
+        main.insertBefore(b, main.firstChild);
+      }
+    }
   function setBanner(kind, title, body, links) {
     var b = $('mode-banner'); if (!b) return;
     b.className = 'banner'; b.innerHTML = '';
@@ -314,7 +329,7 @@
   }
 
   function init() {
-    wireForm(); wireControls(); wireChatOpener(); loadAll();
+      ensureNodes(); wireForm(); wireControls(); wireChatOpener(); loadAll();
     // A new visitor message must appear within a few seconds, not on the slow full refresh.
     setInterval(refreshChats, 4000);
     setInterval(function () { if (!document.hidden) loadAll(); }, 12000);
