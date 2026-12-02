@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Multisite at Scale: 200+ Sites Without Chaos</title>
+<meta name="description" content="How to manage WordPress multisite networks of 200+ sites: infrastructure, staging, user governance, plugin rollout, update strategy, and monitoring.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress multisite, multisite management, wordpress multisite 200 sites, wp-cli multisite, network governance, multisite staging">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-multisite-management.html">
+<meta property="og:title" content="WordPress Multisite at Scale: 200+ Sites Without Chaos">
+<meta property="og:description" content="How to manage WordPress multisite networks of 200+ sites: infrastructure, governance, plugin rollout, update strategy, and monitoring.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Multisite at Scale: 200+ Sites Without Chaos",
+ "description": "How to manage WordPress multisite networks of 200+ sites: infrastructure, governance, plugin rollout, update strategy, and monitoring.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-multisite-management.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How many sites can a WordPress multisite network realistically run?","acceptedAnswer":{"@type":"Answer","text":"A single well-provisioned network commonly runs 500 to 5,000 subsites. The practical limits are not site count but database size, cron duration, and uploads volume: keep wp_options below roughly 2 million rows, batch network jobs, and put uploads on object storage."}},
+  {"@type":"Question","name":"What breaks first as a WordPress multisite network grows?","acceptedAnswer":{"@type":"Answer","text":"Cron and network-wide operations. A loop over 500 sites that touches each one serially exceeds the PHP max execution time. Second is admin queries that count or list all sites. Batch work in wp-cli chunks and never run network operations inside a web request."}},
+  {"@type":"Question","name":"Should I use subdomains or subdirectories for multisite?","acceptedAnswer":{"@type":"Answer","text":"Choose based on migration constraints. Subdomains support wildcard DNS and per-site SSL, and are best for distinct brand sites. Subdirectories share the apex cookie domain and are simpler for schools and departments, but cannot be introduced to an existing install mid-life."}},
+  {"@type":"Question","name":"How do I deploy code across a large multisite network safely?","acceptedAnswer":{"@type":"Answer","text":"Because all sites share one codebase, deploy to a staging clone of the network, run the test suite across representative site types, then deploy once. Never deploy per-site. Version the theme and plugins and pin versions so an upstream release cannot surprise the whole estate."}},
+  {"@type":"Question","name":"How do I stop site admins from installing unsafe plugins on multisite?","acceptedAnswer":{"@type":"Answer","text":"Set DISALLOW_FILE_MODS and restrict plugin and theme installation to the network admin. Provide a vetted catalogue of approved plugins instead. WordPress multisite supports per-site activated plugins but installation is a network-super-admin action by default."}},
+  {"@type":"Question","name":"What is the best caching setup for a large multisite network?","acceptedAnswer":{"@type":"Answer","text":"Independent caches per network are cleanest: page cache at the web server keyed on site and path, object cache on Redis with a per-site or network-wide key prefix, and a CDN in front that treats each subdomain or subdirectory path separately."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Multisite at Scale: 200+ Sites Without Chaos</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Infrastructure</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>WordPress multisite is a single WordPress installation that hosts many independent sites, sharing one codebase, one database, and one user table, with per-site configuration held inside the same set of <code>wp_*_</code> tables keyed by blog ID.</strong> Its appeal is operational leverage — one update secures 500 sites — and its risk is the same leverage pointed the other way: one broken plugin takes out 500 sites at once.</p>
+
+<p>Managing a network of 200 or more sites is not the same job as managing a dozen. This guide covers what changes at scale: infrastructure shape, staging and verification, governance of users and plugins, batch operations, and monitoring. The patterns here come from running university and education-sector networks — including OculusIT, which manages hosting for 200+ colleges, and estates such as Emeritus and GUS Education, where every college or programme site is a separate stakeholder with its own release anxiety.</p>
+
+<h2>What It Is: The Architecture in Plain Terms</h2>
+<p>Three facts drive every operational decision on a network:</p>
+<ul>
+<li><strong>One codebase.</strong> Themes, plugins, and WordPress core are shared. There is no per-site code and no per-site rollback. Deploy once, apply everywhere.</li>
+<li><strong>One database with per-site tables.</strong> Core tables are shared (<code>wp_users</code>, <code>wp_usermeta</code>, <code>wp_sitemeta</code> in network mode); each site gets its own <code>wp_2_posts</code>, <code>wp_2_options</code>, and so on. A query that joins across sites is impossible by design — that is a feature.</li>
+<li><strong>One network admin.</strong> Plugins and themes are installed network-wide; site admins can activate them but not install them (unless you grant the upload capability, which you should not).</li>
+</ul>
+<p>Two consequences worth stating plainly. First, a bad plugin deploy is a network outage, so staging is not optional at scale — our <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment and cloning</a> service mirrors the whole network, not one site. Second, any operation that loops over sites is an infrastructure operation, not a page load: batched, logged, and monitored.</p>
+
+<h2>Why It Matters</h2>
+<p>Single-site WordPress operations scale by redundancy — many independent installs fail independently. Multisite operations scale by discipline: updates, backups, caching, and monitoring all have to be engineered for "all sites at once" semantics. The estates we support show the two extremes. OculusIT's 200+ college estate is a shared-platform model where uniformity is the point. Emeritus's programme pages and GUS Education's Arden, University of Law, LSBF, GISMA and UCW properties are marketing-critical — a network-wide regression is a board-level incident, not an IT ticket. In both cases, the difference between calm and chaos is not tooling budget; it is a staging-first release process and a plugin policy that people actually follow.</p>
+
+<h2>How to Do It</h2>
+<h3>Step 1: Size the infrastructure for the real limit</h3>
+<p>Site count is not the constraint. Database rows, cron duration, and uploads volume are. Concrete thresholds we design against:</p>
+<table style="width:100%;border-collapse:collapse;margin:14px 0;">
+<tr style="text-align:left;border-bottom:2px solid var(--border,#d2d2d7);"><th style="padding:8px 6px;">Resource</th><th style="padding:8px 6px;">Watch for</th><th style="padding:8px 6px;">Mitigation</th></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Database</td><td style="padding:8px 6px;">> 2M rows per core table</td><td style="padding:8px 6px;">Prune revisions and transients routinely; split site growth onto a second network</td></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Cron</td><td style="padding:8px 6px;">Network jobs exceeding 300 s</td><td style="padding:8px 6px;">Batch by site ID ranges in wp-cli; never in a web request</td></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Uploads</td><td style="padding:8px 6px;">> 500 GB on local disk</td><td style="padding:8px 6px;">Object storage with a CDN rewrite; keep core and uploads on separate volumes</td></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Memory</td><td style="padding:8px 6px;">OOM on theme switching</td><td style="padding:8px 6px;">OPcache off for CLI, sufficient 256M+ PHP memory_limit</td></tr>
+</table>
+<h3>Step 2: Establish per-role access</h3>
+<pre><code># Never hand out super admin. Create a network "support" role per college team.
+wp super-admin list
+wp super-admin add operations_lead@example.com
+
+# Give site admins their own scope — never network-wide file access
+wp user add-role site_lead college-51-admin
+# wp-config.php hardening
+define( 'DISALLOW_FILE_MODS', true );          // no plugin/theme installs via UI
+define( 'DISALLOW_FILE_EDIT', true );          // no theme/plugin editor
+define( 'WP_AUTO_UPDATE_CORE', 'minor' );      // never trust administrators with major updates</code></pre>
+<h3>Step 3: Pin plugins and versions</h3>
+<p>Shared codebase means shared blast radius. Version everything and deploy deliberately:</p>
+<pre><code># Composer or git-pinning, never "latest" from wordpress.org in production
+composer require wpackagist-plugin/w3-total-cache:0.15.0
+composer require wpackagist-theme/twentytwentyfour:1.2
+
+# Audit what is actually installed network-wide before every release
+wp plugin list --format=csv --fields=name,status,version | sort > /tmp/plugin-baseline.csv
+git diff --no-index /tmp/plugin-baseline.csv /tmp/plugin-post-deploy.csv</code></pre>
+<h3>Step 4: Stage the network, not a site</h3>
+<p>The staging clone must be the entire network, mapped to a test hostname, so a plugin interaction between two sites is visible before production sees it. Cloning means files, all site tables, and the <code>wp_sitemeta</code> registration rows — then a URL rewrite that does not corrupt serialised data:</p>
+<pre><code># On staging
+wp search-replace 'live-network.example.com' 'staging-network.example.com' \
+  --all-tables --precise --skip-columns=guid --report-changes
+# verify: wp site list --fields=url | head</code></pre>
+<p>Run the release against staging for a full traffic cycle before touching production. Any network-wide process — a new theme, a plugin activate — gets tested in that exact sequence.</p>
+<h3>Step 5: Batch network operations safely</h3>
+<p>Looping over all sites in one request is the classic way to kill a network at scale. Batch by ranges in wp-cli, which has no max execution time:</p>
+<pre><code># safe range pattern — skips and logs, never one long transaction
+SITE_IDS=$(wp site list --field=blog_id)
+for range in $(seq 1 500); do
+  CHUNK=$(echo "$SITE_IDS" | sed -n "${range},${range}+9p")
+  for id in $CHUNK; do
+    wp theme activate my-theme --url="$(wp site list --field=domain,path --blog_id=$id | awk '{print $1 $2}')" --allow-root
+  done
+done</code></pre>
+<p>Any per-site work worth scheduling (search-replace, cache flush, cron cleanup) follows the same chunking pattern, logged per site ID so failures are attributable.</p>
+<h3>Step 6: Cache and monitor per site</h3>
+<p>Caching design is where multisite networks succeed or fail. Use Redis with a per-site key prefix, page cache keyed on site and path, and treat every subdomain as a cacheable hostname:</p>
+<pre><code># wp-config.php — network-wide object cache with per-site prefix
+define( 'WP_REDIS_HOST', 'redis.internal' );
+define( 'WP_REDIS_DATABASE', 0 );
+// per-site cache keys via the drop-in, network-aware:
+define( 'WP_CACHE_KEY_SALT', 'network01' );
+
+# nginx: cache per site path, never across sites
+proxy_cache_key "$scheme$request_method$host$uri$is_args$args";</code></pre>
+<p>Monitoring must be per-site, too. A network can be "up" while three college sites are down. Our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> engagements check each site individually, with escalation routed to the right team rather than a single shared inbox.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Running network operations inside a web request.</strong> Activating a plugin across 400 sites through wp-admin is a timeout with a half-applied state. Always wp-cli, always chunked.</li>
+<li><strong>One staging site instead of the whole network.</strong> A single-site clone hides cross-site plugin conflicts and registration problems; stage everything.</li>
+<li><strong>Trusting site admins with installs.</strong> One site admin installing a caching plugin with "optimise everything" defaults can break storage for the whole network. DISALLOW_FILE_MODS and a vetted catalogue.</li>
+<li><strong>Ignoring per-site cron.</strong> wp-cron on a network fires per site; 400 sites produce a burst of concurrent cron jobs. Disable wp-cron and run a single server cron with the <code>--url</code> loop pattern, staggered.</li>
+<li><strong>Letting the shared options table bloat.</strong> <code>wp_sitemeta</code> and per-site <code>wp_options</code> fill with stale transients; our <a href="../blog/wordpress-database-optimization.html">database optimisation guide</a> covers the network-wide cleanup pattern.</li>
+<li><strong>Deploying without a rollback path.</strong> Because the codebase is shared, rollback means redeploying the last good commit to all sites at once. Keep the previous release tagged and warm.</li>
+<li><strong>Treating upgrades as routine.</strong> A WordPress core major version across a 400-site network needs the same release discipline as a code deploy: stage, test, schedule, monitor. See the <a href="../blog/wordpress-php-version-upgrade.html">PHP compatibility and upgrade guide</a> for the same discipline on the runtime.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>Full-site inventory after release:</strong> <code>wp site list --fields=url,blog_id | wc -l</code> matches the expected count — a dropped site mid-operation is the first symptom of a half-applied change.</li>
+<li><strong>Smoke the release across site types:</strong> front page on a department site, a form submission on a college site, and the network admin dashboard after any change. If any site returns a fatal error, the release stops and rolls back.</li>
+<li><strong>Verify per-site page loads under load:</strong> sample five sites with curl and compare TTFB before and after — our <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimisation guide</a> covers the numbers.</li>
+<li><strong>Cron completeness:</strong> <code>wp cron event list --url=... </code> per site type shows expected jobs, no duplicated or stalled entries.</li>
+<li><strong>Backup audited:</strong> restore a single site from the latest network backup into a scratch environment and confirm the restored site works. A backup you cannot restore is not a backup.</li>
+<li><strong>Uptime checks exist per subdomain:</strong> confirm every site's URL is monitored, not just the network root — gaps here are how a college discovers its site was down for a week.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How many sites can a WordPress multisite network realistically run?</h3>
+<p>A single well-provisioned network commonly runs 500 to 5,000 subsites. Site count is not the limit; database row counts, cron duration, and uploads volume are. Prune revisions and transients routinely, batch network jobs in wp-cli, and move uploads to object storage well before 500 GB.</p>
+<h3>What breaks first as a multisite network grows?</h3>
+<p>Cron and network-wide operations. A loop over 500 sites that touches each one serially exceeds PHP max execution time; admin queries that count or list all sites become slow. Batch by site ID ranges in wp-cli and never run network operations inside a web request.</p>
+<h3>Should I use subdomains or subdirectories for multisite?</h3>
+<p>Subdomains support wildcard DNS and per-site SSL and suit distinct brand sites. Subdirectories share the apex cookie domain, are simpler for schools and departments, and cannot be introduced to an existing install mid-life — decide at install time.</p>
+<h3>How do I deploy code across a large multisite network safely?</h3>
+<p>Deploy once, network-wide, after testing on a full staging clone of the network. Never deploy per-site. Pin plugin and theme versions with Composer or git so an upstream release cannot surprise the whole estate, and keep the previous release tagged for rollback.</p>
+<h3>How do I stop site admins from installing unsafe plugins?</h3>
+<p>Set DISALLOW_FILE_MODS to block installs, restrict installation to super admins, and offer a vetted catalogue instead. WordPress allows per-site activation of network-installed plugins, which gives teams control without giving them the ability to damage the shared codebase.</p>
+<h3>What is the best caching setup for a large multisite network?</h3>
+<p>Independent caches per network are cleanest: page cache at the web server keyed on site and path, Redis object cache with per-site or network-wide key prefixes, and a CDN in front that treats each subdomain or subdirectory path separately.</p>
+
+<div class="cta-box">
+<h3>Want Expert Multisite Management?</h3>
+<p>We run multisite networks with staged releases, per-site monitoring and audited backups. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get a Multisite Audit &rarr;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

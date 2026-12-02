@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation</title>
+<meta name="description" content="How to migrate to SFMC from a legacy ESP safely: data keys, consent remediation, parallel run, IP warm-up and a rollback plan that actually rolls back.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="migrate to sfmc, sfmc migration, esp migration consent, sfmc warm up new ip, marketing cloud migration">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-migration-from-legacy-esp.html">
+<meta property="og:title" content="Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation">
+<meta property="og:description" content="A phased SFMC migration plan: data keys and dedupe, consent remediation, parallel run, IP warm-up schedule and cutover with a tested rollback.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation",
+ "description": "A phased SFMC migration plan: data keys and dedupe, consent remediation, parallel run, IP warm-up schedule and cutover with a tested rollback.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-migration-from-legacy-esp.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Should we migrate full send history into SFMC?","acceptedAnswer":{"@type":"Answer","text":"Only what governs future behaviour: suppression state (bounces, unsubscribes, complaints), engagement recency for warm-up cohorts, and consent evidence. Raw historical sends add storage cost without changing a single send decision; the data views and your own logs cover the reporting need."}},
+  {"@type":"Question","name":"How long should the parallel run last?","acceptedAnswer":{"@type":"Answer","text":"Four to eight weeks is the working range: long enough for the new IP to warm through the ramp and for two full campaign cycles to run on both stacks, short enough that the legacy account does not become a second system of record. Parallel run ends when the SFMC send metrics pass the legacy metrics for two consecutive cycles."}},
+  {"@type":"Question","name":"What about audiences whose consent is ambiguous in the legacy system?","acceptedAnswer":{"@type":"Answer","text":"Do not import them as marketing-consented. Move them to a re-permission campaign with a single explicit ask: confirm to stay subscribed. It is slower than a full import, and it is the only version of this migration that survives an audit."}},
+  {"@type":"Question","name":"Do we need to warm up if the migration keeps smaller volumes?","acceptedAnswer":{"@type":"Answer","text":"Yes. A new sending domain or dedicated IP is a new reputation regardless of your legacy history — mailbox providers treat the identity, not your previous platform. Shared IP pools reduce the warm-up burden but the sending domain itself is still new."}},
+  {"@type":"Question","name":"What is the single most common migration failure?","acceptedAnswer":{"@type":"Answer","text":"Cutting over on a fixed date while treating the parallel run as optional. The legacy stack then becomes the de facto system of record for a month longer than planned, consent drifts between both systems, and the rollback window silently closes."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Migration</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>An ESP migration to SFMC succeeds or fails on three separate migrations sequenced correctly: the data (keyed and deduplicated), the consent (with evidence), and the IP reputation (warmed rather than inherited) — and most programmes fail by treating all three as one cutover date.</strong> The legacy platform did not hold consent; it held addresses you assumed were consented. The plan below is the phased sequence we run, the same one delivered on the multi-institution migrations for GUS Education (Arden University, University of Law, LSBF, GISMA, University Canada West) and on estate-wide platform moves run for OculusIT (200+ colleges).</p>
+
+<h2>What a migration actually consists of</h2>
+<p>Scope it honestly before week one, because the surprises are all in the inventory phase:</p>
+<ul>
+<li><strong>Subscriber data:</strong> contacts, attributes, list memberships, statuses, behavioural history.</li>
+<li><strong>Programme assets:</strong> templates rebuild (legacy templates rarely port cleanly), dynamic content rules, forms and landing pages, preference centre.</li>
+<li><strong>Automations:</strong> welcome, birthday, winback, drip series, and their entry/exit logic.</li>
+<li><strong>Integrations:</strong> CRM connector, website forms, e-commerce events, API calls into and out of the platform.</li>
+<li><strong>Infrastructure:</strong> sending domains, SAP, tracker and image domains, reply handling, SAP-aligned authentication.</li>
+</ul>
+<p>Two properties of a legacy ESP surprise every team. First, <strong>list membership is not consent</strong>: legacy lists mix marketing consent, soft opt-ins and stale imports in one export. Second, <strong>engagement recency is the only reusable history</strong>: raw send logs matter far less than who actually engaged recently, because that is what the new IP can safely warm against.</p>
+
+<h2>Why migrations go wrong</h2>
+<p>The failure modes are consistent across programmes. A full-subscriber import on day one conflates consent categories and hands the new IP a reputation problem before the first send. A cutover on a fixed date with the parallel run labelled "optional" means the legacy stack quietly stays the system of record for another month while consent drifts between both systems. And a migration measured by "data landed in SFMC" rather than "sends perform on SFMC" declares victory in week one and spends the next quarter firefighting deliverability.</p>
+
+<h2>How to do it: the phased sequence</h2>
+
+<h3>Phase 0 — Inventory and audit (weeks 1–2)</h3>
+<p>Before touching data, produce the audit: list counts by list, statuses by count, last-engagement recency per contact, consent fields as they exist, automations in scope, integrations in scope. The output is a migration map — source field to target field, source automation to target journey, source integration to target integration — with an owner per row. The audit is also where the decision gets made about what does <em>not</em> migrate, and an explicit "will not migrate" list is a deliverable, not an omission.</p>
+
+<h3>Phase 1 — Data: keys, dedupe, and the minimum viable history (weeks 2–4)</h3>
+<p>Decide the subscriber key first: a stable identifier from the source system (CRM ID) is the right key; email address is the fallback and the source of a whole category of bugs. Then dedupe on the merge rule — email wins, most recent engagement wins, conflicting attributes escalate rather than average. The import set is deliberately less than the full export: suppression states (bounced, complained, unsubscribed), consented marketing contacts with engagement recency, and the consent evidence rows. Everything else moves as archived history where reporting needs it.</p>
+<pre><code>/* Migration dedupe: keep the most recently engaged record per address */
+WITH Ranked AS (
+  SELECT
+    EmailAddress,
+    SubscriberKey,
+    LastEngagedDate,
+    ROW_NUMBER() OVER (
+      PARTITION BY LOWER(EmailAddress)
+      ORDER BY LastEngagedDate DESC, SubscriberKey ASC
+    ) AS rn
+  FROM Legacy_Export
+  WHERE EmailAddress IS NOT NULL
+)
+SELECT EmailAddress, SubscriberKey, LastEngagedDate
+FROM Ranked
+WHERE rn = 1
+</code></pre>
+<p>The dedupe query is run twice: once in staging for review, once into the production import file. The staging run's numbers feed the migration map; a count that moves between the two runs means the rule is not deterministic.</p>
+
+<h3>Phase 2 — Consent: remediate, do not assume (weeks 3–5)</h3>
+<p>Three buckets in the legacy export, three different fates:</p>
+<ul>
+<li><strong>Consent evidenced</strong> (source, date, basis captured): migrate as marketing-consented, evidence attached.</li>
+<li><strong>Soft opt-in or ambiguous</strong> (form fills, downloads, legacy syncs): migrate as non-marketing only, and run a single re-permission ask — confirm to stay subscribed. It costs list size and buys an auditable position.</li>
+<li><strong>Erasure and legal holds</strong>: never import; hold them in the suppression architecture from day one so they cannot re-enter via a later import or a CRM sync.</li>
+</ul>
+<p>The re-permission campaign runs <em>from the new stack</em>, on the new domain, at warm-up volumes — it doubles as the first warm-up cohort because it is, by definition, a willing audience.</p>
+
+<h3>Phase 3 — Infrastructure and parallel run (weeks 5–10)</h3>
+<p>Build the infrastructure while the legacy system still sends: SAP and authentication first, then data extensions and the sendable extensions described in the <a href="sfmc-data-model-best-practices.html">data model</a> post, then templates and journeys, then the CRM connector. The parallel run means both stacks send: the legacy one holds the relationship with the full base; SFMC starts on the warm-up cohorts at the volumes described in the <a href="sfmc-email-deliverability.html">deliverability</a> post — a graduated ramp against engaged cohorts, never the full import at full cadence.</p>
+<table>
+<tr><th>Week</th><th>SFMC role</th><th>Legacy role</th></tr>
+<tr><td>1–2</td><td>Re-permission campaign to consented cohort</td><td>Primary sends</td></tr>
+<tr><td>3–4</td><td>Adds engaged cohorts as volume ramps</td><td>Primary sends</td></tr>
+<tr><td>5–6</td><td>Transactional and triggered traffic cuts over</td><td>Broadcast only</td></tr>
+<tr><td>7–8</td><td>Broadcast cuts over</td><td>Send-limited read role</td></tr>
+</table>
+<p>The gate for each step is metric parity: SFMC bounce and complaint rates within the thresholds of the <a href="sfmc-email-deliverability.html">deliverability</a> post, and engagement on the new stack at least matching the legacy stack for two consecutive cycles.</p>
+
+<h3>Phase 4 — Cutover and rollback (weeks 10–12)</h3>
+<p>Cutover is a checklist, not an event: connector repointed, forms repointed, automations paused on legacy, DNS/authentication final, suppression and erasure lists verified, and a documented rollback that names who can trigger it and what state triggers it. The most common rollback trigger is not technology: it is a campaign calendar collision nobody re-planned after the cutover date slipped.</p>
+
+<h2>The migration map and the minimum viable history</h2>
+<p>The migration map is the document that survives the programme: one row per migration item — legacy asset, source system and field, SFMC target, owner, status, and the go/no-go rule for that row. It is the artefact that answers "what are we not migrating and who decided", which is the question every steering meeting asks and no spreadsheet tab answers. Rows close in phases; an open row at cutover week is either a deliberate go/no-go or a blocker with a name.</p>
+<p><strong>Minimum viable history</strong> — what actually has to come across — is shorter than teams expect:</p>
+<ul>
+<li><strong>Suppression state:</strong> every bounced, complained and unsubscribed address, because these are the rows that protect the new IP from day one.</li>
+<li><strong>Consent evidence:</strong> source, date and basis per marketing-consented contact, because this is the row an auditor reads.</li>
+<li><strong>Engagement recency:</strong> last open and last click per contact, used to build the warm-up cohorts and re-permission targeting.</li>
+<li><strong>Transactional identifiers:</strong> order, enrolment and application IDs needed by transactional journeys in scope.</li>
+</ul>
+<p>Everything else — click-level history, campaign creative, legacy automations' execution logs — is archive, not live. Stating that list explicitly early is what stops a migration sliding into a full-platform replication, because replication schedules are what make the cutover date slip a quarter at a time.</p>
+
+<h2>Rollback states and when to use them</h2>
+<p>Rollback is not a single button; it is a set of postures chosen by what has already happened:</p>
+<ul>
+<li><strong>Pre-integration rollback:</strong> nothing has cut over — abandon the SFMC build and continue on legacy. Cost: the sunk build; risk: near zero.</li>
+<li><strong>Transactional rollback:</strong> only triggered and transactional sends have moved. Turn off the API events, repoint forms — broadcast is untouched and the campaign calendar survives intact.</li>
+<li><strong>Broadcast rollback:</strong> fully cut over and a send gate has failed. Resume legacy broadcast for one cycle while the failing component is fixed; SFMC audiences continue building so the next cutover attempt is a day, not a rebuild.</li>
+</ul>
+<p>The rule that decides which posture applies: the rollback window is defined by the state of the campaign calendar, not by technology. Whichever posture is in play, the suppression and erasure lists are copied forward and back — those are the one asset class that must never diverge between the two systems, whatever else is rolled back.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Importing the whole export as marketing-consented.</strong> It converts a legacy data problem into a new IP reputation problem.</li>
+<li><strong>Keying on email when the CRM already holds a stable ID.</strong> Duplicate keys cascade into every journey and report afterwards.</li>
+<li><strong>No parallel run because the contract date is fixed.</strong> Contract dates survive migrations; reputations do not.</li>
+<li><strong>Rebuilding legacy automations one-for-one.</strong> Journeys are an architecture change, not a port; rebuild against the patterns in the <a href="sfmc-journey-builder-patterns.html">journey</a> post.</li>
+<li><strong>Skipping the erasure carry-over.</strong> Deleted people in the legacy system reappear in the new one through a sync; suppression first, imports second.</li>
+</ul>
+
+<h2>How to verify a migration step</h2>
+<ul>
+<li><strong>Reconciliation counts:</strong> source rows, deduped rows, imported rows, All Subscribers rows — four numbers that must close with a documented reason for any gap.</li>
+<li><strong>Consent audit:</strong> sample 50 imported contacts and find consent evidence for every one classified marketing-consented; zero undocumented exceptions is the bar.</li>
+<li><strong>Suppression verification:</strong> attempt a test send to a known-bounced address and a known-unsubscribed address; both must be suppressed.</li>
+<li><strong>Warm-up gate:</strong> before each volume ramp, the previous week's hard-bounce and complaint rates inside threshold.</li>
+<li><strong>Rollback rehearsal:</strong> walk the rollback path with the team before cutover day, naming the trigger, the owner and the timings.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Should we migrate full send history into SFMC?</h3>
+<p>Only what governs future behaviour: suppression state (bounces, unsubscribes, complaints), engagement recency for warm-up cohorts, and consent evidence. Raw historical sends add storage cost without changing a single send decision; the data views and your own logs cover the reporting need.</p>
+<h3>How long should the parallel run last?</h3>
+<p>Four to eight weeks is the working range: long enough for the new IP to warm through the ramp and for two full campaign cycles to run on both stacks, short enough that the legacy account does not become a second system of record. Parallel run ends when the SFMC send metrics pass the legacy metrics for two consecutive cycles.</p>
+<h3>What about audiences whose consent is ambiguous in the legacy system?</h3>
+<p>Do not import them as marketing-consented. Move them to a re-permission campaign with a single explicit ask: confirm to stay subscribed. It is slower than a full import, and it is the only version of this migration that survives an audit.</p>
+<h3>Do we need to warm up if the migration keeps smaller volumes?</h3>
+<p>Yes. A new sending domain or dedicated IP is a new reputation regardless of your legacy history — mailbox providers treat the identity, not your previous platform. Shared IP pools reduce the warm-up burden but the sending domain itself is still new.</p>
+<p>The same principle covers the subdomains people assume are exempt: a new sending subdomain inherits nothing from the parent domain it hangs beneath, because DMARC alignment and DKIM selectors are evaluated per sending identity. The practical consequence for a phased migration is that every new brand domain the programme launches gets its own graduated start, and the warm-up schedule is written once at kickoff and applied per domain rather than per stack.</p>
+<h3>What is the single most common migration failure?</h3>
+<p>Cutting over on a fixed date while treating the parallel run as optional. The legacy stack then becomes the de facto system of record for a month longer than planned, consent drifts between both systems, and the rollback window silently closes.</p>
+<p>The reason the parallel run gets dropped is that it costs money twice for a quarter — two licences, two audit trails, two teams keeping forms and automations alive in both places. The fix is contractual rather than technical: the legacy agreement carries a defined send-limited extension with a hard end date, agreed at kickoff, so the parallel run is a phase with a terminus rather than an open-ended duplicate. Programmes that do this spend the quarter building one system; the others spend it maintaining two.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/migration.html">migration service page</a> details how engagements are sequenced; the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> lists the build blocks; the <a href="../services/advisory.html">advisory page</a> covers the discovery phase. In this series: <a href="sfmc-email-deliverability.html">SFMC Deliverability</a>, <a href="sfmc-data-model-best-practices.html">SFMC Data Model Best Practices</a> and <a href="sfmc-subscriber-management.html">SFMC Subscriber Management</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Marketing Cloud migration considerations: authentication, tracker domains, data extensions</li>
+<li>help.salesforce.com — data retention, contact deletion and suppression configuration</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your migration state and what's blocking cutover. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

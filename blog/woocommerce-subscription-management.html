@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Subscriptions: Dunning Guide | The People Meet</title>
+<meta name="description" content="WooCommerce subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="woocommerce subscriptions, failed payment recovery, woocommerce dunning, subscription renewal failed, woocommerce recurring payments, subscription mrr">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-subscription-management.html">
+<meta property="og:title" content="WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery">
+<meta property="og:description" content="WooCommerce Subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery",
+ "description": "WooCommerce Subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.",
+ "datePublished": "2026-12-02",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/woocommerce-subscription-management.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Why do subscription renewals fail?","acceptedAnswer":{"@type":"Answer","text":"Card-level causes dominate: expired cards, insufficient funds, issuer velocity limits, and 3DS challenges that time out. The merchant side of the equation is health checks — WP-Cron running on schedule, Action Scheduler not backlogged, gateway webhooks configured — because a renewal that silently never fires is lost revenue with no trace in any report."}},
+  {"@type":"Question","name":"How do I recover a failed subscription payment?","acceptedAnswer":{"@type":"Answer","text":"Configure retry rules (multiple attempts over roughly a week, not one), enable the dunning emails so the customer knows and can act, and give the customer one-click retry access from their account. Beyond that, card-on-file updaters move to new card numbers automatically when the issuer supports them."}},
+  {"@type":"Question","name":"What is the difference between on-hold, pending-cancel, and cancelled?","acceptedAnswer":{"@type":"Answer","text":"On-hold means the subscription is active in intent but payment failed and retries are pending — access decisions must be made per policy. Pending-cancel means the customer cancelled and access ends at the period end. Cancelled is terminal, immediately or at period end depending on which cancellation the customer chose."}},
+  {"@type":"Question","name":"Can I report recurring revenue from WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"Yes, by summing the order totals of active subscriptions at their billing intervals, normalised to monthly. WooCommerce Subscriptions ships export columns and reporting endpoints; the SQL approach normalising weekly/monthly/annual to a monthly figure is shown in the article and is the number a finance conversation actually wants."}},
+  {"@type":"Question","name":"Do subscription plugins increase site load?","acceptedAnswer":{"@type":"Answer","text":"They add work at renewal time — payment gateway API calls, order creation, email — which runs through the scheduler, not on page load. If renewal time causes slowdowns, the pattern is queue health, not the plugin: HPOS enabled, scheduler retention working, cron firing, webhooks delivered faster than the retry window."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery</h1>
+   <div class="meta">By The People Meet Team · December 2, 2026 · <span class="blog-tag">WooCommerce</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>WooCommerce Subscriptions turns a WooCommerce store into a recurring-billing system: the extension schedules renewal orders ahead of each due date, fires payment on the due date, and — when the card fails — parks the subscription while retry rules and dunning emails attempt recovery.</strong> Every part of recurring revenue you actually keep depends on three things nobody configures first: a renewal queue that fires, retries that give a failing card several days, and customers who can act on a failure without contacting support.</p>
+
+<h2>What subscriptions are actually made of</h2>
+<p>A subscription is not an order with a flag; it is a chained sequence of orders hanging off a parent. The parent holds the schedule, the product configuration, and the payment token. Each period spawns a renewal order at the next payment date; the renewal order carries the actual charge. That first order is also an ordinary checkout, and everything in the <a href="../services/catalog/woocommerce-checkout-optimization.html">WooCommerce checkout optimisation service</a> applies to it — a subscription acquired through a broken checkout is a renewal that never happens, which is why we audit the acquisition path before the renewal path. The statuses on the parent encode lifecycle intent: <code>active</code> (renewal will proceed), <code>on-hold</code> (payment failed, retries pending or exhausted — the state the whole dunning system exists to move), <code>pending-cancel</code> (customer cancelled, access runs to period end), <code>expired</code> (terminal, period elapsed), <code>cancelled</code> (terminal), <code>failed</code> in some versions for a final failed state. Which of those consume access is a business policy, not a plugin default, and writing that policy down is the first thing to do on any subscription build.</p>
+<p>Two consequences of the architecture matter operationally. First, statuses are transitions an email and a payment attempt hang off, so a misconfigured transition is a lost or double-charged customer. Second, nothing monetary happens without the scheduler: the Action Scheduler queue fires the payment attempt, and renewal orders are created by scheduled action, not by a page visit. If cron stops firing, renewals stop silently — the subscriber sees nothing, you see nothing, until someone asks why the month's revenue was down.</p>
+
+<h2>Why failed-payment recovery is the whole job</h2>
+<p>Failed card payments are normal, not exceptional. Card declines of 5–15% of recurring attempts are typical depending on market and product, and a meaningful share of renewed cards fail simply because the card number changed — reissued cards carry new numbers, and a merchant that does not support account updaters will fail those every cycle until the customer notices. Add expired cards, insufficient funds, issuer velocity blocks, and 3DS challenges abandoned mid-session, and involuntary churn — revenue lost without the customer choosing to leave — can reach a fifth or more of total churn on some stores.</p>
+<p>The economics justify the work: recovering even half of failed renewals through retries and card updaters is pure margin, and it does not depend on ad performance. The work needed is boring and finite: retry rules configured once, dunning emails written once, account pages that expose retry access, webhooks verified once per gateway, and a weekly health check.</p>
+
+<h2>Configuring renewals that actually fire</h2>
+<p>Renewal processing is scheduled ahead of time, then charged on the due date, with hooks you can extend: <code>woocommerce_scheduled_subscription_payment</code> around the scheduled payment (before, or handle cancellation logic after), <code>woocommerce_subscription_payment_complete</code> after a successful charge (the hook for fulfilment emails, loyalty streaks, and CRM sync), <code>woocommerce_subscription_status_updated</code> on any lifecycle transition, and <code>processed_subscription_payment</code> for gateway-level completion callbacks. The narrow, correct use of these is a small plugin — never <code>functions.php</code>, for the standard reasons in the <a href="wordpress-custom-plugin-development.html">plugin development guide</a>.</p>
+<pre><code>add_action( 'woocommerce_subscription_payment_complete', function ( $subscription ) {
+    if ( ! $subscription instanceof WC_Subscription ) { return; }
+
+    $customer_id = $subscription-&gt;get_user_id();
+    $order       = $subscription-&gt;get_last_order( 'all' );
+
+    // Fulfilment: nothing here should throw, or the webhook handler retries.
+    error_log( sprintf(
+        '[subscription] payment complete for sub #%d (user %d), order #%d',
+        $subscription-&gt;get_id(),
+        $customer_id,
+        $order ? $order-&gt;get_id() : 0
+    ) );
+
+    do_action( 'tpm_subscription_renewal_synced', $subscription-&gt;get_id(), $customer_id );
+}, 10, 1 );</code></pre>
+<p>Three renewal settings decide real-world behaviour, and each is a checkbox with revenue consequences. Synchronisation of renewal dates (so all of a customer's subscriptions charge on one day — fewer failed charges, fewer support moments) goes under Subscriptions → Settings. The retry rules — Subscriptions → Settings → Retry Failed Payments — set how far apart retries land and how many attempts run; the default set covers a small number of attempts across roughly a week, and leaving it at the default rather than tuning it is what "one retry only" usually means in practice. And payment gateway configuration — subscription support must be ticked on the gateway, with the subscription-capable API keys, or renewals fail from day one.</p>
+
+<h2>Dunning: the system that recovers failed payments</h2>
+<p>Dunning is the process of pursuing a failed payment until it succeeds or gives up — retry rules plus customer communications. Get three components right and the recovery rate dominates what any theme or funnel achieves.</p>
+<p><strong>Retry rules first.</strong> A failing card is often a temporary state — funds land in an hour, a daily limit resets overnight, an international issuer clears at midnight local. One retry the same day catches almost none of that. Space retries across the first week of the failed renewal, with the final attempt before the subscription is marked for cancellation, so a genuinely dead card does not receive ten charges. Exactly when a failed subscription should cancel is the policy call: too eager loses recoverable revenue, too patient keeps access open on an unpaid period. A common commercial compromise is 3–5 attempts across 7–14 days.</p>
+<p><strong>Dunning emails second.</strong> Subscriptions ships a failed-payment email family (the failed-authentication notice, the failed-payment notice, the retry notice, and the on-hold cancellation notice). Each must carry the essential action: a one-click link back to the retry payment page, and a route to update the card. That retry link comes from <code>WC_Subscription::get_retry_link()</code> — or its helper <code>wcs_get_retry_link()</code> in some versions — and the safer choice is to let your email template call the link the API returns, rather than hardcoding a URL pattern that breaks on a multisite subdirectory install or a subdomain root. Without that link, the customer must sign in and hunt for the payment record, and most who meant to pay never complete it.</p>
+<p><strong>Card-on-file updates third.</strong> If your gateway supports card updaters (Stripe does through its dashboard side, PayPal's reference transactions have their own rules), a reissued card can be updated automatically — the single largest reduction in involuntary churn available, because it removes the most common failure cause entirely. Gateways that do not support updaters need the account page to make updating a card a two-tap operation, and the renewal-failed email to be the nudge.</p>
+<pre><code>add_action( 'woocommerce_subscription_status_updated', function ( $subscription, $new_status, $old_status ) {
+    if ( 'on-hold' !== $new_status || ! $subscription instanceof WC_Subscription ) { return; }
+
+    $user = new WC_Customer( $subscription-&gt;get_user_id() );
+
+    // A dunning CTA must carry the retry link, not a login URL.
+    $retry_link = $subscription-&gt;get_retry_link();
+    if ( ! $retry_link ) { $retry_link = wc_get_page_permalink( 'myaccount' ); }
+
+    wp_mail(
+        $user-&gt;get_email(),
+        'Action needed: your renewal payment did not go through',
+        "Your recent payment for subscription #{$subscription-&gt;get_id()} did not complete.\n\n" .
+        "Your subscription is on hold and will be cancelled after the retry period if payment is not updated.\n\n" .
+        "Retry or update payment: {$retry_link}"
+    );
+}, 10, 3 );</code></pre>
+
+<h2>The retry payment page and account surfaces</h2>
+<p>Subscriptions links each on-hold subscription record to a retry page reachable while the customer is logged in, which is what the email link lands on. The operational questions to answer before go-live, in order: does the retry page actually charge the stored method rather than asking for a new one; does it show which payment method failed and how to change it; does it render correctly for accounts with multiple on-hold subscriptions (each needs its own retry path); and — the one most stores miss — does the retry succeed if the gateway requires 3DS authentication again? A retry that silently fails authentication re-triggers another email, and the customer is now angrier. Test every retry path in gateway sandbox before go-live, including a card flagged for challenge.</p>
+<p>Related lifecycle surfaces are the ones that generate tickets when wrong: the "cancel" path (whether the customer can cancel directly or must email support, and whether cancel keeps period-end access), the reactivation path (an expired subscription reactivated requires a fresh payment, which the account page handles), and the early-renewal path (offered when a customer wants to swap products — the switch, proration, and synchronisation flow). None of these are hard; each has an email, a page, and an edge case, and unhandled edge cases become support load every month.</p>
+
+<h2>Reporting recurring revenue</h2>
+<p>WooCommerce reports total revenue; it does not report MRR, because a subscription's value is not a fact of any single order. The recurring revenue figure is a normalisation: sum the active subscriptions' per-period prices, mapped to a monthly equivalent. The query below is the one for a permutation of HPOS-off stores; on HPOS stores the subscription parent still lives in <code>posts</code> — only orders move tables — so the query shape holds. Adapt the lookup of the subscription total to your extension's version (subs store the per-period price in postmeta since 2.x; <code>_order_total</code> on the renewal order is the actual charged figure).</p>
+<pre><code>-- Normalised monthly recurring revenue (MRR) from active subscriptions.
+-- amount interval/period meta: _subscription_recurring_amount + _billing_interval + _billing_period.
+SELECT
+    pim.meta_value AS interval_value,
+    ppm.meta_value AS period,
+    COUNT(*)       AS active_subs,
+    ROUND( SUM(
+        CASE ppm.meta_value
+            WHEN 'day'   THEN amt.meta_value * 30.44
+            WHEN 'week'  THEN amt.meta_value * 52 / 12
+            WHEN 'month' THEN amt.meta_value
+            WHEN 'year'  THEN amt.meta_value / 12
+            ELSE 0
+        END
+    ), 2 ) AS normalised_mrr
+FROM wp_posts s
+JOIN wp_postmeta amt ON amt.post_id = s.ID
+    AND amt.meta_key = '_subscription_recurring_amount'
+JOIN wp_postmeta pim ON pim.post_id = s.ID
+    AND pim.meta_key = '_billing_interval'
+JOIN wp_postmeta ppm ON ppm.post_id = s.ID
+    AND ppm.meta_key = '_billing_period'
+WHERE s.post_type   = 'shop_subscription'
+  AND s.post_status = 'wc-active'
+GROUP BY pim.meta_value, ppm.meta_value;</code></pre>
+<p>The number to compare it against, weekly, is the revenue scheduled to renew next week. A gap between MRR and what the scheduler has queued means renewals are not all queued correctly, which is a cron or a compatibility problem, not a marketing one. Both checks belong on the same weekly monitoring page, alongside the scheduler backlog counts from the <a href="woocommerce-performance-tuning.html">performance tuning guide</a>.</p>
+
+<h2>Failure modes that cost the most</h2>
+<ul>
+<li><strong>Cron silently disabled.</strong> WP-Cron is a page-visit approximation and must be replaced by the server's real cron on a subscription store — the setup work in our <a href="../services/catalog/scheduled-cron-jobs.html">scheduled cron service</a>: renewals do not fire, nothing errors. Detection: the subscription scheduled-actions list shows a rising overdue count. Check first, every time.</li>
+<li><strong>Gateway webhooks misconfigured.</strong> A successful charge without its webhook leaves the renewal order paid but the subscription stuck on-hold — double-charged on the retry, and a customer with a complaint. Detection: paid orders whose parent subscription never went active. Both sides — gateway retry and webhook — must be tested on sandbox.</li>
+<li><strong>HPOS incompatibility in a bespoke integration.</strong> Legacy query code against <code>wp_posts</code> orders silently stops producing data after an HPOS migration; the renewal bridge then does not fire at all. Detection: the failing subscription logs plus our HPOS check in the performance post.</li>
+<li><strong>Test-mode keys in production.</strong> Sandbox payments succeed in production and no real money arrives. Genuinely common on upgrades and staging-to-live clones. Detection: the gateway dashboard disagrees with WooCommerce totals — and this is caught by the weekly reconciliation, never by the plugin.</li>
+<li><strong>Retry rules left at "one attempt".</strong> The most fixable failure of all: every recoverable card decline becomes a lost subscriber.</li>
+</ul>
+
+<h2>Verification</h2>
+<p>A subscription build is verified end-to-end in sandbox, in one run: place a subscription order on a gateway test key; confirm the renewal action sits in the queue with the right date; force the payment to fail (the gateways all expose a test card that declines); confirm the subscription moves on-hold, the retry is scheduled per your rules, and the failed-payment email lands with a working link; click the link and switch the test card to the succeeding variant; confirm the retry charges and the subscription returns active. Then cancel a subscription mid-period and confirm access ends at the period end per policy, and confirm the renewal emails stop. Run the same flow once against production on a real cheap product with a real card and refund it — gateway quirks between sandbox and live modes are where assumptions quietly die.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why do subscription renewals fail?</h3>
+<p>Card-level causes dominate: expired cards, insufficient funds, issuer velocity limits, and 3DS challenges that time out. The merchant side is health checks — WP-Cron running on schedule, Action Scheduler not backlogged, gateway webhooks configured — because a renewal that silently never fires is lost revenue with no trace in any report.</p>
+<h3>How do I recover a failed subscription payment?</h3>
+<p>Configure retry rules (multiple attempts over roughly a week, not one), enable the dunning emails so the customer knows and can act, and give the customer one-click retry access from their account. Beyond that, card-on-file updaters move to new card numbers automatically where the issuer supports it.</p>
+<h3>What is the difference between on-hold, pending-cancel, and cancelled?</h3>
+<p>On-hold: the subscription is active in intent but payment failed and retries are pending — access decisions are a policy call per store. Pending-cancel: the customer cancelled and access ends at the period end. Cancelled: terminal, immediately or at period end depending on which cancellation the customer chose.</p>
+<h3>Can I report recurring revenue from WooCommerce?</h3>
+<p>Yes, by summing the order totals of active subscriptions at their billing intervals normalised to monthly. The SQL above does that mapping, and that monthly figure is the number a finance conversation wants; the plugin's own reporting gives the raw per-subscription view.</p>
+<h3>Do subscription plugins increase site load?</h3>
+<p>They add work at renewal time — gateway API calls, order creation, email — which runs through the scheduler, not on page load. If renewal time causes slowdowns, the pattern is queue health, not the plugin: HPOS enabled, scheduler retention working, cron firing, and webhooks delivered faster than the retry window. Our <a href="../services/catalog/woocommerce-subscription-membership-setup.html">subscription setup service</a> builds all four checks into the handover.</p>
+
+<div class="cta-box">
+<h3>Subscriptions Losing Revenue to Failed Payments?</h3>
+<p>We audit retry rules, dunning emails, and webhooks — then prove recovery in sandbox. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get a Subscriptions Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

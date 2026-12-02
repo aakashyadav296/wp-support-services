@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress CDN Setup: Cache Rules, Images, Purge Strategy</title>
+<meta name="description" content="Set up a CDN for WordPress correctly: cache rules, image offloading, cache-busting and purge strategy. Includes Cloudflare and BunnyCDN configuration examples.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress cdn setup, cloudflare wordpress, cdn image offloading, cache purge strategy, wordpress cdn cache rules, cdn bypass cookie">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-cdn-setup-guide.html">
+<meta property="og:title" content="WordPress CDN Setup: Cache Rules, Images, Purge Strategy">
+<meta property="og:description" content="Configure a CDN for WordPress with correct cache rules, image offloading and a purge strategy that actually keeps content fresh.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress CDN Setup: Cache Rules, Images, Purge Strategy",
+ "description": "Configure a CDN for WordPress with correct cache rules, image offloading and a purge strategy that actually keeps content fresh.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-cdn-setup-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the difference between a CDN like BunnyCDN and a reverse proxy like Cloudflare?","acceptedAnswer":{"@type":"Answer","text":"A pull-zone CDN like BunnyCDN serves static assets from an origin hostname and needs a rewrite plugin in WordPress to point asset URLs at it. A reverse proxy like Cloudflare sits in front of your whole site, caches HTML at the edge, and terminates TLS itself, so no URL rewriting is needed for full-page caching."}},
+  {"@type":"Question","name":"Should I cache WordPress HTML at the CDN edge?","acceptedAnswer":{"@type":"Answer","text":"Cache HTML only for anonymous visitors. Logged-in users, cart pages and checkout must bypass the edge cache, otherwise users see each other's carts. This is done with a bypass cookie set at login plus cache-bypass page rules for /cart, /checkout and /my-account."}},
+  {"@type":"Question","name":"How do I purge a single WordPress page from the CDN after editing it?","acceptedAnswer":{"@type":"Answer","text":"Purge by URL, not by zone. Cloudflare accepts a POST to the purge endpoint with the exact URL; BunnyCDN accepts a URL or a purge key. Wire this to your deployment or to a post-save hook so publishing a post purges its URL automatically."}},
+  {"@type":"Question","name":"How long should I cache WordPress static assets at the edge?","acceptedAnswer":{"@type":"Answer","text":"Cache versioned assets for 30 days to one year and unversioned assets for no more than 2 hours. WordPress core appends ?ver= to CSS and JS, so a long TTL is safe for those files; anything without a version string in the URL will serve stale content."}},
+  {"@type":"Question","name":"Does a CDN replace server-side page caching in WordPress?","acceptedAnswer":{"@type":"Answer","text":"No. Edge HTML caching still needs a cache hit from the origin to be useful and does nothing for uncacheable pages. Keep a full-page cache at the server (or nginx FastCGI cache) and let the CDN serve the cached responses from points of presence close to visitors."}},
+  {"@type":"Question","name":"What happens if the origin goes down while using a CDN?","acceptedAnswer":{"@type":"Answer","text":"Cached edge assets stay online and uncacheable pages serve an origin error, so the site breaks in a partial state unless you enable Always Online or an origin-error page. Pair the CDN with uptime monitoring and failover hosting if availability is the goal."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress CDN Setup: Cache Rules, Images, Purge Strategy</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A content delivery network for WordPress stores copies of your pages and static files at edge servers worldwide, so visitors are served from a location near them instead of from your origin server.</strong> Set up correctly, a CDN cuts time to first byte, offloads image bandwidth, and absorbs traffic spikes; set up sloppily, it serves stale content and caches private pages by mistake.</p>
+
+<p>This guide covers the three things that separate a working WordPress CDN setup from a broken one: precise cache rules, image offloading, and a purge strategy. We will use Cloudflare and BunnyCDN configuration examples, since those are what most WordPress estates run in production.</p>
+
+<h2>What It Is: Choose the Right CDN Model</h2>
+<p>There are two distinct CDN models for WordPress, and choosing the wrong one is a common cause of frustration.</p>
+<h3>Reverse proxy model (Cloudflare, Fastly, CloudFront in front of the whole site)</h3>
+<p>The CDN answers DNS for your hostname, terminates TLS, and forwards requests to your origin. Because it intercepts <em>all</em> traffic, it can cache HTML pages, not just assets, and visitors still see your normal domain. You do not need to change any WordPress URLs. The trade-off is configuration complexity: you must be certain the edge never caches a logged-in page or a cart.</p>
+<h3>Pull-zone / origin-pull model (BunnyCDN, KeyCDN, CDN77)</h3>
+<p>The CDN holds an alternate hostname such as <code>cdn.example.com</code>. A WordPress rewrite plugin (CDN Enabler, WP Rocket, Perfmatters) rewrites <code>wp-content</code> and <code>wp-includes</code> asset URLs to that hostname. This is lower risk because only static assets are served from the CDN, but it does not cache HTML unless you pay for and configure BunnyCDN's Perma-Cache or an edge-rules add-on.</p>
+<p>In our production deployments, reverse proxies are the default for content sites and membership sites, and pull zones remain the choice for WooCommerce sites where only asset offloading is wanted and HTML freshness is non-negotiable.</p>
+
+<h2>Why It Matters</h2>
+<ul>
+<li><strong>Latency.</strong> Every 100 km of network distance adds roughly 1 ms of round-trip time, and a TLS handshake plus HTML transfer over 200 ms of base latency adds 400-800 ms to a page view. A point of presence in the visitor's city removes that.</li>
+<li><strong>Bandwidth cost.</strong> A site serving 2,000 GB of traffic per month from a metered VPS can move 70-90% of that to a flat-rate CDN, usually cutting hosting bills in half.</li>
+<li><strong>Spike absorption.</strong> The CDN serves cached content while your origin is busy with PHP work; without it, a traffic spike turns into queueing, then timeouts.</li>
+<li><strong>Image offloading.</strong> Images dominate WordPress payloads. Serving them from a separate hostname avoids connection contention with the HTML document, and edge resizing cuts bytes without touching your media library.</li>
+</ul>
+<p>On estates we support — for example OculusIT, which manages hosting for 200+ colleges, and Emeritus, whose programme pages pull visitors from 150+ countries — CDN placement is the single highest-leverage performance change for geographically distributed audiences. It does not fix a slow origin, but it stops distant users from paying for the origin's latency on every asset.</p>
+
+<h2>How to Do It</h2>
+<h3>Step 1: Configure DNS and TLS</h3>
+<p>For a Cloudflare-style reverse proxy, point the site's nameservers at the CDN and set SSL/TLS mode to Full (strict), which validates the certificate on your origin. Never use Flexible mode: it leaves the origin hop as plaintext HTTP, which breaks redirect loops and leaks the session cookie.</p>
+<pre><code># Always Use HTTPS + Automatic HTTPS Rewrites: ON
+# SSL/TLS mode: Full (strict) — origin must present a valid certificate
+# TLS 1.3: ON
+# HTTP/3 (QUIC): ON
+# Minimum TLS version: 1.2</code></pre>
+<h3>Step 2: Cache rules for static assets</h3>
+<p>Versioned assets can be cached hard. WordPress appends <code>?ver=</code> to core assets by default, which is a functional cache-busting mechanism. Unversioned uploads are not safe for long TTLs, so cap those.</p>
+<pre><code># nginx origin headers for uploads (unversioned: short TTL)
+location ~* ^/wp-content/uploads/.*\.(css|js)$ {
+    add_header Cache-Control "public, max-age=7200";
+}
+location ~* ^/wp-content/uploads/.*\.(jpg|jpeg|png|gif|webp|avif|svg|woff2?)$ {
+    add_header Cache-Control "public, max-age=604800, immutable";
+}
+# versioned theme/plugin assets: long TTL is safe
+location ~* ^/wp-content/(themes|plugins)/.*\.(css|js)\?ver= {
+    add_header Cache-Control "public, max-age=31536000, immutable";
+}</code></pre>
+<p>Cloudflare equivalent: a Cache Rule with a custom cache-respecting expression —</p>
+<pre><code># Cloudflare Cache Rule: "WordPress static assets"
+Expression: (starts_with(http.request.uri.path, "/wp-content/") and http.request.uri.path.extension in {"css" "js" "jpg" "jpeg" "png" "webp" "avif" "svg" "woff" "woff2"})
+Eligible for cache: ON
+Edge TTL: 1 month (respect origin TTL if shorter)
+Browser TTL: 1 month</code></pre>
+<h3>Step 3: Cache HTML for anonymous visitors only</h3>
+<p>WordPress sets the <code>wordpress_logged_in_</code> cookie at login and WooCommerce sets <code>woocommerce_items_in_cart</code>, <code>wp_woocommerce_session_</code>, and <code>woocommerce_recently_viewed</code>. The edge must bypass on those, and must bypass the known dynamic routes regardless.</p>
+<pre><code># Cloudflare Cache Rule: "WP cache bypass"
+Expression:
+  (http.cookie contains "wordpress_logged_in_"
+   or http.cookie contains "wp-woocommerce_session_"
+   or starts_with(http.request.uri.path, "/wp-admin/")
+   or starts_with(http.request.uri.path, "/cart")
+   or starts_with(http.request.uri.path, "/checkout")
+   or starts_with(http.request.uri.path, "/my-account"))
+Eligible for cache: OFF (Bypass cache)</code></pre>
+<p>At the origin, tell the CDN what is already cacheable. <code>wp_cache_set_no_cache_headers()</code> and WooCommerce cart fragments set <code>Cache-Control: no-store</code> core-side; keep server rules consistent so a misconfigured edge cannot override an explicit no-store.</p>
+<pre><code># nginx: never cache authenticated or dynamic WordPress responses
+map $http_cookie $wp_cache_key_group {
+    default           "anonymous";
+    "~*wordpress_logged_in_" "logged-in";
+}
+server {
+    location / {
+        if ($wp_cache_key_group = "logged-in") {
+            add_header Cache-Control "no-store, private" always;
+            break;
+        }
+        try_files $uri $uri/ /index.php?$args;
+    }
+}</code></pre>
+<h3>Step 4: Offload images</h3>
+<p>Use a pull-zone hostname for uploads, then rewrite. With a plugin like CDN Enabler, set the CDN URL to <code>https://cdn.example.com</code> and include directories <code>wp-content/uploads/</code> and <code>wp-includes/</code>. Exclusions matter more than inclusions — anything that must stay same-origin (admin-ajax endpoints, REST, sitemap) is left alone.</p>
+<pre><code># BunnyCDN edge rules (per pull zone)
+URL pattern: */uploads/*
+Action 1: Cache Expiration — Browser Cache Expiration Time: 8 days
+Action 2: Optimizer (if available) — WebP conversion ON, quality 82, strip metadata ON
+Action 3: token authentication OFF unless private content exists</code></pre>
+<p>Keep one rule absolute: the admin and REST endpoints never move to the CDN hostname. Many offload plugins get this wrong and break block editor media uploads.</p>
+<h3>Step 5: Purge strategy</h3>
+<p>A CDN is only as correct as its purge logic. The three events that require purging are: a post/page update, a theme or plugin update, and a menu or widget change. Purging the whole zone on every save is safe but slow to refill; targeted purge by URL keeps hit rates high.</p>
+<pre><code># Purge a single URL (Cloudflare v4 API)
+curl -X POST "https://api.cloudflare.com/client/v4/zones/$CF_ZONE/purge_cache" \
+  -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+  --data '{"files":["https://example.com/pricing/"]}'
+
+# Purge by prefix — safer for a section that changed structure
+  --data '{"prefixes":["example.com/wp-content/uploads/2026/"]}'
+
+# BunnyCDN: purge by pull zone, or by URL
+curl -X POST "https://bunnycdn.com/api/pullzone/$PULL_ID/purgeCache" -H "AccessKey: $KEY"</code></pre>
+<p>Automate it. A <code>save_post</code> hook that purges the post's URL plus its archive URLs (category, home, feeds) covers 95% of cases with zero human effort:</p>
+<pre><code>add_action( 'save_post', function ( $post_id ) {
+    if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) return;
+    $urls = [
+        get_permalink( $post_id ),
+        home_url( '/' ),
+        get_post_type_archive_link( get_post_type( $post_id ) ),
+    ];
+    foreach ( get_the_category( $post_id ) as $cat ) {
+        $urls[] = get_category_link( $cat );
+    }
+    my_cdn_purge_urls( array_filter( $urls ) ); // API call per URL
+}, 10, 1 );</code></pre>
+<p>Also purge on these actions: <code>wp_set_comment_status</code> (comment counts change), WooCommerce <code>woocommerce_product_set_stock</code>, and any deployment that changes theme files. For theme/plugin updates, purge the changed asset prefix — <code>example.com/wp-content/themes/yourtheme/</code> — rather than everything.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Caching without bypassing logged-in users.</strong> The classic WooCommerce failure: a cart or account page cached at the edge and served to the wrong customer. Test with an incognito window logged in and logged out for every rule you add.</li>
+<li><strong>Ignoring the apply-average rule.</strong> Long TTLs on unversioned URLs serve stale images and CSS forever. If a file's URL does not change when its content changes, the TTL must be short.</li>
+<li><strong>Leaving origin accessible directly.</strong> Lock the origin to CDN IP ranges (Cloudflare publishes them; Bunny supports authenticated pull) so visitors and crawlers cannot bypass the edge and hit the origin.</li>
+<li><strong>Forgetting feeds and sitemaps.</strong> RSS, Atom, and XML sitemaps are cacheable but need a purge when content changes; a stale feed is invisible to you and obvious to subscribers.</li>
+<li><strong>No health monitoring.</strong> If the edge serves 5xx from a broken origin state, nobody notices until a customer reports it. Monitor the origin directly and the public hostname separately — our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> setup checks both.</li>
+<li><strong>Rewriting REST URLs.</strong> Any CDN rewrite rule must exclude <code>/wp-json/</code> and <code>admin-ajax.php</code>; rewriting them breaks the block editor and most modern plugin features.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>Check response headers</strong> with <code>curl -sI https://example.com/ | grep -Ei 'cf-cache-status|cache-control|age'</code>. A cached HTML request should report <code>cf-cache-status: HIT</code> (or Bunny's equivalent) with a non-zero <code>Age</code>. Run it twice — the second request is the hit that matters.</li>
+<li><strong>Test the bypass.</strong> Logged in and holding a WooCommerce cart, fetch <code>/cart/</code> and <code>/checkout/</code>: expect <code>cf-cache-status: BYPASS</code> (or DYNAMIC) and <code>Cache-Control: no-store</code>.</li>
+<li><strong>Check asset origin.</strong> Load a page and confirm all images resolve to the CDN hostname (<code>cdn.example.com</code>), with the same-origin asset count at zero on the front end.</li>
+<li><strong>Verify TLS on the origin is not exposed.</strong> <code>curl -sI https://origin.example.com --resolve origin.example.com:443:$ORIGIN_IP</code> from a blocked IP must fail; from an allowed IP it must present the correct certificate under Full (strict).</li>
+<li><strong>Prove the purge works.</strong> Edit a page, trigger the purge hook, then fetch its URL with a hard cache-buster and confirm the new content appears within 30 seconds, followed by a normal HIT afterwards.</li>
+<li><strong>Measure the effect.</strong> Compare TTFB for the same URL from a remote region (PSI supports setting test location on some deployments) before and after the CDN; expect a drop proportional to the distance removed.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between a CDN like BunnyCDN and a reverse proxy like Cloudflare?</h3>
+<p>A pull-zone CDN serves static assets from an alternate hostname and needs a WordPress rewrite plugin to point <code>wp-content</code> URLs at it. A reverse proxy intercepts all traffic for your domain, can cache HTML at the edge, terminates TLS itself, and requires no URL rewriting — but demands careful bypass rules so it never caches a logged-in page.</p>
+<h3>Should I cache WordPress HTML at the CDN edge?</h3>
+<p>Only for anonymous visitors. Logged-in users, carts, and checkout must bypass the edge cache or customers will see each other's carts. Set a bypass cookie at login and explicit bypass rules for <code>/wp-admin/</code>, <code>/cart</code>, <code>/checkout</code>, and <code>/my-account</code>.</p>
+<h3>How do I purge a single WordPress page from the CDN after editing it?</h3>
+<p>Purge by URL rather than purging the zone. Both Cloudflare and BunnyCDN accept an exact URL in the purge API call. Wire it to a <code>save_post</code> hook so publishing automatically purges the affected URL, its archives, and its category pages.</p>
+<h3>How long should I cache WordPress static assets at the edge?</h3>
+<p>Versioned assets for 30 days to one year; unversioned assets for no more than 2 hours. WordPress appends <code>?ver=</code> to core CSS and JS, making long TTLs safe for those, but an upload whose URL does not change with its content will otherwise serve stale content indefinitely.</p>
+<h3>Does a CDN replace server-side page caching?</h3>
+<p>No. Keep a full-page cache at the server — nginx FastCGI cache, a caching plugin, or LiteSpeed cache — and let the CDN serve those cached responses close to visitors. The CDN removes distance; the page cache removes PHP execution. They are complementary, not alternatives.</p>
+<h3>What happens if the origin goes down while using a CDN?</h3>
+<p>Cached edge assets stay online, but uncacheable pages serve an origin error, so the site breaks partially rather than going fully down. Cloudflare's Always Online (or a BunnyCDN origin-error page) improves this, and pairing the CDN with active uptime monitoring and failover is the real answer for availability requirements.</p>
+
+<div class="cta-box">
+<h3>Want Expert CDN Configuration?</h3>
+<p>We configure CDN cache rules, image offloading and automated purges with verification at every step. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get a CDN Audit &rarr;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

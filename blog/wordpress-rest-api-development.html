@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress REST API Development | The People Meet</title>
+<meta name="description" content="WordPress REST API development: register_rest_route, permission callbacks, application passwords, rate limits, and verification steps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress rest api development, wordpress rest api authentication, register_rest_route, wordpress application passwords, rest api rate limiting">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-rest-api-development.html">
+<meta property="og:title" content="WordPress REST API Development: Authentication, Endpoints, and Rate Limits">
+<meta property="og:description" content="WordPress REST API development: register_rest_route, permission callbacks, application passwords, JWT caveats, rate limits at the edge, and real verification steps.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress REST API Development: Authentication, Endpoints, and Rate Limits",
+ "description": "WordPress REST API development: register_rest_route, permission callbacks, application passwords, JWT caveats, rate limits at the edge, and real verification steps.",
+ "datePublished": "2026-12-02",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-rest-api-development.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What happens if I register a REST route without a permission_callback?","acceptedAnswer":{"@type":"Answer","text":"WordPress returns a 401 error for logged-out users and only allows users who can edit to make requests. It does not make the endpoint public, but it also does not give you the capability you actually wanted — you must always define permission_callback explicitly, because its default is a placeholder, not a policy."}},
+  {"@type":"Question","name":"Application passwords vs JWT tokens — which should I use?","acceptedAnswer":{"@type":"Answer","text":"Application passwords for server-to-server and integrations where a revocable per-user credential over HTTPS is acceptable; it is maintained by core, works out of the box, and revokes cleanly. JWT plugins exist but are third-party, often store secrets in unencrypted options, and require hardening you now own. For OAuth-style delegated access, evaluate a maintained OAuth plugin and accept its maintenance surface."}},
+  {"@type":"Question","name":"Can I rate limit the REST API with a plugin?","acceptedAnswer":{"@type":"Answer","text":"A plugin can count requests per IP or per key in transients or Redis, but it burns PHP on every request it rejects. The durable answer is a rate limit at the edge — Cloudflare rate limiting rules, nginx limit_req, or a WAF rule — so abusive traffic is dropped before WordPress renders a page."}},
+  {"@type":"Question","name":"How do I expose custom fields safely through the REST API?","acceptedAnswer":{"@type":"Answer","text":"register_meta with show_in_rest, an explicit type, a sanitize_callback, and an auth_callback that mirrors the capability policy of the field. Anything private — email addresses, second-factor ties, internal notes — stays show_in_rest false. The REST schema then governs validation, so malformed data is rejected before it reaches the database."}},
+  {"@type":"Question","name":"Does using the REST API hurt performance?","acceptedAnswer":{"@type":"Answer","text":"The API adds no overhead to normal page views — it is only executed when a request matches /wp-json. The cost is behavioural: clients that poll heavily, or call the root endpoint on every page load, generate load. Cap per_page, cache responses at the client, and put the API behind the same page-cache rules where responses are cacheable for anonymous users."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress REST API Development: Authentication, Endpoints, and Rate Limits</h1>
+   <div class="meta">By The People Meet Team · December 2, 2026 · <span class="blog-tag">Development</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>WordPress REST API development is the practice of exposing your site's data and behaviour over HTTP at <code>/wp-json</code> — routes you register, authenticate, validate, and rate limit — so other systems can read and write without admin logins.</strong> The API is shipped with core and used by the block editor, the mobile apps, and every headless front end. The work that matters is not calling it; it is registering routes that answer deliberately, fail safely, and withstand traffic that was not invited.</p>
+
+<h2>What the REST API is and where it lives</h2>
+<p>The API has two halves. The built-in half serves WordPress itself: <code>/wp-json/</code> is the discovery index, <code>/wp-json/wp/v2/posts</code>, <code>/wp/v2/pages</code>, <code>/wp/v2/media</code>, and <code>/wp/v2/users</code> (restricted) are the resource routes, and <code>/wp-json/wp/v2/search</code>, <code>/wp/v2/block-renderer</code> and others fill in the tools. Custom post types appear here automatically when registered with <code>show_in_rest => true</code>, and meta appears when registered with <code>register_meta</code> and the same flag. The second half is yours: <code>register_rest_route()</code> adds namespaced endpoints under your own namespace, which is how integrations, webhooks, and bespoke front ends are served.</p>
+<p>Two properties of the built-in half are worth internalising. Every route answers an <code>OPTIONS</code> request with its full schema — arguments, types, defaults — so clients can self-describe. And every collection route supports <code>?per_page</code> (maximum 100) plus the standard pagination headers, <code>X-WP-Total</code> and <code>X-WP-TotalPages</code>, which clients must respect; a client asking for 10,000 posts one page at a time is a self-inflicted outage, and the honest fix is making the client cache.</p>
+
+<h2>Why it matters</h2>
+<p>Every integration the site needs eventually becomes an API conversation: a CRM that pulls new leads, an ERP that pushes orders, a mobile client, a partner portal, a headless front end. The alternative to the REST API — screen scraping the admin, shared database access, or SFTP CSV drops — is how most "weird" production data corruption starts. The REST API with authentication and capability checks is the audited, revocable, documented version of the same requirement, and it is maintained by WordPress core rather than by you.</p>
+<p>The risk cuts the other way too. A custom route registered without a permission callback is the single most common source of exposed WordPress data: a route that answers <code>GET /wp-json/acme/v1/customers</code> with your whole customer list because the callback was left at its default. Every custom endpoint is a security surface, which is why capability checks and schema validation are the first two sections of the code, not the last.</p>
+
+<h2>Registering an endpoint properly</h2>
+<p>The registration pattern has four non-negotiable parts: a namespace, route args and endpoint callbacks, a permission callback that returns a boolean (never <code>null</code>), and an argument schema with sanitisation and validation. Everything else — controllers, HATEOAS links, versioning philosophy — is detail layered on top. The route registration below hooks <code>rest_api_init</code> and lives in a plugin, following the bootstrap pattern in our <a href="wordpress-custom-plugin-development.html">custom plugin development guide</a>.</p>
+<pre><code>add_action( 'rest_api_init', function () {
+    register_rest_route( 'acme/v1', '/leads', [
+        [
+            'methods'             =&gt; WP_REST_Server::READABLE, // GET
+            'callback'            =&gt; 'acme_get_leads',
+            'permission_callback' =&gt; function () {
+                return current_user_can( 'edit_posts' );
+            },
+            'args'                =&gt; [
+                'page'     =&gt; [ 'type' =&gt; 'integer', 'default' =&gt; 1, 'minimum' =&gt; 1 ],
+                'per_page' =&gt; [ 'type' =&gt; 'integer', 'default' =&gt; 20, 'minimum' =&gt; 1, 'maximum' =&gt; 100 ],
+            ],
+        ],
+        [
+            'methods'             =&gt; WP_REST_Server::CREATABLE, // POST
+            'callback'            =&gt; 'acme_create_lead',
+            'permission_callback' =&gt; function () {
+                return current_user_can( 'edit_posts' );
+            },
+            'args'                =&gt; [
+                'name'    =&gt; [
+                    'type'              =&gt; 'string',
+                    'required'          =&gt; true,
+                    'sanitize_callback' =&gt; 'sanitize_text_field',
+                    'validate_callback' =&gt; function ( $value ) {
+                        return is_string( $value ) &amp;&amp; mb_strlen( $value ) &gt;= 2;
+                    },
+                ],
+                'email'   =&gt; [
+                    'type'              =&gt; 'string',
+                    'required'          =&gt; true,
+                    'format'            =&gt; 'email',
+                    'sanitize_callback' =&gt; 'sanitize_email',
+                ],
+                'message' =&gt; [
+                    'type'              =&gt; 'string',
+                    'sanitize_callback' =&gt; 'sanitize_textarea_field',
+                ],
+            ],
+        ],
+    ] );
+} );
+
+function acme_get_leads( WP_REST_Request $request ) {
+    $page     = (int) $request-&gt;get_param( 'page' );
+    $per_page = (int) $request-&gt;get_param( 'per_page' );
+
+    $query = new WP_Query( [
+        'post_type'      =&gt; 'lead',
+        'post_status'    =&gt; 'publish',
+        'posts_per_page' =&gt; $per_page,
+        'paged'          =&gt; $page,
+        'no_found_rows'  =&gt; false,
+    ] );
+
+    $items = array_map( function ( $post ) {
+        return [
+            'id'      =&gt; $post-&gt;ID,
+            'name'    =&gt; get_the_title( $post ),
+            'email'   =&gt; get_post_meta( $post-&gt;ID, '_lead_email', true ),
+            'link'    =&gt; get_permalink( $post ),
+            'created' =&gt; mysql2date( 'c', $post-&gt;post_date_gmt ),
+        ];
+    }, $query-&gt;posts );
+
+    $response = rest_ensure_response( $items );
+    $response-&gt;header( 'X-WP-Total', (string) $query-&gt;found_posts );
+    $response-&gt;header( 'X-WP-TotalPages', (string) $query-&gt;max_num_pages );
+    return $response;
+}</code></pre>
+<p>Three details in that code are deliberate. The <code>permission_callback</code> returns the result of a capability check, which is a boolean; the args array defines the schema in one place, so sanitisation and validation happen before your callback ever sees the data; and the response carries the pagination headers, so a consuming client can page correctly. What is missing is equally deliberate — no raw SQL, no <code>$_POST</code>, no <code>is_admin()</code> shortcut.</p>
+<p>Errors travel through the API's own exception types so clients get useful status codes rather than 500s: <code>new WP_Error( 'rest_invalid_param', 'Email is required.', [ 'status' => 400 ] )</code> for input, <code>'rest_forbidden'</code> with status 403 for capability failures, and <code>'rest_no_route'</code> otherwise. Return them from your callback and the default error handler formats them, including <code>data.params</code> for field-level messages that a form can attach to the right input.</p>
+
+<h2>Authentication: the four real options</h2>
+<p>WordPress core ships exactly one remote authentication method — application passwords — and everything else is a plugin. Choosing correctly here is most of the security posture of the integration.</p>
+<p><strong>Cookie authentication plus a nonce</strong> is the built-in answer for JavaScript running on your own site: <code>wp_localize_script()</code> (or the <code>wp.apiFetch</code> client) passes the nonce and the root URL to the script, and requests carry the <code>X-WP-Nonce</code> header. It only works for same-site, logged-in sessions — which happens to be exactly what the block editor does. No passwords in JavaScript, no token storage. If your custom front-end code runs on the WordPress domain and acts as the logged-in user, this is the answer.</p>
+<p><strong>Application passwords</strong> (core since WordPress 5.6) are what server-to-server integrations use: a per-user, revocable, randomly generated credential sent via HTTP Basic over HTTPS. They are created per user in wp-admin (Users → Profile → Application Passwords) or programmatically, they can be named and revoked without touching the user's login password, and — critically — core hashes them at rest after 5.6, so a database leak does not expose them in plaintext. The practical rules: HTTPS only, one application password per integration (so revocation is surgical), never in front-end JavaScript, and a dedicated role with the narrowest capabilities the integration needs. Basic auth over plain HTTP exposes the credential on every request; it is the credential equivalent of shouting passwords in a corridor.</p>
+<p><strong>JWT plugins</strong> exist because teams want stateless tokens, and there are maintained options. The caveat is structural: core does not implement JWT, so you are trusting a third-party implementation with signing keys, refresh, revocation, and expiry. Where we see failed integrations, JWT is the single most common root cause — expired tokens no one handled, a leaked signing key, or a plugin that stopped updating. If you need scoped, short-lived tokens, evaluate a maintained OAuth 2.0 plugin and price its maintenance, or put an API gateway in front.</p>
+<p><strong>Webhook secrets</strong> cover the inbound direction: the other system signs payloads with an HMAC shared secret, and your endpoint verifies the signature before acting. Webhook receivers are part of the same work as the endpoints themselves — see the <a href="../services/catalog/n8n-webhook-api-integrations.html">webhook and API integration work</a> we do when the receiving side is an automation platform rather than custom code. This belongs on any endpoint that receives data from a third party (payment callbacks, CRM pushes, headless revalidation). A webhook without signature verification is an open write endpoint with extra steps.</p>
+<pre><code>function acme_verify_webhook( WP_REST_Request $request ) {
+    $signature = $request-&gt;get_header( 'x-acme-signature' );
+    $expected  = hash_hmac( 'sha256', $request-&gt;get_body(), ACME_WEBHOOK_SECRET );
+    if ( ! is_string( $signature ) || ! hash_equals( $expected, $signature ) ) {
+        return new WP_Error( 'rest_forbidden', 'Invalid signature.', [ 'status' =&gt; 403 ] );
+    }
+    return true;
+}</code></pre>
+<p>Two notes on that code: <code>hash_equals</code> rather than <code>===</code>, because the comparison must run in constant time, and the verification reads the raw request body rather than parsed params, because the signature covers the bytes as sent. A third point that gets missed: verification must happen inside the <code>permission_callback</code>, not after the main callback has already written the record.</p>
+
+<h2>Rate limiting: WordPress does not have it, so you must</h2>
+<p>Core deliberately ships no rate limiter on the REST API. That is defensible for a server-side HTTP API where authenticated users are accountable, and it is a problem when a public endpoint — a lead form POST, a search proxy, a login-adjacent action — becomes a free resource. The correct answer has two layers.</p>
+<p>At the edge, rate limit by IP and by authenticated application credential before the request reaches PHP. Cloudflare rate limiting rules, an nginx <code>limit_req</code> zone, or a WAF custom rule all work; the objective is to drop floods before they consume a PHP worker.</p>
+<pre><code># nginx: a named zone, then applied to /wp-json
+limit_req_zone $binary_remote_addr zone=wpjson:10m rate=30r/m;
+limit_req_status 429;
+
+location ~ ^/wp-json/ {
+    limit_req zone=wpjson burst=10 nodelay;
+    try_files $uri $uri/ /index.php?$args;
+}</code></pre>
+<p>In WordPress, count per-credential requests in a transient or Redis and return 429 with a <code>Retry-After</code> header when the burst is exceeded. The counting below is deliberately coarse — the goal is shedding floods, not precise accounting, and per-request precision at the edge costs less.</p>
+<pre><code>function acme_rate_limit( WP_REST_Request $request ): bool {
+    $key = 'wp_rest_rl_' . ( is_user_logged_in() ? get_current_user_id() : md5( $request-&gt;get_header( 'user_agent' ) ) );
+    $hits = (int) get_transient( $key );
+    if ( $hits &gt;= 120 ) { // 120 requests per 60s window.
+        return new WP_Error(
+            'rest_rate_limited',
+            'Too many requests.',
+            [ 'status' =&gt; 429, 'headers' =&gt; [ 'Retry-After' =&gt; '60' ] ]
+        );
+    }
+    set_transient( $key, $hits + 1, MINUTE_IN_SECONDS );
+    return true;
+}</code></pre>
+<p>Two rules for the limiter itself: fail closed for write endpoints that create records, and fail open for reads if Redis is unavailable — a cache outage should not take the site's API down with it. And log the rejections; a legitimate integration that never learns it is rate limited just retries, and the retry load is the outage you bought instead.</p>
+
+<h2>Versioning and compatibility</h2>
+<p>Namespace and version from day one — <code>/wp-json/acme/v1/</code> — and treat v1's public shape as a contract. Additive changes (new fields on responses, new optional args) are compatible; removing a field, renaming one, or changing a type is a breaking change, and breaking changes get v2. Keep both versions in the codebase until clients have migrated, and document deprecations with dates. The same discipline applies to meta exposure: whether <code>show_in_rest</code> is true for a given meta key is part of the contract, and flipping it breaks clients silently the day you do.</p>
+<p>Performance defaults that keep API traffic honest: honour <code>per_page</code> caps, avoid <code>fields</code> over-fetching by trimming responses to what the client uses, cache expensive aggregate responses in transients keyed by query hash, and make sure the routes are served with the same object-cache rules as the rest of the site. Endpoints that are really bespoke integrations — a CRM bridge, an ERP order push — usually outgrow quick filters and belong in a versioned plugin, the shape our <a href="../services/catalog/custom-plugin-development.html">custom plugin development service</a> builds and hands over. For the headless case specifically, see the <a href="wordpress-headless-nextjs.html">headless guide</a> for the caching layer that sits between the API and the browser.</p>
+
+<h2>Verification</h2>
+<p>Verify a REST API the way you would verify a public contract, not a local function. Unauthenticated: <code>curl -i https://example.com/wp-json/acme/v1/leads</code> returns 401, and <code>curl -X OPTIONS</code> returns the full schema with status 200. Authenticated read: <code>curl -u user:application_password https://example.com/wp-json/acme/v1/leads?per_page=2</code> returns data with the <code>X-WP-Total</code> header. Write validation: POST with an invalid email returns 400 naming the field, and POST as a user without <code>edit_posts</code> returns 403. Rate limit: burst 150 requests in a minute and confirm 429 with <code>Retry-After</code>. Then the security spans: confirm the route is not reachable over plain HTTP (redirects to HTTPS), confirm nothing you registered appears in the public index that you did not intend — <code>curl https://example.com/wp-json/</code> lists every namespace — and confirm the application password revokes correctly by deleting it and re-running the read to see 401. Any endpoint that survives that sequence is ready for real traffic.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What happens if I register a route without a permission_callback?</h3>
+<p>WordPress returns 401 for logged-out users and only allows users who can edit to make requests. It does not make the endpoint public, but neither does it give you the capability you actually wanted — always define <code>permission_callback</code> explicitly, because its default is a placeholder, not a policy.</p>
+<h3>Application passwords vs JWT tokens — which should I use?</h3>
+<p>Application passwords for server-to-server integrations where a revocable per-user credential over HTTPS is acceptable; it is maintained by core, works out of the box, and revokes cleanly. JWT plugins are third-party, often store secrets in unencrypted options, and require hardening you now own. For delegated access, evaluate a maintained OAuth plugin and accept its maintenance surface. Our <a href="../services/catalog/rest-api-webhook-integrations.html">REST API and webhook integration service</a> runs this decision per integration.</p>
+<h3>Can I rate limit the REST API with a plugin?</h3>
+<p>A plugin can count requests per IP or per key in transients or Redis, but it burns PHP on every request it rejects. The durable answer is a rate limit at the edge — Cloudflare rules, nginx <code>limit_req</code>, or a WAF rule — so abusive traffic is dropped before WordPress renders.</p>
+<h3>How do I expose custom fields safely through the REST API?</h3>
+<p><code>register_meta</code> with <code>show_in_rest</code>, an explicit type, a <code>sanitize_callback</code>, and an <code>auth_callback</code> that mirrors the field's capability policy. Anything private stays <code>show_in_rest => false</code>. The REST schema then governs validation, so malformed data is rejected before it reaches the database.</p>
+<h3>Does using the REST API hurt performance?</h3>
+<p>No overhead for normal page views — the API only runs when a request matches <code>/wp-json</code>. The cost is behavioural: clients that poll heavily, or call the root index on every load, generate load. Cap <code>per_page</code>, cache at the client, and put cacheable anonymous responses behind the page cache like everything else.</p>
+
+<div class="cta-box">
+<h3>Building or Securing a REST Integration?</h3>
+<p>We spec endpoints, set authentication, add limits, and test them before go-live. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get an API Review →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

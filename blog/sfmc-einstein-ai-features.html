@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice</title>
+<meta name="description" content="How SFMC Einstein send-time optimisation and predictive scoring behave in production: prerequisites, holdout testing, score bands and honest measurement.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="sfmc einstein, send time optimization sfmc, einstein engagement scoring, sfmc predictive scoring">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-einstein-ai-features.html">
+<meta property="og:title" content="SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice">
+<meta property="og:description" content="Einstein send-time optimisation and predictive scoring in production: what needs to be true before enabling, how to hold out controls, and how to read score bands.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice",
+ "description": "Einstein send-time optimisation and predictive scoring in production: what needs to be true before enabling, how to hold out controls, and how to read score bands.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-einstein-ai-features.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"When is Einstein send-time optimisation worth enabling?","acceptedAnswer":{"@type":"Answer","text":"When you already have deep engagement history for the audience and send window, and when you can hold a control group to prove the lift. On thin history or a fixed-deadline campaign such as an admissions close date, STO adds variance without earning it."}},
+  {"@type":"Question","name":"Does send-time optimisation change my send window?","acceptedAnswer":{"@type":"Answer","text":"It works inside the window you define: the campaign still starts and completes within the scheduled window, and individual contacts are delivered at their predicted best time within it. If the window is too narrow, STO has little room to change anything."}},
+  {"@type":"Question","name":"How large does the control group need to be?","acceptedAnswer":{"@type":"Answer","text":"Start with 10% of the audience held out of STO across a few sends, then widen to 20% if the difference is close. Smaller holdouts make it impossible to distinguish a real lift from weekday noise, which is how teams convince themselves a feature works."}},
+  {"@type":"Question","name":"Do Einstein engagement scores stay accurate over time?","acceptedAnswer":{"@type":"Answer","text":"They decay. Scores reflect the history they were trained on, so seasonal audiences such as admissions cycles need a refresh and re-validation against a control before you trust the new bands. Re-measure after every model refresh."}},
+  {"@type":"Question","name":"Can predictive scores be used for suppression?","acceptedAnswer":{"@type":"Answer","text":"Use them to sequence and tailor, not to silence people without consent evidence. A low engagement score means the last message failed to land; it is not a substitute for a subscription status or a lawful basis."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">AI & Personalisation</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>Einstein send-time optimisation and predictive scoring are prediction layers over your own history: they are worth enabling where the history is deep, the send window is real, and a control group can prove the lift — and worth leaving off everywhere else.</strong> In production the interesting failures are not accuracy failures; they are measurement failures — a feature enabled without a holdout, a score band trusted past its model refresh, an optimisation applied to a deadline campaign where it only adds variance. This is how we deploy Einstein across lifecycle programmes for Emeritus (MIT Sloan, Columbia, Wharton, Berkeley, Cambridge Judge) and on the estate operations run for OculusIT (200+ colleges).</p>
+
+<h2>What the features actually do</h2>
+<p>Three Einstein capabilities matter for programme work, and each has a distinct mechanism:</p>
+<ul>
+<li><strong>Send-time optimisation (STO)</strong> — for each contact, predict the time within your send window when they are most likely to engage, then deliver that send at that time. It changes timing, never audience.</li>
+<li><strong>Engagement scoring</strong> — per-contact predictive scores for behaviours such as opening, clicking or unsubscribing, refreshed on a cadence and stored per contact so segments and journeys can act on them.</li>
+<li><strong>Content selection and copy insights</strong> — asset-level personalisation and linguistic feedback, covered more fully in the <a href="sfmc-personalisation-at-scale.html">personalisation at scale</a> post.</li>
+</ul>
+<p>Two properties follow from how they work. STO can only move sends inside the scheduled window — a four-hour window leaves almost nothing to optimise — and every score is a function of history, so every score decays when the audience or calendar changes.</p>
+
+<h2>Why most Einstein rollouts fail on measurement, not accuracy</h2>
+<p>The procurement conversation is about accuracy; the operations failure is about design. The recurring failure set: STO enabled on a campaign with no control, so the claimed lift is indistinguishable from weekday noise; scores copied into segments once and never refreshed, so a band labelled "likely to engage" is actually history's snapshot; and an automation campaign at a fixed deadline (an admissions close, an exam date) where personalisation of timing cannot change the outcome but does change the measurement baseline.</p>
+
+<h2>How to deploy them properly</h2>
+
+<h3>1. Prerequisites before enabling</h3>
+<ul>
+<li><strong>History depth:</strong> consistent sending on the send classification for a meaningful period — a classification with sporadic use gives the model nothing to learn.</li>
+<li><strong>A real window:</strong> STO needs hours, not minutes. A 24-hour delivery window with a fixed completion deadline is the minimum useful shape.</li>
+<li><strong>Defined success metric:</strong> declared before the first send — opens (weak post-MPP), clicks (better), or the downstream conversion the campaign exists to produce (best).</li>
+<li><strong>A holdout design:</strong> a control group excluded from STO, sized and frozen for the duration of the test.</li>
+</ul>
+
+<h3>2. STO rollout sequence</h3>
+<p>Enable STO on one send classification with a wide window and a 10% control, run at least three full cycles, and compare the treatment and control on clicks and on the conversion event. If the treatment is flat or worse after three cycles, widen the window and retest; if it is flat again, the audience or list is the problem and timing was never the constraint. Scale only after two consecutive positive cycles, and re-run a holdout quarterly — habits drift as seasons change.</p>
+<p>One subtlety: STO expectations interact with Apple Mail Privacy Protection. Prefetch opens early and at volume, which flatters open-based comparisons. Clicks and conversions are the metrics that survive.</p>
+
+<h3>3. Scoring rollout: bands first, thresholds later</h3>
+<p>Store scores per contact, then read them as deciles rather than points. Deciles give you a stable ranking and a simple narrative — the top 20% behaves like this, the bottom 20% like that — and they survive model refresh better than raw thresholds. The first use is usually behavioural: content selection, cadence, channel mix. Suppression on low scores is where people overreach; a low score means the last message failed to land, not that consent has lapsed.</p>
+<pre><code>/* Performance by engagement score band: the readout that decides
+   whether the model is earning its keep */
+SELECT
+  CASE
+    WHEN s.Score >= 0.8 THEN 'Top decile'
+    WHEN s.Score >= 0.6 THEN 'Upper'
+    WHEN s.Score >= 0.4 THEN 'Middle'
+    WHEN s.Score >= 0.2 THEN 'Lower'
+    ELSE 'Bottom'
+  END AS ScoreBand,
+  COUNT(DISTINCT l.SubscriberKey) AS Sends,
+  COUNT(DISTINCT CASE WHEN l.Clicked = 1 THEN l.SubscriberKey END) AS Clicks,
+  CONVERT(decimal(9,4), COUNT(DISTINCT CASE WHEN l.Clicked = 1 THEN l.SubscriberKey END)) * 1.0
+    / NULLIF(CONVERT(decimal(9,4), COUNT(DISTINCT l.SubscriberKey)), 0) AS ClickRate
+FROM Engagement_Scores s
+JOIN Send_Log l
+  ON s.SubscriberKey = l.SubscriberKey
+WHERE l.SendType = 'Journey: Nurture'
+  AND l.SentDate >= DATEADD(DAY, -28, GETDATE())
+GROUP BY
+  CASE
+    WHEN s.Score >= 0.8 THEN 'Top decile'
+    WHEN s.Score >= 0.6 THEN 'Upper'
+    WHEN s.Score >= 0.4 THEN 'Middle'
+    WHEN s.Score >= 0.2 THEN 'Lower'
+    ELSE 'Bottom'
+  END
+</code></pre>
+<p>The shape that should appear is monotonic — higher bands engaging more. If the top band underperforms the middle band, the model is stale or the band assignment is wrong, and neither problem is visible without this readout.</p>
+
+<h3>4. Re-validation after refresh</h3>
+<p>Treat every model refresh as a new rollout: re-check the decile readout, re-run a small holdout, and confirm the seasonal shape (admissions cycles, renewal seasons) is reflected in the new scores before acting on them. The refresh cadence is monthly for most programmes; seasonal estates need a manual re-validation at each season boundary, which is the pattern we operate on the education calendars.</p>
+
+<h2>Choosing between the Einstein features</h2>
+<p>The features are not competing; they answer different questions, and the common failure is enabling the one that matched the demo rather than the problem:</p>
+<table>
+<tr><th>Goal</th><th>Feature</th><th>Prerequisite</th></tr>
+<tr><td>Timing improvement on broadcast sends</td><td>Send-time optimisation</td><td>Deep history on the classification, a real delivery window, a holdout</td></tr>
+<tr><td>Cadence and channel sequencing</td><td>Engagement scoring</td><td>Refresh cadence, decile readout, control comparison</td></tr>
+<tr><td>Block-level asset tailoring</td><td>Content selection</td><td>Deep tagged library, consistent metadata, owner for tags</td></tr>
+<tr><td>Copy tuning</td><td>Copy insights</td><td>Enough sends to generalise; treat as directional</td></tr>
+</table>
+<p><strong>What Einstein does not do</strong> is worth stating plainly, because it is the line where teams over-attribute. It does not fix authentication — DKIM failures get you spam-foldered at any send time. It does not fix list quality — a spam-trapped address engages at no predicted hour. It does not replace consent — an optimised send to an opted-out contact is still a compliance breach. And it does not remove the control group; without the holdout, none of it is measurable, which is the difference between a feature and a belief.</p>
+<p>The sequencing that works: fix authentication and list hygiene first, run a stable programme without Einstein as the baseline, then enable one feature at a time against that baseline. On the education calendars we operate, that ordering is exactly what makes the seasonal numbers interpretable at all.</p>
+
+<h2>A worked STO rollout</h2>
+<p>A concrete eight-week programme: a weekly lifecycle newsletter to an engaged base of 400,000, with a delivery window of 09:00 to 09:00 next day.</p>
+<ul>
+<li><strong>Week 0:</strong> baseline — four sends without STO, recording clicks and CTR per send; the control discipline starts here.</li>
+<li><strong>Week 1–2:</strong> STO on, 10% control, wide window. Watch that sends actually distribute across the window, not cluster at the original slot.</li>
+<li><strong>Week 3–4:</strong> readout — treatment clicks versus control clicks, cycled over four sends each. If treatment wins both weeks, continue; if flat, widen the window and retest; if worse, disable and investigate list health.</li>
+<li><strong>Week 5–6:</strong> scale to 90% treatment, 10% control, and read the engagement deciles to confirm the scoring behaves seasonally.</li>
+<li><strong>Week 7–8:</strong> freeze the design, document the result as a baseline, and schedule the quarterly re-holdout. The result is a number you can defend in a steering meeting: "X% relative click lift against a 10% control over eight sends".</li>
+</ul>
+<p>The two numbers that would stop the rollout: a control group whose clicks fluctuate more than the claimed lift (the holdout is too small — widen to 20%), and sends that cluster in the first hour of the window (STO is enabled but inert — the window is too narrow or the model has no history for the audience).</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Enabling STO with no control group.</strong> The lift becomes unfalsifiable and the feature becomes folklore.</li>
+<li><strong>Narrow send windows.</strong> STO with no room to move is configuration theatre.</li>
+<li><strong>Suppressing on low scores without consent evidence.</strong> That is a compliance decision dressed as an AI decision.</li>
+<li><strong>Never re-reading the decile readout after refresh.</strong> Scores decay; the readout is the only detector.</li>
+<li><strong>Judging on opens.</strong> Mail Privacy Protection inflates them; clicks and conversions decide.</li>
+</ul>
+
+<h2>How to verify Einstein is working</h2>
+<ul>
+<li><strong>Control vs treatment:</strong> three consecutive cycles with click and conversion rates at least equal, ideally above the control by a margin that beats week-to-week variance.</li>
+<li><strong>Monotonic deciles:</strong> the band readout above trends in the right direction across the last four weeks.</li>
+<li><strong>Window utilisation:</strong> sends actually distributed across the window rather than clustered at the original send time — this is what it looks like when STO is genuinely working.</li>
+<li><strong>STO send distribution check:</strong> job-level send timestamps spread across the declared window; clustering means the feature is on but inert.</li>
+<li><strong>Post-refresh re-check:</strong> the decile readout repeated within a week of each model refresh.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>When is Einstein send-time optimisation worth enabling?</h3>
+<p>When you already have deep engagement history for the audience and send window, and when you can hold a control group to prove the lift. On thin history or a fixed-deadline campaign such as an admissions close date, STO adds variance without earning it.</p>
+<p>The deadline case deserves its own note, because it is where the feature gets misapplied most often: when the campaign must land on a specific day — an admissions deadline, an exam booking window — the send window collapses to "that day", and there is nothing for STO to optimise within. Enabling it in that shape produces a send that looks unchanged and a report that attributes the result to STO, which is the definition of a false positive. Save STO for continuous programmes: newsletters, ongoing nurture, lifecycle messaging where the window is wide and the sends are frequent.</p>
+<h3>Does send-time optimisation change my send window?</h3>
+<p>It works inside the window you define: the campaign still starts and completes within the scheduled window, and individual contacts are delivered at their predicted best time within it. If the window is too narrow, STO has little room to change anything.</p>
+<h3>How large does the control group need to be?</h3>
+<p>Start with 10% of the audience held out of STO across a few sends, then widen to 20% if the difference is close. Smaller holdouts make it impossible to distinguish a real lift from weekday noise, which is how teams convince themselves a feature works.</p>
+<p>The sizing question answers itself once you state the lift you want to detect. On a newsletter with a 2% baseline click rate, detecting a relative lift of a fifth of that rate needs a treatment and control group each in the low thousands per send — so 10% of a 400,000 base gives more than enough precision per send, and pooling across six sends makes the comparison decisive. Where holdouts go wrong is not size but change: the control must be the same people for the whole test, not a fresh random 10% per send, or every send compares a different population and the pooled numbers mean nothing. And one more discipline: the control group receives the campaign at the standard send time, not its own schedule — the moment someone "helpfully" optimises the control too, the experiment is over and only the anecdote remains.</p>
+<h3>Do Einstein engagement scores stay accurate over time?</h3>
+<p>They decay. Scores reflect the history they were trained on, so seasonal audiences such as admissions cycles need a refresh and re-validation against a control before you trust the new bands. Re-measure after every model refresh.</p>
+<h3>Can predictive scores be used for suppression?</h3>
+<p>Use them to sequence and tailor, not to silence people without consent evidence. A low engagement score means the last message failed to land; it is not a substitute for a subscription status or a lawful basis.</p>
+<p>The distinction is legal as well as operational: consent is a fact about the subscriber, while an engagement score is a prediction about the next send. Suppressing on a prediction removes someone from a channel they still asked to receive, and the "we thought they wouldn't engage" explanation does not survive a complaint. Where the scores genuinely earn their keep is in cadence and channel choice — the same top-decile/bottom-decile readout that decides who gets the weekly newsletter and who gets the monthly, which is a service improvement rather than a consent decision.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the Einstein blocks we deliver; the <a href="../services/advisory.html">advisory service page</a> covers programme discovery; the <a href="../services/marketing-automation.html">marketing automation practice</a> shows engagement structure. In this series: <a href="sfmc-journey-builder-patterns.html">Journey Builder Patterns That Scale</a> and <a href="sfmc-sql-query-library.html">SFMC SQL Query Library</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Einstein features: send time optimisation, engagement scoring, prerequisites</li>
+<li>help.salesforce.com — send classification and delivery window configuration</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

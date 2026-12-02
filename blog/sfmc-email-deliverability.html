@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules</title>
+<meta name="description" content="How SFMC deliverability actually works: SAP configuration, dedicated vs shared IPs, a week-by-week warm-up schedule, and bounce and complaint thresholds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="sfmc deliverability, sfmc sap, dedicated ip warmup, sfmc bounce rate, marketing cloud email authentication">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-deliverability.html">
+<meta property="og:title" content="SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules">
+<meta property="og:description" content="A practitioner account of SFMC deliverability: sender authentication package setup, dedicated IP warm-up schedules, and the metrics that gate sends.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules",
+ "description": "A practitioner account of SFMC deliverability: sender authentication package setup, dedicated IP warm-up schedules, and the metrics that gate sends.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-deliverability.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How long does a dedicated SFMC IP take to warm up?","acceptedAnswer":{"@type":"Answer","text":"Plan four to eight weeks of disciplined ramping, sending first to your most engaged recipients and increasing volume gradually. Going faster than mailbox providers will accept produces throttling and a reputation deficit you then spend months unwinding."}},
+  {"@type":"Question","name":"What complaint rate is safe on SFMC?","acceptedAnswer":{"@type":"Answer","text":"Keep complaint rates under 0.1% per send as the working ceiling, with the goal approaching zero. Google's published spam threshold sits at 0.3%, so a single send above that should pause the campaign until the source list is re-checked."}},
+  {"@type":"Question","name":"Do we need dedicated IPs or is the shared pool enough?","acceptedAnswer":{"@type":"Answer","text":"If your volume is modest, under roughly 100,000 messages per day, or your sending is seasonal, shared IPs isolate you from some reputation risk and cost less. Once you have consistent volume and need control over sender identity, dedicated IPs with a controlled warm-up are the better trade."}},
+  {"@type":"Question","name":"What does the Sender Authentication Package actually include?","acceptedAnswer":{"@type":"Answer","text":"SAP is Salesforce's configuration service: SPF and SenderID records for SFMC sending domains, DKIM signing set up against your domain with keys hosted by the platform, reply-mail handling, and a dedicated IP agreement. It is not optional at scale; it is the floor."}},
+  {"@type":"Question","name":"How do we verify deliverability is healthy before a big campaign?","acceptedAnswer":{"@type":"Answer","text":"Check Google Postmaster Tools and Microsoft SNDS for domain and IP reputation, run inbox seed tests across major providers, and review the previous four sends' hard bounce and complaint rates. If any of those three is amber, fix authentication and list quality before volume, not after."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>SFMC deliverability rests on three legs: authentication that proves you are who you say you are, an IP strategy that matches your sending profile, and a warm-up discipline that earns reputation before it spends it.</strong> No content trick recovers an unauthenticated sender, and no list growth survives a cold IP hammered to a million sends in week one. This is the configuration sequence we run for clients — including the shared-IP governance and per-brand warm-up planning delivered for OculusIT across 200+ colleges, and the high-volume seasonal sends managed for GUS Education institutions such as Arden University, LSBF and GISMA.</p>
+
+<h2>What SFMC deliverability is made of</h2>
+<p>Deliverability in Marketing Cloud is a stack, and each layer fails differently:</p>
+<ul>
+<li><strong>Authentication (SAP):</strong> SPF and SenderID records name SFMC's servers as permitted senders for your domain; DKIM signs messages with keys held by the platform and published in your DNS as CNAME records; DMARC ties it together with an alignment policy.</li>
+<li><strong>IP identity:</strong> the sending IP — either from the shared pool or a dedicated IP — is a reputation asset that mailbox providers track independently of your domain identity.</li>
+<li><strong>Engagement reputation:</strong> complaint, bounce and inactivity signals per ISP, measured by Gmail, Microsoft and others, and reported through Postmaster Tools and SNDS.</li>
+<li><strong>Data hygiene:</strong> the list itself. Spam traps and repeated invalid addresses burn IP reputation faster than any content decision.</li>
+</ul>
+<p>The <strong>Sender Authentication Package (SAP)</strong> is Salesforce's own setup service covering SPF/SenderID, DKIM against your subdomain, reply-mail management and a dedicated IP. Our standing advice: complete SAP before the first production send, not after a deliverability incident, because retrofitting authentication onto an established stream means re-warming a reputation that was built on shaky ground.</p>
+
+<h2>Why IP strategy and warm-up deserve equal weight</h2>
+<p>A dedicated IP is your reputation container; the shared pool is a shared one. Trade-offs in practice:</p>
+<ul>
+<li><strong>Shared IP:</strong> other senders' behaviour can affect you, but consistent high volume keeps the pool warm and healthy. Good for moderate, irregular senders — the default fit for most education and B2B programmes.</li>
+<li><strong>Dedicated IP:</strong> full control, clean attribution when reputation dips — but a cold IP must prove itself, and low-frequency senders on a dedicated IP look dormant to Gmail, which interprets silence as suspicious. Dedicated IPs make sense once daily volume is high and consistent.</li>
+</ul>
+<p>The threshold we use in practice: <strong>below roughly 100,000 messages per day, or with highly seasonal volume, shared IPs are usually the better trade; above that with steady cadence, dedicated IPs pay for themselves</strong>. Note also that in Enterprise 2.0 accounts a dedicated IP cannot be shared between business units while shared IP behaviour is not guaranteed per unit — so multi-brand planning happens before contracting, not after.</p>
+
+<h2>The warm-up schedule we run</h2>
+<p>A warm-up is graduated volume sent to your most engaged recipients first — recent openers and clickers — with the cohorts widened only as metrics hold. The thresholds that gate each step: hard bounces under 2% per send, complaints under 0.1%, and no sustained throttling in Postmaster Tools.</p>
+<pre><code>Week   Daily volume    Cohort
+1      5,000           Top 90-day openers + clickers only
+2      12,000           + 180-day openers
+3      30,000          + engaged segments per brand
+4      60,000          + full engaged base
+5      100,000         + healthy inactive (clicked 6m ago)
+6      150,000         + rest of active consent base
+7      200,000         + warm reactivation cohort
+8      Target volume    Full permissioned base in stages</code></pre>
+<p>Rules that make the schedule stick:</p>
+<ul>
+<li><strong>Increase volume by no more than 30–50% per 3–5 days</strong> — more, and mailbox providers treat the ramp as a pattern break.</li>
+<li><strong>Warm one IP at a time</strong>. On multi-brand estates we stagger brands so their warm-ups never overlap in the same admission season, which is exactly the protocol agreed with OculusIT for college senders sharing infrastructure.</li>
+<li><strong>Suppress hard bounces immediately</strong> and permanently; a warm-up that re-sends boucing addresses teaches providers the wrong signal twice.</li>
+<li><strong>Fix authentication before volume</strong>: SPF, DKIM and DMARC alignment verified with MXToolbox before each ramp step, because alignment failures land you in spam no matter how engaged the audience is.</li>
+</ul>
+
+<h2>Metrics that gate a send</h2>
+<p>These are the numbers we hold campaigns to, measured per send and per campaign:</p>
+<table>
+<tr><th>Metric</th><th>Healthy</th><th>Action threshold</th></tr>
+<tr><td>Hard bounce rate</td><td>< 2%</td><td>pause and fix list source above 2%</td></tr>
+<tr><td>Complaint rate</td><td>< 0.1%</td><td>pause campaign above 0.1%; red line at Google's 0.3%</td></tr>
+<tr><td>Spam trap hits (seed)</td><td>0</td><td>stop acquisition channel on any hit</td></tr>
+<tr><td>Google domain reputation</td><td>High / Medium</td><td>Low = warm-up reset</td></tr>
+<tr><td>Open rate (broadcast)</td><td>15–25% baseline</td><td>< 8% = list fatigue, not copy</td></tr>
+</table>
+<p>Every send ends with the same SQL run against data views, saved into a monitoring data extension so trends are auditable:</p>
+<pre><code>SELECT
+  s.SendID,
+  COUNT(s.SubscriberKey) AS Sends,
+  COUNT(b.SubscriberKey) AS Bounced,
+  CONVERT(decimal(9,4), COUNT(b.SubscriberKey)) /
+     NULLIF(CONVERT(decimal(9,4), COUNT(s.SubscriberKey)), 0)
+     * 100 AS BounceRatePct
+FROM _Sent s
+LEFT JOIN _Bounce b
+  ON s.JobID = b.JobID
+ AND s.SubscriberKey = b.SubscriberKey
+GROUP BY s.SendID
+</code></pre>
+
+<h2>Authentication: the records to verify</h2>
+<p>Authentication is where deliverability is actually won or lost, and it lives entirely in DNS. The records, in order of set-up:</p>
+<ul>
+<li><strong>SPF</strong> — one TXT record per sending domain that authorises Marketing Cloud's sending infrastructure, built through Salesforce's self-service configuration or the SAP process. The discipline is one record per domain, not several: two SPF records nullify each other and the result fails soft-fail silently.</li>
+<li><strong>DKIM</strong> — two CNAME records per sending subdomain (the s1 and s2 key records) pointing at Salesforce-hosted keys, so the private signing keys never live on your DNS. Until the CNAMEs propagate, signing falls back to the shared default key and your From domain is not aligned. Verify signing is active before volume.</li>
+<li><strong>DMARC</strong> — a TXT record at the sending domain's _dmarc name declaring the policy. Start at p=none while alignment is verified and reports accumulate, move to quarantine, then reject. Each step waits for the previous step's reports to show no misaligned legitimate traffic — a jump straight to reject during a migration is a self-inflicted outage.</li>
+</ul>
+<p>Two alignment rules matter in practice: SPF must cover the visible From domain, and DKIM must sign with a selector that matches it (relaxed alignment allows the organisational domain to match). A campaign sending from a subdomain whose DKIM uses a different selector fails alignment even with correct records — the most common cause of "records look fine but Gmail says unauthenticated" on ESP migrations.</p>
+<p>Record checks belong in the pre-send checklist, not just migration week: after every DNS change, confirm the records resolve publicly, confirm the sending domain in the send classification matches the record's domain, and confirm DKIM signing is active on the exact From address being sent.</p>
+
+<h2>Seasonal senders, shared pools and dormancy</h2>
+<p>Education and retail calendars make dormancy a first-class problem: a dedicated IP that sends twice a year looks abandoned between cycles, and Gmail interprets long silence as anomalous behaviour — the reputation is not frozen, it decays. Two rules follow. First, on a dedicated IP, keep a steady low-volume drip through quiet periods: a newsletter to engaged subscribers, or even a well-formed re-permission pass, is cheaper than re-warming. Second, on a shared pool, agree the seasonal coordination with the account team before the peak, because a shared pool's health during admissions season is a shared resource problem, not a per-sender one.</p>
+<p>Postmaster Tools and SNDS are the read layer, and they answer different questions. Postmaster Tools shows your domain and IP reputation as Gmail sees it — High, Medium, Low, plus spam rate — at domain and IP granularity. SNDS does the same for Microsoft's properties, including complaining-IP data and trap-hit signals. Both are free, both need domain verification, and both should be checked weekly, not at incident time. The operational habit that catches problems early: after each send, record domain reputation, IP reputation and spam rate into a monitoring row; the trend, not the reading, is what tells you a warm-up is going wrong before a campaign does.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Warming a dedicated IP with the full list.</strong> Unengaged recipients convert the ramp into spam-folder placement.</li>
+<li><strong>DMARC left at p=none forever.</strong> Progress to quarantine and then reject once DKIM and SPF alignment is verified.</li>
+<li><strong>Ignoring Postmaster Tools.</strong> Gmail reputation data is free and specific; not watching it is choosing to fly blind.</li>
+<li><strong>Treating seasonal dormancy as safe on a dedicated IP.</strong> Long gaps erode IP reputation; send a small steady volume even off-season.</li>
+<li><strong>Bought or scraped segments inside a warm-up cohort.</strong> Spam traps in early sends poison the IP for months.</li>
+</ul>
+
+<h2>How to verify before volume</h2>
+<ul>
+<li><strong>MXToolbox:</strong> SPF, DKIM and DMARC lookups return clean, aligned results for the sending domain.</li>
+<li><strong>Seed test:</strong> inbox placement across Gmail, Outlook, Yahoo and a corporate filter — all primary inbox before the ramp step.</li>
+<li><strong>Postmaster + SNDS:</strong> domain and IP reputation High or Medium; complaint rate trending under 0.1%.</li>
+<li><strong>SQL review:</strong> the per-send bounce and complaint SQL above, run off the last four sends, inside thresholds.</li>
+<li><strong>Reply test:</strong> reply-mail handling delivers to a monitored mailbox — unhandled replies hurt engagement marks and hide subscriber signals.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>How long does a dedicated SFMC IP take to warm up?</h3>
+<p>Plan four to eight weeks of disciplined ramping, sending first to your most engaged recipients and increasing volume gradually. Going faster than mailbox providers will accept produces throttling and a reputation deficit you then spend months unwinding.</p>
+<h3>What complaint rate is safe on SFMC?</h3>
+<p>Keep complaint rates under 0.1% per send as the working ceiling, with the goal approaching zero. Google's published spam threshold sits at 0.3%, so a single send above that should pause the campaign until the source list is checked.</p>
+<h3>Do we need dedicated IPs or is the shared pool enough?</h3>
+<p>If your volume is modest, under roughly 100,000 messages per day, or your sending is seasonal, shared IPs isolate you from some reputation risk and cost less. Once you have consistent volume and need control over sender identity, dedicated IPs with a controlled warm-up are the better trade.</p>
+<p>One sequencing note for teams planning the move: the transition is itself a warm-up, because the dedicated IP starts with no history of its own — so the two pools run side by side for a period, with the shared pool carrying most of the base while the new IP ramps against your most engaged cohorts, before the send classification moves fully onto the dedicated IP. And on Enterprise 2.0 accounts the constraint behind the decision is contractual rather than technical: a dedicated IP cannot be shared between business units, while shared-pool behaviour is not guaranteed per unit — so a multi-brand estate buying dedicated IPs is buying one per high-volume brand, and that budget conversation needs to happen before the SAP is signed, not after.</p>
+<h3>What does the Sender Authentication Package include?</h3>
+<p>SAP covers SPF and SenderID records for SFMC sending domains, DKIM signing set up against your domain with keys hosted by the platform, reply-mail handling, and a dedicated IP agreement. It is not optional at scale; it is the floor.</p>
+<h3>How do we verify deliverability is healthy before a big campaign?</h3>
+<p>Check Google Postmaster Tools and Microsoft SNDS for domain and IP reputation, run inbox seed tests across major providers, and review the previous four sends' hard bounce and complaint rates. If any of those three is amber, fix authentication and list quality before volume, not after.</p>
+<p>The seed test deserves a word on construction, because a low-quality seed list produces a false green. Seeds should cover the providers that matter for your audience — Gmail accounts across Workspace and consumer domains, Outlook and Hotmail, Yahoo, plus at least one corporate filtering environment if your audience is B2B — and the same seeds must be reused every cycle so the comparison means something. Read the results as placement per provider, not one aggregate number: a single provider's spam placement is the early signal, and it is invisible in an average.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the sendable infrastructure we build; the <a href="sfmc-subscriber-management.html">subscriber management</a> post in this series covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="../services/salesforce-marketing-cloud.html">SFMC service page</a> covers programme delivery. In this series: <a href="sfmc-subscriber-management.html">SFMC Subscriber Management: Status, Publication Lists, and Compliance</a> and <a href="sfmc-migration-from-legacy-esp.html">Migrating to SFMC from a Legacy ESP</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Sender Authentication Package, dedicated IPs, IP pools and reply mail management</li>
+<li>Google Postmaster Tools and Microsoft SNDS — published reputation and spam-rate guidance</li>
+<li>help.salesforce.com — system data views: _Sent, _Bounce, _Complaint</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

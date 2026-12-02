@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Hosting Migration: Complete Step-by-Step Guide</title>
+<meta name="description" content="Migrate WordPress to new hosting step by step: inventory, backups, transfer methods, URL replacement, verification and go-live. Includes wp-cli and rsync commands.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress hosting migration, migrate wordpress to new host, wp-cli migration, rsync wordpress, search-replace, wordpress go live checklist">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hosting-migration-guide.html">
+<meta property="og:title" content="WordPress Hosting Migration: Complete Step-by-Step Guide">
+<meta property="og:description" content="Migrate WordPress to new hosting step by step: inventory, backups, transfer, URL replacement, verification and go-live.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Hosting Migration: Complete Step-by-Step Guide",
+ "description": "Migrate WordPress to new hosting step by step: inventory, backups, transfer, URL replacement, verification and go-live.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hosting-migration-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How do I migrate WordPress to a new host without losing SEO?","acceptedAnswer":{"@type":"Answer","text":"Keep URLs identical wherever possible, apply 301 redirects for anything that changes, re-submit the sitemap after go-live, and verify the new host serves the same status codes and canonical tags. Ranking drops come from changed URLs with missing redirects, not from the move itself."}},
+  {"@type":"Question","name":"Should I use a migration plugin or manual file and database transfer?","acceptedAnswer":{"@type":"Answer","text":"Use a migration plugin for small sites under 500 MB and manual rsync plus mysqldump for anything larger. Plugins fail silently on large databases and on hosts that cap upload size or PHP execution time; manual transfer is deterministic and scriptable."}},
+  {"@type":"Question","name":"How long does a WordPress migration take?","acceptedAnswer":{"@type":"Answer","text":"A brochure site moves in two to four hours end to end including verification. A WooCommerce site with a 2 GB database and orders typically takes a full working day, most of it post-migration verification of checkout flows and payment webhooks."}},
+  {"@type":"Question","name":"Do I need to change DNS records during a WordPress migration?","acceptedAnswer":{"@type":"Answer","text":"Yes, at cutover. Lower the DNS TTL to 300 seconds at least 24 hours before, then point the A and CNAME records at the new host, and leave the old host running until DNS has fully propagated — usually 24 to 48 hours."}},
+  {"@type":"Question","name":"Can I test the migrated site before switching DNS?","acceptedAnswer":{"@type":"Answer","text":"Yes. Point a temporary hostname at the new server, add it as a temporary domain to the WordPress install with wp search-replace on the fly, and browse the whole site. Only cut DNS over after checkout, forms, and admin login all pass on the temporary host."}},
+  {"@type":"Question","name":"What breaks most often after a WordPress migration?","acceptedAnswer":{"@type":"Answer","text":"Serialized data corrupted by a naive find-and-replace URL swap, lost form submissions because the contact plugin was not reinstalled, broken email because SPF and DKIM were not moved with the site, and expired cron jobs because wp-cron was disabled but the server cron was never configured."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Hosting Migration: Complete Step-by-Step Guide</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Migration</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A WordPress hosting migration moves a complete site — files, database, configuration, DNS, and mail — from one server or provider to another, and the process is only finished when every URL, form, cron job, and integration behaves identically on the new host.</strong> A migration that delivers a working homepage but broken checkout or dead contact form is not a completed migration; it is a deferred outage.</p>
+
+<p>This is the runbook we follow on production moves: audit before you touch anything, transfer with repeatable tools, replace URLs safely, verify against a checklist, and only then cut DNS. It assumes a standard LAMP/LEMP stack with shell access on both sides.</p>
+
+<h2>What It Is: Scope the Migration First</h2>
+<p>Most migrations go wrong in the planning phase, not the transfer phase. Before scheduling the move, inventory the following on the source site:</p>
+<ul>
+<li><strong>Content inventory.</strong> Post/page/custom-post counts and total database size. <code>wp db size</code> gives the number; add <code>du -sh wp-content/uploads</code> for media. Anything above 500 MB of files or 1 GB of database needs a chunked plan.</li>
+<li><strong>Plugin inventory.</strong> Anything in <code>wp-content/plugins</code> that is not from wordpress.org must have a plan (license transfer, reinstall, or replacement). Page builders, cache plugins, and security plugins all leave configuration behind in the database or in files outside the plugin folder.</li>
+<li><strong>Customisations outside the standard tree.</strong> Files dropped in <code>wp-content/mu-plugins</code>, <code>wp-content/themes/yourtheme-child</code>, and above the webroot. These are invisible to migration plugins that archive via WordPress.</li>
+<li><strong>Server-level configuration.</strong> PHP version and extensions, web server rewrite rules, SSL certificate details, cron entries (both wp-cron schedules and real crontab lines), and any process managers.</li>
+<li><strong>DNS and mail.</strong> A, AAAA, CNAME, MX, TXT (SPF/DKIM/DMARC) records. Moving hosting does not require moving mail, but changing nameservers without re-adding MX records takes email offline.</li>
+<li><strong>Integrations.</strong> Webhooks (payment gateways), API keys bound to a server IP, CDN, backup destinations, uptime monitors, and search console properties.</li>
+</ul>
+<p>Two reference points from real programmes: OculusIT runs hosting for 200+ colleges, where a migration means moving shared infrastructure dependencies along with each site; GUS Education's estate spans Arden, University of Law, LSBF, GISMA and UCW properties, where the constraint is almost never transfer speed but seasonal enrollment forms and SSO integrations that must survive the move untouched. Inventory precisely, and both cases become routine.</p>
+
+<h2>Why It Matters</h2>
+<p>Hosting migrations fail in predictable, well-documented ways: serialised PHP data corrupted by a naive URL replacement, missing redirects causing lost rankings, payment webhooks still pointed at the old IP, and empty inboxes because mail never moved with the site. Each of those is a business outage, not a technicality. A structured, verified migration — even at double the file-transfer time — is cheaper than one recovery call from a client whose checkout has been silently rejecting cards for four hours.</p>
+<p>There is a performance dimension too. Migrations are the natural moment to fix the underlying stack: move to PHP 8.3, enable OPcache with proper memory sizing, introduce Redis object caching (see our <a href="../blog/wordpress-redis-object-caching.html">Redis object caching guide</a>), and set up nginx FastCGI or LiteSpeed page caching at the target. Doing that work at migration time costs almost nothing extra; doing it later costs a second change window.</p>
+
+<h2>How to Do It</h2>
+<h3>Step 1: Back up, twice, to different places</h3>
+<pre><code># Files: compressed archive excluding nothing; keep on source AND copy off-server
+tar -czf site-files-$(date +%F).tar.gz -C /var/www/site --exclude=*.tar.gz .
+
+# Database: consistent snapshot with a single transaction (InnoDB)
+wp db export --single-transaction --add-drop-table db-$(date +%F).sql
+
+# Both go off-box immediately — local backups are not backups
+rsync -avz site-files-$(date +%F).tar.gz db-$(date +%F).sql backup@backupserver:/migrations/site/</code></pre>
+<p>Verify the backup before proceeding: <code>wp db import</code> into a scratch database and count rows, or at minimum <code>gunzip -t</code> the archive and <code>wc -l</code> the SQL dump.</p>
+<h3>Step 2: Prepare the target environment</h3>
+<p>Provision the new host to match: the same major PHP version (or newer, tested — see the <a href="../blog/wordpress-php-version-upgrade.html">PHP upgrade guide</a>), matching extensions (mysqli/pdo_mysql, gd or imagick, curl, mbstring, xml, zip, intl, opcache), a database user with full privileges on a dedicated database, web server vhost, and a certificate on the temporary hostname you will test with.</p>
+<pre><code># php.ini essentials for a WooCommerce-class site
+memory_limit = 256M
+max_execution_time = 120
+post_max_size = 64M
+upload_max_filesize = 64M
+max_input_vars = 5000
+opcache.enable = 1
+opcache.memory_consumption = 192
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000</code></pre>
+<h3>Step 3: Transfer files and database</h3>
+<p>For a manual transfer, rsync is the right tool. The first run is slow; subsequent runs only move deltas, which makes it ideal for re-running on cutover day to catch content published in the meantime.</p>
+<pre><code># Seed transfer (run once, hours before cutover)
+rsync -avz --progress --human-readable \
+  --exclude '.git' --exclude 'wp-config-local.php' \
+  /var/www/site/ newuser@newhost:/var/www/site/
+
+# Incremental resync at cutover — minutes, not hours
+rsync -avz --delete --exclude '.git' /var/www/site/ newuser@newhost:/var/www/site/</code></pre>
+<p>Then the database:</p>
+<pre><code>wp db export --single-transaction | ssh newuser@newhost 'wp db import - --path=/var/www/site'</code></pre>
+<p>Update <code>wp-config.php</code> for the target: database name, user, password, host, and the unique salts and keys (regenerate at api.wordpress.org/secret-key). If you cannot generate new salts, reuse the originals — mismatched salts log everyone out, which is acceptable during a maintenance window but not mid-traffic.</p>
+<h3>Step 4: Handle the URL replacement carefully</h3>
+<p>If the domain is not changing, skip this entirely — keep <code>siteurl</code> and <code>home</code> identical and there is nothing to replace. If the domain changes, use wp-cli, which understands serialised data:</p>
+<pre><code># safe: handles serialised rows and updates guid-less rows, skips the guid column
+wp search-replace 'https://oldsite.com' 'https://newsite.com' \
+  --all-tables --precise --report-changes --skip-columns=guid
+
+# test it first against a staging clone:
+wp search-replace 'https://oldsite.com' 'https://newsite.com' --all-tables --dry-run</code></pre>
+<p>Never run a raw SQL <code>REPLACE()</code> or an editor sed on a database dump. Serialised arrays store string lengths, and a naive swap silently corrupts every widget, redirect rule, and page-builder setting — you will find out later, in production, with no diff to review. For a temporary-testing URL rewrite, do not touch the database at all: filter it at runtime instead.</p>
+<h3>Step 5: Test everything before cutover</h3>
+<p>Bind a temporary hostname (<code>new.example.com</code>) to the new server and browse the whole site. The minimum pass list:</p>
+<ul>
+<li>Homepage, three random posts, a page with a form, and the login page all render identically.</li>
+<li>Admin login works, and the admin dashboard loads without fatal errors (the PHP version and extension differences show up here first).</li>
+<li>Contact form submits and the notification email arrives at the real inbox.</li>
+<li>WooCommerce: add to cart, checkout with a test gateway, order confirmation email, and order visible in admin.</li>
+<li>Media library loads, and an image URL from <code>wp-content/uploads</code> returns 200, not 404.</li>
+<li>Any SSO, CRM webhook, or marketing automation endpoint fires correctly from the new server IP.</li>
+</ul>
+<h3>Step 6: Cut DNS</h3>
+<pre><code># 24 hours before: shorten TTL so propagation is fast
+dig +short example.com A        # note current IPs
+# set TTL 300 on all A/AAAA/CNAME records at the registrar
+
+# At go-live: point records at new host
+A     @     203.0.113.10       (new server IPv4)
+CNAME www   @
+
+# Leave the old host running. Do not cancel it yet.
+# Confirm propagation from multiple vantage points (see verification below).</code></pre>
+<p>For zero-downtime techniques — dual-serving, database replication at cutover, and rollback under traffic — see the dedicated guide: <a href="../blog/wordpress-zero-downtime-migration.html">Zero-Downtime WordPress Migration: DNS, Cutover, and Rollback</a>.</p>
+<h3>Step 7: Retire the old host deliberately</h3>
+<p>Keep the old server live for a minimum of 72 hours after cutover — longer if you cannot prove DNS propagation. Then take a final backup of the old database (late-arriving comments and orders may still land there) and store it for 90 days before decommissioning.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Straight find-and-replace on the SQL dump.</strong> The single most damaging migration shortcut; it corrupts serialised data invisibly. Use <code>wp search-replace</code>.</li>
+<li><strong>Migrating mail by accident, or losing it by accident.</strong> If you change nameservers without re-adding MX records, email stops. If you keep the old nameservers, nothing about mail changes — decide explicitly.</li>
+<li><strong>Forgetting wp-cron.</strong> A migrated site that disabled wp-cron for a real server cron must have that cron recreated on the new host, or scheduled posts, backups, and sitemap pings silently stop.</li>
+<li><strong>Leaving the old host as an origin.</strong> If a CDN or reverse proxy still points at the old IP, you get split-serving and confusing cache behaviour. Update the origin IP and purge.</li>
+<li><strong>No staging test.</strong> Testing on production DNS at cutover converts every small bug into a customer-visible outage. Always test on a temporary hostname first — our <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> engagements exist precisely for this.</li>
+<li><strong>Skipping the verification checklist.</strong> Homepage looks fine is not verification. Forms, checkout, search, admin, media, and email — five minutes of checks against the list prevents the 2 a.m. call.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>DNS propagation check:</strong> <code>for ns in 8.8.8.8 1.1.1.1 9.9.9.9; do dig +short @$ns example.com A; done</code> must return only the new IP from every resolver before you retire the old host.</li>
+<li><strong>Content parity:</strong> <code>wp post list --post_type=post --format=count</code> and the same for <code>page</code>, <code>product</code>, plus <code>wp comment list --format=count</code> on source and target must match (accounting for anything legitimately added since).</li>
+<li><strong>Redirect integrity:</strong> <code>curl -sI https://example.com/old-page</code> must return the intended 301, not a 404; run this against every URL you mapped.</li>
+<li><strong>Functional sweep:</strong> submit a contact form, complete a test purchase, request a password reset — each must produce the correct email and side effect.</li>
+<li><strong>Performance baseline at target:</strong> measure TTFB on five key URLs before announcing completion; if it is worse than the source, the migration is not done.</li>
+<li><strong>Monitoring:</strong> confirm uptime checks and any error monitoring now watch the new hostname and IP — our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> setup covers this transition explicitly.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How do I migrate WordPress to a new host without losing SEO?</h3>
+<p>Keep URLs identical wherever possible, apply 301 redirects for every changed URL, re-submit the XML sitemap after go-live, and confirm the new host serves the same status codes and canonical tags. Ranking movement after a clean migration comes from redirect gaps and downtime, not from the move itself.</p>
+<h3>Should I use a migration plugin or manual transfer?</h3>
+<p>Use a migration plugin (Duplicator, All-in-One WP Migration) for sites under roughly 500 MB. Above that — and for any WooCommerce store — use rsync plus <code>wp db export</code>, because plugins hit PHP upload limits and execution timeouts on large archives and give you no resumable transfer.</p>
+<h3>How long does a WordPress migration take?</h3>
+<p>A brochure site completes in two to four hours including verification. A WooCommerce site with a 2 GB database, orders, and payment integrations takes a full working day, most of it post-migration verification. Chunked re-syncs at cutover are minutes if the seed transfer ran earlier.</p>
+<h3>Do I need to change DNS records during a WordPress migration?</h3>
+<p>Yes, at cutover. Lower TTLs to 300 seconds at least 24 hours before, then repoint A and CNAME records at the new host. Keep the old host serving until DNS has fully propagated — typically 24 to 48 hours — and only then decommission.</p>
+<h3>Can I test the migrated site before switching DNS?</h3>
+<p>Yes, and you must. Bind a temporary hostname to the new server, add it to the WordPress install, and browse the full site including checkout and admin. Only cut DNS after every checkbox on the test list passes. For URL-safe testing, filter the home URL at runtime rather than rewriting the database.</p>
+<h3>What breaks most often after a migration?</h3>
+<p>Serialised data corrupted by naive URL replacement; contact forms that silently fail because the mail subsystem was not configured; broken email because SPF/DKIM were not moved; wp-cron schedules that stop because the real crontab was never recreated; and payment webhooks still pointed at the old server IP.</p>
+
+<div class="cta-box">
+<h3>Want Expert Migration Support?</h3>
+<p>We migrate WordPress sites of every size with a full verification checklist and rollback plan. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Plan My Migration &rarr;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

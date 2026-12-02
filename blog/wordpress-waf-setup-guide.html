@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection | The People Meet</title>
+<meta name="description" content="WordPress WAF setup step by step: Cloudflare custom rules, rate limiting, bot protection, origin lock-down, and the curl checks that prove the rules fire.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress waf setup, cloudflare wordpress rules, cloudflare rate limiting, wordpress bot protection, origin lock down cloudflare, wordpress firewall rules">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-waf-setup-guide.html">
+<meta property="og:title" content="WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection">
+<meta property="og:description" content="A WAF filters attacks before they cost you server resources. Cloudflare rules plus origin lock-down and server-side rate limits give you layered protection.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection",
+ "description": "WordPress WAF setup step by step: Cloudflare custom rules, rate limiting, bot protection, origin lock-down, and the curl checks that prove the rules fire.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-waf-setup-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the difference between a cloud WAF and a plugin firewall?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A cloud WAF (Cloudflare, Sucuri) proxies traffic and filters attacks at the edge before they reach your server, which also stops volumetric floods. A plugin firewall (Wordfence, NinjaFirewall) runs PHP on your own server, sees the fully assembled WordPress request, and can virtual-patch plugin bugs, but the attack still consumes your CPU and bandwidth."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Cloudflare rules should every WordPress site have?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Block xmlrpc.php unless you need it, challenge or restrict POSTs to wp-login.php from non-allow-listed IPs, restrict wp-admin access to known IPs or challenges, rate-limit login and search endpoints, and challenge traffic that hits wp-json or feeds in bursts. Layer a managed ruleset underneath so you are not hand-writing every rule."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Cloudflare's free plan include a WAF?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The free plan includes the core managed ruleset, unlimited DDoS protection, Bot Fight Mode and the ability to write custom firewall and rate-limiting rules. The plan limits are rule counts rather than capability: Pro roughly doubles the custom rule quota and adds full managed rulesets and Super Bot Fight Mode."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I stop attackers bypassing Cloudflare to hit the origin directly?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Point the origin firewall at Cloudflare only: allow the published Cloudflare IP ranges on ports 80 and 443 and deny everything else, ideally enforced with firewall rules plus Authenticated Origin Pulls so only Cloudflare with your origin certificate can connect. Then fix DNS so no legacy A or AAAA records expose the origin IP."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will a WAF break WooCommerce or the REST API?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It will if you cache or challenge carelessly. Bypass cache for wp-admin, wp-login.php, wp-cron.php and any WooCommerce API endpoints, never challenge logged-in editors, and test checkout, cart and password reset after enabling rules. Keep a change log of rule changes so you can revert a bad rule in minutes."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+<p>A web application firewall (WAF) inspects every HTTP request destined for your site and, against a rule set, blocks, challenges or rate-limits the malicious ones before an application ever parses them. For WordPress, a WAF setup has three parts: the rule set at the edge (Cloudflare or Sucuri), the origin lock-down that stops attackers reaching the server directly, and the verification that proves the rules fire. A WAF is not a patch — it buys time and blocks the 95% of traffic that is automated junk; it is the layer that makes patching cadence survivable.</p>
+
+<h2>What a WAF does, and the two kinds available</h2>
+<p>Every WordPress firewall request arrives at one of two places, and the difference determines what it can do.</p>
+<p><strong>Cloud WAFs (Cloudflare, Sucuri)</strong> proxy traffic at the edge: the domain points at the provider, requests are filtered in the provider's data centres, and only clean traffic reaches your origin. Volumetric attacks are absorbed before they consume your server's CPU, bandwidth or PHP processes. The cost is a DNS change, a dependency on the provider's availability and rule model, and caching layers you must configure correctly.</p>
+<p><strong>Endpoint WAFs (Wordfence, NinjaFirewall)</strong> run as a WordPress plugin on your own server. They see the fully-assembled, authenticated WordPress request — cookies, decoded bodies, plugin-specific endpoints — so they can virtual-patch a plugin vulnerability before the vendor ships a fix, which an edge WAF cannot do reliably. The cost: the attack still reaches your server and burns CPU, PHP memory and bandwidth before it is dropped. Fast virtual patching is exactly what you want for the CVE of the week; resource exhaustion is exactly what you do not want at 3am.</p>
+<p>The recommendation for most production sites is layered: a cloud WAF in front for volume, scanners and geo/bot junk, plus an endpoint firewall behind it for virtual patching of WordPress-specific vulnerabilities. The rule set below assumes Cloudflare in front, because it is the most common starting point and its rule expressions are the most portable.</p>
+
+<h2>Step 1: Get traffic through the CDN correctly</h2>
+<ol>
+<li><strong>DNS orange-clouded.</strong> Every WordPress hostname goes through Cloudflare as a proxied record. Legacy A or AAAA records left unproxied are the origin-IP leak that makes every later step optional for an attacker.</li>
+<li><strong>SSL mode Full (strict).</strong> Full (strict) validates the certificate on your origin; Flexible mode falls back to plaintext HTTP to the origin — which looks like a performance fix and is a security hole. If you do not have an origin certificate, Cloudflare's free Origin CA certificate or a Let's Encrypt cert solves it in minutes.</li>
+<li><strong>Always Use HTTPS on</strong> and Automatic HTTPS Rewrites on, so the redirect happens at the edge rather than in WordPress.</li>
+<li><strong>Origin certificate installed</strong> (Cloudflare → SSL/TLS → Origin Server → Create), plus Authenticated Origin Pulls so the origin accepts TLS connections only from Cloudflare with that client certificate. This is the step that makes the direct-IP bypass dead.</li>
+</ol>
+
+<h2>Step 2: The firewall rules that matter on WordPress</h2>
+<p>Custom rules live in Security → WAF → Custom rules, in Cloudflare's expression syntax. Below are the core set. The order matters little (first match wins), but keep the cheaper expressions first and keep a comment on every rule naming its purpose and date.</p>
+<h3>Rule 1 — XML-RPC: block it unless a tool needs it</h3>
+<pre><code>(http.request.uri.path eq "/xmlrpc.php")</code></pre>
+<p>Action: Block. XML-RPC is a password-testing amplifier and is used by almost nothing modern — you can reintroduce it by IP-restricted rule when a specific integration requires it. Verify after: <code>curl -sI https://example.com/xmlrpc.php | head -1</code> should show Cloudflare's 403.</p>
+<h3>Rule 2 — Login POSTs from non-allow-listed IPs get a challenge</h3>
+<pre><code>(http.request.uri.path contains "/wp-login.php" and http.request.method eq "POST"
+  and not ip.src in {203.0.113.10 198.51.100.0/24})</code></pre>
+<p>Action: Managed Challenge (or Block if the login form is only used from the office). Replace the example range with your actual office/VPN ranges. If you already enforce 2FA, a managed challenge on top removes the credential-stuffing noise entirely.</p>
+<h3>Rule 3 — wp-admin restricted to known sources</h3>
+<pre><code>(http.request.uri.path contains "/wp-admin/" and not ip.src in $office_ips
+  and http.request.method ne "POST" )</code></pre>
+<p>Action: Managed Challenge for GETs from unknown IPs (admins log in from lifts and hotels), Block for admin-ajax.php from unknown IPs only if you know it breaks nothing — test before blocking; several plugins legitimately POST to admin-ajax.php from anonymous contexts.</p>
+<h3>Rule 4 — Kill the classic scanner paths and enumerations</h3>
+<pre><code>(http.request.uri.path contains "/wp-config.php.bak"
+  or http.request.uri.path contains "/.env"
+  or http.request.uri.path contains "/.git/"
+  or starts_with(http.request.uri.path, "/wp-json/")
+     and http.request.method eq "GET"
+     and not ip.src in $office_ips)</code></pre>
+<p>Action: Block. These are paths no legitimate visitor requests; the third clause on wp-json needs care — editors and mobile apps use the REST API. Prefer the targeted rate limit below over a blanket wp-json block unless the site truly has no anonymous API consumers.</p>
+<h3>Rule 5 — Rate limit the login and search endpoints</h3>
+<p>Rate-limiting rules (a separate rule type) count per a chosen characteristic. For the login endpoint: counting characteristic IP, expression <code>(http.request.uri.path eq "/wp-login.php" and http.request.method eq "POST")</code>, threshold <strong>5 requests per 1 minute</strong>, action Managed Challenge or Block for <strong>1 hour</strong>. For the REST API: expression <code>(starts_with(http.request.uri.path, "/wp-json/") and http.request.method eq "GET")</code>, threshold 60 requests per minute per IP, block for 10 minutes — that is scraping territory.</p>
+<h3>Rule 6 — Country and ASN rules, when justified</h3>
+<p>If your audience is UK-only, <code>(not ip.src.country in {"GB"})</code> as a managed challenge on the login and admin paths (not the whole site) removes a significant fraction of bot volume. Use it as a noise-reducer, not a control; determined attackers egress anywhere.</p>
+<h3>Managed rules underneath</h3>
+<p>Enable Cloudflare's managed ruleset as the baseline (coverage and volume vary by plan) plus the specific WordPress sensitivity, since it ships rules for known plugin CVEs. Layer: managed rules handle known-bad patterns, custom rules handle WordPress-specific paths, rate limits handle volume.</p>
+
+<h2>Step 3: Bot protection</h2>
+<ul>
+<li><strong>Bot Fight Mode (free):</strong> challenges requests that look like headless or scripted clients. Effective against commodity scrapers; small false-positive risk on old libraries and monitoring probes — allow-list them by IP.</li>
+<li><strong>Super Bot Fight Mode (Pro):</strong> adds definitely-automated bot blocking and per-bucket rates, and — importantly — lets you keep verified bots (Googlebot, Bingbot) allowed automatically. Never blanket-block verified bots without checking Search Console afterwards.</li>
+<li><strong>Bot tokens:</strong> when you can inject the CF bot-management token into pages, you get JavaScript-detection quality rather than fingerprints. Worth enabling on the login page and checkout.</li>
+<li><strong>Allow known services explicitly:</strong> uptime monitors, uptime/Synthetic probes, your CDN's own fetch service (BunnyCDN pulling from origin through CF? no — pulling from origin directly, which is the origin-lock point below), and any partner API consumer.</li>
+</ul>
+
+<h2>Step 4: Cache rules that do not break WordPress</h2>
+<p>The WAF is also a cache, and the cache is what usually breaks the site. Set the explicit set:</p>
+<ul>
+<li><strong>Bypass cache:</strong> /wp-admin/*, /wp-login.php, /wp-cron.php, any URI with the <code>wordpress_logged_in</code> cookie (Cloudflare has a built-in option for this), WooCommerce endpoints (cart, checkout, my-account), and any dynamic API route your front end polls.</li>
+<li><strong>Cache aggressively:</strong> static assets (/wp-content/, /wp-includes/), which Edge Cache TTL rules handle; never cache <code>/wp-json/</code> responses that vary by user, and set Cache Rules to respect the presence of auth cookies.</li>
+<li><strong>Purge discipline:</strong> purge on deploy. An update that serves stale HTML is indistinguishable from a broken update — see the cache-purge sequence in the <a href="wordpress-update-management.html">update management guide</a>.</li>
+</ul>
+
+<h2>Step 5: Lock the origin down so the bypass does not exist</h2>
+<p>Every rule above is conditional on traffic arriving through Cloudflare. Make that condition enforced rather than assumed.</p>
+<h3>Firewall: Cloudflare IPs only</h3>
+<p>On the server (or cloud security group), allow 80/443 only from the published Cloudflare ranges and deny everything else. The ranges are documented at cloudflare.com/ips/ and change occasionally, so fetch them into a config with a small cron — for nginx, maintain an allow-list file:</p>
+<pre><code># /etc/nginx/cloudflare-allow.conf — refreshed weekly from cloudflare.com/ips
+allow 173.245.48.0/20;   # ... full list of Cloudflare v4/v6 ranges
+deny all;
+
+# in the server block:
+include /etc/nginx/cloudflare-allow.conf;</code></pre>
+<p>A snippet that refreshes the file weekly and reloads nginx is a 10-line cron; the alternative is an origin IP that quietly accepts direct hits from everywhere.</p>
+<h3>Authenticated Origin Pulls</h3>
+<p>SSL/TLS → Origin Server → Authenticated Origin Pulls → Enabled. With it, the origin requires Cloudflare's client certificate, so an attacker who finds the IP cannot terminate TLS against you at all. This is the strongest single anti-bypass measure and takes one toggle plus an origin certificate.</p>
+
+<h2>Step 6: What the rules should deliver, in numbers</h2>
+<p>The WAF earns its keep through measurable effects; track these before and after:</p>
+<ul>
+<li><strong>Attack traffic absorbed at edge:</strong> Security → Overview shows challenges and blocks. The ling benefit is what never appears: Origin CPU should fall, visible as lower load average and faster TTFB on login-heavy days.</li>
+<li><strong>Login noise reduction:</strong> failed-login entries in <code>wp_content/audit</code> logs or plugin counters drop by orders of magnitude — 95%+ is typical for commodity credential stuffing.</li>
+<li><strong>Origin request rate to wp-login.php and xmlrpc.php:</strong> effectively zero from non-allow-listed IPs, count it weekly in the origin access log.</li>
+<li><strong>Page latency cost:</strong> one extra network hop; measurable as single-digit millisecond TTFB change, usually offset by edge caching of static assets.</li>
+</ul>
+
+<h2>Verification: prove each rule fires</h2>
+<pre><code># 1. Requests are proxied (ray header present, cf-cache-status meaningful)
+curl -sI https://example.com/ | grep -i "cf-ray\|server: cloudflare"
+
+# 2. Blocked path — expect Cloudflare 403, not a WordPress 404
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/xmlrpc.php
+
+# 3. Rate limit — 12 rapid POSTs to the login endpoint
+for i in $(seq 1 12); do
+  curl -s -o /dev/null -w "%{http_code} " -X POST -d "log=test&pwd=x$i" \
+    https://example.com/wp-login.php; sleep 2; done
+# expect 200/403 for the first few, then 403/challenge for the remainder
+
+# 4. Origin bypass dead — from a machine NOT behind Cloudflare, the direct
+#    origin IP should be refused (connection reset/refused, not a served page)
+curl -sI --resolve example.com:443:ORIGIN_IP https://example.com/ | head -3
+
+# 5. Verified bots still allowed (Search Console → URL inspection fetches clean)</code></pre>
+<p>Plus the semantic checks: site still serves cached and uncached pages correctly, wp-admin loads, login still works from your usual IPs, checkout completes, and Search Console shows no indexing interruption attributed to blocking.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Origin reachable directly.</strong> The single most common WAF failure: traffic proxied, rules tuned, and the attacker simply opens the origin IP. Lock the firewall and enable Authenticated Origin Pulls.</li>
+<li><strong>Flexible SSL.</strong> Downgrades origin traffic to plaintext and looks fine on the surface. Full (strict) always.</li>
+<li><strong>Challenging logged-in admin traffic.</strong> A rule that challenges every admin-ajax POST turns the dashboard into a captcha puzzle. Match on IP allow-lists, not "all unknown".</li>
+<li><strong>Caching wp-admin or WooCommerce.</strong> Serving a cached cart page, or a cached login redirect, is worse than the attack it prevented. Bypass-cache list first, then rules.</li>
+<li><strong>Rate limits set in hours of a bot-free afternoon.</strong> Set thresholds against real traffic data; 5/minute on wp-login.php POSTs is safe, the same threshold on a legitimate API route is an outage.</li>
+<li><strong>Deploying ten rules at once, breaking the site, reverting all ten.</strong> One rule at a time, tested, logged. The comment field with dates is what lets you revert a single rule when checkout breaks at 9am.</li>
+<li><strong>Treating the WAF as patching.</strong> A virtual-patched rule for CVE-2026-XXXX expires the moment the vendor releases a fix; the patch is still required. WAF time is measured in days.</li>
+</ul>
+
+<h2>Stacking the WAF with the rest of the hardening</h2>
+<p>The edge WAF covers volume, scanners and login floods; the endpoint firewall in the <a href="wordpress-security-plugins-compared.html">plugin comparison</a> covers virtual patching; the login hardening in the <a href="wordpress-login-security-2fa.html">login guide</a> covers the accounts themselves. All three belong in the <a href="wordpress-security-checklist-2026.html">34-check checklist</a>'s network layer, and all three are delivered as a standing configuration in our <a href="../services/catalog/web-application-firewall-setup.html">WAF setup service</a>, alongside the <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring</a> that watches the effects. If you are choosing between providers rather than choosing rules, the <a href="wordpress-security-plugins-compared.html">Wordfence vs Sucuri comparison</a> covers the trade-offs, and the backup discipline in the <a href="wordpress-backup-strategy.html">backup strategy guide</a> is what you rely on when the one rule you did not test breaks production.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the difference between a cloud WAF and a plugin firewall?</h3>
+<p>A cloud WAF (Cloudflare, Sucuri) proxies traffic and filters attacks at the edge before they reach your server, which also stops volumetric floods. A plugin firewall (Wordfence, NinjaFirewall) runs PHP on your own server, sees the fully assembled WordPress request, and can virtual-patch plugin bugs, but the attack still consumes your CPU and bandwidth.</p>
+<h3>Which Cloudflare rules should every WordPress site have?</h3>
+<p>Block xmlrpc.php unless you need it, challenge or restrict POSTs to wp-login.php from non-allow-listed IPs, restrict wp-admin access to known IPs or challenges, rate-limit login and search endpoints, and challenge traffic that hits wp-json or feeds in bursts. Layer a managed ruleset underneath so you are not hand-writing every rule.</p>
+<h3>Does Cloudflare's free plan include a WAF?</h3>
+<p>The free plan includes the core managed ruleset, unlimited DDoS protection, Bot Fight Mode and the ability to write custom firewall and rate-limiting rules. The plan limits are rule counts rather than capability: Pro roughly doubles the custom rule quota and adds full managed rulesets and Super Bot Fight Mode.</p>
+<h3>How do I stop attackers bypassing Cloudflare to hit the origin directly?</h3>
+<p>Point the origin firewall at Cloudflare only: allow the published Cloudflare IP ranges on ports 80 and 443 and deny everything else, ideally enforced with firewall rules plus Authenticated Origin Pulls so only Cloudflare with your origin certificate can connect. Then fix DNS so no legacy A or AAAA records expose the origin IP.</p>
+<h3>Will a WAF break WooCommerce or the REST API?</h3>
+<p>It will if you cache or challenge carelessly. Bypass cache for wp-admin, wp-login.php, wp-cron.php and any WooCommerce API endpoints, never challenge logged-in editors, and test checkout, cart and password reset after enabling rules. Keep a change log of rule changes so you can revert a bad rule in minutes.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

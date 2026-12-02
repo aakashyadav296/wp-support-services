@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFMC SQL Query Library: The 12 Queries Every Admin Needs</title>
+<meta name="description" content="The 12 SFMC SQL queries every admin needs: audience builds, engagement splits, suppression, send logs and retention, with verification steps for each.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="sfmc sql, sfmc sql query, marketing cloud sql activity, sfmc data view query, sfmc automation sql">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-sql-query-library.html">
+<meta property="og:title" content="SFMC SQL Query Library: The 12 Queries Every Admin Needs">
+<meta property="og:description" content="Production-tested SFMC SQL: audience builds, engagement segmentation, suppression, send logs and retention queries with verification steps for each.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "SFMC SQL Query Library: The 12 Queries Every Admin Needs",
+ "description": "Production-tested SFMC SQL: audience builds, engagement segmentation, suppression, send logs and retention queries with verification steps for each.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-sql-query-library.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Why is my SQL activity returning duplicates after every run?","acceptedAnswer":{"@type":"Answer","text":"The target data extension has no primary key or the update type is not set to overwrite or add-and-update. Give the target a primary key on SubscriberKey, and choose the write mode deliberately: overwrite for snapshot audiences, add-and-update for incremental tables."}},
+  {"@type":"Question","name":"How far back do SFMC data views like _Sent and _Open actually reach?","acceptedAnswer":{"@type":"Answer","text":"Only a limited rolling window, and it varies by view. Never build history on data views: stream the events you need into your own data extensions with the send-log queries below, and report from those tables where retention is under your control."}},
+  {"@type":"Question","name":"Should engagement SQL use _Open or _Click?","acceptedAnswer":{"@type":"Answer","text":"Prefer _Click. Opens are inflated by Apple's Mail Privacy Protection prefetching, so open-based segments quietly misclassify dormant users as engaged. Click behaviour remains a real signal of intent."}},
+  {"@type":"Question","name":"How do I test a query without sending to a real audience?","acceptedAnswer":{"@type":"Answer","text":"Run it in Query Studio or a sandbox data extension first, check the row count against the source, and inspect a sample of rows for nulls in the fields the journey branches on. Only then point the query at the production target and a sendable extension."}},
+  {"@type":"Question","name":"What makes an SFMC SQL slow?","acceptedAnswer":{"@type":"Answer","text":"Selecting wider than needed, unindexed joins across large data extensions, and functions on join columns that defeat the join. Project only the columns you need, join on keyed columns, and filter inside subqueries before joining."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">SFMC SQL Query Library: The 12 Queries Every Admin Needs</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Data & SQL</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>Twelve SFMC SQL queries cover almost every recurring job in a Marketing Cloud instance: building the sendable audience, segmenting on engagement, suppressing the wrong contacts, writing the send log, and enforcing retention — everything else is a variation.</strong> The library below is the one we install on new engagements, the same set that runs behind the lifecycle programmes delivered for Emeritus (MIT Sloan, Columbia, Wharton, Berkeley, Cambridge Judge) and the retention and churn reporting run for GUS Education institutions including Arden University, the University of Law, LSBF and GISMA.</p>
+
+<h2>What SQL activities are, and where they run</h2>
+<p>Marketing Cloud gives you two doors into SQL. <strong>Query Studio</strong> runs interactive, read-only queries against data views, data extensions and synchronised objects — the right tool for investigation. <strong>SQL activities in Automation Studio</strong> run on a schedule and write into target data extensions — the right tool for anything production. The language is SQL Server dialect, so T-SQL functions are available: CASE, CONVERT, DATEDIFF, DATEADD, ISNULL, NULLIF and ROW_NUMBER all behave as expected.</p>
+<p>The one structural rule that matters more than syntax: <strong>the target data extension must exist first, with a schema that matches your SELECT column-for-column in name and type</strong>. SFMC will not create or widen the target for you, and type mismatches fail the activity at runtime rather than at validation time.</p>
+
+<h2>Query 1 — The base sendable audience</h2>
+<p>Every instance needs one canonical audience build: consent respected, keys non-null, lifecycle classified. Everything else selects from its output.</p>
+<pre><code>SELECT
+  s.SubscriberKey AS SubscriberKey,
+  s.EmailAddress  AS EmailAddress,
+  s.FirstName     AS FirstName,
+  s.Region        AS Region,
+  CASE
+    WHEN s.EnrolmentStatus IN ('Enrolled','Deferred') THEN 'Active Student'
+    WHEN s.EnrolmentStatus = 'Graduated'            THEN 'Alumni'
+    ELSE 'Prospect'
+  END AS LifecycleStage
+FROM Master_Subscribers s
+WHERE s.Consent_Email = 1
+  AND s.SubscriberKey IS NOT NULL
+  AND s.EmailAddress IS NOT NULL
+</code></pre>
+
+<h2>Query 2 — Engagement bands from clicks, not opens</h2>
+<p>Apple's Mail Privacy Protection manufactures opens, so engagement segmentation reads _Click and treats _Open as a weaker secondary signal. DATEDIFF with a large sentinel handles the never-engaged case.</p>
+<pre><code>SELECT
+  m.SubscriberKey,
+  m.EmailAddress,
+  MIN(DATEDIFF(DAY, c.EventDate, GETDATE())) AS DaysSinceClick,
+  CASE
+    WHEN DATEDIFF(DAY, MAX(c.EventDate), GETDATE()) <= 30  THEN 'Hot'
+    WHEN DATEDIFF(DAY, MAX(c.EventDate), GETDATE()) <= 90  THEN 'Warm'
+    WHEN DATEDIFF(DAY, MAX(c.EventDate), GETDATE())) <= 365 THEN 'Cooling'
+    ELSE 'Dormant'
+  END AS EngagementBand
+FROM Master_Subscribers m
+LEFT JOIN _Click c ON m.SubscriberKey = c.SubscriberKey
+GROUP BY m.SubscriberKey, m.EmailAddress
+</code></pre>
+
+<h2>Query 3 — Duplicate audit on any audience</h2>
+<p>Run this as a gate before any new sendable table's first send. It must return zero rows.</p>
+<pre><code>SELECT EmailAddress, COUNT(*) AS row_count
+FROM Send_Audience_DE
+GROUP BY EmailAddress
+HAVING COUNT(*) > 1
+</code></pre>
+
+<h2>Query 4 — Hard-bounce suppression build</h2>
+<p>Bounces accumulate in the data view; the job is to freeze them into a suppression table that every audience query excludes.</p>
+<pre><code>SELECT
+  b.SubscriberKey,
+  b.EmailAddress,
+  MAX(b.EventDate) AS LastBounce,
+  MAX(b.SMTPBounceReason) AS LastReason
+FROM _Bounce b
+GROUP BY b.SubscriberKey, b.EmailAddress
+</code></pre>
+
+<h2>Query 5 — Unsubscribe suppression</h2>
+<p>Unsubscribes must apply across every brand in a shared instance, not just the unit that sent the message — a governance point we enforce on multi-brand estates like OculusIT's 200+ college portfolio.</p>
+<pre><code>SELECT
+  u.SubscriberKey,
+  u.EmailAddress,
+  u.UnsubDateUTC,
+  u.ListID
+FROM _Unsubscribe u
+</code></pre>
+
+<h2>Query 6 — Complaint watch per send</h2>
+<p>Complaints are reputation poison; this query surfaces any send trending toward the 0.1% working ceiling.</p>
+<pre><code>SELECT
+  s.SendID,
+  COUNT(DISTINCT s.SubscriberKey) AS Sends,
+  COUNT(DISTINCT c.SubscriberKey) AS Complaints,
+  CONVERT(decimal(9,4), COUNT(DISTINCT c.SubscriberKey)) * 100.0
+    / NULLIF(CONVERT(decimal(9,4), COUNT(DISTINCT s.SubscriberKey)), 0)
+    AS ComplaintRatePct
+FROM _Sent s
+LEFT JOIN _Complaint c
+  ON s.JobID = c.JobID AND s.SubscriberKey = c.SubscriberKey
+GROUP BY s.SendID
+</code></pre>
+
+<h2>Query 7 — Send log build</h2>
+<p>The send log is the single most valuable table in the instance: re-entry guards, frequency capping and attribution all read from it, and it survives beyond data-view retention.</p>
+<pre><code>SELECT
+  s.JobID,
+  s.SubscriberKey,
+  s.EventDate AS SentDate,
+  'Broadcast' AS SendType
+FROM _Sent s
+</code></pre>
+
+<h2>Query 8 — Journey drop-off readout</h2>
+<p>Compare sends per journey against the entry count to find where a journey leaks.</p>
+<pre><code>SELECT
+  l.SendType,
+  COUNT(DISTINCT l.SubscriberKey) AS Reached,
+  COUNT(DISTINCT CASE WHEN l.SentDate >= DATEADD(DAY, -7, GETDATE())
+                      THEN l.SubscriberKey END) AS ReachedLastWeek
+FROM Send_Log l
+WHERE l.SendType <> 'Broadcast'
+GROUP BY l.SendType
+</code></pre>
+
+<h2>Query 9 — Dormant reactivation cohort</h2>
+<p>Re-engagement needs a defined cohort, a defined offer and a defined exit — 365 days silent, then one measured attempt.</p>
+<pre><code>SELECT m.SubscriberKey, m.EmailAddress, m.Region
+FROM Master_Subscribers m
+LEFT JOIN Send_Log l
+  ON m.SubscriberKey = l.SubscriberKey
+WHERE m.Consent_Email = 1
+  AND (l.SentDate IS NULL
+       OR l.SentDate < DATEADD(DAY, -365, GETDATE()))
+</code></pre>
+
+<h2>Query 10 — Lifecycle stage refresh</h2>
+<p>Where the model keeps lifecycle in Marketing Cloud rather than only in the CRM, refresh it on a schedule from the freshest facts.</p>
+<pre><code>UPDATE m
+SET m.LifecycleStage = CASE
+  WHEN e.SubscriberKey IS NULL THEN 'Prospect'
+  WHEN e.EnrolmentStatus = 'Graduated' THEN 'Alumni'
+  ELSE 'Active Student'
+END
+FROM Master_Subscribers m
+LEFT JOIN Enrolments e
+  ON m.SubscriberKey = e.SubscriberKey
+</code></pre>
+
+<h2>Query 11 — Re-entry guard</h2>
+<p>The entry query that makes journey re-entry rules real, as covered in the <a href="sfmc-journey-builder-patterns.html">journey patterns</a> post.</p>
+<pre><code>SELECT s.SubscriberKey, s.EmailAddress, s.Programme
+FROM Master_Subscribers s
+LEFT JOIN Send_Log l
+  ON s.SubscriberKey = l.SubscriberKey
+ AND l.SendType = 'Journey: Nurture'
+WHERE s.LifecycleStage = 'Prospect'
+  AND (l.SentDate IS NULL
+       OR l.SentDate < DATEADD(DAY, -21, GETDATE()))
+</code></pre>
+
+<h2>Query 12 — Retention archive and purge</h2>
+<p>Retention is enforced by the data extension setting, but the defensible version archives first.</p>
+<pre><code>/* Step 1: archive to an archive DE with long retention */
+SELECT *
+INTO Retention_Archive
+FROM Staging_DE
+WHERE BuildDate < DATEADD(DAY, -30, GETDATE());
+/* Step 2: the staging DE's own retention setting
+   deletes rows older than its window automatically */
+</code></pre>
+
+<h2>Write modes, dates and query performance</h2>
+<p>Three operational details decide whether the library runs cleanly for months or starts duplicating at week three.</p>
+<p><strong>Write mode.</strong> Every SQL activity targets a data extension with one of three behaviours: <em>append</em> adds rows on every run, <em>overwrite</em> replaces the target's contents with the query result, and <em>add and update</em> matches on the primary key — inserting new rows and updating existing ones. Snapshot audiences (queries 1, 9, 11) want overwrite or add-and-update with a primary key; accumulators (queries 7, 8) want add-and-update so history survives. Append is the wrong choice almost everywhere, because append is how duplicates are manufactured.</p>
+<p><strong>The schema contract.</strong> The target must already exist with columns matching your SELECT in name, count and type. The platform does not widen a target or cast implicitly where types collide; the activity fails at runtime with a schema error. The convention that avoids the failure: one target template per data class, created once, versioned like code, and every query declared against the template.</p>
+<p><strong>Dates.</strong> Data view event dates and your own date comparisons must agree on a time basis, and the pragmatic convention is to compare dates as dates and store them as dates. A query that writes GETDATE() into a DATE column truncates as expected; one that compares a datetime column against a raw date string drifts at the boundaries. The nightly build runs before the send window, so a "last 24 hours" filter should use the build timestamp, not the wall clock.</p>
+<p><strong>Performance.</strong> The three levers are projection, join shape and predicate pushdown: select only the columns the target needs — every extra column widens storage and slows scans; join on keyed columns (SubscriberKey, email) and never on computed values; filter early in subqueries so the join processes the smallest possible rows. A query that joins two million-row extensions with a function on the join column will finish eventually, and that "eventually" will be your outage.</p>
+<pre><code>/* Send log with click join: the CTR readout per job,
+   kept beyond data view retention */
+SELECT
+  s.JobID,
+  s.SubscriberKey,
+  s.EventDate AS SentDate,
+  CASE WHEN c.SubscriberKey IS NOT NULL THEN 1 ELSE 0 END AS Clicked
+FROM _Sent s
+LEFT JOIN _Click c
+  ON s.JobID = c.JobID
+ AND s.SubscriberKey = c.SubscriberKey
+</code></pre>
+<p>The <code>Clicked</code> flag is what makes the re-entry guard, the Einstein decile readout and the campaign CTR all read from one table — and why the send log is the first query worth building, even before the audience.</p>
+
+<h2>Administering the library</h2>
+<p>Twelve queries are only useful if they stay maintained. The library is run like code, not like a folder of someone's ad-hoc SQL.</p>
+<table>
+<tr><th>Query</th><th>Purpose</th><th>Write mode</th><th>Refresh</th></tr>
+<tr><td>1 Base audience</td><td>Canonical consent-clean sendable audience</td><td>Overwrite</td><td>Nightly</td></tr>
+<tr><td>2 Engagement bands</td><td>Hot/Warm/Cooling/Dormant from clicks</td><td>Overwrite</td><td>Nightly</td></tr>
+<tr><td>3 Duplicate audit</td><td>Send gate — must return zero rows</td><td>Verification</td><td>Every build</td></tr>
+<tr><td>4 Bounce suppression</td><td>Hard-bounce freeze for suppression</td><td>Add/Update</td><td>Hourly</td></tr>
+<tr><td>5 Unsubscribe feed</td><td>Global opt-out suppression input</td><td>Add/Update</td><td>Hourly</td></tr>
+<tr><td>6 Complaint watch</td><td>Per-send complaint rate</td><td>Add/Update</td><td>Daily</td></tr>
+<tr><td>7 Send log</td><td>Historical send record</td><td>Add/Update</td><td>Hourly</td></tr>
+<tr><td>8 Journey drop-off</td><td>Journey leakage readout</td><td>Overwrite</td><td>Daily</td></tr>
+<tr><td>9 Dormant cohort</td><td>Reactivation audience</td><td>Overwrite</td><td>Weekly</td></tr>
+<tr><td>10 Lifecycle refresh</td><td>Lifecycle stage upkeep</td><td>Overwrite</td><td>Nightly</td></tr>
+<tr><td>11 Re-entry guard</td><td>Exclusion by last sent date</td><td>Overwrite</td><td>Per entry</td></tr>
+<tr><td>12 Retention archive</td><td>Archive then purge</td><td>Overwrite</td><td>Weekly</td></tr>
+</table>
+<p>The three maintenance disciplines that keep the library honest: a <strong>query register</strong> (one row per query: owner, source tables, target, write mode, refresh, last verified); <strong>staging before production</strong> (every edit runs against a staging copy of the target first, per the schema contract above); and <strong>additive changes only</strong> (schema changes are new columns, never in-place renames, because a rename is a silent failure for every consumer). Each query in the library carries a verification expectation in the register — a row count, an expected-empty result, or a monotonic readout — so a regression has a definition of "wrong" before anyone needs to argue about it.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>SELECT * into a typed target.</strong> Column order and types must match exactly; project explicitly and fail loudly, never silently.</li>
+<li><strong>No primary key on the target.</strong> Append behaviour duplicates every row on re-run — set the key at creation.</li>
+<li><strong>Open-based engagement.</strong> Clicks only, post-Mail Privacy Protection.</li>
+<li><strong>Building history on data views.</strong> Limited rolling window; stream into your own send log.</li>
+<li><strong>Cross-unit suppression assumptions.</strong> In Enterprise 2.0 each business unit has its own All Subscribers; suppression queries must span the units the audience enters.</li>
+</ul>
+
+<h2>How to verify a query before production</h2>
+<ul>
+<li><strong>Run in Query Studio first:</strong> inspect row counts and a sample of rows for nulls in the fields downstream journeys branch on.</li>
+<li><strong>Reconcile counts:</strong> the activity's written row count must equal the source count within known exclusions.</li>
+<li><strong>Idempotence check:</strong> run twice; row count and content must be identical for snapshot audiences.</li>
+<li><strong>Type check:</strong> dates come back as dates, decimals as decimals — a 1900-01-01 date means the conversion went wrong.</li>
+<li><strong>Contact check:</strong> after the first production run, confirm one of your own seed addresses appears exactly once in the sendable table.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Why is my SQL activity returning duplicates after every run?</h3>
+<p>The target data extension has no primary key or the update type is not set to overwrite or add-and-update. Give the target a primary key on SubscriberKey, and choose the write mode deliberately: overwrite for snapshot audiences, add-and-update for incremental tables.</p>
+<h3>How far back do SFMC data views like _Sent and _Open actually reach?</h3>
+<p>Only a limited rolling window, and it varies by view. Never build history on data views: stream the events you need into your own data extensions with the send-log queries above, and report from those tables where retention is under your control.</p>
+<p>The architecture behind that advice is simple: the data views are for operational reads — today's sends, this week's bounces, the current complaint check — while your own send-log and event tables are for history. Concretely, an hourly SQL activity appends _Sent and _Click rows into a log data extension, retention is set deliberately (90 days for send logs, 180 for engagement events, longer only if reporting needs it), and every readout — re-entry guards, Einstein deciles, campaign CTR — reads the log rather than the view. The payoff is that the numbers stop moving: a view-based report can silently lose a week of events at the retention boundary, while a log-based report with declared retention answers the same question identically every time, which is the difference between a report people trust and one they re-derive by hand.</p>
+<h3>Should engagement SQL use _Open or _Click?</h3>
+<p>Prefer _Click. Opens are inflated by Apple's Mail Privacy Protection prefetching, so open-based segments quietly misclassify dormant users as engaged. Click behaviour remains a real signal of intent.</p>
+<h3>How do I test a query without sending to a real audience?</h3>
+<p>Run it in Query Studio or a sandbox data extension first, check the row count against the source, and inspect a sample of rows for nulls in the fields the journey branches on. Only then point the query at the production target and a sendable extension.</p>
+<p>The sample inspection is the part people skip, and it is where the expensive failures hide. A row count can be perfect while the customer-facing column is null for the newest records because the upstream field changed last week — the send still runs, the copy just renders blank for that cohort. So the inspection is per-column, not per-row: for each field a journey splits on or a template merges, confirm the null count is zero and the value distribution matches expectations. That check takes minutes in Query Studio and is the cheapest insurance in the whole build.</p>
+<h3>What makes an SFMC SQL slow?</h3>
+<p>Selecting wider than needed, unindexed joins across large data extensions, and functions on join columns that defeat the join. Project only the columns you need, join on keyed columns, and filter inside subqueries before joining.</p>
+<p>The diagnostic order that finds the cause fastest: read the activity's runtime from the automation history, then re-run the same query in Query Studio with the filters stripped one at a time to isolate the expensive operation. If removing a date filter halfway fixes the runtime, the join is the problem; if the runtime barely moves, the projection is wide and the target table is large. The instinct to add more automation steps is usually wrong — the correct response to a slow query is a narrower query, not a longer schedule.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> lists the data and automation blocks we deliver; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> catalogue entry covers the data supply chain; the <a href="../services/crm.html">CRM integration service page</a> covers the connector work. In this series: <a href="sfmc-automation-studio-workflows.html">SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts</a> and <a href="sfmc-data-model-best-practices.html">SFMC Data Model Best Practices</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — SQL activity overview, Query Studio, data extension write modes</li>
+<li>help.salesforce.com — System data views reference: _Sent, _Bounce, _Complaint, _Unsubscribe, _Click, _Open</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

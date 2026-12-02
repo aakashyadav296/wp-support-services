@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Security Checklist for 2026: 34 Checks That Actually Matter | The People Meet</title>
+<meta name="description" content="The 2026 WordPress security checklist that matters: 34 concrete checks across core, files, server and network, with commands, thresholds and verification.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress security checklist, wordpress hardening 2026, wordpress security checks, wordpress file permissions, wordpress waf, wordpress backup strategy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-security-checklist-2026.html">
+<meta property="og:title" content="WordPress Security Checklist for 2026: 34 Checks That Actually Matter">
+<meta property="og:description" content="WordPress still runs 43% of the web and most compromises exploit the same handful of misconfigurations. These 34 checks close them, in order.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Security Checklist for 2026: 34 Checks That Actually Matter",
+ "description": "The 2026 WordPress security checklist that matters: 34 concrete checks across core, files, server and network, with commands, thresholds and verification.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-security-checklist-2026.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the single most important WordPress security check?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Controlling administrative access. Enforce unique passwords or passkeys for every account with the administrator role, add two-factor authentication, and limit login attempts. Most real-world compromises start with credential guessing or reuse, not exotic zero-days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often should I run through the WordPress security checklist?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Run the full 34-check list quarterly, and after any structural change: a new plugin, a theme change, a host migration, or a team member joining or leaving. The weekly slice is smaller: failed-login counts, update availability, scan results, and backup success logs."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need a security plugin if I harden the server myself?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not strictly. A server-level firewall, strict file permissions, 2FA, scan automation and offsite backups duplicate most plugin features. A plugin adds convenience, virtual patching and logging. If you do not control the server (shared hosting), a plugin plus a cloud firewall is the practical minimum."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I change the WordPress login URL for security?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It reduces log noise from automated scanners but is not a security control on its own. Attackers follow redirects and enumerate usernames through the REST API. Move the login URL only combined with rate limiting, 2FA or passkeys, and login endpoints covered at the firewall."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What should I check first after suspected compromise?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Take the site out of rotation, then verify core file integrity with wp core verify-checksums, grep wp-content for encoded payloads such as eval(base64_decode, list cron events, and review recently modified files with find -newer against a known-good timestamp file. Follow the full recovery guide."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Security Checklist for 2026: 34 Checks That Actually Matter</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+<p>A WordPress security checklist is a repeatable, ordered sequence of configuration checks applied to core, plugins, users, files, the server and the network layer — the goal being to remove every known entry point an automated or targeted attacker would use against your site. Below are 34 checks that matter in 2026, grouped by layer, each with the command, value or setting that implements it, in the order we run them during a hardening engagement. Skip nothing without a reason; most compromises we are called to clean succeeded through a check that was never run.</p>
+
+<h2>What a complete checklist covers</h2>
+<p>WordPress security fails in layers, and a checklist only works if it touches all of them. Code and updates determine what attackers can exploit; authentication determines how easy accounts are to take; the file system determines whether an exploit can plant a backdoor; the server and network determine whether an attack reaches your site at all; and backups determine whether a successful attack is an inconvenience or an ending. The 34 checks below map to those layers in that order, so you can run them top to bottom without hunting between menus and config files.</p>
+<p>This checklist is written for two audiences: site owners who can follow a runbook, and engineers who want commands. Each check names the exact setting or command, and a verification section at the end tells you how to prove the checks are in place rather than trusting a plugin's status screen. Where a check depends on another layer — for example, WAF rules that assume you have disabled xmlrpc.php — the dependency is called out.</p>
+<p>For context on why the order matters: in engagements such as the Salesforce Marketing Cloud governance work we run for OculusIT across 200+ colleges, the recurring pattern is that the loud incident and the quiet misconfiguration are rarely the same thing. A checklist forces attention onto the quiet ones — the dormant admin account, the plugin nobody owns, the backup nobody restored. That is what the 34 checks are for.</p>
+
+<h2>Layer 1: Attack surface and inventory (checks 1–6)</h2>
+
+<h3>1. Confirm the WordPress core version is current</h3>
+<p>Check with WP-CLI, not by eye:</p>
+<pre><code>wp core version
+wp core check-update</code></pre>
+<p>Target: the latest stable 6.x release. WordPress minor updates are automatically applied, but a custom <code>wp-content</code> structure or a hard-coded constant can disable that — see check 5.</p>
+
+<h3>2. Verify core file integrity against official checksums</h3>
+<p>This catches the modified-file or injected-payload class of malware that hides in plain sight:</p>
+<pre><code>wp core verify-checksums</code></pre>
+<p>A pass means every core file matches the wordpress.org distribution. Any failure is an immediate stop-and-investigate, not a warning to suppress.</p>
+
+<h3>3. Inventory plugins and themes, then cut</h3>
+<pre><code>wp plugin list --format=table
+wp plugin list --status=inactive --format=csv
+wp theme list --format=table</code></pre>
+<p>Every installed-but-inactive plugin is attack surface with no benefit. Delete, do not merely deactivate. Total plugin count on a business site should be under 20; over 30, audit for duplicates (two SEO plugins, two caching layers) and consolidate.</p>
+
+<h3>4. Check every plugin and theme for an upstream update</h3>
+<pre><code>wp plugin update --all --dry-run
+wp theme update --all --dry-run</code></pre>
+<p>Anything with a pending security release moves to the top of the update schedule. Our patch window standard is 24 to 72 hours for actively exploited vulnerabilities — see the <a href="wordpress-update-management.html">update management guide</a> for the full policy.</p>
+
+<h3>5. Confirm automatic core updates are active</h3>
+<pre><code>define( 'WP_AUTO_UPDATE_CORE', 'minor' );</code></pre>
+<p>Also confirm no constant or filter disables plugin and theme auto-updates wholesale. Selective auto-update per plugin is preferable to blanket enable or disable; check what the platform actually allows.</p>
+
+<h3>6. Verify checksums for themes and plugins</h3>
+<pre><code>wp plugin verify-checksums --all</code></pre>
+<p>Themes and plugins from wordpress.org can be compared against their published versions the same way core can. Custom code cannot, so for custom work this is where a manual diff or a code review is required.</p>
+
+<h2>Layer 2: Authentication and access (checks 7–13)</h2>
+
+<h3>7. No account is named admin, and each admin account is deliberate</h3>
+<pre><code>wp user list --role=administrator --fields=ID,user_login,user_email,user_registered</code></pre>
+<p>Target: exactly as many administrators as the team has admins, each with a recognisable email. Delete dormant accounts (no login in 90 days) after reassigning their content.</p>
+
+<h3>8. Passwords are unique, long, and unused elsewhere</h3>
+<p>Require 16+ characters via a password policy plugin or directory policy. Verify critical accounts against breach corpora using the Pwned Passwords k-anonymity API — a password that appears in any corpus is treated as compromised and must change. Any password used on another site is assumed broken, not probably broken.</p>
+
+<h3>9. Two-factor authentication is enforced on administrator and editor accounts</h3>
+<p>TOTP (RFC 6238, 30-second step, 6 digits) is the baseline; hardware keys or passkeys are stronger. Enforcement should be role-based with a grace period, not opt-in. Full detail in the <a href="wordpress-login-security-2fa.html">login security guide</a>.</p>
+
+<h3>10. Passkeys are offered as the phishing-resistant option</h3>
+<p>WebAuthn passkeys remove the password from the equation entirely. As of 2026 core is still password-first, so this means a plugin with passkey support — Wordfence Login Security (Premium) or Solid Security Pro. Enrol two passkeys per privileged account so one lost device is not a lockout.</p>
+
+<h3>11. Application passwords are disabled unless a specific integration needs them</h3>
+<p>Application passwords bypass 2FA by design and survive password changes. Audit at Users → Profile, remove unused ones, and add a filter to disable them site-wide when nothing needs them:</p>
+<pre><code>add_filter( 'wp_is_application_passwords_available', '__return_false' );</code></pre>
+
+<h3>12. User roles follow least privilege</h3>
+<p>Content editors get Editor, not Administrator. Shop managers get Shop Manager. Anyone asking for "admin so I can see everything" gets a read-only role or an audit plugin instead. A useful heuristic: if a user does not install plugins, they do not need Plugin/Theme/User administration.</p>
+
+<h3>13. Error messages do not leak usernames</h3>
+<p>A failed login should say "invalid username or password", never "unknown username" or "incorrect password" — distinguishing them hands an attacker a valid username list. Generic wording is the WordPress default; custom login forms and WooCommerce login widgets sometimes violate it. Test both paths.</p>
+
+<h2>Layer 3: File system hardening (checks 14–20)</h2>
+
+<h3>14. Ownership is deliberate</h3>
+<p>The tree is owned by your deploy user with the web server group:</p>
+<pre><code>chown -R deploy:www-data /var/www/site</code></pre>
+<p>If you cannot chown (shared hosting), substitute 755/644 for the 750/640 pattern below — see check 15.</p>
+
+<h3>15. Permissions are 750 directories / 640 files, with wp-config locked</h3>
+<pre><code>find /var/www/site -type d -exec chmod 750 {} +
+find /var/www/site -type f -exec chmod 640 {} +
+chmod 440 /var/www/site/wp-config.php</code></pre>
+<p>Shared-hosting fallback: 755 directories, 644 files, wp-config.php 600. Never 777 anywhere. Full parameterisation and the update trade-off in the <a href="wordpress-file-permissions-hardening.html">file permissions guide</a>.</p>
+
+<h3>16. wp-config.php is out of reach</h3>
+<p>Move wp-config.php one directory above the WordPress root where the host allows, and block HTTP access as a second line:</p>
+<pre><code><Files wp-config.php>
+ Order Allow,Deny
+ Deny from all
+</Files></code></pre>
+
+<h3>17. File editing from the dashboard is disabled</h3>
+<pre><code>define( 'DISALLOW_FILE_EDIT', true );</code></pre>
+<p>This closes the "admin account → Theme Editor → PHP backdoor" path. Plugin editing should be off the same way if no workflow needs it.</p>
+
+<h3>18. PHP cannot execute in uploads or in includes</h3>
+<p>On nginx:</p>
+<pre><code>location ^~ /wp-content/uploads/ {
+  location ~ \.(php|phtml|phar)$ { deny all; }
+}</code></pre>
+<p>On Apache, place in <code>wp-content/uploads/.htaccess</code>:</p>
+<pre><code>RemoveHandler .php .phtml .phar
+<FilesMatch "\.(php|phtml|phar)$">
+ Order allow,deny
+ Deny from all
+</FilesMatch></code></pre>
+<p>Verification is a physical test: upload a PHP file, confirm 403, delete it.</p>
+
+<h3>19. Directory listing is off and sensitive files are blocked</h3>
+<pre><code>Options -Indexes
+<FilesMatch "^\.(htaccess|htpasswd|env|git)">
+ Order allow,deny
+ Deny from all
+</FilesMatch>
+<Files "readme.html"> ... </Files></code></pre>
+<p>Version disclosure matters: deleting readme.html and blocking access to it removes the free version number an attacker would otherwise read from your HTTP response.</p>
+
+<h3>20. Security keys and salts are random and recent</h3>
+<p>Pull fresh values from <code>https://api.wordpress.org/secret-key/1.1/salt/</code> and set each key with <code>wp config set</code>. Rotating salts logs every existing session out — do it after every incident and after any staff change, not after every update.</p>
+
+<h2>Layer 4: Server and network layer (checks 21–26)</h2>
+
+<h3>21. A web application firewall is in place</h3>
+<p>Preferably at the edge (Cloudflare or Sucuri) so floods never reach your origin, with an endpoint firewall for virtual patching of plugin bugs. Rule set-up and origin lock-down: <a href="wordpress-waf-setup-guide.html">WordPress WAF setup guide</a> or the <a href="../services/catalog/web-application-firewall-setup.html">WAF setup service</a>.</p>
+
+<h3>22. Login endpoints are rate-limited at the edge</h3>
+<p>5 failed attempts per minute per IP, block for one hour, applied to POSTs to wp-login.php and xmlrpc.php before WordPress ever parses them. Plugin-level limits are the fallback, not the primary control.</p>
+
+<h3>23. XML-RPC is disabled unless a specific tool needs it</h3>
+<pre><code>add_filter( 'xmlrpc_enabled', '__return_false' );</code></pre>
+<p>plus <code>location = /xmlrpc.php { return 403; }</code> at the server. XML-RPC is a password-testing amplifier and is used by almost nothing modern — detail in the <a href="wordpress-brute-force-protection.html">brute force guide</a>.</p>
+
+<h3>24. REST API user enumeration is closed to anonymous traffic</h3>
+<p>By default <code>/wp-json/wp/v2/users</code> lists usernames. Remove it for logged-out visitors while leaving the API intact for the editor and integrations:</p>
+<pre><code>add_filter( 'rest_endpoints', function ( $endpoints ) {
+    if ( ! is_user_logged_in() ) {
+        unset( $endpoints['/wp/v2/users'] );
+        unset( $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+    }
+    return $endpoints;
+} );</code></pre>
+
+<h3>25. HTTPS is enforced with HSTS and a valid redirect chain</h3>
+<pre><code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code></pre>
+<p>Confirm with <code>curl -sIL http://example.com</code> that HTTP 301s to HTTPS, that the TLS certificate covers the apex and www, and that mixed content is gone. HSTS only after every subdomain you rely on is on HTTPS.</p>
+
+<h3>26. Security headers are set on WordPress responses</h3>
+<p>Minimum set, tuned so as not to break your content:</p>
+<pre><code>Content-Security-Policy: default-src 'self' 'unsafe-inline' https:;
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+Referrer-Policy: strict-origin-when-cross-origin
+Permissions-Policy: camera=(), microphone=(), geolocation=()</code></pre>
+<p>Tighten the CSP directive by directive; an over-tight CSP silently breaks your own theme scripts and third-party embeds.</p>
+
+<h2>Layer 5: Data protection (checks 27–29)</h2>
+
+<h3>27. Backups run on schedule with an offsite copy</h3>
+<p>Database 6–12 hourly on busy sites, daily on typical sites; full file backup daily or weekly; at least one encrypted offsite copy (S3, B2) separate from the host. Configuration and secrets are in scope: wp-config.php, salts, vhost, PHP-FPM pool settings. The <a href="wordpress-backup-strategy.html">backup strategy guide</a> covers retention windows.</p>
+
+<h3>28. A restore has been performed this quarter</h3>
+<p>Not "the plugin says OK". An actual restore drill into staging, timed, with the steps recorded. Record the result as your recovery time objective; if nobody has restored a backup, the backup is an assumption.</p>
+
+<h3>29. The database user has least privilege</h3>
+<pre><code>GRANT SELECT, INSERT, UPDATE, DELETE ON wordpress_db.* TO 'wp_user'@'localhost';
+REVOKE FILE, PROCESS, SUPER ON *.* FROM 'wp_user'@'localhost';</code></pre>
+<p>Add CREATE and ALTER only if plugins create tables. The FILE privilege turns an SQL injection into file writes on the server — revoke it even when setup instructions list it.</p>
+
+<h2>Layer 6: Detection (checks 30–32)</h2>
+
+<h3>30. A malware/integrity scan runs daily with alerts routed to a human</h3>
+<p>Scanner coverage with file comparison against originals, and alerting by email plus a chat channel so failures are not silent. Alert fatigue is real: only route page-level alerts (new admin user, core file change, scan blocked) and batch the rest.</p>
+
+<h3>31. An activity and audit log is retained</h3>
+<p>Logins, failed logins, content changes, plugin installs, settings changes, exported users — with at least 90 days retention. When an incident occurs, the log answers "what did they touch", which is the difference between a surgical cleanup and a rebuild.</p>
+
+<h3>32. Uptime and file-change monitoring are active</h3>
+<p>Uptime from an external checker (60-second interval), plus file-change detection with a watchlist on wp-content and wp-config.php. Our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting setup</a> covers the standard stack.</p>
+
+<h2>Layer 7: Response readiness (checks 33–34)</h2>
+
+<h3>33. A written incident runbook exists and is current</h3>
+<p>One page: how to put the site into maintenance, who can roll back, where backups live, how credentials are rotated, who updates customers. The <a href="wordpress-malware-removal-guide.html">malware removal guide</a> doubles as the technical core of that runbook.</p>
+
+<h3>34. Blocklist and reputation status are monitored, and you know the recovery path</h3>
+<p>Check Google Safe Browsing status and any host-level blocklists monthly. Know in advance how you would request a review, because that form is only useful before you need it — the day your search traffic dies is the wrong day to learn the queue.</p>
+
+<h2>How to run the checklist: a repeatable process</h2>
+<p>The checklist is not a one-time audit; it is a loop. Run the full 34 checks quarterly and after every structural change (new plugin, theme switch, host migration, team change), and run the weekly slice — checks 4, 22, 27, 30 and 31 — on a schedule. In practice:</p>
+<ol>
+<li><strong>Snapshot first.</strong> Before changing anything, take a restore point: <code>wp db export pre-hardening.sql</code> plus a file copy. You cannot roll back permissions changes you cannot see.</li>
+<li><strong>Work the layers in order.</strong> Inventory, then access, then files, then network, then data, then detection. Fixing the network before you know your plugin inventory wastes WAF tuning effort on endpoints you will delete.</li>
+<li><strong>Verify as you go, not at the end.</strong> Each check above has a verification command or test. The verification section below is the consolidated pass/fail run.</li>
+<li><strong>Record deviations with reasons.</strong> A check skipped for a reason (a legacy integration needs XML-RPC) is a decision; a check skipped silently is a future incident.</li>
+<li><strong>Re-run after remediation.</strong> If you were called in after a compromise, the checklist runs again post-cleanup with the entry point identified and closed — otherwise the next attack follows the same path.</li>
+</ol>
+
+<h2>Verification: proving the checks are in place</h2>
+<p>Run all of these in one pass; each is a physical test rather than a settings screenshot:</p>
+<pre><code># 2, 6: core, plugin and theme integrity
+wp core verify-checksums && wp plugin verify-checksums --all
+
+# 7, 12: administrative surface
+wp user list --role=administrator
+
+# 15: permission model
+find /var/www/site -type f -perm -o+w | wc -l        # world-writable files: expect 0
+ls -l /var/www/site/wp-config.php                    # expect 440 or 600
+
+# 18: PHP execution in uploads
+curl -s -o /dev/null -w "%{http_code}\n" -X POST https://example.com/wp-content/uploads/test.php   # expect 403
+
+# 21-24: network layer
+curl -sI https://example.com/xmlrpc.php | head -1   # expect 403 from firewall or server
+curl -s https://example.com/wp-json/wp/v2/users     # anonymous: expect 401/403, not a user list
+for i in $(seq 1 12); do curl -s -o /dev/null -w "%{http_code} " -X POST https://example.com/wp-login.php; sleep 2; done  # expect 429/challenge mid-burst
+
+# 25-26: transport and headers
+curl -sI https://example.com | grep -Ei 'strict-transport-security|x-content-type|x-frame'
+curl -sIL http://example.com | grep -i "^HTTP"      # expect 301 then 200 on https</code></pre>
+<p>Then confirm detection is live: the scan job ran in the last 24 hours, a test user login appears in the audit log, and uptime monitoring reports from at least two locations.</p>
+
+<h2>Common mistakes when running a security checklist</h2>
+<ul>
+<li><strong>Treating it as a one-off.</strong> A checklist run once decays as plugins, staff and threats change. The quarterly cadence is the control.</li>
+<li><strong>Reading plugin dashboards as verification.</strong> A green status screen says a feature exists, not that a request is blocked. The curl tests above are what count.</li>
+<li><strong>Breaking the site in the name of hardening.</strong> An over-tight CSP, a 403 on wp-json that breaks the editor, or wp-config at 400 while updates need write access are all self-inflicted outages. Change one thing, test, then move on.</li>
+<li><strong>Locking yourself out.</strong> Rotate salts or require 2FA without a second factor or recovery codes ready, and you have converted a security fix into an emergency. Always have the recovery path open before enforcing.</li>
+<li><strong>Hiding instead of hardening.</strong> Moving wp-login.php to /secure-login/ cuts log noise but not capability, since attackers follow the redirect. It is a comfort measure layered on top of the real controls, never a substitute.</li>
+<li><strong>No change log.</strong> Every hardening change with a timestamp lets you answer "what changed?" at 2am, and revert a rule that broke checkout at 9am.</li>
+</ul>
+
+<h2>When to hand the checklist to someone else</h2>
+<p>The checklist is deliberately executable by a competent site owner on a single WordPress site. Hand it to a team when the site is WooCommerce or handles payments (PCI obligations change the stakes), when there are more than a handful of sites to keep in line, when a compliance regime (SOC 2, ISO 27001, GDPR contractual clauses) requires documented controls and evidence, or when you have already been compromised once — the second attack is usually the same door. Our <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening and vulnerability patching service</a> runs this checklist as a quarterly engagement with evidence attached.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the single most important WordPress security check?</h3>
+<p>Controlling administrative access. Enforce unique passwords or passkeys for every account with the administrator role, add two-factor authentication, and limit login attempts. Most real-world compromises start with credential guessing or reuse, not exotic zero-days.</p>
+<h3>How often should I run through the WordPress security checklist?</h3>
+<p>Run the full 34-check list quarterly, and after any structural change: a new plugin, a theme change, a host migration, or a team member joining or leaving. The weekly slice is smaller: failed-login counts, update availability, scan results, and backup success logs.</p>
+<h3>Do I need a security plugin if I harden the server myself?</h3>
+<p>Not strictly. A server-level firewall, strict file permissions, 2FA, scan automation and offsite backups duplicate most plugin features. A plugin adds convenience, virtual patching and logging. If you do not control the server (shared hosting), a plugin plus a cloud firewall is the practical minimum.</p>
+<h3>Should I change the WordPress login URL for security?</h3>
+<p>It reduces log noise from automated scanners but is not a security control on its own. Attackers follow redirects and enumerate usernames through the REST API. Move the login URL only combined with rate limiting, 2FA or passkeys, and login endpoints covered at the firewall.</p>
+<h3>What should I check first after suspected compromise?</h3>
+<p>Take the site out of rotation, then verify core file integrity with <code>wp core verify-checksums</code>, grep wp-content for encoded payloads such as eval(base64_decode, list cron events, and review recently modified files with find -newer against a known-good timestamp file. Follow the full recovery guide.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

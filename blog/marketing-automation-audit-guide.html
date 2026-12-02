@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Automation Audit: 7-Day Framework | The People Meet</title>
+<meta name="description" content="A marketing automation audit framework: a structured seven-day diagnostic covering deliverability, lifecycle, data quality, attribution and compliance.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="marketing automation audit, marketing ops audit, automation diagnostic, CRM audit, deliverability audit, attribution review, MAD audit checklist">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/marketing-automation-audit-guide.html">
+<meta property="og:title" content="Marketing Automation Audit: A 7-Day Diagnostic Framework">
+<meta property="og:description" content="A structured seven-day marketing automation audit framework covering deliverability, lifecycle, data quality, attribution and compliance.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Marketing Automation Audit: A 7-Day Diagnostic Framework",
+ "description": "A structured seven-day marketing automation audit framework covering deliverability, lifecycle, data quality, attribution and compliance.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/marketing-automation-audit-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is a marketing automation audit?","acceptedAnswer":{"@type":"Answer","text":"A structured diagnostic of the marketing operations stack: asset inventory, deliverability configuration, lifecycle automation logic, data quality, attribution setup, and compliance records. The output is a scored findings list with owners and dates, not a generic list of best practices."}},
+  {"@type":"Question","name":"How long does a marketing automation audit take?","acceptedAnswer":{"@type":"Answer","text":"A focused audit runs one week: days 1-2 inventory and access, days 3-4 deliverability and lifecycle, day 5 data quality, day 6 attribution and reporting, day 7 compliance and the findings report. Larger estates split the same framework across platforms rather than compressing it."}},
+  {"@type":"Question","name":"What are the most common findings?","acceptedAnswer":{"@type":"Answer","text":"Recurring findings: SPF/DKIM/DMARC misconfigured or incomplete, automation rules firing on stale engagement windows, scoring models never recalibrated, lead routing untested after a CRM change, duplicate attribution paths double-counting revenue, and suppression lists that are out of sync between systems."}},
+  {"@type":"Question","name":"Who should run the audit?","acceptedAnswer":{"@type":"Answer","text":"Ideally someone who did not build it. The person who built the automation cannot see their own assumptions; an internal ops lead from another platform or an external auditor can. If internal, rotate the auditor across platforms each cycle."}},
+  {"@type":"Question","name":"What should the audit report contain?","acceptedAnswer":{"@type":"Answer","text":"A findings table with severity (critical, high, medium, low), evidence (screenshots or query results), owner, and remediation date, plus a one-page scorecard. An audit that ends in a discussion instead of a tracked action list changes nothing."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Marketing Automation Audit: A 7-Day Diagnostic Framework</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Marketing Automation</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+<p><strong>A marketing automation audit is a structured, time-boxed diagnostic of the marketing operations stack — every asset, every automation, every data flow — that ends in a scored findings list with owners and dates. It answers three questions: what is running that nobody remembers launching, is it configured correctly, and is it still safe to run. The seven-day framework below is the one we run before any optimisation work, because optimising an un-audited platform tends to amplify whatever was already broken.</strong></p>
+
+<h2>Why audits find more than optimisations do</h2>
+<p>A marketing automation platform accumulates. A webinar tool connected in 2023 still has an active automation. A form retired last year still feeds a list. A scoring rule written for a product that no longer exists still adds points. The platform does not complain, because from its point of view it is all running exactly as configured.</p>
+<p>Three failure modes dominate what an audit surfaces. <strong>Drift</strong>: configuration that was correct at launch and quietly stopped being correct. <strong>Accumulation</strong>: assets and integrations that were never removed. <strong>Division</strong>: systems that were supposed to agree on a record no longer do. All three are invisible to campaign reporting, which measures what was sent rather than whether the plumbing is sound — which is why the audit is sequenced before any performance work.</p>
+
+<h2>Day 1 — Platform inventory and access control</h2>
+<p>Start with the exhaustive list, not the strategy document. Catalogue:</p>
+<ul>
+<li><strong>Connected integrations:</strong> every CRM connection, every ad account, every app connector, with the connected account's age and last successful sync. A connection that has not synced in months is running on stale assumptions.</li>
+<li><strong>Users and roles:</strong> every active user, their role, their last login, and whether they still work there. Marketing ops accounts accumulate departed staff; a user with full CRM permissions who left 14 months ago is a compliance finding, not just a hygiene one.</li>
+<li><strong>API keys and credentials:</strong> which keys exist, when they were last rotated, and what scopes they hold. Keys older than 12 months without rotation go on the findings list.</li>
+<li><strong>Asset counts:</strong> forms, landing pages, email templates, workflows, lists, and lead-scoring rules — the numbers that reveal accumulation.</li>
+</ul>
+
+<h2>Day 2 — Automation and workflow review</h2>
+<p>List every active automation and answer four questions about each:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Is it still needed?</strong> Anything referencing a renamed product, a retired campaign, or a list that no longer receives new records is a removal candidate.</li>
+<li style="list-style:decimal;"><strong>When did it last do something?</strong> An automation with no executed entries in 90 days is either dead or wrong; both states need action.</li>
+<li style="list-style:decimal;"><strong>What are its entry and exit criteria doing?</strong> Re-read each trigger condition and suppression rule against the current lifecycle definitions. Engagement windows ("opened in last 30 days") written when the database was fresh now exclude almost everyone.</li>
+<li style="list-style:decimal;"><strong>What does it do on failure?</strong> Automation that sends email should have exception handling; automation that writes to CRM should have deduplication. Cross-check against the pattern in the <a href="crm-data-quality-automation.html">CRM data quality post</a>.</li>
+</ol>
+<p>Also flag every automation that sends to a list larger than it did six months ago without a corresponding opt-in campaign — unconsented list growth is how deliverability collapses.</p>
+
+<h2>Day 3 — Deliverability configuration</h2>
+<p>Deliverability is the layer most often assumed to be someone else's job, and it is where audits find the highest-severity findings:</p>
+<ul>
+<li><strong>SPF:</strong> one record per sending domain, with all sending service providers included, and a hard limit of 10 DNS lookups. Count the lookups, do not eyeball them.</li>
+<li><strong>DKIM:</strong> signing enabled on every sending domain and every service that sends on your behalf, with keys rotated per provider guidance.</li>
+<li><strong>DMARC:</strong> present, with a real policy (<code>p=quarantine</code> or <code>p=reject</code>), an rua address that someone actually reads, and an enforcement plan for the records still failing alignment.</li>
+<li><strong>Domain warmup:</strong> if any new sending domain or dedicated IP appeared in the last quarter, check whether volume ramped over weeks or jumped to full send on day one.</li>
+<li><strong>Bounce and complaint policies:</strong> suppression applied within 24 hours, complaint rate under 0.1%, and the feedback loop honouring its commitments.</li>
+</ul>
+
+<h2>Day 4 — Lifecycle and scoring logic</h2>
+<p>Trace one record of each lifecycle stage end to end: enter, qualify, convert, recycle. What should have happened, versus what actually did. Common findings:</p>
+<ul>
+<li>Scoring thresholds never recalibrated after the average lead-quality shifted, so sales engagement on high scores no longer correlates with closes.</li>
+<li>Lifecycle stage definitions drifted between marketing and sales, so "MQL" means different things in the two systems that share the record.</li>
+<li>Recycle rules suppressed too early (records never get a second lifecycle) or never (the database gets worked forever at cost).</li>
+<li>Routing rules point to users or assignment queues that no longer exist, and the fallback silently assigns to whoever the default is.</li>
+</ul>
+<p>Run one deliberate test: create a test record at each entry condition over two days and watch where it lands. Lifecycle logic verified on paper versus verified in motion produce different findings, and only the second one matters.</p>
+
+<h2>Day 5 — Data quality</h2>
+<p>Pull the numbers that cannot be argued with:</p>
+<ul>
+<li><strong>Completeness:</strong> percentage of non-null values on the fields that automation depends on. If lead scoring reads job title and 30% of records have blank titles, scoring is reading noise.</li>
+<li><strong>Duplicate rate:</strong> the count of records sharing a normalised email, plus the fuzzy-match pair count from the <a href="crm-data-quality-automation.html">dedupe process</a>.</li>
+<li><strong>List health:</strong> inactive ratio (no engagement in 12 months), and how many were suppressed in the last send because of it.</li>
+<li><strong>Consistency:</strong> lifecycle stage versus lifecycle stage in the CRM, where both systems write the same concept. Divergence over 5% means sync rules are fighting.</li>
+</ul>
+
+<h2>Day 6 — Attribution and reporting</h2>
+<p>Reporting is where accumulated configuration becomes concrete financial error. Check:</p>
+<ul>
+<li><strong>UTM discipline:</strong> whether every live campaign link carries parameters, and whether the values are structured. Free-text source values produce separate line items that never aggregate.</li>
+<li><strong>Conversion definitions:</strong> whether a "conversion" in the platform matches the definition used in board reporting, or whether both exist independently and disagree.</li>
+<li><strong>Double-counting:</strong> records touched by two automation paths that both claim the conversion. One record, one revenue credit — check whether the logic enforces it.</li>
+<li><strong>Campaign taxonomy:</strong> campaigns that exist solely as orphan email sends, connected to no campaign object in the CRM.</li>
+</ul>
+
+<h2>Day 7 — Compliance and the findings report</h2>
+<p>Finish with the questions that have legal weight, then write the report:</p>
+<ul>
+<li><strong>Consent records:</strong> does every active contact have a lawful basis recorded, with source and timestamp, that survived every list migration?</li>
+<li><strong>Suppression synchronisation:</strong> are unsubscribes and suppressions mirrored across systems within 24 hours? Test with one unsubscribe in each system.</li>
+<li><strong>Data retention:</strong> records beyond their stated retention window, and personal data in test or sandbox environments.</li>
+<li><strong>Cookie and tracking consent:</strong> the banner configuration against the scripts actually firing, especially any that load before consent is granted.</li>
+</ul>
+<p>The report itself: a findings table (severity, finding, evidence, owner, date) and a one-page scorecard by section. Findings without named owners and dates are conversation topics, and conversation topics are what the audit exists to end.</p>
+
+<h2>Scoring severity: what makes a finding critical</h2>
+<p>The findings list is only useful if severity is consistent. The rubric we use, so that "critical" means the same thing across platforms and auditors:</p>
+<ul>
+<li><strong>Critical:</strong> sending is at risk, compliance exposure exists, or data is actively being lost or duplicated. Examples: suppression out of sync between systems; consent records missing on live contacts; automation writing to a list with no opt-out link. Critical findings get a remediation date within 7 days and, where sending is affected, the affected flow is paused until fixed.</li>
+<li><strong>High:</strong> the platform works but a material number of records are wrong or a whole channel is degraded. Examples: DMARC at <code>p=none</code> with failing alignment; routing landing in a fallback queue 30% of the time; 12% duplicate rate.</li>
+<li><strong>Medium:</strong> inefficiency and hygiene — assets nobody owns, automation that never fires correctly, reports nobody can reproduce.</li>
+<li><strong>Low:</strong> documentation, naming, cosmetic consistency.</li>
+</ul>
+<p>The distribution across a first audit of an un-reviewed platform is usually predictable — a handful of critical, ten to twenty high, a long tail of medium. That distribution is the baseline the next audit measures against.</p>
+
+<h2>Turning findings into a 90-day plan</h2>
+<p>Findings do not fix themselves, and a report that lands on a busy marketing ops team in December changes nothing. The handover is three numbered lists: <strong>this week</strong> (paused flows, compliance exposure, anything sending-adjacent), <strong>this month</strong> (high findings, grouped by the same root cause so one fix clears several), and <strong>this quarter</strong> (medium and low, or the decommissioning backlog of retired assets and integrations). Each item carries an owner and a date; a finding without both is not scheduled, and unscheduled work is work that does not happen.</p>
+<p>Then the loop closes: the next audit re-scores the same checklist, and the comparison — not the raw scores — is the evidence that the platform is being run rather than merely maintained.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Auditing campaigns instead of configuration.</strong> "Last quarter's email performed fine" says nothing about whether the SPF record validates or the routing still works.</li>
+<li><strong>Counting assets instead of reviewing them.</strong> An inventory is day one, not the deliverable.</li>
+<li><strong>Skipping the test record.</strong> Paper review misses logic that only exists in behaviour.</li>
+<li><strong>No baseline.</strong> Without a scorecard, the next audit has nothing to measure against.</li>
+</ul>
+
+<h2>Verification step</h2>
+<p>The framework validates itself on the next cycle: rerun the same seven days in 90 days and score against the baseline. What to check on the first run before you trust it:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Test-record trace:</strong> five synthetic records, one per lifecycle entry point, each placed by a different intake path. All five must land in the expected stage with the expected owner within 15 minutes of entry.</li>
+<li style="list-style:decimal;"><strong>Cross-system agreement:</strong> for 25 random records, lifecycle stage, email validity, and consent status must agree between platform and CRM. Disagreements above 5% on any field mean the sync logic is a finding, not an exception.</li>
+<li style="list-style:decimal;"><strong>Suppression propagation test:</strong> unsubscribe once in each system. Suppression must appear in the other within 24 hours. Slower propagation is a compliance finding of high severity.</li>
+</ol>
+
+<h2>Where the stack fits</h2>
+<p>This framework is the diagnostic half of the work covered on the <a href="../services/marketing-automation.html">marketing automation service page</a>, with platform-specific depth in our <a href="../services/catalog/salesforce-pardot-account-engagement.html">Pardot / Account Engagement</a> and <a href="../services/catalog/hubspot-crm-marketing-hub.html">HubSpot</a> engagements, email deliverability work on the <a href="../services/catalog/email-marketing-integration.html">email marketing integration catalog page</a>, and remediation patterns in the <a href="crm-data-quality-automation.html">CRM data quality automation</a>, <a href="n8n-workflow-automation-patterns.html">n8n workflow patterns</a>, and <a href="marketing-ops-stack-integration.html">marketing ops stack integration</a> posts. If you want the deliverability layer specifically, the <a href="uptime-monitoring-best-practices.html">alerting and escalation post</a> covers the monitoring side of the same stack.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: What is a marketing automation audit?</h3>
+<p>A structured diagnostic of the marketing operations stack: asset inventory, deliverability configuration, lifecycle automation logic, data quality, attribution setup, and compliance records. The output is a scored findings list with owners and dates, not a generic list of best practices.</p>
+<h3>Q2: How long does a marketing automation audit take?</h3>
+<p>A focused audit runs one week: days 1-2 inventory and access, days 3-4 deliverability and lifecycle, day 5 data quality, day 6 attribution and reporting, day 7 compliance and the findings report. Larger estates split the same framework across platforms rather than compressing it.</p>
+<h3>Q3: What are the most common findings?</h3>
+<p>Recurring findings: SPF/DKIM/DMARC misconfigured or incomplete, automation rules firing on stale engagement windows, scoring models never recalibrated, lead routing untested after a CRM change, duplicate attribution paths double-counting revenue, and suppression lists that are out of sync between systems.</p>
+<h3>Q4: Who should run the audit?</h3>
+<p>Ideally someone who did not build it. The person who built the automation cannot see their own assumptions; an internal ops lead from another platform or an external auditor can. If internal, rotate the auditor across platforms each cycle.</p>
+<h3>Q5: What should the audit report contain?</h3>
+<p>A findings table with severity (critical, high, medium, low), evidence (screenshots or query results), owner, and remediation date, plus a one-page scorecard. An audit that ends in a discussion instead of a tracked action list changes nothing.</p>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

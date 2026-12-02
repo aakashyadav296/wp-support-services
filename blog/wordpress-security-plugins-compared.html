@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security | The People Meet</title>
+<meta name="description" content="WordPress security plugins compared: Wordfence vs Sucuri vs Solid Security on firewall type, virtual patching, 2FA, passkeys and 2026 pricing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress security plugins, wordfence vs sucuri, wordfence review, sucuri review, solid security plugin, best wordpress firewall">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-security-plugins-compared.html">
+<meta property="og:title" content="WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security">
+<meta property="og:description" content="Wordfence, Sucuri and Solid Security solve overlapping problems in different places. Pick by firewall location, scan depth, virtual patching and whether you need human cleanup.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security",
+ "description": "WordPress security plugins compared: Wordfence vs Sucuri vs Solid Security on firewall type, virtual patching, 2FA, passkeys and 2026 pricing.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-security-plugins-compared.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which WordPress security plugin is best overall?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For most self-managed sites Wordfence is the strongest single choice: a free tier with real scanning and login security, a cheap Premium tier with real-time threat feeds, and a central console for agencies. If your site is under sustained attack or you want cleanup included, Sucuri's cloud platform is worth the higher price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Should I use Wordfence and Sucuri together?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "You can run Sucuri's cloud firewall in front of a site with Wordfence doing endpoint scanning and login security, and many agencies do exactly that for WooCommerce. Do not run two PHP-based firewalls and two scanners together; they double page time and can conflict on rate limiting and file locking."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Wordfence Premium worth it in 2026?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Premium buys real-time IP and file signature updates instead of the delayed free feed, country blocking, and a much longer scan and log history. At $199 per site per year it is worth it for revenue or lead-generation sites and fleets managed from Wordfence Central; for a quiet brochure site the free tier plus Cloudflare covers the essentials."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often do these plugins scan, and does it matter?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Wordfence scans on a schedule you choose, typically daily, with deeper scans on Premium. Sucuri's platform tiers scan every 12, 6, or 30 minutes depending on plan. Solid Security Pro scans hourly for known vulnerabilities. Faster scans shorten detection time; daily is fine when a firewall is already blocking attempts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I rely on a security plugin alone?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No plugin compensates for an unpatched plugin, a leaked password, or a server with no backups. A plugin is one layer: patch aggressively, enforce strong authentication, keep tested offsite backups, and watch the logs. The plugin catches what the other layers miss."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+<p>WordPress security plugins are compared below on the dimensions that change outcomes — where the firewall runs, how the scanner detects, whether virtual patching exists, how 2FA and passkeys are enforced, what logs survive, and what the licence costs — because feature lists overlap almost completely while behaviour under attack differs sharply. Wordfence, Sucuri and Solid Security account for the majority of production installs, and each is genuinely better than the others in at least one situation.</p>
+
+<h2>What you are choosing between, in principle</h2>
+<p>The three products solve overlapping problems in different places, and the architectural difference drives most of the decision.</p>
+<p><strong>Wordfence</strong> is an endpoint stack: firewall, scanner, login security and central management, all running as a WordPress plugin on your own server. It sees the complete, assembled WordPress request, so it can virtual-patch a plugin vulnerability the day it is disclosed and enforce login policy inside the application. Its costs: attacks still reach and load your server, and the plugin is itself attackable code with admin privileges.</p>
+<p><strong>Sucuri</strong> is a cloud platform: a proxy WAF and CDN in front, with its plugin doing remote scanning, auditing and monitoring behind. Attacks are filtered at the edge before consuming your CPU, and the paid platform includes unlimited human malware cleanups. Its costs: DNS must move to Sucuri, WordPress-specific virtual patching is thinner than an endpoint firewall's, and the price is materially higher.</p>
+<p><strong>Solid Security</strong> (long known as iThemes Security, now in transition into Liquid Web's Kadence bundles) is the free-first plugin: strong login hardening and a vulnerability scanner with a generous free tier, with Pro adding real-time patching and passkeys. Its costs: the commercial packaging has been in flux, and the paid features lean on third-party patching intelligence.</p>
+<p>Security decisions come down to where your risk sits. Under active or sustained attack, the cloud platform wins by absorbing volume. Needing to patch a plugin bug before the vendor ships, the endpoint firewall wins. Wanting strong login controls and clean reporting on a budget without becoming a security engineer, Solid Security wins. The detail below is what turns those sentences into configuration choices.</p>
+
+<h2>Wordfence: the default endpoint stack</h2>
+<h3>Architecture and detection</h3>
+<p>The firewall runs as a PHP filter before WordPress finishes bootstrapping, inspecting the raw request against rule sets and IP reputation. Two modes matter: <strong>basic mode</strong> applies the published ruleset to every request and is the safer default; <strong>learning mode</strong> observes for a week and generates a baseline before enforcing, and is exactly where new installs sit "temporarily" for a year.</p>
+<h3>What the free tier includes (and it is a lot)</h3>
+<ul>
+<li>Endpoint firewall with the published ruleset, IP blocklist on a delay, and country blocking absent.</li>
+<li>Malware scanner with file comparison against originals for WP.org plugins, themes and core; scheduled scans; scan alerting.</li>
+<li>Login security: 2FA for all users, XML-RPC controls, rate limiting, reCAPTCHA integration.</li>
+<li>Live traffic view (request-level), audit logging with retention that varies by tier.</li>
+</ul>
+<h3>What Premium adds</h3>
+<p>Real-time IP and signature feeds (the free feeds are delayed, which matters during an active campaign), country blocking, regex rules, longer log retention, and scheduled scans at higher frequency. Wordfence Central — a free multi-site console — manages configuration templates and alerts across a fleet.</p>
+<h3>Pricing</h3>
+<p>As of 3 December 2026, Wordfence Premium is <strong>$199 per site per year</strong>, Care <strong>$890</strong> (adds a human on the security incident path), Response <strong>$1,900</strong> (adds the incident response SLA). Volume discounts start at 2 sites (10%) and deepen to 25% at 15+. This was the third December rise in four years, so treat licensing as a recurring budget line and renew deliberately — legacy pricing islands do eventually close.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li><strong>Strongest:</strong> virtual patching of plugin CVEs, detection quality from install volume, free 2FA with Central management, mature login enforcement.</li>
+<li><strong>Limits:</strong> attacks still consume origin resources; the dashboard is deep and easy to misconfigure (learning mode left on, email flood); the delay on free IP feeds.</li>
+</ul>
+
+<h2>Sucuri: the cloud platform</h2>
+<h3>Architecture and detection</h3>
+<p>Traffic is proxied through Sucuri's edge WAF where rules run against the request before it ever reaches your server: the site's CPU, PHP and bandwidth are shielded, not just filtered. The free plugin provides remote malware scanning, file-integrity change detection and audit visibility on the origin, but its WAF component is the website firewall proxy — the same reason its firewall does not need to be on the origin.</p>
+<h3>What the platform adds</h3>
+<ul>
+<li><strong>Remote scanning on a plan-dependent cadence:</strong> Business scans every 30 minutes, Pro every 6 hours, Basic every 12 — external to your site, so an attacker who bricks WordPress cannot blind it.</li>
+<li><strong>Unlimited manual malware cleanups on the platform tiers</strong> — worth more than the licence during one incident, and the feature that most often justifies the price.</li>
+<li><strong>Blocklist monitoring</strong> (Google Safe Browsing and major AV vendor lists) with the review-submission support that follows.</li>
+<li><strong>CDN and DDoS mitigation</strong> as part of the proxy, caching configured to exclude wp-admin, wp-login and dynamic routes.</li>
+</ul>
+<h3>Pricing</h3>
+<p>Platform: <strong>Basic $229/year, Pro $339/year, Business $549/year</strong> for one site, with agency and multi-site tiers quoted. Firewall-only: <strong>Basic $9.99/month, Pro $19.98/month</strong> — the budget entry point when scanning is handled elsewhere.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li><strong>Strongest:</strong> attack absorption at the edge, included human cleanup, external scanning cadence, protection against volumetric and zero-day waves before any vendor ships a patch.</li>
+<li><strong>Limits:</strong> WordPress-specific virtual patching is weaker than Wordfence's (fewer rules tuned to known plugin exploits), WordPress-feature login enforcement is thinner, and moving DNS to Sucuri is a migration you own — misconfigured SSL mode or cache exclusions surface as "the site broke after the firewall".</li>
+</ul>
+
+<h2>Solid Security (iThemes): the free-first plugin</h2>
+<h3>Architecture and detection</h3>
+<p>A long-standing plugin that leans hard into login and file hardening: local and network brute force protection, free 2FA, file-change detection, a vulnerability scanner, security key management, and WordPress-level hardening toggles (disable REST, disable XML-RPC, force SSL, database-prefix guidance) in one place. Pro adds a real-time firewall and virtual patching of a subset of vulnerabilities through Patchstack intelligence, plus passkeys.</p>
+<h3>Current status — read this before buying</h3>
+<p>Solid Security's ownership moved to Liquid Web, and the product's commercial packaging has been migrating into Liquid Web's <strong>Kadence</strong> bundles rather than sitting as a cleanly-priced standalone plugin. The free plugin on WordPress.org remains maintained and installs in minutes; the Pro pricing has historically sat near <strong>$99/year for one site</strong>, but the current bundle configuration is what you must check at the Liquid Web checkout — this is one of the three products where the licensing page now reads differently from older tutorials and reviews.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li><strong>Strongest:</strong> the friendliest hardening wizard for non-specialists (it drives the file-permission and wp-config changes and reports what it changed), free 2FA, clean WordPress-specific hardening in one panel.</li>
+<li><strong>Limits:</strong> Pro's virtual patching is narrower than Wordfence's, packaging in transition, and the firewall tier adds little you cannot get from Cloudflare's free plan if you are willing to write rules.</li>
+</ul>
+
+<h2>Comparison at a glance</h2>
+<table>
+<tr><th>Dimension</th><th>Wordfence</th><th>Sucuri</th><th>Solid Security</th></tr>
+<tr><td>Firewall runs</td><td>Endpoint (PHP, on your server)</td><td>Cloud proxy (edge)</td><td>Endpoint, Pro only</td></tr>
+<tr><td>Attack volume absorbed</td><td>No — reaches origin</td><td>Yes — filtered at edge</td><td>No — reaches origin</td></tr>
+<tr><td>Malware scanning</td><td>Strong; file comparison + signatures</td><td>Remote + server-side</td><td>File change + vuln DB</td></tr>
+<tr><td>Virtual patching</td><td>Yes, deep and fast</td><td>Partial, edge rules</td><td>Yes, Pro, narrower (Patchstack)</td></tr>
+<tr><td>2FA</td><td>Free, by role, Central-managed</td><td>Plugin</td><td>Free</td></tr>
+<tr><td>Passkeys</td><td>Premium</td><td>—</td><td>Pro</td></tr>
+<tr><td>Human cleanup included</td><td>Care / Response tiers</td><td>Platform: unlimited</td><td>—</td></tr>
+<tr><td>Multi-site management</td><td>Wordfence Central (free)</td><td>Agency tiers</td><td>Per-site</td></tr>
+<tr><td>Entry cost</td><td>Free</td><td>Free plugin / $9.99-mo WAF</td><td>Free</td></tr>
+<tr><td>Full tier</td><td>$199/yr (Premium)</td><td>$229/yr (Basic Platform)</td><td>~$99/yr historically; now via Kadence</td></tr>
+</table>
+
+<h2>Choosing by situation, not by feature list</h2>
+<ul>
+<li><strong>Quiet brochure/blog site, budget-conscious.</strong> Wordfence free + Cloudflare free (managed rules + login rate-limit rule). Cost: zero. Coverage: the vast majority of automated attack traffic and known-bad patterns.</li>
+<li><strong>WooCommerce, membership or lead-generation site.</strong> Wordfence Premium ($199/yr) for detection and login policy, with Cloudflare or Sucuri edge in front to absorb checkout-adjacent floods. If the store takes payments, the plugin plus a proven restore path beats a fancy firewall.</li>
+<li><strong>Site under active or repeated attack, brand-sensitive.</strong> Sucuri Business ($549/yr): edge absorption, 30-minute scanning, unlimited cleanup if it is needed. This is the configuration for a business owner who wants the problem to be somebody else's.</li>
+<li><strong>Agency or multi-site fleet.</strong> Wordfence Central — free, unlimited sites, configuration templates, central alerting — plus Premium licences on the revenue sites. Sucuri's agency tier if you need the cleanup SLA at scale.</li>
+<li><strong>Hands-off owner who wants one plugin to harden the site.</strong> Solid Security free (upgrade path via Kadence): it walks the file-permission and wp-config hardening rather than reporting it.</li>
+</ul>
+
+<h2>Configuration mistakes that void the whole purchase</h2>
+<ul>
+<li><strong>Two PHP firewalls, one site.</strong> Wordfence and Solid Security both running their firewall and both rate-limiting: doubled page time, double logging, and conflict over .htaccess and file locking. Run one endpoint firewall; the other one can do scanning or login policy only.</li>
+<li><strong>Learning mode left on.</strong> Wordfence learns for a week, then enforces. Leaving it learning means no firewall while the status screen still shows the feature as "active".</li>
+<li><strong>Email alert floods.</strong> Every failed login, every scan result, every login from a new country: within a month the alerts are muted, and the one that matters is muted too. Severity-tier the alerts and reserve email for actionable events.</li>
+<li><strong>Treating the scanner as a monitor of everything.</strong> Scanners compare against originals for WP.org code; custom themes and bespoke plugins get a checksum mismatch at best and nothing at worst. Custom code needs the integrity baseline from the <a href="wordpress-update-management.html">update guide</a> and, ideally, version control.</li>
+<li><strong>Paying for a firewall and forgetting the rest.</strong> No plugin compensates for an unpatched plugin (see the <a href="wordpress-update-management.html">update guide</a>), a leaked password (see the <a href="wordpress-login-security-2fa.html">login guide</a>), or an untested backup (see the <a href="wordpress-backup-strategy.html">backup guide</a>).</li>
+</ul>
+
+<h2>Verification after installation</h2>
+<pre><code># 1. The firewall actually blocks: request a known-bad pattern (Wordfence blocks
+#    fake-googlebot UA strings and obvious injection probes)
+curl -s -o /dev/null -w "%{http_code}\n" "https://example.com/?author=1"
+curl -s -A "(Windows NT 10.0; Win64; x64) Googlebot/2.1; +http://www.google.com/bot.html" \
+  -o /dev/null -w "%{http_code}\n" "https://example.com/"
+# expect a 403/challenge from the plugin or edge
+
+# 2. A scan ran and produced a report — check the scan history, not the button
+#    (Wordfence: Tools → Wordfence → Scan history; Sucuri: remote scan email)
+
+# 3. Login enforcement engaged: 12 wrong-password POSTs, then confirm lockout
+for i in $(seq 1 12); do curl -s -o /dev/null -w "%{http_code} " \
+  -d "log=nobody&pwd=x$i" https://example.com/wp-login.php; sleep 2; done
+
+# 4. 2FA blocks a stolen password (must not reach a dashboard session)
+curl -s -c cj -d "log=validuser&pwd=correct-stolen" https://example.com/wp-login.php
+curl -s -b cj -o /dev/null -w "%{http_code}\n" https://example.com/wp-admin/
+
+# 5. Performance price: TTFB before and after — the plugin firewall adds PHP work
+curl -s -o /dev/null -w "TTFB %{time_starttransfer}s\n" https://example.com/
+# more than ~0.2s of added TTFB on a cached page: tune rules or move to the edge</code></pre>
+<p>Step 5 is the honest acceptance test: a plugin security stack costs measurable server time. If TTFB doubles, the answer is usually the edge (Cloudflare) with the endpoint kept lean for scanning and login policy — the layered split described in the <a href="wordpress-waf-setup-guide.html">WAF setup guide</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<p><em>See the FAQ section below this article for the short answers; the following paragraphs carry the reasoning behind them.</em></p>
+<p>The honest summary of 2026 pricing: Wordfence Premium moved to $199 on 3 December 2026 with volume discounts, Sucuri Basic sits at $229 with an unlimited-cleanup floor, and Solid Security's paid path now runs through Kadence bundles. The numbers will move again — plug your site's features against the situation table above, sanity-check the licence at the vendor checkout, and prefer renewing with the price change in view rather than by auto-charge. Where we run this as a service, the plugin choice is documented with the reasoning, not just the receipt: our <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening and vulnerability patching service</a> and the <a href="../services/catalog/web-application-firewall-setup.html">WAF setup service</a> both install and verify against the tests above, in the same cadence as the <a href="wordpress-security-checklist-2026.html">34-check security checklist</a> and the emergency path in the <a href="wordpress-malware-removal-guide.html">malware removal guide</a>.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Which WordPress security plugin is best overall?</h3>
+<p>For most self-managed sites Wordfence is the strongest single choice: a free tier with real scanning and login security, a cheap Premium tier with real-time threat feeds, and a central console for agencies. If your site is under sustained attack or you want cleanup included, Sucuri's cloud platform is worth the higher price.</p>
+<h3>Should I use Wordfence and Sucuri together?</h3>
+<p>You can run Sucuri's cloud firewall in front of a site with Wordfence doing endpoint scanning and login security, and many agencies do exactly that for WooCommerce. Do not run two PHP-based firewalls and two scanners together; they double page time and can conflict on rate limiting and file locking.</p>
+<h3>Is Wordfence Premium worth it in 2026?</h3>
+<p>Premium buys real-time IP and file signature updates instead of the delayed free feed, country blocking, and a much longer scan and log history. At $199 per site per year it is worth it for revenue or lead-generation sites and fleets managed from Wordfence Central; for a quiet brochure site the free tier plus Cloudflare covers the essentials.</p>
+<h3>How often do these plugins scan, and does it matter?</h3>
+<p>Wordfence scans on a schedule you choose, typically daily, with deeper scans on Premium. Sucuri's platform tiers scan every 12, 6, or 30 minutes depending on plan. Solid Security Pro scans hourly for known vulnerabilities. Faster scans shorten detection time; daily is fine when a firewall is already blocking attempts.</p>
+<h3>Can I rely on a security plugin alone?</h3>
+<p>No plugin compensates for an unpatched plugin, a leaked password, or a server with no backups. A plugin is one layer: patch aggressively, enforce strong authentication, keep tested offsite backups, and watch the logs. The plugin catches what the other layers miss.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

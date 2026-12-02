@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling</title>
+<meta name="description" content="Battle-tested AMPScript patterns: single-value lookups, null-safe conditionals, RaiseError guard rails, and the pre-send checks that stop blank personalisation.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="ampscript, sfmc ampscript, ampscript lookup, sfmc personalization script, ampscript raiseerror">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-ampscript-guide.html">
+<meta property="og:title" content="AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling">
+<meta property="og:description" content="The AMPScript patterns that hold in production: bounded lookups, null-safe conditionals, RaiseError handling and the verification pass before every send.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling",
+ "description": "The AMPScript patterns that hold in production: bounded lookups, null-safe conditionals, RaiseError handling and the verification pass before every send.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-ampscript-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"When should I use LookupRows instead of Lookup in AMPScript?","acceptedAnswer":{"@type":"Answer","text":"Use Lookup when you need one value from one row on an indexed key — it returns a single value and renders quickly. Use LookupRows when the contact can legitimately have several matching rows, such as enrolments or orders, and bound the rowset with criteria, a row count and a loop that stops early."}},
+  {"@type":"Question","name":"What does RaiseError actually do to a send?","acceptedAnswer":{"@type":"Answer","text":"RaiseError('message') interrupts processing and can skip the subscriber for that send, which is why it belongs in validation paths, not mainstream rendering. The overload with a continuation flag records the error and keeps rendering. Never put contact PII in the error string; log a key reference instead."}},
+  {"@type":"Question","name":"How do I stop blank merge fields in production emails?","acceptedAnswer":{"@type":"Answer","text":"Guard every personalisation with Empty() or a default. The pattern is: read the value with AttributeValue or a Lookup, wrap it in a defaulting function such as FallbackValue or an IF check, and always test a subscriber who has no matching data row — that test is what catches the blank."}},
+  {"@type":"Question","name":"Is AMPScript slow, or is it badly structured AMPScript?","acceptedAnswer":{"@type":"Answer","text":"Most render-time blowups are unindexed LookupRows inside loops, or full-rowset scans where a single-column Lookup would do. Keep lookups on primary-key or indexed columns, bound rowsets, and pre-join values into the sendable data extension with SQL so rendering reads local fields."}},
+  {"@type":"Question","name":"Does AMPScript behave the same in emails, CloudPages and SMS?","acceptedAnswer":{"@type":"Answer","text":"The language is shared but the contexts differ: SMS has stricter length and encoding constraints, CloudPages render as request-response pages where uncaught errors blank the whole page, and landing pages expose request parameters that must be validated. Test in the target context, not just in preview."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Marketing Automation</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>AMPScript only scales when you treat every block as a bounded transaction: one lookup on an indexed key, one guard on the null path, and an explicit failure route — because at send time there is no interactive debugger, only a subscriber looking at a half-rendered email.</strong> The patterns below are the ones that survive production at six-figure send volumes: single-column Lookup for scalar values, LookupRows bounded and loop-safe, null-guarded conditionals that degrade to a default instead of a blank, and RaiseError used deliberately as a circuit-breaker rather than a comment. These are the same guards we enforce in the SFMC build standards used across the estate work for OculusIT (200+ colleges) and the campaign operations we run for GUS Education institutions including Arden University, the University of Law and University Canada West.</p>
+
+<h2>What AMPScript is, and when it runs</h2>
+<p>AMPScript is Marketing Cloud's inline scripting language, executed server-side when an email, SMS, push message or CloudPage renders for a specific contact. Three execution contexts matter:</p>
+<ul>
+<li><strong>Send time (user-initiated sends)</strong> — the script renders once per subscriber as the job processes, so a slow lookup multiplies across the entire queue.</li>
+<li><strong>Triggered context (journeys, API events)</strong> — render happens per event, with tighter latency expectations; transactional messages need lookups to be free or pre-computed.</li>
+<li><strong>CloudPages render time</strong> — a generated HTML page where an uncaught script error can blank the entire response, not just one merge field.</li>
+</ul>
+<p>The language itself is small: SET, IF/ELSEIF/ELSE, FOR loops over rowsets, functions for lookups (Lookup, LookupRows), string handling (Concat, Substring, Length, ProperCase, Replace), dates (Now, DateAdd, DateDiff, DatePart) and control flow (RaiseError). Most production damage comes not from exotic syntax but from unbounded lookups, unguarded nulls and error paths nobody tested.</p>
+
+<h2>Why script discipline is a send-confidence problem</h2>
+<p>An AMPScript failure in a large send rarely manifests as a hard stop. It manifests as a cohort of subscribers with blank names, a broken countdown, a link that resolved to an empty path, or a send that skipped a validation subset silently. Three root causes cover most of it: a lookup that returns no row for a legitimate subgroup of the audience, a lookup column that is not indexed so render time explodes on the send queue, and an error-handling path that swallows exceptions without logging them. Each is cheap to prevent and expensive to diagnose after the fact, because the only forensic artifact is what the subscriber received.</p>
+
+<h2>How to do it: the core patterns</h2>
+
+<h3>1. Bounded lookups: Lookup for scalars, LookupRows for rowsets</h3>
+<p><code>Lookup()</code> returns one value from one column where a keyed column equals a value. Use it for the scalar case — a programme name, a campus code, a deadline date — and always on a column with a primary key or index. <code>LookupRows()</code> returns a rowset; combine it with criteria to pre-filter, then loop with a bounded count. Never nest a rowset lookup inside a per-row loop over a second rowset; pre-join that data with SQL into the sendable data extension instead, as covered in the <a href="sfmc-data-model-best-practices.html">data model</a> post.</p>
+<pre><code>%%[
+/* Scalar lookup: indexed key, and a default when no row matches */
+SET @CampusCode = AttributeValue("Campus")
+SET @Campus = Lookup("Campus_Reference", "CampusName", "CampusCode", @CampusCode)
+SET @Campus = IIF(Empty(@Campus), "your campus", @Campus)
+
+/* Rowset lookup, bounded by criteria and count */
+SET @Rows = LookupRows("Enrolments", "SubscriberKey", _subscriberkey, "Status", "Active")
+SET @RowCount = RowCount(@Rows)
+]%%
+</code></pre>
+<p>The defaulting step on line after the lookup is the single highest-value line in this whole article: it converts the most common production failure — no matching row — into a graceful degradation. Note the quoted column ordering discipline: <code>Lookup(DE, returnColumn, matchColumn, matchValue)</code>, and put the match column first when you write LookupRows criteria so the criteria read in the same order every time.</p>
+
+<h3>2. Null-safe conditionals</h3>
+<p>Conditional rendering must test the null path, not just the happy path. AttributeValue returns an empty value when the attribute does not exist rather than failing, which makes it the safe read; personalisation strings inserted directly have no such protection. The canonical pattern:</p>
+<pre><code>%%[
+SET @First  = AttributeValue("FirstName")
+SET @Region = AttributeValue("Region")
+SET @Greeting = CONCAT("Hello ", IIF(Empty(@First), "there", ProperCase(@First)))
+
+IF EMPTY(@Region) THEN
+  SET @RegionName = "your region"
+ELSEIF @Region == "UK" THEN
+  SET @RegionName = "the United Kingdom"
+ELSE
+  SET @RegionName = @Region
+ENDIF
+]%%
+</code></pre>
+<p>Two hygiene rules: case sensitivity is real — <code>@Region</code> is a variable and <code>Region</code> is an attribute — and every branch ends in a valid SET, so no path renders a variable that was never defined.</p>
+
+<h3>3. Date logic without arithmetic spirals</h3>
+<p>Countdowns and deadline logic are where AMPScript goes wrong by doing date maths inline in multiple places. Compute the value once, store it, and render it:</p>
+<pre><code>%%[
+SET @Today  = Now()
+SET @Deadline = Lookup("Programme_Dates", "Deadline", "ProgrammeCode", @ProgrammeCode)
+IF NOT EMPTY(@Deadline) THEN
+  SET @DaysLeft = DateDiff(@Today, @Deadline, "D")
+  IF @DaysLeft >= 0 THEN
+    SET @DeadlineText = CONCAT(@DaysLeft, " day", IIF(@DaysLeft = 1, "", "s"), " left")
+  ELSE
+    SET @DeadlineText = "closed"
+  ENDIF
+ENDIF
+]%%
+</code></pre>
+<p>Bound the message: a deadline more than 365 days out or a negative value should render the fallback, not a nonsense number. If the deadline is campaign-critical, pre-compute it in the entry SQL instead — render time should not do date maths.</p>
+
+<h3>4. RaiseError as a circuit-breaker</h3>
+<p>RaiseError has two jobs. In validation paths it interrupts processing — the throwaway overload stops the render for that subscriber, which is what you want when required data is missing from a transactional message whose alternative is a broken one. In observational paths the continuation overload records the error and keeps rendering so a cosmetic issue does not cost you the send. Keep PII out of the message; log a key.</p>
+<pre><code>%%[
+IF EMPTY(@OrderRef) THEN
+  /* Blocking: a receipt without an order reference must not send */
+  RaiseError(CONCAT("Missing OrderRef for key ", _subscriberkey), TRUE)
+ELSE
+  SET @Body = CONCAT("Your order ", @OrderRef, " is confirmed.")
+ENDIF
+]%%
+</code></pre>
+<p>Where you use the blocking form, the recipient is skipped; that means your verification pass must include a record engineered to hit the blocking path, so you know what the audience sees when data is missing.</p>
+
+<h2>Where to run scripts: subject lines, preheader, links</h2>
+<p>The highest-risk render locations are the ones you cannot visually proof easily. Subject lines and preheaders support AMPScript, so a null-guard pattern applies there with the same discipline, and the preheader should fall back to a static benefit line rather than an empty string. Deep links inside emails that carry per-contact parameters — verification links with a token, deadline links with a region — belong in variables built once at the top of the block, not interpolated inline dozens of times.</p>
+<pre><code>%%[
+SET @Base  = "https://cloud.example.com/verify"
+SET @Token = Lookup("Verification_Tokens", "Token", "SubscriberKey", _subscriberkey)
+SET @Link  = IIF(Empty(@Token), @Base, CONCAT(@Base, "?t=", @Token))
+]%%
+</code></pre>
+
+<h2>AMPScript in SMS, push and CloudPages</h2>
+<p>The language is shared; the failure modes are not. Three context-specific disciplines matter:</p>
+<ul>
+<li><strong>SMS has hard constraints.</strong> GSM-7 messages cap at 160 characters per segment; multi-byte characters cut that to 70. Render the merged message and measure its length, and when the merged text crosses a segment boundary, shorten the copy rather than accepting an extra segment cost. Keep link parameters short — a long tracked URL eats a segment the message copy needed.</li>
+<li><strong>Push truncates.</strong> Title and body both truncate in the notification, so the fallback pattern matters more than the content: render the value, bound its length, and place the key decision word first so truncation loses tail text rather than meaning.</li>
+<li><strong>CloudPages blank on error.</strong> An uncaught error in page-level scripting can return a blank page rather than one broken field. The pattern is a page-level guard: compute values, verify the required ones exist before any markup depends on them, and render a deliberate fallback block — "details unavailable, contact support" — instead of a partly written page.</li>
+</ul>
+<p>Landing pages add a fourth discipline: request parameters are attacker-controllable input. Validate every RequestParameter against an expected shape before it reaches a lookup or an output — the token-check pattern is the enforcement point, not the rendering code.</p>
+
+<h2>A worked example: the deadline countdown block</h2>
+<p>The most requested personalisation in education and campaign work is a deadline countdown, and it is where unguarded AMPScript does the most damage. The safe version computes once and renders once:</p>
+<pre><code>%%[
+SET @ProgrammeCode = AttributeValue("ProgrammeCode")
+SET @Today        = Now()
+
+/* Lookup the deadline; if absent, suppress the block entirely */
+SET @Deadline     = Lookup("Programme_Dates", "Deadline", "ProgrammeCode", @ProgrammeCode)
+
+IF EMPTY(@Deadline) THEN
+  SET @ShowCountdown = 0
+ELSEIF DateDiff(@Today, @Deadline, "D") < 0 THEN
+  SET @ShowCountdown = 0        /* deadline passed: no countdown */
+ELSE
+  SET @ShowCountdown = 1
+  SET @DaysLeft = DateDiff(@Today, @Deadline, "D")
+  SET @CountdownText = CONCAT("Applications close in ", @DaysLeft, " day", IIF(@DaysLeft = 1, "", "s"))
+ENDIF
+]%%
+%%[ IF @ShowCountdown == 1 THEN ]%%
+<div class="deadline">%%=v(@CountdownText)=%%</div>
+%%[ ENDIF ]%%
+</code></pre>
+<p>Three decisions carry the weight. The lookup is on a keyed column with an empty-result path that removes the block rather than rendering a broken one; the date arithmetic happens once into variables, so the parity logic is testable; and the render guard means the HTML is emitted only when the block should exist — a conditional that wraps markup, rather than a merge field that silently blanks the section. The test set for this block is four records: deadline in 1 day, deadline in 40 days, deadline past, and no match.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>LookupRows inside SendDate-dependent loops.</strong> Bounded criteria plus a small row count, or pre-join with SQL.</li>
+<li><strong>No default on lookups.</strong> The subgroup with no matching row silently renders blank.</li>
+<li><strong>Unindexed match columns.</strong> Render time explodes at send queue level; index or restructure.</li>
+<li><strong>Variables used before SET.</strong> A path through the IF chain that never defines the variable renders empty.</li>
+<li><strong>PII in RaiseError messages.</strong> Error strings reach logs and support staff; log keys, not emails.</li>
+<li><strong>Untested CloudPages.</strong> An uncaught error blanks the page; wrap page-level logic with guarded branches and a rendered fallback.</li>
+</ul>
+
+<h2>How to verify AMPScript before it sends</h2>
+<ul>
+<li><strong>Three-record rehearsal:</strong> preview with a record that has all data, one that has no matching lookup row, and one with boundary values (exactly 1 day left, empty region). All three must render correctly, including the fallbacks.</li>
+<li><strong>Seed send:</strong> send to an internal seed list and read the actual rendered HTML, not the preview pane, because previews can use different profile attributes.</li>
+<li><strong>Validation run:</strong> for scripting in a triggered send, use the validation entry step and inspect the skipped/error counts — every error must be an intentional skip, never a surprise.</li>
+<li><strong>Render-time sanity:</strong> for large user-initiated sends, time the send start-to-first-complete on a small send; unbounded lookups show immediately as queue lag.</li>
+<li><strong>Log check:</strong> review saved error strings after the seed send and confirm no PII and no unexpected paths hit RaiseError.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>When should I use LookupRows instead of Lookup in AMPScript?</h3>
+<p>Use Lookup when you need one value from one row on an indexed key — it returns a single value and renders quickly. Use LookupRows when the contact can legitimately have several matching rows, such as enrolments or orders, and bound the rowset with criteria, a row count and a loop that stops early.</p>
+<h3>What does RaiseError actually do to a send?</h3>
+<p>RaiseError with a message and no continuation flag interrupts processing and skips the subscriber for that send, which is why it belongs in validation paths, not mainstream rendering. The continuation overload records the error and keeps rendering. Never put contact PII in the error string; log a key reference instead.</p>
+<h3>How do I stop blank merge fields in production emails?</h3>
+<p>Guard every personalisation with Empty() or a default. The pattern is: read the value with AttributeValue or a Lookup, wrap it in a defaulting function, and always test a subscriber who has no matching data row — that test is what catches the blank.</p>
+<h3>Is AMPScript slow, or is it badly structured AMPScript?</h3>
+<p>Most render-time blowups are unindexed LookupRows inside loops, or full-rowset scans where a single-column Lookup would do. Keep lookups on primary-key or indexed columns, bound rowsets, and pre-join values into the sendable data extension with SQL so rendering reads local fields.</p>
+<p>In practice the fix is usually structural rather than syntactic. When a block needs a value that comes from a second table, decide whether the value genuinely varies per subscriber or per campaign: campaign-constant values belong in a content area or a data extension read once at the top of the block, not in a lookup that re-executes for every recipient. Reserve per-recipient lookups for the values that actually vary — and when several of those are needed, the SQL pre-join pattern is the answer, because it moves the work off the render path entirely and into a scheduled activity where runtimes are visible.</p>
+<h3>Does AMPScript behave the same in emails, CloudPages and SMS?</h3>
+<p>The language is shared but the contexts differ: SMS has stricter length and encoding constraints, CloudPages render as request-response pages where uncaught errors blank the whole page, and landing pages expose request parameters that must be validated. Test in the target context, not just in preview.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> lists the templating and personalisation blocks; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> entry covers the data supply side; the <a href="../services/marketing-automation.html">marketing automation practice</a> shows how builds are structured. In this series: <a href="sfmc-personalisation-at-scale.html">Personalisation at Scale in SFMC</a>, <a href="sfmc-journey-builder-patterns.html">Journey Builder Patterns That Scale</a> and <a href="sfmc-data-model-best-practices.html">SFMC Data Model Best Practices</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — AMPScript function reference: Lookup, LookupRows, RaiseError, AttributeValue, date functions</li>
+<li>developer.salesforce.com — AMPscript language syntax and execution context documentation</li>
+<li>help.salesforce.com — CloudPages and landing page rendering behaviour</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

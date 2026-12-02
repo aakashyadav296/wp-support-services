@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts | The People Meet</title>
+<meta name="description" content="WordPress login security: TOTP 2FA, WebAuthn passkeys, login rate limits at edge and server, and verification steps that prove they work.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress 2fa, wordpress passkeys, wordpress login security, limit login attempts wordpress, totp wordpress, webauthn wordpress">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-login-security-2fa.html">
+<meta property="og:title" content="WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts">
+<meta property="og:description" content="Login security is layered: make guessing impractical, make reuse useless, and make stolen sessions short-lived. 2FA, passkeys and rate limits each cover a different failure.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts",
+ "description": "WordPress login security: TOTP 2FA, WebAuthn passkeys, login rate limits at edge and server, and verification steps that prove they work.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-login-security-2fa.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is the best two-factor method for WordPress?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "TOTP authenticator apps (RFC 6238, 30-second codes) are the practical baseline because they work everywhere and need no extra hardware. Passkeys are stronger still because they are phishing-resistant and remove the password entirely. SMS codes are the weakest option and should be a last resort."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can WordPress use passkeys without a plugin?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "As of 2026 core remains password-first; passkey support in core was still under review. In production, passkeys are delivered by plugins such as Wordfence Login Security (Premium) or Solid Security Pro, or dedicated WebAuthn plugins. Enrol at least two passkeys per privileged account so one lost device does not lock you out."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What login attempt limits should I set?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A sensible baseline is 5 failed attempts from one IP in 10 minutes triggering a 30-minute lockout, plus a stricter global rule for administrator usernames and any lockout for POST floods to wp-login.php and xmlrpc.php. Enforce limits at the server or firewall as well, because plugin-only limits can be bypassed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does limiting login attempts break legitimate users?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Occasionally, when an office NAT shares one IP or an editor forgets passwords. Use per-username and per-IP rules separately, set lockouts to 15 to 30 minutes rather than permanent, keep an allow-list for office IPs, and store recovery codes for every 2FA account so a lost device is a 5-minute fix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I end existing sessions on a WordPress user account?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "WordPress core logs out other sessions from the profile screen, and security plugins add session management with device and last-login detail. For a broader cut, reset all passwords and rotate the security keys and salts in wp-config.php, which invalidates every existing cookie immediately."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+<p>WordPress login security is the set of controls that make a stolen or guessed password useless: a second authentication factor, or a phishing-resistant passkey that removes the password entirely, wrapped in rate limits that make guessing impractical in the first place. It works because each layer covers a different failure — passwords leak through breaches and phishing, codes cannot be replayed from a stolen password, and rate limits convert volume attacks from silent to blocked.</p>
+
+<h2>What the login page is actually up against</h2>
+<p>wp-login.php is the most-attacked URL on any WordPress site. The traffic is not a person trying your password; it is a botnet working through credential pairs from breach corpora — the billions of username/password combinations exposed in earlier database leaks at other services. The attack succeeds when the pair happens to also work on your site, which it will, unless your passwords are unique and your accounts have a second factor.
+The three attack shapes matter because they need different defences:</p>
+<ul>
+<li><strong>Credential stuffing</strong> at scale (single passwords, thousands of sites) → defeated by 2FA and unique passwords.</li>
+<li><strong>Targeted brute force</strong> on one account (password permutations) → defeated by rate limiting and lockouts.</li>
+<li><strong>Phishing and social engineering</strong> (tricking a user into entering the code or password on a fake site) → defeated only by passkeys or hardware keys, which are bound to the real domain.</li>
+</ul>
+<p>That third shape is why 2FA is not the finish line. A TOTP code harvested by a fake login page is as good as a password to the attacker who phished it. Passkeys are the answer, with 2FA as the baseline until they are everywhere.</p>
+
+<h2>Factor one: passwords done properly</h2>
+<p>Before layering anything on top, make the underlying secret strong and unique. How to handle passwords on WordPress:</p>
+<ul>
+<li><strong>Length over composition.</strong> A 20+ character passphrase beats a 10-character scramble. Password managers and your directory or password-policy plugin should enforce it for administrator and editor roles.</li>
+<li><strong>Uniqueness, enforced by evidence.</strong> Check admin passwords against breach corpora using the Pwned Passwords API with k-anonymity (only a 5-character hash prefix is ever sent). Any hit means the password is treated as public, whatever its apparent strength.</li>
+<li><strong>Rotation on events, not the calendar.</strong> Rotate on staff changes, on any suspected compromise, and after incident cleanup; rotating quarterly buys little and trains people into predictable patterns.</li>
+<li><strong>No shared admin accounts.</strong> Shared credentials make attribution impossible in the audit log and rotation chaotic. One named account per human.</li>
+</ul>
+<p>Enforcement is a plugin or directory task: Wordfence and Solid Security both include password-strength policy and breach checks in their paid tiers, and directory-managed sites can enforce at the source.</p>
+
+<h2>Factor two: 2FA with TOTP</h2>
+<p>The practical baseline. TOTP (RFC 6238) generates a 6-digit code from a shared secret and the current time step — 30 seconds by default — using an authenticator app rather than SMS, so SIM-swap and interception attacks do not apply.</p>
+<ul>
+<li><strong>Choose the plugin for enforcement, not features.</strong> Wordfence Login Security enforces 2FA per role with a configurable grace period; the Two Factor plugin and Solid Security do the same with simpler interfaces. If you already run Wordfence or Solid for scanning, use their 2FA rather than adding a plugin.</li>
+<li><strong>Enforce by role, starting with administrators.</strong> Required 2FA on Administrator first, then Editor and Shop Manager. Contributors and Subscribers are lower risk but not free: enforce where you can without locking out the marketing team.</li>
+<li><strong>Set a grace period for rollout, then close it.</strong> A 1–2 week grace period lets people enrol; an open grace period is no enforcement at all. Plan the follow-up date when you set it.</li>
+<li><strong>Recovery codes, or you are not done.</strong> Every 2FA account should have 10 single-use recovery codes generated and stored in the account holder's password manager. A lost phone without codes is a database password reset; with codes it is a 30-second login.</li>
+</ul>
+<p>One structural caveat: application passwords bypass 2FA by design and survive password changes, so disable them site-wide (a filter turning off <code>wp_is_application_passwords_available</code>) unless a specific integration genuinely needs them, and revoke those that are unused.</p>
+
+<h2>Passkeys: removing the password entirely</h2>
+<p>Passkeys are WebAuthn credentials — public-key cryptographic pairs bound to your domain. The site stores the public key; the private key lives in your device, security key or password manager and never leaves it. At login the browser performs a challenge signed by the private key, so there is no shared secret to phish, reuse or leak. This is the direction the industry is moving, and it is the strongest login available on WordPress today.</p>
+<p>Where you get passkeys on WordPress as of 2026: core remains password-first — the core passkey proposal was still awaiting review — so passkeys arrive via plugins. Wordfence Login Security (Premium) supports passkeys with per-role policy (Optional or Required, with grace periods), and Solid Security Pro offers WebAuthn login. Dedicated plugins also exist for sites that want nothing else.</p>
+<p>Enrolment practice, learned from operational mistakes:</p>
+<ul>
+<li><strong>Enrol at least two passkeys per privileged account</strong> — a platform authenticator (Windows Hello, Touch ID) plus a hardware key or a synced passkey from a password manager. One passkey on one phone is a lockout waiting to happen.</li>
+<li><strong>Understand synced vs. hardware credentials.</strong> Synced passkeys (iCloud Keychain, Google Password Manager, 1Password) move with your devices and recover with your account; hardware keys (YubiKey and similar) are disposable-proof but unforgiving. Use both kinds where it matters.</li>
+<li><strong>Mind the relying-party scope.</strong> A passkey is bound to the exact domain (RP ID). Moving from www.example.com to example.com, or onto a subdomain install, invalidates existing passkeys — plan re-enrolment into domain migrations, and test passkey login from another browser before the last tab closes.</li>
+<li><strong>Passkeys-only after proving access.</strong> The plugins' "passkeys only" mode disables the password for that account — a good end state, but only after the account owner has registered a backup credential and tested login from a second browser or device.</li>
+</ul>
+<p>Passkeys are not magic: they change the login risk, not the site's risk. A passkey-protected site with an unpatched plugin is still compromised through the plugin. Use them as the roof over the rest of the hardening described in the <a href="wordpress-security-checklist-2026.html">security checklist</a>.</p>
+
+<h2>Limiting login attempts: the rate, the lockout, and where they run</h2>
+<p>Attempt limiting turns volume attacks into wall-time: five failures from an IP in ten minutes, then a lockout, means brute-forcing an 8-character password takes years instead of weeks. Choose thresholds deliberately, at each layer.</p>
+<h3>Layer 1: the plugin, per site</h3>
+<p>Wordfence, Solid Security and Limit Login Attempts Reloaded enforce in PHP. Sensible universal settings: <strong>5 failed attempts per IP within 10 minutes triggers a 30-minute lockout; global rules for floods; stricter handling of failed logins against valid usernames.</strong> Keep lockouts finite (15–30 minutes, not permanent) and use per-username and per-IP rules separately, so one abusive editor does not lock the office NAT.</p>
+<h3>Layer 2: the server, before WordPress</h3>
+<p>Plugin limits only work if the request reaches WordPress, so add server-level limiting — nginx limit_req is cheap and immediate:</p>
+<pre><code>limit_req_zone $binary_remote_addr zone=wplogin:10m rate=5r/m;
+
+location = /wp-login.php {
+    limit_req zone=wplogin burst=3 nodelay;
+    limit_req_status 429;
+    include snippets/fastcgi-php.conf;
+}</code></pre>
+<p>Behind Cloudflare, add a rate-limiting rule on POST to /wp-login.php (5 requests per minute per IP, block or managed challenge for 1 hour) so the floods never reach the origin at all — the <a href="wordpress-waf-setup-guide.html">WAF setup guide</a> has the exact rule shape.</p>
+<h3>Layer 3: log-driven bans (fail2ban)</h3>
+<p>fail2ban bridges the log file to the firewall and catches what inline limits miss — sustained low-and-slow failures and xmlrpc.py floods. A minimal WordPress filter for nginx access logs:</p>
+<pre><code>[Definition]
+failregex = ^<HOST> .* "POST /(wp-login\.php|xmlrpc\.php).* (401|403|200)
+ignoreregex =
+[wordpress]
+enabled  = true
+port     = https
+filter   = wordpress
+logpath  = /var/log/nginx/access.log
+maxretry = 10
+findtime = 600
+bantime  = 3600</code></pre>
+<p>Reload with <code>systemctl reload fail2ban</code> and confirm with <code>fail2ban-client status wordpress</code>. More on the xmlrpc amplifier itself in the <a href="wordpress-brute-force-protection.html">brute force protection guide</a>.</p>
+<h3>Layer 4: session hygiene</h3>
+<p>End existing sessions when there is any suspicion of compromise: WordPress core's "Log Out Everywhere" on the profile screen, session management in the security plugins, or — the blunt instrument — rotating the salts in wp-config.php, which invalidates every existing cookie immediately. Set expectations: salted sessions die on their own timetable; rotation just makes it now.</p>
+
+<h2>Step-by-step: implementing login security in one afternoon</h2>
+<ol>
+<li><strong>Inventory privileged accounts.</strong> <code>wp user list --role=administrator --fields=ID,user_login,user_email</code> — every one needs a named human and a verified email. Delete dormant accounts after reassigning their content.</li>
+<li><strong>Set the password policy and verify uniqueness.</strong> Enforce 16+ characters for admin/editor; run the Pwned-passwords check on the current set and force changes on any hit.</li>
+<li><strong>Install and configure the security plugin's 2FA.</strong> Wordfence Login Security or Solid Security: enable 2FA, set Administrator to Required with a 1–2 week grace, generate recovery codes for your own account first.</li>
+<li><strong>Enrol factors.</strong> TOTP for everyone; passkeys for administrators and anyone who wants them. Test enrollment in an incognito window before you log out.</li>
+<li><strong>Rate-limit at the edge and the server.</strong> Cloudflare login rate-limit rule plus the nginx zone above, so plugin limits are the last layer rather than the only one.</li>
+<li><strong>Disable XML-RPC unless a tool needs it,</strong> and block REST user enumeration for anonymous traffic — both are login-attack launchpads (commands in the <a href="wordpress-brute-force-protection.html">brute force guide</a>).</li>
+<li><strong>Turn on login monitoring.</strong> Failed-login and new-login alerts to email plus chat, with a threshold that pages a human (e.g. 50 failures from one IP in 5 minutes) rather than flooding you with singletons.</li>
+</ol>
+
+<h2>Verification: prove the controls fire</h2>
+<p>Test each control as an attacker would, not as an admin would:</p>
+<pre><code># 1. Rate limit: 12 rapid attempts against a dummy username
+for i in $(seq 1 12); do curl -s -o /dev/null -w "%{http_code} " \
+  -d "log=nonexistent-user&pwd=wrong$i" https://example.com/wp-login.php; done
+# expect 200/429 for a few, then 429/locked-out responses
+
+# 2. 2FA: correct password alone must not grant a session
+curl -s -c /tmp/cj -d "log=valid&pwd=correct-password" https://example.com/wp-login.php
+curl -s -b /tmp/cj https://example.com/wp-admin/ | grep -c "log in"   # still logged out
+
+# 3. XML-RPC lockout (same pipeline as brute force testing)
+curl -s -o /dev/null -w "%{http_code}\n" https://example.com/xmlrpc.php   # expect 403
+
+# 4. REST enumeration closed
+curl -s https://example.com/wp-json/wp/v2/users | head -1              # expect 401/403
+
+# 5. Alerting reached a human — trigger a test and check the inbox/chat channel</code></pre>
+<p>The 2FA test in step 2 is the one people skip: a correct password with no second factor must log nobody in. If it does, your enforcement is misconfigured regardless of what the settings screen shows.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>SMS as the 2FA channel.</strong> Interceptable and SIM-swappable; treat SMS as the fallback of the fallback, never the plan.</li>
+<li><strong>Optional 2FA for administrators.</strong> Voluntary controls have the opt-out rate their name implies. Required for admins and editors, with a grace period that actually closes.</li>
+<li><strong>No recovery codes, no second factor.</strong> One lost phone plus no codes equals a database-level reset and an outage; two passkeys or stored codes make the same event a non-event.</li>
+<li><strong>Permanent lockouts.</strong> A shared office IP or an editor who genuinely forgets gets locked out for a day at the cost of your incident queue. 15–30 minutes plus IP allow-listing for known offices.</li>
+<li><strong>Plugin-only rate limiting.</strong> Requests that never reach WordPress (xmlrpc.php, direct login floods) bypass PHP-level limits entirely. Rate-limit at the edge first.</li>
+<li><strong>Hiding the login URL instead of hardening it.</strong> Renaming wp-login.php lowers log noise; the endpoint still authenticates. It is camouflage layered on top, not one of the layers itself.</li>
+<li><strong>Locking yourself out during enforcement.</strong> Enrol your own second factor and recovery codes before switching enforcement to Required. It is the most common self-inflicted 2am incident.</li>
+</ul>
+
+<h2>Where this fits the wider security posture</h2>
+<p>Login security is one layer among several, and its value is multiplied by the others: a site with strong login controls but an unpatched plugin is compromised through the plugin, and a patched site with one shared admin password is one phishing page from a takeover. Full context is in the <a href="wordpress-security-checklist-2026.html">34-check security checklist</a>, the <a href="wordpress-brute-force-protection.html">brute force protection guide</a>, and the <a href="wordpress-security-plugins-compared.html">security plugin comparison</a> — which is where the enforcement mechanics (role policies, passkeys, thresholds) for Wordfence and Solid Security are compared directly. Our <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening service</a> implements exactly this sequence, with the verification tests above as the acceptance criteria.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>What is the best two-factor method for WordPress?</h3>
+<p>TOTP authenticator apps (RFC 6238, 30-second codes) are the practical baseline because they work everywhere and need no extra hardware. Passkeys are stronger still because they are phishing-resistant and remove the password entirely. SMS codes are the weakest option and should be a last resort.</p>
+<h3>Can WordPress use passkeys without a plugin?</h3>
+<p>As of 2026 core remains password-first; passkey support in core was still under review. In production, passkeys are delivered by plugins such as Wordfence Login Security (Premium) or Solid Security Pro, or dedicated WebAuthn plugins. Enrol at least two passkeys per privileged account so one lost device does not lock you out.</p>
+<h3>What login attempt limits should I set?</h3>
+<p>A sensible baseline is 5 failed attempts from one IP in 10 minutes triggering a 30-minute lockout, plus a stricter global rule for administrator usernames and any lockout for POST floods to wp-login.php and xmlrpc.php. Enforce limits at the server or firewall as well, because plugin-only limits can be bypassed.</p>
+<h3>Does limiting login attempts break legitimate users?</h3>
+<p>Occasionally, when an office NAT shares one IP or an editor forgets passwords. Use per-username and per-IP rules separately, set lockouts to 15 to 30 minutes rather than permanent, keep an allow-list for office IPs, and store recovery codes for every 2FA account so a lost device is a 5-minute fix.</p>
+<h3>How do I end existing sessions on a WordPress user account?</h3>
+<p>WordPress core logs out other sessions from the profile screen, and security plugins add session management with device and last-login detail. For a broader cut, reset all passwords and rotate the security keys and salts in wp-config.php, which invalidates every existing cookie immediately.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

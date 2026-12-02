@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress TTFB Optimization | The People Meet</title>
+<meta name="description" content="Fix slow WordPress TTFB: measure it, find the server-side and WordPress-specific causes, then apply nginx, PHP-FPM, Redis and database fixes tier by tier.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress ttfb, slow time to first byte, ttfb optimization, wordpress server response time, fastcgi_cache, php-fpm tuning, redis object cache, wp-cron offload">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-ttfb-optimization.html">
+<meta property="og:title" content="WordPress TTFB Optimization: Fix Slow Server Response">
+<meta property="og:description" content="A production guide to cutting WordPress time to first byte: how to measure TTFB, which server and WordPress settings cause it, and what to fix first.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress TTFB Optimization: Fix Slow Server Response",
+ "description": "A production guide to cutting WordPress time to first byte: how to measure TTFB, which server and WordPress settings cause it, and what to fix first.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-ttfb-optimization.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is a good TTFB for WordPress?","acceptedAnswer":{"@type":"Answer","text":"Under 200ms from the origin server, and under 600-800ms measured from a visitor's location through a CDN. Uncached dynamic pages can hold 400-600ms depending on the stack. If a cached page exceeds 500ms, the problem is on the server, not the application."}},
+  {"@type":"Question","name":"Does TTFB affect SEO?","acceptedAnswer":{"@type":"Answer","text":"Indirectly. Google has stated TTFB is not a Core Web Vitals metric, but it delays everything else on the page, which pushes LCP and INP up. It also correlates with crawl efficiency: consistently slow servers get crawled less frequently. Treat it as an operational metric that feeds the ranking metrics."}},
+  {"@type":"Question","name":"Can TTFB be too low?","acceptedAnswer":{"@type":"Answer","text":"Yes, below 50ms usually means an edge cache served a stale page, a cached redirect, or the request never reached the origin. Verify the page is genuinely current before celebrating the number."}},
+  {"@type":"Question","name":"Should I blame the CDN for a high TTFB?","acceptedAnswer":{"@type":"Answer","text":"Only after measuring the origin directly. Curl the origin hostname (bypassing the CDN) and compare with the public measurement. If the origin responds in 180ms but visitors see 1.2s, the route, TLS, or cache policy is the problem. If both are slow, fix the server first."}},
+  {"@type":"Question","name":"Why is wp-admin slow when the front end is fast?","acceptedAnswer":{"@type":"Answer","text":"wp-admin bypasses the page cache entirely, so it runs the full PHP stack on every request. The usual causes are the heartbeat API every 15 seconds, admin-ajax round-trips, and a cold object cache. Page-cache tests hide this; measure wp-admin separately."}},
+  {"@type":"Question","name":"Do I need Redis if I already have nginx page caching?","acceptedAnswer":{"@type":"Answer","text":"Yes, if any part of the site is dynamic. Page cache only serves anonymous visitors fully rendered HTML. Logged-in users, carts, checkout, and search results bypass it. A persistent object cache is what keeps those requests off MySQL, and it accelerates wp-admin, which page cache never touches."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress TTFB Optimization: Fix Slow Server Response</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>Time to first byte (TTFB) is the number of milliseconds between a browser sending a request and receiving the first byte of the response: it is the pure measure of how long your server takes to think before anything is rendered.</strong> Everything else on the page waits behind it, which makes TTFB the first number to check when WordPress feels slow. This guide shows how to measure it properly, how to tell a server problem from an application problem, and how to fix each layer in order of impact.</p>
+
+<p>The work is ordered by effect per hour spent: measure, then fix server concurrency and opcode caching, then strip WordPress overhead, then add an object cache, then push static and anonymous traffic to the edge. Each section includes the configuration or command that produces the change, and the last section shows how to prove the result.</p>
+
+<h2>What TTFB Is and What Good Looks Like</h2>
+<p>TTFB measures three phases added together: network latency between the browser and the server, the server queue while a worker becomes available, and the time the server spends generating the response. For a WordPress page the response is generated by PHP executing WordPress core, plugins, and database queries, so TTFB captures the entire server-side pipeline except the bytes that follow the first one.</p>
+<p>Published thresholds, and what they mean in practice:</p>
+<ul>
+<li><strong>Under 200ms from origin</strong> — healthy for a cached or lightly dynamic page. Cloudflare publishes this as the target for origin response time; Google recommends a server response time under 200ms in its PageSpeed documentation.</li>
+<li><strong>300-600ms with a CDN</strong> — normal for uncached dynamic pages on a tuned stack: TLS handshake plus edge routing plus a real PHP render.</li>
+<li><strong>Above 800ms measured by a visitor</strong> — investigate. Either the origin is slow, or the edge never caches anything and every request travels the full route.</li>
+<li><strong>Above 1.5s</strong> — always a problem. It inflates LCP directly and correlates with higher bounce rates on mobile.</li>
+</ul>
+<p>Two caveats before you tune. First, TTFB measured from your laptop over Wi-Fi includes your own connection and distance; the same site shows 90ms from London and 340ms from Sydney with no server change. Always compare like-for-like by measuring from the same location, or use a tool that reports the origin break-down. Second, cache state matters enormously: an empty nginx cache responds in 400ms and a warm one in 30ms. One measurement is an anecdote; take at least ten and look at the median and the spread.</p>
+
+<h2>How to Measure TTFB Correctly</h2>
+<h3>curl, the ground truth</h3>
+<p>The fastest honest measurement is curl against the origin, bypassing any CDN. This timing string prints the full break-down:</p>
+<pre><code>curl -o /dev/null -s -w \
+  'dns=%{time_namelookup} connect=%{time_connect} tls=%{time_appconnect} ttfb=%{time_starttransfer} total=%{time_total}\n' \
+  https://origin.example.com/</code></pre>
+<p><code>time_starttransfer</code> is TTFB. To bypass a CDN in front of the site, either curl the origin hostname directly, or pass <code>--resolve</code> so the request reaches the origin IP while presenting the right Host header and TLS certificate:</p>
+<pre><code>curl -o /dev/null -s -w 'ttfb=%{time_starttransfer}\n' \
+  --resolve www.example.com:443:203.0.113.10 https://www.example.com/</code></pre>
+<p>Measure three pages from the same run: an anonymous page (cacheable), a logged-in or cart page (dynamic), and <code>/wp-admin/</code>. If the first is fast and the other two are slow, the problem is your dynamic stack, not your host.</p>
+<h3>Browser tooling</h3>
+<p>Chrome DevTools, Network tab, click a request and read the Waiting (TTFB) segment of the timing bar: green is the wait, which is exactly server think-time. Filter by domain and use the waterfall's big-picture column to see the median across requests.</p>
+<p>WebPageTest is the better choice for external measurements. It grades the server explicitly, splits first byte from render in the waterfall, and lets you repeat runs from the same test location. Pay attention to the first view versus repeat view numbers: first view includes a cold edge cache, repeat view a warm one.</p>
+<h3>What to log server-side</h3>
+<p>Measurements from outside only tell you the total. For attribution you need server-side timing. Enable MySQL slow-query logging at one second, log PHP-FPM's slowlog at five seconds, and watch <code>request_time</code> in the nginx access log. Any request with <code>$upstream_response_time</code> above 0.5s in the log format gives you the exact URL to reproduce:</p>
+<pre><code>log_format timed '$remote_addr $host "$request" $status '
+  'upstream=$upstream_response_time total=$request_time';
+access_log /var/log/nginx/timed.log timed;</code></pre>
+
+<h2>Server-Side Causes of Slow TTFB</h2>
+<p>These problems exist underneath WordPress, so no plugin can fix them. On shared hosting they are also mostly outside your control, which is itself diagnostic information.</p>
+<h3>PHP worker exhaustion</h3>
+<p>Every uncached page needs one PHP worker. PHP-FPM pools have a fixed <code>pm.max_children</code>; once all workers are busy, requests queue behind a listen backlog and TTFB climbs in steps. You see it as fast responses at 3am and multi-second responses at 10am. Signatures in <code>pm.status()</code>: active processes pinned at max, the listen queue growing, and <code>slow requests</code> counter incrementing.</p>
+<h3>No opcode cache</h3>
+<p>Without OPcache, PHP recompiles every WordPress file on every request. On a modern CPU that is 200-600ms of pure CPU per uncached page, and it scales linearly with plugin count. OPcache is not optional on any production server, and the <code>opcache.memory_consumation</code> default of 128MB is routinely exhausted by larger sites, which degrades it silently to a <code>cache_full</code> state with a poor hit rate.</p>
+<h3>MySQL slow queries and missing indexes</h3>
+<p>WordPress ships without indexes on several high-traffic columns. The classic offenders are <code>wp_postmeta.post_id</code> lookups combined with <code>meta_value</code> filtering (which no plugin magically fixes), <code>wp_options.autoload</code> scans, and <code>wp_posts.post_name</code> plus <code>post_type</code> composite queries. One unindexed query at 800ms on a popular loop is invisible in a single page test and catastrophic at scale.</p>
+<h3>Shared-hosting neighbours and resource limits</h3>
+<p>On shared hosting you share CPU, memory, and often the MySQL instance. Symptoms: erratic TTFB with no relation to your traffic, high <code>st</code> (steal) time in <code>top</code>, and cPanel CPU entry-process limits hit by the cron queue. If measurements show the origin violating its limits at traffic levels it used to handle, no amount of application tuning will close the gap. That is a hosting migration, covered in our <a href="../blog/wordpress-hosting-migration-guide.html">hosting migration guide</a>.</p>
+
+<h2>WordPress-Specific Causes</h2>
+<p>On a properly configured server, WordPress itself is usually what remains. These four cause the majority of avoidable TTFB.</p>
+<h3>Autoloaded options bloat</h3>
+<p>The <code>wp_options</code> table is read on every request, and rows autoloaded into memory include every option marked <code>autoload = yes</code> — including leftovers from deleted plugins. A healthy site autoloads 300KB-1MB; 3-8MB means requests parse megabytes of junk on every hit. Query the size before doing anything else:</p>
+<pre><code>wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS autoload_mb
+FROM wp_options WHERE autoload = 'yes';"</code></pre>
+<h3>WP-Cron running on page load</h3>
+<p>WordPress fires <code>wp-cron.php</code> on visitor requests, so a scheduled task (an expensive backup, a feed fetch, a queue drain) blocks whichever unlucky visitor triggers it. Disable the loop and move it to a real system cron, which runs it as CLI PHP with no visitor waiting:</p>
+<pre><code># wp-config.php
+define('DISABLE_WP_CRON', true);
+
+# system crontab, every five minutes
+*/5 * * * * cd /var/www/html && php wp-cron.php > /dev/null 2>&1</code></pre>
+<h3>Heartbeat API</h3>
+<p>wp-admin sends a heartbeat to admin-ajax.php every 15 seconds, and every 60 seconds on post edit screens. Each call is a full PHP request. On crowded admin screens or with many simultaneous editors this is constant background load. Throttle it:</p>
+<pre><code>// functions.php or a site plugin
+add_filter( 'heartbeat_settings', function ( $settings ) {
+    $settings['interval'] = 60; // seconds; 15 is the default
+    return $settings;
+} );</code></pre>
+<h3>Transients left behind</h3>
+<p>Expired transients are only deleted from the database when something reads them again, so abandoned ones accumulate in <code>wp_options</code> and slow the autoloaded read described above. Audit and clean:</p>
+<pre><code>wp db query "DELETE FROM wp_options WHERE option_name LIKE '_transient_%'
+AND option_name NOT LIKE '_transient_timeout_%';"</code></pre>
+<p>Afterwards, move live transient reads to the object cache so they hit Redis instead of MySQL, as covered in our <a href="../blog/wordpress-redis-object-caching.html">Redis object caching guide</a>.</p>
+
+<h2>Tier-by-Tier Fixes</h2>
+<p>Apply these in order. Each tier assumes the one before it is done, because caching hides every other problem until traffic grows.</p>
+
+<h3>Tier 1: nginx full-page cache</h3>
+<p>A full-page cache serves anonymous visitors pre-rendered HTML without invoking PHP, which moves their TTFB into the tens of milliseconds. The essential configuration for WordPress: cache successful GET and HEAD requests, respect cache-control, bypass logged-in users and commenters, and invalidate on publish by purging the cache zone. Start with a conservative cache key and fastcgi_cache_path sized for your memory:</p>
+<pre><code>fastcgi_cache_path /var/cache/nginx levels=1:2 keys_zone=wpcache:100m
+                     inactive=60m max_size=10g use_stale=updating;
+map $request_method $skip_cache {
+    default 1;
+    GET 0;
+    HEAD 0;
+}
+map "$cookie_wordpress_logged_in_$cookie_comment_author" $skip_cache_user {
+    ~. 1;
+    default 0;
+}
+server {
+    location ~ \.php$ {
+        fastcgi_cache wpcache;
+        fastcgi_cache_valid 200 301 302 60m;
+        fastcgi_cache_use_stale updating error timeout http_500 http_503;
+        fastcgi_cache_bypass $skip_cache$skip_cache_user;
+        fastcgi_no_cache $skip_cache$skip_cache_user;
+        fastcgi_cache_background_update on;
+        add_header X-Cache $upstream_cache_status;
+        ...
+    }
+}</code></pre>
+<p><code>X-Cache</code> with a HIT, MISS, or BYPASS value is your verification channel. If you cannot run nginx directly, LiteSpeed and managed hosts provide the same behaviour at the server level, and the plugin-based equivalents (WP Rocket, W3 Total Cache) sit below it in performance. Our <a href="../services/catalog/caching-cdn-configuration.html">caching and CDN configuration service</a> builds this stack, cache key rules and purge logic included.</p>
+
+<h3>Tier 2: PHP-FPM and OPcache tuning</h3>
+<p>Size the pool against available memory, not against hope. Average PHP-FPM processes run 60-120MB with WordPress loaded; divide your budget by 100MB and subtract a safety margin:</p>
+<pre><code>; /etc/php/*/fpm/pool.d/www.conf
+pm = dynamic
+pm.max_children = 32        ; memory_mb / 100, minus headroom
+pm.start_servers = 8
+pm.min_spare_servers = 4
+pm.max_spare_servers = 12
+pm.max_requests = 500       ; recycle workers to bound memory leaks
+pm.status_path = /fpm-status
+php_admin_value[slowlog] = /var/log/php-fpm/slow.log
+php_admin_value[request_slowlog_timeout] = 5s
+catch_workers_output = yes</code></pre>
+<p>Then enable and size OPcache. With an unset or small <code>memory_consumation</code> the cache fills, hit rate collapses, and no error appears anywhere:</p>
+<pre><code>; php.ini
+opcache.enable = 1
+opcache.memory_consumption = 256
+opcache.interned_strings_buffer = 16
+opcache.max_accelerated_files = 20000
+opcache.revalidate_freq = 2          ; production; 0 while deploying
+opcache.validate_timestamps = 1
+opcache.enable_cli = 1</code></pre>
+<p>Verify with <code>php -i | grep opcache</code> or a status script: watch <code>opcache_hit_rate</code> above 99% and <code>cache_full</code> at zero. Note <code>max_requests</code> recycles workers for memory hygiene but adds fork cost; on a busy site prefer leak-free plugins and a higher value, and profile before blaming it.</p>
+
+<h3>Tier 3: persistent object cache (Redis)</h3>
+<p>Page caching does nothing for logged-in users, carts, checkout, REST requests, or wp-admin. A persistent object cache takes those requests off MySQL entirely. Install the extension, run the daemon with an eviction policy that surfaces problems rather than hiding them, and drop in the object-cache backend:</p>
+<pre><code># Install
+apt install redis-server php-redis      # or pecl install redis
+
+# redis.conf essentials
+maxmemory 512mb
+maxmemory-policy noeviction             # dedicated instance: errors beat silent loss
+save 900 1                              ; durability for warm restarts
+
+# WordPress backend, then verify the drop-in exists
+wp plugin install redis-cache --activate
+wp redis enable
+wp redis status</code></pre>
+<p>Then tune the hit rate: <code>redis-cli INFO stats</code> and divide <code>keyspace_hits</code> by hits plus misses, targeting 85-95%. Prefer a dedicated instance so eviction never surprises you; our <a href="../services/catalog/mongodb-redis-deployment.html">Redis deployment service</a> hardens the daemon alongside the drop-in. Below 80% means the working set exceeds memory or keys expire faster than they are reused. Full instructions and pool settings live in our <a href="../blog/wordpress-redis-object-caching.html">Redis object caching post</a>; the same discipline applies whether you run Redis or Memcached.</p>
+
+<h3>Tier 4: database indexing and autoload reduction</h3>
+<p>First measure the autoloaded payload (see above), then remove it. Options belonging to deleted plugins are safe to drop only after confirming the plugin is gone and the prefix is right; audit names before deleting anything:</p>
+<pre><code>wp db query "SELECT option_name, LENGTH(option_value) AS bytes
+FROM wp_options WHERE autoload = 'yes'
+ORDER BY bytes DESC LIMIT 30;"</code></pre>
+<p>For indexing, find the slow queries first rather than indexing blind. Enable the slow log at one second, run a day of traffic, then feed the worst offenders to <code>EXPLAIN</code>:</p>
+<pre><code>SET GLOBAL slow_query_log = 'ON';
+SET GLOBAL long_query_time = 1;
+SET GLOBAL log_queries_not_using_indexes = 'ON';
+
+-- then, for a slow option lookup:
+EXPLAIN SELECT * FROM wp_options WHERE option_name = 'siteurl';
+-- missing key? add a covering index for high-traffic meta patterns:
+ALTER TABLE wp_postmeta ADD INDEX post_id_meta_key (post_id, meta_key(191));</code></pre>
+<p>Index every meta_key your code actually filters on, not every column blindly: each index slows writes. Complement this with revision limits and scheduled table cleanup, both covered step by step in our <a href="../blog/wordpress-database-optimization.html">WordPress database optimization guide</a>. When the backlog is structural rather than incidental, our <a href="../services/catalog/database-cleanup-query-optimization.html">database cleanup and query optimisation service</a> handles the heavy lifting.</p>
+
+<h3>Tier 5: offload WP-Cron, then push the edge</h3>
+<p>Move WP-Cron to a real cron (above) so no visitor ever pays for a scheduled task. Then let a CDN serve everything static and cacheable. With Cloudflare or BunnyCDN in front, anonymous traffic never reaches your origin at all, so origin TTFB stops mattering for those requests; the CDN's own response time from the nearest edge becomes your visitor's TTFB.</p>
+<p>Two settings decide whether this works. Cache anonymous HTML with a short TTL plus revalidation so content stays fresh, and keep your origin honest: if the CDN reports a poor hit ratio, your cache-control headers or cookies are defeating the edge. Full cache rules and purge strategies are in our <a href="../blog/wordpress-cdn-setup-guide.html">WordPress CDN setup guide</a>.</p>
+
+<h2>CDN and Edge Effects on TTFB</h2>
+<p>A CDN changes what TTFB means for a visitor. Without one, TTFB includes the full round trip to the origin; with one, a cache HIT from the edge is tens of milliseconds and a MISS is edge-plus-origin. The practical consequences:</p>
+<ul>
+<li><strong>Expect the visitor number to rise.</strong> 200ms at the origin becomes 300-600ms at the edge on a MISS. Judge the edge by hit ratio, not by origin speed.</li>
+<li><strong>Watch the dynamic pages.</strong> Anything with a logged-in cookie bypasses the edge. Those requests keep paying full origin TTFB, which is why Tiers 2-4 still matter after a CDN is in place.</li>
+<li><strong>TLS termination is a cost and a saving.</strong> The edge terminates the handshake near the user, which is fast; the origin handshake happens once per edge fetch, which is free. Use a modern origin certificate and keep origin TLS on.</li>
+<li><strong>Cache everything cacheable, TTL by path.</strong> Static assets for a year, anonymous HTML for minutes with stale-while-revalidate, and REST or admin routes for never.</li>
+</ul>
+
+<h2>Verification: Prove the Fix Worked</h2>
+<p>Run the same measurement you started with, unchanged. Same tool, same location, same three URLs:</p>
+<pre><code>for url in / /?p=123 /wp-admin/; do
+  curl -o /dev/null -s -w "$url ttfb=%{time_starttransfer}\n" "https://www.example.com$url"
+done
+# 200ms origin target; repeat five times and take the median, not the best result</code></pre>
+<p>Check each layer separately: <code>X-Cache: HIT</code> on the anonymous URL through the CDN; <code>HIT</code> from the nginx cache log for direct origin requests; <code>opcache_hit_rate</code> above 99% with <code>cache_full</code> at zero; Redis hit rate above 85% with <code>used_memory</code> comfortably under <code>maxmemory</code>; and the slow-query log empty over a full traffic cycle. Finally, confirm real users improved, not just your curl: Core Web Vitals field data for LCP and INP moves over several weeks. Our <a href="../blog/wordpress-core-web-vitals-2026.html">Core Web Vitals guide for 2026</a> explains how the field metrics relate to each other. If a number regressed, the usual suspects are cache invalidation on every deploy (revalidate on demand), <code>pm.max_children</code> too small for the new traffic, or a plugin that dropped a cookie on every response and disabled the CDN cache for anonymous visitors.</p>
+<p>When this work needs to hold without you watching it, the monitoring side matters as much as the tuning. Response-time thresholds on uptime checks catch the next regression before customers report it — our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting service</a> is built for exactly that, and the <a href="../blog/uptime-monitoring-best-practices.html">uptime monitoring best practices</a> post covers the baseline checks worth having in place.</p>
+
+<div class="cta-box">
+<h3>Want Expert TTFB Work?</h3>
+<p>We diagnose slow server response end to end — nginx, PHP-FPM, MySQL, and the WordPress layer — with measured before/after numbers. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get a TTFB Audit &rarr;</a>
+</div>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Measuring once.</strong> A single cold-cache run flatters or damns the setup unfairly. Ten runs, median and spread, same location.</li>
+<li><strong>Tuning the application before the server.</strong> Plugins cannot repair exhausted PHP workers, a missing opcode cache, or a noisy neighbour; check the server tiers first.</li>
+<li><strong>Caching over a broken database.</strong> Page cache hides slow queries until traffic or cache misses expose them; fix indexing and autoload bloat while the cache makes it safe to work.</li>
+<li><strong>Flushing caches during peak hours.</strong> A flush moves every request to the origin at once. Stagger it, or purge selectively per URL.</li>
+<li><strong>Believing the CDN fixed the origin.</strong> A good hit ratio hides origin problems that still punish logged-in users, crawlers, and cache misses.</li>
+<li><strong>Indexing everything.</strong> Every index slows writes and bloats storage; index the queries the slow log actually shows.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is a good TTFB for WordPress?</strong> Under 200ms from the origin server, and under 600-800ms measured from a visitor's location through a CDN. Uncached dynamic pages can hold 400-600ms on a tuned stack. If even a cached page exceeds 500ms, the problem is on the server, not the application.</p>
+<p><strong>Does TTFB affect SEO?</strong> Indirectly. TTFB is not itself a Core Web Vitals metric, but it delays everything else on the page and pushes LCP and INP up. It also correlates with crawl efficiency: consistently slow servers get crawled less often. Treat it as the operational metric underneath the ranking metrics.</p>
+<p><strong>Can TTFB be too low?</strong> Yes: below 50ms usually means an edge cache served a stale response, or the request never reached the origin. Confirm the content is current before celebrating.</p>
+<p><strong>Should I blame the CDN for a high TTFB?</strong> Only after measuring the origin directly. Curl the origin hostname and compare: if origin responds in 180ms while visitors see 1.2s, the route or cache policy is at fault; if both are slow, fix the server first.</p>
+<p><strong>Why is wp-admin slow when the front end is fast?</strong> wp-admin bypasses the page cache entirely, so it runs the full PHP stack on every request. Usual causes: the heartbeat firing every 15 seconds, admin-ajax round-trips, and a cold object cache. Page-cache tests hide this; measure wp-admin separately.</p>
+<p><strong>Do I need Redis if I already have nginx page caching?</strong> Yes, if any part of the site is dynamic. Page cache serves only fully rendered HTML to anonymous visitors; logged-in users, carts, checkout, and search bypass it. A persistent object cache keeps those requests off MySQL and speeds up wp-admin, which page cache never touches.</p>
+
+<p>Related reading: our full guide to <a href="../blog/how-to-speed-up-wordpress-site.html">speeding up WordPress</a> covers the front-end half of the problem, and the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals speed optimization service</a> is where we apply this work end to end.</p>
+
+<div class="cta-box">
+<h3>Want Expert Speed Optimization?</h3>
+<p>Our performance specialists can optimize your WordPress site to load in under 2 seconds. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get Speed Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Downtime WordPress Migration: DNS, Cutover, Rollback</title>
+<meta name="description" content="How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a rollback path that actually works.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="zero downtime wordpress migration, wordpress dns cutover, wordpress rollback plan, ttl strategy, database migration wordpress, traffic draining">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-zero-downtime-migration.html">
+<meta property="og:title" content="Zero-Downtime WordPress Migration: DNS, Cutover, Rollback">
+<meta property="og:description" content="How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a working rollback path.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Zero-Downtime WordPress Migration: DNS, Cutover, Rollback",
+ "description": "How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a working rollback path.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-zero-downtime-migration.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Is a truly zero-downtime WordPress migration possible?","acceptedAnswer":{"@type":"Answer","text":"Yes, for reads. Pre-stage the new host, sync the database continuously, and cut traffic over at the DNS or load-balancer level; readers never notice. Writes are harder: during the final seconds of cutover there is a small window where a comment or order can land on the old host. Draining traffic before the final switch closes it."}},
+  {"@type":"Question","name":"What TTL should I set before a WordPress DNS cutover?","acceptedAnswer":{"@type":"Answer","text":"Lower TTLs to 300 seconds at least 24 hours before cutover, and to 60 seconds for the final 30 minutes. After the migration is verified, raise TTLs back to 3600 seconds or higher to reduce DNS query cost."}},
+  {"@type":"Question","name":"How do I sync the WordPress database during a cutover without losing orders?","acceptedAnswer":{"@type":"Answer","text":"Take the old host read-only or drain traffic, run a final mysqldump, import it on the new host, verify row counts, then open writes. Any faster approach requires a replication relationship or a dual-write layer, which only pays off on estates of many sites."}},
+  {"@type":"Question","name":"What is the rollback plan for a failed WordPress migration?","acceptedAnswer":{"@type":"Answer","text":"Point DNS back to the old host, which must still be running with an intact database and a fresh backup. The rollback itself takes minutes via DNS if TTLs are low. Keeping the old host live and unchanged for at least 72 hours after cutover is what makes rollback real rather than theoretical."}},
+  {"@type":"Question","name":"How do I keep the WordPress site in sync before the real cutover?","acceptedAnswer":{"@type":"Answer","text":"Run scheduled rsync for wp-content and wp-config, plus a routine database export and import against the staging database. That final step means the last cutover window is a database import of seconds rather than a full re-transfer of gigabytes."}},
+  {"@type":"Question","name":"Should I use a load balancer for the cutover instead of DNS?","acceptedAnswer":{"@type":"Answer","text":"A load balancer or reverse proxy gives a cleaner cutover than DNS because switching a backend pool takes effect immediately with no TTL delay. If you control the edge layer, point the proxy at the new origin and keep the old as backup for near-instant traffic shifting and rollback."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Zero-Downtime WordPress Migration: DNS, Cutover, Rollback</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Migration</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A zero-downtime WordPress migration moves traffic from the old host to a fully pre-staged new host in a single controlled switch, so visitors keep reading, shopping, and submitting forms without interruption.</strong> Nothing about the switch should involve uploading files, rewriting URLs, or first-time testing; all of that happens days earlier against a staging hostname.</p>
+
+<p>This is the operational detail: how to pre-stage, how to close the write gap, how to cut traffic, and how to roll back in minutes if verification fails. It is the move we run on sites where an outage page is not acceptable — which is most of them.</p>
+
+<h2>What It Is: The Pre-Staged Architecture</h2>
+<p>The core idea is separation: everything that can be done early, is done early. A zero-downtime migration has three environments running simultaneously during the run-up:</p>
+<ul>
+<li><strong>Source (live).</strong> The current host, serving 100% of traffic. Untouched except for TTL reduction and being the source of sync jobs.</li>
+<li><strong>Target (staged).</strong> The new host, complete with files, database, SSL, cron, and configuration, reachable only on a private or test hostname. Never public.</li>
+<li><strong>Control plane.</strong> DNS, or a reverse proxy/load balancer in front, where the actual traffic switch happens.</li>
+</ul>
+<p>Two failure modes define the plan. First, TTL delay: DNS changes propagate slowly, so traffic splits between hosts during cutover. Second, write divergence: comments, orders, and registrations written to the old database after your last sync are lost or conflict when you cut. Everything that follows addresses those two problems.</p>
+
+<h2>Why It Matters</h2>
+<p>A conventional migration has an outage window proportional to the transfer — for a site with 10 GB of media, that can mean hours of downtime. The business cost is visible: abandoned carts, lost ad spend during the outage, support tickets, and for seasonal businesses like education enrollment, a blackout during the exact window when applications arrive. We run zero-downtime migrations across estates where that cost is unacceptable — platforms such as Emeritus, whose programme pages serve live cohorts, and GUS Education properties spanning Arden, University of Law, LSBF, GISMA and UCW, all of which have form submissions and payment traffic around the clock.</p>
+<p>There is also a credibility cost to a visible outage: a site that goes down for two hours mid-afternoon is remembered longer than any amount of speed work done afterwards. Zero-downtime migration is as much about trust as uptime.</p>
+
+<h2>How to Do It</h2>
+<h3>Step 1: Pre-stage the new host, days before</h3>
+<p>Complete the entire migration except the traffic switch. Files are transferred, the database is imported, <code>wp-config.php</code> points at the new database, and the whole stack is verified through a test hostname:</p>
+<pre><code># DNS: point only the TEST hostname at the new host — never the live one
+test.example.com   A   203.0.113.10     ; new host
+shop.example.com   A   198.51.100.7     ; old, unchanged
+
+# Add test hostname to the WordPress install without touching the database:
+#   wp-config.php, top:
+$host = $_SERVER['HTTP_HOST'] ?? 'example.com';
+define( 'WP_SITEURL', 'https://test.example.com' );
+define( 'WP_HOME',    'https://test.example.com' );</code></pre>
+<p>Browse the entire test hostname: shop, cart, checkout with a test gateway, comment submission, search, and admin login. Anything broken now is broken forever later. This is the step people skip, and it is the only reason a migration ever needs a rollback.</p>
+<h3>Step 2: Keep the target in sync</h3>
+<p>Between pre-staging and cutover, the live site keeps changing. Run scheduled syncs so the final cutover window is tiny:</p>
+<pre><code># File sync — safe to run repeatedly; --delete only after the final cutover
+0 */2 * * * rsync -az --exclude '.git' --exclude 'wp-config-test.php' \
+  /var/www/site/ newuser@newhost:/var/www/site/ >/dev/null 2>&1
+
+# Database sync — export/import against the staging DB (not live traffic)
+30 */2 * * * wp db export --single-transaction /tmp/db-sync.sql -C /var/www/site && \
+  scp /tmp/db-sync.sql newuser@newhost:/tmp/ && \
+  ssh newuser@newhost 'wp db import /tmp/db-sync.sql -C /var/www/site && wp cache flush'</code></pre>
+<h3>Step 3: Prepare the cutover</h3>
+<p>DNS TTL is the mechanism for fast traffic shifting. Lower it at least 24 hours ahead so cached records expire quickly:</p>
+<pre><code># day before cutover
+A  @  198.51.100.7   TTL 300
+A  *  198.51.100.7   TTL 300
+
+# 30 minutes before cutover: TTL 60
+#  (verify no resolver still sees the old long TTL)
+dig +nocmd +noall +answer example.com A | awk '{print $2}'</code></pre>
+<p>Have the rollback ready in a runbook form: the old host still runs, its DNS record is unchanged, and you can repoint it in under a minute.</p>
+<h3>Step 4: The cutover sequence</h3>
+<p>Execute in this order — each step is quick, and the total user-visible interruption is seconds, not minutes:</p>
+<pre><code># 1. Close the write gap: put the site into maintenance mode (30 seconds max)
+wp maintenance-mode activate -C /var/www/site   # or a .maintenance file
+
+# 2. Final database sync — this is the only full transfer, and it is a delta
+wp db export --single-transaction /tmp/final.sql -C /var/www/site
+scp /tmp/final.sql newuser@newhost:/tmp/
+ssh newuser@newhost 'wp db import /tmp/final.sql -C /newpath && wp search-replace "test.example.com" "example.com" --all-tables --skip-columns=guid'
+
+# 3. Switch traffic — DNS (TTL 60) or, faster, the proxy/load balancer backend
+#    Cloudflare-style edge switch: change the origin IP; takes seconds
+#    DNS change:
+A  @  203.0.113.10   TTL 60
+
+# 4. Verify from outside (see verification below)
+# 5. Open writes
+ssh newuser@newhost 'wp maintenance-mode deactivate -C /newpath'</code></pre>
+<p>The maintenance-mode window is deliberately seconds to under a minute: it blocks new writes during the only moment they could diverge, then reopens. Visitors see a fully rendered maintenance page or the live site — never a database error.</p>
+<h3>Step 5: Alternative cutover via reverse proxy</h3>
+<p>If you control a proxy in front — Cloudflare, nginx, Traefik, or a load balancer — the cutover is cleaner and instant:</p>
+<pre><code># nginx upstream switch: change one line, reload gracefully
+upstream wordpress {
+    server 203.0.113.10:443;   # new host
+    # server 198.51.100.7:443; # old, keep commented for rollback
+}
+location / {
+    proxy_pass https://wordpress;
+    proxy_set_header Host $host;
+}
+# nginx -t && systemctl reload nginx   # no dropped connections</code></pre>
+<p>This bypasses TTL entirely: every resolver still asks for the same IP (the proxy), and the proxy's backend changes instantly. Rollback is the reverse — one line restored and a reload. This is the pattern we recommend when clients control the edge.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Cutting DNS before the new host is verified.</strong> Publish-then-test is how SEO-damaging outages happen. Test the test hostname completely, first.</li>
+<li><strong>Forgetting to lower TTLs.</strong> A 86,400-second TTL means up to 24 hours of visitors split between hosts — the worst of both worlds, with two databases diverging. Lower TTLs 24 hours before and never skip it.</li>
+<li><strong>Losing the write window.</strong> Comments or orders arriving between the last database sync and traffic cut land in the old database and vanish. Maintenance-mode close plus a final delta sync solves it.</li>
+<li><strong>Decommissioning the old host early.</strong> Keep the old host running, unchanged, for at least 72 hours. It is your rollback plan; deleting it on cutover day removes your safety net for the sake of a month's hosting fee.</li>
+<li><strong>Not re-testing after the cut.</strong> The same verification on the live hostname, after cut, that you ran on the test hostname. CDN origin IPs, payment webhook allowlists, and mail all need re-confirmation at the final hostname.</li>
+<li><strong>Ignoring cron at the new host.</strong> Scheduled posts, sitemap pings, and backup jobs all live in the server crontab. Recreate them before cutover or they quietly die at the new host.</li>
+<li><strong>Leaving TTLs low forever.</strong> Raise them back to 3600+ after the migration ends; low TTLs cost extra DNS queries and slow the first connection for everyone.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>Check DNS propagation:</strong> <code>for ns in 8.8.8.8 1.1.1.1 9.9.9.9; do dig +short @$ns example.com; done</code> — all should show the new IP. Any resolver still returning the old IP means the old host must stay live.</li>
+<li><strong>Check the site from the new host:</strong> <code>curl -sI https://example.com | grep -i server</code> confirms which host actually answered.</li>
+<li><strong>Write-and-read test:</strong> post a comment and submit a test form on the live site within five minutes of cutover; both must appear in the new database (<code>wp comment list --format=count</code>).</li>
+<li><strong>Order continuity:</strong> on WooCommerce, place a test order after cut and confirm it exists in admin and the confirmation email arrives.</li>
+<li><strong>Log check:</strong> review PHP error and access logs on the new host for the first hour — any spike in 500s or slow requests means the rollback decision point has arrived.</li>
+<li><strong>Monitor from an external uptime checker</strong> for 24 hours; a zero-downtime migration is proven by continuous monitoring, not a single curl. Our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> engagements watch exactly this window.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is a truly zero-downtime WordPress migration possible?</h3>
+<p>Yes, for reads, and effectively for writes. Pre-stage the new host, sync continuously, close the write gap with a brief maintenance window, and switch traffic at DNS or the proxy. Visitors see either the old site or the new one, never an outage page. The only genuine interruption is the seconds-long maintenance window during final sync.</p>
+<h3>What TTL should I set before a WordPress DNS cutover?</h3>
+<p>Drop to 300 seconds at least 24 hours before, then 60 seconds for the final 30 minutes. After the migration is verified and stable, raise TTLs back to 3600 seconds or more.</p>
+<h3>How do I sync the WordPress database during a cutover without losing orders?</h3>
+<p>Take the site read-only or drain traffic, run a final <code>wp db export --single-transaction</code>, import on the new host, verify row counts, then reopen writes. Anything faster requires database replication or dual-write, which only justifies its complexity across multi-site estates.</p>
+<h3>What is the rollback plan for a failed migration?</h3>
+<p>Point DNS (or the proxy) back to the old host, which must still be running with an intact database and a current backup. With low TTLs the switch back is minutes. The single most important requirement is keeping the old host live and untouched for at least 72 hours after cutover.</p>
+<h3>How do I keep the WordPress site in sync before the real cutover?</h3>
+<p>Schedule rsync every two hours for files and a database export/import against the staging database. That turns the cutover-day transfer into a seconds-long delta import rather than a full re-transfer.</p>
+<h3>Should I use a load balancer for the cutover instead of DNS?</h3>
+<p>If you control the edge, yes. Switching an upstream or backend pool takes effect immediately with no TTL delay, gives clean traffic draining, and makes rollback a single reload. DNS remains the fallback when no proxy exists.</p>
+
+<div class="cta-box">
+<h3>Want Expert Migration Support?</h3>
+<p>We plan and execute zero-downtime migrations with full verification and rollback runbooks. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Plan My Migration &rarr;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

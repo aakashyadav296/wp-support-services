@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Accessibility: WCAG 2.2 | The People Meet</title>
+<meta name="description" content="WordPress accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress accessibility, wcag 2.2 audit, wordpress wcag checklist, wordpress accessibility testing, wcag 2.2 site owners">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-accessibility-wcag.html">
+<meta property="og:title" content="WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners">
+<meta property="og:description" content="WordPress Accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners",
+ "description": "WordPress Accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.",
+ "datePublished": "2026-12-02",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-accessibility-wcag.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Is WCAG 2.2 legally required for a WordPress site?","acceptedAnswer":{"@type":"Answer","text":"WCAG 2.2 Level AA is the standard referenced by the UK Equality Act 2010, the European Accessibility Act, and most public-sector procurement. Private-sector exemptions vary by jurisdiction, but the practical position is simple: if you sell or serve the public, AA is the level your customers and regulators work to, and lawsuits and complaints overwhelmingly cite AA failures."}},
+  {"@type":"Question","name":"Do accessibility plugins make my site compliant?","acceptedAnswer":{"@type":"Answer","text":"No plugin can read your content decisions. Overlay widgets sit on top of the site and are widely criticised by accessibility practitioners; they cannot fix a form with no labels or a button that only has colour as its affordance. The plugin part of compliance is toolbars and contrast switches for users; the compliance itself is markup, contrast, and keyboard behaviour in the theme and content."}},
+  {"@type":"Question","name":"What are the new WCAG 2.2 criteria I need to check?","acceptedAnswer":{"@type":"Answer","text":"Focus Not Obscured (2.4.11 minimum), Dragging Movements (2.5.7), Target Size Minimum 24x24 CSS pixels (2.5.8), Consistent Help (3.2.6), Redundant Entry (3.3.7), and Accessible Authentication (3.3.8) — no cognitive-function test such as a memory puzzle without an alternative. The items most sites fail in practice are target size, focus visibility under sticky headers, and authentication."}},
+  {"@type":"Question","name":"How long does an audit take, and what should it contain?","acceptedAnswer":{"@type":"Answer","text":"A ten-template audit with a manual keyboard and screen reader pass, written up against a WCAG-EM or simple-criteria checklist with screenshots and severity, is a 6–12 hour engagement. The output is a prioritised list — critical, major, minor — because a 200-item findings list gets nothing fixed."}},
+  {"@type":"Question","name":"What is the single most common WordPress accessibility failure?","acceptedAnswer":{"@type":"Answer","text":"Forms built by page builders with placeholder text instead of real label elements, followed closely by images with no alt text and buttons that rely on colour change as the only focus indicator. All three are cheap to fix in the theme and essentially invisible to site owners until an audit."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners</h1>
+   <div class="meta">By The People Meet Team · December 2, 2026 · <span class="blog-tag">Accessibility</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>WordPress accessibility is the practice of making every page, form, menu, and piece of media on a WordPress site operable and understandable for assistive-technology users, tested against the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA.</strong> For a site owner, the honest summary is this: automated tools find roughly a third of real problems, your keyboard and a screen reader find the rest, and the failures that actually get sued over are almost always the ones a five-minute manual pass reveals — unlabelled forms, colour-only focus indicators, and tap targets too small to hit.</p>
+
+<h2>What you are actually auditing</h2>
+<p>WCAG is organised into four principles — perceivable, operable, understandable, robust — with success criteria at three levels, A, AA, and AAA. AA is the legal and procurement baseline almost everywhere that mentions accessibility, and it is the level this checklist targets. You are not auditing "whether a plugin is installed"; you are auditing whether specific criteria pass on specific templates using specific content. That means the audit scope is: the home page, one content template (post or article), one listing/category page, one form page (contact, checkout), one search result, the 404 page, and the account or member area if it exists. Eight to ten templates is enough to find the pattern failures, which repeat everywhere on the site because they live in the theme.</p>
+<p>WCAG 2.2 itself added six criteria at the A and AA levels beyond 2.1: <strong>Focus Not Obscured (Minimum)</strong> (2.4.11) — the keyboard-focused element must not be entirely hidden behind sticky headers, cookie bars, or chat bubbles; <strong>Dragging Movements</strong> (2.5.7) — anything that only works as a drag must have a single-pointer alternative (sliders, drag-and-drop builders); <strong>Target Size (Minimum)</strong> (2.5.8) — targets at least 24×24 CSS pixels, with limited exceptions for spacing or equivalent alternatives; <strong>Consistent Help</strong> (3.2.6) — help and contact mechanisms in a consistent order across pages; <strong>Redundant Entry</strong> (3.3.7) — don't ask users to re-enter information already provided in the same process; and <strong>Accessible Authentication (Minimum)</strong> (3.3.8) — no cognitive-function test (puzzles, memorised codes) without an alternative such as paste-from-password-manager or a passkey. On real WordPress sites, the consistent failures across these are target sizes, focus obscured by fixed headers, and the "copy this code from email" login flows plugins love.</p>
+
+<h2>Why it matters for a WordPress site commercially</h2>
+<p>Three reasons, in order of how often each bites. Legal exposure is real but slowly realised: demand letters cite AA failures and settle for remediation plus fees, and the specific failures named in complaints read like a list of common theme outputs — contrast, focus, labels. Public-sector and institutional procurement frequently require a conformance statement, and the absence of one costs you the tender; we produce these for education clients including those running programmes branded for partners such as the University of Law, Arden, LSBF, GISMA, and UCW, where the accessibility statement is a procurement checkbox and an equity commitment in equal measure. And the practical reason that converts best: every criterion fixed is a usability fix for a wide audience — captions serve muted phones, contrast serves sunlight, keyboard support serves power users. Accessibility work is conversion work measured differently.</p>
+
+<h2>Start with the ten-minute manual pass</h2>
+<p>Before any tool, do the two checks tools cannot fake: keyboard-only navigation and a quick contrast read on your primary text/background pairs. Both take minutes and both find issues that outlive most plugin-based fixes.</p>
+<ol>
+<li><strong>Load the home page. Press Tab.</strong> Follow the focus ring visually. Fail if focus is invisible (outline removed), if focus disappears behind a sticky header, or if the first stop is not a "skip to content" link.</li>
+<li><strong>Tab through the whole page.</strong> Every interactive element — menu item, button, link, input, toggle — must receive focus in a sensible order, and the current position must always be visible on screen.</li>
+<li><strong>Operate the menu by keyboard only.</strong> Dropdowns must open with Enter or Space/Spacebar-arrow per convention, navigate with arrow keys in some widgets, and close with Escape. A menu you cannot escape is a trap.</li>
+<li><strong>Submit a form with empty fields.</strong> Errors must be listed and associated with the specific inputs, and the error text must be announced (in practice: error message in the DOM, linked via <code>aria-describedby</code>, or in a live region).</li>
+<li><strong>Zoom to 200% and check reflow at 320px.</strong> Content must reflow to a single column without two-dimensional scrolling, per 1.4.10; horizontal scrollbars on mobile are the tell.</li>
+</ol>
+
+<h2>Theme-level fixes (the ones that repeat site-wide)</h2>
+<p>Theme output accounts for most structural accessibility outcomes, which is why every theme deliverable we ship is tested against this list — the same list in the <a href="wordpress-theme-development-best-practices.html">theme development guide</a>, and the same themes that pass it are the ones a bespoke <a href="../services/catalog/custom-wordpress-theme-development.html">custom WordPress theme build</a> should be accepted on.</p>
+<pre><code>&lt;?php // In the template, first element inside body, pointing at the main landmark: ?&gt;
+&lt;a class="skip-link screen-reader-text" href="#content"&gt;Skip to content&lt;/a&gt;
+
+&lt;?php // WordPress core ships .screen-reader-text; restore it on focus: ?&gt;
+.skip-link:focus {
+    clip: auto;
+    clip-path: none;
+    height: auto;
+    width: auto;
+    position: absolute;
+    left: 8px; top: 8px;
+    z-index: 100000;
+    padding: 12px 18px;
+    background: #0071e3; color: #fff;
+}</code></pre>
+<pre><code>/*
+ * Focus visibility that survives CSS resets and sticky headers.
+ * :focus-visible keeps the ring off mouse clicks and on keyboard users.
+ */
+:where( a, button, input, select, textarea, summary, [tabindex] ):focus-visible {
+    outline: 3px solid #0071e3;
+    outline-offset: 2px;
+}
+
+/* Sticky-header offset so focused elements are never obscured:
+   scroll-margin on every anchor target and focusable section. */
+:target, :focus, section[id] {
+    scroll-margin-top: 120px;
+}</code></pre>
+<p>The <code>scroll-margin-top</code> value must exceed the real height of your sticky header — measure it in the browser, don't guess. Target sizing is the other theme fix with wide reach:</p>
+<pre><code>/* WCAG 2.2 2.5.8: 24x24 CSS pixel minimum, padding included. */
+.menu a, .button, .social-link, .footer-col a {
+    min-height: 24px;   /* 44x44 preferred for touch */
+    min-width: 24px;
+    display: inline-flex;
+    align-items: center;
+}</code></pre>
+<p>Colour contrast: normal text requires 4.5:1 against its background, large text (≥24px regular, or ≥18.66px bold) 3:1, and non-text UI elements and graphical objects 3:1. Check every palette pair you actually ship — grey body text on white at #767676 is right on the boundary and #737373 fails; the classic failing pattern is light-grey placeholder text and low-contrast footer links. Use a contrast checker, not your eyes: the failures that pass "looks fine to me" are exactly the ones a complaint quotes.</p>
+
+<h2>Content and editor-level failures (the ones content teams cause)</h2>
+<p>Structure and semantics are authored, and WordPress themes do not rescue bad authoring. The list to check on real pages: one <code>&lt;h1&gt;</code> per template and headings that descend in order without skipping levels (h2 → h4 is a fail; use <code>&lt;p&gt;</code> with CSS for emphasis instead of mis-labelled heading tags); images with a meaningful <code>alt</code> attribute where the image carries information, and empty <code>alt</code> where it is decorative — WordPress ships a field for both, and the "alt text does not match the image" failure lives entirely in editorial discipline; links whose text describes the destination ("Download the 2026 prospectus", not "click here" or "read more") — the same marks that our <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema work</a> improves, since descriptive link text and structured markup serve the same visitor; tables used for tabular data with header cells and a caption or summary, not for layout; forms with a real <code>&lt;label&gt;</code> per input, not placeholder-only — placeholders disappears on focus and fail 3.3.2 and 1.3.5 simultaneously; and media with captions for audio (a transcript is the Level A requirement, a caption track the video one).</p>
+<p>The Gutenberg editor helps with some of this and hurts with others: its heading block is a real heading tag (use it), but its image block makes the alt field easy to skip, and every embed (video, social) needs its caption discipline applied separately. Custom blocks that render markup server-side must follow the same rules — see <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> for how the render callback controls that markup.</p>
+
+<h2>WooCommerce and plugin surfaces</h2>
+<p>Commerce pages concentrate accessibility failures because most of them are high-stakes forms with their own conventions: product review stars named beyond colour ("4 out of 5 stars" read more than four gold dots); variation selectors labelled per option; the cart quantity stepper keyboard-operable with a name and value change announced; checkout fields labelled individually even when the theme hides labels visually; error summaries that move focus to the first invalid field rather than only rendering red borders; and confirmation pages reachable by keyboard confirmation — "add to cart" should move focus to the cart status, not silently append. Filtering by attributes must have names on the checkboxes, not colour swatches alone, and any "in stock" state must carry text, not just a colour. These are the same fixes listed in the <a href="woocommerce-checkout-optimization.html">checkout optimisation post</a>, for different reasons — both audiences benefit.</p>
+
+<h2>What automated tools cover — and what they cannot</h2>
+<p>Run axe DevTools (browser extension) and Lighthouse on each template, plus WAVE for a second opinion on structure. They reliably catch missing alt attributes, contrast failures computable from CSS, missing labels, empty links, duplicate IDs, malformed landmarks, and some ARIA misuse. They cannot tell you whether your alt text is <em>accurate</em>, whether the focus order is <em>sensible</em>, whether your keyboard trap is escapable, whether the "Read more" link tells you where it goes, or whether content is <em>understandable</em> — all judgements, all the majority of real user friction. Lighthouse's accessibility score is a partial automation estimate, not a conformance result, and treating a 100 as compliance is the most expensive mistake in the whole process.</p>
+<p>The non-negotiable manual passes alongside the tools: keyboard end-to-end on every template (30 minutes); one screen reader pass per template family — NVDA with Firefox on Windows, or VoiceOver with Safari on macOS — on the home page, a form page, and a listing page (an hour per pass, and expect your first to be slow); and a zoom/reflow pass. Then write it up.</p>
+
+<h2>The accessibility statement, and what it commits you to</h2>
+<p>The artefact buyers and regulators ask for is an accessibility statement — a public page stating the conformance target (WCAG 2.2 AA), the known gaps with dates, and a feedback contact. Publishing one is a commitment, so the honest sequence is: fix the critical findings first, publish a statement that lists real limitations rather than aspirational ones, and date it. The W3C's generator produces a defensible structure in an afternoon. A statement that claims full conformance on a site that has never had a manual pass is worse than no statement, because the site now has a public representation of facts you have not checked.</p>
+<p>Place the statement where the theme's consistent-help requirement expects it — linked from the footer on every page and referenced from the contact page, in the same position across templates. Add a "report an accessibility problem" route that reaches a monitored inbox, because the feedback loop is the part that catches regressions between audits. Where the site is commerce-facing, the statement's commercial value is direct: procurement teams with accessibility requirements screen vendors on the presence of exactly this document. Our <a href="../services/catalog/website-development-packages.html">development packages</a> include the statement as a deliverable on acceptance of accessibility-tested builds, so the site launches with its statement already grounded in findings rather than in hope.</p>
+
+<h2>Verification</h2>
+<p>The deliverable that makes this repeatable is a short report: per template, per criterion (cite the WCAG number like 1.4.3 Use of Colour or 2.5.8 Target Size), screenshot, severity, and the fix. Write against a conformance statement for production scope, and re-run the audit on: every theme change, every new page builder template, every WooCommerce or plugin release that touches a checked surface, and at least annually. The cheap version of the discipline is the checklist above on a monthly cadence, which keeps findings in the dozens instead of the hundreds. When the theme-level fixes listed here are already in place, the audit is genuinely a day's work; when they are missing, it is a day's work plus a remediation project, which is the difference <a href="wordpress-theme-development-best-practices.html">theme-level standards</a> make.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Is WCAG 2.2 legally required for a WordPress site?</h3>
+<p>WCAG 2.2 Level AA is the standard referenced by the UK Equality Act 2010, the European Accessibility Act, and most public-sector procurement. Private-sector treatment varies, but if you sell or serve the public, AA is the level your customers and regulators work to, and complaints overwhelmingly cite AA failures.</p>
+<h3>Do accessibility plugins make my site compliant?</h3>
+<p>No plugin can read your content decisions. Overlay widgets are widely criticised by practitioners and cannot fix a form with no labels or a colour-only focus indicator. Plugins matter for user-side controls; compliance lives in the theme markup, the contrast palette, and the content.</p>
+<h3>What are the new WCAG 2.2 criteria to check?</h3>
+<p>Focus Not Obscured (2.4.11), Dragging Movements (2.5.7), Target Size Minimum 24×24 CSS pixels (2.5.8), Consistent Help (3.2.6), Redundant Entry (3.3.7), and Accessible Authentication (3.3.8). The ones most sites fail in practice are target size, focus visibility under sticky headers, and authentication.</p>
+<h3>How long does an audit take?</h3>
+<p>A ten-template audit with manual keyboard and screen reader passes, written up per criterion with screenshots and severity, is a 6–12 hour engagement. The output is a prioritised list — critical, major, minor — because a 200-item findings list gets nothing fixed.</p>
+<h3>What is the most common WordPress accessibility failure?</h3>
+<p>Forms built by page builders with placeholder text instead of real label elements, followed by images with no alt text and buttons that rely on colour alone as the focus indicator. All three are cheap to fix in the theme and invisible to site owners until an audit finds them.</p>
+
+<div class="cta-box">
+<h3>Need an Accessibility Audit?</h3>
+<p>We audit against WCAG 2.2 AA with manual keyboard and screen reader passes and a prioritised report. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get an Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

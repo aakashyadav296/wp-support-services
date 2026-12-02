@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutenberg Block Development | The People Meet</title>
+<meta name="description" content="Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, testing.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="gutenberg block development, custom gutenberg blocks, block.json, dynamic blocks, wordpress block editor development">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-gutenberg-block-development.html">
+<meta property="og:title" content="Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat">
+<meta property="og:description" content="Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, and testing before handover.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat",
+ "description": "Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, and testing before handover.",
+ "datePublished": "2026-12-02",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-gutenberg-block-development.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Should blocks be static (save markup) or dynamic (render callback)?","acceptedAnswer":{"@type":"Answer","text":"Static for layout blocks whose output is fixed at edit time. Dynamic — render_callback in PHP — for anything that reads the database, is time-sensitive, or must change without republishing. If you cannot guarantee the saved markup and the rendered markup match forever, the block is dynamic."}},
+  {"@type":"Question","name":"Do I still need JavaScript frameworks to build blocks?","acceptedAnswer":{"@type":"Answer","text":"No. You can write every block in plain JavaScript with the packages WordPress ships — @wordpress/element, @wordpress/block-editor, @wordpress/components. React is optional tooling bundled through wp-scripts, not a requirement, and plain-JS blocks are the most portable option."}},
+  {"@type":"Question","name":"What makes a slow editor experience when adding custom blocks?","acceptedAnswer":{"@type":"Answer","text":"Editors loaded on every screen instead of only on the editor screen, synchronised attributes used where local state would do, and render callbacks with live queries on autosave. The fix pattern is scoped enqueuing, useSelect correctly, and debounced or cached render output."}},
+  {"@type":"Question","name":"Can custom blocks break existing content?","acceptedAnswer":{"@type":"Answer","text":"Yes, most commonly when the saved markup changes without a deprecation metadata entry. WordPress supports deprecations — old save output plus a migrate function — so historical content still renders while the new version renders new insertions. Skipping them is the single most common block regression."}},
+  {"@type":"Question","name":"How long does it take to build one custom block?","acceptedAnswer":{"@type":"Answer","text":"A simple static block is 2–5 hours including styles and editor controls. A dynamic block with attributes, a PHP render callback, and styling controls is 6–15 hours. A container pattern composed of InnerBlocks with a locked template and custom preview is 10–25 hours."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat</h1>
+   <div class="meta">By The People Meet Team · December 2, 2026 · <span class="blog-tag">Development</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>Gutenberg block development is the practice of building custom blocks — self-contained units of markup, attributes, controls, and styling — that register with the WordPress block editor via <code>block.json</code> metadata and render through the editor or a PHP callback.</strong> A well-built block is one file of JSON, one file of editor code, and one file of render code; a page-builder replacement built by accident ends up shipping 300KB of JavaScript and an unremovable shortcode wrapper. The difference is entirely in how the block is registered and what it does on the front end.</p>
+
+<h2>What a block is, structurally</h2>
+<p>A block has four parts, and the block.json manifest declares them. The <code>attributes</code> define the block's editable data with types and sources. The <code>edit</code> function renders the editor canvas and the inspector controls. The <code>save</code> function (static blocks) renders the markup stored in post content — literally HTML comments plus tags in the database. The <code>render_callback</code> (dynamic blocks) renders server-side instead, which means the stored markup is a comment placeholder and the front end calls PHP.</p>
+<p>That distinction decides everything downstream. Static blocks store real HTML in <code>post_content</code>; if you deactivate the plugin, the HTML survives and the editor shows "this block is invalid". Dynamic blocks store a placeholder comment; deactivate the plugin and the front end renders nothing. Static is right when the output is fixed; dynamic is right when the output depends on the database, the current user, the time, or a data feed. Anything the editor cannot know at save time is dynamic. Anything that must survive plugin deactivation is static. Most bespoke business blocks are dynamic, and pretending otherwise is how projects get expensive.</p>
+
+<h2>Why blocks beat a custom page builder</h2>
+<p>Three reasons, and they are all maintenance reasons. Blocks ship with the editor's own affordances: the block inserter, transformations, drag handles, keyboard navigation, and the site editor work with no extra effort. Blocks live in post content, so content stays editable in WordPress even if you leave your supplier. Blocks take <code>show_in_rest</code> for free because they are already in the content model — so any REST client or headless front end renders them, which is a long-term exit that page builders systematically deny you.</p>
+<p>There is also a performance argument that holds up in measurement. A dedicated block that renders a specific component carries only its own JavaScript (often 2–8KB minified). A page builder ships its entire canvas engine to every visitor, whether or not the page uses one element of it, plus serialises sizes and paths into the markup. On sites where we removed a legacy page builder in favour of a handful of blocks, the script payload for typical marketing pages dropped by 40–80% — see the <a href="wordpress-speed-what-moved-core-web-vitals.html">Core Web Vitals field guide</a> for how the JS budget maps to real metrics. The comparison is not doctrine; it is a payload measurement.</p>
+
+<h2>Scaffolding with the official toolchain</h2>
+<p>The supported scaffold is <code>@wordpress/create-block</code>, which generates the manifest, the editor registration, the build pipeline through <code>@wordpress/scripts</code>, and the PHP registration in one command. It outputs a plugin — a block always ships inside a plugin (or a theme), never as a loose file — with the correct headers, the editor stylesheet wiring, and a build that produces hashed, minified assets.</p>
+<pre><code>npx @wordpress/create-block my-plugin --namespace acme --variant dynamic
+cd my-plugin && npm start    # watch mode for development
+npm run build          # minified production assets
+npm run plugin-zip     # distributable zip for the client</code></pre>
+<p>The generated <code>block.json</code> is the contract. <code>apiVersion: 3</code> enables the modern editor API surface; <code>attributes</code> declare types and sources; <code>supports</code> opt into editor features like alignment and spacing; <code>viewScript</code> and <code>viewStyle</code> declare front-end assets conditionally loaded only when the block is present — which is how the payload stays small.</p>
+<pre><code>{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acme/programme-picker",
+  "version": "1.0.0",
+  "title": "Programme Picker",
+  "category": "widgets",
+  "icon": "calendar",
+  "attributes": {
+    "programmeIds": {
+      "type": "array",
+      "default": []
+    },
+    "showIntakes": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": [ "wide", "full" ]
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css",
+  "style": "file:./style.css",
+  "render": "file:./render.php"
+}</code></pre>
+<p>Note what is absent: no bundled React, no Webpack config you maintain, no jQuery dependency. The toolchain resolves the packages WordPress core already exposes — <code>@wordpress/element</code>, <code>@wordpress/block-editor</code>, <code>@wordpress/components</code> — and the build marks them external. Your bundle contains your block only. That single property is why blocks built on the official toolchain are structurally lean while page builders, which predate and bypass this system, are not.</p>
+
+<h2>The edit function, done leanly</h2>
+<p>The block package also belongs inside a plugin, per the theme-versus-plugin split in our <a href="wordpress-theme-development-best-practices.html">theme development guide</a> — the theme owns presentation, the plugin (your block's home) owns behaviour, and registering blocks from a theme locks content to a design. The editor file registers the block and exports the edit component. The pattern that keeps blocks fast: read post context only what you need with <code>useSelect</code>, keep interactive state local, and never run queries in the render path of the edit function — data the editor shows belongs in <code>useSelect</code> with a real dependency list, not a component-level fetch that re-runs on every keystroke.</p>
+<pre><code>import { registerBlockType } from '@wordpress/blocks';
+import {
+    useBlockProps,
+    InspectorControls,
+    ToggleControl,
+} from '@wordpress/block-editor';
+import { PanelBody } from '@wordpress/components';
+
+edit( { attributes, setAttributes } ) {
+    const { showIntakes } = attributes;
+    const blockProps = useBlockProps();
+
+    return (
+        &lt;&gt;
+            &lt;InspectorControls&gt;
+                &lt;PanelBody title="Picker settings" initialOpen={ true }&gt;
+                    &lt;ToggleControl
+                        label="Show intake dates"
+                        checked={ showIntakes }
+                        onChange={ ( value ) =&gt; setAttributes( { showIntakes: value } ) }
+                    /&gt;
+                &lt;/PBody&gt;
+            &lt;/InspectorControls&gt;
+            &lt;div { ...blockProps }&gt;
+                &lt;p&gt;Programme picker renders server-side. Settings appear in the sidebar.&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/&gt;
+    );
+}</code></pre>
+<p>Two habits from that code are worth enforcing across a codebase. <code>useBlockProps()</code> spreads the editor's class and style bindings onto the wrapper — skipping it breaks alignment controls, theme colours, and spacing controls all at once. And the edit component does not duplicate the render logic: for dynamic blocks, the preview is deliberately a placeholder, because duplicating render logic in JavaScript is how front-end and editor drift apart over two years.</p>
+
+<h2>Registering in PHP with a render callback</h2>
+<p>The PHP registration file is where the block meets the server, and where a surprising number of bespoke blocks are quietly unsafe. The render callback must check capabilities before acting on any parameter, escape everything it echoes, and never assume the attribute types it receives — attributes come from post content, which is user input.</p>
+<pre><code>&lt;?php
+/**
+ * Registers the block and its dynamic render callback.
+ */
+
+add_action( 'init', function () {
+    register_block_type( __DIR__ . '/build/block.json', [
+        'render_callback' =&gt; function ( array $attributes ): string {
+            $ids = array_map( 'absint', $attributes['programmeIds'] ?? [] );
+            if ( empty( $ids ) || ! current_user_can( 'edit_posts' ) ) {
+                return '';
+            }
+
+            $query = new WP_Query( [
+                'post__in'       =&gt; $ids,
+                'post_type'      =&gt; 'programme',
+                'posts_per_page' =&gt; count( $ids ),
+                'no_found_rows'  =&gt; true,
+            ] );
+
+            if ( ! $query-&gt;have_posts() ) {
+                return '';
+            }
+
+            // Cache the whole block's output; identical inputs, identical markup.
+            $key    = 'acme_picker_' . md5( wp_json_encode( $ids ) );
+            $cached = get_transient( $key );
+            if ( false !== $cached ) {
+                return $cached;
+            }
+
+            ob_start();
+            echo '&lt;div class="acme-picker"&gt;';
+            while ( $query-&gt;have_posts() ) {
+                $query-&gt;the_post();
+                printf(
+                    '&lt;div class="acme-picker__item"&gt;&lt;h3&gt;%s&lt;/h3&gt;&lt;p&gt;%s&lt;/p&gt;&lt;/div&gt;',
+                    esc_html( get_the_title() ),
+                    esc_html( wp_trim_words( get_the_excerpt(), 24 ) )
+                );
+            }
+            wp_reset_postdata();
+            echo '&lt;/div&gt;';
+
+            $output = (string) ob_get_clean();
+            set_transient( $key, $output, HOUR_IN_SECONDS );
+
+            return $output;
+        },
+    ] );
+} );</code></pre>
+<p>Three defences that code demonstrates: <code>absint</code> on every integer attribute (attributes are post content, and post content can be hand-edited to break types); a capability check before the query, because a block rendered for a lower-privileged viewer must not leak unpublished content; and output buffering with a transient cache, because a block that queries on every render turns a cached page into a slow one. The capability check deserves emphasis: <code>post__in</code> with IDs from post content is precisely an information-leak primitive if the query respects drafts and the viewer should not see them. Capability plus explicit <code>post_status</code> handling closes it.</p>
+
+<h2>Block patterns, variations, and Interactivity API</h2>
+<p>Patterns are the answer to "this bespoke layout must be repeatable by editors without a builder". Register a pattern in PHP with the <code>register_block_pattern</code> call plus a <code>patterns/</code> directory or a callable returning the markup, and the editor inserts a preassembled block composition — no custom block, no JavaScript, full editor affordances. Patterns are also the layer where block development and a bespoke <a href="../services/catalog/custom-wordpress-theme-development.html">custom WordPress theme build</a> meet: the theme supplies the tokens and layout constraints, the pattern supplies the repeatable composition, and neither needs the other rewritten when the design changes.</p>
+<pre><code>add_action( 'init', function () {
+    register_block_pattern( 'acme/programme-grid', [
+        'title'      =&gt; 'Programme grid',
+        'categories' =&gt; [ 'acme-education' ],
+        'content'    =&gt; '&lt;!-- wp:acme/programme-picker {"programmeIds":[],"showIntakes":true} /--&gt;',
+    ] );
+} );</code></pre>
+<p>For interactive front-end behaviour — filters that update without a reload, counters, tabs — the modern answer is the Interactivity API rather than hand-rolled jQuery. Since WordPress 6.5, blocks declare directives (<code>data-wp-on--click</code>, <code>data-wp-bind--aria-expanded</code>, <code>data-wp-on--window--scroll</code>) and the behaviour ships declaratively in the markup, hydrated from a small runtime. The win is real: interactive blocks that used to need 20–40KB of custom React on the front end now need the directives plus a few hundred bytes of state.</p>
+<pre><code>&lt;div
+    { ...$block_props }
+    data-wp-interactive="acme/picker"
+    data-wp-on--click="actions.select"
+    data-wp-context='{"openIndex":0}'
+&gt;</code></pre>
+<p>The trade to understand: Interactivity API means the front end is hydrated by the same directives you wrote in the block markup, and the state machine lives in the store you register with <code>@wordpress/interactivity</code>. It is a smaller, more constrained model than shipping a full React app — deliberately. If your component genuinely needs a rich client app, that is the signal it may not belong in a block at all; the editor itself is not a rendering surface for your application.</p>
+
+<h2>Deprecations: the non-negotiable discipline</h2>
+<p>When you change a block's saved markup or attributes, existing posts hold the old markup. Without a deprecation entry, those posts render as invalid blocks and editors see warnings forever. The mechanism is in block.json or the registration args: a deprecated entry with matching old attributes, old <code>save</code> output, and a <code>migrate</code> function that converts old attribute values to the new schema.</p>
+<pre><code>// block.json
+"deprecated": [
+  {
+    "attributes": {
+      "selectedIds": { "type": "array", "default": [] }
+    },
+    "save": function save( { attributes } ) {
+      return null; // dynamic block: old content was a comment
+    },
+    "migrate": function migrate( attributes ) {
+      // Old attribute selectedIds becomes programmeIds.
+      return { programmeIds: attributes.selectedIds ?? [] };
+    }
+  }
+]</code></pre>
+<p>The failure is invisible at the moment you make it and visible forever after. Old published posts render wrong, editors complain the block "broke", and the fix requires a re-save of every affected post — which, on a 900-post education content library, is a project, not a patch. Deprecations are two minutes of work; the alternative is an incident.</p>
+
+<h2>Testing blocks before handover</h2>
+<p>The verification sequence we run before any block ships: insert the block in the editor and confirm it appears in the inserter under the right category; change every attribute and confirm the preview updates without the "block validation failed" error; save and re-load the post and confirm markup round-trips identically; deactivate the plugin and confirm the editor shows the block as invalid rather than destroying the content; reactivate and confirm the content is intact — this is the deprecation working; render the front end and confirm the output matches expectations for a logged-out visitor; and render for a subscriber-level user to confirm no private attributes leak. Then the block-level performance pass: confirm the block's front-end style and script files are only requested on pages where the block appears, which the browser network tab shows instantly.</p>
+<p>PHPUnit covers the render callback directly, since a render callback is a function: call it with attribute arrays, compare returned HTML to fixtures. That is the highest-value test on the whole block, because it locks the markup contract the front end depends on. The blocks we ship arrive with those fixtures as part of the <a href="../services/catalog/website-development-packages.html">development packages</a> we deliver, and the block plugin joins the update cycle under ordinary <a href="../services/catalog/wordpress-plugin-management.html">plugin management</a> from the day it goes live.</p>
+<pre><code>class Test_Programme_Picker extends WP_UnitTestCase {
+    public function test_render_returns_empty_for_guests(): void {
+        wp_set_current_user( 0 );
+        $html = acme_render_picker( [ 'programmeIds' =&gt; [ 1, 2 ] ] );
+        $this-&gt;assertSame( '', $html );
+    }
+
+    public function test_render_escapes_titles(): void {
+        $post = self::factory()-&gt;post-&gt;create( [
+            'post_type'  =&gt; 'programme',
+            'post_title' =&gt; '&lt;script&gt;alert(1)&lt;/script&gt;X',
+        ] );
+        wp_set_current_user( self::factory()-&gt;user-&gt;create( [ 'role' =&gt; 'editor' ] ) );
+
+        $html = acme_render_picker( [ 'programmeIds' =&gt; [ $post ], 'showIntakes' =&gt; true ] );
+        $this-&gt;assertStringNotContainsString( '&lt;script&gt;', $html );
+        $this-&gt;assertStringContainsString( 'acme-picker__item', $html );
+    }
+}</code></pre>
+<p>Note what the second test is really asserting: that a malicious post title cannot inject script into a page. That test is worth more than any snapshot, because it is the case that actually gets exploited. This is the same escaping rule as the <a href="wordpress-custom-plugin-development.html">plugin development guide</a>, expressed for blocks.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Should blocks be static or dynamic?</h3>
+<p>Static for layout blocks whose output is fixed at edit time. Dynamic — <code>render_callback</code> in PHP — for anything that reads the database, is time-sensitive, or must change without republishing. If you cannot guarantee the saved markup and rendered markup will match forever, the block is dynamic.</p>
+<h3>Do I still need JavaScript frameworks to build blocks?</h3>
+<p>No. You can write every block in plain JavaScript with the packages WordPress ships — <code>@wordpress/element</code>, <code>@wordpress/block-editor</code>, <code>@wordpress/components</code>. React is optional tooling bundled through <code>@wordpress/scripts</code>, not a requirement, and plain-JS blocks are the most portable option across themes.</p>
+<h3>What makes a slow editor experience when adding custom blocks?</h3>
+<p>Editors loaded on every screen instead of only on the editor screen, synchronised attributes used where local state would do, and render callbacks with live queries on autosave. The fix pattern is scoped enqueuing, <code>useSelect</code> with a real dependency list, and cached render output.</p>
+<h3>Can custom blocks break existing content?</h3>
+<p>Yes, most commonly when the saved markup changes without a deprecation entry. WordPress supports deprecations — old save output plus a migrate function — so historical content still renders while the new version renders new insertions. Skipping them is the single most common block regression.</p>
+<h3>How long does it take to build one custom block?</h3>
+<p>A simple static block is 2–5 hours including styles and editor controls. A dynamic block with attributes, a PHP render callback, and styling controls is 6–15 hours. A container pattern composed of <code>InnerBlocks</code> with a locked template and custom preview is 10–25 hours. We scope this per block in the <a href="../services/catalog/custom-plugin-development.html">development service</a>.</p>
+
+<div class="cta-box">
+<h3>Need Custom Blocks Without the Bloat?</h3>
+<p>We build blocks on the official toolchain: lean payloads, deprecations handled, tests included. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get a Block Review →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules | The People Meet</title>
+<meta name="description" content="How the Pardot (Account Engagement) and Salesforce connector works: sync identity, field-level sync direction, conflict rules and verification steps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="pardot salesforce sync, salesforce connector, account engagement connector, pardot connector user, field level sync, pardot conflict rules">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/pardot-salesforce-sync-architecture.html">
+<meta property="og:title" content="Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules">
+<meta property="og:description" content="A governed field-level agreement between Pardot and Salesforce: sync identity, field direction, conflict rules and verification steps.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Pardot–Salesforce Sync Architecture: Connector Tuning and Conflict Rules",
+ "description": "A governed field-level agreement between Pardot and Salesforce: sync identity, field direction, conflict rules and verification steps.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/pardot-salesforce-sync-architecture.html"}
+ }
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Who is the Salesforce connector for Pardot connected as?","acceptedAnswer":{"@type":"Answer","text":"A dedicated Salesforce integration user with API permissions, selected as the connector user in Pardot. That user must have the Marketing User checkbox enabled and visibility to the records that need to sync, including org-wide defaults that permit read access to leads and contacts."}},
+  {"@type":"Question","name":"Should Pardot match records on email or CRM ID?","acceptedAnswer":{"@type":"Answer","text":"If your Salesforce org can contain contacts and leads sharing an email address, switch the connector to match on CRM ID rather than email. Email matching merges records that share an inbox, which destroys per-person engagement history on team aliases."}},
+  {"@type":"Question","name":"What happens when two automations write the same field?","acceptedAnswer":{"@type":"Answer","text":"The last write wins, and sync timing decides which write that is. The only reliable fix is governance: assign each synced field a single writer &mdash; either Pardot automation or Salesforce automation &mdash; and document it in a field map."}},
+  {"@type":"Question","name":"How often does Pardot sync with Salesforce?","acceptedAnswer":{"@type":"Answer","text":"The connector syncs continuously in near real time &mdash; typically every few minutes &mdash; rather than on a nightly schedule. Backlogs appear during large triggers, and the sync queue page in Pardot shows exactly what is pending or failing."}},
+  {"@type":"Question","name":"Why is a Salesforce contact not creating a Pardot prospect?","acceptedAnswer":{"@type":"Answer","text":"The three usual causes are: the sending user lacks the Marketing User checkbox, the contact's email is already attached to another prospect, or the connector user cannot see the record. Check the sync queue error report first, then the connector user's visibility."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Marketing Automation</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+
+<p>The Pardot&ndash;Salesforce connector (Pardot now sits within Salesforce as Account Engagement) is a continuous, field-level agreement between two systems: which records sync, which fields sync in which direction, and which automation wins when both platforms write the same field. Most "Pardot is broken" tickets are actually a missing line in that agreement.</p>
+
+<h2>What the connector is</h2>
+<p>The connector links one Pardot account to one Salesforce org through a dedicated connector user. It syncs leads, contacts, accounts and campaigns, plus opportunities where connected, and it runs in near real time &mdash; typically every few minutes &mdash; rather than as a nightly batch. Three settings define the architecture:</p>
+<ul>
+<li><strong>Sync identity.</strong> Records match on <strong>email address</strong> by default, or on <strong>CRM record ID</strong> when you change the connector's sync preferences. The choice is architectural, not cosmetic: email matching merges people who share a mailbox, while CRM ID matching requires every prospect to have been created by the connector.</li>
+<li><strong>Object mapping.</strong> Salesforce lead and contact records correspond to Pardot prospects; accounts correspond to Pardot accounts; Salesforce Campaigns correspond to Pardot lists in practice. Custom objects can integrate, but only through deliberate design.</li>
+<li><strong>Field-level sync direction.</strong> For each mapped field, Pardot tracks whether values flow Salesforce to Pardot, Pardot to Salesforce, both ways, or not at all. This is the single most powerful and most neglected control in the connector.</li>
+</ul>
+
+<h2>Why conflicts are inevitable without rules</h2>
+<p>Pardot automation rules, Salesforce workflows, flows and Pardot completion actions all write to the same fields. The connector then syncs whichever value the last writer produced. The pattern we find in audits is predictable: Salesforce Flow sets Lead Status based on scoring; a Pardot automation rule also writes a scoring category; both sync the same field; reps see a lead flip between statuses within an hour and stop trusting either system.</p>
+<p>There is also a subtler sync consequence: a field synced <strong>both ways</strong> with two active writers creates write contention that looks random. The remedy is not more automations; it is assigning each field exactly one writer and configuring its sync direction to match that ownership.</p>
+
+<h2>Connector tuning</h2>
+<h3>1. The connector user</h3>
+<ul>
+<li>Create a dedicated Salesforce user for the integration &mdash; never a person's account &mdash; with API-enabled permissions and visibility to the records that must sync. Field-level security and org-wide defaults must permit the connector user to read the records; a hidden record is a record that silently fails to sync.</li>
+<li>Enable the <strong>Marketing User</strong> checkbox on that user record. Without it, records the user touches do not create or update prospects &mdash; this single checkbox explains a large share of "prospect never appeared" incidents.</li>
+<li>Keep IP-login restrictions off the connector user; API integrations authenticate by token and are blocked by profile-level login-hour and IP restrictions.</li>
+</ul>
+<h3>2. Sync identity</h3>
+<ul>
+<li>Keep <strong>email matching</strong> where every person genuinely has a unique email &mdash; the common B2C and simple B2B case.</li>
+<li>Switch to <strong>CRM ID matching</strong> where your org allows shared mailboxes (team aliases, group inboxes). With email matching, two humans sharing an inbox collapse into one prospect and both lose their activity history.</li>
+<li>Standardise email case at source. As with HubSpot, mixed-case addresses evade matching rules locally and create duplicate prospects on the Pardot side.</li>
+</ul>
+<h3>3. Field-level sync direction</h3>
+<ul>
+<li>Fields Pardot owns &mdash; score, grade, Pardot campaign, engagement history &mdash; should sync <strong>Salesforce to Pardot only</strong> in the sense that Salesforce stores the value for reporting, while Pardot is the writer. Configure the direction so the Pardot side is authoritative.</li>
+<li>Fields Salesforce owns &mdash; lead status, record owner, territory, opportunity stage &mdash; should sync <strong>Pardot to Salesforce</strong> only in the sense that Pardot may read them, and Salesforce remains the writer. Do not let a Pardot automation rule overwrite them.</li>
+<li>Fields with a genuine two-way flow exist, but they must have exactly one writer per side and a documented precedence: for example, a "last contacted date" updated by Pardot syncs back, while manual edits in Salesforce are made by the rep as an exception, and the map records which wins.</li>
+<li>Design constraint: multi-select and checkbox-type fields historically carry restrictions on how many can sync per object; plan your field map with those limits in mind rather than discovering them mid-migration.</li>
+</ul>
+<h3>4. Conflict rules</h3>
+<ul>
+<li><strong>Single writer per field.</strong> Maintain a one-page field map: field, object, writer (Pardot or Salesforce), sync direction, and the reason for the direction. Review it whenever either system adds automation.</li>
+<li><strong>Precedence by object lifecycle.</strong> While a record is a lead, Salesforce's lead process owns status and ownership; conversion preserves the mapping; the prospect's marketing fields continue to be written by Pardot. Do not write the same field in two places because the timing "usually makes it fine".</li>
+<li><strong>Campaign member sync.</strong> Pardot list membership and Salesforce campaign membership are separate objects; if marketing attribution depends on them matching, map them deliberately and audit monthly rather than assuming they stay aligned.</li>
+<li><strong>Opportunity influence.</strong> Where attribution depends on prospect-contact association to opportunities, the connection is through the synced contact, so keep contact&ndash;account hygiene tight; broken associations read as lost influence.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>Create a test lead in Salesforce.</strong> Confirm the prospect appears in Pardot within a few minutes, with mapped fields populated. If it does not appear, check the sync queue error report before anything else.</li>
+<li><strong>Test each field direction.</strong> Update a Salesforce-owned field and verify it lands on the prospect; update a Pardot-owned field (for example score) and verify it lands on the lead. A field that fails in one direction has its sync setting wrong.</li>
+<li><strong>Check the connector user's permissions.</strong> Confirm the Marketing User checkbox, API-enabled profile, and field-level security on the mapped fields. These three explain most "some prospects sync, some don't" reports.</li>
+<li><strong>Reconcile counts.</strong> Compare total Salesforce leads and contacts against Pardot prospect counts weekly. Divergence beyond your known recycles points to unsynced segments &mdash; check records where the connector user lacks visibility.</li>
+<li><strong>Read the sync queue.</strong> The queue in Pardot shows pending, successful and failed sync events. A persistent backlog means an outbreak of triggers, a failed maintenance window, or records failing validation.</li>
+<li><strong>Audit for duplicate prospects.</strong> Review prospects created in the last 30 days for duplicate emails; each one is a signup form, integration or import that bypasses the connector's identity setting.</li>
+<li><strong>Field history spot-check.</strong> On three records per object, open field history in Salesforce and confirm no field is being written by two automations in the same day.</li>
+</ol>
+
+<h2>Reconnection and migration hygiene</h2>
+<ul>
+<li><strong>Reconnecting the connector</strong> re-establishes identity and sync, but field-level sync settings and field history survive the reconnection; a reconnect is not a reset. Re-run the full verification sequence afterwards rather than assuming parity.</li>
+<li><strong>Moving orgs or moving between sandbox and production</strong> breaks the connector-user relationship and the Marketing User assignment. Treat it as a fresh connector: user, permissions, checkbox, field map, test records.</li>
+<li><strong>Deactivating the connector user</strong> &mdash; which security reviews do without warning &mdash; stops all sync silently until the user is reactivated, and the sync queue accumulates a backlog. Keep the connector user out of password-rotation and auto-deactivation policies.</li>
+<li><strong>Large triggers</strong> (50,000-record imports or bulk updates) can saturate the queue. Schedule them off-peak, then watch the queue until it drains; do not stack two large triggers in one window.</li>
+</ul>
+<h3>A worked conflict, and its fix</h3>
+<p>A Salesforce flow sets Lead Status to MQL when score crosses 100. A Pardot automation rule also writes a field on pricing-page visits. Both fields are mapped sync-both-ways. Within the hour, the lead status flips: the Pardot rule's value overwrites the flow's status, and the rep sees a lead oscillate between states. The fix has three steps: Lead Status is written only by the flow and syncs Pardot-to-Salesforce as read-only in practice; the Pardot field is renamed to a marketing-owned field, synced Pardot-to-Salesforce only; the automation rule is changed to write the renamed field. Test with one lead, then agree the change with the CRM owner and record it in the field map. The generalisation: when two systems write one field, last-write-wins behaviour looks random to the business, and no amount of sync tuning fixes a governance gap.</p>
+<h3>What to audit monthly</h3>
+<p>One page, five numbers: sync queue errors outstanding, prospects not synced against source counts, field map changes since last month, connector user status, and duplicate prospects created. Anything outside the prior month's baseline gets an owner and a date.</p>
+<h3>Campaign and opportunity attribution through the connector</h3>
+<p>Attribution depends on the prospect-to-contact-to-campaign chain surviving sync. Three checks: campaign members sync with their first-touch date intact, opportunity contact roles reflect the connected contacts, and the Pardot campaign field on the prospect matches the latest campaign membership. Where they diverge, the usual cause is a campaign membership rule that adds the contact but not the prospect, or a contact-role rule that ignores converted prospects. Verify on one test campaign end to end before trusting any campaign-influenced report.</p>
+<h3>Identity edge cases</h3>
+<p>Three edge cases decide most sync-quality disputes: a lead and a contact sharing an email address (CRM ID matching handles it, email matching does not &mdash; check which setting your account uses before designing around it); a shared mailbox used by a whole team (same rule, and treat it as an alias rather than a person); and a recycled email address from a departed employee (close the old prospect, create a new one, do not merge histories across people). Record each decision in the field map; the next consultant will follow the map, and the one after that.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Connector user without Marketing User.</strong> The most common single point of failure; it fails silently, which is what makes it expensive.</li>
+<li><strong>Email matching with shared inboxes.</strong> Two people collapse into one prospect and the activity history is wrong for both.</li>
+<li><strong>Two automations writing one field.</strong> Last-write-wins behaviour looks random to the business and undermines every report.</li>
+<li><strong>Mid-project connector swaps.</strong> Changing sync identity (email to CRM ID) on a mature account needs a data audit and a plan for orphaned prospects, not a Tuesday-afternoon switch.</li>
+<li><strong>Ignoring the sync queue.</strong> Errors accumulate invisibly until a month-end report is wrong.</li>
+<li><strong>No documented field map.</strong> When the consultant leaves, so does the reasoning, and the next change reintroduces the conflict.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>Who is the connector connected as?</h3>
+<p>A dedicated Salesforce integration user with API permissions, selected as the connector user in Pardot. That user needs the Marketing User checkbox enabled and visibility to the records that must sync, including org-wide defaults that permit read access.</p>
+<h3>Should Pardot match records on email or CRM ID?</h3>
+<p>If your Salesforce org can contain contacts and leads sharing an email address, switch to CRM ID matching. Email matching merges records that share an inbox, which destroys per-person engagement history on team aliases.</p>
+<h3>What happens when two automations write the same field?</h3>
+<p>The last write wins, and sync timing decides which write that is. The only reliable fix is governance: assign each synced field a single writer and document it in a field map.</p>
+<h3>How often does Pardot sync with Salesforce?</h3>
+<p>The connector syncs continuously in near real time, typically every few minutes. Backlogs appear during large triggers, and the sync queue page shows exactly what is pending or failing.</p>
+<h3>Why is a Salesforce contact not creating a prospect?</h3>
+<p>The usual causes are the sending user lacking the Marketing User checkbox, the email already being attached to another prospect, or the connector user lacking visibility. Check the sync queue error report first, then the connector user's settings.</p>
+
+<h2>Further reading</h2>
+<p>The nurture programmes this sync supports are covered in <a href="pardot-engagement-studio.html">Pardot Engagement Studio</a>, and the parallel governance problem in <a href="hubspot-crm-data-hygiene.html">HubSpot CRM data hygiene</a>. For platform-side support see our <a href="../services/catalog/salesforce-pardot-account-engagement.html">Salesforce Pardot / Account Engagement</a> service, <a href="../services/catalog/crm-integration-via-api.html">CRM integration via API</a>, and <a href="../services/catalog/hubspot-crm-marketing-hub.html">HubSpot CRM and Marketing Hub</a> support.</p>
+
+<div class="cta-box">
+<h3>Want Your Connector Audited?</h3>
+<p>We audit connector user settings, field-level sync directions and conflict rules, and hand back a documented field map with remediation steps. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Book a Connector Review &#8594;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your setup details and what is underperforming. We diagnose the exact failing component &mdash; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../disclaimer.html">Disclaimer</a> &middot; <a href="../cookie-policy.html">Cookie Policy</a> &middot; <a href="../gdpr.html">GDPR</a> &middot; <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

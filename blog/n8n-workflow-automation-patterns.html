@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>n8n Workflow Patterns: Retries, Idempotency & Errors | The People Meet</title>
+<meta name="description" content="n8n workflow patterns for production: idempotency keys, retry backoff, error workflows, dead-letter queues and execution retention that hold up under load.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="n8n workflow patterns, n8n idempotency, n8n retry on fail, n8n error workflow, n8n dead letter queue, n8n queue mode, n8n reliability">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/n8n-workflow-automation-patterns.html">
+<meta property="og:title" content="n8n Workflow Patterns: Retries, Idempotency, and Error Workflows">
+<meta property="og:description" content="Production n8n automation depends on three patterns: idempotent writes, disciplined retries, and error workflows that catch what slips.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "n8n Workflow Patterns: Retries, Idempotency, and Error Workflows",
+ "description": "Production n8n automation depends on three patterns: idempotent writes, disciplined retries, and error workflows that catch what slips.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/n8n-workflow-automation-patterns.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Can n8n retry a failed node automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enable Retry On Fail on the node and set Max Tries and Wait Between Tries. For anything called over HTTP, combine that with exponential backoff and jitter in the workflow so a 429 or a timeout backs off instead of hammering the endpoint."}},
+  {"@type":"Question","name":"How do I make an n8n workflow idempotent?","acceptedAnswer":{"@type":"Answer","text":"Derive a deterministic idempotency key from the payload's natural key (event ID, order ID, email plus timestamp window), check it against a store such as Redis, Postgres or n8n data tables before writing, and skip the write when the key exists. Store the key with a TTL that matches the provider's replay window, typically 7 to 30 days."}},
+  {"@type":"Question","name":"What is an n8n error workflow?","acceptedAnswer":{"@type":"Answer","text":"A separate workflow whose entry node is the Error Trigger. Attach it in the main workflow's Settings. It receives the failing workflow, execution and node data, and is where you send alerts, write to a dead-letter table and optionally build a re-drive path."}},
+  {"@type":"Question","name":"Should I use n8n queue mode with a worker?","acceptedAnswer":{"@type":"Answer","text":"Once workflows run on a schedule, take webhook bursts or process records in batches, yes. Queue mode with Redis gives concurrency control, job persistence across restarts and the ability to scale workers horizontally without duplicating scheduled triggers."}},
+  {"@type":"Question","name":"How long should n8n keep execution data?","acceptedAnswer":{"@type":"Answer","text":"For most operations, prune successful executions after 7 to 14 days and keep failed executions for 30 days. Enable data pruning, set the execution max age explicitly, and save full item data only on failures where it is needed for debugging."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">n8n Workflow Patterns: Retries, Idempotency, and Error Workflows</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Automation</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+<p><strong>An n8n workflow pattern is a repeatable way of arranging nodes so that a workflow is safe to run more than once, survives partner downtime without corrupting data, and fails loudly instead of silently. In practice this comes down to three habits: a deterministic idempotency key checked before every write, retries with exponential backoff and jitter, and an error workflow attached to every workflow that touches money, customer records or email.</strong> Everything else in this piece is detail hanging off those three habits — the ones that decide whether an automation is a demo or an operational system.</p>
+
+<h2>What an n8n workflow pattern actually is</h2>
+<p>A demo n8n workflow is a straight line: trigger, a couple of HTTP calls, a write. It runs once, when you click Execute Workflow, with data you chose, on a day nothing is wrong. A production workflow meets payloads you did not choose — duplicate webhook deliveries, 429s at 09:00, a partner API that returns 200 with an error body, a Postgres lock that outlasts the HTTP timeout — and it must leave the world in the same state when it runs once or five times.</p>
+<p>A pattern is the answer to a specific failure mode. Duplicate delivery? An idempotency check. Partner rate limiting? Backoff with jitter. Silent failure at 03:00? An error workflow with alerting and a dead-letter record. The point of naming the patterns is that they compose: you can review a new workflow against a checklist in minutes instead of re-deriving reliability from first principles every sprint.</p>
+
+<h2>Why flaky automations cost more than broken ones</h2>
+<p>A broken workflow is visible: executions turn red, someone notices. A flaky workflow is expensive in a way dashboards hide. Consider the arithmetic that applies to most of the integration work we run for clients across CRM and education platforms — the pattern is the same whether the system of record is HubSpot, Salesforce or Pardot.</p>
+<p>A webhook endpoint that writes to a CRM without an idempotency key processes retried deliveries as new events. Providers like Stripe and many SaaS platforms retry failed deliveries for up to 72 hours with backoff, and some return 200 late after a timeout on their side — your endpoint sees the same logical event twice. Each duplicate is a duplicate contact, a double-charged attribution record or two identical welcome emails to the same person. Nobody notices until the monthly duplicate report or the customer who got emailed three times.</p>
+<p>Then the other direction: a workflow with no error workflow exits non-zero in the execution log and no one is paged. The average time-to-detection for a silent automation failure is measured in days, not minutes. During that window, leads are not routed, orders are not synced, and the marketing team's reports quietly drift from reality. The fix costs an hour; the silent period costs credibility. Reliability patterns are insurance against the failure mode you cannot see.</p>
+
+<h2>Idempotency: making a workflow safe to run twice</h2>
+<p>Idempotency means running the same logical operation twice produces the same state as running it once. For n8n, the discipline applies at the write boundary: before any node that creates or mutates a record, the workflow should ask "have I already done this?" and skip if the answer is yes.</p>
+
+<h3>Choosing the idempotency key</h3>
+<p>A good key is deterministic and derived from the payload's natural identity, not from the execution. Use the provider's event ID when it exists (webhook deliveries usually carry one). When it does not, compose one from the business key plus a time window:</p>
+<ul>
+<li><strong>Natural event key:</strong> <code>order:{{ $json.order_id }}:event:{{ $json.event_id }}</code> — the provider's deduplication identifier, stored with a TTL matching the provider's replay window (7–30 days is typical).</li>
+<li><strong>Composite key:</strong> <code>contact:{{ $json.email }}:sync:{{ $now.toFormat('yyyy-MM-dd-HH') }}</code> — useful for batches that may overlap, where you only want one successful sync per contact per hour.</li>
+<li><strong>Do not use</strong> <code>{{ $execution.id }}</code> — it changes on every run by design, which guarantees the check never matches.</li>
+</ul>
+
+<h3>Where to store the key</h3>
+<p>The check needs a store that supports "insert if absent" semantics, so the check and the claim are one atomic operation. Three practical options:</p>
+<ul>
+<li><strong>Redis</strong> (or Redis-compatible): <code>SET key value EX 604800 NX</code> — atomic, fast, TTL built in, ideal for high-volume webhook dedupe.</li>
+<li><strong>Postgres:</strong> a unique constraint on the idempotency key column; insert and treat error 23505 (unique violation) as "already processed". Good when you want the ledger queryable alongside the data.</li>
+<li><strong>n8n data tables:</strong> convenient for self-contained builds and lower volumes; the same rule applies — write the key first, skip on duplicate, and set an expiry column to purge old keys.</li>
+</ul>
+<p>The ordering matters. Claim the key before the external write, not after: claim, write, and if the write fails, delete the key so a retry can reprocess. If you write the data first and the workflow dies before recording the key, the next delivery re-runs and you get the duplicate you were trying to prevent.</p>
+
+<h2>Retry patterns: attempts, backoff and jitter</h2>
+
+<h3>Node-level retry settings</h3>
+<p>n8n's node settings expose <strong>Retry On Fail</strong> with two fields: <strong>Max Tries</strong> and <strong>Wait Between Tries</strong> in milliseconds. For transient partner failures this is the first line of defence:</p>
+<ul>
+<li>HTTP calls to rate-limited APIs: 4 tries, 2,000–5,000 ms wait between tries</li>
+<li>Database writes that may hit a lock: 3 tries, 500 ms wait</li>
+<li>Anything the partner documents as eventually-consistent (propagation delays): 5 tries, 1,000 ms wait</li>
+</ul>
+<p>Two cautions. First, node-level retries are blind — a flat wait with no jitter, applied by every item in a batch, can synchronise into a thundering herd against a struggling API. Second, <strong>Continue On Fail</strong> (routing to the error output) suppresses the workflow-level failure: the execution shows green even when every item failed. Use it deliberately, with an explicit branch that logs or re-drives, never as a way to make red executions go away.</p>
+
+<h3>Exponential backoff with jitter</h3>
+<p>For anything beyond a couple of retries, build backoff into the workflow rather than relying on the node setting. The shape is: attempt N waits <code>base × 2^(N-1)</code> milliseconds, plus a random component so concurrent executions do not align. A Wait node plus a small Code node computing the delay is enough:</p>
+<pre><code>// Code node: compute jittered backoff before a Wait node
+const attempt = Number($json.attempt || 1);
+const base = 1000;                 // 1 second
+const cap = 300000;                // 5 minutes
+const exponential = Math.min(base * Math.pow(2, attempt - 1), cap);
+const jitter = Math.floor(Math.random() * 1000);
+return [{ json: { delay_ms: exponential + jitter, attempt: attempt + 1 } }];</code></pre>
+<p>The loop needs a hard stop: maximum attempts (typically 5), a circuit breaker that pauses the workflow when the failure rate crosses a threshold, and a terminal branch that writes the payload to a dead-letter table when retries are exhausted. Without the stop, a workflow can retry for the maximum execution lifetime and still leave the record unprocessed and unrecorded.</p>
+
+<h2>Error workflows and dead-letter queues</h2>
+<p>Every workflow that touches customer records, payments or outbound email should have an error workflow. Attach it under <strong>Settings → Error Workflow</strong> and make its first node an <strong>Error Trigger</strong>. The error workflow receives the failed workflow, the execution data and the last node executed — everything needed to act.</p>
+<p>A production-grade error workflow does four things:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Alerts with context.</strong> A message naming the workflow, the execution ID, the failing node, the error message and a direct link to the execution. "Workflow X failed" is not an alert; the recipient must be able to judge severity without logging in first.</li>
+<li style="list-style:decimal;"><strong>Records a dead-letter entry.</strong> Write the full items payload plus the error to a dead-letter table (Postgres works well) with a status column: <code>new</code>, <code>re-driving</code>, <code>resolved</code>, <code>discarded</code>. This is the queue from which re-processing happens, and it doubles as the audit trail of everything that broke.</li>
+<li style="list-style:decimal;"><strong>Classifies the failure.</strong> A branch on error type: 429/timeout → re-drive with backoff after a cool-down; 4xx validation → page a human, retrying will not help; 5xx partner outage → park until the status page clears. Classification is what turns a dead-letter queue from a graveyard into a work queue.</li>
+<li style="list-style:decimal;"><strong>Re-drives safely.</strong> Because the dead-letter record holds the original payload and its idempotency keys, re-processing is a matter of feeding the records back into the main workflow — where the idempotency check does its job. Re-drive in small batches (25–50 items) with pauses, never as one bulk replay.</li>
+</ol>
+<p>Set the error workflow's own retries to zero. An error workflow that fails and retries can generate alert storms at exactly the moment your platform is already degraded.</p>
+
+<h2>Queue mode, concurrency and back-pressure</h2>
+<p>A single n8n process in regular mode runs scheduled triggers, webhooks and manual executions in one process. Once volume arrives, three problems appear: scheduled triggers fire per instance when you scale out, bursts of webhooks queue in memory and vanish on restart, and every workflow competes for the same CPU against your HTTP calls.</p>
+<p>Queue mode over Redis separates concerns: the main process handles triggers and enqueues jobs; workers execute them. That gives you job persistence across restarts, per-workflow concurrency limits to stop one heavy sync from starving everything else, and safe horizontal scaling because scheduled triggers register in Redis and fire once. As a working default, set production concurrency to the number of parallel HTTP calls your partner APIs tolerate, not the number of cores you have — a CRM with a rate limit of 100 requests/minute forces a lower number than most servers allow.</p>
+
+<h2>Execution data: retention, pruning and what to save</h2>
+<p>n8n stores full item data for every execution by default. On a busy instance that is how a 20 GB database becomes a 400 GB database and every execution list page becomes slow. Configure the retention side deliberately:</p>
+<ul>
+<li><strong>Enable pruning</strong> (data pruning) and set the max execution age: 7–14 days for successful executions, 30 days for failures you may still need for re-drive.</li>
+<li><strong>Save selectively at workflow level:</strong> save successful-execution data only for workflows you actively debug (low volume), and always save failed-execution data — the payload is what makes re-drive possible.</li>
+<li><strong>Keep the execution list, not the data,</strong> for volume workflows: the metadata — status, start time, duration — is what dashboards need; full item data for millions of rows is dead weight.</li>
+<li><strong>Mind PII retention.</strong> Where executions contain personal data, the retention window is not a performance choice; it should match your documented data-retention schedule, and production data in test executions should be avoided entirely.</li>
+</ul>
+
+<h2>Sub-workflows and the single-responsibility rule</h2>
+<p>The Execute Sub-workflow node is the structuring tool: extract repeated logic — "normalise a contact", "write to CRM with dedupe", "send alert" — into sub-workflows that receive data and return results. The pattern pays off three ways: a change to dedupe logic happens once; a sub-workflow can carry its own retry and error behaviour appropriate to its failure modes; and the parent's canvas stays readable enough to review in a PR.</p>
+<p>The discipline: one workflow, one trigger, one job. A workflow that polls three systems and branches on six conditions is not robust because it is clever; it is fragile because no single failure has a clean path. Where a workflow exceeds roughly 30 nodes or accumulates more than two distinct triggers, split it.</p>
+
+<h2>HTTP node specifics: timeouts, batching, pagination</h2>
+<ul>
+<li><strong>Set an explicit timeout</strong> on every HTTP Request node (a 10,000–30,000 ms cap is a reasonable default for CRUD APIs; longer only for known-slow endpoints). The default behaviour waits too long, which pins a worker slot against a partner that is already down.</li>
+<li><strong>Use Split In Batches</strong> for anything over ~50 items: process in chunks of 25–100, with a pause between batches, so a partner rate limit is never surprised and a mid-batch failure does not lose the whole set.</li>
+<li><strong>Paginate explicitly</strong> — cursor or offset, with a page-size ceiling and a maximum page count so a misbehaving endpoint that always returns "next" cannot loop forever.</li>
+<li><strong>Validate the response before continuing.</strong> A 200 response with an error body is common. One IF node checking for the error field after each critical call is cheaper than one silent bad write.</li>
+<li><strong>Send Allow Output Data on</strong> when you need downstream nodes to see failed-items alongside successes — for logging the full picture instead of aborting at first failure.</li>
+</ul>
+
+<h2>Common mistakes we see in production n8n builds</h2>
+<ul>
+<li><strong>No idempotency on webhook writes.</strong> The single most common cause of duplicate CRM records. The provider retries; the workflow complies.</li>
+<li><strong>Retrying non-idempotent endpoints with Continue On Fail.</strong> Green executions, double writes, no dead-letter. The worst of both.</li>
+<li><strong>Use of execution ID or timestamps as dedupe keys.</strong> Guarantees the check never fires.</li>
+<li><strong>No dead-letter queue.</strong> Everything is either "done" or "gone", so re-drive means forensic archaeology in old executions.</li>
+<li><strong>One mega-workflow.</strong> A branch failing three layers deep makes the whole execution red, so a cosmetic side-branch blocks the main path.</li>
+<li><strong>Unpruned execution data</strong> until the instance slows to a crawl — reliability includes the platform's own health.</li>
+<li><strong>Secrets in node parameters.</strong> Anything pasted into a Code node or a plain header ends up in exports, version control and support screenshots. Credentials belong in n8n's credential store.</li>
+</ul>
+
+<h2>Verification: proving the pattern works</h2>
+<p>Do not trust a reliability pattern you have not seen fail correctly. Four tests take an afternoon and answer the questions that matter:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Duplicate-delivery test.</strong> Fire the same event twice with the same idempotency key. Expected: the first run writes; the second exits at the dedupe branch with a logged skip; the target system holds exactly one record.</li>
+<li style="list-style:decimal;"><strong>Failure-injection test.</strong> Point one node at an endpoint returning 500, or set the credential to an invalid key. Expected: node retries with the configured backoff, then the error workflow fires — alert delivered, dead-letter row written with full payload.</li>
+<li style="list-style:decimal;"><strong>Burst test.</strong> Send 200 webhook deliveries in 10 seconds. Expected: all processed or dead-lettered, no 5xx from n8n itself, execution count matches input count, and partner API rate limits are not breached (check the partner's rate-limit headers).</li>
+<li style="list-style:decimal;"><strong>Restart test.</strong> Restart n8n mid-burst on a queue-mode setup. Expected: queued jobs resume; no dropped deliveries; the execution log shows continuity.</li>
+</ol>
+<p>Record the results in the workflow's documentation: the test date, the numbers observed and the pass criteria. That log is what a client's next audit will ask for.</p>
+
+<h2>Where these patterns are already running</h2>
+<p>These are not theoretical. The same dedupe-backoff-dead-letter stack underpins the lead-routing and CRM-sync workflows we build for education and marketing-ops clients — including teams supporting 200+ colleges across OculusIT's estate and the program-marketing operations at Emeritus (which runs campaigns for programmes from MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge) — where a duplicate applicant record or a silently dropped enrolment event is visible to real applicants. The <a href="../services/catalog/n8n-workflow-design-build.html">n8n workflow design and build</a> service page describes how we scope this work, and <a href="../services/catalog/n8n-self-hosting-maintenance.html">self-hosting and maintenance</a> covers the operational side. For scheduled jobs specifically, our <a href="../services/catalog/scheduled-cron-jobs.html">scheduled jobs service</a> uses the same patterns.</p>
+<p>Read next: <a href="n8n-webhook-integration-guide.html">n8n Webhook Integrations: Secure Endpoints, HMAC Validation, and Replay Safety</a> — the entry-point half of this story — and <a href="marketing-ops-stack-integration.html">Marketing Ops Stack Integration</a>, which applies these patterns across CRM, ESP and automation.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Can n8n retry a failed node automatically?</h3>
+<p>Yes. Enable Retry On Fail on the node and set Max Tries and Wait Between Tries. For anything called over HTTP, combine that with exponential backoff and jitter in the workflow so a 429 or a timeout backs off instead of hammering the endpoint.</p>
+<h3>Q2: How do I make an n8n workflow idempotent?</h3>
+<p>Derive a deterministic idempotency key from the payload's natural key (event ID, order ID, email plus timestamp window), check it against a store such as Redis, Postgres or n8n data tables before writing, and skip the write when the key exists. Store the key with a TTL that matches the provider's replay window, typically 7 to 30 days.</p>
+<h3>Q3: What is an n8n error workflow?</h3>
+<p>A separate workflow whose entry node is the Error Trigger. Attach it in the main workflow's Settings. It receives the failing workflow, execution and node data, and is where you send alerts, write to a dead-letter table and optionally build a re-drive path.</p>
+<h3>Q4: Should I use n8n queue mode with a worker?</h3>
+<p>Once workflows run on a schedule, take webhook bursts or process records in batches, yes. Queue mode with Redis gives concurrency control, job persistence across restarts and the ability to scale workers horizontally without duplicating scheduled triggers.</p>
+<h3>Q5: How long should n8n keep execution data?</h3>
+<p>For most operations, prune successful executions after 7 to 14 days and keep failed executions for 30 days. Enable data pruning, set the execution max age explicitly, and save full item data only on failures where it is needed for debugging.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

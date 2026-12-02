@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Support SLAs: Response vs Resolution | The People Meet</title>
+<meta name="description" content="WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, clock-pause rules, and what the fine print excludes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="WordPress support SLA, response time vs resolution time, WordPress support agreement, SLA severity levels, WordPress maintenance response, support SLA exclusions">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-support-sla-explained.html">
+<meta property="og:title" content="WordPress Support SLAs Explained: Response vs Resolution vs Restoration">
+<meta property="og:description" content="WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, and exclusions.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Support SLAs Explained: Response vs Resolution vs Restoration",
+ "description": "WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, and exclusions.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-support-sla-explained.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the difference between response time and resolution time in a WordPress support SLA?","acceptedAnswer":{"@type":"Answer","text":"Response time is how quickly the support engineer opens your ticket and starts work, measured in minutes. Resolution time is how long until the issue is fixed or an accepted workaround is in place, measured in hours or days. A vendor quoting only response time has committed to answering quickly, not fixing quickly. Always ask for both numbers, per severity."}},
+  {"@type":"Question","name":"What is a good response time for WordPress support?","acceptedAnswer":{"@type":"Answer","text":"For critical issues (site down, checkout broken, compromised), a 30 to 60 minute response with any-hours cover is the working standard for a paid provider. For standard tickets, same-business-day or next-business-day is normal. Anything slower than that on criticals should come with a proportionally lower monthly fee."}},
+  {"@type":"Question","name":"Does an SLA cover restoration or just permanent fixes?","acceptedAnswer":{"@type":"Answer","text":"That depends on the contract, and it is the most misunderstood term in WordPress support. Restoration means your site works again, even if a temporary workaround (a rollback, a hotfix, a failover) is in place. Resolution means the root cause is fixed permanently. Many SLAs promise one and quietly mean the other. Ask which clock applies and when it starts."}},
+  {"@type":"Question","name":"What is usually excluded from a WordPress support SLA?","acceptedAnswer":{"@type":"Answer","text":"Common exclusions: custom development beyond break/fix, design work, issues caused by unreviewed third-party changes, hosting infrastructure failures outside the provider's control, recovery costs from missing backups, and anything that occurred before onboarding when no baseline existed. Read the exclusions list before the inclusions list."}},
+  {"@type":"Question","name":"How is the SLA clock measured, and can it pause?","acceptedAnswer":{"@type":"Answer","text":"The clock starts when a ticket is created through a supported channel, not when you first notice the problem. It pauses when the ticket is waiting on you (access, information, approval) and resumes when you respond. Out-of-hours response coverage for critical tickets should be explicitly stated; if the contract is silent, business-hours behaviour is the default reading."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Support SLAs Explained: Response vs Resolution vs Restoration</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Support</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+<p><strong>A WordPress support SLA is a written commitment that says how quickly a provider will pick up your ticket, how quickly your site will work again, and how quickly the underlying problem will be fixed — each of those is a separate clock, and most disputes happen because a customer and a provider were reading different ones. Response means a qualified engineer has started work. Restoration means your site is functional again, even on a temporary fix. Resolution means the root cause is gone.</strong> This article defines each clock, the severity tiers behind them, the clock-pause rules nobody quotes, and the exclusions that decide whether any of it applies to your incident.</p>
+
+<h2>Why three clocks, not one</h2>
+<p>The reason the three terms exist is that a single incident produces three different outcomes at three different times. Take the common case: a fatal error on a WooCommerce checkout page after an auto-updated plugin, on a Friday evening, with a promotion running.</p>
+<ul>
+<li><strong>Response</strong> happens at minute 20: the engineer has acknowledged, reproduced the issue on staging, and identified the faulty plugin as the likely cause.</li>
+<li><strong>Restoration</strong> happens at minute 45: the plugin has been rolled back to the previous version, checkout works, orders flow again. The promotion survives. Nothing is yet known about why the update broke it.</li>
+<li><strong>Resolution</strong> happens days later: the vendor has released a patched version, or a code fix has been reviewed and applied on staging with a staged deploy scheduled — and the root cause (an incompatible change in a rarely used PHP function) is documented in your account notes.</li>
+</ul>
+<p>Every vendor can hit response numbers; that is the cheap clock. A support SLA is only worth comparing on the other two. Our <a href="managed-it-services-checklist.html">managed IT services checklist</a> sets out the same three clocks in the general IT context; this piece is the WordPress-specific version.</p>
+
+<h2>Clock 1 — Response time</h2>
+<p>Response time measures acknowledgement and engagement: a qualified engineer has opened your ticket and begun active work. The definition details that matter:</p>
+<ul>
+<li><strong>What counts as a response.</strong> An auto-reply does not. A human or machine triage message that includes a first diagnostic step, a request for missing access, or a scoped initial assessment does.</li>
+<li><strong>Where the clock starts.</strong> At ticket creation through a supported channel — support portal and designated email. Tickets raised by other channels (a DM to a personal account, a Slack message outside your plan) are not SLA tickets, and vendors are entitled to treat them as informal. If you need emergency cover, make sure the emergency channel itself is SLA-covered.</li>
+<li><strong>Which hours.</strong> Critical incidents should carry any-hours response cover. If your contract is silent, the safe assumption is business-hours response only, which is a very different product from the "24/7 support" line on the pricing page. See our <a href="uptime-monitoring-best-practices.html">uptime monitoring and escalation post</a> for the escalation timings that should sit alongside a P1 response commitment.</li>
+</ul>
+
+<h2>Clock 2 — Restoration</h2>
+<p>Restoration is the clock the business actually feels. It ends when the site or feature is usable again — through a rollback, a temporary hotfix, a failover to a maintenance page, a DNS-level mitigation, or anything that restores function. Working formats:</p>
+<pre><code>Severity 1: restoration target 4 hours; documented interim mitigation within 1 hour
+Severity 2: restoration or accepted workaround within 8 hours
+Severity 3: workaround or scheduled fix within 3 working days
+Severity 4: addressed in the next scheduled release cycle</code></pre>
+<p>Two properties make a restoration target honest. First, it needs a <strong>documented interim step</strong>: at the one-hour mark for a Severity 1, the provider states what has been done, what is being tried, and what the next step's expected time is. Silence at hour two of a four-hour restoration target is where trust dies. Second, it needs a <strong>cap on clock time</strong>: "best efforts" is not a restoration target; a number is.</p>
+
+<h2>Clock 3 — Resolution</h2>
+<p>Resolution is root-cause elimination. It ends when the underlying defect is fixed and the fix is deployed or scheduled with a named owner. In practice a resolution SLA says: within N working days, either a permanent fix is deployed, or a root-cause analysis is produced and a dated plan is attached — with the interim mitigation already in place, nothing about the business is left exposed while the permanent fix travels.</p>
+<p>Resolution commitments are the strongest quality signal a support provider can give, because they punish the habit of hitting restoration targets by patching symptoms and moving on. Ask how many tickets in the last quarter closed with a root cause documented versus "resolved by rollback, cause unknown".</p>
+
+<h2>Severity tiers</h2>
+<p>The tiers above only work if severity is defined jointly and agreed at ticket creation, not reclassified after the fact by the vendor:</p>
+<ul>
+<li><strong>Severity 1 (critical):</strong> site down, checkout or payment path broken, confirmed security compromise, data loss, or inability to publish anything. Business impact is immediate and total for a revenue path.</li>
+<li><strong>Severity 2 (high):</strong> significant functionality degraded for many users — login issues, forms not submitting, search broken, backups failing repeatedly, or an unpatched security advisory affecting your stack.</li>
+<li><strong>Severity 3 (normal):</strong> single-user or contained issues, plugin conflicts affecting edge functionality, cosmetic defects, how-to questions.</li>
+<li><strong>Severity 4 (low):</strong> enhancements, scheduled changes, documentation updates.</li>
+</ul>
+<p>The disputed middle is where most severity arguments happen (a broken plugin affecting a subset of pages). The fix is that the contract gives the customer the benefit of the doubt during business hours on Severity 1/2 classification, with a documented reclassification the customer can see and contest.</p>
+
+<h2>Clock rules: start, pause, and what resets</h2>
+<p>Four mechanics decide whether the numbers mean anything:</p>
+<ul>
+<li><strong>Clock start:</strong> ticket creation through a supported channel during covered hours. Tickets created outside covered hours start at the beginning of the covered period (for business-hours contracts) or immediately (for any-hours critical contracts).</li>
+<li><strong>Clock pause:</strong> when the provider is documented as waiting on you — credentials not supplied, staging access missing, approval pending, client-side hosting dependency unresolved. The pause must be recorded with a timestamp; a provider that pauses silently can pause indefinitely, which is why pause events must appear in the ticket timeline.</li>
+<li><strong>Clock stop on temporary mitigation:</strong> for restoration, the clock stops when function returns, even if cause remains unknown. For resolution, a verified workaround does not stop the clock; only the root-cause fix or a dated, owned plan does.</li>
+<li><strong>What resets nothing:</strong> related follow-up tickets about the same issue do not restart the clocks; the original incident clock continues until full resolution. Without this rule, vendors can game the numbers by closing and reopening.</li>
+</ul>
+
+<h2>What real SLAs cover, and what they exclude</h2>
+<p>Covered, in a well-drawn agreement: break/fix on core, themes and plugins you use; update management (not just applying updates, but pre-update backups and staging verification); backup restoration within your stated RPO/RTO; security incident response including malware triage and cleanup at agreed effort levels; monitoring-driven detection (where monitoring is in scope, the provider finds some issues before you do — see the <a href="uptime-monitoring-best-practices.html">alerting and escalation</a> layer); and monthly reporting of what was done.</p>
+<p>Excluded, typically and reasonably: custom development and feature work; design changes; issues directly caused by changes made outside the agreed change process; hosting infrastructure outages beyond the provider's diagnostic duty; recovery work dependent on backups that were never taken; content and data migration outside the stated scope; and third-party licence fees.</p>
+<p>Two exclusion clauses deserve specific scrutiny before signing: <strong>"third-party causes"</strong> must not remove the duty to diagnose — establishing that the problem is upstream is exactly when you most need the provider. And <strong>"unsupported changes"</strong> must define the change process it refers to, otherwise every incident becomes an argument about whether you or someone else was responsible. Our <a href="managed-it-services-checklist.html">managed IT checklist</a> covers the same clause patterns at the infrastructure level.</p>
+
+<h2>What happens when a target is missed</h2>
+<p>Every SLA needs its own failure clause, because targets are only real if missing them has consequences. Working forms: a service credit proportional to the monthly fee (5% of the monthly fee for a Severity 2 miss, 10% for a Severity 1 miss, with credits capped but cumulative across a rolling quarter, rather than per-incident), a mandatory root-cause write-up within 5 working days for Severity 1 misses, and a hard escalation to a named senior contact — not a generic queue — when two consecutive Severity 1 targets are missed. A monthly compliance report that shows the actual numbers against each target closes the loop and is the mechanism by which you know whether any of the rest of the document is being honoured.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Comparing only response times.</strong> "15-minute response, unlimited fixes" sounds excellent until you learn restoration was four days. Response is the only number a slow-fixing vendor can still quote confidently.</li>
+<li><strong>Ignoring clock-pause rules.</strong> Unbounded, undocumented pauses are how a 24-hour SLA becomes a two-week wait with a clean compliance record on paper.</li>
+<li><strong>Assuming 24/7 cover without reading it.</strong> Business-hours-only response on critical incidents means Friday-evening problems become Monday-morning problems.</li>
+<li><strong>No severity definition.</strong> A provider that decides severity after the fact can reclassify any incident below its own commitment.</li>
+<li><strong>Not asking how performance is measured.</strong> If the provider does not report response and restoration compliance per month, you will never know whether the SLA is being kept.</li>
+</ul>
+
+<h2>Verification step</h2>
+<p>Three checks, done before you sign or at renewal:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Ask for the last quarter's numbers.</strong> Median and 90th-percentile response and restoration times by severity, and compliance percentage. A provider that keeps execution data (we log every ticket's timeline ourselves) can produce this in minutes.</li>
+<li style="list-style:decimal;"><strong>Request a sample ticket trail, anonymised.</strong> Look for: acknowledgement content, pause events with timestamps, interim mitigation documented, root cause at closure. The trail tells you more than the SLA document does.</li>
+<li style="list-style:decimal;"><strong>Check out-of-hours reality.</strong> Who is on call, how are they paged, and does the Severity 1 any-hours commitment apply on bank holidays and weekends. Then look at your own ticket history for average first-response times outside business hours — the honest evidence of whether "24/7" is real.</li>
+</ol>
+
+<h2>Where the stack fits</h2>
+<p>Our own support commitments are written in these terms — response, restoration, resolution, with pause events logged per ticket — over on the <a href="../services/maintenance.html">WordPress support and maintenance services</a> page, with scope detail on the <a href="../services/catalog/website-care-reports-performance-audits.html">care plans and performance audit work</a>, emergency response at the <a href="../services/catalog/wordpress-emergency-support.html">emergency support catalog page</a>, and update-management SLAs at the <a href="../services/catalog/wordpress-core-theme-plugin-update-management.html">core, theme and plugin update management catalog page</a>. Related reading: <a href="managed-it-services-checklist.html">the managed IT services checklist</a>, <a href="uptime-monitoring-best-practices.html">uptime monitoring best practices</a>, and <a href="how-to-speed-up-wordpress-site.html">the WordPress speed guide</a> for the performance side of the same platform.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: What is the difference between response time and resolution time in a WordPress support SLA?</h3>
+<p>Response time is how quickly the support engineer opens your ticket and starts work, measured in minutes. Resolution time is how long until the issue is fixed or an accepted workaround is in place, measured in hours or days. A vendor quoting only response time has committed to answering quickly, not fixing quickly. Always ask for both numbers, per severity.</p>
+<h3>Q2: What is a good response time for WordPress support?</h3>
+<p>For critical issues (site down, checkout broken, compromised), a 30 to 60 minute response with any-hours cover is the working standard for a paid provider. For standard tickets, same-business-day or next-business-day is normal. Anything slower than that on criticals should come with a proportionally lower monthly fee.</p>
+<h3>Q3: Does an SLA cover restoration or just permanent fixes?</h3>
+<p>That depends on the contract, and it is the most misunderstood term in WordPress support. Restoration means your site works again, even if a temporary workaround (a rollback, a hotfix, a failover) is in place. Resolution means the root cause is fixed permanently. Many SLAs promise one and quietly mean the other. Ask which clock applies and when it starts.</p>
+<h3>Q4: What is usually excluded from a WordPress support SLA?</h3>
+<p>Common exclusions: custom development beyond break/fix, design work, issues caused by unreviewed third-party changes, hosting infrastructure failures outside the provider's control, recovery costs from missing backups, and anything that occurred before onboarding when no baseline existed. Read the exclusions list before the inclusions list.</p>
+<h3>Q5: How is the SLA clock measured, and can it pause?</h3>
+<p>The clock starts when a ticket is created through a supported channel, not when you first notice the problem. It pauses when the ticket is waiting on you (access, information, approval) and resumes when you respond. Out-of-hours response coverage for critical tickets should be explicitly stated; if the contract is silent, business-hours behaviour is the default reading.</p>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

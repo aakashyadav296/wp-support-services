@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Database Optimization: Revisions & Indexes</title>
+<meta name="description" content="Clean WordPress revisions, expired transients and bloated indexes. SQL commands, wp-cli scripts and safe schedules for trimming a large database.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress database optimization, wp_postmeta index, expired transients, wp_options autoload, wp-cli database clean, wordpress revisions">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-database-optimization.html">
+<meta property="og:title" content="WordPress Database Optimization: Revisions & Indexes">
+<meta property="og:description" content="Clean revisions, expired transients and bloated indexes with SQL, wp-cli and safe automation schedules.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Database Optimization: Revisions & Indexes",
+ "description": "Clean revisions, expired transients and bloated indexes with SQL, wp-cli and safe automation schedules.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-database-optimization.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How often should I optimise a WordPress database?","acceptedAnswer":{"@type":"Answer","text":"Run transient cleanup weekly, revision pruning weekly or fortnightly, and orphaned-postmeta cleanup monthly. A site publishing 20+ posts a day should check revision counts more often, but never prune aggressively enough to delete recent editing history."}},
+  {"@type":"Question","name":"Is it safe to delete rows from wp_postmeta?","acceptedAnswer":{"@type":"Answer","text":"Only orphaned rows — postmeta whose post_id no longer exists in wp_posts. Never delete rows for live posts: plugins and themes store WooCommerce prices, page-builder layouts, and SEO settings there. The safe deletion query joins against wp_posts first."}},
+  {"@type":"Question","name":"What is autoloaded options bloat in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Rows in wp_options with autoload set to yes are loaded into memory on every request. When that payload exceeds roughly 300–800 KB, TTFB climbs because every page request parses all of it. The usual causes are abandoned plugins and stale transients left in the options table."}},
+  {"@type":"Question","name":"Do I still need to run OPTIMIZE TABLE on InnoDB?","acceptedAnswer":{"@type":"Answer","text":"Rarely. InnoDB reclaims freed pages internally, so OPTIMIZE TABLE mostly just rebuilds the table and its indexes. It is useful once after a very large delete operation, but on a routine schedule it burns I/O with little benefit."}},
+  {"@type":"Question","name":"Does cleaning the database improve page speed?","acceptedAnswer":{"@type":"Answer","text":"It improves TTFB and memory use, and it can move LCP. A site with a 2 GB database containing 400,000 revisions will serve pages measurably slower than the same site trimmed to 200 MB, because queries scan more rows and page cache fills less often. Large gains are typical for editorially heavy sites; small gains for a brochure site."}},
+  {"@type":"Question","name":"Can I delete transients directly with SQL?","acceptedAnswer":{"@type":"Answer","text":"Yes, but use wp-cli instead. Delete expired transients with wp transient delete --expired, which uses the WordPress API and clears the object-cache copy too. Raw SQL against wp_options misses transients cached in Redis or Memcached."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Database Optimization: Revisions & Indexes</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>WordPress database optimisation is the practice of removing dead rows — old post revisions, expired transients, orphaned metadata — and repairing missing or bloated indexes so every query the site runs scans only the data it needs.</strong> The result is a smaller, faster database with a lower time to first byte, not just tidy tables.</p>
+<p>This is a technical walkthrough with the exact commands: what to measure, what to delete, what to index, and how dangerous each operation is if you get it wrong. Everything here runs against live WordPress installs; nothing is theoretical.</p>
+
+<h2>What It Is: The Four Sources of Bloat</h2>
+<p>An out-of-the-box WordPress database grows in four predictable ways. Learn these and you can size the problem on any site in fifteen minutes.</p>
+<h3>1. Post revisions</h3>
+<p>WordPress saves a revision on every update, and on every autosave. A page edited fifty times carries fifty-three rows, each holding a near-copy of the content in <code>wp_posts</code> plus its metadata in <code>wp_postmeta</code>. Sites that run long editorial workflows commonly accumulate 100,000–400,000 revision rows. Because of the way revisions also add guidance comments and meta entries, the real footprint is usually 30–60% larger than the raw <code>wp_posts</code> count suggests.</p>
+<h3>2. Transients and the options table</h3>
+<p>Transients are temporary key-value rows in <code>wp_options</code> (or <code>wp_sitemeta</code> on multisite) with an expiry timestamp. Plugins that fail to clean up after removal leave thousands of expired rows behind. Worse, many of those rows still have <code>autoload = 'yes'</code>, which forces WordPress to parse them into memory on <em>every request</em>. Anything beyond roughly 300–800 KB of autoloaded options is a measurable TTFB penalty.</p>
+<h3>3. Orphaned commentmeta, postmeta, and term relationships</h3>
+<p>When rows are deleted — a post trashed, a comment removed, a term deleted — child rows in <code>wp_postmeta</code>, <code>wp_commentmeta</code>, <code>wp_term_relationships</code>, and <code>wp_term_taxonomy</code> counts are frequently left behind. Plugins that batch-delete posts (import tools, GDPR erasers, duplicate-content cleaners) are the usual offenders. Orphans are harmless to correctness but add scan cost to joins and make table optimisation misleading.</p>
+<h3>4. Missing and bloat indexes</h3>
+<p>WordPress ships with sane but minimal indexes. The classic gap: <code>wp_postmeta</code> indexes <code>meta_key</code> but not <code>meta_value</code>, so any query filtering on a custom field does a full scan. WooCommerce products stored as meta (prices, visibility flags, stock status) make this acute — a shop with 20,000 products and slow shop loops is usually an indexing problem, not a hosting one. Conversely, plugin tables loaded with redundant indexes slow every write.</p>
+
+<h2>Why It Matters</h2>
+<p>Database size and shape feed directly into the site's response time. Three concrete effects:</p>
+<ul>
+<li><strong>TTFB.</strong> Dynamic queries (search, archives with meta filters, WP_Query with meta clauses) scale with rows scanned. Trimming revisions and adding the right index routinely takes 400–800 ms off an admin or search page.</li>
+<li><strong>Memory.</strong> Autoloaded options load into PHP memory on every uncached request. A 1 MB autoload payload eats ~1 MB of PHP memory per process before any real work begins, which under concurrency pushes stack usage and swap risk up.</li>
+<li><strong>Cache efficiency.</strong> Page and object caches hit less often when queries are slow and memory is tight. A trimmed database keeps hot queries inside the cache budget, which interacts directly with the <a href="../blog/wordpress-redis-object-caching.html">Redis object-cache hit rate</a> covered separately.</li>
+</ul>
+<p>Two reference points from real programmes: OculusIT supports hosting for 200+ colleges, and their size of estate means database hygiene is the difference between a 60 ms and a 600 ms admin query on shared content platforms; Emeritus runs high-traffic programme pages under marketing campaigns where a slow archive query becomes a failed Core Web Vitals submission. Both estates benefit more from routine pruning than from hardware.</p>
+
+<h2>How to Do It: Measuring, Then Cleaning</h2>
+<p>Order matters: measure, back up, prune, index, verify. Never prune first.</p>
+<h3>Step 1 — Baseline the database</h3>
+<p>Get sizes and row counts before touching anything:</p>
+<pre><code>wp db query "SELECT table_name AS 'Table', ROUND((data_length+index_length)/1024/1024,1) AS 'MB',
+ TABLE_ROWS FROM information_schema.TABLES WHERE table_schema = DATABASE() ORDER BY (data_length+index_length) DESC;"</code></pre>
+<p>Then count the specific culprits:</p>
+<pre><code>-- revision rows and their share of wp_posts
+SELECT COUNT(*) AS revisions FROM wp_posts WHERE post_type = 'revision';
+SELECT post_type, COUNT(*) FROM wp_posts GROUP BY post_type ORDER BY COUNT(*) DESC;
+
+-- autoloaded options payload (bytes) — the single most useful number on any WP audit
+SELECT SUM(LENGTH(option_value)) AS autoload_bytes, COUNT(*) AS rows_ct
+ FROM wp_options WHERE autoload = 'yes';
+
+-- expired transients sitting in wp_options
+SELECT COUNT(*) AS expired FROM wp_options WHERE option_name LIKE '%_transient_timeout_%'
+ AND option_value < UNIX_TIMESTAMP();</code></pre>
+<p>Rule-of-thumb thresholds: revisions under 10% of total posts; autoloaded options under 300 KB on a light site and under 800 KB on a plugin-heavy one; expired transients at zero (wp-cron should purge them twice daily by default).</p>
+<h3>Step 2 — Prune revisions</h3>
+<p>Set a cap so this stops recurring — five revisions is ample for almost every editorial process:</p>
+<pre><code>// wp-config.php
+define( 'WP_POST_REVISIONS', 5 );</code></pre>
+<p>Then prune the backlog. wp-cli is preferred because it fires the correct hooks:</p>
+<pre><code>wp post delete $(wp post list --post_type=revision --field=ID --format=ids) --force
+# or, via plugin-free SQL (back up first — this cannot be undone)
+DELETE FROM wp_posts WHERE post_type = 'revision';</code></pre>
+<p>For WooCommerce and high-edit sites, do it in batches during low-traffic windows rather than one statement on a production primary.</p>
+<h3>Step 3 — Clear expired transients</h3>
+<pre><code>wp transient delete --expired
+wp cache flush
+# multisite network-wide
+wp site list --field=url | xargs -n1 -I% wp --url=% transient delete --expired</code></pre>
+<p>Then audit leftover autoloaded options. The largest rows are usually abandoned plugin caches — remove or de-autoload them: <code>UPDATE wp_options SET autoload='no' WHERE option_name = 'the_abandoned_cache';</code> after confirming nothing reads it.</p>
+<h3>Step 4 — Remove orphans safely</h3>
+<pre><code>DELETE pm FROM wp_postmeta pm LEFT JOIN wp_posts p ON p.ID = pm.post_id
+ WHERE p.ID IS NULL LIMIT 20000;
+
+DELETE cm FROM wp_commentmeta cm LEFT JOIN wp_comments c ON c.comment_ID = cm.comment_ID
+ WHERE c.comment_ID IS NULL LIMIT 20000;
+
+DELETE tr FROM wp_term_relationships tr LEFT JOIN wp_posts p ON p.ID = tr.object_id
+ WHERE p.ID IS NULL LIMIT 20000;</code></pre>
+<p>The <code>LIMIT</code> matters on large tables — it keeps the statement inside a small transaction window. Run repeatedly until it affects zero rows.</p>
+<h3>Step 5 — Indexes: add what's missing</h3>
+<p>For meta queries, the established pattern is an index sized to cover common values without ballooning storage. Add on a staging copy first and measure:</p>
+<pre><code>-- enable meta_value filtering for WooCommerce-style queries
+ALTER TABLE wp_postmeta ADD INDEX wp_postmeta_meta_value ( meta_value(191) );
+
+-- taxonomies joined in archive queries
+ALTER TABLE wp_term_relationships ADD INDEX term_relationships_obj ( object_id );
+ALTER TABLE wp_comments ADD INDEX comment_approved_type ( comment_approved, comment_type, comment_date_gmt );</code></pre>
+<p>Confirm the effect with EXPLAIN before and after — the score is the difference between type=ALL (full scan) and type=ref/range on the same query. Also check for <em>over</em>-indexing on plugin tables: action scheduler (<code>wp_actionscheduler_actions</code>) and similar job tables slow on every insert when someone has added duplicate indexes; drop index duplicates only after comparing claims against queries.</p>
+<h3>Step 6 — Automate without risk</h3>
+<p>Put the safe operations on a schedule and leave the destructive ones to a human. This cron pattern is what we install on maintenance plans:</p>
+<pre><code># weekly: transient purge + revision cap enforcement (idempotent, zero data risk)
+15 3 * * 1 wp transient delete --expired --allow-root --path=/var/www/site
+15 3 * * 1 wp db optimize --allow-root --path=/var/www/site
+# monthly: orphan sweep (batched, logged)
+30 4 1 * * /usr/local/bin/wp-orphan-sweep.sh >> /var/log/wp-db-maintenance.log 2>&1</code></pre>
+<p>Every destructive job writes to a log and runs <code>wp db export</code> to off-site storage first — the same discipline as our <a href="../services/catalog/wordpress-backup-disaster-recovery.html">backup and disaster-recovery</a> engagements.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Deleting all revisions indiscriminately.</strong> On a live site with drafts in progress, bulk deletion loses in-flight edits. Cap first, prune in windows, keep the last 24 hours of revisions.</li>
+<li><strong>Running "optimisation plugins" blindly.</strong> They delete transients while Redis still serves them from cache, prune revisions without hooks, and — the worst one — drop and rebuild every index, which on a large <code>wp_postmeta</code> can take minutes and briefly blocks writes.</li>
+<li><strong>Adding indexes without measuring.</strong> An index on a low-cardinality column (like <code>post_status</code>) increases write cost and is ignored by the optimiser. Verify with EXPLAIN.</li>
+<li><strong>Ignoring autoload.</strong> Cleaning rows but leaving <code>autoload='yes'</code> on plugin caches removes the rows and keeps the cost.</li>
+<li><strong>Optimising a database you're about to migrate.</strong> Prune, then migrate — not the other way round. See the <a href="../blog/wordpress-hosting-migration-guide.html">hosting migration guide</a> for the ordering.</li>
+<li><strong>No backup before SQL.</strong> A typo in a DELETE without a WHERE runs fine until it doesn't. Take a dump first; it costs seconds.</li>
+</ul>
+
+<h2>Verification</h2>
+<ol>
+<li><strong>Re-run the baseline queries.</strong> Revisions under target; expired transients at zero; autoload payload down by the expected proportion. Record the numbers before and after.</li>
+<li><strong>EXPLAIN your slow queries.</strong> The slowest query from the Query Monitor plugin, run before and after indexing, should move from type=ALL to type=ref/range with far fewer rows examined.</li>
+<li><strong>Check table health:</strong> <code>wp db check</code> and <code>wp db size</code>. A healthy install reports clean and a size matching the trimmed footprint.</li>
+<li><strong>Load-test one dynamic page.</strong> Re-measure TTFB on a search or archive page with k6 or ab; expect a visible drop, not noise.</li>
+<li><strong>Review the cron log</strong> across two scheduled runs — the batch scripts must report zero-affected rows eventually, proving the sweep completed rather than stalling.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>How often should I optimise a WordPress database?</h3>
+<p>Transient cleanup weekly, revision pruning weekly or fortnightly, and orphan sweeps monthly. Sites publishing 20+ posts a day warrant weekly revision checks. Destructive full prune should stay manual unless you have rehearsed the rollback.</p>
+<h3>Is it safe to delete rows from wp_postmeta?</h3>
+<p>Only orphaned rows whose <code>post_id</code> no longer exists in <code>wp_posts</code>. The join-based DELETE in this post is safe because it refuses to touch meta owned by a live post. Blindly deleting meta for live posts breaks WooCommerce prices, page-builder layouts, and SEO settings.</p>
+<h3>What is autoloaded options bloat?</h3>
+<p>Rows in <code>wp_options</code> with <code>autoload='yes'</code> are loaded into memory on every uncached request. Beyond roughly 300–800 KB the payload itself becomes a TTFB problem, as PHP parses all of it before rendering. Measure it with the SUM(LENGTH(option_value)) query; anything over 1 MB needs immediate work.</p>
+<h3>Do I still need to run OPTIMIZE TABLE on InnoDB?</h3>
+<p>Rarely. InnoDB reuses freed pages internally, so OPTIMIZE TABLE mainly rebuilds the file and its indexes — useful once after a very large delete, wasteful as a weekly cron. Prioritise pruning and indexing; run OPTIMIZE only when a delete actually shrank a table dramatically.</p>
+<h3>Does cleaning the database improve page speed?</h3>
+<p>Yes, most visibly on TTFB and memory. Editorially heavy sites — thousands of posts and revisions — routinely see 400–800 ms come off dynamic pages. A static ten-page brochure site will barely move, and there the priority is server response instead, as our <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimisation guide</a> covers.</p>
+<h3>Can I delete transients directly with SQL?</h3>
+<p>Prefer wp-cli (<code>wp transient delete --expired</code>), because it clears the object-cache copy too. Raw SQL misses transients already loaded into Redis, leaving stale cache that reintroduces the very rows you deleted.</p>
+
+<div class="cta-box">
+<h3>Want Expert Database Optimisation?</h3>
+<p>We clean, index and schedule WordPress database maintenance with backups and rollback at every step. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get Speed Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Web Vitals in 2026: LCP, INP & CLS for WordPress</title>
+<meta name="description" content="A technical guide to Core Web Vitals in 2026: LCP, INP and CLS targets, how Google measures them, and practical WordPress fixes with real numbers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="core web vitals 2026, wordpress core web vitals, LCP INP CLS, largest contentful paint, interaction to next paint, cumulative layout shift">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-core-web-vitals-2026.html">
+<meta property="og:title" content="Core Web Vitals in 2026: LCP, INP & CLS for WordPress">
+<meta property="og:description" content="LCP, INP and CLS targets for WordPress in 2026, with the field-data measurement method and practical fixes you can verify.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Core Web Vitals in 2026: LCP, INP & CLS for WordPress",
+ "description": "LCP, INP and CLS targets for WordPress in 2026, with the field-data measurement method and practical fixes you can verify.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-core-web-vitals-2026.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Which Core Web Vitals metrics does Google actually use for ranking?","acceptedAnswer":{"@type":"Answer","text":"Google uses three: Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). LCP should be 2.5 seconds or faster, INP 200 ms or less, and CLS 0.1 or lower, measured at the 75th percentile of page views."}},
+  {"@type":"Question","name":"What is a good INP score for a WordPress site in 2026?","acceptedAnswer":{"@type":"Answer","text":"A good INP is 200 ms or less at the mobile p75. Scores between 200 ms and 500 ms need improvement; above 500 ms is rated poor. Interactive pages with heavy JavaScript typically land between 150 ms and 350 ms, so the limiting factor is usually main-thread work, not network time."}},
+  {"@type":"Question","name":"Are Core Web Vitals still a ranking factor in 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes. Page experience signals, including Core Web Vitals, remain part of Google's ranking systems and act as tie-breakers between otherwise comparable pages. They are not a substitute for relevance and content quality, but weak metrics remove one measurable advantage from your listings."}},
+  {"@type":"Question","name":"Why is my Lighthouse Core Web Vitals score green but Search Console reports poor URLs?","acceptedAnswer":{"@type":"Answer","text":"Lighthouse runs a single lab test on one simulated device, while Search Console reports 28-day rolling field data from real users at the 75th percentile. A green lab score does not cover slow devices, slow networks, or personalised pages such as WooCommerce carts and logged-in dashboards."}},
+  {"@type":"Question","name":"Can plugins alone fix Core Web Vitals in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Plugins fix the common causes — unoptimised images, render-blocking scripts, missing dimensions — but they cannot repair slow server response time, oversized hero images baked into a theme, or third-party tags that block the main thread. Expect plugins to cover roughly half the problem on a typical WordPress site."}},
+  {"@type":"Question","name":"How long does it take for Core Web Vitals improvements to show in Search Console?","acceptedAnswer":{"@type":"Answer","text":"Field data updates on a rolling 28-day window, so an improvement only fully appears after a month of sustained traffic. You can confirm the change earlier using CrUX field data per URL or your own real-user monitoring, but the Search Console report will lag by design."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Core Web Vitals in 2026: LCP, INP & CLS for WordPress</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>Core Web Vitals are three specific performance metrics — Largest Contentful Paint, Interaction to Next Paint, and Cumulative Layout Shift — that measure how quickly a page renders its main content, how promptly it responds to input, and how visually stable it is while loading.</strong> Google holds each metric to a defined threshold and scores your site on real user data, not synthetic tests alone, so any WordPress performance work that ignores field data is guesswork.</p>
+<p>This guide is written for engineers and site owners who need to pass Core Web Vitals on a real WordPress stack, not just in a demo. Every section states the target, explains the measurement method behind it, and gives the specific fix — with the numbers to verify against afterwards.</p>
+
+<h2>What It Is: The Three Metrics and Their Targets</h2>
+<p>Core Web Vitals has been three metrics since March 2024, when Interaction to Next Paint (INP) replaced First Input Delay (FID). The thresholds have not changed for 2026, but what has changed is emphasis: INP is scored against a wider interaction set, and Google weighs responsive interactions more heavily on mobile, where the majority of WordPress traffic originates.</p>
+<h3>Largest Contentful Paint (LCP) — target: 2.5 seconds or less</h3>
+<p>LCP marks the moment the largest content element in the viewport finishes rendering. On a typical WordPress page that element is the hero image (roughly 70% of pages), an H1 heading, a video poster frame, or a background image loaded via CSS. The measurement counts sub-parts: time to first byte, resource load delay, resource load time, and render delay. A realistic budget for the 2.5-second target on a shared or VPS stack looks like this:</p>
+<table style="width:100%;border-collapse:collapse;margin:14px 0;">
+<tr style="text-align:left;border-bottom:2px solid var(--border,#d2d2d7);"><th style="padding:8px 6px;">Phase</th><th style="padding:8px 6px;">Budget</th><th style="padding:8px 6px;">What consumes it</th></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">TTFB</td><td style="padding:8px 6px;">≤ 800 ms</td><td style="padding:8px 6px;">PHP execution, database queries, uncached pages</td></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Resource load delay</td><td style="padding:8px 6px;">≤ 200 ms</td><td style="padding:8px 6px;">Hero image discovered late by the preload scanner</td></tr>
+<tr style="border-bottom:1px solid #e8e8ed;"><td style="padding:8px 6px;">Resource load time</td><td style="padding:8px 6px;">≤ 1,000 ms</td><td style="padding:8px 6px;">Uncompressed hero image, no CDN edge cache</td></tr>
+<tr><td style="padding:8px 6px;">Render delay</td><td style="padding:8px 6px;">≤ 500 ms</td><td style="padding:8px 6px;">Render-blocking CSS, synchronous JS, web fonts</td></tr>
+</table>
+<h3>Interaction to Next Paint (INP) — target: 200 ms or less</h3>
+<p>INP measures the full latency of every interaction a user makes — taps, clicks, and key presses — and reports the worst one (with a small concession for outliers). It breaks down into input delay (waiting for the main thread), processing time (your event handlers), and presentation delay (rendering the result). Under 200 ms feels instant; anything above 500 ms reads as broken, and that is the level many WordPress sites with heavy page builders and tag managers actually report.</p>
+<h3>Cumulative Layout Shift (CLS) — target: 0.1 or less</h3>
+<p>CLS multiplies the share of the viewport that moved by the distance it moved, summed across unexpected shifts. A score of 0.1 means roughly a tenth of the viewport jumped mid-load. On WordPress the usual causes are images without dimensions, web fonts swapping in, cookie banners and ads injecting at the top of the page, and late-loading embeds pushing content down.</p>
+
+<h2>Why It Matters on WordPress Specifically</h2>
+<p>WordPress sites fail Core Web Vitals more often than minimal or static sites for structural reasons, and knowing which ones apply to you determines where to spend the effort:</p>
+<ul>
+<li><strong>Empress-load patterns.</strong> Themes ship full CSS frameworks and jQuery-era JavaScript that most pages never use. Every visitor pays for the code the designer used once on the homepage.</li>
+<li><strong>Dynamic pages.</strong> Anything generated per request — carts, account pages, search results — cannot be fully page-cached, so server response time stays on the critical path.</li>
+<li><strong>Plugin sprawl.</strong> A typical business site runs 20–35 plugins. Each adds CSS, JS, and often its own web fonts and AJAX calls, all of which compete for main-thread time and bandwidth.</li>
+<li><strong>Media bloat.</strong> Original uploads land at full resolution with no next-gen format and no explicit dimensions, which hits LCP directly and CLS indirectly.</li>
+</ul>
+<p>Fixing a site in this state is not a matter of installing one optimisation plugin. We have run Core Web Vitals remediation programmes for education-sector platforms — including OculusIT, which manages hosting for more than 200 colleges, and Emeritus, whose programme pages carry embeds from MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge — and the pattern is consistent: server-side work and image handling recover LCP, JavaScript and third-party tag discipline recover INP, and template changes recover CLS.</p>
+
+<h2>How to Measure: Field Data vs Lab Data</h2>
+<p>Before changing anything, establish which measurement you are being judged on. Google uses <strong>field data (CrUX)</strong> — real Chrome users, 28-day rolling window, reported at the 75th percentile — for both ranking and the Search Console Core Web Vitals report. <strong>Lab data</strong> (Lighthouse, PSI simulation) tells you what a fast, throttled device sees on a single run. Both matter, but only field data tells you whether you passed.</p>
+<p>Key measurement facts worth internalising:</p>
+<ul>
+<li>CrUX reports at <strong>origin level and URL level</strong>. A single slow template can pass at origin level and still fail the important URLs in Search Console.</li>
+<li>Field data splits by <strong>form factor</strong>. Phone and desktop numbers differ; phone is almost always worse and almost always the one that matters.</li>
+<li>The 75th percentile rule means a 26-second outlier on one connection does not sink you, but a consistently slow 3.5 seconds across 25% of visits does.</li>
+<li>New pages need roughly a month of traffic before field data exists. For a freshly launched site, monitor with real-user measurement (RUM) from day one.</li>
+</ul>
+<p>For an actionable check at the command line, query the CrUX API directly against a URL rather than relying on a homepage screenshot of PSI:</p>
+<pre><code>curl -s "https://chromeuxreport.googleapis.com/v1/records:queryRecord" \
+ --header "Content-Type: application/json" \
+ --data '{"url":"https://example.com/pricing/","formFactor":"PHONE"}' \
+ | jq '.record.metrics | {lcp:.largest_contentful_paint, inp:.interaction_to_next_paint, cls:.cumulative_layout_shift}'</code></pre>
+<p>For continuous measurement in the browser, add the <code>web-vitals</code> library and report to your analytics endpoint. This gives you the same percentile picture Google builds, but for your own traffic:</p>
+<pre><code>import {onLCP, onINP, onCLS} from 'web-vitals';
+function send(metric) {
+  navigator.sendBeacon('/rum.php', JSON.stringify({
+    id: metric.id, name: metric.name,        // 'LCP' | 'INP' | 'CLS'
+    value: metric.value, rating: metric.rating
+  }));
+}
+onLCP(send); onINP(send); onCLS(send);</code></pre>
+
+<h2>How to Fix Each Metric on WordPress</h2>
+<h3>LCP fixes that hold up on shared hosting</h3>
+<ul>
+<li><strong>Preload the hero resource.</strong> Add <code><link rel="preload" as="image" href="..." fetchpriority="high"></code> in the head so the preload scanner finds it in the first pass instead of waiting for CSS. Many WordPress image plugins generate this automatically — verify it is emitting for the actual hero, not a thumbnail.</li>
+<li><strong>Set fetchpriority on the hero <code><img></code>.</strong> Chrome raises the priority of images marked <code>fetchpriority="high"</code>; markup it manually when a theme strips attributes.</li>
+<li><strong>Cut the hero transfer.</strong> Serve WebP or AVIF at the display width, not the original 4,000 px upload. A hero that drops from 1.8 MB to 180 KB moves LCP by close to a second on a 4G connection.</li>
+<li><strong>Attack render delay.</strong> Inline critical CSS, defer non-critical CSS, and load fonts with <code>font-display: swap</code> plus a preload. Fonts blocking paint is still the most common 300–900 ms render delay we see.</li>
+<li><strong>Fix TTFB first if it is over 1 second.</strong> No amount of front-end tuning compensates for a 2.5-second server response on mobile. See the companion guide on <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimisation for WordPress</a>.</li>
+</ul>
+<h3>INP fixes: give the main thread back its 200 ms</h3>
+<p>INP work is front-end engineering work. Ranked by effect per hour spent:</p>
+<ul>
+<li><strong>Remove unused JavaScript.</strong> Audit scripts with the Coverage tab; a page builder shipping 600 KB of JS for a contact form is the most common single win, often worth 100–250 ms of INP.</li>
+<li><strong>Break up long tasks.</strong> Split sync work into chunks under 50 ms, yielding between them. In modern Chrome, <code>await scheduler.yield()</code> or an <code>isInputPending()</code> check keeps interactions responsive; on older targets, chunk with <code>setTimeout(..., 0)</code>.</li>
+<li><strong>Defer third-party tags.</strong> Tag Manager containers, chat widgets, heatmap scripts, and ad scripts should load on <code>load</code> or on first interaction — never before. Each typically costs 40–150 ms of input delay.</li>
+<li><strong>Debounce expensive handlers.</strong> Search-as-you-type hitting <code>admin-ajax.php</code> on every keystroke is a reliable INP killer; debounce to 250–300 ms and add a request-in-flight guard.</li>
+<li><strong>Move work off the main thread.</strong> Filtering, sorting, and search over large datasets belong in a web worker, especially on WooCommerce category pages with hundreds of products.</li>
+<li><strong>Use <code>content-visibility: auto</code></strong> on long below-the-fold sections. The browser skips rendering off-screen content, cutting processing time on scroll-heavy pages.</li>
+</ul>
+<h3>CLS fixes: reserve space, move nothing</h3>
+<ul>
+<li><strong>Dimensions on every image and embed.</strong> WordPress has added <code>width</code>/<code>height</code> to <code>img</code> tags since 5.6 for templates that follow core conventions — but theme overrides and older builds often emit bare tags. Fail any image without explicit dimensions.</li>
+<li><strong>Reserve slots for injected content.</strong> Cookie banners, newsletter pop-ups, and ad units get fixed-height containers or <code>min-height</code> matched to the real unit, placed at the bottom or injected after interaction.</li>
+<li><strong>Preload or match fonts.</strong> Prefer <code>font-display: optional</code> for decorative text and <code>font-display: swap</code> plus <code>size-adjust</code> for body copy, so the fallback metric matches. Metric-adjusting fonts removes the swap shift entirely.</li>
+<li><strong>Animate only <code>transform</code> and <code>opacity</code>.</strong> Any animation touching layout properties (top, left, width, margin) forces reflow and reads as a shift.</li>
+</ul>
+<p>Image work overlaps heavily with LCP and CLS; the detailed pattern is in our <a href="../blog/wordpress-image-optimization.html">WebP/AVIF and responsive sizes guide</a>, and server-side delivery choices are covered in the <a href="../blog/wordpress-cdn-setup-guide.html">CDN setup guide</a>.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Optimising for the lab and shipping.</strong> A Lighthouse score of 100 on an unthrottled desktop proves nothing about a p75 mobile user. Validate against field data before declaring victory.</li>
+<li><strong>Chasing averages.</strong> Median performance hides the slow quarter. Always work from the p75 number CrUX and PSI report.</li>
+<li><strong>Ignoring templates.</strong> Post, page, and product templates each render differently. A homepage fix that leaves product templates slow will show up in Search Console as individual URL failures.</li>
+<li><strong>Treating CWV as one-off work.</strong> A new plugin, a theme update, or a single unoptimised upload can undo months of work. CWV needs continuous monitoring — our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime and performance monitoring</a> engagements alert on regressions, not just outages.</li>
+<li><strong>Skipping the logouts.</strong> Logged-in pages (cart, checkout, account) bypass page cache and often carry the worst INP. Test them explicitly with an authenticated session.</li>
+</ul>
+
+<h2>Verification: Confirm the Fix Landed</h2>
+<ol>
+<li><strong>Field check, single URL:</strong> re-run the CrUX API call above 3–4 days after the change. The metric should move into the "good" band at p75 PHONE.</li>
+<li><strong>Lab check:</strong> run PSI (or Lighthouse CI in your pipeline) and confirm TBT (Total Blocking Time) is under 200 ms — it is the lab proxy for INP, and a TBT over 300 ms predicts a failing INP in the field.</li>
+<li><strong>LCP attribution:</strong> use the PSI "Largest Contentful Paint element" audit. If the named element is not your hero, your fix was applied to the wrong asset.</li>
+<li><strong>RUM dashboard:</strong> check your own p75 values for LCP, INP, and CLS by template over 7 days. Client-side fixes usually show within that window.</li>
+<li><strong>Search Console:</strong> after 28 days, confirm the URL moves from "Poor" to "Good" in the Core Web Vitals report.</li>
+</ol>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Which Core Web Vitals metrics does Google actually use for ranking?</h3>
+<p>Three: LCP, INP, and CLS. LCP must be 2.5 seconds or faster, INP 200 ms or less, and CLS 0.1 or lower, each measured at the 75th percentile of page views over a 28-day window.</p>
+<h3>What is a good INP score for a WordPress site in 2026?</h3>
+<p>200 ms or less at the mobile p75. Scores between 200 ms and 500 ms need improvement, and above 500 ms is rated poor. For context, a leanly built WordPress page usually reports 80–150 ms; plugin-heavy and page-builder-heavy pages land between 250 ms and 450 ms.</p>
+<h3>Are Core Web Vitals still a ranking factor in 2026?</h3>
+<p>Yes. Page experience signals — including Core Web Vitals, HTTPS, and mobile-friendliness — remain part of ranking. They act as a tie-breaker among comparable results rather than a dominant lever, but a competitor passing while you fail loses that edge.</p>
+<h3>Why is my Lighthouse score green but Search Console reports poor URLs?</h3>
+<p>Lighthouse tests one simulated device once; Search Console reports 28 days of real user data. A green lab result does not cover low-end Android devices, slow networks, or personalised pages. Always treat field data as the verdict and lab data as the diagnostic.</p>
+<h3>Can plugins alone fix Core Web Vitals in WordPress?</h3>
+<p>They fix the mechanical causes — images, dimensions, minification, preloading — but they cannot fix a slow TTFB, a theme that ships its own 400 KB of CSS, or third-party tags that block the main thread. Expect plugins to deliver roughly half the improvement on a typical site; server-side and template work delivers the rest.</p>
+<h3>How long before improvements show in Search Console?</h3>
+<p>Up to 28 days, because the report is a rolling window and your pre-fix data has to age out. Confirm earlier with per-URL CrUX data or your own RUM percentiles, which update within days.</p>
+
+<div class="cta-box">
+<h3>Want Expert Speed Optimisation?</h3>
+<p>Our performance specialists can optimise your WordPress site to load in under 2 seconds and pass Core Web Vitals at p75. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Get Speed Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>
