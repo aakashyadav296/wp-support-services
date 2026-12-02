@@ -139,3 +139,12 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
 .tiles .tile > a{margin-top:auto;align-self:flex-start;padding-top:14px;font-weight:550;color:#0071e3;text-decoration:none}
 .tiles .tile > a:hover{color:#0077ed}
 @media (prefers-reduced-motion: reduce){.tile-lift{transition:none}}
+
+/* PLATFORM WALL */
+.plat-group{font-size:13px;font-weight:650;color:var(--muted);margin:20px 0 10px;letter-spacing:.02em}
+.plat-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.plat-cell{background:#fff;border:1px solid var(--line,#e8e8ed);border-radius:14px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.plat-cell img{width:40px;height:40px;object-fit:contain}
+.plat-cell span{font-size:11.5px;color:var(--muted);line-height:1.25}
+@media(max-width:900px){.plat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.plat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
