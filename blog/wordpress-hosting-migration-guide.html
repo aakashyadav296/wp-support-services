@@ -153,6 +153,11 @@ CNAME www   @
 <h3>Step 7: Retire the old host deliberately</h3>
 <p>Keep the old server live for a minimum of 72 hours after cutover — longer if you cannot prove DNS propagation. Then take a final backup of the old database (late-arriving comments and orders may still land there) and store it for 90 days before decommissioning.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/migration.html">WordPress migration</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Common Mistakes</h2>
 <ul>
 <li><strong>Straight find-and-replace on the SQL dump.</strong> The single most damaging migration shortcut; it corrupts serialised data invisibly. Use <code>wp search-replace</code>.</li>

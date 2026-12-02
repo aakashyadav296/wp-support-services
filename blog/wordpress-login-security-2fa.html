@@ -172,6 +172,11 @@ bantime  = 3600</code></pre>
 <h3>Layer 4: session hygiene</h3>
 <p>End existing sessions when there is any suspicion of compromise: WordPress core's "Log Out Everywhere" on the profile screen, session management in the security plugins, or — the blunt instrument — rotating the salts in wp-config.php, which invalidates every existing cookie immediately. Set expectations: salted sessions die on their own timetable; rotation just makes it now.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/security.html">WordPress security &amp; malware removal</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Step-by-step: implementing login security in one afternoon</h2>
 <ol>
 <li><strong>Inventory privileged accounts.</strong> <code>wp user list --role=administrator --fields=ID,user_login,user_email</code> — every one needs a named human and a verified email. Delete dormant accounts after reassigning their content.</li>

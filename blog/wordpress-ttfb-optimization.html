@@ -135,6 +135,11 @@ add_filter( 'heartbeat_settings', function ( $settings ) {
 AND option_name NOT LIKE '_transient_timeout_%';"</code></pre>
 <p>Afterwards, move live transient reads to the object cache so they hit Redis instead of MySQL, as covered in our <a href="../blog/wordpress-redis-object-caching.html">Redis object caching guide</a>.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/performance.html">WordPress performance</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Tier-by-Tier Fixes</h2>
 <p>Apply these in order. Each tier assumes the one before it is done, because caching hides every other problem until traffic grows.</p>
 
@@ -261,7 +266,7 @@ done
 
 <h2>Frequently Asked Questions</h2>
 <p><strong>What is a good TTFB for WordPress?</strong> Under 200ms from the origin server, and under 600-800ms measured from a visitor's location through a CDN. Uncached dynamic pages can hold 400-600ms on a tuned stack. If even a cached page exceeds 500ms, the problem is on the server, not the application.</p>
-<p><strong>Does TTFB affect SEO?</strong> Indirectly. TTFB is not itself a Core Web Vitals metric, but it delays everything else on the page and pushes LCP and INP up. It also correlates with crawl efficiency: consistently slow servers get crawled less often. Treat it as the operational metric underneath the ranking metrics.</p>
+<p><strong>Does TTFB affect SEO?</strong> Indirectly. TTFB is not itself a <a href="https://web.dev/articles/vitals" target="_blank" rel="noopener noreferrer">Core Web Vitals</a> metric, but it delays everything else on the page and pushes LCP and INP up. It also correlates with crawl efficiency: consistently slow servers get crawled less often. Treat it as the operational metric underneath the ranking metrics.</p>
 <p><strong>Can TTFB be too low?</strong> Yes: below 50ms usually means an edge cache served a stale response, or the request never reached the origin. Confirm the content is current before celebrating.</p>
 <p><strong>Should I blame the CDN for a high TTFB?</strong> Only after measuring the origin directly. Curl the origin hostname and compare: if origin responds in 180ms while visitors see 1.2s, the route or cache policy is at fault; if both are slow, fix the server first.</p>
 <p><strong>Why is wp-admin slow when the front end is fast?</strong> wp-admin bypasses the page cache entirely, so it runs the full PHP stack on every request. Usual causes: the heartbeat firing every 15 seconds, admin-ajax round-trips, and a cold object cache. Page-cache tests hide this; measure wp-admin separately.</p>

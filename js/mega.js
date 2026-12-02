@@ -33,6 +33,7 @@ function open(v){
 function build(data){
   items=(data||[]).slice();
   items.unshift({name:'n8n workflow automation (landing page)',category:'Featured',url:'n8n.html'});
+  items.unshift({name:'Enterprise & Higher-Ed Managed Services (landing page)',category:'Featured',url:'services/enterprise-higher-ed-managed-services.html'});
   items.unshift({name:'Agentic AI automation (landing page)',category:'Featured',url:'agentic-ai.html'});
   ov=document.createElement('div');ov.className='mega-overlay';ov.setAttribute('role','dialog');
   ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','All services');

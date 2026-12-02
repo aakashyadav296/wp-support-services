@@ -509,5 +509,75 @@
   "excerpt": "How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a rollback path that actually works.",
   "category": "Migration",
   "date": "2026-12-03"
+ },
+ {
+  "slug": "connect-claude-to-wordpress-mcp-guide-2026",
+  "title": "Connect Claude to WordPress with MCP in 2026: The Complete Guide",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "Step-by-step setup of the WordPress Abilities API MCP Adapter so Claude can search, draft, and stage content through scoped, least-privilege tools."
+ },
+ {
+  "slug": "securing-wordpress-mcp-ai-agents-production",
+  "title": "Securing WordPress MCP for AI Agents in Production",
+  "date": "December 3, 2026",
+  "category": "Security",
+  "excerpt": "Least-privilege users, scoped OAuth, audit logging, and staging-first publishing for WordPress MCP servers connected to Claude."
+ },
+ {
+  "slug": "headless-and-multi-cms-claude-workflows",
+  "title": "Headless and Multi-CMS Content Workflows with Claude",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "Run one Claude workspace across WordPress, Sanity, Strapi, Webflow and Ghost with unified slugs, metadata, and a single audit trail."
+ },
+ {
+  "slug": "wordpress-claude-hubspot-salesforce-crm-integration",
+  "title": "WordPress, Claude, HubSpot and Salesforce: CRM Integration",
+  "date": "December 3, 2026",
+  "category": "CRM/CMS Sync",
+  "excerpt": "Bi-directional sync between WordPress forms, Claude, HubSpot and Salesforce with consent checks and audit-logged writes."
+ },
+ {
+  "slug": "how-to-get-cited-by-chatgpt-perplexity",
+  "title": "How to Get Cited by ChatGPT and Perplexity: A 2026 GEO Guide",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "The AI-visibility audit method: citability structure, crawler access, and citation tracking that shows up in LLM answers."
+ },
+ {
+  "slug": "woocommerce-hpos-migration-playbook",
+  "title": "WooCommerce HPOS Migration: A Zero-Downtime Playbook",
+  "date": "December 3, 2026",
+  "category": "WooCommerce",
+  "excerpt": "Migrate a legacy WooCommerce store to HPOS without checkout risk: audit, staged cutover, test suite, rollback."
+ },
+ {
+  "slug": "wordpress-block-theme-migration",
+  "title": "Classic to Block Theme Migration: The Phased Sequence",
+  "date": "December 3, 2026",
+  "category": "WP Eng",
+  "excerpt": "Convert a classic theme to a block theme with SEO parity, page-builder content rebuilds, and a rollback path."
+ },
+ {
+  "slug": "wordpress-care-plans-2026",
+  "title": "WordPress Care Plans in 2026: What to Include and What to Charge",
+  "date": "December 3, 2026",
+  "category": "WP Eng",
+  "excerpt": "Tier design, scope guardrails, the monthly report that drives renewals, and retention playbooks for maintenance plans."
+ },
+ {
+  "slug": "email-deliverability-audit-2026",
+  "title": "Gmail and Yahoo 2026 Sender Rules: The Deliverability Checklist",
+  "date": "December 3, 2026",
+  "category": "CRM/CMS Sync",
+  "excerpt": "SPF, DKIM and DMARC audit steps, RFC 8058 unsubscribe implementation, and reputation recovery under bulk-sender rules."
+ },
+ {
+  "slug": "eaa-wcag-22-wordpress-guide",
+  "title": "The European Accessibility Act for WordPress Sites",
+  "date": "December 3, 2026",
+  "category": "Security",
+  "excerpt": "EAA scope, EN 301 549 v4.1.1, the audit protocol, and the fifteen WCAG 2.2 criteria that fail small-business sites most."
  }
 ]

@@ -148,6 +148,11 @@
 });</code></pre>
 <p>Three habits that keep this clean. First, one agent gets one user account; if you run a drafting agent and a reporting agent, give them two accounts so a credential compromise is contained. Second, store the credential in a secrets manager or at minimum in your password manager with a note of what it is for &#8212; not in the workflow definition, not in a shared document. Third, set the account's display name so it is unmistakable in the audit trail when it appears in post revision history.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/catalog/wordpress-mcp-claude-integration.html">WordPress MCP &amp; Claude integration</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Application passwords and OAuth credentials</h2>
 <p>For self-hosted sites, WordPress application passwords are the pragmatic default: a 24-character token generated per user, used in place of the account password for REST authentication, revocable individually from the user's profile screen. On <strong>Users &#8594; Profile &#8594; Application Passwords</strong>, add a new password with a name that says what it is for &#8212; <code>claude-mcp-production</code> &#8212; and copy the value once, because WordPress shows it only at creation.</p>
 <pre><code>wp user application-password create 14 claude-mcp-production \

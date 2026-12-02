@@ -80,7 +80,7 @@
 <tr><th>Classic file</th><th>Block theme equivalent</th></tr>
 <tr><td><code>header.php</code></td><td><code>parts/header.html</code></td></tr>
 <tr><td><code>footer.php</code></td><td><code>parts/footer.html</code></td></tr>
-<tr><td><code>sidebar.php</code></td><td>Block pattern or template part referenced with <code><!-- wp:pattern {"slug":"theme/sidebar"} /--></code></td></tr>
+<tr><td><code>sidebar.php</code></td><td>Block pattern or template part referenced with <code>&lt;!-- wp:pattern {"slug":"theme/sidebar"} /--&gt;</code></td></tr>
 <tr><td><code>index.php</code></td><td><code>templates/index.html</code></td></tr>
 <tr><td><code>single.php</code></td><td><code>templates/single.html</code></td></tr>
 <tr><td><code>page.php</code>, <code>front-page.php</code></td><td><code>templates/page.html</code>, <code>templates/front-page.html</code></td></tr>
@@ -165,31 +165,31 @@
 <p>Three notes from doing this on real estates. Setting <code>"defaultPalette": false</code> is what forces the brand palette and stops clients drifting to arbitrary hex values — the guardrail principle from the pattern-locking section below. Fluid <code>clamp()</code> font sizes in the token layer replace the theme's responsive CSS entirely. And the audit's colour list must come from the <em>actual</em> computed styles of the live site (grab them with the browser inspector across 20 representative pages), not from the client's brand PDF, because brand PDFodies are always more optimistic than the shipped site.</p>
 <h3>Templates, parts and patterns</h3>
 <p>The templates are block markup — HTML comments that declare blocks. A single post template with the query-loop blocks:</p>
-<pre><code><!-- wp:template-part {"slug":"header","tag":"header"} /-->
+<pre><code>&lt;!-- wp:template-part {"slug":"header","tag":"header"} /--&gt;
 
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<div class="wp-block-group has-global-padding is-layout-constrained">
-  <!-- wp:post-title {"level":1,"isLink":true} /-->
-  <!-- wp:post-featured-image {"isLink":true,"align":"wide"} /-->
-  <!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /-->
-  <!-- wp:post-content {"layout":{"inherit":true}} /-->
-</div>
-<!-- /wp:group -->
+&lt;!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} --&gt;
+&lt;div class="wp-block-group has-global-padding is-layout-constrained"&gt;
+  &lt;!-- wp:post-title {"level":1,"isLink":true} /--&gt;
+  &lt;!-- wp:post-featured-image {"isLink":true,"align":"wide"} /--&gt;
+  &lt;!-- wp:post-date {"metadata":{"bindings":{"datetime":{"source":"core/post-data","args":{"field":"date"}}}}} /--&gt;
+  &lt;!-- wp:post-content {"layout":{"inherit":true}} /--&gt;
+&lt;/div&gt;
+&lt;!-- /wp:group --&gt;
 
-<!-- wp:comments -->
-<div class="wp-block-comments"><!-- wp:comment-template /--></div>
-<!-- /wp:comments -->
+&lt;!-- wp:comments --&gt;
+&lt;div class="wp-block-comments"&gt;&lt;!-- wp:comment-template /--&gt;&lt;/div&gt;
+&lt;!-- /wp:comments --&gt;
 
-<!-- wp:template-part {"slug":"footer","tag":"footer"} /--></code></pre>
+&lt;!-- wp:template-part {"slug":"footer","tag":"footer"} /--&gt;</code></pre>
 <p>Patterns are registered blocks of block markup, the true replacement for widget areas and the page builder's section library:</p>
 <pre><code>// functions.php
 register_block_pattern( 'mytheme/hero', [
-  'title'      => __( 'Hero band', 'mytheme' ),
-  'categories' => [ 'mytheme' ],
-  'content'    => '<!-- wp:cover {"overlayColor":"brand","minHeight":420} -->
-    <span class="wp-block-cover">
-      <!-- wp:paragraph {"align":"center","placeholder":"Kicker"} --><p></p><!-- /wp:paragraph -->
-    </span><!-- /wp:cover -->',
+  'title'      =&gt; __( 'Hero band', 'mytheme' ),
+  'categories' =&gt; [ 'mytheme' ],
+  'content'    =&gt; '&lt;!-- wp:cover {"overlayColor":"brand","minHeight":420} --&gt;
+    &lt;span class="wp-block-cover"&gt;
+      &lt;!-- wp:paragraph {"align":"center","placeholder":"Kicker"} --&gt;&lt;p&gt;&lt;/p&gt;&lt;!-- /wp:paragraph --&gt;
+    &lt;/span&gt;&lt;!-- /wp:cover --&gt;',
 ] );</code></pre>
 <p>Patterns carry the design language the audit catalogued: hero bands, CTA strips, FAQ accordions, footer columns, card grids. They are also the client's editing vocabulary, which is why they are built with locked regions (below) and named per the client's content vocabulary, not per the developer's block names.</p>
 
@@ -234,15 +234,15 @@ register_block_pattern( 'mytheme/hero', [
 <h3>Locking the design down</h3>
 <p>Block supports and template locking are the guardrails, set at build time so training is a formality:</p>
 <pre><code>// Lock a pattern's hero heading to the theme's H1 style, forbid padding overrides
-<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"var(--wp--preset--font-size--h1)"}},
-     "lock":{"move":true,"remove":true}} -->
+&lt;!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"var(--wp--preset--font-size--h1)"}},
+     "lock":{"move":true,"remove":true}} --&gt;
   &lt;h1 class="wp-block-heading"&gt;Headline&lt;/h1&gt;
-<!-- /wp:heading -->
+&lt;!-- /wp:heading --&gt;
 
 // Lock the whole hero group's inner blocks in place
-<!-- wp:group {"templateLock":"all","lock":{"move":false,"remove":true}} -->
+&lt;!-- wp:group {"templateLock":"all","lock":{"move":false,"remove":true}} --&gt;
   ...inner blocks cannot be moved or removed...
-<!-- /wp:group --></code></pre>
+&lt;!-- /wp:group --&gt;</code></pre>
 <p>Locked blocks plus a constrained palette (the <code>defaultPalette: false</code> choice from theme.json) is what lets a client self-serve landing pages without the theme looking assembled by committee in six months.</p>
 
 <h2>Rollback safety</h2>
@@ -280,7 +280,7 @@ register_block_pattern( 'mytheme/hero', [
 <h3>What is a hybrid block theme?</h3>
 <p>A hybrid theme sits between the two worlds: it ships theme.json and block template parts so the Site Editor is active, while classic PHP templates still render the older parts of the site. It is the recommended first phase of a migration because it lets the site go live in the block paradigm without a big-bang conversion of every template.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance</a> catalogue pages describe the build and the ongoing programme; the <a href="wordpress-theme-development-best-practices.html">theme development best practices</a> post covers the build standards we hold to; <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> covers custom blocks for functionality the core blocks do not cover; and <a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026</a> covers the performance budgets each conversion sprint is measured against. The staging discipline behind every phase gate is on the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment</a> catalogue page, and the parity checks are documented on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema</a> page.</p>
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance</a> catalogue pages describe the build and the ongoing programme; the <a href="wordpress-theme-development-best-practices.html">theme development best practices</a> post covers the build standards we hold to; <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> covers custom blocks for functionality the core blocks do not cover; and <a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026</a> covers the performance budgets each conversion sprint is measured against. The staging discipline behind every phase gate is on the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment</a> catalogue page, the <a href="../services/catalog/block-theme-migration.html">block theme migration</a> catalogue page describes the phased conversion service itself, and the parity checks are documented on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema</a> page.</p>
 
 <h2>Sources</h2>
 <ul>

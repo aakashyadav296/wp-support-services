@@ -188,6 +188,11 @@ findtime = 600
 bantime  = 3600</code></pre>
 <p>Reload and verify: <code>systemctl reload fail2ban && fail2ban-client status wordpress</code>. Tuning matters: the nginx default combined-format log puts the method and path in fields 6-7, so confirm the regex against a real log line with <code>fail2ban-regex /var/log/nginx/access.log '^<HOST> .* "POST /wp-login\.php' print</code> before enabling — a mis-counted field jails nobody and looks enabled.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/security.html">WordPress security &amp; malware removal</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Layer 5: Credential and account hygiene</h2>
 <p>All the rate limiting in the world does not help against the right password on the first attempt. The account-level controls are the ones that stop stuffing outright:</p>
 <ul>

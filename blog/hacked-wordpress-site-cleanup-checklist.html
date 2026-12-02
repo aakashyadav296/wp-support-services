@@ -67,6 +67,11 @@
 <p>Files are half the story. Search the database for injected content: spam posts and pages, junk in the options table, and code fragments. The usual markers on the code side are <code>eval</code>, <code>base64_decode</code>, <code>gzinflate</code>, and <code>preg_replace</code> with /e modifiers; the user side is admin accounts nobody created — delete them after confirming they are not legitimate staff.</p>
 <p>Do the database edits with a backup made immediately before: a scanner plugin for the broad sweep, phpMyAdmin for surgical passes, with attention to the user roles table and plugin settings holding executable snippets. Keep notes of every table and row you touch — the cleanup report is what a blocklist reviewer trusts.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/security.html">WordPress security &amp; malware removal</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Steps 7-8: rotate every credential and force re-auth</h2>
 <p>Assume every secret on the site leaked, because you cannot prove otherwise. Rotate, in this order: database credentials in wp-config.php, WordPress admin passwords plus any other privileged users, SFTP/SSH keys, hosting panel login, and any API keys the site stored — gateway keys, reCAPTCHA, SMTP senders, backup service tokens.</p>
 <p>Then force a clean session state: log out all users (a plugin or a database pass on session data), invalidate remember-me cookies by rotating the authentication salts in wp-config.php, and enforce 2FA on every admin account you can. Update all software to current versions — the old versions were why the door opened. Remove abandoned plugins outright.</p>

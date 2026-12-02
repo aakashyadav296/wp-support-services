@@ -152,6 +152,11 @@ wp cache delete mysite_options_2 alloptions      # after an option change
 wp transient delete --expired                    # routine hygiene</code></pre>
 <p>Schedule the hygiene work — it is the same discipline as our <a href="../blog/wordpress-database-optimization.html">database optimisation</a> cron, observing the database side while Redis handles the hot path.</p>
 
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/performance.html">WordPress performance</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+</div>
 <h2>Common Mistakes</h2>
 <ul>
 <li><strong>No key prefix on a shared instance.</strong> Two sites sharing a keyspace serve each other's cached content. Always set <code>WP_REDIS_PREFIX</code> per site.</li>

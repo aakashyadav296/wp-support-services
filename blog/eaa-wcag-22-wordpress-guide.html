@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAA for WordPress: WCAG 2.2 Audit and Remediation Guide</title>
+<meta name="description" content="The European Accessibility Act for WordPress sites: scope, audit protocol, the 15 WCAG 2.2 failures that matter, concrete fixes, statement and VPAT.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="european accessibility act wordpress, eaa compliance, en 301 549 wcag 2.2, wordpress accessibility audit, vpat acr">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/eaa-wcag-22-wordpress-guide.html">
+<meta property="og:title" content="EAA for WordPress: WCAG 2.2 Audit and Remediation Guide">
+<meta property="og:description" content="Scope, audit protocol and remediation for EAA-compliant WordPress sites: EN 301 549 / WCAG 2.2 AA, the failures that matter, and the procurement paperwork.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "EAA for WordPress: WCAG 2.2 Audit and Remediation Guide",
+ "description": "Scope, audit protocol and remediation for EAA-compliant WordPress sites: EN 301 549 / WCAG 2.2 AA, the failures that matter, and the procurement paperwork.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/eaa-wcag-22-wordpress-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Does the European Accessibility Act apply to my non-EU WordPress site?","acceptedAnswer":{"@type":"Answer","text":"If you sell products or services to EU consumers, yes — the EAA's scope follows the market, not the company's home country. A US or UK-hosted WooCommerce store taking orders from EU customers is in scope. Enforcement has applied since 28 June 2025, with a transition period running to 2030 for some service categories."}},
+  {"@type":"Question","name":"What technical standard does the EAA require?","acceptedAnswer":{"@type":"Answer","text":"The harmonised European standard is EN 301 549. Version 4.1.1, published 2 September 2026, references WCAG 2.2 Level AA. In practice that means WCAG 2.2 AA is the auditable target: the same criteria as WCAG 2.2, delivered as a European standard a court or customer procurement team can cite."}},
+  {"@type":"Question","name":"How much does a WordPress accessibility audit cost?","acceptedAnswer":{"@type":"Answer","text":"Typical market pricing for a small-to-midsize business site is $500–$2,000 for the audit, depending on page count, functionality (checkout flows, forms, gated content) and depth — automated-only scans sit at the low end, manual keyboard and screen-reader testing at the high end. Remediation is quoted separately per finding."}},
+  {"@type":"Question","name":"Can an accessibility plugin make my WordPress site EAA compliant?","acceptedAnswer":{"@type":"Answer","text":"An overlay or toolbar plugin cannot. They add a client-side widget but do not fix the underlying HTML: missing alternative text, broken focus order, low contrast in your stylesheet, unlabelled form fields. Genuine compliance is code and content remediation — the plugin can help with monitoring but never substitutes for fixing the source."}},
+  {"@type":"Question","name":"What is an accessibility statement and do I need one?","acceptedAnswer":{"@type":"Answer","text":"The EAA requires you to provide information on how the service meets accessibility requirements. A public accessibility statement — stating the standard used (WCAG 2.2 AA), the conformance level, known limitations, and a contact route for accessibility complaints — is the practical form of that duty, and it is a standard procurement question."}},
+  {"@type":"Question","name":"What is a VPAT or ACR and who asks for one?","acceptedAnswer":{"@type":"Answer","text":"A VPAT is an Accessibility Conformance Report template produced with the ITI VPAT tool; the completed document is the ACR. Enterprise and public-sector buyers ask for it during procurement to see exactly which success criteria a product conforms to and which it does not, with remarks. Expect the question before enterprise deal cycles, not after."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">EAA for WordPress: WCAG 2.2 Audit and Remediation Guide</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Accessibility</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>The European Accessibility Act turns web accessibility from a courtesy into a legal requirement: since 28 June 2025, any business — including non-EU businesses — that offers products or services to EU consumers must make its digital services accessible, with EN 301 549 v4.1.1 (which references WCAG 2.2 Level AA) as the harmonised technical standard.</strong> For a WordPress site owner this is not an abstract compliance conversation; it is a concrete engineering programme with an audit, a remediation list, a published statement, and paperwork a procurement team can inspect. This guide covers who is in scope, the audit protocol we run, the fifteen WCAG 2.2 criteria that fail most often on small-business WordPress sites with the specific fix for each, and the documents you need to be able to hand a buyer.</p>
+
+<h2>Who is in scope</h2>
+<p>The EAA follows the <em>market</em>, not the company's home country. A US-hosted WooCommerce store taking orders from customers in France, a UK agency's contact form capturing enquiries from Germany, a SaaS pricing page selling to Spanish consumers — all in scope, regardless of where the server or the company sits. The scope is defined by product and service categories, and the ones that matter for WordPress site owners:</p>
+<ul>
+<li><strong>E-commerce:</strong> any store selling goods or services to EU consumers, including digital products, subscriptions and courses. WooCommerce is squarely inside this.</li>
+<li><strong>Banking and financial services:</strong> consumer banking, payment services, consumer investment products — customer portals, quote forms and comparison content.</li>
+<li><strong>Transport:</strong> passenger transport services: booking, ticketing, journey information, customer accounts.</li>
+<li><strong>E-books and dedicated software:</strong> e-reader software, dedicated e-book applications.</li>
+<li><strong>Consumer services generally:</strong> the act's direction of travel is consumer-facing digital services broadly, and national enforcement bodies have signalled they read scope widely.</li>
+</ul>
+<p>Two boundaries worth knowing. First, microenterprises providing services (fewer than 10 employees and under €2m turnover) are exempt — but almost no online business qualifies by mistake, and the exemption never applies if you operate a marketplace. Second, enforcement differs by member state but the standard does not: competent authorities can require corrective action, and orders or service bans are available — meaning the practical risk concentrates on the consumer-facing revenue path: storefront, checkout, forms.</p>
+<p>The scale of what we audit makes the point: the higher-education platforms we maintain for OculusIT (200+ colleges) and GUS (Arden University, LSBF, GISMA, UCW) sell courses and services to students across the EU, which puts admissions flows, student portals and content reading experiences inside scope — and those are exactly the journeys the audit below stresses first.</p>
+
+<h2>The audit protocol</h2>
+<p>An EAA-grade audit is two instruments run together, because neither alone finds the failures that matter. Market pricing for a small-to-midsize site sits at <strong>$500–$2,000</strong> depending on page count, functionality and depth; anything much cheaper is an automated-only scan, and anything much dearer for a brochure site is a sales pitch, not a quote.</p>
+<h3>Layer 1 — automated baseline</h3>
+<ul>
+<li><strong>axe DevTools or axe-core:</strong> the most defensible automated baseline — run it against representative templates (home, a content page, product, cart, checkout, search results, 404), not just the homepage. Export the findings by WCAG level.</li>
+<li><strong>Lighthouse:</strong> the accessibility category audit in Chrome DevTools, used as a second pass; its overlap with axe is partial, and the union is the baseline list.</li>
+<li><strong>WP-CLI sanity checks:</strong> confirm alt-text coverage and heading structure mechanically before opening the browser:</li>
+</ul>
+<pre><code># Posts missing alt text on attachments used in content (quick scan)
+wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
+  | while read id; do
+      alt=$(wp post meta get $id _wp_attachment_image_alt 2>/dev/null)
+      [ -z "$alt" ] && echo "no alt: $id $(wp post get $id --field=post_title)"
+    done | head -20</code></pre>
+<h3>Layer 2 — manual journeys</h3>
+<p>The automated layer finds perhaps a third of real failures; the rest are journeys, and journeys are done by hand:</p>
+<ul>
+<li><strong>Keyboard journey:</strong> home page, product page, add-to-cart, cart, checkout, account creation — every step completed with Tab, Shift+Tab, Enter, Space, Escape, arrow keys. No mouse. Every interactive element must be reachable, visible when focused, operable, and must not trap focus.</li>
+<li><strong>Screen-reader journey:</strong> the same journeys with NVDA on Windows (or VoiceOver on macOS/iOS) — listen for page title on load, region landmark announcements, heading structure, form label announcements, error summaries announced after a failed submit, and status changes announced.</li>
+<li><strong>Works with magnification and 200% zoom:</strong> no loss of content or function at 320 CSS pixels width, per the reflow criterion.</li>
+<li><strong>Status and flows:</strong> error prevention on the final checkout step, confirmation feedback after every state change (item added, order placed, subscription started).</li>
+</ul>
+<p>Record every finding against its WCAG criterion ID (for example, 2.4.11, 3.2.6), with the URL, the template, the failing element and a severity — critical (blocks a revenue journey), serious, moderate. That severity field is what makes the remediation list a work queue rather than a wall of text, and it is what the statement later references.</p>
+
+<h2>The fifteen WCAG 2.2 failures we find most, and the WordPress fix for each</h2>
+<table>
+<tr><th>#</th><th>WCAG 2.2 SC</th><th>The failure on a WordPress site</th><th>The fix</th></tr>
+<tr><td>1</td><td>1.4.3 Contrast (Minimum)</td><td>Body or button text below 4.5:1 against its background — usually light-grey text on white, or a brand colour that never got checked</td><td>Compute contrast for text and background colours with a palette checker; raise the token in <code>theme.json</code> or the theme's CSS custom property until ≥4.5:1 (≥3:1 for 18.66px+ bold or 24px+ text)</td></tr>
+<tr><td>2</td><td>1.4.11 Non-text Contrast</td><td>Input borders, icon buttons, toggles and focus rings below 3:1 against adjacent colour</td><td>Set border colours on form controls and icon-only buttons to a ≥3:1 token; the WooCommerce checkout inputs are the usual offenders</td></tr>
+<tr><td>3</td><td>1.1.1 Non-text Content</td><td>Images with empty, missing or filename alt text ("IMG_4821.jpg")</td><td>Populate alt text with the content's purpose in the media library; for decorative images set empty alt (<code>alt=""</code>) so screen readers skip them; regenerate any theme-level lazy images with correct alt attributes</td></tr>
+<tr><td>4</td><td>2.4.1 Bypass Blocks</td><td>No skip link; the nav menu eats twenty tab stops before main content</td><td>Add a "Skip to content" link as the first focusable element; <code>&lt;a class="skip-link" href="#main"&gt;Skip to content&lt;/a&gt;</code> with a visually-hidden-until-focus style</td></tr>
+<tr><td>5</td><td>2.1.1 Keyboard</td><td>Mega-menu, off-canvas filter or slider widget only opens on hover or requires a mouse gesture</td><td>Every hover interaction needs a focus-and-Enter/space equivalent; fix in the theme's JS or replace the plugin — overlay widgets fail here most often</td></tr>
+<tr><td>6</td><td>2.4.7 Focus Visible</td><td>CSS sets <code>outline: none</code> on links and buttons "for aesthetics"</td><td>Remove the suppression; define a visible <code>:focus-visible</code> style with a ≥3:1 ring offset from the element — this single CSS line fails entire themes</td></tr>
+<tr><td>7</td><td>2.4.11 Focus Not Obscured (2.2)</td><td>Sticky headers, cookie banners, chat widgets or Cart drawers cover the focused element</td><td>Add <code>scroll-margin-top</code> on heading targets and anchors, and re-open sticky chrome so it never intercepts the focused element; z-index and position fixes in theme CSS</td></tr>
+<tr><td>8</td><td>1.3.1 Info & Relationships</td><td>Form fields with placeholder-only labels; tables built with fonts and spaces; headings used for visual size</td><td>Every input needs a programmatic <code>&lt;label for&gt;</code> (WooCommerce checkout and contact-form plugins both allow this); use real table markup; reserve headings for structure</td></tr>
+<tr><td>9</td><td>4.1.2 Name, Role, Value</td><td>Custom buttons and widgets as <code>&lt;div onclick&gt;</code> or unlabelled ARIA: no name, no role, no state</td><td>Use native <code>&lt;button&gt;</code> elements; where ARIA is needed, provide <code>aria-label</code>, <code>aria-expanded</code>, <code>aria-pressed</code> — and prefer native semantics first, ARIA last</td></tr>
+<tr><td>10</td><td>2.4.6 Headings and Labels</td><td>Descriptive-looking headings that say nothing ("More", "Stuff"); page titles identical across templates</td><td>Write headings that describe topic; template <code>&lt;title&gt;</code> must be unique per page — check pagination and archive titles</td></tr>
+<tr><td>11</td><td>4.1.3 Status Messages</td><td>"Item added to cart", "Subscribed!", "3 results for X" flash visually with no announcement</td><td>Wrap status updates in a live region: <code>role="status"</code> or <code>aria-live="polite"</code> on the container element so screen readers announce it</td></tr>
+<tr><td>12</td><td>3.2.6 Consistent Help (2.2)</td><td>Help/contact/chat entry point appears on some templates and not others</td><td>Put the help mechanism in one template part (e.g. the footer part) so it renders identically across all templates</td></tr>
+<tr><td>13</td><td>2.5.7 Dragging Movements (2.2)</td><td>Drag-only interactions: sliders, drag-to-reorder lists, canvas builders — no keyboard alternative</td><td>Every dragging action needs a single-pointer alternative (step buttons, click-to-select) or an accessible fallback widget</td></tr>
+<tr><td>14</td><td>2.5.8 Target Size (Minimum) (2.2)</td><td>Tiny tap targets: 20px arrow toggles, stacked social icons, radio lists</td><td>Targets ≥24×24 CSS px, with spacing exceptions; bump control padding rather than icon size</td></tr>
+<tr><td>15</td><td>3.3.7 Redundant Entry (2.2)</td><td>Checkout asks for the same value twice (email at login, again at billing; address at checkout, again at payment)</td><td>Carry values through the flow or offer "same as above" toggles; audit the checkout and registration forms specifically</td></tr>
+</table>
+<p>Two notes on the 2.2 additions. The new criteria — 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7 — are where sites that passed a 2.1 audit now fail, and they are disproportionately about <em>chrome</em> (sticky headers, cookie bars, chat overlays, sliders) rather than content. And the most common <em>root</em> causes across the fifteen are three: a plugin injecting markup, a theme suppressing focus outlines, and placeholder-only labels from a page builder — all of which our <a href="../services/catalog/custom-wordpress-theme-development.html">theme development</a> standards and the <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration programme</a> address at source, before an audit ever runs.</p>
+
+<h2>Remediation order</h2>
+<p>Remediation is sequenced, not alphabetical:</p>
+<ol>
+<li><strong>Critical first:</strong> anything blocking checkout, payment, registration or contact submission — keyboard traps, contrast failures on primary CTAs, unlabelled form fields. These are blocker findings; they block revenue and the audit in the same stroke.</li>
+<li><strong>Structural next:</strong> headings, landmarks, alt text, status regions — the changes that improve every page at once because they live in templates and the media library.</li>
+<li><strong>Then the new 2.2 criteria:</strong> focus-obscured fixes, target sizes, dragging alternatives, redundant entry, consistent help — mostly theme and plugin configuration.</li>
+<li><strong>Then content remediation:</strong> alt text sweep, descriptive link text, video captions and transcripts.</li>
+<li><strong>Re-audit:</strong> the same automated baseline plus re-run the manual journeys that failed. Fix and re-verify per criterion, not per batch faith.</li>
+</ol>
+<p>Implementation detail that saves half the effort: fix in templates and configuration, not in content. One change to the theme's focus-ring CSS, label markup and heading structure resolves hundreds of page-level findings; rewriting every page individually is how remediation budgets double. Where a commercial plugin is the source — a checkout plugin with unlabelled fields, a custom plugin shipping a div-button widget — the fix is the plugin's accessibility flag or a replacement decision, and the plugin inventory programme we run under theme maintenance keeps the source list honest.</p>
+
+<h2>The accessibility statement</h2>
+<p>The EAA requires service providers to make information available about how the service meets accessibility requirements. The practical vehicle is a published accessibility statement, and it is a standard procurement question. It must state: the site's name; the conformance target (WCAG 2.2 Level AA, via EN 301 549); the current conformance status (full / partially conforming with a named list of known issues); the preparation date and the audit method (automated plus manual keyboard and screen-reader testing); known limitations with impact and remediation dates; and a feedback address for accessibility complaints with a response-time commitment.</p>
+<p>Put it where users can find it: linked from the footer of every page (alongside privacy and terms, not buried), and referenced from the contact page. The statement is not a one-off — it is a living document updated at each audit cycle, and its honesty is the point: a statement naming three known limitations with dates is more defensible in enforcement than a claim of perfect conformance that one audit sweep disproves.</p>
+
+<h2>VPAT and ACR basics for procurement</h2>
+<p>Enterprise and public-sector buyers ask about conformance in procurement language, and the document they mean is the VPAT:</p>
+<ul>
+<li><strong>VPAT</strong> is the ITI template (available in four editions: EU, WCAG, 508, and INT); the <strong>ACR</strong> is the completed report you produce by filling the template with your findings.</li>
+<li>An ACR lists each success criterion with a conformance level — <em>Supports</em>, <em>Partially Supports</em>, <em>Does Not Support</em>, <em>Not Applicable</em> — plus remarks explaining each non-conformance and any workaround. It is produced from the same audit output as the statement: findings plus severity plus remediation dates.</li>
+<li>Expect it before enterprise deal cycles: a procurement pack asking for an ACR and a remediation roadmap is the corporate version of "send us your accessibility statement", and having it ready converts a legal-risk conversation into a procurement checkbox.</li>
+<li>Maintain it: regenerate the ACR after each remediation cycle, with the date and version visible — stale ACRs from two remediations ago are worse than none.</li>
+</ul>
+<p>The accessibility audit and remediation programme we run is documented on our service pages and the ongoing care-report cycle; the WP-side detail sits alongside <a href="wordpress-accessibility-wcag.html">WordPress accessibility and WCAG</a>, which covers the day-to-day template and content discipline.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Buying an overlay or toolbar plugin as the fix.</strong> Widgets add font-size and contrast controls but do not repair alt text, focus order, form labels or keyboard traps. The underlying WCAG failures remain, and the overlay itself often adds new ones (unlabelled buttons, focus traps, contrast overrides).</li>
+<li><strong>Auditing only the homepage.</strong> Templates fail differently: checkout, search, archives and 404 carry their own findings.</li>
+<li><strong>Skipping the keyboard journey.</strong> Automated tools cannot detect traps, order or focus visibility; hands on keyboard, hands off mouse.</li>
+<li><strong>"Compliant" without a re-audit.</strong> Remediation without re-testing is a claim, not a result. Fix, re-run, record.</li>
+<li><strong>No statement, or a statement claiming perfection.</strong> Both fail differently — discoverability and honesty respectively.</li>
+<li><strong>Treating the new 2.2 criteria as optional.</strong> EN 301 549 v4.1.1 references WCAG 2.2 AA; the 2.1-era site is now measurably short.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Does the European Accessibility Act apply to my non-EU WordPress site?</h3>
+<p>If you sell products or services to EU consumers, yes — the EAA's scope follows the market, not the company's home country. A US or UK-hosted WooCommerce store taking orders from EU customers is in scope. Enforcement has applied since 28 June 2025, with a transition period running to 2030 for some service categories.</p>
+<h3>What technical standard does the EAA require?</h3>
+<p>The harmonised European standard is EN 301 549. Version 4.1.1, published 2 September 2026, references WCAG 2.2 Level AA. In practice that means WCAG 2.2 AA is the auditable target: the same criteria as WCAG 2.2, delivered as a European standard a court or customer procurement team can cite.</p>
+<h3>How much does a WordPress accessibility audit cost?</h3>
+<p>Typical market pricing for a small-to-midsize business site is $500–$2,000 for the audit, depending on page count, functionality (checkout flows, forms, gated content) and depth — automated-only scans sit at the low end, manual keyboard and screen-reader testing at the high end. Remediation is quoted separately per finding.</p>
+<h3>Can an accessibility plugin make my WordPress site EAA compliant?</h3>
+<p>An overlay or toolbar plugin cannot. They add a client-side widget but do not fix the underlying HTML: missing alternative text, broken focus order, low contrast in your stylesheet, unlabelled form fields. Genuine compliance is code and content remediation — the plugin can help with monitoring but never substitutes for fixing the source.</p>
+<h3>What is an accessibility statement and do I need one?</h3>
+<p>The EAA requires you to provide information on how the service meets accessibility requirements. A public accessibility statement — stating the standard used (WCAG 2.2 AA), the conformance level, known limitations, and a contact route for accessibility complaints — is the practical form of that duty, and it is a standard procurement question.</p>
+<h3>What is a VPAT or ACR and who asks for one?</h3>
+<p>A VPAT is an Accessibility Conformance Report template produced with the ITI VPAT tool; the completed document is the ACR. Enterprise and public-sector buyers ask for it during procurement to see exactly which success criteria a product conforms to and which it does not, with remarks. Expect the question before enterprise deal cycles, not after.</p>
+
+<p><strong>Keep reading:</strong> the <a href="wordpress-accessibility-wcag.html">WordPress accessibility and WCAG</a> post covers the template-by-template discipline behind the audit; the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration</a> catalogue pages cover where the fixes actually land; the <a href="../services/catalog/website-care-reports-performance-audits.html">care reports and performance audits</a> page covers the re-audit cycle; the <a href="woocommerce-checkout-optimization.html">WooCommerce checkout optimisation</a> post covers the revenue-journey remediation where critical findings concentrate; and the <a href="../services/catalog/wordpress-plugin-management.html">plugin management</a> page covers the inventory discipline that keeps overlay-based excuses out of your estate. The <a href="../services/catalog/web-accessibility-eaa-wcag.html">web accessibility EAA/WCAG</a> catalogue page describes the audit-to-statement service that produces these deliverables.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Directive (EU) 2019/882 — European Accessibility Act, applicable since 28 June 2025 with transition to 2030; scope covering e-commerce, banking, transport, e-books; non-EU businesses serving EU consumers</li>
+<li>EN 301 549 v4.1.1 (Harmonised European Standard, published 2 September 2026) referencing WCAG 2.2 Level AA</li>
+<li>WCAG 2.2 — W3C Recommendation, including the nine new success criteria (2.4.11, 2.4.12, 2.4.13, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8, 3.3.9)</li>
+<li>ITI VPAT 2.x — Accessibility Conformance Report template editions and the Supports / Partially Supports / Does Not Support conformance levels</li>
+<li>Market audit pricing benchmarks (2026): $500–$2,000 for small-to-midsize business site audits, automated-only at the low end and manual journeys at the high end</li>
+<li>Practitioner operations — OculusIT (200+ colleges) and GUS (Arden University, LSBF, GISMA, UCW) for higher-education platform accessibility programmes</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and which journeys carry revenue. We audit against WCAG 2.2 AA with automated and manual layers, and remediate in severity order — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>
