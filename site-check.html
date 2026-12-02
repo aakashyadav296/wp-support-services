@@ -248,18 +248,36 @@
     var url = normalize(input.value);
     if (!url) { status.textContent = 'Paste a URL first.'; return; }
 
-    var isStaticOrigin = location.hostname && location.hostname.indexOf('aakashyadav296.github.io') !== -1;
-    if (isStaticOrigin) {
-      status.textContent = 'Static origin — copy-prompt mode.';
-      showPrompt(url, null);
-      return;
-    }
-
     run.disabled = true;
-    status.textContent = 'Checking ' + url + ' …';
-    var ctrl = new AbortController();
-    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
-    fetch('/wp-support/api/sitecheck', {
+        status.textContent = 'Checking ' + url + ' …';
+        /* Live check via the API: same-origin on the Docker desk, else the public
+           tunnel from api-base.json. If neither answers, fall back to copy-prompt mode. */
+        var apiUrl = '/wp-support/api/sitecheck';
+        var isStaticOrigin = location.hostname && location.hostname.indexOf('aakashyadav296.github.io') !== -1;
+        if (isStaticOrigin) {
+          var seg = location.pathname.match(/^\/[^/]+\//);
+          fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+              if (j && j.api_base) {
+                apiUrl = String(j.api_base).replace(/\/+$/, '') + '/api/sitecheck';
+                return runCheck(apiUrl);
+              }
+              throw new Error('no tunnel');
+            })
+            .catch(function () {
+              run.disabled = false;
+              status.textContent = 'Static origin — copy-prompt mode.';
+              showPrompt(url, null);
+            });
+          return;
+        }
+        runCheck(apiUrl);
+
+        function runCheck(apiUrl) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+        fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: url }),
@@ -292,8 +310,9 @@
       showPrompt(url, 'The live checker runs on the self-hosted engine. From here, copy this prompt into ChatGPT or Perplexity — it asks exactly what matters:');
     }).finally(function () {
       run.disabled = false;
-    });
-  });
-})();
-</script>
-</body></html>
+          });
+          }
+        });
+      })();
+      </script>
+      </body></html>

@@ -1,4 +1,4 @@
-STATUS: DRAFT — NOT SENT (review gate: TESTER + SPECIALIST approval required before any send)
+STATUS: APPROVED by TESTER+SPECIALIST
 
 Segment: Accessibility offices keeping public campus pages compliant
 Target criteria: Accessibility coordinators, forms and event pages flagged in audits, remediation backlogs
@@ -24,5 +24,3 @@ Best regards,
 Aakash Yadav
 Marketing Automation Architect — WordPress Support Team
 Reply-to: aakashyadav2963@gmail.com
-
-STATUS: APPROVED by TESTER+SPECIALIST (2026-11-29 23:45 UTC)
