@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gmail and Yahoo 2026 Sender Rules: SPF DKIM DMARC Checklist</title>
+<meta name="description" content="The 2026 Gmail and Yahoo sender authentication audit: SPF syntax, DKIM keys, DMARC alignment, List-Unsubscribe-Post, thresholds and warm-up.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="gmail sender requirements 2026, yahoo sender rules, spf dkim dmarc audit, list-unsubscribe rfc 8058, email deliverability audit">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/email-deliverability-audit-2026.html">
+<meta property="og:title" content="Gmail and Yahoo 2026 Sender Rules: SPF DKIM DMARC Checklist">
+<meta property="og:description" content="Authentication checklist for Gmail and Yahoo 2026 sender rules: SPF, DKIM, DMARC, List-Unsubscribe, Postmaster Tools, warm-up and recovery.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Gmail and Yahoo 2026 Sender Rules: SPF DKIM DMARC Checklist",
+ "description": "Authentication checklist for Gmail and Yahoo 2026 sender rules: SPF, DKIM, DMARC, List-Unsubscribe, Postmaster Tools, warm-up and recovery.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/email-deliverability-audit-2026.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What are the 2026 Gmail and Yahoo sender requirements?","acceptedAnswer":{"@type":"Answer","text":"Gmail bulk-sender enforcement ramped since November 2025 with permanent bulk-sender status: SPF and DKIM must pass, DMARC must align (at least p=none), a one-click List-Unsubscribe header with RFC 8058 Post endpoint is required, and complaint rates must stay under 0.3%. Yahoo requires SPF+DKIM+DMARC pass and a working List-Unsubscribe header. Both treat authentication as the floor, not the ceiling."}},
+  {"@type":"Question","name":"How many DNS lookups can an SPF record have?","acceptedAnswer":{"@type":"Answer","text":"SPF is limited to 10 DNS lookups total (RFC 7208). Every include, a, mx, ptr, redirect, and exists mechanism counts. A typical ESP SPF with three includes often hits 8-10 lookups already — adding another service breaks authentication. The fix is to flatten: collapse includes into a single IP range or use a dedicated subdomain for high-volume sending so the root SPF stays lean."}},
+  {"@type":"Question","name":"What DKIM key size should we use?","acceptedAnswer":{"@type":"Answer","text":"Minimum 1024-bit; 2048-bit is the 2026 standard and what the major ESPs and SAP setups deploy. Keys below 1024-bit are rejected by some validators. Rotate keys at least annually — generate a new selector, publish the public key, update the signing key, and retire the old selector after the TTL expires."}},
+  {"@type":"Question","name":"What DMARC policy should we start with?","acceptedAnswer":{"@type":"Answer","text":"Start at p=none while DKIM and SPF alignment are verified and aggregate reports (rua) accumulate. Only move to quarantine after 30+ days of clean reports showing zero misaligned legitimate traffic, and to reject only after quarantine has been clean for another 30 days. Jumping straight to reject during a migration is a self-inflicted outage."}},
+  {"@type":"Question","name":"How long must we honour an unsubscribe request?","acceptedAnswer":{"@type":"Answer","text":"Gmail and RFC 8058 require the unsubscribe to be honoured within 48 hours. The List-Unsubscribe header must include both a mailto endpoint and an HTTPS POST endpoint (List-Unsubscribe-Post: List-Unsubscribe=One-Click). The POST endpoint must process the request immediately; a delayed job is a compliance risk."}},
+  {"@type":"Question","name":"What warm-up schedule works for a new dedicated IP?","acceptedAnswer":{"@type":"Answer","text":"Week 1: 5,000 to the most engaged 90-day openers/clickers. Week 2: 12,000 adding 180-day openers. Week 3: 30,000 adding engaged segments. Week 4: 60,000 adding the full engaged base. Week 5-8: ramp by no more than 30-50% per 3-5 days to target volume. Gates: hard bounces under 2% per send, complaints under 0.1%, no sustained throttling in Postmaster Tools."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Gmail and Yahoo 2026 Sender Rules: SPF DKIM DMARC Checklist</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>The 2026 sender requirements from Gmail and Yahoo are not a guideline — they are an enforced gate, and authentication is the floor.</strong> Gmail's bulk-sender enforcement has been ramping since November 2025, with permanent bulk-sender status assigned once the criteria are met; Yahoo requires SPF, DKIM and DMARC all passing plus a working List-Unsubscribe header. Neither provider offers a grace period once the threshold is crossed. This is the audit checklist we run for every sending domain before volume goes out — including the SFMC specifics we deploy at the institutional scale we run for OculusIT across 200+ colleges and the high-volume seasonal sends we manage for Emeritus (MIT Sloan, Columbia, Wharton, Berkeley Haas, Cambridge Judge).</p>
+
+<h2>The authentication audit</h2>
+<p>Authentication is the only deliverability lever that lives entirely in DNS, which means it is the only lever you can verify without sending a single email. The three records, in order of set-up:</p>
+<h3>SPF — one record, 10-lookup limit</h3>
+<ul>
+<li>Exactly one TXT record per sending domain authorising the ESP's infrastructure. Two SPF records nullify each other and fail soft-fail silently.</li>
+<li>The 10-DNS-lookup ceiling (RFC 7208) counts every <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>redirect</code> and <code>exists</code> mechanism. A typical ESP SPF with three <code>include</code>s often consumes 8-10 lookups before you add anything else.</li>
+<li>Flattening strategy: collapse into a single CIDR range where the ESP publishes their outbound IPs, or move high-volume sending to a dedicated subdomain with its own lean SPF, keeping the root domain's record minimal.</li>
+<li>Verification: <code>dig TXT example.com +short | grep spf</code> and <code>mxtoolbox.com/SuperTool.aspx?action=spf%3aexample.com</code> must return one record with a 250 OK syntax.</li>
+</ul>
+<h3>DKIM — 2048-bit, rotated annually</h3>
+<ul>
+<li>Two CNAME records per sending subdomain (the <code>s1</code> and <code>s2</code> selectors) pointing at the ESP-hosted public keys. Until the CNAMEs propagate, signing falls back to the shared default key and your From domain is not aligned.</li>
+<li>Minimum 1024-bit; 2048-bit is the 2026 standard. Keys below 1024-bit are rejected by some validators. Verify the public key size: <code>dig TXT s1._domainkey.example.com +short</code> then check the <code>p=</code> modulus length.</li>
+<li>Rotation: generate a new selector, publish the public key, update the ESP's signing key, wait the TTL, retire the old selector. Annual rotation is the operational minimum.</li>
+<li>Alignment rule: the DKIM signing domain (the <code>d=</code> tag) must match the visible From domain in relaxed alignment, or a subdomain of it. A campaign sending from a subdomain whose DKIM uses a different selector fails alignment even with correct records — the most common cause of "records look fine but Gmail says unauthenticated" on ESP migrations.</li>
+</ul>
+<h3>DMARC — p=none, then quarantine, then reject</h3>
+<ul>
+<li>A TXT record at <code>_dmarc.example.com</code> declaring the policy. Start at <code>p=none; rua=mailto:dmarc@example.com; ruf=mailto:forensic@example.com; fo=1</code> while alignment is verified and reports accumulate.</li>
+<li>Move to <code>p=quarantine</code> only after 30+ days of aggregate reports showing zero misaligned legitimate traffic. Move to <code>p=reject</code> only after quarantine has been clean for another 30 days.</li>
+<li>Alignment modes: <code>aspf=r; adkim=r</code> (relaxed) is the default and allows organisational-domain matching; strict (<code>s</code>) requires exact subdomain match and breaks legitimate multi-subdomain senders.</li>
+<li>Record checks belong in the pre-send checklist: after every DNS change, confirm resolution, confirm the sending domain in the send classification matches the record's domain, confirm DKIM signing is active on the exact From address being sent.</li>
+</ul>
+
+<h2>List-Unsubscribe and RFC 8058</h2>
+<p>The one-click unsubscribe requirement is not optional. The header must include both a mailto and an HTTPS POST endpoint, and the POST endpoint must process the request immediately:</p>
+<pre><code>List-Unsubscribe: &lt;mailto:unsubscribe@example.com?subject=unsubscribe&gt;, &lt;https://example.com/unsubscribe?uid=abc123&gt;
+List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
+<ul>
+<li>The POST endpoint receives a body with the same <code>uid</code> and must suppress the subscriber before returning 200.</li>
+<li>Gmail honours the 48-hour honouring window from the RFC — delayed jobs are a compliance risk.</li>
+<li>Test: send a test email to a Gmail address, open the message header in the Gmail UI, confirm the unsubscribe link appears and the one-click POST fires and suppresses the address.</li>
+</ul>
+
+<h2>Postmaster Tools, SNDS and blacklist diagnosis</h2>
+<p>These are the read layers, and they answer different questions. Check them weekly, not at incident time.</p>
+<table>
+<tr><th>Tool</th><th>What it shows</th><th>Healthy threshold</th></tr>
+<tr><td>Google Postmaster Tools</td><td>Domain reputation, IP reputation, spam rate, delivery errors, authentication success rate, encryption (TLS) rate</td><td>Domain/IP reputation High or Medium; spam rate &lt; 0.1%</td></tr>
+<tr><td>Microsoft SNDS</td><td>IP reputation, complaint rate, trap hits, filtered vs inbox volumes for Outlook/Hotmail</td><td>Reputation green; complaints &lt; 0.1%</td></tr>
+<tr><td>Spamhaus DBL / ZEN</td><td>Domain and IP blocklist status</td><td>Not listed</td></tr>
+<tr><td>Barracuda Reputation</td><td>IP reputation for corporate filters</td><td>Good / Excellent</td></tr>
+<tr><td>Proofpoint</td><td>IP and domain reputation for enterprise filters</td><td>Good</td></tr>
+</ul>
+<p>The operational habit: after each send, record domain reputation, IP reputation and spam rate into a monitoring row; the trend, not the reading, is what tells you a warm-up is going wrong before a campaign does. The SQL we run against data views to produce per-send bounce and complaint rates is the same discipline we document in our <a href="sfmc-email-deliverability.html">SFMC deliverability</a> post, and the same monitoring layer we build in the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> for institutional senders.</p>
+
+<h2>Spam-rate thresholds and the action trigger</h2>
+<p>The numbers that gate a send are not negotiable:</p>
+<ul>
+<li><strong>Complaint rate:</strong> Google publishes 0.3% as the spam threshold. Our working ceiling is 0.1% per send — a single send above 0.1% pauses the campaign until the source list is rechecked; above 0.3% is an automatic send halt and a reputation recovery programme.</li>
+<li><strong>Hard bounce rate:</strong> under 2% per send; above 2% pauses the send and triggers list-source audit.</li>
+<li><strong>Spam trap hits (seed):</strong> zero. Any trap hit stops the acquisition channel that fed it.</li>
+<li><strong>Delivery errors:</strong> sustained 4xx or 5xx from a major provider for more than two consecutive sends triggers the warm-up reset.</li>
+</ul>
+
+<h2>Warm-up and recovery plan</h2>
+<p>The warm-up schedule is identical in structure whether the IP is on SFMC, Braze, SendGrid or a self-hosted MTA — the provider's webhook and feedback loop details differ, the volume gates do not:</p>
+<pre><code>Week   Daily volume    Cohort
+1      5,000           Top 90-day openers + clickers only
+2      12,000          + 180-day openers
+3      30,000          + engaged segments per brand
+4      60,000          + full engaged base
+5      100,000         + healthy inactive (clicked 6m ago)
+6      150,000         + rest of active consent base
+7      200,000         + warm reactivation cohort
+8      Target volume   Full permissioned base in stages</code></pre>
+<p>Rules that make the schedule stick: increase volume by no more than 30–50% per 3–5 days; warm one IP at a time (on multi-brand estates stagger brands so their warm-ups never overlap in the same admission season — this is the protocol agreed with OculusIT for college senders sharing infrastructure); suppress hard bounces immediately and permanently; fix authentication before volume — SPF, DKIM and DMARC alignment verified with MXToolbox before each ramp step.</p>
+<p>Recovery when reputation drops (Postmaster Tools shows Low, or SNDS shows yellow/red): <strong>stop volume, keep a small steady drip to engaged subscribers only, re-verify authentication, re-run the warm-up from Week 1</strong>. Do not attempt to "push through" — every send at a Low reputation deepens the hole.</p>
+
+<h2>SFMC specifics: SAP, dedicated IPs and Enterprise 2.0 rules</h2>
+<p>This is the stack we run daily. The SFMC deliverability layer is:</p>
+<ul>
+<li><strong>Sender Authentication Package (SAP):</strong> SPF and SenderID records for SFMC sending domains, DKIM signing set up against your subdomain with keys hosted by the platform (s1/s2 CNAMEs), reply-mail handling, and a dedicated IP agreement. SAP is not optional at scale; it is the floor.</li>
+<li><strong>IP strategy:</strong> shared pool versus dedicated IP. If your volume is modest, under roughly 100,000 messages per day, or your sending is highly seasonal, shared IPs isolate you from some reputation risk and cost less. Once you have consistent volume and need control over sender identity, dedicated IPs with a controlled warm-up are the better trade.</li>
+<li><strong>Enterprise 2.0 allocation:</strong> a dedicated IP cannot be shared between business units. Shared-pool behaviour is not guaranteed per unit. A multi-brand estate buying dedicated IPs is buying one per high-volume brand, and that budget conversation needs to happen before the SAP is signed, not after.</li>
+<li><strong>Dedicated IP warm-up:</strong> the schedule above is the SFMC warm-up we run, with the additional gate that the SAP must be verified (MXToolbox clean) before the first send on the new IP. Transition from shared to dedicated is itself a warm-up: the two pools run side by side for a period, with the shared pool carrying most of the base while the new IP ramps against the most engaged cohorts, before the send classification moves fully onto the dedicated IP.</li>
+</ul>
+<p>The SFMC implementation detail — the <a href="sfmc-email-deliverability.html">SFMC deliverability</a> post in this series covers the SAP setup, the warm-up SQL and the monitoring dashboards — is where these rules become code.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Two SPF records on the same domain.</strong> The second one is not ignored — it breaks the whole record.</li>
+<li><strong>DKIM signing against the ESP's default domain instead of your own.</strong> Alignment fails; Gmail reports "unauthenticated" even with a valid DKIM signature.</li>
+<li><strong>DMARC at p=reject on day one of a migration.</strong> A jump straight to reject is a self-inflicted outage; start at p=none.</li>
+<li><strong>List-Unsubscribe header without the One-Click POST endpoint.</strong> RFC 8058 requires both; a mailto-only header is not compliant in 2026.</li>
+<li><strong>Ignoring Postmaster Tools and SNDS until a campaign fails.</strong> Weekly monitoring catches the trend; incident-time checks catch the crash.</li>
+<li><strong>Warming a dedicated IP with the full list.</strong> Unengaged recipients convert the ramp into spam-folder placement.</li>
+<li><strong>Seasonal dormancy on a dedicated IP.</strong> Long gaps erode IP reputation; send a small steady volume even off-season.</li>
+<li><strong>Mixing shared and dedicated IP pools without a transition plan.</strong> The send classification move is itself a warm-up event.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What are the 2026 Gmail and Yahoo sender requirements?</h3>
+<p>Gmail bulk-sender enforcement ramped since November 2025 with permanent bulk-sender status: SPF and DKIM must pass, DMARC must align (at least p=none), a one-click List-Unsubscribe header with RFC 8058 Post endpoint is required, and complaint rates must stay under 0.3%. Yahoo requires SPF+DKIM+DMARC pass and a working List-Unsubscribe header. Both treat authentication as the floor, not the ceiling.</p>
+<h3>How many DNS lookups can an SPF record have?</h3>
+<p>SPF is limited to 10 DNS lookups total (RFC 7208). Every include, a, mx, ptr, redirect, and exists mechanism counts. A typical ESP SPF with three includes often hits 8-10 lookups already — adding another service breaks authentication. The fix is to flatten: collapse includes into a single IP range or use a dedicated subdomain for high-volume sending so the root SPF stays lean.</p>
+<h3>What DKIM key size should we use?</h3>
+<p>Minimum 1024-bit; 2048-bit is the 2026 standard and what the major ESPs and SAP setups deploy. Keys below 1024-bit are rejected by some validators. Rotate keys at least annually — generate a new selector, publish the public key, update the signing key, and retire the old selector after the TTL expires.</p>
+<h3>What DMARC policy should we start with?</h3>
+<p>Start at p=none while DKIM and SPF alignment are verified and aggregate reports (rua) accumulate. Only move to quarantine after 30+ days of clean reports showing zero misaligned legitimate traffic, and to reject only after quarantine has been clean for another 30 days. Jumping straight to reject during a migration is a self-inflicted outage.</p>
+<h3>How long must we honour an unsubscribe request?</h3>
+<p>Gmail and RFC 8058 require the unsubscribe to be honoured within 48 hours. The List-Unsubscribe header must include both a mailto endpoint and an HTTPS POST endpoint (List-Unsubscribe-Post: List-Unsubscribe=One-Click). The POST endpoint must process the request immediately; a delayed job is a compliance risk.</p>
+<h3>What warm-up schedule works for a new dedicated IP?</h3>
+<p>Week 1: 5,000 to the most engaged 90-day openers/clickers. Week 2: 12,000 adding 180-day openers. Week 3: 30,000 adding engaged segments. Week 4: 60,000 adding the full engaged base. Week 5-8: ramp by no more than 30-50% per 3-5 days to target volume. Gates: hard bounces under 2% per send, complaints under 0.1%, no sustained throttling in Postmaster Tools.</p>
+
+<p><strong>Keep reading:</strong> the <a href="sfmc-email-deliverability.html">SFMC deliverability</a> post covers the SAP setup, dedicated IP warm-up SQL and monitoring dashboards; the <a href="sfmc-subscriber-management.html">SFMC subscriber management</a> post covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="sfmc-migration-from-legacy-esp.html">SFMC migration from legacy ESP</a> post covers the send-classification transition; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> and <a href="../services/catalog/klaviyo-email-sms.html">Klaviyo email and SMS</a> catalogue pages cover the platform-agnostic authentication patterns; and the <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening</a> page covers the DNS hardening layer underneath it all.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Google — Sender Guidelines and bulk-sender enforcement timeline (ramping since Nov 2025, permanent bulk-sender status); RFC 8058 one-click unsubscribe with 48-hour honouring; Postmaster Tools documentation</li>
+<li>Yahoo/AOL — Sender requirements: SPF+DKIM+DMARC pass and List-Unsubscribe header</li>
+<li>RFC 7208 — SPF 10-DNS-lookup limit; RFC 8058 — List-Unsubscribe one-click POST</li>
+<li>SFMC documentation — Sender Authentication Package, dedicated IP pools, Enterprise 2.0 IP allocation rules, reply mail management</li>
+<li>Microsoft SNDS and Spamhaus/Barracuda/Proofpoint — public reputation guidance</li>
+<li>Practitioner operations — OculusIT (200+ colleges) and Emeritus (MIT Sloan, Columbia, Wharton, Berkeley Haas, Cambridge Judge) for institutional-scale SFMC warm-up and seasonal send management</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your sending domain, ESP and volume. We audit SPF, DKIM, DMARC, List-Unsubscribe and reputation — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>
