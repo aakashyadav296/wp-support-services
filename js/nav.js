@@ -2,7 +2,7 @@
 'use strict';
 var s=document.currentScript;var BASE=s?s.src.replace(/\/js\/nav\.js.*$/,''):'';
 function L(p){return p?(BASE+'/'+p):'#';}
-var links=[['Services','services.html','mega'],['Pricing','pricing.html'],
+var links=[['Services','services.html','mega'],['Blog','blog/index.html'],['Pricing','pricing.html'],
  ['Support desk','tickets.html'],['Contact','contact.html']];
 var mobileOnly=[['n8n','n8n.html'],['Agentic AI','agentic-ai.html'],['Help articles','reference.html']];
 links=links.concat(mobileOnly.map(function(l){l.push('only-m');return l;}));

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement | The People Meet</title>
+<meta name="description" content="Practitioner guide to Braze Canvas lifecycle campaigns: onboarding, winback and re-engagement with entry rules, branching, conversion tracking.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="braze canvas, braze lifecycle campaigns, braze onboarding canvas, braze winback campaign, braze re-engagement, lifecycle marketing automation">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/braze-canvas-lifecycle-campaigns.html">
+<meta property="og:title" content="Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement">
+<meta property="og:description" content="How to build Braze Canvas lifecycle campaigns with correct entry rules, decision splits, conversion events and control groups — with verification steps.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement",
+ "description": "How to build Braze Canvas lifecycle campaigns with correct entry rules, decision splits, conversion events and control groups — with verification steps.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/braze-canvas-lifecycle-campaigns.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the difference between a Braze Canvas and a Braze Campaign?","acceptedAnswer":{"@type":"Answer","text":"A Campaign sends one message to one audience on one schedule. A Canvas is a multi-step flow that can branch users by behaviour, wait between steps, send different channels, and measure one conversion goal across the whole journey."}},
+  {"@type":"Question","name":"How long should I wait before letting a user re-enter a lifecycle Canvas?","acceptedAnswer":{"@type":"Answer","text":"For onboarding and winback canvases, set re-eligibility to 30 days or longer. Shorter windows cause users to loop through the same flow, which inflates unsubscribe and opt-out rates without lifting conversion."}},
+  {"@type":"Question","name":"What conversion event should I assign to a Braze onboarding Canvas?","acceptedAnswer":{"@type":"Answer","text":"Assign one primary conversion event that represents activation, such as a custom event named onboarding_complete or makes any purchase, and set the conversion window to 3 days from Canvas entry so the metric reflects journey influence rather than lifetime behaviour."}},
+  {"@type":"Question","name":"Can I run holdout tests inside a Braze Canvas?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add an Experiment Path with a control group, or enable a Canvas-level control of 5 to 10 percent of entrants. Compare conversion rate and revenue between variants and control over a full business cycle before declaring a winner."}},
+  {"@type":"Question","name":"How do I stop high-value users from receiving winback messages?","acceptedAnswer":{"@type":"Answer","text":"Use the winback segment definition itself: filter on last_used_app between 30 and 60 days and exclude users who have made a purchase in the last 14 days. The segment is the suppression rule, so an active buyer never qualifies."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261201f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <h1 style="margin-top:12px;">Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement</h1>
+   <div class="meta">By Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag">Marketing Automation</span></div>
+<p class="byline">By Aakash Yadav &middot; <a href="../author.html">About the author</a></p>
+
+<p>A Braze Canvas is a single, branching journey that sequences messages across channels toward one measurable conversion goal. Built properly, onboarding, winback and re-engagement stop being folders of disconnected campaigns and become continuous programmes with entry rules, holdouts and reporting you can defend in a marketing review.</p>
+
+<h2>What a Braze Canvas actually is</h2>
+<p>Braze separates three concepts that teams routinely confuse:</p>
+<ul>
+<li><strong>Segment</strong> &mdash; a saved filter over user attributes, events and engagement data. Segments are membership questions ("who has not opened the app in 30 days?"), not messages.</li>
+<li><strong>Campaign</strong> &mdash; one message, to one audience, on one schedule. Campaigns are the right tool for true broadcasts: a price change notice, a service status message, a single promotional push.</li>
+<li><strong>Canvas</strong> &mdash; a flow. Users enter once, then move through steps: messages, delays, decision splits, action paths and experiment paths, with a conversion goal attached to the journey as a whole.</li>
+</ul>
+<p>The distinction matters because lifecycle behaviour is conditional. A new user needs different messaging on day one, day three and day seven, and a user who purchases on day two should never receive the day-three purchase prompt. A Campaign cannot express that. A Canvas expresses it directly: entry schedule, entry audience, a sequence of steps, branches that route users by what they did in the last 24 hours, and conversion events measured from the moment of entry.</p>
+<p>Every Canvas has four parts. The <strong>entry schedule</strong> (action-based, scheduled, or API-triggered) decides when someone starts. The <strong>entry audience</strong> decides who is eligible. The <strong>steps</strong> decide what happens. The <strong>conversion events</strong> decide how success is counted. Most underperforming Canvas programmes fail on the first two, not the third.</p>
+
+<h2>Why lifecycle canvases beat one-off campaigns</h2>
+<p>Lifecycle messaging works because it is state-aware. Three properties come from the Canvas structure itself rather than from campaign discipline:</p>
+<ul>
+<li><strong>Frequency control.</strong> Braze applies global frequency-capping rules across messages sent through a Canvas, so a user in three canvases at once still hits your per-day cap. One-off campaigns bypass that mental model and are the usual cause of over-messaging complaints.</li>
+<li><strong>Incrementality.</strong> A Canvas can hold back 5&ndash;10% of entrants as a control group. That turns "we sent 100,000 emails and revenue went up" into "the journey produced X% incremental conversion against a control", which is the only version of the number that survives scrutiny.</li>
+<li><strong>Diagnosability.</strong> Step-level reporting shows where users drop out. If 60% of users exit between the day-one push and the day-three email, you have found the step that is losing them, and you can fix that step rather than rewriting the entire programme.</li>
+</ul>
+<p>On an education-lifecycle programme we run for OculusIT &mdash; student communications across 200+ colleges &mdash; the entry rules did more work than the creative. Restricting the onboarding Canvas to genuinely new accounts, rather than "anyone who has not completed profile setup", removed most of the duplicate-message complaints in the first fortnight.</p>
+
+<h2>Building the onboarding Canvas, step by step</h2>
+<p>Onboarding has one job: drive the user to the activation event &mdash; the first action that predicts retention. Everything else is secondary. The build below is the structure we deploy for app-led products and adapt for course platforms.</p>
+<h3>1. Entry schedule and audience</h3>
+<ul>
+<li>Entry schedule: <strong>action-based</strong>, triggered by <em>start session</em> (or an API-triggered entry from your backend the moment an account is created, which is cleaner for B2B).</li>
+<li>Entry audience filters: <code>created_within_last_30_days</code> AND <code>onboarding_complete = false</code>. The custom attribute is the guardrail. If you cannot set a custom attribute from your backend, use a segment definition of "has done session within 1 day AND has done custom event <em>onboarding_complete</em> never".</li>
+<li>Re-eligibility: <strong>30 days</strong>. Entry limit: cap the Canvas at a sane number (for example 25,000 entrants per week) so a bug cannot bill you for a million sends before anyone notices.</li>
+</ul>
+<h3>2. The step sequence</h3>
+<ul>
+<li><strong>Day 0:</strong> welcome email from a real reply-to address, plus push only if the user has a push token that is enabled and has previously opened a push. For new app installs, send an in-app message instead of a push primer you have not earned yet.</li>
+<li><strong>Delay: 24 hours.</strong></li>
+<li><strong>Decision split:</strong> has done <em>profile_complete</em> within 24 hours of entry?
+  <ul>
+  <li><strong>Yes &rarr; Action Path:</strong> advance to the activation message, tag the user with <code>onboarding_step = profile_done</code>.</li>
+  <li><strong>No &rarr;</strong> send the same-day email with the single blocking step ("verify your email to keep your place"), not a general reminder. Specificity beats enthusiasm.</li>
+  </ul>
+</li>
+<li><strong>Day 3:</strong> activation prompt naming one feature. Use Intelligent Selection (Braze's automatic channel routing) so the channel follows the user's demonstrated engagement rather than your team's preference.</li>
+<li><strong>Day 7:</strong> final onboarding message &mdash; social proof or a single objection-clearing point. For education products, this is the module where a current student describes the first week.</li>
+<li><strong>Exit criteria:</strong> any user who completes the activation event should exit early. Build that with an action path that moves the user out of the Canvas, not with a segment exclusion you have to maintain by hand.</li>
+</ul>
+<h3>3. Conversion, capping and quiet hours</h3>
+<ul>
+<li>Conversion event: the activation event, with a <strong>3-day conversion window from Canvas entry</strong>. Without a window, the metric measures lifetime behaviour and tells you nothing about the journey.</li>
+<li>Global frequency capping: set a cap of one marketing message per day per user across all campaigns unless the product genuinely requires more. Emergency and transactional traffic should sit in a separate message tag that is excluded from marketing caps.</li>
+<li>Quiet hours: schedule sends between 08:00 and 20:00 in the user's local time zone. For globally distributed audiences, use Braze's local-time-zone sending; do not approximate with UTC windows.</li>
+</ul>
+
+<h2>Building the winback Canvas</h2>
+<p>Winback addresses users who are lapsing, not users who are gone. The segment boundary is the strategy:</p>
+<ul>
+<li>Segment: <code>last_used_app between 30 and 60 days ago</code> (an approximate window, not an exact date match), AND no purchase in the last 14 days, AND push or email reachable.</li>
+<li>Within the Canvas, split by history: users with a lifetime purchase get a reason to return ("new releases since your last visit"); users without one get the shortest possible path to the core value ("your first order, sorted in two minutes"). Incentives to lapsed purchasers, content to never-converters, not the reverse.</li>
+<li>Run at most two messages, seven days apart, then move non-responders to a monthly sunset list. A third message does not recover a 60-day-lapsed user; it costs you list health.</li>
+<li>Track winback revenue as a conversion event on the Canvas, so the programme reports incremental revenue against its control group rather than gross revenue.</li>
+</ul>
+<p>Re-engagement is the harder sibling: users who still open your messages but have stopped converting. For those, the fix is usually merchandising or product surface, not cadence. Test the journey with different content, and if conversion does not move with better offers, escalate to the product team rather than sending a fourth email.</p>
+
+<h2>Decision splits that behave</h2>
+<p>Three split types cover almost all lifecycle logic:</p>
+<ul>
+<li><strong>Segment-based:</strong> "user is in VIP segment". Clean, but remember segment membership recalculates &mdash; state can shift under you mid-journey.</li>
+<li><strong>Custom attribute:</strong> "onboarding_step equals profile_done". Deterministic if your backend writes the attribute; brittle if it is set by a campaign and never corrected.</li>
+<li><strong>Event recency:</strong> "has done <em>purchase</em> within 3 days". This is the split you want for branch logic, because it is anchored to the Canvas entry window and cannot drift.</li>
+</ul>
+<p>One rule: whatever the split, both branches must lead somewhere. An empty path is not a decision &mdash; users fall through and the Canvas reports a completion that never happened. For Emeritus-style long-consideration programmes (MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge executive courses), splits by engagement recency rather than segment membership are what keep a 90-day nurture honest.</p>
+
+<h2>Verification: how you know the Canvas works</h2>
+<p>Do not launch a lifecycle Canvas on the strength of the preview screen. Run this sequence first:</p>
+<ol>
+<li><strong>Walk it as a test user.</strong> Add an internal test user to the entry audience and click through every branch within a day (use a shortened test delay profile, then restore production delays).</li>
+<li><strong>Check the entry count against the segment.</strong> Compare Canvas entries in the first hour against the size of the entry segment in Audience > Segments. If entries are dramatically lower, a filter is quietly excluding people.</li>
+<li><strong>Confirm the conversion event is attached and reporting.</strong> An unassigned conversion event reports 0%, which teams misread as failure. Attach at least one, and read the conversion rate after 3&ndash;5 days, not after one hour.</li>
+<li><strong>Read the control group.</strong> If the holdout does not convert at the expected baseline, your split is broken &mdash; fix assignment before reading variant results.</li>
+<li><strong>Audit send logs for duplicates.</strong> After the first 48 hours, check that no user received two messages in one day. If they did, frequency capping is not applied to one of your tags, which is a settings fix, not a creative one.</li>
+<li><strong>Confirm deduplication in Currents.</strong> If you export to a warehouse, reconcile unique users per step against sends; mismatches mean the same person entered twice, which is usually re-eligibility set too low.</li>
+</ol>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>No holdout.</strong> Without a control group you cannot answer "would this have happened anyway", and every board-level claim about the programme is opinion.</li>
+<li><strong>Entry audiences that include existing users.</strong> "Onboarding" flows that capture your whole active base generate instant unsubscribes and skew every metric in the programme.</li>
+<li><strong>Re-eligibility set to 1 day.</strong> Users loop through the same three messages for weeks. Set 30 days minimum for lifecycle flows.</li>
+<li><strong>Sending push to users who have never opened a push.</strong> Opt-out is one-way in most platforms; spend push budget on users with engagement history and put everyone else on email or Content Cards.</li>
+<li><strong>Deleting the day-three branch because conversion "happens anyway".</strong> The step is what routes people away from irrelevant messages. Removing branches centralises spend on the wrong audience.</li>
+<li><strong>No exit criteria.</strong> Users who complete the goal should stop receiving onboarding messaging immediately; an exit action is not optional polish.</li>
+</ul>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between a Braze Canvas and a Braze Campaign?</h3>
+<p>A Campaign sends one message to one audience on one schedule. A Canvas is a multi-step flow that can branch users by behaviour, wait between steps, send across channels, and measure one conversion goal across the whole journey.</p>
+<h3>How often should users be allowed to re-enter a lifecycle Canvas?</h3>
+<p>Thirty days or longer for onboarding and winback flows. Shorter windows cause users to loop through the same messages, which inflates opt-out rates without lifting conversion.</p>
+<h3>What conversion event should I assign to an onboarding Canvas?</h3>
+<p>The activation event &mdash; the custom event that predicts retention, or the first purchase &mdash; with a 3-day conversion window from Canvas entry so the metric reflects journey influence rather than lifetime behaviour.</p>
+<h3>Can I run holdout tests inside a Canvas?</h3>
+<p>Yes. Use an Experiment Path with a control group, or enable a Canvas-level control holding back 5&ndash;10% of entrants. Compare conversion rate and revenue over a full weekly cycle before choosing a winner.</p>
+<h3>How do I stop high-value users from receiving winback messages?</h3>
+<p>Encode the exclusion in the winback segment itself: last activity 30&ndash;60 days ago and no purchase in 14 days. The segment is the suppression rule, so an active buyer never qualifies.</p>
+
+<h2>Further reading</h2>
+<p>Channel routing choices are covered in <a href="braze-cross-channel-messaging.html">Braze cross-channel messaging</a>; the platform-selection decision is in <a href="braze-vs-hubspot-comparison.html">Braze vs HubSpot: choosing by data volume</a>; and journey-level measurement is in <a href="marketing-automation-roi-metrics.html">marketing automation ROI metrics</a>. If you need platform-side execution, our <a href="../services/catalog/braze-customer-engagement.html">Braze customer engagement service</a> covers Canvas build, migration and governance.</p>
+
+<div class="cta-box">
+<h3>Want Your Lifecycle Flows Reviewed?</h3>
+<p>Our automation architects build and audit Braze, HubSpot and Pardot lifecycle programmes &mdash; from entry logic to conversion tracking and verification reporting. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Book a Lifecycle Audit &#8594;</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your workspace details and what is underperforming. We diagnose the exact failing component &mdash; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &middot; <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../disclaimer.html">Disclaimer</a> &middot; <a href="../cookie-policy.html">Cookie Policy</a> &middot; <a href="../gdpr.html">GDPR</a> &middot; <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

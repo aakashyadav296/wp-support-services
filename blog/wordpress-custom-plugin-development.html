@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Custom Plugin Development: A Practical Guide | The People Meet</title>
+<meta name="description" content="How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress custom plugin development, wordpress hooks, wordpress settings api, wordpress plugin testing, custom wordpress plugin">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-custom-plugin-development.html">
+<meta property="og:title" content="WordPress Custom Plugin Development: A Practical Guide">
+<meta property="og:description" content="How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-02">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Custom Plugin Development: Hooks, Settings API, and Testing",
+ "description": "How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.",
+ "datePublished": "2026-12-02",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-custom-plugin-development.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Should custom logic go in a plugin or in the theme's functions.php?","acceptedAnswer":{"@type":"Answer","text":"A plugin. Code in functions.php is lost or orphaned the moment the theme changes, and it cannot be versioned, tested, or disabled independently. Themes control presentation; plugins carry behaviour."}},
+  {"@type":"Question","name":"How long does it take to develop a custom WordPress plugin?","acceptedAnswer":{"@type":"Answer","text":"A small single-purpose plugin with settings and tests typically takes 20–40 hours. A plugin with custom database tables, admin interfaces, REST endpoints, and a full PHPUnit suite usually runs 80–200 hours. Most of that time is schema decisions, edge cases, and tests, not typing."}},
+  {"@type":"Question","name":"Can a custom plugin slow my site down?","acceptedAnswer":{"@type":"Answer","text":"Only if it runs unnecessary work on every request. Keep admin-only code on admin_init, wrap expensive operations in hooks that fire where they are needed, cache results with transients, and profile with Query Monitor before go-live."}},
+  {"@type":"Question","name":"Do I need to worry about the plugin breaking on WordPress updates?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the risk is manageable. Stick to documented APIs, avoid deprecated functions, run against a supported PHP and WordPress version matrix, and keep a changelog. A plugin built on hooks and the Settings API has survived every WordPress release since 4.7 intact."}},
+  {"@type":"Question","name":"Who owns the code after development?","acceptedAnswer":{"@text":"Answer","@type":"Answer","text":"You do, in every engagement we run. The repository, the GPL-compatible licensing, the README, and the deployment pipeline are handed over on completion. No proprietary lock-in, no licence you cannot inspect."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261201f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Custom Plugin Development: Hooks, Settings API, and Testing</h1>
+   <div class="meta">By The People Meet Team · December 2, 2026 · <span class="blog-tag">Development</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+<p><strong>A custom WordPress plugin is a self-contained package of PHP that adds behaviour to WordPress without editing core files or the active theme.</strong> Custom plugin development means building that package deliberately — hooks instead of edits, Settings API screens instead of raw form handling, and a PHPUnit suite instead of hope — so the logic survives theme changes, core upgrades, and staff turnover. It is the difference between business rules living in your WordPress site and business rules living in a repository you own.</p>
+
+<h2>What a custom plugin is — and what it is not</h2>
+<p>A WordPress plugin, at minimum, is a PHP file with a correctly formatted comment header sitting in <code>wp-content/plugins/</code>. Once activated, WordPress loads it on every request, before the theme renders. That is the whole contract. Everything else — admin pages, database tables, scheduled jobs, REST routes, post types — is code you add on top of that bootstrap.</p>
+<p>The distinction that matters commercially is behaviour versus presentation. Themes decide how a page looks; plugins decide what the site does. When the two are mixed, every rebrand becomes a re-implementation. We have inherited sites where two years of accumulated formulas, approval workflows, and third-party sync logic lived inside a theme's <code>functions.php</code>, and the first agency to touch the theme deleted all of it without anyone noticing for a week. That is the failure mode custom plugins exist to prevent.</p>
+<p>A custom plugin is also not the same as configuring an existing one. If a maintained plugin covers the requirement, write configuration, not code. The build-versus-configure decision is a costing exercise: a plugin's lifetime cost is development plus maintenance; an off-the-shelf plugin's is licensing plus configuration plus workarounds. We run this calculation on every discovery; roughly a third of the proposed "custom builds" we assess turn out to be a $79/year plugin correctly configured.</p>
+
+<h2>Why it matters</h2>
+<p>Three practical reasons push owners toward custom plugin development. First, portability: logic in a plugin moves with the plugin, not with a theme, so you can change design freely. Second, accountability: a repository with tests and a changelog lets you answer "what changed, when, and does it still work" with evidence. Third, ownership: GNU General Public License code means you can inspect every line, hire any developer to continue it, and leave any supplier.</p>
+<p>There is a defensive reason too. The most common fragility we see on managed sites is not hackers, it is change without tests: an update to a payment plugin, a quiet conflict with a new theme release, a PHP version bump. Custom plugins with a test suite catch those on staging. We run the same discipline on education and enterprise marketing builds — for example, when we built lead-routing automation for institutions such as Emeritus, which runs programmes with MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge, the routing rules sat in a versioned plugin with tests, not in a theme or a snippet plugin, so the engineers could refactor them safely each term.</p>
+
+<h2>Plugin architecture and bootstrap</h2>
+<p>Every plugin we deliver starts from the same skeleton: a main plugin file with a header, one class that bootstraps the rest, namespaced code to avoid collisions, and an <code>uninstall.php</code> or registered uninstall callback. The header is a contract — Plugin Name, Description, Version, Author, License, Text Domain — and WordPress reads it, nothing else.</p>
+<pre><code><?php
+/**
+ * Plugin Name: The People Meet Lead Router
+ * Description: Routes captured leads to the correct regional CRM queue.
+ * Version: 1.2.0
+ * Requires at least: 6.4
+ * Requires PHP: 8.1
+ * Author: The People Meet
+ * License: GPL-2.0-or-later
+ * Text Domain: tpm-lead-router
+ */
+
+if ( ! defined( 'ABSPATH' ) ) { exit; } // Guard: no direct file access.
+
+define( 'TPM_LR_VERSION', '1.2.0' );
+
+require_once __DIR__ . '/src/bootstrap.php';
+
+\TPM\LeadRouter\Plugin::instance()->boot();</code></pre>
+<p>The <code>ABSPATH</code> guard deserves a mention because its absence is a genuine (if low-severity) vulnerability class: a direct request to an unguarded PHP file can expose fatal errors, absolute server paths, and occasionally credentials. It costs one line. Register the activation, deactivation, and uninstall callbacks carefully — activation hooks run in isolation, so anything you reference there must be loaded independently. A frequent bug: calling a class method that lives in a lazily loaded file from <code>register_activation_hook</code>, which fatals on activation and works on deactivation.</p>
+<p>For schema work, track a database version in an option and run an upgrade routine on <code>admin_init</code> when it matches less than the code version, rather than doing schema work in the activation hook alone. Activation happens once, but deployments happen repeatedly, and silent schema drift is how sites break months later.</p>
+
+<h2>Hooks: the extension model</h2>
+<p>WordPress exposes over 2,000 hook call sites in core: actions let you run code at a moment, filters let you change data in flight. Custom plugin development is, in large part, knowing which moment to attach to. The hook signature is <code>add_action( $hook_name, $callback, $priority, $accepted_args )</code>; priority defaults to 10, lower runs earlier, and <code>$accepted_args</code> must match the number of arguments the hook actually passes, or your callback receives nulls without error.</p>
+<p>Attach to the hook, not to a guess. A classic example is asset loading: <code>wp_enqueue_scripts</code> is the correct hook for front-end assets, <code>admin_enqueue_scripts</code> for admin assets, and <code>login_enqueue_scripts</code> for the login screen. Developers who call <code>wp_enqueue_script</code> at file load time produce assets that fire too early, get deregistered by the theme, or double-load. Equally, premium features that run on every request belong behind conditionals: an integration that only matters on a single post type should check <code>is_singular( 'product' )</code> inside the callback, not register heavy work globally.</p>
+<pre><code>// An action: do something at a moment.
+add_action( 'save_post_product', 'tpm_sync_product_to_erp', 10, 2 );
+
+// A filter: change data in flight.
+add_filter( 'woocommerce_my_account_my_orders_columns', 'tpm_reduce_order_columns' );</code></pre>
+<p>Removing hooks is part of the same discipline: <code>remove_action</code> and <code>remove_filter</code> need the exact same callback reference, which is why anonymous closures pasted into <code>add_filter</code> are unremovable and therefore hostile to anyone extending your plugin afterwards. Name your callbacks.</p>
+
+<h2>The Settings API</h2>
+<p>Settings screens are where custom plugins earn or lose trust, because a badly built one either trusts nothing (rejects every save) or saves unsafely. Since WordPress 4.7 the Settings API works with an options array, registered once, and the API handles whitelisting, sanitisation, and error display for you. There is no good reason to write <code>$_POST</code> handling by hand in 2026.</p>
+<pre><code>add_action( 'init', function () {
+    register_setting( 'tpm_lr_options', 'tpm_lr_options', [
+        'type'              => 'array',
+        'sanitize_callback' => 'tpm_lr_sanitize_options',
+        'default'           => [
+            'endpoint'  => '',
+            'api_key'   => '',
+            'sandbox'   => true,
+            'threshold' => 50,
+        ],
+        'show_in_rest'      => false,
+    ] );
+} );
+
+add_action( 'admin_menu', function () {
+    add_options_page(
+        'Lead Router',
+        'Lead Router',
+        'manage_options',
+        'tpm-lead-router',
+        'tpm_lr_render_options_page'
+    );
+} );</code></pre>
+<p>On the page, render the form pointing at <code>options.php</code>, call <code>settings_fields( 'tpm_lr_options' )</code>, and output each field inside a <code>do_settings_sections</code> loop or manually with <code>add_settings_field</code>. A detail worth copying: <code>sanitize_callback</code> receives the raw submitted array and must return the clean version, so cast types explicitly — <code>(bool)</code>, <code>(int)</code>, <code>esc_url_raw()</code> — and never return the input unchanged. Credentials belong in the field, but consider offloading secrets to constants in <code>wp-config.php</code> for plugins that a non-administrator may edit; that keeps a support-level user from reading an API key, and it keeps the key out of database exports and our staging clones.</p>
+<p>Capability checks belong on the menu registration (<code>manage_options</code> above) and again on save: <code>current_user_can( 'manage_options' )</code> before acting on any submission, whatever screen it arrives on.</p>
+
+<h2>Custom content and custom data</h2>
+<p>Most business logic needs somewhere to put its data. Custom post types cover content-shaped data; user meta, post meta, and term meta cover attribute-shaped data; custom tables cover high-volume, query-shaped data. Register post types with <code>show_in_rest => true</code> so the block editor and REST API both work without extra code, and register meta with <code>register_post_meta</code> including a <code>sanitize_callback</code> and a REST schema, so meta written from the editor is as validated as meta written from code.</p>
+<p>For volume data — an event log, a sync queue, an analytics rollup — a custom table is correct, because <code>wp_postmeta</code> cannot be queried efficiently by meta value at scale. The upgrade pattern below runs on version change and uses <code>dbDelta</code>, which is fussy about formatting: two spaces after <code>PRIMARY KEY</code>, one field per line, and <code>KEY</code> rather than <code>INDEX</code> all matter.</p>
+<pre><code>function tpm_lr_maybe_upgrade(): void {
+    $installed = get_option( 'tpm_lr_db_version', 0 );
+    if ( version_compare( $installed, TPM_LR_VERSION, '>=' ) ) { return; }
+
+    require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+    global $wpdb;
+    $table   = $wpdb->prefix . 'tpm_lead_events';
+    $charset = $wpdb->get_charset_collate();
+
+    $sql = "CREATE TABLE {$table} (
+      id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+      lead_id bigint(20) unsigned NOT NULL,
+      event varchar(64) NOT NULL,
+      payload longtext NULL,
+      created_at datetime DEFAULT '0000-00-00 00:00:00' NOT NULL,
+      PRIMARY KEY  (id),
+      KEY lead_id (lead_id),
+      KEY event (event)
+    ) {$charset};";
+
+    dbDelta( $sql );
+    update_option( 'tpm_lr_db_version', TPM_LR_VERSION );
+}</code></pre>
+<p>Queries against it never interpolate variables directly. Every custom SQL statement goes through <code>$wpdb->prepare()</code> with placeholders, without exception, including integers:</p>
+<pre><code>// Wrong: $wpdb->get_results( "SELECT * FROM {$table} WHERE lead_id = {$lead_id}" );
+$rows = $wpdb->get_results( $wpdb->prepare(
+    "SELECT id, event, created_at FROM {$table} WHERE lead_id = %d ORDER BY id DESC LIMIT %d",
+    $lead_id, 50
+) );</code></pre>
+
+<h2>Security checks every plugin needs</h2>
+<p>Custom plugins are the most common entry point for exploited sites, ahead of outdated core, because they are the least reviewed code on the server. Five controls cover most of it: capability checks on every action, nonces on every form and AJAX request, sanitisation on input, escaping on output, and a guard file against direct access.</p>
+<ul>
+<li><strong>Capabilities:</strong> <code>current_user_can()</code> before acting, and map to real capabilities (<code>edit_posts</code> for editor-facing tools, <code>manage_options</code> for configuration) rather than checking a role name string.</li>
+<li><strong>Nonces:</strong> <code>wp_nonce_field()</code> in forms, <code>check_admin_referer()</code> on save, <code>check_ajax_referer()</code> in AJAX handlers. Nonces expire on a 12–24 hour window and are user-specific; they stop CSRF, not replay by the same user.</li>
+<li><strong>Sanitisation:</strong> input passes through <code>sanitize_text_field()</code>, <code>absint()</code>, <code>esc_url_raw()</code>, or a typed cast before storage.</li>
+<li><strong>Escaping:</strong> output passes through <code>esc_html()</code>, <code>esc_attr()</code>, <code>esc_url()</code>, or <code>wp_kses()</code> — late, at the point of echo. See the site hardening patterns in our <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening service</a>.</li>
+<li><strong>Guard files:</strong> the <code>ABSPATH</code> check at the top of every PHP file, including includes.</li>
+</ul>
+
+<h2>Testing: PHPUnit on the WordPress test suite</h2>
+<p>An untested plugin is a demo. The standard stack is PHPUnit with the WordPress core test library (<code>wp-phpunit</code>), driven by <code>bin/install-wp-tests.sh</code> from WP-CLI's scaffolder, which installs a clean WordPress into a throwaway database and gives you <code>WP_UnitTestCase</code> and factories (<code>self::factory()->post->create()</code>). The same suite runs locally, in Docker via <code>wp-env</code>, and in continuous integration with a MySQL service container.</p>
+<pre><code><?php
+class Test_Lead_Router extends WP_UnitTestCase {
+    public function test_option_defaults_are_complete(): void {
+        $defaults = tpm_lr_default_options();
+        delete_option( 'tpm_lr_options' );
+        $this->assertSame( $defaults, get_option( 'tpm_lr_options', $defaults ) );
+    }
+
+    public function test_save_post_product_enqueues_sync(): void {
+        $product = self::factory()->post->create( [ 'post_type' => 'product' ] );
+        $this->assertGreaterThan( 0, did_action( 'save_post_product' ) );
+        // Assert the queue row exists with retry state 0.
+        $queue = get_option( 'tpm_lr_pending_sync', [] );
+        $this->assertArrayHasKey( $product, $queue );
+    }
+
+    public function test_options_sanitiser_casts_threshold_to_int(): void {
+        $clean = tpm_lr_sanitize_options( [ 'threshold' => 'abc', 'sandbox' => 'yes' ] );
+        $this->assertSame( 0, $clean['threshold'] );
+        $this->assertTrue( $clean['sandbox'] );
+    }
+}</code></pre>
+<p>Three test categories carry most of the value: pure functions (sanitisers, validators — no database needed), database-touching integration tests (registers, custom table writes, cron handlers), and hook wiring tests that assert your code actually attaches to the hooks you think it does. That last category catches the most embarrassing production bug: a method renamed during a refactor, still valid PHP, silently no longer called.</p>
+
+<h2>Coding standards and CI</h2>
+<p>WordPress has an official coding standard (WPCS) covering spacing, Yoda conditions, prefixing, and escaping expectations, runnable through PHP_CodeSniffer. Installing it as a dev dependency with a <code>phpcs.xml.dist</code> in the repository makes the standard enforceable in CI rather than a thing to remember:</p>
+<pre><code>composer require --dev wp-coding-standards/wpcs phpcompatibility/phpcompatibility-wp phpunit/phpunit
+vendor/bin/phpcs --standard=phpcs.xml.dist .
+vendor/bin/phpunit</code></pre>
+<p>In GitHub Actions, a matrix over PHP 8.1, 8.2, and 8.3 with a MySQL 8 service catches version-specific breakage before customers do. Two files make the pipeline real: <code>phpcs.xml.dist</code> and a workflow that fails the pull request when either sniffing or tests fail. Everything after that is habit.</p>
+
+<h2>Packaging and handover</h2>
+<p>A delivered plugin includes: the namespace-prefixed source, a <code>readme.txt</code> in WordPress.org format (so it renders correctly if ever listed), a <code>composer.json</code> for the dev toolchain, a changelog, an uninstall routine that removes data deliberately (delete options and custom tables on uninstall — or preserve them behind a constant if the client prefers reversibility), and a deployment path. Shared hosting deployments go through SFTP or WP-CLI; modern builds deploy via Git with Composer, which is the pattern in our <a href="../services/catalog/website-development-packages.html">development packages</a>. Keep the plugin's public surface — functions, hooks, classes other code might call — documented and stable, and everything else can change freely under semantic versioning.</p>
+
+<h2>How to verify a custom plugin works</h2>
+<p>Verification is part of delivery, not an afterthought. Our pre-handover checklist: activate on staging and confirm <code>wp plugin list</code> shows the plugin active with the right version; run <code>vendor/bin/phpunit</code> and record the test count and assertion count in the handover note; run <code>vendor/bin/phpcs</code> clean; exercise every settings screen saved and reloaded; confirm the uninstall routine removes its tables on a clone, never on the live install; check Query Monitor shows no new queries on pages where the plugin does nothing; and confirm the plugin survives a theme switch untouched. If the client runs multisite or HPOS, both are activation-tested on the staging clone before sign-off.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Should custom logic go in a plugin or in the theme's functions.php?</h3>
+<p>A plugin. Code in <code>functions.php</code> is lost or orphaned the moment the theme changes, and it cannot be versioned, tested, or disabled independently. Themes control presentation; plugins carry behaviour.</p>
+<h3>How long does custom plugin development take?</h3>
+<p>A single-purpose plugin with settings and tests takes roughly 20–40 hours. One with custom tables, admin interfaces, REST endpoints, and a full PHPUnit suite runs 80–200 hours. Most of that time is schema decisions, edge cases, and tests — not typing.</p>
+<h3>Can a custom plugin slow down my site?</h3>
+<p>Only if it runs unnecessary work on every request. Keep admin-only code on <code>admin_init</code>, attach expensive operations to the hooks where they matter, cache computed values in transients, and profile with Query Monitor before go-live. See also our <a href="wordpress-theme-development-best-practices.html">theme development guide</a> for the enqueue rules that apply.</p>
+<h3>Will it break on WordPress updates?</h3>
+<p>The risk is manageable. Stick to documented APIs, avoid deprecated functions, test against the supported WordPress and PHP matrix, and keep a changelog. A plugin built on hooks and the Settings API has survived every core release since 4.7 intact.</p>
+<h3>Who owns the code afterwards?</h3>
+<p>You do. The repository, the GPL-compatible licensing, the README, and the deployment pipeline are handed over at completion. No proprietary lock-in — you can hand the same repository to any developer in the world and get an honest quote.</p>
+
+<div class="cta-box">
+<h3>Need a Custom Plugin Built Properly?</h3>
+<p>We spec, build, test, and hand over custom plugins with full repository access. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary">Discuss Your Plugin →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from $99/year.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>
