@@ -338,6 +338,39 @@
   .arch-copy h2{font-size:1.15rem}
   .arch-bio{font-size:.85rem}
 }
+/* ── polish pass 2026-12-03: spacing rhythm, hover states, premium detail ── */
+.hero .sub{font-size:14px;opacity:.82;letter-spacing:-.01em}
+.hero .cta-row .cta{will-change:transform}
+.sec{padding-top:clamp(72px,7vw,104px);padding-bottom:clamp(72px,7vw,104px)}
+.marquee{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.proof-stat{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease}
+.proof-stat:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.09);border-color:#0071e3}
+.proof-case{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease}
+.proof-case:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.10);border-color:#0071e3}
+.proof-case .case-img{border-radius:12px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.proof-case:hover .case-img{transform:scale(1.02)}
+.price{transition:transform .22s cubic-bezier(.16,1,.3,1),box-shadow .22s ease,border-color .22s ease}
+.price:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.09);border-color:#0071e3}
+.price.featured:hover{box-shadow:0 18px 48px rgba(0,113,227,.18)}
+.plat-cell{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.plat-cell:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.07);border-color:#c7c7cc}
+.ms-p-card{transition:transform .18s ease,box-shadow .18s ease}
+.ms-p-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.10)}
+details{border-top:1px solid #d2d2d7}
+details summary{border-radius:10px;padding:14px 12px;margin:0 -12px;transition:background-color .16s ease}
+details summary:hover{background:rgba(0,113,227,.05)}
+details p{padding-bottom:6px}
+.contact-panel{box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.form-grid .field input,.form-grid .field select,.form-grid .field textarea{transition:border-color .16s ease,box-shadow .16s ease}
+.form-grid .field input:focus,.form-grid .field select:focus,.form-grid .field textarea:focus{box-shadow:0 0 0 3px rgba(0,113,227,.18);outline:none}
+#architect{padding-top:clamp(48px,4vw,64px);padding-bottom:clamp(48px,4vw,64px)}
+@media (prefers-reduced-motion:reduce){
+  .marquee{-webkit-mask-image:none;mask-image:none}
+  .proof-stat,.proof-case,.price,.plat-cell,.ms-p-card,details summary{transition:none}
+  .proof-stat:hover,.proof-case:hover,.price:hover,.plat-cell:hover,.ms-p-card:hover{transform:none}
+  .proof-case:hover .case-img{transform:none}
+}
 </style>
 <script src="js/popup.js?v=20261203d"></script>
 <script src="js/cookie.js?v=20261201f"></script>

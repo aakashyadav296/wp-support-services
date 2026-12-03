@@ -39,7 +39,7 @@
    "name": "How fast is onboarding for a new managed-services engagement?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Critical-path onboarding (access, monitoring, runbooks, SLA confirmation) completes in 24 hours. Full steady-state coverage — including governance models, backup verification, and escalation paths — is typically live within 5 business days. We do not do multi-month RFP cycles."
+    "text": "Critical-path onboarding (access, monitoring, runbooks, SLA confirmation) completes in 24 hours. Full steady-state coverage — including governance models, backup verification, and escalation paths — is typically live within 5 business days. We do not do multi-month RFP cycles. The clock starts from your written go-ahead; access grants from your side are the only dependency we do not control."
    }
   },
   {
@@ -47,7 +47,7 @@
    "name": "What does the 30-minute critical SLA actually cover?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The 30-minute SLA is first human response with a diagnosis plan for P1 incidents (site down, active breach, data exfiltration) — not an automated acknowledgment. The clock starts when the alert hits our on-call rota (overlapping UK/US/India zones). Resolution targets are agreed per severity in the written SLA annex."
+    "text": "The 30-minute SLA is first human response with a diagnosis plan for P1 incidents (site down, active breach, data exfiltration) — not an automated acknowledgment. The clock starts when the alert hits our on-call rota (overlapping UK/US/India zones). Resolution targets are agreed per severity in the written SLA annex, and every P1/P2 closes with an evidence note you can attach to your own incident record."
    }
   },
   {
@@ -55,7 +55,7 @@
    "name": "How do you govern 50-500+ departmental WordPress sites in a Multisite network?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Role-based governance: central platform team controls core, plugins, themes, and security policies; department editors get scoped capabilities. We enforce WCAG 2.2 AA and Core Web Vitals baselines via automated CI gates. Changes deploy through a staging promotion pipeline with audit logging — a governance model we run for university estates with hundreds of departmental sites."
+    "text": "Role-based governance: central platform team controls core, plugins, themes, and security policies; department editors get scoped capabilities. We enforce WCAG 2.2 AA and Core Web Vitals baselines via automated CI gates. Changes deploy through a staging promotion pipeline with audit logging — a governance model we run for university estates with hundreds of departmental sites. Departments keep their editorial freedom; the platform keeps its guardrails."
    }
   },
   {
@@ -63,7 +63,7 @@
    "name": "How do you handle FERPA and GDPR data in admissions CRM integrations?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Data handling is scoped by contract annex: encryption at rest and in transit, purpose-limited access, retention schedules aligned to institutional policy, and no sub-processors without written approval. Our vCISO advisory maps controls to FERPA, GDPR, and state privacy laws. Audit logs are retained for the contract term and exported on request."
+    "text": "Data handling is scoped by contract annex: encryption at rest and in transit, purpose-limited access, retention schedules aligned to institutional policy, and no sub-processors without written approval. Our vCISO advisory maps controls to FERPA, GDPR, and state privacy laws. Audit logs are retained for the contract term and exported on request. Admissions data flows get a data-flow diagram and a retention schedule as part of onboarding — before any integration ships."
    }
   },
   {
@@ -71,7 +71,7 @@
    "name": "How does scoping and quoting work — is there a floor commitment?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No multi-month floor. We start with a written scope (1-2 day discovery if needed), deliver a fixed-price quote with modular tiers — on-demand engineering from $49/hr, or dedicated retainers from $999-$4,999/mo. Payment terms: 20% on signature, balance on completion Net 14; retainers billed monthly in advance. You approve the scope and price before any billable work starts."
+    "text": "No multi-month floor. We start with a written scope (1-2 day discovery if needed), deliver a fixed-price quote with modular tiers — on-demand engineering from $49/hr, or dedicated retainers from $999-$4,999/mo. Payment terms: 20% on signature, balance on completion Net 14; retainers billed monthly in advance. You approve the scope and price before any billable work starts. Discovery, if needed, is itself a fixed-fee scope with deliverables you keep."
    }
   }
  ]
@@ -88,13 +88,14 @@
 <link rel="stylesheet" href="../css/nav.css?v=20261201f">
 <style>
 /* ── LP: distraction-free conversion instrument ── */
-.lp-hero{background:#000;color:#fff;padding:58px 0 50px}
+.lp-hero{background:radial-gradient(1100px 480px at 72% -14%, rgba(0,113,227,.30), rgba(0,113,227,0) 62%), #000;color:#fff;padding:58px 0 50px}
 .lp-hero .lp-kicker{color:#2997ff;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 .lp-hero h1{color:#fff;font-size:2.25rem;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin-bottom:14px;max-width:840px}
 .lp-hero .lp-sub{color:rgba(255,255,255,.78);font-size:1.06rem;max-width:680px;margin-bottom:24px}
 .lp-hero .lp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lp-hero .lp-micro{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:16px}
-.lp-trust{background:#f5f5f7;border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;padding:18px 0}
+.lp-trust{background:#f5f5f7;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05);padding:18px 0}
+.lp-trust-item span[class*="lp-tick"]{color:#0071e3;font-weight:800;font-size:1rem;line-height:1}
 .lp-trust-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center}
 .lp-trust-item{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1d1d1f}
 .lp-tick{color:#28a745;font-weight:800}
@@ -163,6 +164,39 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
   .lp-sticky{display:flex;gap:10px}
   body{padding-bottom:76px}
 }
+/* ── premium polish: cards, tables, numbering, flow, microcopy ── */
+.lp-h2{display:flex;align-items:baseline;gap:12px}
+.lp-h2 .lp-num{color:#0071e3;font-size:.78rem;font-weight:800;letter-spacing:.16em;flex:0 0 auto}
+.lp-card,.lp-price,.lp-plan-card,.lp-panel{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){.lp-card:hover,.lp-price:hover,.lp-plan-card:hover,.lp-panel:hover{border-color:rgba(0,113,227,.45);box-shadow:0 10px 28px rgba(0,0,0,.09)}.lp-card:hover,.lp-price:hover,.lp-plan-card:hover{transform:translateY(-2px)}}
+.lp-table td:first-child{color:#1d1d1f}
+.lp-table tbody tr:nth-child(even){background:#fafafc}
+.lp-table tbody tr{transition:background .15s ease}
+.lp-table tbody tr:hover{background:rgba(0,113,227,.05)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.lp-hint{font-size:.78rem;color:#86868b;margin-top:5px;line-height:1.45}
+.lp-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;margin:0 0 8px}
+.lp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lp-check,.lp-cross{list-style:none;margin:0;padding:0}
+.lp-check li,.lp-cross li{position:relative;padding:7px 0 7px 26px;font-size:.9rem;color:#515154;border-bottom:1px solid #f0f0f2;line-height:1.5}
+.lp-check li:last-child,.lp-cross li:last-child{border-bottom:none}
+.lp-check li::before{content:'\2713';position:absolute;left:2px;top:7px;color:#28a745;font-weight:800}
+.lp-cross li::before{content:'\2715';position:absolute;left:2px;top:8px;color:#b0b0b5;font-weight:700;font-size:.8rem}
+.lp-timeline{list-style:none;margin:0;padding:0}
+.lp-timeline li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:.9rem;color:#515154;line-height:1.5}
+.lp-timeline li:last-child{border-bottom:none}
+.lp-timeline .lp-t{flex:0 0 92px;font-weight:700;color:#0071e3;font-variant-numeric:tabular-nums}
+.lp-midcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,113,227,.32);border-radius:14px;padding:18px 22px;margin-top:26px;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-midcta p{margin:0;font-size:.92rem;color:#515154;max-width:560px}
+.lp-midcta .lp-midcta-row{display:flex;gap:10px;flex-wrap:wrap}
+.lp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lp-step{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:22px 22px 22px 66px;position:relative;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-step::before{content:attr(data-n);position:absolute;left:20px;top:22px;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.lp-step h3{font-size:1.02rem;margin-bottom:8px;color:#1d1d1f}
+.lp-step p{font-size:.9rem;color:#515154;line-height:1.5}
+.lp-table .lp-cell-mut{color:#86868b}
+@media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}.lp-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lp-steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -199,8 +233,19 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Five operational pillars — built for university and enterprise scale</h2>
+    <h2 class="lp-h2"><span class="lp-num">01</span>Five operational pillars &mdash; built for university and enterprise scale</h2>
     <p class="lp-lead">The same team runs OculusIT&rsquo;s 200+ college deployments and the marketing automation behind Emeritus programs for MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge.</p>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A 120-site university estate, first 5 days</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">Day 0</span><span>Scope call: 120 departmental sites, Slate for admissions, WordPress Multisite at the core. Written scope and SLA annex sent within 4 business hours.</span></li>
+        <li><span class="lp-t">Day 1</span><span>Critical path live: monitoring on every site, WAF rules reviewed, on-call rota briefed with escalation paths. The 30-minute critical SLA is now in force.</span></li>
+        <li><span class="lp-t">Day 2</span><span>Runbooks written for the five failures this estate actually hits: SAML login, search outages, form spam, update conflicts, certificate renewals.</span></li>
+        <li><span class="lp-t">Day 3</span><span>First full restore drill into staging for the top 20 sites &mdash; measured, timed, recorded. WCAG 2.2 AA baseline audit opened for the priority templates.</span></li>
+        <li><span class="lp-t">Day 5</span><span>Steady state confirmed: governance model signed off, weekly report format agreed, first quarterly vCISO review booked. First month&rsquo;s invoice matches the tier &mdash; no change orders.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Governance and evidence were live from day one &mdash; procurement got a fixed quote, not a discovery invoice.</p>
+    </div>
     <div class="lp-grid">
       <div class="lp-card">
         <h3>24/7 NOC, Uptime & Cloud Operations</h3>
@@ -229,7 +274,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec alt lp-anchor" id="compare">
   <div class="container">
-    <h2 class="lp-h2">Legacy Higher-Ed IT Outsourcers vs The People Meet Enterprise</h2>
+    <h2 class="lp-h2"><span class="lp-num">02</span>Legacy Higher-Ed IT Outsourcers vs The People Meet Enterprise</h2>
     <p class="lp-lead">The comparison that matters when uptime, governance, and speed are non-negotiable.</p>
     <div class="lp-table-wrap">
       <table class="lp-table">
@@ -246,12 +291,84 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </table>
     </div>
     <p class="lp-note">No multi-month RFP cycles. We start with a written scope and deliver a fixed-price quote within 4 business hours.</p>
+    <h3 style="font-size:1.05rem;margin:30px 0 6px;color:#1d1d1f">The severity ladder we sign</h3>
+    <p class="lp-lead" style="margin-bottom:16px">First response is a human reply with a diagnosis plan. Resolution targets are agreed per severity in the written SLA annex before onboarding.</p>
+    <div class="lp-table-wrap">
+      <table class="lp-table">
+        <thead>
+          <tr><th>Severity</th><th>Example</th><th>First response</th><th>Target resolution</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>P1 &mdash; Critical</strong></td><td>Site network down, active breach, data exfiltration</td><td class="lp-ok">30 minutes, 24/7</td><td>Workaround inside 4 hours; permanent fix dated</td></tr>
+          <tr><td><strong>P2 &mdash; High</strong></td><td>Checkout or admissions form failing, single-site outage</td><td class="lp-ok">2 hours, 24/7</td><td>Inside 1 business day</td></tr>
+          <tr><td><strong>P3 &mdash; Standard</strong></td><td>Broken template, slow pages, non-critical plugin fault</td><td class="lp-ok">1 business day</td><td>Next scheduled window or agreed date</td></tr>
+          <tr><td><strong>P4 &mdash; Request</strong></td><td>Small edits, content fixes, access changes</td><td class="lp-ok">2 business days</td><td>Queued inside included hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lp-note">Every P1 and P2 incident closes with an evidence note: what happened, what changed, what to watch. Onboarding: critical path in 24 hours, steady state in 5 business days.</p>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">04</span>Onboarding, without the RFP cycle</h2>
+    <p class="lp-lead">The same four-step ramp for every managed engagement &mdash; a fixed quote in days, not a procurement quarter.</p>
+    <div class="lp-steps">
+      <div class="lp-step" data-n="1">
+        <h3>Written scope, fast</h3>
+        <p>Send the environment outline. A senior engineer returns a written scope, SLA annex and fixed quote within 4 business hours &mdash; discovery is 1&ndash;2 days only when the estate needs it.</p>
+      </div>
+      <div class="lp-step" data-n="2">
+        <h3>Critical path, 24 hours</h3>
+        <p>Access, monitoring, runbooks and SLA confirmation land in the first day. The 30-minute critical SLA is in force before the first week ends.</p>
+      </div>
+      <div class="lp-step" data-n="3">
+        <h3>Steady state, 5 days</h3>
+        <p>Governance model, backup verification and escalation paths are live within five business days &mdash; the full NOC/SOC posture, not a phased teaser.</p>
+      </div>
+      <div class="lp-step" data-n="4">
+        <h3>Operating rhythm</h3>
+        <p>Weekly reports, quarterly restore drills, vCISO reviews and CI gates for WCAG and Core Web Vitals run for the life of the contract &mdash; with audit logs you can read.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec alt">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">05</span>What the managed service includes</h2>
+    <p class="lp-lead">The included list is fixed in the contract annex &mdash; so change orders are events, not the operating model.</p>
+    <div class="lp-two">
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Included in managed tiers</p>
+        <ul class="lp-check">
+          <li>24/7 NOC monitoring, WAF management and DDoS mitigation on covered sites.</li>
+          <li>Core, plugin and theme updates through a staging promotion pipeline with audit logging.</li>
+          <li>Encrypted offsite backups with quarterly restore drills, measured and reported.</li>
+          <li>WCAG 2.2 AA and Core Web Vitals baselines enforced by automated CI gates.</li>
+          <li>CRM/SIS integration maintenance, including guarded Claude MCP workflows.</li>
+          <li>Monthly governance report, quarterly vCISO review, contract-term audit-log retention.</li>
+        </ul>
+      </div>
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Quoted separately, always in advance</p>
+        <ul class="lp-cross">
+          <li>Full redesigns or new platform builds &mdash; scoped as their own project.</li>
+          <li>Procurement-cycle RFPs and vendor onboarding paperwork beyond the written scope.</li>
+          <li>Licences, hosting and third-party platform fees &mdash; billed at cost, never marked up.</li>
+          <li>Work outside covered sites or hours &mdash; on-demand engineering at $49/hr.</li>
+          <li>Physical infrastructure, on-site support or facilities work.</li>
+          <li>Sub-processors &mdash; none added without written approval.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec lp-anchor" id="scope">
   <div class="container">
-    <h2 class="lp-h2">Enterprise Scope & SLA Request</h2>
+    <h2 class="lp-h2"><span class="lp-num">06</span>Enterprise Scope & SLA Request</h2>
     <p class="lp-lead">Describe your environment. We return a written scope, SLA annex, and fixed quote within 4 business hours — no obligation.</p>
     <form class="lp-form" id="lp-form" novalidate>
       <div class="lp-row">
@@ -272,6 +389,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
         <div class="lp-field">
           <label for="lp-sites">Site count (estimate) *</label>
           <input id="lp-sites" name="site_count" type="number" min="1" placeholder="e.g. 120" required>
+          <p class="lp-hint">An estimate sets the right tier &mdash; departmental Multisite subsites, standalone sites and landing pages all count.</p>
         </div>
       </div>
       <div class="lp-field">
@@ -301,6 +419,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Submit scope request — get written SLA & quote</button>
       <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">Written scope, SLA annex & fixed quote within 4 business hours &middot; 30-day money-back guarantee &middot; No multi-month floor &middot; Payment: 20% on signature, balance on completion Net 14</p>
     </form>
     <div class="lp-success" id="lp-success" role="status">
       <div class="lp-ticket">Ticket <span id="lp-ticket-id">ENT-20261203-XXXX</span></div>
@@ -316,7 +435,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">Transparent Modular Pricing</h2>
+    <h2 class="lp-h2"><span class="lp-num">07</span>Transparent Modular Pricing</h2>
     <p class="lp-lead">No RFP bottleneck. Pick the tier that matches your current need — upgrade or downgrade monthly. Payment terms: written scope, 20% on signature, balance on completion Net 14; retainers billed monthly in advance.</p>
     <div class="lp-prices">
       <div class="lp-price">
@@ -358,32 +477,39 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
     </div>
     <p class="lp-note">Custom tiers up to $4,999/mo for dedicated named-engineer coverage. You approve the scope and price before any billable work starts.</p>
+    <div class="lp-midcta">
+      <p><strong>Already scoping a migration or an audit?</strong> Send the environment &mdash; the written scope, SLA annex and fixed quote come back within 4 business hours, no obligation.</p>
+      <div class="lp-midcta-row">
+        <a class="btn btn-primary" href="#scope" data-lp-event="gtm-free-diagnosis">Request Scope & SLA</a>
+        <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Frequently asked questions</h2>
+    <h2 class="lp-h2"><span class="lp-num">09</span>Frequently asked questions</h2>
     <div class="lp-faq">
       <details>
         <summary>How fast is onboarding for a new managed-services engagement?</summary>
-        <div class="lp-a">Critical-path onboarding (access, monitoring, runbooks, SLA confirmation) completes in 24 hours. Full steady-state coverage — including governance models, backup verification, and escalation paths — is typically live within 5 business days. We do not do multi-month RFP cycles.</div>
+        <div class="lp-a">Critical-path onboarding (access, monitoring, runbooks, SLA confirmation) completes in 24 hours. Full steady-state coverage &mdash; including governance models, backup verification, and escalation paths &mdash; is typically live within 5 business days. We do not do multi-month RFP cycles. The clock starts from your written go-ahead; access grants from your side are the only dependency we do not control.</div>
       </details>
       <details>
         <summary>What does the 30-minute critical SLA actually cover?</summary>
-        <div class="lp-a">The 30-minute SLA is first human response with a diagnosis plan for P1 incidents (site down, active breach, data exfiltration) — not an automated acknowledgment. The clock starts when the alert hits our on-call rota (overlapping UK/US/India zones). Resolution targets are agreed per severity in the written SLA annex.</div>
+        <div class="lp-a">The 30-minute SLA is first human response with a diagnosis plan for P1 incidents (site down, active breach, data exfiltration) &mdash; not an automated acknowledgment. The clock starts when the alert hits our on-call rota (overlapping UK/US/India zones). Resolution targets are agreed per severity in the written SLA annex, and every P1/P2 closes with an evidence note you can attach to your own incident record.</div>
       </details>
       <details>
         <summary>How do you govern 50-500+ departmental WordPress sites in a Multisite network?</summary>
-        <div class="lp-a">Role-based governance: central platform team controls core, plugins, themes, and security policies; department editors get scoped capabilities. We enforce WCAG 2.2 AA and Core Web Vitals baselines via automated CI gates. Changes deploy through a staging promotion pipeline with audit logging — a governance model we run for university estates with hundreds of departmental sites.</div>
+        <div class="lp-a">Role-based governance: central platform team controls core, plugins, themes, and security policies; department editors get scoped capabilities. We enforce WCAG 2.2 AA and Core Web Vitals baselines via automated CI gates. Changes deploy through a staging promotion pipeline with audit logging &mdash; a governance model we run for university estates with hundreds of departmental sites. Departments keep their editorial freedom; the platform keeps its guardrails.</div>
       </details>
       <details>
         <summary>How do you handle FERPA and GDPR data in admissions CRM integrations?</summary>
-        <div class="lp-a">Data handling is scoped by contract annex: encryption at rest and in transit, purpose-limited access, retention schedules aligned to institutional policy, and no sub-processors without written approval. Our vCISO advisory maps controls to FERPA, GDPR, and state privacy laws. Audit logs are retained for the contract term and exported on request.</div>
+        <div class="lp-a">Data handling is scoped by contract annex: encryption at rest and in transit, purpose-limited access, retention schedules aligned to institutional policy, and no sub-processors without written approval. Our vCISO advisory maps controls to FERPA, GDPR, and state privacy laws. Audit logs are retained for the contract term and exported on request. Admissions data flows get a data-flow diagram and a retention schedule as part of onboarding &mdash; before any integration ships.</div>
       </details>
       <details>
         <summary>How does scoping and quoting work — is there a floor commitment?</summary>
-        <div class="lp-a">No multi-month floor. We start with a written scope (1-2 day discovery if needed), deliver a fixed-price quote with modular tiers — on-demand engineering from $49/hr, or dedicated retainers from $999-$4,999/mo. Payment terms: 20% on signature, balance on completion Net 14; retainers billed monthly in advance. You approve the scope and price before any billable work starts.</div>
+        <div class="lp-a">No multi-month floor. We start with a written scope (1-2 day discovery if needed), deliver a fixed-price quote with modular tiers &mdash; on-demand engineering from $49/hr, or dedicated retainers from $999-$4,999/mo. Payment terms: 20% on signature, balance on completion Net 14; retainers billed monthly in advance. You approve the scope and price before any billable work starts. Discovery, if needed, is itself a fixed-fee scope with deliverables you keep.</div>
       </details>
     </div>
   </div>

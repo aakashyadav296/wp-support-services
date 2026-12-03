@@ -36,7 +36,7 @@
 <p style="margin:0 0 8px;font-size:13px;letter-spacing:.08em;opacity:.85;">FREE AI TOOLS DIRECTORY · ZERO SERVER COST</p>
 <h1>Find the free AI tool for the job</h1>
 <p>90+ genuinely free and open-source tools for WordPress, MCP servers, local LLMs, coding and SEO — searchable, and matched locally in your browser with Chrome&rsquo;s Built-in AI. No accounts, no paid tiers required.</p>
-<form class="dir-search" id="dir-search" role="search" onsubmit="return false;">
+<form class="dir-search" id="dir-search" role="search">
 <input id="dir-search-input" type="search" placeholder="I want to… automate WordPress SEO" aria-label="Describe the task in your own words" autocomplete="off">
 <button id="dir-ai-btn" class="btn-ai hidden" type="button" title="Runs locally with Chrome Built-in AI">✨ Ask AI Matcher</button>
 <button id="dir-submit-btn" class="btn-ai" type="button">+ Submit a tool</button>
@@ -87,6 +87,61 @@
 <p>Found a free or open-source tool that belongs here? Press <em>+ Submit a tool</em> — it opens a pre-filled GitHub issue so the entry can be reviewed and merged into the catalog. Submissions are moderated; commercial tools without a real free tier are declined.</p>
 </section>
 
+<section class="section dir-static"><div class="container">
+ <p class="dir-static-eyebrow">Browse by category</p>
+ <h2 class="dir-static-h2">What is actually in the catalog</h2>
+ <p class="dir-static-lead">The grid above is the interactive catalog &mdash; searchable, filterable, and matched by the on-device AI. This guide explains what each category contains, which problems each group solves, and where to start if you already know the job you need done. Every category mixes tools you can self-host outright with tools that have a genuinely usable free tier, and nothing here needs a paid SaaS seat to begin.</p>
+
+ <div class="dir-cat-grid">
+  <article class="dir-cat-card" id="cat-wordpress">
+   <h3>WordPress & CMS tools</h3>
+   <p>The largest cluster in the directory covers the daily reality of running WordPress and WooCommerce: WP-CLI for command-line updates and database work, wp-config.php generators that produce fresh security salts and hardened constants, .htaccess builders for HTTPS redirects, compression, and security headers, robots.txt builders with AI-crawler controls, and XML sitemap checkers that validate URL counts and lastmod freshness. WooCommerce schema generators and malware scanners round out the set. If you maintain real client sites, start with the salt and .htaccess builders &mdash; they close the two most common ways a self-managed site gets compromised.</p>
+   <p class="dir-cat-links">Start here: <a href="../tools/#tool-salts">wp-config salt generator</a>, <a href="../tools/#tool-htaccess">.htaccess generator</a>, and the <a href="../services/catalog/wordpress-emergency-support.html">emergency WordPress support</a> page.</p>
+  </article>
+
+  <article class="dir-cat-card" id="cat-mcp">
+   <h3>AI agents & MCP servers</h3>
+   <p>Model Context Protocol servers are how an AI agent stops guessing and starts doing: each server exposes a real capability &mdash; a filesystem, a database, a browser, a CRM, an issue tracker &mdash; as tools the model can call with permission. The directory indexes free and open-source MCP servers, agent frameworks you can self-host, and multi-agent orchestration patterns, including browser automation and CRM connectors. We use this category daily for our own automation work, so the picks skew toward servers that survive real production traffic rather than demo traffic.</p>
+   <p class="dir-cat-links">Start here: the MCP servers in the grid above, our <a href="../agentic-ai.html">agentic AI service page</a>, or ask us to wire one up on <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>.</p>
+  </article>
+
+  <article class="dir-cat-card" id="cat-local-llms">
+   <h3>Local LLMs & on-device models</h3>
+   <p>Local model runners let you get work done without an API key or a per-token bill: quantised open-weight models served through compatibility layers on your own GPU or CPU, plus small on-device models that run inside the browser itself. This category covers runners, quantisation formats, RAG stores that keep your documents private, and Chrome's Built-in AI interfaces &mdash; the exact technology the AI matcher on this page uses to rank results without your task text ever leaving your machine. For anything confidential, local inference is the honest default.</p>
+   <p class="dir-cat-links">Start here: the local LLM entries in the grid, and the <a href="../tools/#tool-meta">AI meta generator</a> which runs entirely on-device.</p>
+  </article>
+
+  <article class="dir-cat-card" id="cat-security">
+   <h3>Security & DNS audit tools</h3>
+   <p>Every domain you send email from needs SPF, DKIM, and DMARC records that agree with each other &mdash; the 2026 sender requirements from the major mailbox providers hang on exactly those three records and the SPF ten-lookup limit. This category collects record builders that warn you before you break delivery, security-header generators, SSL/TLS auditors, DNS propagation checkers, and vulnerability scanners for the plugins and themes WordPress sites accumulate. Run the record builder first: a wrong SPF record is the fastest way to land in spam.</p>
+   <p class="dir-cat-links">Start here: the <a href="../tools/#tool-email-records">SPF/DKIM/DMARC record builder</a>, then the security scanners in the grid.</p>
+  </article>
+
+  <article class="dir-cat-card" id="cat-marketing">
+   <h3>Marketing & SEO tools</h3>
+   <p>Campaign URLs with a consistent naming standard are what make marketing analytics trustworthy, so the marketing category leads with a UTM builder that enforces the standard on every parameter and checks length limits as you type. Beyond that you will find meta title and description generators that run on-device, keyword and SERP research helpers, content brief templates, and CRM data hygiene tools &mdash; the unglamorous utilities that keep a lifecycle programme from quietly sending to the wrong segment.</p>
+   <p class="dir-cat-links">Start here: the <a href="../tools/#tool-utm">UTM campaign URL builder</a>, and the marketing entries in the grid above.</p>
+  </article>
+
+  <article class="dir-cat-card" id="cat-curated">
+   <h3>How this directory is curated</h3>
+   <p>Inclusion is deliberately strict. A tool is listed only if it has a genuinely usable free path: a self-hosted build, an open-source licence, or a free tier that needs no credit card. Nothing in the catalog requires a paid seat to start, and where a tool is our own it runs entirely in your browser and sends nothing anywhere. Submissions arrive through a pre-filled GitHub issue and are moderated by hand &mdash; commercial tools without a real free path are declined, and dead or renamed projects are removed. The catalog currently tracks 90+ tools across five task categories, and each entry is re-checked when its upstream project changes license or pricing.</p>
+   <p class="dir-cat-links">Spotted something wrong? Use <em>+ Submit a tool</em> in the header, or <a href="../contact.html">tell us directly</a>.</p>
+  </article>
+ </div>
+
+ <div class="dir-static-links">
+  <h3>Go deeper</h3>
+  <ul>
+   <li><a href="../tools/">Free Tools Hub</a> &mdash; the five flagship builders that run in this browser: wp-config salts, AI meta generation, .htaccess, UTM URLs, and email DNS records.</li>
+   <li><a href="../services.html">All 105 services</a> &mdash; WordPress repair, security, performance, migrations, and managed marketing automation, scoped in writing.</li>
+   <li><a href="../n8n.html">n8n automation</a> &mdash; self-hosted workflows for lead capture, routing, and reporting, with no per-seat licence.</li>
+   <li><a href="../agentic-ai.html">Agentic AI</a> &mdash; multi-model chat and retrieval over your own documents on infrastructure you control.</li>
+   <li><a href="../pricing.html">Pricing</a> &mdash; from a $29 thirty-minute fix to annual care plans, with the comparison in full.</li>
+   <li><a href="../contact.html">Contact</a> &mdash; Teams chat and the intake form, with a 30-minute critical response window.</li>
+  </ul>
+ </div>
+</div></section>
 <footer class="dir-legal">
 <div>&copy; 2026 The People Meet · <a href="../index.html">Home</a> · <a href="../services.html">Services</a> · <a href="../blog/index.html">Blog</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">GDPR</a></div>
 </footer>

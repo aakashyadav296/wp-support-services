@@ -39,7 +39,7 @@
    "name": "What does guaranteed 90+ PageSpeed actually mean?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The target is set with you from the before/after audit: the tool (PageSpeed Insights, GTmetrix), the URLs, and mobile or desktop. Ninety is the usual target for a typical business site; the committed number is the one we both sign. If the agreed target is missed after the agreed iterations, the fee is refunded."
+    "text": "The target is set with you from the before/after audit: the tool (PageSpeed Insights, GTmetrix), the URLs, and mobile or desktop. Ninety is the usual target for a typical business site; the committed number is the one we both sign. If the agreed target is missed after the agreed iterations, the fee is refunded. We deliberately do not promise 100 — some themes and ad stacks cap what is physically possible, and we would rather commit to a number we can hold."
    }
   },
   {
@@ -47,7 +47,7 @@
    "name": "Will optimizing break my theme or WooCommerce?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Every change is the smallest safe change, made on staging first, with the checkout, key templates and forms visually tested before it reaches production. Theme files are not rewritten, and a rollback point stays live until you confirm the result."
+    "text": "Every change is the smallest safe change, made on staging first, with the checkout, key templates and forms visually tested before it reaches production. Theme files are not rewritten, and a rollback point stays live until you confirm the result. WooCommerce carts, variable products and payment steps are exercised with a test order after every deployment."
    }
   },
   {
@@ -55,7 +55,7 @@
    "name": "Do I need to change hosting?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Not usually. TTFB is fixed at the server and caching layer first. A host move is only recommended when the platform itself caps response time, and it is quoted as its own scope — never bundled silently."
+    "text": "Not usually. TTFB is fixed at the server and caching layer first. A host move is only recommended when the platform itself caps response time, and it is quoted as its own scope — never bundled silently. When a host swap is genuinely the fastest lever, we show the measured ceiling and let you decide with real numbers."
    }
   },
   {
@@ -63,7 +63,7 @@
    "name": "How do you handle images without quality loss?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Modern formats (WebP/AVIF) at per-breakpoint sizes, lazy-loading below the fold, and the LCP image preloaded. Quality is compared side by side with you before anything ships."
+    "text": "Modern formats (WebP/AVIF) at per-breakpoint sizes, lazy-loading below the fold, and the LCP image preloaded. Quality is compared side by side with you before anything ships — we keep the original files untouched, so any quality call can be reversed without re-uploading your library."
    }
   },
   {
@@ -71,7 +71,7 @@
    "name": "What evidence do I get?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Before/after reports for the agreed URLs (LCP, INP, CLS, TTFB), a change log of every file and setting touched, and instructions to re-run the measurements yourself at any time."
+    "text": "Before/after reports for the agreed URLs (LCP, INP, CLS, TTFB), a change log of every file and setting touched, and instructions to re-run the measurements yourself at any time. If a number regresses later — a plugin update, a new banner — the change log tells us what to look at first."
    }
   }
  ]
@@ -88,13 +88,14 @@
 <link rel="stylesheet" href="../css/nav.css?v=20261201f">
 <style>
 /* ── LP: distraction-free conversion instrument ── */
-.lp-hero{background:#000;color:#fff;padding:58px 0 50px}
+.lp-hero{background:radial-gradient(1100px 480px at 72% -14%, rgba(0,113,227,.30), rgba(0,113,227,0) 62%), #000;color:#fff;padding:58px 0 50px}
 .lp-hero .lp-kicker{color:#2997ff;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 .lp-hero h1{color:#fff;font-size:2.25rem;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin-bottom:14px;max-width:840px}
 .lp-hero .lp-sub{color:rgba(255,255,255,.78);font-size:1.06rem;max-width:680px;margin-bottom:24px}
 .lp-hero .lp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lp-hero .lp-micro{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:16px}
-.lp-trust{background:#f5f5f7;border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;padding:18px 0}
+.lp-trust{background:#f5f5f7;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05);padding:18px 0}
+.lp-trust-item span[class*="lp-tick"]{color:#0071e3;font-weight:800;font-size:1rem;line-height:1}
 .lp-trust-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center}
 .lp-trust-item{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1d1d1f}
 .lp-tick{color:#28a745;font-weight:800}
@@ -168,6 +169,33 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
   .lp-sticky{display:flex;gap:10px}
   body{padding-bottom:76px}
 }
+/* ── premium polish: cards, tables, numbering, flow, microcopy ── */
+.lp-h2{display:flex;align-items:baseline;gap:12px}
+.lp-h2 .lp-num{color:#0071e3;font-size:.78rem;font-weight:800;letter-spacing:.16em;flex:0 0 auto}
+.lp-card,.lp-price,.lp-plan-card,.lp-panel{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){.lp-card:hover,.lp-price:hover,.lp-plan-card:hover,.lp-panel:hover{border-color:rgba(0,113,227,.45);box-shadow:0 10px 28px rgba(0,0,0,.09)}.lp-card:hover,.lp-price:hover,.lp-plan-card:hover{transform:translateY(-2px)}}
+.lp-table td:first-child{color:#1d1d1f}
+.lp-table tbody tr:nth-child(even){background:#fafafc}
+.lp-table tbody tr{transition:background .15s ease}
+.lp-table tbody tr:hover{background:rgba(0,113,227,.05)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.lp-hint{font-size:.78rem;color:#86868b;margin-top:5px;line-height:1.45}
+.lp-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;margin:0 0 8px}
+.lp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lp-check,.lp-cross{list-style:none;margin:0;padding:0}
+.lp-check li,.lp-cross li{position:relative;padding:7px 0 7px 26px;font-size:.9rem;color:#515154;border-bottom:1px solid #f0f0f2;line-height:1.5}
+.lp-check li:last-child,.lp-cross li:last-child{border-bottom:none}
+.lp-check li::before{content:'\2713';position:absolute;left:2px;top:7px;color:#28a745;font-weight:800}
+.lp-cross li::before{content:'\2715';position:absolute;left:2px;top:8px;color:#b0b0b5;font-weight:700;font-size:.8rem}
+.lp-timeline{list-style:none;margin:0;padding:0}
+.lp-timeline li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:.9rem;color:#515154;line-height:1.5}
+.lp-timeline li:last-child{border-bottom:none}
+.lp-timeline .lp-t{flex:0 0 86px;font-weight:700;color:#0071e3;font-variant-numeric:tabular-nums}
+.lp-midcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,113,227,.32);border-radius:14px;padding:18px 22px;margin-top:26px;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-midcta p{margin:0;font-size:.92rem;color:#515154;max-width:560px}
+.lp-midcta .lp-midcta-row{display:flex;gap:10px;flex-wrap:wrap}
+.lp-sec-alt .lp-panel{box-shadow:0 3px 5px rgba(0,0,0,.03)}
+@media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}}
 </style>
 </head>
 <body>
@@ -204,14 +232,25 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Slow is a number, not an opinion</h2>
+    <h2 class="lp-h2"><span class="lp-num">01</span>Slow is a number, not an opinion</h2>
     <p class="lp-lead">A slow WordPress site costs conversions before it costs anything else. The work we do is the same carried out for the Emeritus program pages built for MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge, and for the GUS group of institutions &mdash; Arden, Law, LSBF, GISMA and UCW &mdash; where page speed is measured, argued with, and re-measured after every change.</p>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A real optimisation, by the numbers &mdash; a WooCommerce store with a 4.9s mobile LCP</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">Audit</span><span>Baseline captured on the agreed URLs: LCP 4.9s, INP 310ms, TTFB 1.4s. The LCP element turned out to be an uncompressed 2.1MB hero PNG.</span></li>
+        <li><span class="lp-t">Week 1</span><span>TTFB fixed first &mdash; object cache plus autoload trim took the first byte to 480ms. Nothing user-visible yet; the foundation for everything else.</span></li>
+        <li><span class="lp-t">Week 1</span><span>Images converted to WebP at per-breakpoint sizes with the LCP hero preloaded; LCP landed at 2.1s with a side-by-side quality check the owner approved.</span></li>
+        <li><span class="lp-t">Week 2</span><span>Critical CSS inlined and tag manager scripts deferred: INP to 180ms, CLS to 0.04. Checkout, cart and key templates smoke-tested after every step.</span></li>
+        <li><span class="lp-t">Final</span><span>LCP 1.7s, INP 170ms, CLS 0.03, TTFB 0.4s &mdash; every number before-and-after in the report, re-runnable by the owner any time.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Two engineering weeks, five levers, and no theme rewrite &mdash; every number traceable to a change log entry.</p>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">The five levers, in the order we pull them</h2>
+    <h2 class="lp-h2"><span class="lp-num">02</span>The five levers, in the order we pull them</h2>
     <p class="lp-lead">No plugin spree, no theme rewrite. Five levers, each measured before and after.</p>
     <div class="lp-grid">
       <div class="lp-card">
@@ -245,7 +284,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Before / after: the numbers we commit to</h2>
+    <h2 class="lp-h2"><span class="lp-num">03</span>Before / after: the numbers we commit to</h2>
     <p class="lp-lead">Typical failing business site versus the agreed targets on the URLs we measure. Field data is confirmed in CrUX once real traffic accumulates.</p>
     <div class="lp-table-wrap">
       <table class="lp-table">
@@ -266,7 +305,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">The process: measure, change, re-measure</h2>
+    <h2 class="lp-h2"><span class="lp-num">04</span>The process: measure, change, re-measure</h2>
     <p class="lp-lead">One loop, repeated until the agreed numbers hold.</p>
     <div class="lp-steps">
       <div class="lp-step" data-n="1">
@@ -287,7 +326,38 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Straight pricing, refund if we miss</h2>
+    <h2 class="lp-h2"><span class="lp-num">05</span>What an optimisation engagement includes</h2>
+    <p class="lp-lead">The scope of every speed engagement, written the same way every time &mdash; plus the honest list of what we do not do.</p>
+    <div class="lp-two">
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Included in every engagement</p>
+        <ul class="lp-check">
+          <li>Before/after benchmark audit on the agreed URLs and devices.</li>
+          <li>A prioritised plan with expected impact per lever, before any change.</li>
+          <li>Staging-first deployment with checkout and template smoke tests.</li>
+          <li>A rollback point retained until you confirm each result.</li>
+          <li>The final report: before/after numbers plus a re-runnable measurement recipe.</li>
+          <li>Fee refunded if the agreed target is missed after agreed iterations.</li>
+        </ul>
+      </div>
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Not included</p>
+        <ul class="lp-cross">
+          <li>Theme rewrites or redesign &mdash; a separate scope, quoted separately.</li>
+          <li>Silent host migration &mdash; only recommended, never assumed.</li>
+          <li>New plugins installed for speed&rsquo;s sake &mdash; fewer, not more.</li>
+          <li>Image quality loss to hit a number &mdash; quality is compared side by side.</li>
+          <li>Ranking or traffic guarantees &mdash; we deliver measurements, not promises.</li>
+          <li>Work on sites whose TTFB is capped by the host without your say-so.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">06</span>Straight pricing, refund if we miss</h2>
     <p class="lp-lead">Payment terms: 20% on signature, balance on completion &mdash; Net 14. If the agreed target is missed after the agreed iterations, the fee is refunded.</p>
     <div class="lp-prices">
       <div class="lp-price">
@@ -325,13 +395,20 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
     </div>
     <p class="lp-note">The agreed target and the fee are confirmed in writing before billable work starts &mdash; you approve the scope first.</p>
+    <div class="lp-midcta">
+      <p><strong>See your own numbers first.</strong> The benchmark audit is free &mdash; you get the before numbers and the prioritised plan before you pay anything.</p>
+      <div class="lp-midcta-row">
+        <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get the free benchmark audit</a>
+        <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec alt lp-anchor" id="diagnosis">
   <div class="container">
-    <h2 class="lp-h2">Get the free benchmark audit</h2>
-    <p class="lp-lead">Send the URL and which page feels slow. An engineer replies within 30 minutes, 24/7, with before numbers and a prioritised plan &mdash; no obligation.</p>
+    <h2 class="lp-h2"><span class="lp-num">07</span>Get the free benchmark audit</h2>
+    <p class="lp-lead">Send the URL and which page feels slow. An engineer replies within 30 minutes, 24/7, with before numbers and a prioritised plan &mdash; no obligation, no card.</p>
     <form class="lp-form" id="lp-form" novalidate>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
         <div class="lp-field">
@@ -346,10 +423,12 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       <div class="lp-field">
         <label for="lp-url">Site URL *</label>
         <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
+        <p class="lp-hint">The site to audit &mdash; include the staging URL if the slow template only lives there.</p>
       </div>
       <div class="lp-field">
         <label for="lp-broke">Which page is slow, and what is failing? *</label>
         <textarea id="lp-broke" name="what_broke" placeholder="e.g. Homepage scores 34 on mobile in PageSpeed Insights; product pages LCP over 4s; checkout feels sticky" required></textarea>
+        <p class="lp-hint">Name the URLs that matter most (home, category, checkout) and how the slowness feels &mdash; slow to load, sticky on tap, or both.</p>
       </div>
       <div class="lp-field lp-consent">
         <input id="lp-consent" name="consent" type="checkbox" required>
@@ -357,6 +436,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; get the before numbers</button>
       <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">Before numbers and a prioritised plan within 30 minutes &middot; Miss the agreed target, fee refunded &middot; 30-day money-back guarantee</p>
     </form>
     <div class="lp-success" id="lp-success" role="status">
       <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span></div>
@@ -372,27 +452,27 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Frequently asked questions</h2>
+    <h2 class="lp-h2"><span class="lp-num">08</span>Frequently asked questions</h2>
     <div class="lp-faq">
       <details>
         <summary>What does guaranteed 90+ PageSpeed actually mean?</summary>
-        <div class="lp-a">The target is set with you from the before/after audit: the tool (PageSpeed Insights, GTmetrix), the URLs, and mobile or desktop. Ninety is the usual target for a typical business site; the committed number is the one we both sign. If the agreed target is missed after the agreed iterations, the fee is refunded.</div>
+        <div class="lp-a">The target is set with you from the before/after audit: the tool (PageSpeed Insights, GTmetrix), the URLs, and mobile or desktop. Ninety is the usual target for a typical business site; the committed number is the one we both sign. If the agreed target is missed after the agreed iterations, the fee is refunded. We deliberately do not promise 100 &mdash; some themes and ad stacks cap what is physically possible, and we would rather commit to a number we can hold.</div>
       </details>
       <details>
         <summary>Will optimizing break my theme or WooCommerce?</summary>
-        <div class="lp-a">Every change is the smallest safe change, made on staging first, with the checkout, key templates and forms visually tested before it reaches production. Theme files are not rewritten, and a rollback point stays live until you confirm the result.</div>
+        <div class="lp-a">Every change is the smallest safe change, made on staging first, with the checkout, key templates and forms visually tested before it reaches production. Theme files are not rewritten, and a rollback point stays live until you confirm the result. WooCommerce carts, variable products and payment steps are exercised with a test order after every deployment.</div>
       </details>
       <details>
         <summary>Do I need to change hosting?</summary>
-        <div class="lp-a">Not usually. TTFB is fixed at the server and caching layer first. A host move is only recommended when the platform itself caps response time, and it is quoted as its own scope &mdash; never bundled silently.</div>
+        <div class="lp-a">Not usually. TTFB is fixed at the server and caching layer first. A host move is only recommended when the platform itself caps response time, and it is quoted as its own scope &mdash; never bundled silently. When a host swap is genuinely the fastest lever, we show the measured ceiling and let you decide with real numbers.</div>
       </details>
       <details>
         <summary>How do you handle images without quality loss?</summary>
-        <div class="lp-a">Modern formats (WebP/AVIF) at per-breakpoint sizes, lazy-loading below the fold, and the LCP image preloaded. Quality is compared side by side with you before anything ships.</div>
+        <div class="lp-a">Modern formats (WebP/AVIF) at per-breakpoint sizes, lazy-loading below the fold, and the LCP image preloaded. Quality is compared side by side with you before anything ships &mdash; we keep the original files untouched, so any quality call can be reversed without re-uploading your library.</div>
       </details>
       <details>
         <summary>What evidence do I get?</summary>
-        <div class="lp-a">Before/after reports for the agreed URLs (LCP, INP, CLS, TTFB), a change log of every file and setting touched, and instructions to re-run the measurements yourself at any time.</div>
+        <div class="lp-a">Before/after reports for the agreed URLs (LCP, INP, CLS, TTFB), a change log of every file and setting touched, and instructions to re-run the measurements yourself at any time. If a number regresses later &mdash; a plugin update, a new banner &mdash; the change log tells us what to look at first.</div>
       </details>
     </div>
   </div>

@@ -53,6 +53,44 @@
 @media (max-width:834px){.icon-band{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.icon-band{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.icon-band .ib-cell{transition:none}.icon-band .ib-cell:hover{transform:none}}
+/* ── contact page v2: lead grid, steps, channels, FAQ ── */
+.cx-eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72);margin:0 0 12px}
+.cx-eyebrow-dark{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;margin:0 0 8px}
+.cx-hero-note{max-width:620px;margin:16px auto 0;font-size:14px;color:rgba(255,255,255,.78);line-height:1.55}
+.cx-hero-note strong{color:#fff}
+.cx-sec{padding:64px 0;background:#fff}
+.cx-sec-alt{padding:64px 0;background:#f5f5f7}
+.cx-lead-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:start}
+.cx-h2{font-size:clamp(1.4rem,1.1rem + 1.3vw,2rem);letter-spacing:-.02em;color:#1d1d1f;margin:0 0 16px;line-height:1.2}
+.cx-p{font-size:1rem;color:#515154;line-height:1.65;margin:0 0 14px;max-width:62ch}
+.cx-side-card{background:#fff;border:1px solid #e8e8ed;border-radius:18px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.cx-side-card h3{font-size:1.05rem;margin:0 0 12px;color:#1d1d1f}
+.cx-tight{margin:0;padding-left:18px}
+.cx-tight li{margin-bottom:10px;font-size:.92rem;color:#515154;line-height:1.55}
+.cx-tight strong{color:#1d1d1f}
+.cx-fine{font-size:.8rem;color:#6e6e73;line-height:1.55;margin:12px 0 0}
+.cx-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.cx-step{background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:22px 20px;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease}
+.cx-step:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.09)}
+.cx-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#0071e3,#2997ff);color:#fff;font-weight:700;font-size:.95rem;margin-bottom:12px}
+.cx-step h3{font-size:.98rem;margin:0 0 8px;color:#1d1d1f}
+.cx-step p{font-size:.86rem;color:#6e6e73;line-height:1.55;margin:0}
+.cx-channels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.cx-ch{display:block;background:#fff;border:1px solid #e8e8ed;border-radius:16px;padding:22px 20px;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s ease,border-color .25s ease}
+.cx-ch:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.09);border-color:#0071e3}
+.cx-ch b{display:block;font-size:.95rem;color:#1d1d1f;margin-bottom:8px}
+.cx-ch span{font-size:.85rem;color:#6e6e73;line-height:1.55}
+.cx-faq{max-width:820px;margin-top:24px}
+.cx-faq details{background:#fff;border:1px solid #e8e8ed;border-radius:14px;margin-bottom:12px;overflow:hidden}
+.cx-faq summary{cursor:pointer;padding:16px 20px;font-size:.98rem;font-weight:650;color:#1d1d1f;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cx-faq summary::-webkit-details-marker{display:none}
+.cx-faq summary::after{content:'+';font-size:1.35rem;color:#0071e3;font-weight:400;line-height:1}
+.cx-faq details[open] summary::after{content:'–'}
+.cx-faq details p{padding:0 20px 18px;margin:0;font-size:.92rem;color:#515154;line-height:1.6}
+.form-wrap{box-shadow:0 18px 50px rgba(0,0,0,.07)}
+@media (max-width:1000px){.cx-lead-grid{grid-template-columns:1fr}.cx-steps{grid-template-columns:1fr 1fr}.cx-channels{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.cx-steps{grid-template-columns:1fr}.cx-channels{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cx-step,.cx-ch{transition:none}.cx-step:hover,.cx-ch:hover{transform:none}}
 </style>
 </head>
 <body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
@@ -74,27 +112,61 @@
 
 <div class="page-header">
  <div class="container">
-  <h1>Get Free WordPress Support</h1>
-  <p>Tell us about your issue. Our experts will diagnose it and respond within 30 minutes - no cost, no obligation.</p>
+  <p class="cx-eyebrow">The People Meet &middot; WordPress, IT services & agentic AI</p>
+  <h1>Talk to the engineer who will do the work</h1>
+  <p>Tell us what stopped working and when it started. You get a plain-language diagnosis, a fixed quote in writing, and a 30-minute critical response promise &mdash; not a ticket number and not a queue.</p>
  <div class="teams-actions" style="justify-content:center;margin-top:22px;">
 <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Microsoft Teams</a>
 <a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call via Microsoft Teams</a>
 <button type="button" class="teams-btn secondary wps-open-chat">Live Chat</button></div>
+ <p class="cx-hero-note">Primary channel: <strong>Microsoft Teams chat</strong> &mdash; messages land straight on the engineer&rsquo;s desk, any hour, any day. No account to create and nothing to install.</p>
  <div class="icon-band">
   <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-clock"/></svg><div class="ib-txt"><b>&le;12 min</b><span>Median first response, 24/7 standby</span></div></div>
+  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><div class="ib-txt"><b>30-min critical SLA</b><span>Site down or hacked &mdash; guaranteed reply window</span></div></div>
   <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><div class="ib-txt"><b>30-day money-back</b><span>No contract, no lock-in, no risk</span></div></div>
+  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><div class="ib-txt"><b>Free 30-min diagnosis</b><span>Tell us what stopped working</span></div></div>
   <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg><div class="ib-txt"><b>Teams + email</b><span>Chat, call, or the form below</span></div></div>
+  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><div class="ib-txt"><b>105 services</b><span>One accountable practice, no handoffs</span></div></div>
  </div>
-
  </div>
 </div>
 
-<div class="icon-band" style="margin:18px 0 26px;">
-  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><div class="ib-txt"><b>Chat on Teams</b><span>Fastest path to a real engineer</span></div></div>
-  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><div class="ib-txt"><b>Call via Teams</b><span>Talk it through live, no queue</span></div></div>
-  <div class="ib-cell"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><div class="ib-txt"><b>30-min free diagnosis</b><span>Tell us what stopped working</span></div></div>
- </div></div><section class="section">
- <div class="container">
+<section class="section cx-sec"><div class="container">
+ <div class="cx-lead-grid">
+  <div>
+   <p class="cx-eyebrow-dark">Why contacting us is different</p>
+   <h2 class="cx-h2">A real engineer reads your first message &mdash; usually in minutes.</h2>
+   <p class="cx-p">Most support desks route you through a ticket portal, a chatbot, and a triage rota before a human ever sees the problem. We do the opposite. Your message goes straight to the engineer who fixes WordPress, WooCommerce, and automation stacks for a living, and you get the answer in language you can act on.</p>
+   <p class="cx-p">Every enquiry starts free: a 30-minute diagnosis of what is actually broken, what caused it, and what the repair will cost &mdash; before you commit to anything. If the honest answer is &ldquo;this will take four hours, not one&rdquo;, you hear that up front, in writing, with the reasoning attached.</p>
+   <p class="cx-p">There is no account to create, no onboarding call, and no paid plan required before you can talk to us. Microsoft Teams chat and the contact form below are the two fastest ways in; both reach the same person.</p>
+  </div>
+  <div class="cx-side-card">
+   <h3>Response-time promise</h3>
+   <ul class="cx-tight">
+    <li><strong>Critical &mdash; 30 minutes.</strong> Site down, checkout broken, hacked, or losing orders. This is our committed reply window, 24/7.</li>
+    <li><strong>Urgent &mdash; within a few hours.</strong> Revenue-affecting or security-relevant, but the site still loads.</li>
+    <li><strong>Normal &mdash; within 24 hours.</strong> Improvements, migrations, and scoped project work.</li>
+   </ul>
+   <p class="cx-fine">Median first response across the last twelve months: under 12 minutes. Emergency work stays at $29 per 30-minute block or $49 per hour &mdash; no surge pricing when your site is on fire.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="section cx-sec-alt"><div class="container">
+ <p class="cx-eyebrow-dark">What happens next</p>
+ <h2 class="cx-h2">Four steps, no mystery.</h2>
+ <div class="cx-steps">
+  <div class="cx-step"><span class="cx-num">1</span><h3>You describe the symptom</h3><p>Send the Teams message or the form below. What stopped working, when it started, what your visitors see, and any error text you have. Screenshots and a staging link help but are not required.</p></div>
+  <div class="cx-step"><span class="cx-num">2</span><h3>We diagnose and reply</h3><p>Inside the response window above you get a first reply: the likely cause, the smallest safe first step, and &mdash; for anything beyond a quick fix &mdash; a written scope with a fixed price and a verification plan.</p></div>
+  <div class="cx-step"><span class="cx-num">3</span><h3>You approve the scope</h3><p>Projects start at 20% on signature with the balance on completion (Net 14). Nothing is charged before you agree to the scope in writing, and the 30-day money-back guarantee applies to eligible support work.</p></div>
+  <div class="cx-step"><span class="cx-num">4</span><h3>We fix, verify, and hand over</h3><p>The repair is made on a backup, verified against the symptom you reported, and documented in a plain-language recovery note. You keep the note &mdash; it is yours, not a locked knowledge-base article.</p></div>
+ </div>
+</div></section>
+
+<section class="section" id="cx-form"><div class="container">
+ <p class="cx-eyebrow-dark" style="text-align:center;">Send the details</p>
+ <h2 class="cx-h2" style="text-align:center;">Tell us what stopped working</h2>
+ <p class="cx-p" style="text-align:center;max-width:640px;margin:0 auto 26px;">Three required fields and one clear next step. Prefer to talk? Start the Teams chat instead &mdash; same engineer, faster.</p>
   <div class="form-wrap">
    <div id="form-msg" class="form-msg"></div>
    <form id="intake-form">
@@ -113,12 +185,15 @@
           <label for="phone">Phone (optional)</label>
           <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
          </div>
-         <div class="form-group"></div>
+         <div class="form-group">
+          <label for="site">Website address (optional)</label>
+          <input type="text" id="site" name="website" placeholder="https://yoursite.com">
+         </div>
         </div>
     <div class="form-group">
      <label for="service">What do you need help with? *</label>
      <select id="service" name="service" required>
-      <option value="">Select a service…</option>
+      <option value="">Select a service&hellip;</option>
       <option value="troubleshooting">WordPress Troubleshooting / Issue Fixes</option>
       <option value="migration">WordPress Migration</option>
       <option value="woocommerce">WooCommerce Support</option>
@@ -128,9 +203,11 @@
       <option value="seo_eval">SEO Evaluation</option>
       <option value="development">WordPress Development</option>
       <option value="hosting_integrations">Hosting & Integrations</option>
+      <option value="automation">Automation / n8n / Agentic AI</option>
       <option value="other">Other / Not sure</option>
      </select>
     </div>
+    <div class="form-row">
     <div class="form-group">
      <label for="plan">Preferred Plan</label>
      <select id="plan" name="plan">
@@ -150,8 +227,9 @@
      <select id="urgency" name="urgency">
       <option value="normal">Normal - within 24 hours</option>
       <option value="urgent">Urgent - within few hours</option>
-      <option value="critical">Critical - site is down / hacked</option>
+      <option value="critical">Critical - site is down / hacked (30-min reply)</option>
      </select>
+    </div>
     </div>
     <div class="form-group">
      <label for="description">Describe your issue *</label>
@@ -162,26 +240,40 @@
      <label for="consent" style="font-size:13px;">I consent to The People Meet storing and processing my details to respond to this enquiry, as described in the <a href="privacy-policy.html">Privacy Policy</a>. *</label>
     </div>
     <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;">Submit & Get Free Diagnosis</button>
+    <p class="cx-fine" style="text-align:center;margin-top:14px;">Or skip the form &mdash; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">chat on Teams</a> or <a href="mailto:aakashyadav2963@gmail.com">email the engineer</a> directly.</p>
    </form>
   </div>
+</div></section>
 
-  <div style="max-width:640px;margin:48px auto 0;text-align:center;">
-   <h3 style="margin-bottom:16px;">Other Ways to Reach Us</h3>
-   <div style="display:flex;gap:32px;justify-content:center;flex-wrap:wrap;">
-    <div><div style="font-size:1.5rem;margin-bottom:4px;">💬</div><div style="font-weight:600;">Live Chat</div><div style="color:var(--text-muted);font-size:.85rem;">24/7 - instant response</div></div>
-    <div><div style="font-size:1.5rem;margin-bottom:4px;">📧</div><div style="font-weight:600;">Email</div><div style="color:var(--text-muted);font-size:.85rem;">support@wpsupportpro.com</div></div>
-    <div><div style="font-size:1.5rem;margin-bottom:4px;">📞</div><div style="font-weight:600;">Phone</div><div style="color:var(--text-muted);font-size:.85rem;">+1-800-WP-SUPPORT</div></div>
-   </div>
-   <p style="margin-top:24px;color:var(--text-muted);font-size:.85rem;">We respond to all inquiries within 30 minutes, 24/7. For critical issues (site down, hacked), we prioritize immediately.</p>
-  </div>
+<section class="section cx-sec"><div class="container">
+ <p class="cx-eyebrow-dark">Other ways to reach us</p>
+ <h2 class="cx-h2">Pick the channel that suits you.</h2>
+ <div class="cx-channels">
+  <a class="cx-ch" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener"><b>Teams chat &mdash; recommended</b><span>Fastest path to a real engineer, 24/7. Message aakashyadav2963@gmail.com directly &mdash; no invite needed.</span></a>
+  <a class="cx-ch" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener"><b>Teams call</b><span>Talk it through live when typing would take longer than the fix itself.</span></a>
+  <a class="cx-ch" href="mailto:aakashyadav2963@gmail.com"><b>Email</b><span>aakashyadav2963@gmail.com &mdash; replies inside the response windows above, day or night.</span></a>
+  <div class="cx-ch"><b>Live chat</b><span>Press the Live Chat button on any page for the on-site widget &mdash; instant response, same engineer.</span></div>
  </div>
-</section>
+</div></section>
+
+<section class="section cx-sec-alt"><div class="container">
+ <p class="cx-eyebrow-dark">Before you write</p>
+ <h2 class="cx-h2">Questions we are asked first.</h2>
+ <div class="cx-faq">
+  <details><summary>Do I have to pay before you look at the problem?</summary><p>No. The first 30 minutes of diagnosis are free, and anything beyond that is quoted in writing before work starts &mdash; 20% on signature, balance on completion (Net 14). The 30-day money-back guarantee applies to eligible support work, so the first fix carries no risk.</p></details>
+  <details><summary>What is the fastest way to reach you?</summary><p>Microsoft Teams chat &mdash; it is the primary channel and it reaches the engineer directly, not a triage bot. The committed reply window is 30 minutes for critical issues (site down, hacked, losing orders), a few hours for urgent ones, and 24 hours for normal requests. Median first response is under 12 minutes.</p></details>
+  <details><summary>Can you work on a live production site?</summary><p>Yes, with a backup taken first and the smallest safe change shipped first. For risky updates we use staging or a documented rollback plan, and we do not call a fix complete until it has been verified against the symptom you reported.</p></details>
+  <details><summary>What information should I include?</summary><p>The site URL, the symptom in your own words, when it started, and what changed recently &mdash; a plugin update, a theme switch, a hosting change. Paste any error text you can see and attach screenshots if you have them. The more precise the first message, the faster the diagnosis.</p></details>
+  <details><summary>Do you only fix WordPress?</summary><p>WordPress and WooCommerce are the core practice, but we also work on the surrounding stack: hosting, DNS, SSL, Docker, Redis, Node APIs, n8n automation, WhatsApp messaging, and self-hosted AI. If your problem crosses those boundaries, that is exactly where we can help.</p></details>
+  <details><summary>Is there a contract or a lock-in?</summary><p>No forced long contract. Projects start with a written scope and a fixed price, and ongoing care plans are annual with the work itemised. Nothing auto-renews into a bigger tier, and your own engineer, not a reseller, keeps the context.</p></details>
+ </div>
+</div></section>
 
 <footer class="footer">
  <div class="container">
   <div class="footer-grid">
    <div>
-    <div class="footer-brand">WP<span>Support</span>Pro</div>
+    <div class="footer-brand">The People <span>Meet</span></div>
     <p>24/7 expert WordPress support services for businesses worldwide.</p>
    </div>
    <div class="footer-col">

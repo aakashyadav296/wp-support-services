@@ -39,7 +39,7 @@
    "name": "What do unlimited tasks mean on a care plan?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Within your included hours, tasks are queued and worked without per-ticket fees. Hours are consumed by engineering time, honestly: a 10-minute edit and a 10-minute check both count against the pool. Work that would exceed your remaining hours is quoted for approval first."
+    "text": "Within your included hours, tasks are queued and worked without per-ticket fees. Hours are consumed by engineering time, honestly: a 10-minute edit and a 10-minute check both count against the pool. Work that would exceed your remaining hours is quoted for approval first. Queue position is by arrival, except anything safety-related — those jump the queue at no extra cost."
    }
   },
   {
@@ -47,7 +47,7 @@
    "name": "How does billing work?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Care plans are billed monthly in advance and invoiced on the 1st. If a payment fails, the service pauses — you are told, not silently dropped — and resumes as soon as it is settled. You can cancel at any time with 30 days' notice."
+    "text": "Care plans are billed monthly in advance and invoiced on the 1st. If a payment fails, the service pauses — you are told, not silently dropped — and resumes as soon as it is settled. You can cancel at any time with 30 days' notice. Nothing on your site is deleted on cancellation; we hand over backups, credentials and the full update history on request."
    }
   },
   {
@@ -55,7 +55,7 @@
    "name": "Will updates break my site?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Updates run on a staging copy first, with a smoke test of checkout and key templates, then deploy in a low-traffic window with a rollback point ready. If something regresses, we revert inside the window and tell you exactly what happened."
+    "text": "Updates run on a staging copy first, with a smoke test of checkout and key templates, then deploy in a low-traffic window with a rollback point ready. If something regresses, we revert inside the window and tell you exactly what happened. Unmaintained plugins and known-bad releases are held back and flagged with options — we do not force an update just because it exists."
    }
   },
   {
@@ -63,7 +63,7 @@
    "name": "Are backups tested, or just running?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Both. Backups run on schedule with an encrypted offsite copy, and a restore drill into staging runs quarterly — so recovery time is measured, not assumed."
+    "text": "Both. Backups run on schedule with an encrypted offsite copy, and a restore drill into staging runs quarterly — so recovery time is measured, not assumed. The measured restore time goes in your report, and you can request an on-demand drill any month at no extra charge."
    }
   },
   {
@@ -71,7 +71,7 @@
    "name": "Can I upgrade or downgrade my plan?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Upgrades take effect immediately with pro-rated credit; downgrades and cancellations take effect at the next renewal with 30 days' notice. There is no lock-in beyond the notice period."
+    "text": "Yes. Upgrades take effect immediately with pro-rated credit; downgrades and cancellations take effect at the next renewal with 30 days' notice. There is no lock-in beyond the notice period — and if you rejoin later, your previous hours and history are reinstated as they were."
    }
   }
  ]
@@ -88,13 +88,14 @@
 <link rel="stylesheet" href="../css/nav.css?v=20261201f">
 <style>
 /* ── LP: distraction-free conversion instrument ── */
-.lp-hero{background:#000;color:#fff;padding:58px 0 50px}
+.lp-hero{background:radial-gradient(1100px 480px at 72% -14%, rgba(0,113,227,.30), rgba(0,113,227,0) 62%), #000;color:#fff;padding:58px 0 50px}
 .lp-hero .lp-kicker{color:#2997ff;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 .lp-hero h1{color:#fff;font-size:2.25rem;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin-bottom:14px;max-width:840px}
 .lp-hero .lp-sub{color:rgba(255,255,255,.78);font-size:1.06rem;max-width:680px;margin-bottom:24px}
 .lp-hero .lp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lp-hero .lp-micro{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:16px}
-.lp-trust{background:#f5f5f7;border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;padding:18px 0}
+.lp-trust{background:#f5f5f7;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05);padding:18px 0}
+.lp-trust-item span[class*="lp-tick"]{color:#0071e3;font-weight:800;font-size:1rem;line-height:1}
 .lp-trust-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center}
 .lp-trust-item{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1d1d1f}
 .lp-tick{color:#28a745;font-weight:800}
@@ -169,6 +170,39 @@
   .lp-sticky{display:flex;gap:10px}
   body{padding-bottom:76px}
 }
+/* ── premium polish: cards, tables, numbering, flow, microcopy ── */
+.lp-h2{display:flex;align-items:baseline;gap:12px}
+.lp-h2 .lp-num{color:#0071e3;font-size:.78rem;font-weight:800;letter-spacing:.16em;flex:0 0 auto}
+.lp-card,.lp-price,.lp-plan-card,.lp-panel{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){.lp-card:hover,.lp-price:hover,.lp-plan-card:hover,.lp-panel:hover{border-color:rgba(0,113,227,.45);box-shadow:0 10px 28px rgba(0,0,0,.09)}.lp-card:hover,.lp-price:hover,.lp-plan-card:hover{transform:translateY(-2px)}}
+.lp-table td:first-child{color:#1d1d1f}
+.lp-table tbody tr:nth-child(even){background:#fafafc}
+.lp-table tbody tr{transition:background .15s ease}
+.lp-table tbody tr:hover{background:rgba(0,113,227,.05)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.lp-hint{font-size:.78rem;color:#86868b;margin-top:5px;line-height:1.45}
+.lp-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;margin:0 0 8px}
+.lp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lp-check,.lp-cross{list-style:none;margin:0;padding:0}
+.lp-check li,.lp-cross li{position:relative;padding:7px 0 7px 26px;font-size:.9rem;color:#515154;border-bottom:1px solid #f0f0f2;line-height:1.5}
+.lp-check li:last-child,.lp-cross li:last-child{border-bottom:none}
+.lp-check li::before{content:'\2713';position:absolute;left:2px;top:7px;color:#28a745;font-weight:800}
+.lp-cross li::before{content:'\2715';position:absolute;left:2px;top:8px;color:#b0b0b5;font-weight:700;font-size:.8rem}
+.lp-timeline{list-style:none;margin:0;padding:0}
+.lp-timeline li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:.9rem;color:#515154;line-height:1.5}
+.lp-timeline li:last-child{border-bottom:none}
+.lp-timeline .lp-t{flex:0 0 92px;font-weight:700;color:#0071e3;font-variant-numeric:tabular-nums}
+.lp-midcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,113,227,.32);border-radius:14px;padding:18px 22px;margin-top:26px;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-midcta p{margin:0;font-size:.92rem;color:#515154;max-width:560px}
+.lp-midcta .lp-midcta-row{display:flex;gap:10px;flex-wrap:wrap}
+.lp-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.lp-step{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:22px 22px 22px 66px;position:relative;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-step::before{content:attr(data-n);position:absolute;left:20px;top:22px;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.lp-step h3{font-size:1.02rem;margin-bottom:8px;color:#1d1d1f}
+.lp-step p{font-size:.9rem;color:#515154;line-height:1.5}
+.lp-sec-alt .lp-panel{box-shadow:0 3px 5px rgba(0,0,0,.03)}
+@media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}.lp-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lp-steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -205,15 +239,22 @@
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">A care plan is a maintenance discipline, not a subscription box</h2>
+    <h2 class="lp-h2"><span class="lp-num">01</span>A care plan is a maintenance discipline, not a subscription box</h2>
     <p class="lp-lead">The same rota maintains the OculusIT estate across 200+ college deployments and sites for the GUS group of institutions &mdash; Arden, Law, LSBF, GISMA and UCW &mdash; with uptime monitoring, quarterly restore drills and evidence attached to every month. Small edits are done by the engineers who do the updates, so nothing is queued between &ldquo;the developer&rdquo; and &ldquo;the support desk&rdquo;.</p>
   </div>
 </section>
 
 <section class="lp-sec alt lp-anchor" id="plans">
   <div class="container">
-    <h2 class="lp-h2">Plans &mdash; the same numbers as the live pricing page</h2>
+    <h2 class="lp-h2"><span class="lp-num">02</span>Plans &mdash; the same numbers as the live pricing page</h2>
     <p class="lp-lead">No hidden fees, no lock-in beyond the notice period. All plans carry the 30-day money-back guarantee.</p>
+    <div class="lp-midcta" style="margin:0 0 26px">
+      <p><strong>Not sure which plan?</strong> Most two-to-ten-site businesses run Gold; estates and agencies start Platinum. Ask and we will map hours to your real workload.</p>
+      <div class="lp-midcta-row">
+        <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get a recommendation</a>
+        <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+      </div>
+    </div>
     <div class="lp-plans">
       <div class="lp-plan-card">
         <div class="lp-plan-name">Basic Plan</div>
@@ -312,7 +353,7 @@
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Every plan includes</h2>
+    <h2 class="lp-h2"><span class="lp-num">03</span>Every plan includes</h2>
     <div class="lp-strip">
       <div class="lp-strip-row">
         <div class="lp-strip-item"><span class="lp-tick">&#10003;</span>Core, theme & plugin updates</div>
@@ -328,7 +369,7 @@
 <section class="lp-sec alt">
   <div class="container">
     <div class="lp-panel">
-      <h3>How billing works</h3>
+      <h2 class="lp-h2"><span class="lp-num">04</span>How billing works</h2>
       <ul>
         <li><strong>Billed monthly in advance.</strong> Care plans are invoiced on the 1st of each month for that month&rsquo;s cover &mdash; no annual lock-in unless you choose an annual plan.</li>
         <li><strong>30 days&rsquo; notice to cancel.</strong> Tell us any time; cover runs to the end of the notice period and no further invoice follows.</li>
@@ -339,9 +380,75 @@
   </div>
 </section>
 
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">05</span>How a care plan runs, month by month</h2>
+    <p class="lp-lead">The rhythm is the product. From kickoff to the quarterly drill, this is what your engineer does &mdash; and what lands in your inbox when it matters.</p>
+    <div class="lp-steps">
+      <div class="lp-step" data-n="1">
+        <h3>Kickoff survey</h3>
+        <p>Week one: full inventory &mdash; core, themes, plugins, PHP version, backups, uptime history. Credentials go to your engineer, the runbook is written, monitoring starts.</p>
+      </div>
+      <div class="lp-step" data-n="2">
+        <h3>Steady-state month</h3>
+        <p>Weekly updates run on staging first, then deploy in a low-traffic window with a rollback point. Monitoring watches uptime, SSL expiry and performance drift.</p>
+      </div>
+      <div class="lp-step" data-n="3">
+        <h3>Small-edits queue</h3>
+        <p>Your tasks are queued and worked inside your included hours &mdash; content edits, form changes, layout fixes &mdash; each one with a note of what changed.</p>
+      </div>
+      <div class="lp-step" data-n="4">
+        <h3>Drills & reports</h3>
+        <p>A quarterly restore drill into staging proves recovery time, and the weekly report lists updates applied, uptime, performance numbers and anything to watch.</p>
+      </div>
+    </div>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A Gold-plan month, by the week &mdash; a 14-site university estate</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">Week 1</span><span>13 plugin updates staged and smoke-tested; two held back with a note: one is unmaintained, one conflicts with the events calendar. Both flagged with options, not forced.</span></li>
+        <li><span class="lp-t">Week 2</span><span>Three small edits queued by the marketing team &mdash; a hero swap, a form field, a staff bio &mdash; all done inside included hours, 41 minutes used.</span></li>
+        <li><span class="lp-t">Week 3</span><span>Uptime alert at 03:10: a database connection spike on one site. On-call engaged in 9 minutes; host-side fix confirmed; report note filed the same morning.</span></li>
+        <li><span class="lp-t">Week 4</span><span>Quarterly restore drill into staging: full restore completed in 22 minutes, measured and recorded. Monthly report delivered with uptime, performance and update history.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Reporting is part of the plan on Silver and above &mdash; Basic subscribers get the update history on request.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">06</span>What a care plan covers &mdash; and what it does not</h2>
+    <p class="lp-lead">The line between &ldquo;included&rdquo; and &ldquo;quoted separately&rdquo; is fixed in writing on day one, so hours are never negotiated ticket by ticket.</p>
+    <div class="lp-two">
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Covered by every plan</p>
+        <ul class="lp-check">
+          <li>Core, theme and plugin updates &mdash; staged, smoke-tested, deployed with a rollback point.</li>
+          <li>Scheduled offsite backups, encrypted, with quarterly restore drills.</li>
+          <li>Uptime, SSL-expiry and Core Web Vitals monitoring with 60-second checks.</li>
+          <li>Small edits inside your included hours, each with a change note.</li>
+          <li>Weekly reports and the full update history (Silver and above).</li>
+          <li>24/7 chat with the engineer on your ticket &mdash; no tier-1 triage desk.</li>
+        </ul>
+      </div>
+      <div class="lp-panel">
+        <p class="lp-eyebrow">Quoted separately, always in advance</p>
+        <ul class="lp-cross">
+          <li>Redesign, new pages or custom development &mdash; scoped and fixed-price.</li>
+          <li>Plugin purchases, premium themes and third-party licences.</li>
+          <li>Hosting, domains and mail services &mdash; we configure, we do not resell.</li>
+          <li>Work beyond your included hours &mdash; quoted for approval before it starts.</li>
+          <li>SEO campaigns or content production &mdash; measured work, separate engagement.</li>
+          <li>Emergency malware eradication &mdash; covered on plans, but larger reinfections get a scope first.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="lp-sec lp-anchor" id="diagnosis">
   <div class="container">
-    <h2 class="lp-h2">Pick a plan &mdash; or ask first</h2>
+    <h2 class="lp-h2"><span class="lp-num">07</span>Pick a plan &mdash; or ask first</h2>
     <p class="lp-lead">Not sure which plan fits? Send the site and what you want handled. An engineer replies within 30 minutes, 24/7, with a recommendation &mdash; not a hard sell.</p>
     <form class="lp-form" id="lp-form" novalidate>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
@@ -355,11 +462,12 @@
         </div>
       </div>
       <div class="lp-field">
-        <label for="lp-url">Site URL *</label>
-        <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
-      </div>
-      <div class="lp-field">
-        <label for="lp-broke">What should the plan handle for you? *</label>
+                <label for="lp-url">Site URL *</label>
+                <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
+                <p class="lp-hint">Your main site &mdash; if you run several, list them in the box below and we will scope honestly.</p>
+              </div>
+              <div class="lp-field">
+                <label for="lp-broke">What should the plan handle for you? *</label>
         <textarea id="lp-broke" name="what_broke" placeholder="e.g. Weekly updates with staging tests, offsite backups, uptime alerts, plus small edits to the events page every month" required></textarea>
       </div>
       <div class="lp-field lp-consent">
@@ -368,6 +476,7 @@
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; get my recommendation</button>
       <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">A recommendation, not a hard sell &middot; 30 days&rsquo; notice to cancel &middot; 30-day money-back guarantee &middot; Cancel any plan before renewal, no charge</p>
     </form>
     <div class="lp-success" id="lp-success" role="status">
       <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span></div>
@@ -383,27 +492,27 @@
 
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">Frequently asked questions</h2>
+    <h2 class="lp-h2"><span class="lp-num">08</span>Frequently asked questions</h2>
     <div class="lp-faq">
       <details>
         <summary>What do unlimited tasks mean on a care plan?</summary>
-        <div class="lp-a">Within your included hours, tasks are queued and worked without per-ticket fees. Hours are consumed by engineering time, honestly: a 10-minute edit and a 10-minute check both count against the pool. Work that would exceed your remaining hours is quoted for approval first.</div>
+        <div class="lp-a">Within your included hours, tasks are queued and worked without per-ticket fees. Hours are consumed by engineering time, honestly: a 10-minute edit and a 10-minute check both count against the pool. Work that would exceed your remaining hours is quoted for approval first. Queue position is by arrival, except anything safety-related &mdash; those jump the queue at no extra cost.</div>
       </details>
       <details>
         <summary>How does billing work?</summary>
-        <div class="lp-a">Care plans are billed monthly in advance and invoiced on the 1st. If a payment fails, the service pauses &mdash; you are told, not silently dropped &mdash; and resumes as soon as it is settled. You can cancel at any time with 30 days&rsquo; notice.</div>
+        <div class="lp-a">Care plans are billed monthly in advance and invoiced on the 1st. If a payment fails, the service pauses &mdash; you are told, not silently dropped &mdash; and resumes as soon as it is settled. You can cancel at any time with 30 days&rsquo; notice. Nothing on your site is deleted on cancellation; we hand over backups, credentials and the full update history on request.</div>
       </details>
       <details>
         <summary>Will updates break my site?</summary>
-        <div class="lp-a">Updates run on a staging copy first, with a smoke test of checkout and key templates, then deploy in a low-traffic window with a rollback point ready. If something regresses, we revert inside the window and tell you exactly what happened.</div>
+        <div class="lp-a">Updates run on a staging copy first, with a smoke test of checkout and key templates, then deploy in a low-traffic window with a rollback point ready. If something regresses, we revert inside the window and tell you exactly what happened. Unmaintained plugins and known-bad releases are held back and flagged with options &mdash; we do not force an update just because it exists.</div>
       </details>
       <details>
         <summary>Are backups tested, or just running?</summary>
-        <div class="lp-a">Both. Backups run on schedule with an encrypted offsite copy, and a restore drill into staging runs quarterly &mdash; so recovery time is measured, not assumed.</div>
+        <div class="lp-a">Both. Backups run on schedule with an encrypted offsite copy, and a restore drill into staging runs quarterly &mdash; so recovery time is measured, not assumed. The measured restore time goes in your report, and you can request an on-demand drill any month at no extra charge.</div>
       </details>
       <details>
         <summary>Can I upgrade or downgrade my plan?</summary>
-        <div class="lp-a">Yes. Upgrades take effect immediately with pro-rated credit; downgrades and cancellations take effect at the next renewal with 30 days&rsquo; notice. There is no lock-in beyond the notice period.</div>
+        <div class="lp-a">Yes. Upgrades take effect immediately with pro-rated credit; downgrades and cancellations take effect at the next renewal with 30 days&rsquo; notice. There is no lock-in beyond the notice period &mdash; and if you rejoin later, your previous hours and history are reinstated as they were.</div>
       </details>
     </div>
   </div>

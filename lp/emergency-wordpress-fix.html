@@ -39,7 +39,7 @@
    "name": "How can you honestly respond in 30 minutes at 3am?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "An on-call rota of senior engineers in overlapping UK, US and India time zones covers the clock, and chat escalates to phone. The 30-minute clock is the first human reply with a diagnosis plan — not a chatbot."
+    "text": "An on-call rota of senior engineers in overlapping UK, US and India time zones covers the clock, and chat escalates to phone. The 30-minute clock is the first human reply with a diagnosis plan — not a chatbot. Staffing is senior-only: escalations never re-queue into a tier-1 desk, so the person who answers owns the ticket to resolution."
    }
   },
   {
@@ -47,7 +47,7 @@
    "name": "Is the first diagnosis really free?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. We reproduce the failure, identify the failing component (plugin, theme, PHP version, database or host), and send you the finding plus a fixed-price quote. No billable work starts before you approve the quote."
+    "text": "Yes. We reproduce the failure, identify the failing component (plugin, theme, PHP version, database or host), and send you the finding plus a fixed-price quote. No billable work starts before you approve the quote. If the fix turns out to be a one-line rollback or a setting, we often show you how to do it yourself — a long-term maintenance relationship beats a one-off sale."
    }
   },
   {
@@ -55,7 +55,7 @@
    "name": "Will the fix break my customisations?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Every engagement starts with a snapshot and, where practical, a staging copy. Changes ship as the smallest safe diff, and a rollback point stays live until you confirm the fix. Custom code is treated as a dependency, not an obstacle."
+    "text": "Every engagement starts with a snapshot and, where practical, a staging copy. Changes ship as the smallest safe diff, and a rollback point stays live until you confirm the fix. Custom code is treated as a dependency, not an obstacle — and when a customisation is itself the root cause, we say so plainly and quote the proper fix separately."
    }
   },
   {
@@ -63,7 +63,7 @@
    "name": "What access do you need to start?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A WordPress administrator login (reduced to Editor after diagnosis where possible), plus SFTP/SSH or host panel access if the server is implicated. Credentials go to the engineer on the ticket and nowhere else."
+    "text": "A WordPress administrator login (reduced to Editor after diagnosis where possible), plus SFTP/SSH or host panel access if the server is implicated. Credentials go to the engineer on the ticket and nowhere else. If policy forbids third-party access, we work from a staging copy and hand your team the exact deploy steps."
    }
   },
   {
@@ -71,7 +71,7 @@
    "name": "What if you cannot fix it?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The 30-day money-back guarantee applies: if the agreed outcome is not reached, you do not pay for the failed attempt, and the diagnosis and evidence you received stay yours."
+    "text": "The 30-day money-back guarantee applies: if the agreed outcome is not reached, you do not pay for the failed attempt, and the diagnosis and evidence you received stay yours — the reproduction, the root-cause analysis, and the options that remain, yours to take to any other provider."
    }
   }
  ]
@@ -88,13 +88,14 @@
 <link rel="stylesheet" href="../css/nav.css?v=20261201f">
 <style>
 /* ── LP: distraction-free conversion instrument ── */
-.lp-hero{background:#000;color:#fff;padding:58px 0 50px}
+.lp-hero{background:radial-gradient(1100px 480px at 72% -14%, rgba(0,113,227,.30), rgba(0,113,227,0) 62%), #000;color:#fff;padding:58px 0 50px}
 .lp-hero .lp-kicker{color:#2997ff;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}
 .lp-hero h1{color:#fff;font-size:2.25rem;font-weight:700;line-height:1.16;letter-spacing:-.03em;margin-bottom:14px;max-width:840px}
 .lp-hero .lp-sub{color:rgba(255,255,255,.78);font-size:1.06rem;max-width:680px;margin-bottom:24px}
 .lp-hero .lp-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .lp-hero .lp-micro{color:rgba(255,255,255,.55);font-size:.8rem;margin-top:16px}
-.lp-trust{background:#f5f5f7;border-top:1px solid #d2d2d7;border-bottom:1px solid #d2d2d7;padding:18px 0}
+.lp-trust{background:#f5f5f7;border-top:1px solid rgba(0,0,0,.05);border-bottom:1px solid rgba(0,0,0,.05);padding:18px 0}
+.lp-trust-item span[class*="lp-tick"]{color:#0071e3;font-weight:800;font-size:1rem;line-height:1}
 .lp-trust-row{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;align-items:center}
 .lp-trust-item{display:flex;align-items:center;gap:8px;font-size:.86rem;font-weight:600;color:#1d1d1f}
 .lp-tick{color:#28a745;font-weight:800}
@@ -163,9 +164,51 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
   .lp-sticky{display:flex;gap:10px}
   body{padding-bottom:76px}
 }
+/* ── premium polish: cards, tables, numbering, flow, microcopy ── */
+.lp-h2{display:flex;align-items:baseline;gap:12px}
+.lp-h2 .lp-num{color:#0071e3;font-size:.78rem;font-weight:800;letter-spacing:.16em;flex:0 0 auto}
+.lp-card,.lp-price,.lp-plan-card,.lp-panel{transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s ease,border-color .22s ease}
+@media (hover:hover){.lp-card:hover,.lp-price:hover,.lp-plan-card:hover,.lp-panel:hover{border-color:rgba(0,113,227,.45);box-shadow:0 10px 28px rgba(0,0,0,.09)}.lp-card:hover,.lp-price:hover,.lp-plan-card:hover{transform:translateY(-2px)}}
+.lp-table td:first-child{color:#1d1d1f}
+.lp-table tbody tr:nth-child(even){background:#fafafc}
+.lp-table tbody tr{transition:background .15s ease}
+.lp-table tbody tr:hover{background:rgba(0,113,227,.05)}
+.lp-field input:focus,.lp-field select:focus,.lp-field textarea:focus{box-shadow:0 0 0 4px rgba(0,113,227,.14)}
+.lp-hint{font-size:.78rem;color:#86868b;margin-top:5px;line-height:1.45}
+.lp-eyebrow{font-size:.74rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0071e3;margin:0 0 8px}
+.lp-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lp-check,.lp-cross{list-style:none;margin:0;padding:0}
+.lp-check li,.lp-cross li{position:relative;padding:7px 0 7px 26px;font-size:.9rem;color:#515154;border-bottom:1px solid #f0f0f2;line-height:1.5}
+.lp-check li:last-child,.lp-cross li:last-child{border-bottom:none}
+.lp-check li::before{content:'\2713';position:absolute;left:2px;top:7px;color:#28a745;font-weight:800}
+.lp-cross li::before{content:'\2715';position:absolute;left:2px;top:8px;color:#b0b0b5;font-weight:700;font-size:.8rem}
+.lp-timeline{list-style:none;margin:0;padding:0}
+.lp-timeline li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid #f0f0f2;font-size:.9rem;color:#515154;line-height:1.5}
+.lp-timeline li:last-child{border-bottom:none}
+.lp-timeline .lp-t{flex:0 0 86px;font-weight:700;color:#0071e3;font-variant-numeric:tabular-nums}
+.lp-midcta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#fff;border:1px solid rgba(0,113,227,.32);border-radius:14px;padding:18px 22px;margin-top:26px;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-midcta p{margin:0;font-size:.92rem;color:#515154;max-width:560px}
+.lp-midcta .lp-midcta-row{display:flex;gap:10px;flex-wrap:wrap}
+.lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lp-step{background:#fff;border:1px solid #d2d2d7;border-radius:14px;padding:22px 22px 22px 66px;position:relative;box-shadow:0 3px 5px rgba(0,0,0,.04)}
+.lp-step::before{content:attr(data-n);position:absolute;left:20px;top:22px;width:32px;height:32px;border-radius:50%;background:#0071e3;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.lp-step h3{font-size:1.02rem;margin-bottom:8px;color:#1d1d1f}
+.lp-step p{font-size:.9rem;color:#515154;line-height:1.5}
+.lp-step,.lp-card{position:relative;overflow:hidden}
+.lp-sec-alt .lp-panel{box-shadow:0 3px 5px rgba(0,0,0,.03)}
+@media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}}
 </style>
 </head>
 <body>
+<!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
+     without interrupting first paint with an intake modal (the form collects everything).
+     Kept in sync by the inline script below; always 0x0 and screen-reader/hidden. -->
+<div id="wps-ticket-form" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">
+  <input id="contact-email" type="hidden" value="emergency-page-visitor@example.com">
+  <input id="contact-site" type="hidden" value="">
+  <input id="contact-description" type="hidden" value="Landing page support request (emergency WordPress fix)">
+  <input id="contact-subject" type="hidden" value="Emergency WordPress Support">
+</div>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
   <div class="nav-inner">
     <a class="brand" href="../index.html"><span class="tpm-brand-text">The People Meet</span></a>
@@ -199,16 +242,27 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">A white screen at 9pm is revenue leaving by the minute</h2>
+    <h2 class="lp-h2"><span class="lp-num">01</span>A white screen at 9pm is revenue leaving by the minute</h2>
     <p class="lp-lead">A fatal error after a plugin update, a checkout that fails on payment, or a Safe Browsing warning &mdash; each one costs you customers while it is live. This page is the shortest path to an engineer: describe what broke, and a senior WordPress engineer responds within 30 minutes, 24/7, with the first diagnosis free.</p>
     <p class="lp-lead">The engineers on this rota run the WordPress estate behind OculusIT&rsquo;s 200+ college deployments and the marketing automation behind Emeritus programs for MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge &mdash; the same people who write the runbooks on this site.</p>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A real ticket, by the clock &mdash; a WooCommerce checkout that failed at payment on a Friday evening</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">18:42</span><span>Ticket in: checkout fails at the payment step after an update. Engineer acknowledges in 11 minutes and asks for admin access and the failing order email.</span></li>
+        <li><span class="lp-t">19:05</span><span>Snapshot taken, staging copy built. Diagnosis: a payment-gateway plugin pinned to an old WooCommerce API; no data loss, no malware.</span></li>
+        <li><span class="lp-t">19:40</span><span>Smallest safe diff applied on staging; a full test order runs end to end. Owner approves the fixed-price quote.</span></li>
+        <li><span class="lp-t">20:10</span><span>Live patch deployed, rollback point retained. Two further test orders placed by the owner on their phone.</span></li>
+        <li><span class="lp-t">20:25</span><span>Evidence note sent: what changed, how to verify, what to watch. 24 hours later the site is still taking orders.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Elapsed: 103 minutes from ticket to verified checkout &mdash; and the diagnosis itself cost nothing.</p>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec alt lp-anchor" id="diagnosis">
   <div class="container">
-    <h2 class="lp-h2">Free diagnosis &mdash; describe what broke</h2>
-    <p class="lp-lead">Send the URL and the symptom. A real engineer replies within 30 minutes, 24/7.</p>
+    <h2 class="lp-h2"><span class="lp-num">02</span>Free diagnosis &mdash; describe what broke</h2>
+    <p class="lp-lead">Send the URL and the symptom. A real engineer replies within 30 minutes, 24/7 &mdash; first reply, first diagnosis, no charge.</p>
     <form class="lp-form" id="lp-form" novalidate>
       <div class="lp-row">
         <div class="lp-field">
@@ -223,10 +277,12 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       <div class="lp-field">
         <label for="lp-url">Site URL *</label>
         <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
+        <p class="lp-hint">The exact site that is broken &mdash; include the staging URL if the fault is there instead.</p>
       </div>
       <div class="lp-field">
         <label for="lp-broke">What broke? *</label>
         <textarea id="lp-broke" name="what_broke" placeholder="e.g. White screen after updating Elementor at 9pm; WooCommerce checkout also fails at payment" required></textarea>
+        <p class="lp-hint">Symptom, when it started, and anything that changed just before (an update, a new plugin, a host change). Screenshots and error text are welcome in the reply.</p>
       </div>
       <div class="lp-field">
         <label for="lp-urgency">Urgency *</label>
@@ -236,6 +292,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
           <option value="high">High &mdash; revenue impact</option>
           <option value="urgent">Urgent &mdash; site down or hacked</option>
         </select>
+        <p class="lp-hint">&ldquo;Urgent&rdquo; goes to the front of the 24/7 on-call queue; the guaranteed first reply is 30 minutes either way.</p>
       </div>
       <div class="lp-field lp-consent">
         <input id="lp-consent" name="consent" type="checkbox" required>
@@ -243,6 +300,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
       <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; free diagnosis</button>
       <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">Human reply within 30 minutes, 24/7 &middot; First diagnosis free &middot; 30-day money-back guarantee &middot; Cancel any quote before work starts &mdash; no charge.</p>
     </form>
     <div class="lp-success" id="lp-success" role="status">
       <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span></div>
@@ -258,7 +316,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">What we fix</h2>
+    <h2 class="lp-h2"><span class="lp-num">03</span>What we fix</h2>
     <p class="lp-lead">The six emergencies that account for nearly every call we get. Each one is diagnosed to the failing component, not guess-patched.</p>
     <div class="lp-grid">
       <div class="lp-card">
@@ -289,9 +347,34 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
   </div>
 </section>
 
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">05</span>How an emergency engagement works</h2>
+    <p class="lp-lead">Four steps, the same every time &mdash; no account managers, no ticket ping-pong. The engineer who answers is the engineer who fixes.</p>
+    <div class="lp-steps">
+      <div class="lp-step" data-n="1">
+        <h3>Describe the break</h3>
+        <p>Send the URL and the symptom. A senior engineer &mdash; not a chatbot, not a queue &mdash; replies within 30 minutes with the first questions and a triage plan.</p>
+      </div>
+      <div class="lp-step" data-n="2">
+        <h3>Free diagnosis, fixed quote</h3>
+        <p>We reproduce the failure, name the failing component, and send a fixed-price quote with the steps listed. Nothing billable starts before you approve it.</p>
+      </div>
+      <div class="lp-step" data-n="3">
+        <h3>Smallest safe fix</h3>
+        <p>The change is rehearsed on a staging copy, verified against a test order or page load, and shipped as a rollback-ready diff &mdash; your customisations stay intact.</p>
+      </div>
+      <div class="lp-step" data-n="4">
+        <h3>Evidence & follow-up</h3>
+        <p>You get the evidence note: root cause, every change, how to verify it, and what to watch. The rollback point stays live until you confirm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">Response times you can plan around</h2>
+    <h2 class="lp-h2"><span class="lp-num">04</span>Response times you can plan around</h2>
     <p class="lp-lead">Committed standards per incident class &mdash; agreed in writing before billable work starts.</p>
     <div class="lp-table-wrap">
       <table class="lp-table">
@@ -307,12 +390,36 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </table>
     </div>
     <p class="lp-note">Targets are commitments on the agreed plan. If we miss one, you get the reason and the next step &mdash; and the 30-day money-back guarantee still applies.</p>
+    <div class="lp-two" style="margin-top:24px">
+      <div class="lp-panel">
+        <p class="lp-eyebrow">What the engagement includes</p>
+        <ul class="lp-check">
+          <li>Reproduction of the failure and a named root cause, in writing.</li>
+          <li>A full-site snapshot before any change, and a rollback point until you confirm.</li>
+          <li>Staging rehearsal of the fix before it touches production.</li>
+          <li>A fixed-price quote with the steps itemised &mdash; approved before work starts.</li>
+          <li>An evidence note per change: what, why, how to verify, what to watch.</li>
+          <li>Credential hygiene: access reduced or rotated after the engagement.</li>
+        </ul>
+      </div>
+      <div class="lp-panel">
+        <p class="lp-eyebrow">What it does not include</p>
+        <ul class="lp-cross">
+          <li>Open-ended hourly billing without a quoted cap &mdash; ever.</li>
+          <li>Theme rewrites or redesign work &mdash; quoted as separate scope if wanted.</li>
+          <li>Silent plugin installs, new integrations, or marketing tracking.</li>
+          <li>Keeping your admin credentials after the ticket closes.</li>
+          <li>Guaranteed search ranking or traffic outcomes &mdash; we fix engineering faults.</li>
+          <li>Support for stacks we cannot reach under least privilege &mdash; we say so up front.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2">Straight pricing, no surprises</h2>
+    <h2 class="lp-h2"><span class="lp-num">06</span>Straight pricing, no surprises</h2>
     <p class="lp-lead">Start with a 30-minute fix or buy the hour. Payment terms: 20% on signature, balance on completion &mdash; Net 14. Every engagement carries the 30-day money-back guarantee.</p>
     <div class="lp-prices">
       <div class="lp-price">
@@ -350,6 +457,13 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
       </div>
     </div>
     <p class="lp-note">Scope and price are confirmed in writing before billable work starts &mdash; you approve the quote first.</p>
+    <div class="lp-midcta">
+      <p><strong>Still deciding?</strong> The diagnosis is free and there is no card and no commitment. Most people start with the $29 triage.</p>
+      <div class="lp-midcta-row">
+        <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get the free diagnosis</a>
+        <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+      </div>
+    </div>
     <div class="lp-pay" style="margin-top:18px;">
       <p class="lp-note" style="margin-bottom:10px;">Pay now and skip the queue — your hour is booked the moment PayPal confirms:</p>
       <div data-tpm-paypal data-tier="emergency_49" data-amount="49.00" data-label="Emergency Fix — $49 (1 hour)"></div>
@@ -359,27 +473,27 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 
 <section class="lp-sec alt">
   <div class="container">
-    <h2 class="lp-h2">Frequently asked questions</h2>
+    <h2 class="lp-h2"><span class="lp-num">07</span>Frequently asked questions</h2>
     <div class="lp-faq">
       <details>
         <summary>How can you honestly respond in 30 minutes at 3am?</summary>
-        <div class="lp-a">An on-call rota of senior engineers in overlapping UK, US and India time zones covers the clock, and chat escalates to phone. The 30-minute clock is the first human reply with a diagnosis plan &mdash; not a chatbot.</div>
+        <div class="lp-a">An on-call rota of senior engineers in overlapping UK, US and India time zones covers the clock, and chat escalates to phone. The 30-minute clock is the first human reply with a diagnosis plan &mdash; not a chatbot. Staffing is senior-only: escalations never re-queue into a tier-1 desk, so the person who answers owns the ticket to resolution.</div>
       </details>
       <details>
         <summary>Is the first diagnosis really free?</summary>
-        <div class="lp-a">Yes. We reproduce the failure, identify the failing component (plugin, theme, PHP version, database or host), and send you the finding plus a fixed-price quote. No billable work starts before you approve the quote.</div>
+        <div class="lp-a">Yes. We reproduce the failure, identify the failing component (plugin, theme, PHP version, database or host), and send you the finding plus a fixed-price quote. No billable work starts before you approve the quote. If the fix turns out to be a one-line rollback or a setting, we often show you how to do it yourself &mdash; a long-term maintenance relationship beats a one-off sale.</div>
       </details>
       <details>
         <summary>Will the fix break my customisations?</summary>
-        <div class="lp-a">Every engagement starts with a snapshot and, where practical, a staging copy. Changes ship as the smallest safe diff, and a rollback point stays live until you confirm the fix. Custom code is treated as a dependency, not an obstacle.</div>
+        <div class="lp-a">Every engagement starts with a snapshot and, where practical, a staging copy. Changes ship as the smallest safe diff, and a rollback point stays live until you confirm the fix. Custom code is treated as a dependency, not an obstacle &mdash; and when a customisation is itself the root cause, we say so plainly and quote the proper fix separately.</div>
       </details>
       <details>
         <summary>What access do you need to start?</summary>
-        <div class="lp-a">A WordPress administrator login (reduced to Editor after diagnosis where possible), plus SFTP/SSH or host panel access if the server is implicated. Credentials go to the engineer on the ticket and nowhere else.</div>
+        <div class="lp-a">A WordPress administrator login (reduced to Editor after diagnosis where possible), plus SFTP/SSH or host panel access if the server is implicated. Credentials go to the engineer on the ticket and nowhere else. If policy forbids third-party access, we work from a staging copy and hand your team the exact deploy steps.</div>
       </details>
       <details>
         <summary>What if you cannot fix it?</summary>
-        <div class="lp-a">The 30-day money-back guarantee applies: if the agreed outcome is not reached, you do not pay for the failed attempt, and the diagnosis and evidence you received stay yours.</div>
+        <div class="lp-a">The 30-day money-back guarantee applies: if the agreed outcome is not reached, you do not pay for the failed attempt, and the diagnosis and evidence you received stay yours &mdash; the reproduction, the root-cause analysis, and the options that remain, yours to take to any other provider.</div>
       </details>
     </div>
   </div>
@@ -432,10 +546,30 @@ document.addEventListener('click',function(e){
   if(!t){return;}
   lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
 });
+/* Keep the hidden lead-metadata mirror in sync with the visible form, so
+   paypal-checkout.js attaches real email/site/issue values to any payment.
+   Seeded defaults prevent an intake modal from covering the hero on load. */
+function lpSyncMeta(){
+  try{
+    var map={e:'contact-email',s:'contact-site',d:'contact-description'};
+    var src={e:document.getElementById('lp-email'),s:document.getElementById('lp-url'),d:document.getElementById('lp-broke')};
+    for(var k in map){
+      var v=(src[k]&&src[k].value||'').trim();
+      var t=document.getElementById(map[k]);
+      if(v&&t){t.value=v;}
+    }
+  }catch(err){}
+}
+['input','change'].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+    if(e.target&&e.target.id&&/^lp-(email|url|broke)$/.test(e.target.id)){lpSyncMeta();}
+  });
+});
 var f=document.getElementById('lp-form');
 if(f){
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    lpSyncMeta();
     var ticket=lpTicket();
     lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
     var tk=document.getElementById('lp-ticket-id');

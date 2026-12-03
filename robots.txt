@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /wp-admin/
+Disallow: /admin.html
+Disallow: /tickets.html
+Disallow: /ops-control-9x7a.html
 Disallow: /wp-content/cache/
 
 # AI / LLM crawlers — explicitly welcome

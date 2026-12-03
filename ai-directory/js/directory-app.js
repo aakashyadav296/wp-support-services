@@ -250,8 +250,12 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
 
     if (searchInput) {
-      searchInput.addEventListener('input', function () { state.q = this.value; stateChanged(); });
-    }
+          searchInput.addEventListener('input', function () { state.q = this.value; stateChanged(); });
+        }
+        var searchForm = document.getElementById('dir-search');
+        if (searchForm) {
+          searchForm.addEventListener('submit', function (e) { e.preventDefault(); });
+        }
     if (aiBtn) {
       if (aiAvailable()) { aiBtn.classList.remove('hidden'); }
       aiBtn.addEventListener('click', function () {

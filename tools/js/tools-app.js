@@ -12,7 +12,7 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[ch];
+      return { '&': '&', '<': '<', '>': '>', '"': '"', "'": "'" }[ch];
     });
   }
   function slugify(s) {
