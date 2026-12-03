@@ -9,19 +9,31 @@
   var started = false;
 
   function initBrand() {
+    var _b = (document.currentScript || {}).src ? document.currentScript.src.replace(/\/js\/tech3d\.js.*$/, '') : '';
+    var LIGHT = _b + '/img/logo/relystack-logo-light.png';
+    var DARK = _b + '/img/logo/relystack-logo.png';
+    function logoFor(a) {
+      /* light wordmark on dark backgrounds, dark wordmark on light ones */
+      try {
+        var cs = getComputedStyle(a);
+        var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(cs.color);
+        if (m) { var lum = (+m[1] * 299 + +m[2] * 587 + +m[3] * 114) / 1000; if (lum > 140) return DARK; }
+      } catch (e) {}
+      return LIGHT;
+    }
     document.querySelectorAll('.nav-logo, .brand, .footer-brand').forEach(function (a) {
       if (a.dataset.tpmBrand) return;
       a.dataset.tpmBrand = '1';
       a.classList.add('tpm-brand');
       a.textContent = '';
-      var mark = document.createElement('span');
-      mark.className = 'tpm-brand-mark'; mark.setAttribute('aria-hidden', 'true');
-      var cube = document.createElement('span'); cube.className = 'tpm-brand-cube';
-      for (var i = 0; i < 6; i++) cube.appendChild(document.createElement('i'));
-      mark.appendChild(cube);
-      var dot = document.createElement('span'); dot.className = 'tpm-brand-dot'; mark.appendChild(dot);
-      var text = document.createElement('span'); text.className = 'tpm-brand-text'; text.textContent = 'RelyStack';
-      a.appendChild(mark); a.appendChild(text);
+      /* real RelyStack logo: mark + wordmark image, text fallback for a11y */
+      var img = document.createElement('img');
+      img.className = 'tpm-brand-logo';
+      img.src = logoFor(a); img.alt = 'RelyStack';
+      img.width = 132; img.height = 37; img.loading = 'eager'; img.decoding = 'sync';
+      var text = document.createElement('span');
+      text.className = 'tpm-brand-text'; text.textContent = 'RelyStack';
+      a.appendChild(img); a.appendChild(text);
     });
   }
 
