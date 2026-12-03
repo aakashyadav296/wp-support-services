@@ -214,6 +214,19 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 @media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}}
 </style>
 <link rel="stylesheet" href="../css/footer.css?v=20261203w">
+<script>
+  /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
+     Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
+     payment bands below stay hidden and nothing can misfire.
+     production|sandbox: flip to 'production' when you go live. */
+  window.TPM_PAYPAL_CONFIG = {
+    clientId: 'YOUR_PAYPAL_CLIENT_ID',
+    environment: 'sandbox',
+    currency: 'USD',
+    portalBase: '',
+    slaMinutes: 30
+  };
+</script>
 </head>
 <body>
 <!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
@@ -330,6 +343,24 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
     </div>
   </div>
 </section>
+<section class="lp-sec lp-pay-band" id="lp-pay-emergency_49" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">02b</span>Or skip the queue — pay now, work starts immediately</h2>
+    <p class="lp-lead">The free form above gets a real engineer on it within 30 minutes. If the site is down right now, pre-pay one hour and an engineer starts on it immediately — the same 24/7 rota, the same 30-day money-back guarantee.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="emergency_49" data-amount="49.00"></div>
+    <p class="lp-hint">Secure checkout by PayPal. You get a ticket ID before you pay, and the hour starts when the engineer picks up the ticket.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-emergency_49');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
 
 <section class="lp-sec">
   <div class="container">

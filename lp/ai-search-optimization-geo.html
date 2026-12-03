@@ -106,6 +106,19 @@
  ]
 }
 </script>
+<script>
+  /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
+     Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
+     payment bands below stay hidden and nothing can misfire.
+     production|sandbox: flip to 'production' when you go live. */
+  window.TPM_PAYPAL_CONFIG = {
+    clientId: 'YOUR_PAYPAL_CLIENT_ID',
+    environment: 'sandbox',
+    currency: 'USD',
+    portalBase: '',
+    slaMinutes: 30
+  };
+</script>
 </head>
 <body>
 <!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
@@ -300,6 +313,24 @@
     </div>
   </div>
 </section>
+<section class="lp-sec lp-pay-band" id="lp-pay-geo_aeo" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">04b</span>Or commission the baseline</h2>
+    <p class="lp-lead">The citation baseline is a fixed prompt set run against a named engine set, with the causes closed in priority order and a 30-day re-measure. Describe the pages and claim set that matter and you get back a scope, a price, and the measurement method in writing.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
+    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-geo_aeo');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
 
 <footer class="lp-footer">
  <div class="container">

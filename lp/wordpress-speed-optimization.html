@@ -213,6 +213,19 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 @media (max-width:900px){.lp-two{grid-template-columns:1fr}.lp-h2{font-size:1.4rem}}
 </style>
 <link rel="stylesheet" href="../css/footer.css?v=20261203w">
+<script>
+  /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
+     Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
+     payment bands below stay hidden and nothing can misfire.
+     production|sandbox: flip to 'production' when you go live. */
+  window.TPM_PAYPAL_CONFIG = {
+    clientId: 'YOUR_PAYPAL_CLIENT_ID',
+    environment: 'sandbox',
+    currency: 'USD',
+    portalBase: '',
+    slaMinutes: 30
+  };
+</script>
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
@@ -466,6 +479,24 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
     </div>
   </div>
 </section>
+<section class="lp-sec lp-pay-band" id="lp-pay-speed_optimization" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">03b</span>Or commission the performance work</h2>
+    <p class="lp-lead">Speed work is scoped to the failing metrics: LCP, INP, CLS on the templates that matter. Describe the site and the scores you see in Search Console and you get back a fixed scope, a price, and the before/after evidence you will receive.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
+    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-speed_optimization');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
 
 <section class="lp-sec">
   <div class="container">

@@ -106,6 +106,19 @@
  ]
 }
 </script>
+<script>
+  /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
+     Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
+     payment bands below stay hidden and nothing can misfire.
+     production|sandbox: flip to 'production' when you go live. */
+  window.TPM_PAYPAL_CONFIG = {
+    clientId: 'YOUR_PAYPAL_CLIENT_ID',
+    environment: 'sandbox',
+    currency: 'USD',
+    portalBase: '',
+    slaMinutes: 30
+  };
+</script>
 </head>
 <body>
 <!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
@@ -301,6 +314,24 @@
     </div>
   </div>
 </section>
+<section class="lp-sec lp-pay-band" id="lp-pay-eaa_accessibility" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">03b</span>Or commission the audit</h2>
+    <p class="lp-lead">A WCAG 2.2 AA audit is quoted on the size of the site and the surfaces in scope (checkout, account, content templates). Describe the property and you get back a fixed criterion-mapped scope, a price, and the dated evidence pack you will receive.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
+    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-eaa_accessibility');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
 
 <footer class="lp-footer">
  <div class="container">

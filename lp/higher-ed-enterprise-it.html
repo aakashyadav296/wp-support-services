@@ -449,6 +449,24 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
     </div>
   </div>
 </section>
+<section class="lp-sec lp-pay-band" id="lp-pay-enterprise_highered" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">04b</span>Or commission a managed engagement</h2>
+    <p class="lp-lead">Managed engagements are scoped to the estate: property count, compliance obligations (GDPR, EAA, WCAG), SLA tiers, and the integrations in play. Describe the environment and you get back a written scope, an SLA schedule, and a price.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
+    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-enterprise_highered');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
 
 <section class="lp-sec alt">
   <div class="container">
