@@ -2,34 +2,110 @@
 'use strict';
 var BASE=(function(){var s=document.currentScript;if(!s){for(var a=document.getElementsByTagName('script'),i=a.length-1;i>=0;i--){if(/mega\.js/.test(a[i].src)){s=a[i];break;}}}return s?s.src.replace(/\/js\/mega\.js.*$/,''):'';})();
 var TEAMS='https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
-var ov=null, search=null, cats=null, countEl=null, items=[], trigger=null;
+var ov=null, search=null, cats=null, countEl=null, items=[], tabs=null, collapseBtn=null;
+var state={tab:'all', q:'', collapsed:false};
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
-function render(q){
-  q=(q||'').trim().toLowerCase();
+
+/* Tab labels — short names for the tab bar */
+var TAB_MAP=[
+  ['Featured','Featured'],
+  ['WordPress & CMS','WordPress & CMS'],
+  ['AI Agents & MCP','AI Agents & MCP'],
+  ['Coding & DevTools','Coding & DevTools'],
+  ['Local LLMs','Local LLMs'],
+  ['Developer & JSON/Regex/API','Developer & API'],
+  ['Security & DNS Audit','Security & DNS'],
+  ['Marketing, UTM & Ad Copy','Marketing & Ads'],
+  ['Chrome Built-in AI & SEO','Chrome AI & SEO'],
+  ['CRM & Automation','CRM & Automation'],
+  ['SEO & Marketing','SEO & Marketing'],
+  ['Image, WebP & Core Web Vitals','Images & CWV'],
+  ['MCP Servers','MCP Servers'],
+  ['WordPress Engineering','WP Engineering'],
+  ['Security & Maintenance','Security & Maintenance'],
+  ['Performance & Migration','Performance & Migration'],
+  ['Troubleshooting & WooCommerce','Troubleshooting & Woo'],
+  ['CRM & CMS Sync','CRM & CMS Sync'],
+  ['AI & Automation Ops','AI & Automation'],
+  ['Enterprise & Higher-Ed','Enterprise']
+];
+function tabLabel(cat){
+  for(var i=0;i<TAB_MAP.length;i++){ if(TAB_MAP[i][0]===cat) return TAB_MAP[i][1]; }
+  return cat;
+}
+
+function matches(x,q){
+  if(!q) return true;
+  var hay=(x.name+' '+x.category+' '+(x.tags||[]).join(' ')).toLowerCase();
+  return hay.indexOf(q)>=0;
+}
+
+function render(){
+  var q=state.q, tab=state.tab;
   var groups={}, order=[], n=0;
   items.forEach(function(x){
-    if(q && (x.name+' '+x.category).toLowerCase().indexOf(q)<0) return;
+    if(!matches(x,q)) return;
+    if(tab!=='all' && x.category!==tab) return;
     if(!groups[x.category]){groups[x.category]=[];order.push(x.category);}
     groups[x.category].push(x); n++;
   });
-  countEl.textContent=n+' of '+items.length+' services';
+  if(countEl) countEl.textContent=n+' of '+items.length+' services'+(tab!=='all'?' · '+tabLabel(tab):'');
+  if(!cats) return;
   cats.innerHTML='';
-  if(!n){var e=document.createElement('div');e.className='mega-empty';e.textContent='No service matches. Ask us on Teams and we will point you to the right one.';cats.appendChild(e);return;}
+  if(!n){
+    var e=document.createElement('div');e.className='mega-empty';
+    e.textContent='No service matches'+(q?' "'+q+'"':'')+'. Ask us on Teams and we will point you to the right one.';
+    cats.appendChild(e);return;
+  }
   order.forEach(function(c,ci){
     var box=document.createElement('div');box.className='mega-cat';box.style.setProperty('--ci',ci);
-      var ul=document.createElement('ul');
-      var h=document.createElement('li');h.className='mega-cat-h';h.textContent=c;ul.appendChild(h);
+    var h=document.createElement('div');h.className='mega-cat-head';
+    h.innerHTML='<span class="mega-cat-name"></span><span class="mega-cat-n"></span>';
+    h.querySelector('.mega-cat-name').textContent=c;
+    h.querySelector('.mega-cat-n').textContent=groups[c].length;
+    box.appendChild(h);
+    var ul=document.createElement('ul');
     groups[c].forEach(function(x){
-      var li=document.createElement('li');var a=document.createElement('a');
-      a.href=BASE+'/'+x.url;a.textContent=x.name;a.title=x.name;li.appendChild(a);ul.appendChild(li);
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href=BASE+'/'+x.url; a.textContent=x.name; a.title=x.name;
+      li.appendChild(a); ul.appendChild(li);
     });
-    box.appendChild(ul);cats.appendChild(box);
+    box.appendChild(ul); cats.appendChild(box);
   });
 }
-function open(v){
-  if(!ov)return; ov.classList.toggle('is-open',!!v); document.body.style.overflow=v?'hidden':'';
-  if(v){search.value='';render('');setTimeout(function(){search.focus();},60);}
+
+function renderTabs(){
+  if(!tabs) return;
+  var catsPresent={};
+  items.forEach(function(x){catsPresent[x.category]=true;});
+  var html='<button class="mega-tab on" data-tab="all" type="button">All</button>';
+  Object.keys(catsPresent).forEach(function(c){
+    html+='<button class="mega-tab" data-tab="'+esc(c)+'" type="button">'+esc(tabLabel(c))+'</button>';
+  });
+  tabs.innerHTML=html;
+  tabs.querySelectorAll('.mega-tab').forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.querySelectorAll('.mega-tab').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      state.tab=b.getAttribute('data-tab');
+      render();
+    });
+  });
 }
+
+function setCollapsed(v){
+  state.collapsed=v;
+  if(ov) ov.classList.toggle('is-collapsed',!!v);
+  if(collapseBtn){ collapseBtn.textContent=v?'▢ Expand menu':'▁ Minimize menu'; collapseBtn.setAttribute('aria-expanded',v?'false':'true'); }
+}
+
+function open(v){
+  if(!ov)return; ov.classList.toggle('is-open',!!v);
+  document.body.style.overflow=v?'hidden':'';
+  if(v){ search.value=''; state.q=''; state.tab='all'; renderTabs(); render(); setCollapsed(false); setTimeout(function(){search.focus();},60); }
+}
+
 function build(data){
   items=(data||[]).slice();
   items.unshift({name:'n8n workflow automation (landing page)',category:'Featured',url:'n8n.html'});
@@ -39,49 +115,50 @@ function build(data){
   items.unshift({name:'Agentic AI automation (landing page)',category:'Featured',url:'agentic-ai.html'});
   ov=document.createElement('div');ov.className='mega-overlay';ov.setAttribute('role','dialog');
   ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','All services');
-  ov.innerHTML='<div class="mega-inner"><div class="mega-top"><h2>All services</h2>'+
+  ov.innerHTML='<div class="mega-inner">'+
+    '<div class="mega-top"><h2>All services</h2>'+
     '<span class="mega-count" id="mega-count"></span><span class="mega-sp"></span>'+
     '<input class="mega-search" id="mega-search" type="search" placeholder="Search 136 services..." aria-label="Search services">'+
+    '<button class="mega-collapse" id="mega-collapse" type="button" aria-expanded="true">▁ Minimize menu</button>'+
     '<button class="mega-close" id="mega-close" type="button">Close</button></div>'+
+    '<div class="mega-tabs" id="mega-tabs" role="tablist"></div>'+
     '<div class="mega-actions"><a href="services.html">Full catalog</a><a href="'+BASE+'/blog/">Blog</a>'+
     '<a href="'+BASE+'/site-check.html">Free site check</a><a href="'+BASE+'/author.html">About</a>'+
-    '<a href="'+TEAMS+'" target="_blank" rel="noopener">Connect on Teams</a>'+
-    '<a href="n8n.html">n8n automation</a><a href="agentic-ai.html">Agentic AI</a>'+
-    '<a href="tickets.html">Ticket console</a></div><div class="mega-cats" id="mega-cats"></div></div>';
+    '<a href="'+TEAMS+'" target="_blank" rel="noopener">Connect on Teams</a></div>'+
+    '<div class="mega-cats" id="mega-cats"></div></div>';
   document.body.appendChild(ov);
-  search=ov.querySelector('#mega-search');cats=ov.querySelector('#mega-cats');countEl=ov.querySelector('#mega-count');
-  ov.querySelector('#mega-close').addEventListener('click',function(){open(false)});
-  ov.addEventListener('click',function(e){if(e.target===ov)open(false)});
-  search.addEventListener('input',function(){render(search.value)});
+  search=ov.querySelector('#mega-search');cats=ov.querySelector('#mega-cats');
+  countEl=ov.querySelector('#mega-count');tabs=ov.querySelector('#mega-tabs');
+  collapseBtn=ov.querySelector('#mega-collapse');
+  ov.querySelector('#mega-close').addEventListener('click',function(){open(false);});
+  collapseBtn.addEventListener('click',function(){setCollapsed(!state.collapsed);});
+  search.addEventListener('input',function(){state.q=search.value.trim().toLowerCase();render();});
   document.addEventListener('keydown',function(e){
     if(e.key==='Escape')open(false);
     if(e.altKey && e.key.toLowerCase()==='m'){e.preventDefault();open(!ov.classList.contains('is-open'));}
   });
-  render('');
-  /* trigger lives in the nav on one line */
-  var nav=document.querySelector('nav .in')||document.querySelector('nav .nav-inner')||document.querySelector('nav');
-  trigger=document.createElement('button');trigger.type='button';trigger.className='mega-trigger';
-  trigger.textContent='Services \u25be';trigger.setAttribute('aria-label','Open all services menu');
-  trigger.addEventListener('click',function(){open(true)});
-  if(nav){
-    var sp=nav.querySelector('.sp');
-    try{
-      if(sp && sp.parentNode===nav) nav.insertBefore(trigger,sp);
-      else if(sp) sp.parentNode.insertBefore(trigger,sp);
-      else nav.appendChild(trigger);
-    }catch(_e){ nav.appendChild(trigger); }
-    try{
-      var navEl=(nav&&nav.tagName==='NAV')?nav:((nav&&nav.closest&&nav.closest('nav'))||nav);
-      var bg=getComputedStyle(navEl).backgroundColor||'';
-      var nums=bg.replace('rgba(','').replace('rgb(','').replace(')','').split(',')
-        .map(function(x){return parseFloat(x)||0;});
-      if(nums.length>=3){var lum=nums[0]*.299+nums[1]*.587+nums[2]*.114;
-        trigger.style.setProperty('color', lum<128?'#f5f5f7':'#1d1d1f', 'important');}
-    }catch(e){}
-  } else {
-    trigger.style.cssText='position:fixed;top:10px;right:16px;z-index:9400;background:#0071e3;color:#fff;padding:8px 14px;';
-    document.body.appendChild(trigger);
-  }
+  renderTabs(); render('');
 }
-fetch(BASE+'/js/all_services\.json?v=20261201f').then(function(r){return r.json()}).then(build).catch(function(){build([])});
+fetch(BASE+'/js/all_services.json?v=20261201f').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+  .then(build)
+  .catch(function(){
+    ov=document.createElement('div');ov.className='mega-overlay';
+    ov.innerHTML='<div class="mega-inner"><div class="mega-top"><h2>All services</h2><span class="mega-sp"></span><button class="mega-close">Close</button></div><div class="mega-empty">The service index could not load. Use the <a href="services.html">full catalog</a> or <a href="'+TEAMS+'" target="_blank" rel="noopener">ask us on Teams</a>.</div></div>';
+    document.body.appendChild(ov);
+    ov.querySelector('.mega-close').addEventListener('click',function(){ov.classList.remove('is-open');});
+  });
+
+/* trigger lives in the nav on one line */
+var nav=document.querySelector('nav .in')||document.querySelector('nav .nav-inner')||document.querySelector('nav');
+var trigger=document.createElement('button');trigger.type='button';trigger.className='mega-trigger';
+trigger.textContent='Services ▾';trigger.setAttribute('aria-label','Open all services menu');
+trigger.addEventListener('click',function(){open(true)});
+if(nav){
+  var sp=nav.querySelector('.sp');
+  try{
+    if(sp && sp.parentNode===nav) nav.insertBefore(trigger,sp);
+    else if(sp) sp.parentNode.insertBefore(trigger,sp);
+    else nav.appendChild(trigger);
+  }catch(_e){ nav.appendChild(trigger); }
+}
 })();
