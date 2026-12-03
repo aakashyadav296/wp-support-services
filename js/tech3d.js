@@ -13,8 +13,8 @@
     if (!_s) { var _all = document.getElementsByTagName('script');
       for (var _i = _all.length - 1; _i >= 0; _i--) { if (/tech3d\.js/.test(_all[_i].src)) { _s = _all[_i]; break; } } }
     var _b = _s ? _s.src.replace(/\/js\/tech3d\.js.*$/, '') : '';
-    var LIGHT = _b + '/img/logo/relystack-logo-light.png?v=20261203n';
-    var DARK = _b + '/img/logo/relystack-logo.png?v=20261203n';
+    var LIGHT = _b + '/img/logo/relystack-logo-light.png?v=20261204c';
+    var DARK = _b + '/img/logo/relystack-logo.png?v=20261204c';
     function logoFor(a) {
       /* light wordmark on dark backgrounds, dark wordmark on light ones */
       try {

@@ -14,13 +14,13 @@
 /* the menu: one link per line, evenly spaced */
 .footer-nav{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .footer-nav a{color:#424245;text-decoration:none;font-size:14px;line-height:1.5;transition:color .15s ease;padding:2px 0}
-.footer-nav a:hover{color:#218682}
+.footer-nav a:hover{color:#0D9488}
 .footer-bottom{margin-top:0;padding:22px 0 26px;border-top:1px solid #e0e0e5;font-size:13px;color:#86868b;text-align:center}
 .footer-bottom a{color:#86868b;text-decoration:none}
-.footer-bottom a:hover{color:#218682}
+.footer-bottom a:hover{color:#0D9488}
 .legal-bar{background:#f5f5f7;text-align:center;padding:12px 16px;font-size:13px;color:#86868b;border-top:1px solid #e0e0e5}
 .legal-bar a{color:#424245;text-decoration:none;margin:0 5px}
-.legal-bar a:hover{color:#218682}
+.legal-bar a:hover{color:#0D9488}
 .legal-bar span{color:#86868b}
 /* legacy .footer-brand text rule must not fight the logo image */
 .footer-brand{font-size:0;font-weight:400;margin:0}

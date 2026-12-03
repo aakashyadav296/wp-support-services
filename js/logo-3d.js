@@ -48,8 +48,8 @@
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
       '.tpm-logo-pill{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
       '.tpm-logo-pill:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
-      '.tpm-logo-pill:focus-visible{outline:2px solid #7dd3c8;outline-offset:2px}' +
-      '.tpm-logo-pill-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#7dd3c8;text-transform:uppercase;line-height:1.2}' +
+      '.tpm-logo-pill:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}' +
+      '.tpm-logo-pill-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#5EEAD4;text-transform:uppercase;line-height:1.2}' +
       '.tpm-logo-pill-v{font-size:12.5px;font-weight:600;color:#fff;line-height:1.25}' +
       'html.is-logo-docked .tpm-logo-pill{opacity:0;pointer-events:none}' +
       '@media (max-width:900px){#tpm-logo-3d{width:104px;height:104px}}' +
@@ -73,16 +73,16 @@
   /* ------------------------------------------------------------ svg emblem */
   var FALLBACK_SVG =
     '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-    '<g class="ring" fill="none" stroke="#218682" stroke-width="1.6" opacity=".9">' +
+    '<g class="ring" fill="none" stroke="#0D9488" stroke-width="1.6" opacity=".9">' +
     '<ellipse cx="50" cy="50" rx="44" ry="16"/></g>' +
-    '<g class="ring ring2" fill="none" stroke="#195259" stroke-width="1.4" opacity=".8">' +
+    '<g class="ring ring2" fill="none" stroke="#0F5132" stroke-width="1.4" opacity=".8">' +
     '<ellipse cx="50" cy="50" rx="16" ry="44"/></g>' +
     '<g class="core">' +
     '<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="url(#lg)" stroke="#a5b4fc" stroke-width="1"/>' +
     '<text x="50" y="58" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" ' +
     'font-weight="700" fill="#e0e7ff">R</text></g>' +
     '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#218682"/><stop offset="1" stop-color="#195259"/></linearGradient></defs></svg>';
+    '<stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0F5132"/></linearGradient></defs></svg>';
 
   /* The emblem is a permanent click target to the AI tools directory.
      Both the WebGL host and the SVG fallback get the same pill + handlers. */

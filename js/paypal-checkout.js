@@ -528,7 +528,7 @@
       '.tpm-pp-holder{min-height:44px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}' +
       '.tpm-pp-fineprint{margin:0;font-size:12.5px;color:#475569}' +
       '.tpm-pp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;' +
-      'border:0;background:linear-gradient(135deg,#0071e3,#0059b8);color:#fff;font-size:14px;font-weight:600;font-variation-settings:"wght" 600;' +
+      'border:0;background:linear-gradient(135deg,#0D9488,#0059b8);color:#fff;font-size:14px;font-weight:600;font-variation-settings:"wght" 600;' +
       'text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,113,227,.32);transition:transform .16s cubic-bezier(.22,1.2,.36,1),box-shadow .2s}' +
       '.tpm-pp-btn:hover{transform:translateY(-1px)}' +
       '.tpm-pp-btn.ghost{background:transparent;color:#0b1220;border:1px solid rgba(11,18,32,.22);box-shadow:none}' +
@@ -547,7 +547,7 @@
       '.tpm-pp-field{display:flex;flex-direction:column;gap:5px}' +
       '.tpm-pp-field label{font-size:12px;font-weight:600;color:#334155}' +
       '.tpm-pp-field input,.tpm-pp-field textarea{border:1px solid rgba(11,18,32,.18);border-radius:10px;padding:9px 11px;font:inherit}' +
-      '.tpm-pp-field input:focus-visible,.tpm-pp-field textarea:focus-visible{outline:2px solid #0071e3;outline-offset:1px}' +
+      '.tpm-pp-field input:focus-visible,.tpm-pp-field textarea:focus-visible{outline:2px solid #0D9488;outline-offset:1px}' +
       '.tpm-pp-modal-row{display:flex;gap:10px;margin-top:4px}' +
       '.tpm-pp-modal-row .tpm-pp-btn{flex:1}' +
       '.tpm-pp-modal-err{margin:0;font-size:12.5px;color:#dc2626;min-height:1em}' +
@@ -559,7 +559,7 @@
       'font-size:28px;line-height:1}' +
       '.tpm-pp-overlay-box h3{margin:0;font-size:20px}' +
       '.tpm-pp-overlay-box p{margin:0;font-size:13.5px;color:#334155}' +
-      '.tpm-pp-ticket b{color:#0071e3}' +
+      '.tpm-pp-ticket b{color:#0D9488}' +
       '.tpm-pp-txn code{font-size:12px;word-break:break-all}' +
       '.tpm-pp-sla strong{color:#dc2626;font-variation-settings:"wght" 700}' +
       '.tpm-pp-overlay-note{font-size:12px;color:#64748b}' +

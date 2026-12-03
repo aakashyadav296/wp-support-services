@@ -72,7 +72,7 @@
       bar.id = 'ads-sticky-cta';
       bar.style.cssText = `
         position: fixed; bottom: 0; left: 0; right: 0;
-        background: var(--primary, #0071e3); color: white;
+        background: var(--primary, #0D9488); color: white;
         padding: 12px 16px; text-align: z-index: 1000;
         z-index: 1000; box-shadow: 0 -2px 10px rgba(0,0,0,.15);
       `;
@@ -81,7 +81,7 @@
            class="sticky-cta-link" style="color:white;text-decoration:none;font-weight:500;">
           💬 Chat on Teams
         </a>
-        <button class="sticky-cta-btn" style="margin-left:12px;background:#fff;color:#0071e3;border:none;padding:6px 12px;border-radius:4px;font-weight:600;">
+        <button class="sticky-cta-btn" style="margin-left:12px;background:#fff;color:#0D9488;border:none;padding:6px 12px;border-radius:4px;font-weight:600;">
           Call me
         </button>
       `;

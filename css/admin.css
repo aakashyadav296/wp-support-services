@@ -1,10 +1,10 @@
 /* ─────────────────────────────────────────────────────────────
-   ADMIN SUPPORT CONSOLE — dark ops console, one accent (#2997ff).
+   ADMIN SUPPORT CONSOLE — dark ops console, one accent (#14B8A6).
    Local Docker origin only (the API is not on GitHub Pages).
    ───────────────────────────────────────────────────────────── */
 .admin-body {
   --bg: #0a0e14; --surface: #11161f; --surface-2: #161c28; --line: #232b3a;
-  --text: #e6ebf4; --muted: #8b96a8; --accent: #2997ff; --accent-2: #0071e3;
+  --text: #e6ebf4; --muted: #8b96a8; --accent: #14B8A6; --accent-2: #0D9488;
   --ok: #30d158; --warn: #ff9f0a; --bad: #ff453a;
   background: var(--bg); color: var(--text); min-height: 100dvh;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
