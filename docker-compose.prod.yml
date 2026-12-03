@@ -3,8 +3,6 @@ services:
   client_db:
     image: postgres:16-alpine
     container_name: wp-support-client-db
-    networks:
-      - client_net
     environment:
       POSTGRES_DB: client_db
       POSTGRES_USER_FILE: /run/secrets/client_db_user
@@ -77,8 +75,6 @@ services:
   admin_db:
     image: postgres:16-alpine
     container_name: wp-support-admin-db
-    networks:
-      - admin_net
     environment:
       POSTGRES_DB: admin_db
       POSTGRES_USER_FILE: /run/secrets/admin_db_user
@@ -105,7 +101,8 @@ services:
     restart: unless-stopped
     networks:
       admin_net:
-        internal: true
+        aliases:
+          - admin_db
 
   admin_panel:
     image: node:20-alpine
@@ -113,8 +110,6 @@ services:
     depends_on:
       admin_db:
         condition: service_healthy
-    networks:
-      - admin_net
     environment:
       NODE_ENV: production
       DB_HOST: admin_db

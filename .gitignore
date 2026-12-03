@@ -1,3 +1,5 @@
 # Protected from auto-cleanup
 *
 !.gitignore
+secrets/
+!secrets/README.md
