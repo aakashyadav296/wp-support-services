@@ -365,7 +365,8 @@
         /* HEADER FLOW: hero header fades out and moves up as logo docks */
         if (heroHeader && anchor.headerY !== undefined) {
           var headerProgress = Math.min(1, cur.p * 1.2); // header animates slightly faster
-          var headerY = anchor.headerY - anchor.headerH * headerProgress;
+          /* transform is RELATIVE: 0 at rest, moves up by its own height as the logo docks */
+          var headerY = -anchor.headerH * headerProgress;
           var headerOpacity = Math.max(0, 1 - headerProgress * 1.5);
           heroHeader.style.transform = 'translate3d(0,' + headerY.toFixed(1) + 'px,0)';
           heroHeader.style.opacity = headerOpacity.toFixed(3);
