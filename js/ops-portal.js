@@ -411,7 +411,12 @@
     renderTable();
   };
 
-  window.openCheckoutFromDetail = function () { if (activeDetailId) openCheckout(activeDetailId); };
+  window.openCheckoutFromDetail = function () {
+  /* close the detail drawer first: both modals share z-50 and the drawer
+     (later in the DOM) would otherwise cover the checkout modal. */
+  closeModal('lead-detail-modal');
+  if (activeDetailId) openCheckout(activeDetailId);
+};
 
   window.openNewLeadModal = function () { $('new-lead-modal').classList.remove('hidden'); };
 
