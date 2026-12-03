@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP Audit & Copilot — The People Meet</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="sp-header">
+  <div class="sp-brand">
+    <span class="sp-mark" aria-hidden="true">W</span>
+    <div>
+      <strong>Audit & Copilot</strong>
+      <span class="sp-sub">The People Meet</span>
+    </div>
+  </div>
+  <span id="sp-tab" class="sp-tab" title="Audited page">—</span>
+</header>
+
+<nav class="sp-tabs" role="tablist">
+  <button id="tab-audit" class="sp-tabbtn active" role="tab" aria-selected="true" type="button">Site audit</button>
+  <button id="tab-ai" class="sp-tabbtn" role="tab" aria-selected="false" type="button">AI copilot</button>
+</nav>
+
+<main>
+  <!-- --------------------------------------------------------- audit tab -->
+  <section id="panel-audit" class="sp-panel" role="tabpanel" aria-label="Site audit">
+    <div class="sp-row">
+      <button id="sp-run" class="sp-btn primary" type="button">Run audit</button>
+      <button id="sp-reaudit" class="sp-btn" type="button">Re-run</button>
+    </div>
+    <p id="sp-status" class="sp-status" role="status">Loading the current page…</p>
+    <div id="sp-result" class="sp-result" hidden>
+      <div class="sp-score">
+        <div class="sp-score-num"><span id="sp-score-num">—</span><small>/100</small></div>
+        <div class="sp-score-meta">
+          <strong id="sp-site-type">Detecting…</strong>
+          <span id="sp-score-note"></span>
+        </div>
+      </div>
+      <div id="sp-findings" class="sp-findings"></div>
+      <details id="sp-stack-details" class="sp-details">
+        <summary>Detected stack</summary>
+        <dl id="sp-stack" class="sp-stack"></dl>
+      </details>
+      <div class="sp-handoff">
+        <a id="sp-deep" class="sp-btn primary" href="https://aakashyadav296.github.io/wp-support-services/services/security.html" target="_blank" rel="noopener">Deep WordPress Audit →</a>
+        <a id="sp-emergency" class="sp-btn" href="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html" target="_blank" rel="noopener">$49 emergency fix →</a>
+        <p class="sp-fineprint">Diagnostics run fully in your browser. Nothing is uploaded; the handoff opens the full audit on the site.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ ai tab -->
+  <section id="panel-ai" class="sp-panel" role="tabpanel" aria-label="AI copilot" hidden>
+    <div id="ai-status" class="sp-status">Checking Chrome Built-in AI…</div>
+    <div id="ai-unavailable" class="sp-unavailable" hidden>
+      <p><strong>Gemini Nano is not available on this device.</strong></p>
+      <p>On-device AI needs Chrome 138+ with the Gemini Nano model downloaded (chrome://components → “Optimization Guide On Device Model”). You can still use the audit tab — or ask a human via Teams:</p>
+      <a class="sp-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat with the engineer</a>
+    </div>
+    <div id="ai-ready" class="ai-ready" hidden>
+      <label class="sp-label" for="ai-input">Ask about the page, the findings, or WordPress engineering</label>
+      <textarea id="ai-input" rows="3" placeholder="e.g. Explain these SEO findings and give me the exact steps to fix them"></textarea>
+      <div class="sp-row">
+        <button id="ai-send" class="sp-btn primary" type="button">Ask</button>
+        <button id="ai-stop" class="sp-btn" type="button" disabled>Stop</button>
+      </div>
+      <div id="ai-log" class="ai-log" role="log" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="sp-footer">
+  <span id="sp-footer-status">Local-only diagnostics · On-device AI</span>
+</footer>
+
+<script src="sidepanel.js" type="module"></script>
+</body>
+</html>

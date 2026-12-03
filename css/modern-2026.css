@@ -1,0 +1,424 @@
+/* ==========================================================================
+   modern-2026.css — The People Meet 2026 design system
+   ADDITIVE ONLY: every selector is prefixed .m26- / [data-m26] so existing
+   styles (support.css, home.css, nav.css, art.css…) are untouched. Load last.
+
+   Contents
+     01 tokens           — color, elevation, motion, type ramp
+     02 Bento Grid 2.0   — asymmetric cards, 1px hairlines, spotlights
+     03 mesh gradients   — page-level aurora backdrops
+     04 glassmorphism    — glass tokens on cards/nav/overlays
+     05 view transitions — @view-transition + cross-fade recipes
+     06 scroll-driven    — view-timeline reveals (no JS needed)
+     07 variable type    — fluid weights/widths, clamp() ramp
+     08 magnetic CTAs    — hover/press physics for .m26-magnetic
+     09 utilities        — chips, hairlines, dividers, badges
+   ========================================================================== */
+
+/* ------------------------------------------------------------ 01 tokens */
+:root {
+  /* palette */
+  --m26-ink: #0b1220;
+  --m26-ink-2: #1e293b;
+  --m26-paper: #ffffff;
+  --m26-paper-2: #f6f7f9;
+  --m26-brand: #0071e3;
+  --m26-brand-deep: #0059b8;
+  --m26-accent: #38bdf8;
+  --m26-accent-2: #818cf8;
+  --m26-accent-3: #e879f9;
+  --m26-good: #16a34a;
+  --m26-warn: #d97706;
+  --m26-bad: #dc2626;
+  --m26-muted: #64748b;
+  --m26-hairline: color-mix(in oklab, var(--m26-ink) 12%, transparent);
+  --m26-hairline-strong: color-mix(in oklab, var(--m26-ink) 22%, transparent);
+
+  /* glass */
+  --m26-glass-bg: color-mix(in oklab, white 72%, transparent);
+  --m26-glass-bg-dark: color-mix(in oklab, #0b1220 62%, transparent);
+  --m26-glass-blur: 18px;
+  --m26-glass-border: color-mix(in oklab, white 65%, transparent);
+  --m26-glass-shadow: 0 18px 50px rgba(2, 6, 23, 0.16);
+
+  /* mesh */
+  --m26-mesh-1: radial-gradient(42% 52% at 18% 24%, rgba(56, 189, 248, 0.28), transparent 60%);
+  --m26-mesh-2: radial-gradient(38% 46% at 82% 18%, rgba(129, 140, 248, 0.26), transparent 62%);
+  --m26-mesh-3: radial-gradient(46% 40% at 62% 88%, rgba(232, 121, 249, 0.18), transparent 66%);
+  --m26-mesh-bg: var(--m26-mesh-1), var(--m26-mesh-2), var(--m26-mesh-3);
+
+  /* elevation (2026: soft, wide, low-opacity) */
+  --m26-e1: 0 1px 2px rgba(2, 6, 23, 0.05), 0 4px 14px rgba(2, 6, 23, 0.06);
+  --m26-e2: 0 2px 6px rgba(2, 6, 23, 0.06), 0 14px 40px rgba(2, 6, 23, 0.1);
+  --m26-e3: 0 6px 18px rgba(2, 6, 23, 0.08), 0 30px 80px rgba(2, 6, 23, 0.14);
+
+  /* motion */
+  --m26-spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --m26-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --m26-dur-1: 160ms;
+  --m26-dur-2: 280ms;
+  --m26-dur-3: 520ms;
+
+  /* radius + type ramp */
+  --m26-r-sm: 10px;
+  --m26-r-md: 16px;
+  --m26-r-lg: 24px;
+  --m26-r-xl: 32px;
+  --m26-font: "Inter var", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --m26-font-display: "Inter var", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --m26-t-step--1: clamp(0.82rem, 0.79rem + 0.15vw, 0.88rem);
+  --m26-t-step-0: clamp(0.98rem, 0.95rem + 0.2vw, 1.06rem);
+  --m26-t-step-1: clamp(1.2rem, 1.13rem + 0.4vw, 1.42rem);
+  --m26-t-step-2: clamp(1.5rem, 1.35rem + 0.8vw, 2rem);
+  --m26-t-step-3: clamp(1.9rem, 1.6rem + 1.6vw, 2.9rem);
+  --m26-t-step-4: clamp(2.4rem, 1.9rem + 2.6vw, 4.2rem);
+}
+
+/* Bento 2026 headline type: fluid, weight-as-emphasis (no italics needed) */
+.m26-display {
+  font-family: var(--m26-font-display);
+  font-size: var(--m26-t-step-4);
+  line-height: 1.04;
+  letter-spacing: -0.022em;
+  font-weight: 640;
+  font-variation-settings: "wght" 640, "opsz" 96;
+  text-wrap: balance;
+}
+.m26-h2 {
+  font-family: var(--m26-font-display);
+  font-size: var(--m26-t-step-3);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  font-weight: 590;
+  font-variation-settings: "wght" 590, "opsz" 72;
+  text-wrap: balance;
+}
+.m26-h3 {
+  font-family: var(--m26-font-display);
+  font-size: var(--m26-t-step-2);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  font-weight: 560;
+  font-variation-settings: "wght" 560, "opsz" 48;
+}
+.m26-lead {
+  font-size: var(--m26-t-step-1);
+  line-height: 1.55;
+  font-weight: 420;
+  font-variation-settings: "wght" 420;
+  color: var(--m26-muted);
+}
+.m26-body { font-size: var(--m26-t-step-0); line-height: 1.62; font-weight: 430; font-variation-settings: "wght" 430; }
+.m26-eyebrow {
+  font-size: var(--m26-t-step--1);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-variation-settings: "wght" 700;
+  color: var(--m26-brand);
+}
+
+/* ------------------------------------------------------------ 02 bento */
+.m26-bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-auto-rows: minmax(120px, auto);
+  gap: 14px;
+}
+.m26-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--m26-r-lg);
+  border: 1px solid var(--m26-hairline);
+  background:
+    linear-gradient(180deg, color-mix(in oklab, white 92%, transparent), color-mix(in oklab, white 78%, transparent));
+  box-shadow: var(--m26-e1);
+  padding: clamp(18px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--m26-dur-2) var(--m26-spring), box-shadow var(--m26-dur-2) var(--m26-out),
+              border-color var(--m26-dur-2) var(--m26-out);
+}
+.m26-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--m26-e2);
+  border-color: var(--m26-hairline-strong);
+}
+/* 1px hairline inner seam — the 2026 tell */
+.m26-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, color-mix(in oklab, white 80%, transparent), transparent 40%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+/* radial spotlight follows the pointer via --m26-mx/--m26-my (set by JS or defaults to 50% 50%) */
+.m26-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(220px circle at var(--m26-mx, 50%) var(--m26-my, 0%), color-mix(in oklab, var(--m26-accent) 22%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity var(--m26-dur-2) var(--m26-out);
+  z-index: 0;
+  pointer-events: none;
+}
+.m26-card:hover::before, .m26-card:focus-within::before { opacity: 1; }
+
+.m26-card--hero { grid-column: span 4; grid-row: span 2; }
+.m26-card--wide { grid-column: span 3; }
+.m26-card--tall { grid-column: span 2; grid-row: span 2; }
+.m26-card--sm { grid-column: span 2; }
+.m26-card--featured {
+  background: linear-gradient(150deg, #0b1220, #111c33 55%, #0b1220);
+  border-color: rgba(129, 140, 248, 0.35);
+  color: #e2e8f0;
+}
+.m26-card--featured .m26-lead { color: #a5b4fc; }
+.m26-card--glass {
+  background: var(--m26-glass-bg);
+  -webkit-backdrop-filter: blur(var(--m26-glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--m26-glass-blur)) saturate(1.4);
+  border-color: var(--m26-glass-border);
+  box-shadow: var(--m26-glass-shadow);
+}
+.m26-card--glass::after { background: linear-gradient(120deg, rgba(255, 255, 255, 0.75), transparent 45%); }
+
+@media (max-width: 1080px) {
+  .m26-bento { grid-template-columns: repeat(4, 1fr); }
+  .m26-card--hero { grid-column: span 4; grid-row: span 1; }
+  .m26-card--tall, .m26-card--wide, .m26-card--sm { grid-column: span 2; grid-row: span 1; }
+}
+@media (max-width: 640px) {
+  .m26-bento { grid-template-columns: 1fr; }
+  .m26-card--hero, .m26-card--tall, .m26-card--wide, .m26-card--sm { grid-column: span 1; grid-row: span 1; }
+}
+
+/* card internals */
+.m26-card h3, .m26-card h4 { margin: 0; }
+.m26-card p { margin: 0; }
+.m26-card .m26-card-cta { margin-top: auto; }
+.m26-num {
+  font-family: var(--m26-font-display);
+  font-size: var(--m26-t-step-3);
+  font-weight: 700;
+  font-variation-settings: "wght" 700, "opsz" 96;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--m26-brand), var(--m26-accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.m26-card--featured .m26-num { background: linear-gradient(120deg, var(--m26-accent), var(--m26-accent-3)); -webkit-background-clip: text; background-clip: text; }
+
+/* --------------------------------------------------------- 03 mesh bg */
+.m26-mesh {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--m26-paper);
+  background-image: var(--m26-mesh-bg);
+  background-repeat: no-repeat;
+}
+.m26-mesh--dark {
+  background-color: #060b18;
+  background-image:
+    radial-gradient(46% 54% at 14% 20%, rgba(56, 189, 248, 0.22), transparent 60%),
+    radial-gradient(42% 48% at 84% 12%, rgba(129, 140, 248, 0.2), transparent 62%),
+    radial-gradient(50% 46% at 58% 92%, rgba(232, 121, 249, 0.14), transparent 66%);
+  color: #e2e8f0;
+}
+.m26-mesh--dark .m26-lead { color: #a5b4fc; }
+/* fine grain so gradients never band */
+.m26-mesh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.5;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* --------------------------------------------------------- 04 glass */
+.m26-glass {
+  background: var(--m26-glass-bg);
+  -webkit-backdrop-filter: blur(var(--m26-glass-blur)) saturate(1.5);
+  backdrop-filter: blur(var(--m26-glass-blur)) saturate(1.5);
+  border: 1px solid var(--m26-glass-border);
+  box-shadow: var(--m26-glass-shadow);
+  border-radius: var(--m26-r-md);
+}
+.m26-glass--dark {
+  background: var(--m26-glass-bg-dark);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+}
+
+/* ------------------------------------------------- 05 view transitions */
+@supports (view-transition-name: none) {
+  /* multi-page opt-in: any page carrying this class participates */
+  :root:has(body.m26-vt) { view-transition-name: root; }
+  body.m26-vt {
+    view-transition-name: body;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--m26-dur-3);
+    animation-timing-function: var(--m26-out);
+  }
+  ::view-transition-old(root) { animation-name: m26-vt-out; }
+  ::view-transition-new(root) { animation-name: m26-vt-in; }
+  /* card-level morph for bento navigation */
+  ::view-transition-group(.m26-vt-card) { animation-duration: var(--m26-dur-3); }
+  .m26-vt-card { view-transition-name: var(--m26-vt-name, card); }
+}
+@keyframes m26-vt-out { to { opacity: 0; transform: scale(0.985); } }
+@keyframes m26-vt-in { from { opacity: 0; transform: scale(1.015); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+
+/* -------------------------------------------- 06 scroll-driven animations */
+/* Progressive: base state is visible; the animation only exists where
+   view-timeline is supported, so unsupporting browsers lose nothing. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m26-reveal {
+      view-timeline-name: --m26-reveal;
+      view-timeline-axis: block;
+      animation: m26-reveal both;
+      animation-timeline: --m26-reveal;
+      animation-range: entry 12% cover 34%;
+    }
+    .m26-reveal--left { animation-name: m26-reveal-left; }
+    .m26-reveal--right { animation-name: m26-reveal-right; }
+    .m26-reveal--zoom { animation-name: m26-reveal-zoom; }
+    /* page scroll progress tied to the root scroller */
+    .m26-progress {
+      animation: m26-progress both;
+      animation-timeline: scroll(root);
+      transform-origin: 0 50%;
+    }
+  }
+}
+@keyframes m26-reveal {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes m26-reveal-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes m26-reveal-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes m26-reveal-zoom {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes m26-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ------------------------------------------------- 07 utilities / chips */
+.m26-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--m26-hairline);
+  background: color-mix(in oklab, var(--m26-paper) 80%, transparent);
+  font-size: var(--m26-t-step--1);
+  font-weight: 560;
+  font-variation-settings: "wght" 560;
+  color: var(--m26-ink-2);
+}
+.m26-chip--accent {
+  border-color: color-mix(in oklab, var(--m26-brand) 45%, transparent);
+  background: color-mix(in oklab, var(--m26-brand) 12%, transparent);
+  color: var(--m26-brand-deep);
+}
+.m26-chip--good { border-color: color-mix(in oklab, var(--m26-good) 45%, transparent); background: color-mix(in oklab, var(--m26-good) 12%, transparent); color: var(--m26-good); }
+.m26-chip--warn { border-color: color-mix(in oklab, var(--m26-warn) 45%, transparent); background: color-mix(in oklab, var(--m26-warn) 12%, transparent); color: var(--m26-warn); }
+.m26-chip--bad { border-color: color-mix(in oklab, var(--m26-bad) 45%, transparent); background: color-mix(in oklab, var(--m26-bad) 12%, transparent); color: var(--m26-bad); }
+
+.m26-hr { border: 0; border-top: 1px solid var(--m26-hairline); margin: 20px 0; }
+
+/* ------------------------------------------------- 08 magnetic CTAs */
+/* The JS (logo-3d.js → TPM2026.magnetic) sets an inline transform; this
+   layer owns rest state, affordances and press feedback. */
+.m26-magnetic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  will-change: transform;
+  transition: transform 220ms var(--m26-spring), box-shadow 220ms var(--m26-out),
+              background-color 220ms var(--m26-out), filter 220ms var(--m26-out);
+  cursor: pointer;
+  border: 0;
+  text-decoration: none;
+  font: inherit;
+}
+.m26-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  font-size: var(--m26-t-step-0);
+  font-weight: 600;
+  font-variation-settings: "wght" 600;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform var(--m26-dur-1) var(--m26-spring), box-shadow var(--m26-dur-2) var(--m26-out),
+              background-color var(--m26-dur-2) var(--m26-out), color var(--m26-dur-2) var(--m26-out);
+}
+.m26-btn--primary {
+  background: linear-gradient(135deg, var(--m26-brand), var(--m26-brand-deep));
+  color: #fff;
+  box-shadow: 0 10px 30px color-mix(in oklab, var(--m26-brand) 38%, transparent);
+}
+.m26-btn--primary:hover { box-shadow: 0 16px 40px color-mix(in oklab, var(--m26-brand) 48%, transparent); }
+.m26-btn--ghost {
+  background: transparent;
+  color: var(--m26-ink);
+  border-color: var(--m26-hairline-strong);
+}
+.m26-btn--ghost:hover { border-color: var(--m26-brand); color: var(--m26-brand); }
+.m26-btn--glass {
+  background: var(--m26-glass-bg);
+  -webkit-backdrop-filter: blur(var(--m26-glass-blur));
+  backdrop-filter: blur(var(--m26-glass-blur));
+  border-color: var(--m26-glass-border);
+  box-shadow: var(--m26-e1);
+}
+.m26-magnetic:active { filter: brightness(0.97); }
+.m26-btn:focus-visible, .m26-magnetic:focus-visible {
+  outline: 2px solid var(--m26-brand);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------- 09 a11y / motion off */
+@media (prefers-reduced-motion: reduce) {
+  .m26-card, .m26-btn, .m26-magnetic, .m26-chip { transition: none !important; }
+  .m26-card:hover { transform: none; }
+  .m26-reveal, .m26-progress { animation: none !important; }
+}
+@media print {
+  .m26-mesh::after, .m26-card::before, .m26-card::after { display: none; }
+  .m26-card { box-shadow: none; border: 1px solid #ccc; }
+}

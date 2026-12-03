@@ -1,0 +1,448 @@
+/* The People Meet — 3D emblem (deliverable: js/logo-3d.js)
+   Three.js (local build, no CDN) + GSAP ScrollTrigger (CDN, graceful fallback
+   to a rAF-throttled scroll handler when the CDN is blocked).
+
+   Choreography: hero float → Y/Z rotate + morph on scroll → docks as the
+   sticky navbar badge. Performance: rAF-throttled, IntersectionObserver pause,
+   visibility gating, capped DPR. Low-power (`prefers-reduced-motion`,
+   save-data, low memory, no WebGL) falls back to a CSS 3D / SVG emblem.
+
+   Also registers window.TPM2026.magnetic() for the magnetic CTA treatment
+   defined in css/modern-2026.css. */
+(function () {
+  'use strict';
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var s = document.currentScript;
+  var BASE = s ? s.src.replace(/\/js\/logo-3d\.js.*$/, '') : '';
+
+  /* ------------------------------------------------------------ capability */
+  function lowPower() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (reduce) return 'reduced-motion';
+      if (conn && conn.saveData) return 'save-data';
+      if (navigator.deviceMemory && navigator.deviceMemory <= 2) return 'low-memory';
+      if (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2 && innerWidth < 900) return 'low-cpu';
+      var test = document.createElement('canvas');
+      var ok = !!(test.getContext('webgl2') || test.getContext('webgl') || test.getContext('experimental-webgl'));
+      if (!ok) return 'no-webgl';
+    } catch (e) { return 'error'; }
+    return null;
+  }
+
+  /* ------------------------------------------------------------ tiny style */
+  function injectStyle() {
+    if (document.getElementById('tpm-logo3d-css')) return;
+    var css = document.createElement('style');
+    css.id = 'tpm-logo3d-css';
+    css.textContent =
+      '#tpm-logo-3d{position:fixed;left:0;top:0;width:190px;height:190px;z-index:60;pointer-events:none;' +
+      'will-change:transform;contain:layout style;opacity:0;transition:opacity .4s ease}' +
+      '#tpm-logo-3d.ready{opacity:1}' +
+      '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
+      '@media (max-width:900px){#tpm-logo-3d{display:none}}' +
+      '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:none}' +
+      '@media (max-width:900px){.tpm-logo-fallback{left:12px;top:84px;width:64px;height:64px}}' +
+      '.tpm-logo-fallback .ring{transform-origin:50% 50%;animation:tpm-spin 26s linear infinite}' +
+      '.tpm-logo-fallback .ring2{animation-duration:38s;animation-direction:reverse}' +
+      '.tpm-logo-fallback .core{animation:tpm-float 5.5s ease-in-out infinite;transform-origin:50% 50%}' +
+      '@keyframes tpm-spin{to{transform:rotate(360deg)}}' +
+      '@keyframes tpm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
+      'html.is-logo-docked #tpm-nav .brand{opacity:0!important;transition:opacity .25s ease}' +
+      '@media (prefers-reduced-motion: reduce){' +
+      '.tpm-logo-fallback .ring,.tpm-logo-fallback .core{animation:none}}';
+    document.head.appendChild(css);
+  }
+
+  /* ------------------------------------------------------------ svg emblem */
+  var FALLBACK_SVG =
+    '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
+    '<g class="ring" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity=".9">' +
+    '<ellipse cx="50" cy="50" rx="44" ry="16"/></g>' +
+    '<g class="ring ring2" fill="none" stroke="#818cf8" stroke-width="1.4" opacity=".8">' +
+    '<ellipse cx="50" cy="50" rx="16" ry="44"/></g>' +
+    '<g class="core">' +
+    '<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="url(#lg)" stroke="#a5b4fc" stroke-width="1"/>' +
+    '<text x="50" y="58" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" ' +
+    'font-weight="700" fill="#e0e7ff">W</text></g>' +
+    '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs></svg>';
+
+  function renderFallback() {
+    injectStyle();
+    var host = document.createElement('div');
+    host.className = 'tpm-logo-fallback';
+    host.setAttribute('aria-hidden', 'true');
+    host.innerHTML = FALLBACK_SVG;
+    document.body.appendChild(host);
+  }
+
+  /* ------------------------------------------------------------ three boot */
+  function loadThree() {
+    if (window.THREE) return Promise.resolve(window.THREE);
+    return new Promise(function (resolve, reject) {
+      var el = document.createElement('script');
+      el.src = BASE + '/js/three.min.js';
+      var done = false;
+      var t = setTimeout(function () { if (!done) { done = true; reject(new Error('three timeout')); } }, 8000);
+      el.onload = function () { if (!done) { done = true; clearTimeout(t); window.THREE ? resolve(window.THREE) : reject(new Error('three missing')); } };
+      el.onerror = function () { if (!done) { done = true; clearTimeout(t); reject(new Error('three blocked')); } };
+      document.head.appendChild(el);
+    });
+  }
+
+  function loadGsap() {
+    /* Optional: spec asks for GSAP ScrollTrigger; without it we use the
+       built-in rAF scroll driver with identical setProgress() semantics. */
+    if (window.gsap && window.ScrollTrigger) return Promise.resolve();
+    return new Promise(function (resolve) {
+      var pending = 2, done = false;
+      function ok() { if (--pending <= 0 && !done) { done = true; resolve(); } }
+      function fail() { if (!done) { done = true; resolve(); } }
+      var timer = setTimeout(fail, 6000);
+      var s1 = document.createElement('script');
+      s1.src = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
+      s1.onload = function () { ok(); };
+      s1.onerror = fail;
+      var s2 = document.createElement('script');
+      s2.src = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js';
+      s2.onload = function () {
+        if (window.gsap && window.ScrollTrigger) { window.gsap.registerPlugin(window.ScrollTrigger); }
+        clearTimeout(timer); ok();
+      };
+      s2.onerror = function () { clearTimeout(timer); fail(); };
+      document.head.appendChild(s1); document.head.appendChild(s2);
+    });
+  }
+
+  /* ------------------------------------------------------------ the scene */
+  function createScene(THREE, host) {
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { return null; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(host.clientWidth || 190, host.clientHeight || 190, false);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    host.appendChild(renderer.domElement);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+    camera.position.set(0, 0.2, 4.6);
+    camera.lookAt(0, 0, 0);
+
+    var group = new THREE.Group();
+    scene.add(group);
+
+    /* PBR emblem: faceted core + orbit rings + node network */
+    var coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2563eb, metalness: 0.62, roughness: 0.22,
+      clearcoat: 1, clearcoatRoughness: 0.28,
+      emissive: 0x0b1220, emissiveIntensity: 0.4
+    });
+    var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1), coreMat);
+    group.add(core);
+
+    var wire = new THREE.LineSegments(
+      new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.07, 1)),
+      new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.35 })
+    );
+    group.add(wire);
+
+    var ringMat = new THREE.MeshPhysicalMaterial({
+      color: 0x1d4ed8, metalness: 0.85, roughness: 0.15,
+      emissive: 0x1e40af, emissiveIntensity: 0.25
+    });
+    var nodeMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4, emissive: 0x0ea5e9, emissiveIntensity: 0.6 });
+    var rings = [];
+    var ringDefs = [
+      { r: 1.55, tilt: [Math.PI / 2.1, 0.2], tube: 0.02 },
+      { r: 1.75, tilt: [Math.PI / 3.2, Math.PI / 5], tube: 0.018 },
+      { r: 1.95, tilt: [Math.PI / 1.8, -Math.PI / 4], tube: 0.016 }
+    ];
+    ringDefs.forEach(function (d) {
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(d.r, d.tube, 10, 96), ringMat);
+      ring.rotation.set(d.tilt[0], d.tilt[1], 0);
+      group.add(ring);
+      rings.push(ring);
+      var node = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), nodeMat);
+      var a = Math.random() * Math.PI * 2;
+      node.position.set(Math.cos(a) * d.r, Math.sin(a) * d.r * Math.cos(d.tilt[0]), Math.sin(a) * d.r * Math.sin(d.tilt[0]));
+      var pivot = new THREE.Group();
+      pivot.rotation.copy(ring.rotation);
+      pivot.add(node);
+      group.add(pivot);
+      rings.push(pivot);
+    });
+
+    /* rim lighting: cool back-left, warm back-right, soft ambient */
+    scene.add(new THREE.AmbientLight(0x24304a, 0.9));
+    var key = new THREE.DirectionalLight(0xffffff, 2.2);
+    key.position.set(2.5, 3, 4);
+    scene.add(key);
+    var rim1 = new THREE.PointLight(0x38bdf8, 36, 14, 2);
+    rim1.position.set(-3, -1.5, 2.5);
+    scene.add(rim1);
+    var rim2 = new THREE.PointLight(0x818cf8, 30, 14, 2);
+    rim2.position.set(3, 1.5, -2.5);
+    scene.add(rim2);
+    var rim3 = new THREE.PointLight(0xe879f9, 14, 12, 2);
+    rim3.position.set(0, 3, -3);
+    scene.add(rim3);
+
+    /* procedural environment (canvas gradient cube → PMREM) for real PBR reflections */
+    try {
+      var faces = [];
+      for (var i = 0; i < 6; i++) {
+        var cv = document.createElement('canvas');
+        cv.width = cv.height = 32;
+        var ctx = cv.getContext('2d');
+        var g = ctx.createLinearGradient(0, 0, 0, 32);
+        g.addColorStop(0, '#334155'); g.addColorStop(0.55, '#0f172a'); g.addColorStop(1, '#020617');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
+        faces.push(cv);
+      }
+      var cube = new THREE.CubeTexture(faces);
+      cube.needsUpdate = true;
+      var pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      var rt = pmrem.fromCubemap(cube);
+      scene.environment = rt.texture;
+      pmrem.dispose();
+    } catch (e) { /* env is a bonus; lights carry the look */ }
+
+    return { renderer: renderer, scene: scene, camera: camera, group: group, core: core, wire: wire, rings: rings, lights: [rim1, rim2, rim3] };
+  }
+
+  /* ------------------------------------------------------------ choreography */
+  function startLogo() {
+    injectStyle();
+    var reason = lowPower();
+    if (!reason && innerWidth < 900) reason = 'narrow-viewport'; /* mobile gets the lightweight SVG emblem */
+    if (reason) {
+      renderFallback();
+      window.TPM2026 = window.TPM2026 || {};
+      window.TPM2026.logoMode = 'fallback:' + reason;
+      initMagnetic();
+      return;
+    }
+
+    var host = document.getElementById('tpm-logo-3d');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'tpm-logo-3d';
+      host.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(host);
+    }
+    host.classList.add('ready');
+
+    var hero = document.querySelector('header.hero, header.sec.dark') || document.body;
+    var navBrand = document.querySelector('#tpm-nav .brand');
+
+    loadThree().then(function (THREE) {
+      var built = createScene(THREE, host);
+      if (!built) { host.remove(); renderFallback(); initMagnetic(); return; }
+      var renderer = built.renderer, scene = built.scene, camera = built.camera, group = built.group;
+      var rings = built.rings, core = built.core, wire = built.wire;
+
+      function size() {
+        var w = host.clientWidth || 190, h = host.clientHeight || 190;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      size();
+
+      /* anchor positions: hero start + dock target (nav brand) */
+      var anchor = { heroX: 0, heroY: 0, dockX: 0, dockY: 0, dockScale: 0.34 };
+      function measure() {
+        var hr = hero.getBoundingClientRect();
+        var heroW = Math.max(hr.width, 320);
+        anchor.heroX = Math.min(hr.right - 230, innerWidth - 230);
+        anchor.heroX = Math.max(anchor.heroX, 16);
+        anchor.heroY = Math.max(hr.top + Math.min(150, hr.height * 0.22), 96);
+        if (navBrand) {
+          var br = navBrand.getBoundingClientRect();
+          anchor.dockX = br.left + 6;
+          anchor.dockY = br.top + (br.height - 190 * anchor.dockScale) / 2 - 4;
+        } else {
+          anchor.dockX = 16; anchor.dockY = 14;
+        }
+      }
+      measure();
+
+      var target = { p: 0, mx: 0, my: 0 };
+      var cur = { p: 0, mx: 0, my: 0, y: 0, x: 0, s: 1 };
+      var heroVisible = true, docked = false;
+
+      /* pointer parallax — stored, applied inside the single rAF loop */
+      if (matchMedia('(pointer: fine)').matches && !reduce) {
+        window.addEventListener('pointermove', function (e) {
+          target.mx = (e.clientX / innerWidth) * 2 - 1;
+          target.my = (e.clientY / innerHeight) * 2 - 1;
+        }, { passive: true });
+      }
+
+      function setProgress(p) {
+        target.p = p < 0 ? 0 : p > 1 ? 1 : p;
+      }
+
+      /* GSAP ScrollTrigger when available, rAF scroll driver otherwise */
+      loadGsap().then(function () {
+        if (window.gsap && window.ScrollTrigger && !reduce) {
+          window.ScrollTrigger.create({
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+            onUpdate: function (self) { setProgress(self.progress); }
+          });
+        } else if (!reduce) {
+          var ticking = false;
+          window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () {
+              var hr = hero;
+              var top = hr.getBoundingClientRect().top;
+              var span = Math.max(hr.offsetHeight - 120, 1);
+              var p = -top / span;
+              setProgress(p);
+              ticking = false;
+            });
+          }, { passive: true });
+        }
+      });
+
+      /* visibility gating: one long-running rAF loop, render work skipped
+         (not scheduled away) when the hero is out of view — IO pause without
+         any wake-on-scroll deadlock. */
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          heroVisible = entries[0].isIntersecting;
+        }, { threshold: 0 }).observe(hero);
+      }
+
+      var resizeT = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeT);
+        resizeT = setTimeout(function () { measure(); size(); if (heroVisible || docked) renderer.render(scene, camera); }, 140);
+      });
+
+      function tick() {
+        requestAnimationFrame(tick);
+        if (document.hidden) return; /* tab hidden: render pause */
+        if (!heroVisible && !docked) return; /* IO pause: hero out of view */
+        var delta = 1 / 60;
+        var ease = 1 - Math.pow(0.0016, delta);
+
+        cur.p += (target.p - cur.p) * ease;
+        cur.mx += (target.mx - cur.mx) * (ease * 0.7);
+        cur.my += (target.my - cur.my) * (ease * 0.7);
+
+        var p = cur.p;
+        var pE = p * p * (3 - 2 * p); /* smoothstep */
+
+        /* base state: slow hero float */
+        var t = performance.now() * 0.001;
+        var floatY = reduce ? 0 : Math.sin(t * 0.9) * 0.06;
+        var floatR = reduce ? 0 : t * 0.18;
+
+        /* morph on scroll: Y/Z rotation + squeeze + ring counter-tilt */
+        group.rotation.y = floatR + pE * Math.PI * 1.45 + cur.mx * 0.45;
+        group.rotation.x = floatY + pE * 0.34 + cur.my * 0.3;
+        group.rotation.z = pE * 0.5;
+        var squeeze = 1 - Math.sin(pE * Math.PI) * 0.22;
+        core.scale.set(1 + Math.sin(pE * Math.PI) * 0.12, squeeze, 1 + Math.sin(pE * Math.PI) * 0.12);
+        wire.scale.setScalar(core.scale.x);
+        for (var i = 0; i < rings.length; i++) {
+          rings[i].rotation.z += (i % 2 ? 0.0016 : -0.0012);
+          rings[i].rotation.x = ringBase(rings[i]) + pE * 0.9;
+        }
+
+        /* dock transform */
+        var s = 1 - pE * (1 - anchor.dockScale);
+        var x = anchor.heroX + (anchor.dockX - anchor.heroX) * pE;
+        var y = anchor.heroY + (anchor.dockY - anchor.heroY) * pE;
+        host.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+
+        var shouldDock = p > 0.985;
+        if (shouldDock !== docked) {
+          docked = shouldDock;
+          document.documentElement.classList.toggle('is-logo-docked', docked);
+        }
+
+        renderer.render(scene, camera);
+      }
+      function ringBase(r) {
+        if (r.__baseRX == null) r.__baseRX = r.rotation.x;
+        return r.__baseRX;
+      }
+
+      window.TPM2026 = window.TPM2026 || {};
+      window.TPM2026.logoMode = 'webgl';
+      /* test/debug seam: run one frame synchronously (also used on resize).
+        Hero visibility can be force-reset so a frame renders even when the
+        IntersectionObserver has paused the loop. */
+      window.TPM2026.logoTick = function (forceVisible) {
+        if (forceVisible) heroVisible = true;
+        try { tick(); } catch (e) { /* never throw from the seam */ }
+      };
+      initMagnetic();
+      requestAnimationFrame(tick);
+    }).catch(function () {
+      host.remove();
+      renderFallback();
+      window.TPM2026 = window.TPM2026 || {};
+      window.TPM2026.logoMode = 'fallback:three-failed';
+      initMagnetic();
+    });
+  }
+
+  /* ------------------------------------------------------------ magnetic CTAs */
+  var magneticBound = false;
+  function initMagnetic() {
+    if (magneticBound) return;
+    magneticBound = true;
+    window.TPM2026 = window.TPM2026 || {};
+    if (!matchMedia('(pointer: fine)').matches || reduce) return;
+    var nodes = [];
+    function scan() { nodes = Array.prototype.slice.call(document.querySelectorAll('.m26-magnetic')); }
+    scan();
+    setTimeout(scan, 1500); /* late-rendered nav CTAs */
+
+    var queued = false;
+    window.addEventListener('pointermove', function (e) {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        for (var i = 0; i < nodes.length; i++) {
+          var n = nodes[i];
+          var r = n.getBoundingClientRect();
+          var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          var dx = e.clientX - cx, dy = e.clientY - cy;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          var reach = 96 + r.width / 6;
+          if (dist < reach) {
+            var pull = (1 - dist / reach) * 7;
+            var ang = Math.atan2(dy, dx);
+            n.style.transform = 'translate(' + (Math.cos(ang) * pull).toFixed(2) + 'px,' + (Math.sin(ang) * pull).toFixed(2) + 'px) scale(1.03)';
+          } else if (n.style.transform) {
+            n.style.transform = '';
+          }
+        }
+      });
+    }, { passive: true });
+  }
+
+  /* ------------------------------------------------------------ boot */
+  function boot() {
+    try { startLogo(); } catch (e) { renderFallback(); }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else { boot(); }
+})();
