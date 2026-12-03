@@ -437,7 +437,8 @@
       <p class="lp-hint" style="text-align:center">Written scope outline within 4 business hours &middot; Least-privilege by default &middot; 30-day money-back guarantee &middot; No credential is requested on this form</p>
     </form>
     <div class="lp-success" id="lp-success" role="status">
-      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span></div>
+      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261203-XXXX</span>
+      <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
       <p>Request queued &mdash; a real engineer replies within 30 minutes. Need it now? Teams chat below.</p>
       <div class="lp-srow">
         <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
@@ -519,6 +520,8 @@ if(f){
     lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
     var tk=document.getElementById('lp-ticket-id');
     if(tk){tk.textContent=ticket;}
+    var ref=document.getElementById('lp-ref-id');
+    if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
     var ok=document.getElementById('lp-success');
     if(ok){ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});}
     f.style.display='none';
@@ -544,46 +547,35 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 })();
 </script>
+<script src="../js/lp-attribution.js?v=20261204a" defer></script>
 <script src="../js/paypal-checkout.js?v=20261201f" defer></script>
-<footer class="footer">
+<style>
+/* LP conversion-safe footer: brand + privacy (compliance) + contact only.
+   No exit navigation — paid traffic stays on the conversion path. */
+.lp-footer{background:#f5f5f7;border-top:1px solid #e5e5eb;padding:28px 0 20px;margin-top:40px}
+.lp-footer .container{max-width:1100px;margin:0 auto;padding:0 24px}
+.lp-footer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lp-footer-brand img{height:30px;width:auto;display:block}
+.lp-footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.lp-footer-links a{color:#424245;text-decoration:none;font-size:14px}
+.lp-footer-links a:hover{color:#218682}
+.lp-footer-note{margin:14px 0 0;font-size:12.5px;color:#86868b;line-height:1.6;max-width:75ch}
+.lp-footer-note a{color:#86868b;text-decoration:underline}
+@media(max-width:520px){.lp-footer-row{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+<footer class="lp-footer">
  <div class="container">
-  <div class="footer-grid">
-   <div class="footer-col footer-brand-col">
-    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
-     <img src="../img/logo/relystack-logo.png?v=20261203n" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
-    </a>
-    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
-     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
-    </p>
-   </div>
-   <div class="footer-col">
-    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
-    <nav class="footer-nav" aria-label="Explore">
-     <a href="../services.html">All services</a>
-     <a href="../n8n.html">n8n automation</a>
-     <a href="../agentic-ai.html">Agentic AI</a>
-     <a href="../reference.html">Help articles</a>
-     <a href="../tickets.html">Track a request</a>
-    </nav>
-   </div>
-   <div class="footer-col">
-    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
-    <nav class="footer-nav" aria-label="Connect">
-     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
-     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
-     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
-     <a href="../contact.html">Contact form</a>
-    </nav>
-   </div>
+  <div class="lp-footer-row">
+   <a href="../index.html" class="lp-footer-brand" aria-label="RelyStack home"><img src="../img/logo/relystack-logo.png?v=20261203n" alt="RelyStack" width="120" height="34" loading="lazy"></a>
+   <nav class="lp-footer-links" aria-label="Footer">
+    <a href="../privacy-policy.html">Privacy Policy</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+    <a href="mailto:aakashyadav2963@gmail.com">Email</a>
+   </nav>
   </div>
-  <div class="footer-bottom">
-   © 2026 RelyStack. Self-hosted WordPress and IT services. 
-   <a href="../">https://aakashyadav296.github.io/wp-support-services/</a>
-  </div>
+  <p class="lp-footer-note">&copy; 2026 RelyStack. Self-hosted WordPress and IT services. Your details are used only to answer this request &mdash; see the <a href="../privacy-policy.html">privacy policy</a>.</p>
  </div>
 </footer>
-<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
- <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="opacity:.75;">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
-</div>
+
 </body>
 </html>
