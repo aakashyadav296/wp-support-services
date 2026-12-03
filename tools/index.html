@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Tools Hub - 107 WordPress, AI, SEO, Dev & Security Tools | The People Meet</title>
+<meta name="description" content="107 genuinely free tools - open-source, local-only or free-tier - for WordPress, Chrome AI, SEO, images, dev, security and marketing. Zero server cost, runs in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Tools Hub - 107 Tools for WordPress, AI & SEO">
+<link rel="stylesheet" href="../css/style.css?v=20261201f"><link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="css/tools-hub.css?v=20261203d">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Free Tools Hub","url":"https://aakashyadav296.github.io/wp-support-services/tools/","description":"107 free, open-source and local tools for WordPress, Chrome AI, SEO, images, dev, security and marketing.","publisher":{"@type":"Organization","name":"The People Meet"}}
+</script>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<div class="tp-tools"><div class="wrap">
+<header class="tp-hero">
+<h1>Free Tools Hub</h1>
+<p class="lead">107 genuinely free tools - open-source, local-only, or free-tier - for WordPress, Chrome AI, SEO, images, dev, security and marketing. No accounts, no paid tiers required. Five flagship builders run right here in your browser.</p>
+<div class="tp-hero-stats">
+<div class="tp-hero-stat"><div class="n" id="tp-hero-total">107</div><div class="l">Tools indexed</div></div>
+<div class="tp-hero-stat"><div class="n">6</div><div class="l">Categories</div></div>
+<div class="tp-hero-stat"><div class="n">5</div><div class="l">Live builders</div></div>
+<div class="tp-hero-stat"><div class="n">$0</div><div class="l">Server cost</div></div>
+</div>
+<p class="tp-hero-note">Everything tagged "local" runs on-device. Chrome Built-in AI tools use window.LanguageModel / Summarizer - your text never leaves the browser.</p>
+</header>
+<div class="tp-toolbar"><div class="wrap">
+<label class="tp-search" for="tp-search-input"><input id="tp-search-input" type="search" placeholder="Search tools - htaccess, schema, AI meta..." autocomplete="off"></label>
+<div class="tp-select" id="tp-cat-chips">
+<button class="tp-chip on" data-cat="all" type="button">All categories</button>
+<button class="tp-chip" data-cat="WordPress &amp; CMS Utilities" type="button">WordPress &amp; CMS</button>
+<button class="tp-chip" data-cat="Chrome AI Writing &amp; SEO" type="button">Chrome AI &amp; SEO</button>
+<button class="tp-chip" data-cat="Image, WebP &amp; Core Web Vitals" type="button">Images &amp; CWV</button>
+<button class="tp-chip" data-cat="Developer &amp; JSON/Regex/API" type="button">Developer</button>
+<button class="tp-chip" data-cat="Security &amp; DNS Audit" type="button">Security &amp; DNS</button>
+<button class="tp-chip" data-cat="Marketing, UTM &amp; Ad Copy" type="button">Marketing &amp; Ads</button>
+</div>
+<div class="tp-select" id="tp-type-chips">
+<button class="tp-chip on" data-type="all" type="button">All</button>
+<button class="tp-chip" data-type="flagship" type="button">Live here</button>
+<button class="tp-chip" data-type="external" type="button">Opens external</button>
+<button class="tp-chip" data-type="stub" type="button">Coming soon</button>
+</div>
+<span class="tp-count" id="tp-count">107 tools</span>
+<button class="tp-theme-btn" id="tp-theme-toggle" type="button" aria-label="Toggle dark or light theme">Light</button>
+</div></div>
+<section class="tp-sec" data-anchor="tool-salts"><div class="wrap">
+<span class="tp-tag">Live builder</span>
+<h2>wp-config.php Security Salt Generator</h2>
+<p class="sub">Generate fresh AUTH_KEY and SALTS for wp-config.php - 64-character keys, one click, copy the whole define() block. Keys come from the official WordPress.org API with a local crypto fallback.</p>
+<div class="tp-panel">
+<button class="tp-btn" id="salt-generate" type="button">Generate fresh keys</button>
+<div class="tp-out">
+<div id="salt-out-actions" class="tp-actions">
+<button type="button" class="tp-btn quiet" data-act="copy">Copy</button>
+<button type="button" class="tp-btn quiet" data-act="download">Download .txt</button>
+<button type="button" class="tp-btn quiet" data-act="email">Email me this</button>
+</div>
+<pre id="salt-out" data-output="">Press Generate fresh keys - output appears here.</pre>
+</div>
+<div class="tp-note info" id="salt-note">Paste the eight define() lines into wp-config.php, then log every user out once. Rotate after any suspected compromise.</div>
+</div>
+</div></section>
+<section class="tp-sec" data-anchor="tool-meta"><div class="wrap">
+<span class="tp-tag">Chrome Built-in AI</span>
+<h2>AI Meta Title &amp; Description Generator</h2>
+<p class="sub">Generate SEO meta candidates with Chrome on-device Summarizer API. No API key, no cloud, no cost - and a built-in heuristic engine when Chrome AI is not available.</p>
+<div class="tp-panel">
+<div id="ai-status" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+<div class="tp-grid2">
+<div class="tp-field"><label for="ai-topic">Page topic</label><input type="text" id="ai-topic" placeholder="e.g. WordPress white screen of death"></div>
+<div class="tp-field"><label for="ai-keyword">Target keyword</label><input type="text" id="ai-keyword" placeholder="e.g. fix white screen wordpress"></div>
+<div class="tp-field"><label for="ai-brand">Brand</label><input type="text" id="ai-brand" value="The People Meet"></div>
+<div class="tp-field"><label for="ai-benefit">Main benefit</label><input type="text" id="ai-benefit" value="a practical fix in under 30 minutes"></div>
+<div class="tp-field"><label for="ai-locale">Output language</label><select id="ai-locale"><option value="en">English (en)</option><option value="hi">Hindi (hi)</option><option value="es">Spanish (es)</option><option value="ar">Arabic (ar)</option></select></div>
+</div>
+<div class="tp-field"><label for="ai-title">Meta title <span id="ai-title-count" class="tp-badge ok">0 / 60 characters</span></label>
+<input type="text" id="ai-title" placeholder="Generated title appears here"></div>
+<div class="tp-field"><label for="ai-desc">Meta description <span id="ai-desc-count" class="tp-badge ok">0 / 155 characters</span></label>
+<textarea id="ai-desc" placeholder="Generated description appears here"></textarea></div>
+<div id="ai-variants" class="tp-select tp-hidden"></div>
+<div class="tp-actions"><button class="tp-btn" id="ai-generate" type="button">Generate</button>
+<button type="button" class="tp-btn quiet" data-act="copy">Copy</button>
+<button type="button" class="tp-btn quiet" data-act="download">Download .txt</button>
+<button type="button" class="tp-btn quiet" data-act="email">Email me this</button></div>
+<div class="tp-note" id="ai-note"></div>
+</div>
+</div></section>
+<section class="tp-sec" data-anchor="tool-htaccess"><div class="wrap">
+<span class="tp-tag">Live builder</span>
+<h2>.htaccess Generator</h2>
+<p class="sub">Build an Apache .htaccess with WordPress defaults, HTTPS redirects, security headers, gzip/brotli and hardening rules - reviewed against real incident patterns.</p>
+<div class="tp-panel">
+<div class="tp-grid2">
+<div class="tp-field"><label for="ht-host">Domain</label><input type="text" id="ht-host" value="example.com"></div>
+<div class="tp-field"><label for="ht-www">Canonical host</label><select id="ht-www"><option value="none">No extra redirect</option><option value="nonwww">Redirect www to non-www</option><option value="www">Redirect non-www to www</option></select></div>
+</div>
+<div class="tp-checks">
+<label class="tp-check"><input type="checkbox" id="ht-wp-core" checked> WordPress core rewrite rules</label>
+<label class="tp-check"><input type="checkbox" id="ht-https" checked> HTTPS redirect (301)</label>
+<label class="tp-check"><input type="checkbox" id="ht-headers" checked> Security headers</label>
+<label class="tp-check"><input type="checkbox" id="ht-hsts" checked> HSTS (includeSubDomains)</label>
+<label class="tp-check"><input type="checkbox" id="ht-csp"> Content-Security-Policy</label>
+<label class="tp-check"><input type="checkbox" id="ht-gzip" checked> Gzip compression</label>
+<label class="tp-check"><input type="checkbox" id="ht-brotli"> Brotli compression</label>
+<label class="tp-check"><input type="checkbox" id="ht-cache" checked> Browser caching rules</label>
+<label class="tp-check"><input type="checkbox" id="ht-xmlrpc" checked> Block xmlrpc.php</label>
+<label class="tp-check"><input type="checkbox" id="ht-author" checked> Block author enumeration</label>
+<label class="tp-check"><input type="checkbox" id="ht-protect" checked> Protect wp-config and .htaccess</label>
+<label class="tp-check"><input type="checkbox" id="ht-php-uploads" checked> Block PHP in uploads</label>
+<label class="tp-check"><input type="checkbox" id="ht-indexes" checked> Disable directory indexes</label>
+</div>
+<div class="tp-actions"><button class="tp-btn" id="ht-generate" type="button">Generate .htaccess</button></div>
+<div class="tp-out">
+<div id="ht-out-actions" class="tp-actions">
+<button type="button" class="tp-btn quiet" data-act="copy">Copy</button>
+<button type="button" class="tp-btn quiet" data-act="download">Download .htaccess</button>
+<button type="button" class="tp-btn quiet" data-act="email">Email me this</button>
+</div>
+<pre id="ht-out" data-output=""></pre>
+</div>
+</div>
+</div></section>
+<section class="tp-sec" data-anchor="tool-utm"><div class="wrap">
+<span class="tp-tag">Live builder</span>
+<h2>Google Ads UTM Campaign URL Builder</h2>
+<p class="sub">Tagged campaign URLs with a naming standard enforced on every parameter, length checks, and a copy-ready reference table.</p>
+<div class="tp-panel">
+<div class="tp-grid2">
+<div class="tp-field"><label for="utm-base">Destination URL</label><input type="text" id="utm-base" placeholder="https://yoursite.com/service"></div>
+<div class="tp-field"><label for="utm-source">utm_source *</label><input type="text" id="utm-source" placeholder="google"></div>
+<div class="tp-field"><label for="utm-medium">utm_medium *</label><input type="text" id="utm-medium" placeholder="cpc"></div>
+<div class="tp-field"><label for="utm-campaign">utm_campaign *</label><input type="text" id="utm-campaign" placeholder="emergency-wp-dec26"></div>
+<div class="tp-field"><label for="utm-term">utm_term</label><input type="text" id="utm-term" placeholder="wordpress emergency fix"></div>
+<div class="tp-field"><label for="utm-content">utm_content</label><input type="text" id="utm-content" placeholder="headline-a"></div>
+</div>
+<div class="tp-field"><label for="utm-url">Campaign URL</label><input type="text" id="utm-url" readonly></div>
+<span id="utm-count" class="tp-badge ok">Add a destination URL</span>
+<div id="utm-table"></div>
+<div class="tp-out">
+<div id="utm-out-actions" class="tp-actions">
+<button type="button" class="tp-btn quiet" data-act="copy">Copy</button>
+<button type="button" class="tp-btn quiet" data-act="email">Email me this</button>
+</div>
+<pre id="utm-out" data-output=""></pre>
+</div>
+</div>
+</div></section>
+<section class="tp-sec" data-anchor="tool-email-records"><div class="wrap">
+<span class="tp-tag">Live builder</span>
+<h2>SPF / DKIM / DMARC Record Builder</h2>
+<p class="sub">Build email-authentication DNS records for your domain with a live SPF 10-lookup-limit warning - the exact check the Gmail and Yahoo 2026 sender rules hang on.</p>
+<div class="tp-panel">
+<div class="tp-grid2">
+<div class="tp-field"><label for="rec-domain">Sending domain</label><input type="text" id="rec-domain" value="example.com"></div>
+<div class="tp-field"><label for="rec-selector">DKIM selector</label><input type="text" id="rec-selector" value="google"></div>
+<div class="tp-field"><label for="rec-all">SPF fallback</label><select id="rec-all"><option value="~all">~all (soft fail - start here)</option><option value="-all">-all (hard fail - enforce)</option></select></div>
+<div class="tp-field"><label for="rec-policy">DMARC policy</label><select id="rec-policy"><option value="none">p=none (report only)</option><option value="quarantine">p=quarantine</option><option value="reject">p=reject</option></select></div>
+<div class="tp-field"><label for="rec-rua">DMARC report mailbox</label><input type="text" id="rec-rua" placeholder="dmarc-reports@example.com"></div>
+<div class="tp-field"><label for="rec-pct">DMARC pct</label><select id="rec-pct"><option value="100">100</option><option value="50">50</option><option value="25">25</option><option value="10">10</option></select></div>
+</div>
+<p style="font-size:.78rem;color:var(--t-dim);margin:0 0 6px;">SPF includes - tick every service that sends as this domain:</p>
+<div class="tp-checks">
+<label class="tp-check"><input type="checkbox" id="r-google"> Google Workspace</label>
+<label class="tp-check"><input type="checkbox" id="r-microsoft"> Microsoft 365</label>
+<label class="tp-check"><input type="checkbox" id="r-zoho"> Zoho Mail</label>
+<label class="tp-check"><input type="checkbox" id="r-ses"> Amazon SES</label>
+<label class="tp-check"><input type="checkbox" id="r-mailgun"> Mailgun</label>
+<label class="tp-check"><input type="checkbox" id="r-sendgrid"> SendGrid</label>
+<label class="tp-check"><input type="checkbox" id="r-brevo"> Brevo</label>
+<label class="tp-check"><input type="checkbox" id="rec-a"> a (this server A record)</label>
+<label class="tp-check"><input type="checkbox" id="rec-mx"> mx</label>
+</div>
+<div class="tp-out">
+<div id="rec-out-actions" class="tp-actions">
+<button type="button" class="tp-btn quiet" data-act="copy">Copy</button>
+<button type="button" class="tp-btn quiet" data-act="download">Download records</button>
+<button type="button" class="tp-btn quiet" data-act="email">Email me this</button>
+</div>
+<pre id="rec-out" data-output=""></pre>
+</div>
+<div class="tp-note info" id="rec-warn"></div>
+</div>
+</div></section>
+<div class="tp-sec" style="border-bottom:0;padding-bottom:10px;"><div class="wrap">
+<div class="tp-cta">
+<p><strong>Need an engineer to implement this on your WordPress site in 30 minutes?</strong> Free diagnosis, fixed quote in writing - 20% on signature, balance on completion (Net 14). One-off emergency work stays at $29 per 30-minute block or $49 per hour.</p>
+<a class="go" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Get a free diagnosis</a>
+</div>
+</div></div>
+<section class="tp-cat"><div class="wrap">
+<div class="tp-cat-head"><h2>Full catalog</h2><span id="tp-count2" class="tp-count"></span></div>
+<div class="tp-grid" id="tp-grid"></div>
+</div></section>
+</div></div>
+<div class="tp-modal" id="tp-modal" role="dialog" aria-modal="true" aria-label="Save this output">
+<div class="tp-modal-back"></div>
+<div class="tp-modal-card" id="tp-modal-body"></div>
+</div>
+<footer class="footer"><div class="container"><div class="footer-bottom">&copy; 2026 The People Meet &middot; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a> &middot; <a href="../index.html">Home</a> &middot; <a href="../services.html">Services</a> &middot; <a href="../blog/index.html">Blog</a> &middot; <a href="../ai-directory/">AI Directory</a></div></div></footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> | <a href="../terms.html">Terms</a> | <a href="../disclaimer.html">Disclaimer</a> | <a href="../cookie-policy.html">Cookie Policy</a> | <a href="../gdpr.html">GDPR</a> | <a href="../author.html">About</a> | <a href="../archive.html">Site Archive</a></div>
+<script src="../js/safe-dom.js?v=20261203d"></script>
+<script src="js/tools-app.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body></html>

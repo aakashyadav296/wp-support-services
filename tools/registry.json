@@ -1,0 +1,1506 @@
+{
+  "generated": "2026-12-03",
+  "total": 107,
+  "tools": [
+    {
+      "id": "wp-config-salt-generator",
+      "name": "wp-config.php Security Salt Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Generate fresh AUTH_KEY and SALTS for wp-config.php - 64-character keys, one click, copy the whole define() block.",
+      "type": "flagship",
+      "url": "index.html#tool-salts",
+      "source": "The People Meet",
+      "tags": [
+        "wp-config",
+        "salts",
+        "security"
+      ]
+    },
+    {
+      "id": "htaccess-generator",
+      "name": ".htaccess Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Build an .htaccess file with WordPress defaults, HTTPS redirects, security headers, and gzip or brotli compression.",
+      "type": "flagship",
+      "url": "index.html#tool-htaccess",
+      "source": "The People Meet",
+      "tags": [
+        "htaccess",
+        "apache",
+        "security"
+      ]
+    },
+    {
+      "id": "security-key-salt-generator",
+      "name": "Security Key Salt Generator (official)",
+      "category": "WordPress & CMS Utilities",
+      "desc": "The official WordPress.org secret-key service - fresh keys straight from the API.",
+      "type": "external",
+      "url": "https://api.wordpress.org/secret-key/1.1/salt/",
+      "source": "WordPress.org",
+      "tags": [
+        "salts",
+        "official",
+        "api"
+      ]
+    },
+    {
+      "id": "wpcli-command-cheatsheet",
+      "name": "WP-CLI Command Cheatsheet",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Official command reference for WP-CLI, from plugin management to search-replace.",
+      "type": "external",
+      "url": "https://developer.wordpress.org/cli/commands/",
+      "source": "WordPress.org",
+      "tags": [
+        "wp-cli",
+        "cli",
+        "reference"
+      ]
+    },
+    {
+      "id": "cron-schedule-builder",
+      "name": "Cron Schedule Builder",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Write and explain WP-Cron and server cron expressions side by side.",
+      "type": "external",
+      "url": "https://crontab.guru/",
+      "source": "crontab.guru",
+      "tags": [
+        "cron",
+        "wp-cron",
+        "schedule"
+      ]
+    },
+    {
+      "id": "plugin-slug-readme-validator",
+      "name": "Plugin Slug & readme.txt Validator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Check a plugin slug and readme.txt against WordPress.org rules before you submit.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "plugin",
+        "readme",
+        "validation"
+      ]
+    },
+    {
+      "id": "robots-txt-builder",
+      "name": "robots.txt Builder",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Assemble a robots.txt that blocks AI crawlers, admin paths, and search pages.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "robots",
+        "crawlers",
+        "ai"
+      ]
+    },
+    {
+      "id": "xml-sitemap-checker",
+      "name": "XML Sitemap Checker",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Validate sitemap.xml structure, count URLs, and spot blocked or missing entries.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "sitemap",
+        "xml",
+        "seo"
+      ]
+    },
+    {
+      "id": "woocommerce-schema-jsonld",
+      "name": "WooCommerce Schema JSON-LD Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Generate Product, Offer, and AggregateRating JSON-LD for WooCommerce listings.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "woocommerce",
+        "schema",
+        "json-ld"
+      ]
+    },
+    {
+      "id": "php-snippet-syntax-validator",
+      "name": "PHP Snippet Syntax Validator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Paste a functions.php snippet and catch parse errors before it white-screens the site.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "php",
+        "functions.php",
+        "lint"
+      ]
+    },
+    {
+      "id": "nonce-generator",
+      "name": "Nonce Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Create wp_nonce fields and verify tokens for custom forms and AJAX handlers.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "nonce",
+        "forms",
+        "ajax"
+      ]
+    },
+    {
+      "id": "database-prefix-randomizer",
+      "name": "Database Prefix Randomizer",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Generate a secure custom table prefix plus the SQL rename queries to match.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "database",
+        "prefix",
+        "sql"
+      ]
+    },
+    {
+      "id": "permalink-regex-tester",
+      "name": "Permalink Regex Tester",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Test rewrite regexes against sample permalinks before they break live URLs.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "permalinks",
+        "rewrite",
+        "regex"
+      ]
+    },
+    {
+      "id": "multisite-subdomain-validator",
+      "name": "Multisite Subdomain Validator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Check subdomain format and wildcard DNS readiness for a WordPress multisite network.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "multisite",
+        "subdomain",
+        "dns"
+      ]
+    },
+    {
+      "id": "wp-content-path-scanner",
+      "name": "wp-content Path Scanner",
+      "category": "WordPress & CMS Utilities",
+      "desc": "List uploads and plugin paths worth moving off the web root for hardening.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "hardening",
+        "paths",
+        "uploads"
+      ]
+    },
+    {
+      "id": "plugin-conflict-checker",
+      "name": "Plugin Conflict Checker",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Log active plugins and identify known conflict pairs before an update.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "plugins",
+        "conflicts",
+        "updates"
+      ]
+    },
+    {
+      "id": "theme-json-validator",
+      "name": "theme.json Validator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Validate theme.json against the block-theme schema with clear error lines.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "theme.json",
+        "block-theme",
+        "validation"
+      ]
+    },
+    {
+      "id": "gutenberg-block-boilerplate",
+      "name": "Gutenberg Block Boilerplate",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Generate block.json, edit.js, and save.js scaffolding for a custom block.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "gutenberg",
+        "block.json",
+        "scaffold"
+      ]
+    },
+    {
+      "id": "custom-post-type-generator",
+      "name": "Custom Post Type Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Build register_post_type code with the right labels, supports, and rewrite rules.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "cpt",
+        "register_post_type",
+        "code"
+      ]
+    },
+    {
+      "id": "taxonomy-generator",
+      "name": "Taxonomy Generator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Build register_taxonomy code for hierarchical or flat taxonomies.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "taxonomy",
+        "code",
+        "register"
+      ]
+    },
+    {
+      "id": "rest-api-endpoint-tester",
+      "name": "REST API Endpoint Tester",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Fire a GET or POST at a REST route and inspect status, headers, and JSON.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "rest",
+        "api",
+        "testing"
+      ]
+    },
+    {
+      "id": "cache-flush-shortcut-list",
+      "name": "Cache-Flush Shortcut List",
+      "category": "WordPress & CMS Utilities",
+      "desc": "One page of cache purge commands for Redis, OPcache, Varnish, WP Rocket, and Cloudflare.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "cache",
+        "redis",
+        "varnish"
+      ]
+    },
+    {
+      "id": "user-role-capability-matrix",
+      "name": "User Role Capability Matrix",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Map capabilities to roles and spot over-privileged accounts.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "roles",
+        "capabilities",
+        "audit"
+      ]
+    },
+    {
+      "id": "media-library-size-estimator",
+      "name": "Media Library Size Estimator",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Estimate disk usage from image counts and dimensions before a migration.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "media",
+        "disk",
+        "migration"
+      ]
+    },
+    {
+      "id": "image-alt-text-scanner",
+      "name": "Image Alt Text Scanner",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Flag missing or keyword-stuffed alt attributes across a URL list.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "alt-text",
+        "accessibility",
+        "seo"
+      ]
+    },
+    {
+      "id": "meta-description-length-checker",
+      "name": "Meta Description Length Checker",
+      "category": "WordPress & CMS Utilities",
+      "desc": "Check every meta description against the 155-character SERP limit.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "meta",
+        "description",
+        "length"
+      ]
+    },
+    {
+      "id": "ai-meta-title-description-generator",
+      "name": "AI Meta Title & Description Generator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Generate meta title and description candidates with Chrome's on-device Summarizer, with a heuristic fallback for other browsers.",
+      "type": "flagship",
+      "url": "index.html#tool-meta",
+      "source": "The People Meet",
+      "tags": [
+        "ai",
+        "summarizer",
+        "meta",
+        "local"
+      ]
+    },
+    {
+      "id": "blog-outline-draft-expander",
+      "name": "Blog Outline & Draft Expander",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Expand a keyword into an H2/H3 outline with the local Writer API.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "writer",
+        "outline",
+        "drafting"
+      ]
+    },
+    {
+      "id": "tone-rewriter",
+      "name": "Tone Rewriter",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Rewrite a paragraph more formal or more casual with the Rewriter API - on-device, nothing uploaded.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "rewriter",
+        "tone",
+        "editing"
+      ]
+    },
+    {
+      "id": "multi-language-page-translator",
+      "name": "Multi-Language Page Translator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Translate page copy with the Translator API across Chrome's supported locales.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "translator",
+        "hreflang",
+        "locales"
+      ]
+    },
+    {
+      "id": "alt-text-content-classifier",
+      "name": "Alt-Text & Content Classifier",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Classify images and draft alt text with the LanguageModel prompt API.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "language-model",
+        "alt-text",
+        "classification"
+      ]
+    },
+    {
+      "id": "faq-schema-generator",
+      "name": "FAQ Schema Generator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Turn Q&A pairs into FAQPage JSON-LD ready to paste.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "faq",
+        "schema",
+        "json-ld"
+      ]
+    },
+    {
+      "id": "keyword-density-analyzer",
+      "name": "Keyword Density Analyzer",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Paste a draft and see term frequency and stuffing risk.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "keywords",
+        "density",
+        "seo"
+      ]
+    },
+    {
+      "id": "readability-scorer",
+      "name": "Readability Scorer",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Score a draft with Flesch reading ease and sentence-length warnings.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "readability",
+        "flesch",
+        "content"
+      ]
+    },
+    {
+      "id": "headline-analyzer",
+      "name": "Headline Analyzer",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Check a headline for power words, length, and emotional balance.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "headline",
+        "copywriting",
+        "ctr"
+      ]
+    },
+    {
+      "id": "content-brief-builder",
+      "name": "Content Brief Builder",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Assemble intent, entities, questions, and internal-link targets into one brief.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "brief",
+        "content",
+        "intent"
+      ]
+    },
+    {
+      "id": "schema-org-jsonld-generator",
+      "name": "Schema.org JSON-LD Generator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Build Organization, Article, or LocalBusiness JSON-LD from a form.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "schema",
+        "json-ld",
+        "structured-data"
+      ]
+    },
+    {
+      "id": "canonical-url-checker",
+      "name": "Canonical URL Checker",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Compare canonical tags, hreflang, and redirect chains for duplicates.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "canonical",
+        "duplicates",
+        "seo"
+      ]
+    },
+    {
+      "id": "internal-link-suggester",
+      "name": "Internal Link Suggester",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Suggest internal anchors from existing posts for a target URL.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "internal-links",
+        "anchors",
+        "seo"
+      ]
+    },
+    {
+      "id": "image-filename-optimizer",
+      "name": "Image Filename Optimizer",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Rename image files to keyword slugs and alt-ready names.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "filenames",
+        "images",
+        "seo"
+      ]
+    },
+    {
+      "id": "robots-meta-generator",
+      "name": "Robots Meta Generator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Generate noindex, nofollow, and noai directives for specific pages.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "robots",
+        "noindex",
+        "noai"
+      ]
+    },
+    {
+      "id": "hreflang-tag-builder",
+      "name": "Hreflang Tag Builder",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Build reciprocal hreflang link tags for multi-language pages.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "hreflang",
+        "i18n",
+        "tags"
+      ]
+    },
+    {
+      "id": "sitemap-xml-validator",
+      "name": "Sitemap.xml Validator",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Parse sitemap.xml for well-formedness, lastmod, and orphan counts.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "sitemap",
+        "xml",
+        "validation"
+      ]
+    },
+    {
+      "id": "structured-data-tester",
+      "name": "Structured Data Tester",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Google's Rich Results Test for any live URL or code snippet.",
+      "type": "external",
+      "url": "https://search.google.com/test/rich-results",
+      "source": "Google Search Central",
+      "tags": [
+        "structured-data",
+        "testing",
+        "google"
+      ]
+    },
+    {
+      "id": "meta-viewport-checker",
+      "name": "Meta Viewport Checker",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Confirm viewport, theme-color, and mobile scaling tags.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "viewport",
+        "mobile",
+        "tags"
+      ]
+    },
+    {
+      "id": "page-speed-hint-checker",
+      "name": "Page Speed Hint Checker",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Core Web Vitals field and lab data for any URL.",
+      "type": "external",
+      "url": "https://pagespeed.web.dev/",
+      "source": "Google web.dev",
+      "tags": [
+        "cwv",
+        "pagespeed",
+        "performance"
+      ]
+    },
+    {
+      "id": "on-device-translation-playground",
+      "name": "On-Device Translation Playground",
+      "category": "Chrome AI Writing & SEO",
+      "desc": "Try the Translator API in the browser with chunked output and language detection.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "translator",
+        "ai",
+        "local"
+      ]
+    },
+    {
+      "id": "webp-avif-batch-compressor",
+      "name": "Client-Side WebP/AVIF Batch Compressor",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Compress and convert images to WebP or AVIF entirely in the browser.",
+      "type": "external",
+      "url": "https://squoosh.app/",
+      "source": "Squoosh",
+      "tags": [
+        "webp",
+        "avif",
+        "compression"
+      ]
+    },
+    {
+      "id": "responsive-srcset-builder",
+      "name": "Responsive Image srcset Builder",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Generate srcset and sizes markup from one image.",
+      "type": "external",
+      "url": "https://www.responsivebreakpoints.com/",
+      "source": "Responsive Breakpoints",
+      "tags": [
+        "srcset",
+        "sizes",
+        "images"
+      ]
+    },
+    {
+      "id": "exif-stripper",
+      "name": "EXIF Stripper",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Remove EXIF, GPS, and camera metadata from photos before upload.",
+      "type": "external",
+      "url": "https://www.verexif.com/en/",
+      "source": "VerExif",
+      "tags": [
+        "exif",
+        "privacy",
+        "images"
+      ]
+    },
+    {
+      "id": "svg-optimizer",
+      "name": "SVG Optimizer",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Strip metadata and shrink SVG paths with SVGO's GUI.",
+      "type": "external",
+      "url": "https://jakearchibald.github.io/svgomg/",
+      "source": "SVGO",
+      "tags": [
+        "svg",
+        "svgo",
+        "optimization"
+      ]
+    },
+    {
+      "id": "css-js-minifier",
+      "name": "CSS/JS Minifier",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Minify CSS and JavaScript and copy the compressed output.",
+      "type": "external",
+      "url": "https://www.minifier.org/",
+      "source": "Minifier.org",
+      "tags": [
+        "minify",
+        "css",
+        "javascript"
+      ]
+    },
+    {
+      "id": "font-subsetter",
+      "name": "Font Subsetter",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Subset and re-encode web fonts for Latin-only audiences.",
+      "type": "external",
+      "url": "https://www.fontsquirrel.com/tools/webfont-generator",
+      "source": "Font Squirrel",
+      "tags": [
+        "fonts",
+        "subset",
+        "woff"
+      ]
+    },
+    {
+      "id": "placeholder-generator",
+      "name": "Placeholder Generator",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Generate placeholder image URLs in any size and colour.",
+      "type": "external",
+      "url": "https://placeholder.com/",
+      "source": "Placeholder.com",
+      "tags": [
+        "placeholder",
+        "images",
+        "design"
+      ]
+    },
+    {
+      "id": "avif-webp-support-matrix",
+      "name": "AVIF / WebP Support Matrix",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Browser support matrix for AVIF and WebP fallbacks.",
+      "type": "external",
+      "url": "https://caniuse.com/avif",
+      "source": "Can I use",
+      "tags": [
+        "avif",
+        "webp",
+        "support"
+      ]
+    },
+    {
+      "id": "lcp-element-detector",
+      "name": "LCP Element Detector",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Find the element that sets Largest Contentful Paint.",
+      "type": "external",
+      "url": "https://pagespeed.web.dev/",
+      "source": "Google web.dev",
+      "tags": [
+        "lcp",
+        "cwv",
+        "performance"
+      ]
+    },
+    {
+      "id": "critical-css-extractor",
+      "name": "Critical CSS Extractor",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Extract above-the-fold CSS for inlining on WordPress templates.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "critical-css",
+        "render-blocking",
+        "cwv"
+      ]
+    },
+    {
+      "id": "base64-encoder",
+      "name": "Base64 Encoder",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Encode or decode Base64 text and files locally.",
+      "type": "external",
+      "url": "https://www.base64encode.org/",
+      "source": "Base64Encode",
+      "tags": [
+        "base64",
+        "data-uri",
+        "encoding"
+      ]
+    },
+    {
+      "id": "image-dimensions-extractor",
+      "name": "Image Dimensions Extractor",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Read width, height, and DPI from dropped image files.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "dimensions",
+        "images",
+        "dpi"
+      ]
+    },
+    {
+      "id": "lqip-generator",
+      "name": "LQIP Generator",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Produce low-quality image placeholders as data URIs for lazy loading.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "lqip",
+        "lazy-load",
+        "placeholders"
+      ]
+    },
+    {
+      "id": "aspect-ratio-calculator",
+      "name": "Aspect-Ratio Calculator",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Convert pixel dimensions to ratios and clamp to common crop boxes.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "aspect-ratio",
+        "crops",
+        "images"
+      ]
+    },
+    {
+      "id": "cls-estimator",
+      "name": "CLS Estimator",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Estimate layout shift from missing image and font dimensions.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "cls",
+        "cwv",
+        "layout-shift"
+      ]
+    },
+    {
+      "id": "image-format-recommender",
+      "name": "Image Format Recommender",
+      "category": "Image, WebP & Core Web Vitals",
+      "desc": "Decide between JPEG, PNG, WebP, and AVIF from the image's job.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "formats",
+        "webp",
+        "avif"
+      ]
+    },
+    {
+      "id": "json-formatter-diff",
+      "name": "JSON Formatter & Diff",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Format, validate, and diff JSON payloads.",
+      "type": "external",
+      "url": "https://jsonformatter.org/",
+      "source": "JSONFormatter.org",
+      "tags": [
+        "json",
+        "format",
+        "diff"
+      ]
+    },
+    {
+      "id": "jwt-decoder",
+      "name": "JWT Decoder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Decode JWT header, payload, and signature claims in the browser.",
+      "type": "external",
+      "url": "https://jwt.io/",
+      "source": "jwt.io",
+      "tags": [
+        "jwt",
+        "auth",
+        "tokens"
+      ]
+    },
+    {
+      "id": "regex-tester",
+      "name": "Regex Tester",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Test patterns against strings with live match highlighting and explanations.",
+      "type": "external",
+      "url": "https://regex101.com/",
+      "source": "regex101",
+      "tags": [
+        "regex",
+        "testing",
+        "patterns"
+      ]
+    },
+    {
+      "id": "cron-expression-builder",
+      "name": "Cron Expression Builder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Build and decode cron expressions with plain-English explanations.",
+      "type": "external",
+      "url": "https://crontab.guru/",
+      "source": "crontab.guru",
+      "tags": [
+        "cron",
+        "schedule",
+        "ops"
+      ]
+    },
+    {
+      "id": "webhook-payload-inspector",
+      "name": "Webhook Payload Inspector",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Capture a throwaway URL and inspect delivered webhook payloads.",
+      "type": "external",
+      "url": "https://webhook.site/",
+      "source": "webhook.site",
+      "tags": [
+        "webhook",
+        "debugging",
+        "payloads"
+      ]
+    },
+    {
+      "id": "sql-formatter",
+      "name": "SQL Formatter",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Format and indent SQL queries across dialects.",
+      "type": "external",
+      "url": "https://sqlformat.org/",
+      "source": "SQLFormat.org",
+      "tags": [
+        "sql",
+        "format",
+        "database"
+      ]
+    },
+    {
+      "id": "curl-to-fetch-converter",
+      "name": "curl-to-fetch Converter",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Convert curl commands into fetch, Python requests, or Node HTTP calls.",
+      "type": "external",
+      "url": "https://curlconverter.com/",
+      "source": "curlconverter",
+      "tags": [
+        "curl",
+        "fetch",
+        "convert"
+      ]
+    },
+    {
+      "id": "uuid-generator",
+      "name": "UUID Generator",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Generate v4 UUIDs in bulk, uppercase or lowercase.",
+      "type": "external",
+      "url": "https://www.uuidgenerator.net/",
+      "source": "UUID Generator",
+      "tags": [
+        "uuid",
+        "guid",
+        "random"
+      ]
+    },
+    {
+      "id": "timestamp-converter",
+      "name": "Timestamp Converter",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Convert Unix epochs to dates and back, with timezone shift.",
+      "type": "external",
+      "url": "https://www.epochconverter.com/",
+      "source": "Epoch Converter",
+      "tags": [
+        "timestamp",
+        "epoch",
+        "dates"
+      ]
+    },
+    {
+      "id": "url-encoder-decoder",
+      "name": "URL Encoder/Decoder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Percent-encode or decode URLs and query components.",
+      "type": "external",
+      "url": "https://www.urlencoder.org/",
+      "source": "URLEncoder",
+      "tags": [
+        "url",
+        "encoding",
+        "query"
+      ]
+    },
+    {
+      "id": "html-entity-encoder",
+      "name": "HTML Entity Encoder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Convert special characters to named or numeric HTML entities.",
+      "type": "external",
+      "url": "https://www.freeformatter.com/html-entities.html",
+      "source": "FreeFormatter",
+      "tags": [
+        "html",
+        "entities",
+        "encoding"
+      ]
+    },
+    {
+      "id": "base64-image-encoder",
+      "name": "Base64 Image Encoder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Encode images and files to Base64 data URIs.",
+      "type": "external",
+      "url": "https://base64.guru/",
+      "source": "Base64 Guru",
+      "tags": [
+        "base64",
+        "data-uri",
+        "images"
+      ]
+    },
+    {
+      "id": "css-color-converter",
+      "name": "CSS Color Converter",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Convert between hex, rgb(), hsl(), and named colours.",
+      "type": "external",
+      "url": "https://www.cssportal.com/css-color-converter/",
+      "source": "CSS Portal",
+      "tags": [
+        "css",
+        "colour",
+        "convert"
+      ]
+    },
+    {
+      "id": "git-command-builder",
+      "name": "Git Command Builder",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Assemble git commands for branch, rebase, and reflog recovery.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "git",
+        "commands",
+        "recovery"
+      ]
+    },
+    {
+      "id": "http-status-reference",
+      "name": "HTTP Status Reference",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Every HTTP status code with specification links.",
+      "type": "external",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+      "source": "MDN",
+      "tags": [
+        "http",
+        "status",
+        "reference"
+      ]
+    },
+    {
+      "id": "mime-type-lookup",
+      "name": "MIME Type Lookup",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Look up MIME types by extension or by type name.",
+      "type": "external",
+      "url": "https://mimetype.io/",
+      "source": "Mimetype.io",
+      "tags": [
+        "mime",
+        "content-type",
+        "lookup"
+      ]
+    },
+    {
+      "id": "query-string-parser",
+      "name": "Query String Parser",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Split a URL into its parameters and decode each value.",
+      "type": "external",
+      "url": "https://www.freeformatter.com/url-parser.html",
+      "source": "FreeFormatter",
+      "tags": [
+        "query",
+        "url",
+        "parse"
+      ]
+    },
+    {
+      "id": "slug-generator",
+      "name": "Slug Generator",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Slugify a title with transliteration and duplicate suffixes.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "slug",
+        "permalink",
+        "text"
+      ]
+    },
+    {
+      "id": "character-counter",
+      "name": "Character Counter",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Count characters, words, and bytes for titles, tweets, and meta tags.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "count",
+        "length",
+        "text"
+      ]
+    },
+    {
+      "id": "diff-checker",
+      "name": "Diff Checker",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Compare two texts or files and highlight changed lines.",
+      "type": "external",
+      "url": "https://www.diffchecker.com/",
+      "source": "Diffchecker",
+      "tags": [
+        "diff",
+        "compare",
+        "text"
+      ]
+    },
+    {
+      "id": "unix-permissions-calculator",
+      "name": "Unix Permissions Calculator",
+      "category": "Developer & JSON/Regex/API",
+      "desc": "Convert between chmod numeric and symbolic modes.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "chmod",
+        "permissions",
+        "files"
+      ]
+    },
+    {
+      "id": "spf-dkim-dmarc-builder",
+      "name": "SPF/DKIM/DMARC Record Builder",
+      "category": "Security & DNS Audit",
+      "desc": "Build email authentication DNS records for your domain with lookup-limit warnings.",
+      "type": "flagship",
+      "url": "index.html#tool-email-records",
+      "source": "The People Meet",
+      "tags": [
+        "spf",
+        "dkim",
+        "dmarc",
+        "dns"
+      ]
+    },
+    {
+      "id": "ssl-tls-header-checker",
+      "name": "SSL/TLS Header Checker",
+      "category": "Security & DNS Audit",
+      "desc": "Grade any host's certificate chain, protocol support, and cipher strength.",
+      "type": "external",
+      "url": "https://www.ssllabs.com/ssltest/",
+      "source": "SSL Labs",
+      "tags": [
+        "ssl",
+        "tls",
+        "certificate"
+      ]
+    },
+    {
+      "id": "security-headers-grader",
+      "name": "Security Headers Grader",
+      "category": "Security & DNS Audit",
+      "desc": "Score HSTS, CSP, X-Frame-Options, and related headers on a live site.",
+      "type": "external",
+      "url": "https://securityheaders.com/",
+      "source": "securityheaders.com",
+      "tags": [
+        "headers",
+        "hsts",
+        "csp"
+      ]
+    },
+    {
+      "id": "hsts-preload-validator",
+      "name": "HSTS Preload Validator",
+      "category": "Security & DNS Audit",
+      "desc": "Check a domain's eligibility for the browser HSTS preload list.",
+      "type": "external",
+      "url": "https://hstspreload.org/",
+      "source": "hstspreload.org",
+      "tags": [
+        "hsts",
+        "preload",
+        "dns"
+      ]
+    },
+    {
+      "id": "cors-checker",
+      "name": "CORS Checker",
+      "category": "Security & DNS Audit",
+      "desc": "Send a cross-origin request and read back the CORS headers.",
+      "type": "external",
+      "url": "https://www.test-cors.org/",
+      "source": "test-cors.org",
+      "tags": [
+        "cors",
+        "headers",
+        "api"
+      ]
+    },
+    {
+      "id": "password-breach-check",
+      "name": "Password Breach Check",
+      "category": "Security & DNS Audit",
+      "desc": "Check a password against known breaches with k-anonymity, locally.",
+      "type": "external",
+      "url": "https://haveibeenpwned.com/Passwords",
+      "source": "Have I Been Pwned",
+      "tags": [
+        "passwords",
+        "breach",
+        "privacy"
+      ]
+    },
+    {
+      "id": "hash-generator-sha256",
+      "name": "Hash Generator (SHA-256)",
+      "category": "Security & DNS Audit",
+      "desc": "SHA-256, SHA-512, and other digests computed in the browser.",
+      "type": "external",
+      "url": "https://emn178.github.io/online-tools/sha256.html",
+      "source": "emn178 online-tools",
+      "tags": [
+        "sha256",
+        "hash",
+        "digest"
+      ]
+    },
+    {
+      "id": "bcrypt-hash-generator",
+      "name": "Bcrypt Hash Generator",
+      "category": "Security & DNS Audit",
+      "desc": "Hash and verify passwords with bcrypt and a configurable cost factor.",
+      "type": "external",
+      "url": "https://bcrypt-generator.com/",
+      "source": "bcrypt-generator.com",
+      "tags": [
+        "bcrypt",
+        "hash",
+        "passwords"
+      ]
+    },
+    {
+      "id": "csp-generator",
+      "name": "CSP Generator",
+      "category": "Security & DNS Audit",
+      "desc": "Build a Content-Security-Policy header with nonce and hash modes.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "csp",
+        "headers",
+        "policy"
+      ]
+    },
+    {
+      "id": "password-entropy-analyzer",
+      "name": "Password Entropy Analyzer",
+      "category": "Security & DNS Audit",
+      "desc": "Estimate entropy and crack time for a candidate password, locally.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "entropy",
+        "passwords",
+        "audit"
+      ]
+    },
+    {
+      "id": "mixed-content-detector",
+      "name": "Mixed Content Detector",
+      "category": "Security & DNS Audit",
+      "desc": "Scan a page for HTTP assets served on an HTTPS origin.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "mixed-content",
+        "https",
+        "scan"
+      ]
+    },
+    {
+      "id": "cookie-attribute-inspector",
+      "name": "Cookie Attribute Inspector",
+      "category": "Security & DNS Audit",
+      "desc": "Review Secure, HttpOnly, and SameSite flags on a cookie string.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "cookies",
+        "samesite",
+        "httponly"
+      ]
+    },
+    {
+      "id": "utm-campaign-url-builder",
+      "name": "Google Ads UTM Campaign URL Builder",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Build tagged campaign URLs with a naming standard enforced on every parameter.",
+      "type": "flagship",
+      "url": "index.html#tool-utm",
+      "source": "The People Meet",
+      "tags": [
+        "utm",
+        "campaign",
+        "ga4"
+      ]
+    },
+    {
+      "id": "opengraph-twitter-previewer",
+      "name": "OpenGraph & Twitter Card Previewer",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Preview how a URL renders as a link on social platforms.",
+      "type": "external",
+      "url": "https://www.opengraph.xyz/",
+      "source": "OpenGraph.xyz",
+      "tags": [
+        "opengraph",
+        "twitter",
+        "preview"
+      ]
+    },
+    {
+      "id": "rsa-headline-character-counter",
+      "name": "RSA Headline Character Counter",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Count RSA headlines and descriptions against 30, 90, and 90 character limits.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "rsa",
+        "google-ads",
+        "headlines"
+      ]
+    },
+    {
+      "id": "roi-roas-calculator",
+      "name": "ROI/ROAS Calculator",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Work out ROI, ROAS, and break-even CPA from spend and revenue.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "roi",
+        "roas",
+        "budget"
+      ]
+    },
+    {
+      "id": "ad-copy-ab-generator",
+      "name": "Ad Copy A/B Generator",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Draft paired ad variants for a structured A/B split.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "ad-copy",
+        "ab-testing",
+        "copywriting"
+      ]
+    },
+    {
+      "id": "customer-lifetime-value-calculator",
+      "name": "Customer Lifetime Value Calculator",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Model CLV from AOV, frequency, and margin.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "clv",
+        "aov",
+        "retention"
+      ]
+    },
+    {
+      "id": "email-subject-line-tester",
+      "name": "Email Subject Line Tester",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Score subject lines for length, spam words, and open-rate signals.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "subject-line",
+        "email",
+        "open-rate"
+      ]
+    },
+    {
+      "id": "landing-page-checklist",
+      "name": "Landing Page Checklist",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Run the pre-launch checklist: message match, speed, forms, trust, tracking.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "landing-page",
+        "cro",
+        "checklist"
+      ]
+    },
+    {
+      "id": "conversion-rate-calculator",
+      "name": "Conversion Rate Calculator",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Convert visitors and orders into CVR, AOV, and lift against baseline.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "conversion",
+        "cvr",
+        "cro"
+      ]
+    },
+    {
+      "id": "bid-strategy-advisor",
+      "name": "Bid Strategy Advisor",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Compare manual, target CPA, and ROAS bidding against budget and margin.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "bidding",
+        "target-cpa",
+        "ads"
+      ]
+    },
+    {
+      "id": "utm-naming-convention-helper",
+      "name": "UTM Naming Convention Helper",
+      "category": "Marketing, UTM & Ad Copy",
+      "desc": "Enforce a lowercase, hyphenated UTM naming standard across a team.",
+      "type": "stub",
+      "url": null,
+      "source": "The People Meet",
+      "tags": [
+        "utm",
+        "naming",
+        "governance"
+      ]
+    }
+  ]
+}
