@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Your Support Ticket — RelyStack</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Inter','system-ui','-apple-system','sans-serif'] },
+      colors: { brand: { forest:'#0F5132', forestDark:'#0A3622', teal:'#0D9488', tealDark:'#0B7A70', slate:'#0F172A', mist:'#F8FAFC' } }
+    } } };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .fade-in { animation: fadeIn .25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-brand-mist text-brand-slate font-sans antialiased min-h-screen flex flex-col">
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RelyStack">
+          <rect x="4" y="5" width="20" height="6" rx="2" fill="#0D9488"/>
+          <rect x="8" y="15" width="24" height="6" rx="2" fill="#0F5132"/>
+          <rect x="4" y="25" width="20" height="6" rx="2" fill="#0F172A"/>
+        </svg>
+        <span class="font-extrabold text-lg tracking-tight">Rely<span class="text-brand-forest">Stack</span></span>
+      </a>
+      <span class="text-xs font-semibold text-slate-500">Ticket tracker</span>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <h1 class="text-2xl font-extrabold tracking-tight">Track your request</h1>
+    <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+      Enter the ticket ID and the email you used. You see only your own request — no other client's data is ever shown. No password needed.
+    </p>
+
+    <form id="track-form" class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return lookup(event)">
+      <div>
+        <label for="t-id" class="block text-xs font-semibold text-slate-700 mb-1">Ticket ID</label>
+        <input id="t-id" type="text" required placeholder="WPS-20261204-0001" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+      </div>
+      <div>
+        <label for="t-email" class="block text-xs font-semibold text-slate-700 mb-1">Email you used</label>
+        <input id="t-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+      </div>
+      <div class="sm:col-span-2 flex justify-end">
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition">Track ticket</button>
+      </div>
+    </form>
+
+    <div id="lookup-status" class="hidden mt-4 text-xs font-semibold text-slate-500"></div>
+
+    <!-- result -->
+    <section id="result" class="hidden mt-6 space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span id="r-id" class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-800"></span>
+            <h2 id="r-subject" class="text-base font-extrabold mt-1.5"></h2>
+          </div>
+          <span id="r-badge"></span>
+        </div>
+        <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Created</dt><dd id="r-created" class="font-bold mt-0.5"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Priority</dt><dd id="r-priority" class="font-bold mt-0.5"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Attribution</dt><dd id="r-gclid" class="font-mono mt-0.5 text-[11px]"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Payment</dt><dd id="r-pay" class="font-bold mt-0.5 text-brand-forest">Verified at capture</dd></div>
+        </dl>
+        <div class="mt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Description</h3>
+          <p id="r-desc" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
+        </div>
+      </div>
+
+      <!-- status timeline -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Progress</h3>
+        <ol id="r-steps" class="space-y-3"></ol>
+      </div>
+
+      <!-- secure message box -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Share staging or WP credentials securely</h3>
+        <p class="text-xs text-slate-500 mb-3">Stored on our ticket server and visible only to the assigned engineer. Never send passwords by email or Teams.</p>
+        <form onsubmit="return sendNote(event)" class="flex gap-2">
+          <input id="note-input" type="text" required placeholder="Staging URL + user, or the error text you just saw…" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">Send securely</button>
+        </form>
+        <p class="text-[11px] text-slate-400 mt-2">Delivery is recorded against this ticket in the ops console.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-5">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+      <span>© 2026 RelyStack. Self-hosted WordPress, IT services & agentic AI.</span>
+      <span class="flex gap-4"><a href="privacy-policy.html" class="hover:text-brand-forest">Privacy Policy</a><a href="terms.html" class="hover:text-brand-forest">Terms</a></span>
+    </div>
+  </footer>
+
+  <script src="js/track-ticket.js?v=20261204a" defer></script>
+</body>
+</html>
