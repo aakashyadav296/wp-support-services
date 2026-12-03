@@ -13,8 +13,8 @@
     if (!_s) { var _all = document.getElementsByTagName('script');
       for (var _i = _all.length - 1; _i >= 0; _i--) { if (/tech3d\.js/.test(_all[_i].src)) { _s = _all[_i]; break; } } }
     var _b = _s ? _s.src.replace(/\/js\/tech3d\.js.*$/, '') : '';
-    var LIGHT = _b + '/img/logo/relystack-logo-light.png';
-    var DARK = _b + '/img/logo/relystack-logo.png';
+    var LIGHT = _b + '/img/logo/relystack-logo-light.png?v=20261203n';
+    var DARK = _b + '/img/logo/relystack-logo.png?v=20261203n';
     function logoFor(a) {
       /* light wordmark on dark backgrounds, dark wordmark on light ones */
       try {
@@ -27,8 +27,8 @@
     document.querySelectorAll('.nav-logo, .brand, .footer-brand').forEach(function (a) {
       if (a.dataset.tpmBrand) return;
       a.dataset.tpmBrand = '1';
-      /* nav.js already installed the logo — keep it, do not wipe */
-      if (a.querySelector('img.tpm-brand-logo')) return;
+      /* a logo is already installed (nav.js, or a footer written with the real logo) — keep it */
+      if (a.querySelector('img.tpm-brand-logo, img.footer-brand-logo, img[src*="relystack-logo"]')) return;
       a.classList.add('tpm-brand');
       a.textContent = '';
       /* real RelyStack logo: mark + wordmark image, text fallback for a11y */
