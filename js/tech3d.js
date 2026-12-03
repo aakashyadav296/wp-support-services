@@ -9,7 +9,10 @@
   var started = false;
 
   function initBrand() {
-    var _b = (document.currentScript || {}).src ? document.currentScript.src.replace(/\/js\/tech3d\.js.*$/, '') : '';
+    var _s = document.currentScript;
+    if (!_s) { var _all = document.getElementsByTagName('script');
+      for (var _i = _all.length - 1; _i >= 0; _i--) { if (/tech3d\.js/.test(_all[_i].src)) { _s = _all[_i]; break; } } }
+    var _b = _s ? _s.src.replace(/\/js\/tech3d\.js.*$/, '') : '';
     var LIGHT = _b + '/img/logo/relystack-logo-light.png';
     var DARK = _b + '/img/logo/relystack-logo.png';
     function logoFor(a) {
@@ -17,13 +20,15 @@
       try {
         var cs = getComputedStyle(a);
         var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(cs.color);
-        if (m) { var lum = (+m[1] * 299 + +m[2] * 587 + +m[3] * 114) / 1000; if (lum > 140) return DARK; }
+        if (m) { var lum = (+m[1] * 299 + +m[2] * 587 + +m[3] * 114) / 1000; if (lum > 140) return LIGHT; }
       } catch (e) {}
       return LIGHT;
     }
     document.querySelectorAll('.nav-logo, .brand, .footer-brand').forEach(function (a) {
       if (a.dataset.tpmBrand) return;
       a.dataset.tpmBrand = '1';
+      /* nav.js already installed the logo — keep it, do not wipe */
+      if (a.querySelector('img.tpm-brand-logo')) return;
       a.classList.add('tpm-brand');
       a.textContent = '';
       /* real RelyStack logo: mark + wordmark image, text fallback for a11y */
