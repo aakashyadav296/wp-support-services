@@ -135,7 +135,7 @@
           <tbody id="adm-tickets"><tr><td colspan="5" class="adm-empty">Loading…</td></tr></tbody>
         </table>
       </div>
-    </section>
+    
   </div>
 
   </main>
@@ -145,7 +145,7 @@
 var ADMIN_KEY = 'tpm-admin';          // change this; courtesy gate only (API is local-bound)
 var API = (function () {
   var m = location.pathname.replace(/(index\.html)?$/, '');
-  return (m.replace(/[^/]*$/, '') + 'api/').replace(/\/wp-support\/+$/, '/wp-support/');
+  return (m.replace(/[^/]*$/, '') + 'api/').replace(/\/wp-support\/+$/, './');
 })();
 
 /* ── elements ─────────────────────────────────────────────── */

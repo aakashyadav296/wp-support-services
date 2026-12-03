@@ -200,7 +200,7 @@
     status.textContent = 'Checking ' + url + ' …';
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 25000);
-    fetch('/wp-support/api/sitecheck', {
+    fetch('../api/sitecheck', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ url: url }),

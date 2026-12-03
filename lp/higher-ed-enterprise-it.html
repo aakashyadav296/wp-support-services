@@ -539,25 +539,13 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 <script>
 (function(){
 'use strict';
-function lpPush(ev,extra){
-  if(typeof dataLayer!=='undefined'){
-    var d={'event':ev};
-    if(extra){for(var k in extra){d[k]=extra[k];}}
-    dataLayer.push(d);
-  }
-}
 function lpPage(){return (location.pathname.split('/').pop()||'');}
-document.addEventListener('click',function(e){
-  var t=(e.target&&e.target.closest)?e.target.closest('[data-lp-event]'):null;
-  if(!t){return;}
-  lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
-});
 var f=document.getElementById('lp-form');
 if(f){
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var ticket=lpTicket();
-    lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
+    window.lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
     var tk=document.getElementById('lp-ticket-id');
     if(tk){tk.textContent=ticket;}
     var ref=document.getElementById('lp-ref-id');
@@ -615,6 +603,7 @@ document.addEventListener('DOMContentLoaded',function(){
  </div>
 </footer>
 
+<script src="../js/lp-events.js?v=20261204c" defer></script>
 <script src="../js/lp-attribution.js?v=20261204a" defer></script>
 <script src="../js/logo-3d.js?v=20261204b" defer></script>
 </body>

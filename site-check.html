@@ -282,7 +282,7 @@
         status.textContent = 'Checking ' + url + ' …';
         /* Live check via the API: same-origin on the Docker desk, else the public
            tunnel from api-base.json. If neither answers, fall back to copy-prompt mode. */
-        var apiUrl = '/wp-support/api/sitecheck';
+        var apiUrl = './api/sitecheck';
         var isStaticOrigin = location.hostname && location.hostname.indexOf('aakashyadav296.github.io') !== -1;
         if (isStaticOrigin) {
           var seg = location.pathname.match(/^\/[^/]+\//);

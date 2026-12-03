@@ -61,7 +61,7 @@
       <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
       <div class="field"><label for="contact-email">Email address *</label><input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
       <div class="field full"><label for="contact-subject">What do you need help with? *</label><input id="contact-subject" name="subject" type="text" required placeholder="e.g. Lead capture workflow n8n"></div>
-      <button type="submit" class="cta">Send my request</button>
+      <button type="submit" class="cta" data-lp-event="gtm-free-diagnosis">Send my request</button>
       <div class="fallback-links">
         <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com">Chat on Teams instead</a>
         <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com">Call us on Teams</a>
@@ -93,6 +93,8 @@
 
   <!-- ads.js: gclid/UTM capture + sessionStorage + sticky mobile CTA -->
   <script src="../js/ads.js?v=20261201f"></script>
+<script src="../js/lp-events.js?v=20261204c" defer></script>
+
 
   <!-- Hidden gclid/UTM inputs (captured by ads.js) -->
 <input type="hidden" id="ads-gclid" name="gclid">
