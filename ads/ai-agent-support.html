@@ -4,7 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RelyStack — AI Agent Support</title>
-  <link rel="stylesheet" href="../css/style.css?v=20261203u">
+  <!-- Google Ads conversion wiring. Paste the strings from Goals > Conversions >
+     Tag setup > "Install the tag yourself". AW_ID is the AW-XXXXXXXXXX from the
+     global snippet; each conversion_labels value is the AW-XXXXXXXXXX/YYYYYYYY
+     shown for that conversion action. Until AW_ID is set the bus queues events
+     to localStorage only and no gtag() call is made. -->
+<script>
+  window.WPS_ADS_CONFIG = {
+    AW_ID: 'AW-XXXXXXXXXX',
+    conversion_labels: {
+      'Paid_Order_Capture':        'AW-XXXXXXXXXX/AAAAAAAA',
+      'Qualified_Diagnosis_Submit':'AW-XXXXXXXXXX/BBBBBBBB',
+      'Booked_Discovery_Call':     'AW-XXXXXXXXXX/CCCCCCCC'
+    }
+  };
+</script>
+<link rel="stylesheet" href="../css/style.css?v=20261203u">
   <link rel="stylesheet" href="../css/nav.css?v=20261203n">
   <link rel="stylesheet" href="../css/ads.css?v=20261201f">
   <link rel="stylesheet" href="../css/support.css?v=20261203v">
