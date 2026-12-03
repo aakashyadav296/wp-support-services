@@ -6,32 +6,15 @@ var ov=null, search=null, cats=null, countEl=null, items=[], tabs=null, collapse
 var state={tab:'all', q:'', collapsed:false};
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
 
-/* Tab labels — short names for the tab bar */
-var TAB_MAP=[
-  ['Featured','Featured'],
-  ['WordPress & CMS','WordPress & CMS'],
-  ['AI Agents & MCP','AI Agents & MCP'],
-  ['Coding & DevTools','Coding & DevTools'],
-  ['Local LLMs','Local LLMs'],
-  ['Developer & JSON/Regex/API','Developer & API'],
-  ['Security & DNS Audit','Security & DNS'],
-  ['Marketing, UTM & Ad Copy','Marketing & Ads'],
-  ['Chrome Built-in AI & SEO','Chrome AI & SEO'],
-  ['CRM & Automation','CRM & Automation'],
-  ['SEO & Marketing','SEO & Marketing'],
-  ['Image, WebP & Core Web Vitals','Images & CWV'],
-  ['MCP Servers','MCP Servers'],
-  ['WordPress Engineering','WP Engineering'],
-  ['Security & Maintenance','Security & Maintenance'],
-  ['Performance & Migration','Performance & Migration'],
-  ['Troubleshooting & WooCommerce','Troubleshooting & Woo'],
-  ['CRM & CMS Sync','CRM & CMS Sync'],
-  ['AI & Automation Ops','AI & Automation'],
-  ['Enterprise & Higher-Ed','Enterprise']
-];
+/* Short tab labels — derived dynamically so new categories work without code edits */
 function tabLabel(cat){
-  for(var i=0;i<TAB_MAP.length;i++){ if(TAB_MAP[i][0]===cat) return TAB_MAP[i][1]; }
-  return cat;
+  var s = String(cat || '');
+  /* take the part before the first separator, drop filler words */
+  s = s.split('&')[0].split(',')[0].split(' and ')[0].trim();
+  s = s.replace(/\b(Digital|Enterprise|Modernization|Campaigns)\b/g, '').replace(/\s{2,}/g, ' ').trim();
+  if (!s) { s = String(cat); }
+  if (s.length > 16) { s = s.slice(0, 15).replace(/\s+\S*$/, '') || s.slice(0, 15); }
+  return s || String(cat);
 }
 
 function matches(x,q){
