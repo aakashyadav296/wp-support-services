@@ -254,3 +254,8 @@ img { max-width: 100%; height: auto; }
   .form-row { grid-template-columns: 1fr; }
   .pricing-grid .col-span-2 { grid-column: span 1; }
 }
+
+/* footer brand: real logo image, no duplicated wordmark */
+.footer-brand-block .footer-brand{display:inline-block}
+.footer-brand-block .footer-brand-logo{height:34px;width:auto;display:block}
+@media(max-width:520px){.footer-brand-block .footer-brand-logo{height:28px}}
