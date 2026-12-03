@@ -41,7 +41,7 @@ function build(data){
   ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','All services');
   ov.innerHTML='<div class="mega-inner"><div class="mega-top"><h2>All services</h2>'+
     '<span class="mega-count" id="mega-count"></span><span class="mega-sp"></span>'+
-    '<input class="mega-search" id="mega-search" type="search" placeholder="Search 105 services..." aria-label="Search services">'+
+    '<input class="mega-search" id="mega-search" type="search" placeholder="Search 136 services..." aria-label="Search services">'+
     '<button class="mega-close" id="mega-close" type="button">Close</button></div>'+
     '<div class="mega-actions"><a href="services.html">Full catalog</a><a href="'+BASE+'/blog/">Blog</a>'+
     '<a href="'+BASE+'/site-check.html">Free site check</a><a href="'+BASE+'/author.html">About</a>'+
