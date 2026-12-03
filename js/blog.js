@@ -13,7 +13,7 @@
   var prev = document.getElementById('bpage-prev');
   var next = document.getElementById('bpage-next');
   var empty = document.getElementById('blog-empty');
-  var PER_PAGE = 6;
+  var PER_PAGE = 9;
 
   var state = { filter: 'all', q: '', page: 1 };
 
