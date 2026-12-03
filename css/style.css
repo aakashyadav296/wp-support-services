@@ -256,6 +256,6 @@ img { max-width: 100%; height: auto; }
 }
 
 /* footer brand: real logo image, no duplicated wordmark */
-.footer-brand-block .footer-brand{display:inline-block}
+.footer-brand-block .footer-brand,.footer-brand-link{display:inline-block}
 .footer-brand-block .footer-brand-logo{height:34px;width:auto;display:block}
 @media(max-width:520px){.footer-brand-block .footer-brand-logo{height:28px}}
