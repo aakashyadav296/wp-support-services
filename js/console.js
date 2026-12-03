@@ -48,7 +48,7 @@
   var STATIC = /github\.io$/.test(location.hostname) || location.protocol === 'file:' ||
                (location.port && location.port !== '8088');
 
-  var state = { tickets: [], sessions: [], stats: null, cfg: null, filter: 'all', query: '', claimEmail: '', claimed: false,
+  var state = { tickets: [], sessions: [], stats: null, cfg: null, filter: 'all', query: '', claimEmail: '', claimed: false, claimAttempted: false,
                 drafts: {}, live: false, busy: false };
   var STATUS_LABEL = { open: 'New', in_progress: 'Working on it', resolved: 'Fixed', closed: 'Closed' };
   var PRIORITY_LABEL = { low: 'Low', normal: 'Normal', high: 'High', urgent: 'Urgent' };
@@ -128,7 +128,16 @@
     var box = $('console-tickets'); if (!box) return;
     var q = state.query.trim().toLowerCase();
     var claim = state.claimEmail.trim().toLowerCase();
-    if (!claim) { box.innerHTML = ''; var g = el('div', 'empty'); g.appendChild(el('strong', '', 'Enter your email above')); g.appendChild(document.createTextNode('Your requests appear here once we match the address you used.')); box.appendChild(g); return; }
+    if (!claim) {
+      box.innerHTML = '';
+      if (state.claimAttempted) {
+        var g = el('div', 'empty empty--compact');
+        g.appendChild(el('strong', '', 'Enter your email above'));
+        g.appendChild(document.createTextNode('Your requests appear here once we match the address you used.'));
+        box.appendChild(g);
+      }
+      return;
+    }
     var list = state.tickets.filter(function (t) {
       if ((t.email || '').trim().toLowerCase() !== claim) return false;
       if (state.filter !== 'all' && t.status !== state.filter) return false;
@@ -138,7 +147,7 @@
     });
     box.innerHTML = '';
     if (!list.length) {
-      var e = el('div', 'empty');
+      var e = el('div', 'empty empty--compact');
       e.appendChild(el('strong', '', state.tickets.length ? 'No requests match.' : 'No requests here yet.'));
       e.appendChild(document.createTextNode(state.tickets.length
         ? ' Try a different word or choose "All" above.'
@@ -309,6 +318,8 @@
       var v = (input.value || '').trim().toLowerCase();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
         var err = form.querySelector('.err'); if (err) err.classList.add('show');
+        state.claimAttempted = true;
+        var b = $('console-tickets'); if (b) { b.innerHTML = ''; renderTickets(); }
         return;
       }
       state.claimEmail = v; state.claimed = true;
