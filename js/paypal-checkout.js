@@ -1,4 +1,4 @@
-/* PayPal checkout — JS SDK v6 integration for The People Meet.
+/* PayPal checkout — JS SDK v6 integration for RelyStack.
    Tiers: $49 Emergency (one-time), $99/yr Care (subscription), Custom MCP (quote-first).
    Pre-payment intake metadata (client_email, wp_site_url, service_tier, issue_summary)
    travels in the PayPal order's custom_id / purchase_units and is the key the webhook
@@ -323,7 +323,7 @@
     sub.textContent = 'No dead ends — email the same details and we open the ticket manually:';
     f.appendChild(sub);
     var mail = el('a', 'tpm-pp-btn', 'Email checkout request');
-    mail.href = 'mailto:aakashyadav2963@gmail.com?subject=' + encodeURIComponent('Checkout request — The People Meet') +
+    mail.href = 'mailto:aakashyadav2963@gmail.com?subject=' + encodeURIComponent('Checkout request — RelyStack') +
                 '&body=' + encodeURIComponent('Tier: ' + (mount.dataset.tier || '') + '\nSite:\nIssue:');
     f.appendChild(mail);
     var teams = el('a', 'tpm-pp-btn ghost', 'Chat on Teams instead');

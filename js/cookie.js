@@ -1,4 +1,4 @@
-/* The People Meet cookie consent – GDPR friendly, no external calls before consent */
+/* RelyStack cookie consent – GDPR friendly, no external calls before consent */
 (function(){
   var KEY='tpm_cookie_consent';
   function get(){try{return localStorage.getItem(KEY);}catch(e){return null;}}

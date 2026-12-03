@@ -1,4 +1,4 @@
-/* The People Meet — 3D emblem (deliverable: js/logo-3d.js)
+/* RelyStack — 3D emblem (deliverable: js/logo-3d.js)
    Three.js (local build, no CDN) + GSAP ScrollTrigger (CDN, graceful fallback
    to a rAF-throttled scroll handler when the CDN is blocked).
 
@@ -58,16 +58,16 @@
   /* ------------------------------------------------------------ svg emblem */
   var FALLBACK_SVG =
     '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">' +
-    '<g class="ring" fill="none" stroke="#38bdf8" stroke-width="1.6" opacity=".9">' +
+    '<g class="ring" fill="none" stroke="#218682" stroke-width="1.6" opacity=".9">' +
     '<ellipse cx="50" cy="50" rx="44" ry="16"/></g>' +
-    '<g class="ring ring2" fill="none" stroke="#818cf8" stroke-width="1.4" opacity=".8">' +
+    '<g class="ring ring2" fill="none" stroke="#195259" stroke-width="1.4" opacity=".8">' +
     '<ellipse cx="50" cy="50" rx="16" ry="44"/></g>' +
     '<g class="core">' +
     '<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="url(#lg)" stroke="#a5b4fc" stroke-width="1"/>' +
     '<text x="50" y="58" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" ' +
-    'font-weight="700" fill="#e0e7ff">W</text></g>' +
+    'font-weight="700" fill="#e0e7ff">R</text></g>' +
     '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#0f172a"/></linearGradient></defs></svg>';
+    '<stop offset="0" stop-color="#218682"/><stop offset="1" stop-color="#195259"/></linearGradient></defs></svg>';
 
   function renderFallback() {
     injectStyle();

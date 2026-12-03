@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Support desk | The People Meet</title>
-<meta name="description" content="Your website requests and live chat messages in one place. Ask for help, see every reply, and mark things fixed.">
+<title>My requests | RelyStack</title>
+<meta name="description" content="Track your support requests: enter your email to see your own tickets, their status, and every reply. RelyStack WordPress and automation support.">
+<meta name="robots" content="noindex,nofollow">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-pulse.jpg">
@@ -14,7 +15,7 @@
 <link rel="stylesheet" href="css/animations.css?v=20261201f">
 <link rel="stylesheet" href="css/apple.css?v=20261201f">
 <link rel="stylesheet" href="css/console.css?v=20261201f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="img/logo/relystack-mark-32.png" type="image/png"><link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png">
 <link rel="stylesheet" href="css/art.css?v=20261201f">
 <link rel="stylesheet" href="css/tech3d.css?v=20261201f">
 <link rel="stylesheet" href="css/cookie.css?v=20261201f">
@@ -23,11 +24,11 @@
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
-<script src="js/nav.js?v=20261203c"></script>
+<script src="js/nav.js?v=20261203i"></script>
 
 <header class="desk-hero"><div class="wrap">
- <h1>Support desk</h1>
- <p class="lead">Every request and every chat message from your website, in one place. If something is broken, tell us below. No training needed.</p>
+ <h1>My requests</h1>
+ <p class="lead">Ask for help, then come back any time to see your own requests, their status, and every reply. Enter the email you used and only your tickets are shown.</p>
  <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
  
 
@@ -35,13 +36,7 @@
 
 <main class="wrap">
  <div id="mode-banner" class="banner hidden"></div>
- <section class="stats" aria-label="At a glance">
-  <div class="stat accent"><div class="n" id="stat-open">0</div><div class="l">New requests</div></div>
-  <div class="stat"><div class="n" id="stat-progress">0</div><div class="l">Being worked on</div></div>
-  <div class="stat"><div class="n" id="stat-resolved">0</div><div class="l">Fixed</div></div>
-  <div class="stat"><div class="n" id="stat-total">0</div><div class="l">All requests</div></div>
- </section>
-
+ 
  <section class="panel" id="new-ticket">
   <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
   <form id="console-ticket-form" novalidate>
@@ -65,28 +60,30 @@
   </form>
  </section>
 
- <section class="panel">
-  <div class="panel-head with-controls">
-   <div><h2>Requests</h2><p id="queue-sub">Loading requests…</p></div>
+ <section class="panel" id="my-requests">
+  <div class="panel-head"><h2>Your requests</h2><p>Enter the email address you used when you asked for help. We show you only the requests filed under that address.</p></div>
+  <form id="claim-form" class="claim-form">
+   <div class="field"><label for="claim-email">Your email address</label><input id="claim-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><div class="err">Please add the email address you used.</div></div>
+   <button type="submit" class="cta blue" id="claim-btn">Show my requests</button>
+  </form>
+  <div class="panel-head with-controls hidden" id="queue-head">
+   <div><p id="queue-sub">Loading…</p></div>
    <div class="controls">
-    <input id="ticket-search" type="search" placeholder="Search requests" aria-label="Search requests">
-    <select id="ticket-filter" aria-label="Filter requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
+    <input id="ticket-search" type="search" placeholder="Search your requests" aria-label="Search your requests">
+    <select id="ticket-filter" aria-label="Filter your requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
     <button type="button" class="icon-btn" id="refresh-btn">Refresh</button>
    </div>
   </div>
-  <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching your requests.</div></div>
+  <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Enter your email above</strong>Your requests appear here once we match the address you used.</div></div>
  </section>
 
- <section class="panel">
-  <div class="panel-head"><h2>Live chat</h2><p>Messages from the blue chat button on the website. Type a reply and press Enter.</p></div>
-  <div id="console-chats" class="chat-grid" aria-live="polite"><div class="empty"><strong>Loading…</strong>Fetching conversations.</div></div>
- </section>
+ 
 
- <p class="footnote">This page is the internal desk. The "Open live chat" button (and the blue circle in the corner on a computer) opens the visitor side, so you can try the whole conversation yourself. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
+ <p class="footnote">This page shows only the requests filed under the email you enter — no one else's. The "Open live chat" button opens the visitor chat. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
 </main>
 
 <footer class="desk"><div class="wrap">
- <strong>The People Meet</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
+ <strong>RelyStack</strong> &nbsp;·&nbsp; 24/7 WordPress support and self-hosted automation. Zero paid APIs.
  &nbsp;·&nbsp; <a href="index.html">Back to the website</a>
 </div></footer>
 <script src="js/support.js?v=20261201f"></script>

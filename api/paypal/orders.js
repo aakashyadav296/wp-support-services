@@ -71,7 +71,7 @@ function createOrdersRouter(opts) {
         amount: amount,
         currency: body.currency || 'USD',
         customId: customId,
-        description: body.description || ('The People Meet — ' + tier),
+        description: body.description || ('RelyStack — ' + tier),
         returnUrl: body.return_url,
         cancelUrl: body.cancel_url
       });

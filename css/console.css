@@ -136,3 +136,10 @@ footer.desk { background:#fff; border-top:1px solid var(--line); padding:30px 0;
 @media (max-width:480px) { .stats{grid-template-columns:1fr 1fr} .desk-hero{padding:38px 0 34px}
   nav.ap .in{gap:12px;padding:0 16px} nav.ap a.hide-sm{display:none} }
 @media (prefers-reduced-motion:reduce) { .ticket-card,.chat-card{animation:none} .toast{transition:none} }
+
+/* client portal: email claim gate */
+.claim-form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:14px 0 4px}
+.claim-form .field{flex:1;min-width:240px}
+.claim-form .cta{flex:none}
+.hidden{display:none!important}
+#queue-head{margin-top:8px;border-top:1px solid var(--border,#e5e7eb);padding-top:14px}

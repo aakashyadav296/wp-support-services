@@ -25,7 +25,7 @@
  "description": "A practitioner pattern catalogue for Salesforce CRM integrations: field ownership, identity, conflict resolution, transport choices and rollback design.",
  "datePublished": "2026-12-03",
  "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
- "publisher": {"@type":"Organization","name":"The People Meet"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
  "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/salesforce-crm-integration-patterns.html"}
 }
 </script>
@@ -55,13 +55,13 @@
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
-<script src="../js/nav.js?v=20261203c"></script>
+<script src="../js/nav.js?v=20261203i"></script>
 <section class="section">
  <div class="container">
   <div class="article">
    <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
    <h1 style="margin-top:12px;">Salesforce CRM Integration Patterns That Do Not Break</h1>
-   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Integration</span></div>
+   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Integration</span></div>
 <p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
 
 <p><strong>A Salesforce integration that survives production is not the one with the most middleware; it is the one where every field has exactly one owner, every record has exactly one identity, and every failure path was designed before the first record moved.</strong> Volume is rarely what breaks CRM integrations — ambiguity is. Two systems both believing they own the status field, an upsert key that is not actually unique, a webhook retry that re-creates a deleted contact: these are the failure modes we get called in to fix. This post is the pattern catalogue we work from on integration engagements, including the bi-directional CRM integrations delivered for OculusIT across 200+ colleges and the admissions pipeline integrations built for Emeritus programmes covering MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge.</p>
@@ -185,7 +185,7 @@ Upsert: POST /services/data/v60.0/sobjects/Contact/External_Id__c/HOBSONS-88121<
    <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
    <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
   </div>
-  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+  <div class="footer-bottom">© 2026 RelyStack. All rights reserved. 30-day money-back guarantee.</div>
  </div>
 </footer>
 <script src="../js/main.js?v=20261201f"></script>

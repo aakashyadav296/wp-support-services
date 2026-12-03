@@ -1,4 +1,4 @@
-/* The People Meet — real WebGL technology scene, local MIT Three.js.
+/* RelyStack — real WebGL technology scene, local MIT Three.js.
    Uses generated image textures on 3D planes, an orbital node network and
    soft blue lighting. Static fallback is the existing generated artwork. */
 (function () {
@@ -20,7 +20,7 @@
       for (var i = 0; i < 6; i++) cube.appendChild(document.createElement('i'));
       mark.appendChild(cube);
       var dot = document.createElement('span'); dot.className = 'tpm-brand-dot'; mark.appendChild(dot);
-      var text = document.createElement('span'); text.className = 'tpm-brand-text'; text.textContent = 'The People Meet';
+      var text = document.createElement('span'); text.className = 'tpm-brand-text'; text.textContent = 'RelyStack';
       a.appendChild(mark); a.appendChild(text);
     });
   }

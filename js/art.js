@@ -1,4 +1,4 @@
-/* WP Support Pro — art engine.
+/* RelyStack — art engine.
    1) Injects an animated aurora scene (SVG) into every page hero.
    2) Adds a themed line-icon badge on service pages.
    3) 3D: pointer-driven perspective tilt on every .art-frame, plus init for

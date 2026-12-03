@@ -1,4 +1,4 @@
-/* WP Support Pro — live chat + ticketing UI.
+/* RelyStack — live chat + ticketing UI.
    Dual-mode: on the Docker origin it talks to wp-support-api; on static
    GitHub Pages (no backend) it degrades to real Microsoft Teams handoff with
    a locally saved transcript. There is NO dead-end error message. */

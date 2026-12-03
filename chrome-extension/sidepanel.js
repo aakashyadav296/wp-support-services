@@ -148,7 +148,7 @@
 
   function createAi(withDownload) {
     var options = {
-      systemPrompt: 'You are the engineering copilot for The People Meet, a WordPress / IT services practice. ' +
+      systemPrompt: 'You are the engineering copilot for RelyStack, a WordPress / IT services practice. ' +
         'You answer in plain English, exact and operational. Given page diagnostics you propose concrete fixes with commands, plugin settings or code when relevant, and you say when a task needs a human engineer (site down, hacked, checkout broken). Never invent features the site does not have.',
       temperature: 0.4,
       topK: 3

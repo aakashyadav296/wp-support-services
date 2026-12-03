@@ -1,4 +1,4 @@
-/* The People Meet — language layer v20261201g
+/* RelyStack — language layer v20261201g
    Official editions (en/hi/es/ar) + Google Translate combiner.
    Runs on the 20 pages that reference it. Never auto-reloads; never hard-redirects. */
 (function(){

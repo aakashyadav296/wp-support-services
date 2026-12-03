@@ -9,7 +9,7 @@
       "desc": "Generate fresh AUTH_KEY and SALTS for wp-config.php - 64-character keys, one click, copy the whole define() block.",
       "type": "flagship",
       "url": "index.html#tool-salts",
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "wp-config",
         "salts",
@@ -23,7 +23,7 @@
       "desc": "Build an .htaccess file with WordPress defaults, HTTPS redirects, security headers, and gzip or brotli compression.",
       "type": "flagship",
       "url": "index.html#tool-htaccess",
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "htaccess",
         "apache",
@@ -79,7 +79,7 @@
       "desc": "Check a plugin slug and readme.txt against WordPress.org rules before you submit.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "plugin",
         "readme",
@@ -93,7 +93,7 @@
       "desc": "Assemble a robots.txt that blocks AI crawlers, admin paths, and search pages.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "robots",
         "crawlers",
@@ -107,7 +107,7 @@
       "desc": "Validate sitemap.xml structure, count URLs, and spot blocked or missing entries.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "sitemap",
         "xml",
@@ -121,7 +121,7 @@
       "desc": "Generate Product, Offer, and AggregateRating JSON-LD for WooCommerce listings.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "woocommerce",
         "schema",
@@ -135,7 +135,7 @@
       "desc": "Paste a functions.php snippet and catch parse errors before it white-screens the site.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "php",
         "functions.php",
@@ -149,7 +149,7 @@
       "desc": "Create wp_nonce fields and verify tokens for custom forms and AJAX handlers.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "nonce",
         "forms",
@@ -163,7 +163,7 @@
       "desc": "Generate a secure custom table prefix plus the SQL rename queries to match.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "database",
         "prefix",
@@ -177,7 +177,7 @@
       "desc": "Test rewrite regexes against sample permalinks before they break live URLs.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "permalinks",
         "rewrite",
@@ -191,7 +191,7 @@
       "desc": "Check subdomain format and wildcard DNS readiness for a WordPress multisite network.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "multisite",
         "subdomain",
@@ -205,7 +205,7 @@
       "desc": "List uploads and plugin paths worth moving off the web root for hardening.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "hardening",
         "paths",
@@ -219,7 +219,7 @@
       "desc": "Log active plugins and identify known conflict pairs before an update.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "plugins",
         "conflicts",
@@ -233,7 +233,7 @@
       "desc": "Validate theme.json against the block-theme schema with clear error lines.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "theme.json",
         "block-theme",
@@ -247,7 +247,7 @@
       "desc": "Generate block.json, edit.js, and save.js scaffolding for a custom block.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "gutenberg",
         "block.json",
@@ -261,7 +261,7 @@
       "desc": "Build register_post_type code with the right labels, supports, and rewrite rules.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "cpt",
         "register_post_type",
@@ -275,7 +275,7 @@
       "desc": "Build register_taxonomy code for hierarchical or flat taxonomies.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "taxonomy",
         "code",
@@ -289,7 +289,7 @@
       "desc": "Fire a GET or POST at a REST route and inspect status, headers, and JSON.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "rest",
         "api",
@@ -303,7 +303,7 @@
       "desc": "One page of cache purge commands for Redis, OPcache, Varnish, WP Rocket, and Cloudflare.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "cache",
         "redis",
@@ -317,7 +317,7 @@
       "desc": "Map capabilities to roles and spot over-privileged accounts.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "roles",
         "capabilities",
@@ -331,7 +331,7 @@
       "desc": "Estimate disk usage from image counts and dimensions before a migration.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "media",
         "disk",
@@ -345,7 +345,7 @@
       "desc": "Flag missing or keyword-stuffed alt attributes across a URL list.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "alt-text",
         "accessibility",
@@ -359,7 +359,7 @@
       "desc": "Check every meta description against the 155-character SERP limit.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "meta",
         "description",
@@ -373,7 +373,7 @@
       "desc": "Generate meta title and description candidates with Chrome's on-device Summarizer, with a heuristic fallback for other browsers.",
       "type": "flagship",
       "url": "index.html#tool-meta",
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "ai",
         "summarizer",
@@ -388,7 +388,7 @@
       "desc": "Expand a keyword into an H2/H3 outline with the local Writer API.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "writer",
         "outline",
@@ -402,7 +402,7 @@
       "desc": "Rewrite a paragraph more formal or more casual with the Rewriter API - on-device, nothing uploaded.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "rewriter",
         "tone",
@@ -416,7 +416,7 @@
       "desc": "Translate page copy with the Translator API across Chrome's supported locales.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "translator",
         "hreflang",
@@ -430,7 +430,7 @@
       "desc": "Classify images and draft alt text with the LanguageModel prompt API.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "language-model",
         "alt-text",
@@ -444,7 +444,7 @@
       "desc": "Turn Q&A pairs into FAQPage JSON-LD ready to paste.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "faq",
         "schema",
@@ -458,7 +458,7 @@
       "desc": "Paste a draft and see term frequency and stuffing risk.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "keywords",
         "density",
@@ -472,7 +472,7 @@
       "desc": "Score a draft with Flesch reading ease and sentence-length warnings.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "readability",
         "flesch",
@@ -486,7 +486,7 @@
       "desc": "Check a headline for power words, length, and emotional balance.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "headline",
         "copywriting",
@@ -500,7 +500,7 @@
       "desc": "Assemble intent, entities, questions, and internal-link targets into one brief.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "brief",
         "content",
@@ -514,7 +514,7 @@
       "desc": "Build Organization, Article, or LocalBusiness JSON-LD from a form.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "schema",
         "json-ld",
@@ -528,7 +528,7 @@
       "desc": "Compare canonical tags, hreflang, and redirect chains for duplicates.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "canonical",
         "duplicates",
@@ -542,7 +542,7 @@
       "desc": "Suggest internal anchors from existing posts for a target URL.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "internal-links",
         "anchors",
@@ -556,7 +556,7 @@
       "desc": "Rename image files to keyword slugs and alt-ready names.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "filenames",
         "images",
@@ -570,7 +570,7 @@
       "desc": "Generate noindex, nofollow, and noai directives for specific pages.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "robots",
         "noindex",
@@ -584,7 +584,7 @@
       "desc": "Build reciprocal hreflang link tags for multi-language pages.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "hreflang",
         "i18n",
@@ -598,7 +598,7 @@
       "desc": "Parse sitemap.xml for well-formedness, lastmod, and orphan counts.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "sitemap",
         "xml",
@@ -626,7 +626,7 @@
       "desc": "Confirm viewport, theme-color, and mobile scaling tags.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "viewport",
         "mobile",
@@ -654,7 +654,7 @@
       "desc": "Try the Translator API in the browser with chunked output and language detection.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "translator",
         "ai",
@@ -794,7 +794,7 @@
       "desc": "Extract above-the-fold CSS for inlining on WordPress templates.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "critical-css",
         "render-blocking",
@@ -822,7 +822,7 @@
       "desc": "Read width, height, and DPI from dropped image files.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "dimensions",
         "images",
@@ -836,7 +836,7 @@
       "desc": "Produce low-quality image placeholders as data URIs for lazy loading.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "lqip",
         "lazy-load",
@@ -850,7 +850,7 @@
       "desc": "Convert pixel dimensions to ratios and clamp to common crop boxes.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "aspect-ratio",
         "crops",
@@ -864,7 +864,7 @@
       "desc": "Estimate layout shift from missing image and font dimensions.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "cls",
         "cwv",
@@ -878,7 +878,7 @@
       "desc": "Decide between JPEG, PNG, WebP, and AVIF from the image's job.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "formats",
         "webp",
@@ -1074,7 +1074,7 @@
       "desc": "Assemble git commands for branch, rebase, and reflog recovery.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "git",
         "commands",
@@ -1130,7 +1130,7 @@
       "desc": "Slugify a title with transliteration and duplicate suffixes.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "slug",
         "permalink",
@@ -1144,7 +1144,7 @@
       "desc": "Count characters, words, and bytes for titles, tweets, and meta tags.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "count",
         "length",
@@ -1172,7 +1172,7 @@
       "desc": "Convert between chmod numeric and symbolic modes.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "chmod",
         "permissions",
@@ -1186,7 +1186,7 @@
       "desc": "Build email authentication DNS records for your domain with lookup-limit warnings.",
       "type": "flagship",
       "url": "index.html#tool-email-records",
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "spf",
         "dkim",
@@ -1299,7 +1299,7 @@
       "desc": "Build a Content-Security-Policy header with nonce and hash modes.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "csp",
         "headers",
@@ -1313,7 +1313,7 @@
       "desc": "Estimate entropy and crack time for a candidate password, locally.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "entropy",
         "passwords",
@@ -1327,7 +1327,7 @@
       "desc": "Scan a page for HTTP assets served on an HTTPS origin.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "mixed-content",
         "https",
@@ -1341,7 +1341,7 @@
       "desc": "Review Secure, HttpOnly, and SameSite flags on a cookie string.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "cookies",
         "samesite",
@@ -1355,7 +1355,7 @@
       "desc": "Build tagged campaign URLs with a naming standard enforced on every parameter.",
       "type": "flagship",
       "url": "index.html#tool-utm",
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "utm",
         "campaign",
@@ -1383,7 +1383,7 @@
       "desc": "Count RSA headlines and descriptions against 30, 90, and 90 character limits.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "rsa",
         "google-ads",
@@ -1397,7 +1397,7 @@
       "desc": "Work out ROI, ROAS, and break-even CPA from spend and revenue.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "roi",
         "roas",
@@ -1411,7 +1411,7 @@
       "desc": "Draft paired ad variants for a structured A/B split.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "ad-copy",
         "ab-testing",
@@ -1425,7 +1425,7 @@
       "desc": "Model CLV from AOV, frequency, and margin.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "clv",
         "aov",
@@ -1439,7 +1439,7 @@
       "desc": "Score subject lines for length, spam words, and open-rate signals.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "subject-line",
         "email",
@@ -1453,7 +1453,7 @@
       "desc": "Run the pre-launch checklist: message match, speed, forms, trust, tracking.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "landing-page",
         "cro",
@@ -1467,7 +1467,7 @@
       "desc": "Convert visitors and orders into CVR, AOV, and lift against baseline.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "conversion",
         "cvr",
@@ -1481,7 +1481,7 @@
       "desc": "Compare manual, target CPA, and ROAS bidding against budget and margin.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "bidding",
         "target-cpa",
@@ -1495,7 +1495,7 @@
       "desc": "Enforce a lowercase, hyphenated UTM naming standard across a team.",
       "type": "stub",
       "url": null,
-      "source": "The People Meet",
+      "source": "RelyStack",
       "tags": [
         "utm",
         "naming",

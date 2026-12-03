@@ -1,4 +1,4 @@
-// WP Support Pro — Main JS
+// RelyStack — Main JS
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile nav toggle
   const burger = document.querySelector('.nav-burger');

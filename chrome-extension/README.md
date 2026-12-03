@@ -1,4 +1,4 @@
-# The People Meet — WP Audit & Engineering Copilot (Chrome extension)
+# RelyStack — WP Audit & Engineering Copilot (Chrome extension)
 
 Manifest V3. Two jobs, both privacy-first:
 

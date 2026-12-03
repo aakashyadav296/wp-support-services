@@ -1,4 +1,4 @@
-/* ── The People Meet — Free Tools Hub ───────────────────────────────
+/* ── RelyStack — Free Tools Hub ───────────────────────────────
    registry render + search/filter + 5 flagship tools + lead capture.
    No dependencies, no external calls except the (optional) WordPress.org
    salt API and the on-device Chrome AI session. */
@@ -119,7 +119,7 @@
       setTimeout(function () { var f = $('tp-lead-email'); if (f) { f.focus(); } }, 80);
     },
     success: function (rec) {
-      var subject = 'Free tool output: ' + (rec.tool || 'The People Meet tools hub');
+      var subject = 'Free tool output: ' + (rec.tool || 'RelyStack tools hub');
       var body = 'Requested by: ' + rec.email + '\nTool: ' + (rec.tool || '') +
         '\nLink: ' + rec.url + '\n\n--- output ---\n\n' + (rec.output || '') +
         '\n\n--- end output ---\n';
@@ -203,7 +203,7 @@
       var timeout = setTimeout(function () { finish(localKeys(), 'Local fallback (offline or blocked request) — keys generated with crypto.getRandomValues in this browser.'); }, 8000);
       function finish(keys, msg) {
         clearTimeout(timeout);
-        var text = "/**\n * WordPress security keys and salts — replace the eight define() lines below in wp-config.php.\n * Generated " + new Date().toISOString().slice(0, 19).replace('T', ' ') + " UTC by The People Meet tools hub.\n * Rotate again after any suspected compromise, and log every user out once.\n */\n\n" + saltsBlock(keys);
+        var text = "/**\n * WordPress security keys and salts — replace the eight define() lines below in wp-config.php.\n * Generated " + new Date().toISOString().slice(0, 19).replace('T', ' ') + " UTC by RelyStack tools hub.\n * Rotate again after any suspected compromise, and log every user out once.\n */\n\n" + saltsBlock(keys);
         box.set(text);
         note.className = 'tp-note info'; note.textContent = msg;
         btn.disabled = false; btn.textContent = 'Regenerate keys';
@@ -319,7 +319,7 @@
     function generate() {
       var topic = $('ai-topic').value.trim();
       var keyword = $('ai-keyword').value.trim();
-      var brand = $('ai-brand').value.trim() || 'The People Meet';
+      var brand = $('ai-brand').value.trim() || 'RelyStack';
       var benefit = $('ai-benefit').value.trim() || 'a practical fix in under 30 minutes';
       if (!topic && !keyword) {
         note.className = 'tp-note'; note.textContent = 'Add a page topic or target keyword first.';
@@ -389,7 +389,7 @@
       var host = ($('ht-host').value || 'example.com').replace(/^https?:\/\//, '').replace(/\/+$/, '');
       var L = [];
       var date = new Date().toISOString().slice(0, 10);
-      L.push('# .htaccess — generated ' + date + ' by The People Meet tools hub');
+      L.push('# .htaccess — generated ' + date + ' by RelyStack tools hub');
       L.push('# Domain: ' + host);
       L.push('');
       if (opt('ht-wp-core')) {

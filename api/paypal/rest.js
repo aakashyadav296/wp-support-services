@@ -69,7 +69,7 @@ function createRest(config) {
     if (!/^\d+(\.\d{1,2})?$/.test(value)) throw new Error('invalid amount: ' + o.amount);
     const unit = {
       amount: { currency_code: o.currency || 'USD', value: value },
-      description: (o.description || 'The People Meet — service').slice(0, 127)
+      description: (o.description || 'RelyStack — service').slice(0, 127)
     };
     if (o.customId) unit.custom_id = String(o.customId).slice(0, 255);
     if (o.referenceId) unit.reference_id = String(o.referenceId).slice(0, 255);
@@ -77,7 +77,7 @@ function createRest(config) {
       intent: 'CAPTURE',
       purchase_units: [unit],
       application_context: {
-        brand_name: 'The People Meet',
+        brand_name: 'RelyStack',
         landing_page: 'LOGIN',
         user_action: 'PAY_NOW',
         shipping_preference: 'NO_SHIPPING'
@@ -133,7 +133,7 @@ function createRest(config) {
     if (!o.planId) throw new Error('planId required (set PAYPAL_PLAN_ID_CARE_99 or pass plan_id)');
     const payload = {
       plan_id: String(o.planId),
-      application_context: { brand_name: 'The People Meet', shipping_preference: 'NO_SHIPPING' }
+      application_context: { brand_name: 'RelyStack', shipping_preference: 'NO_SHIPPING' }
     };
     if (o.customId) payload.custom_id = String(o.customId).slice(0, 255);
     if (o.returnUrl) payload.application_context.return_url = String(o.returnUrl);

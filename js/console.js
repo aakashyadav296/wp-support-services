@@ -48,7 +48,7 @@
   var STATIC = /github\.io$/.test(location.hostname) || location.protocol === 'file:' ||
                (location.port && location.port !== '8088');
 
-  var state = { tickets: [], sessions: [], stats: null, cfg: null, filter: 'all', query: '',
+  var state = { tickets: [], sessions: [], stats: null, cfg: null, filter: 'all', query: '', claimEmail: '', claimed: false,
                 drafts: {}, live: false, busy: false };
   var STATUS_LABEL = { open: 'New', in_progress: 'Working on it', resolved: 'Fixed', closed: 'Closed' };
   var PRIORITY_LABEL = { low: 'Low', normal: 'Normal', high: 'High', urgent: 'Urgent' };
@@ -114,6 +114,7 @@
   }
 
   function renderStats() {
+    if (!$('stat-open')) return;   // client portal: site-wide stats are admin-only
     var s = state.stats || {}; var by = s.by_status || {};
     var vals = [by.open || 0, by.in_progress || 0, by.resolved || 0, s.tickets || 0];
     ['stat-open', 'stat-progress', 'stat-resolved', 'stat-total'].forEach(function (id, i) {
@@ -126,7 +127,10 @@
   function renderTickets() {
     var box = $('console-tickets'); if (!box) return;
     var q = state.query.trim().toLowerCase();
+    var claim = state.claimEmail.trim().toLowerCase();
+    if (!claim) { box.innerHTML = ''; var g = el('div', 'empty'); g.appendChild(el('strong', '', 'Enter your email above')); g.appendChild(document.createTextNode('Your requests appear here once we match the address you used.')); box.appendChild(g); return; }
     var list = state.tickets.filter(function (t) {
+      if ((t.email || '').trim().toLowerCase() !== claim) return false;
       if (state.filter !== 'all' && t.status !== state.filter) return false;
       if (!q) return true;
       return (t.subject + ' ' + t.name + ' ' + t.email + ' ' + (t.description || '') + ' ' + t.id)
@@ -138,7 +142,7 @@
       e.appendChild(el('strong', '', state.tickets.length ? 'No requests match.' : 'No requests here yet.'));
       e.appendChild(document.createTextNode(state.tickets.length
         ? ' Try a different word or choose "All" above.'
-        : ' When someone fills in the "Ask for help" form on the website, it appears right here.'));
+        : ' When you file a request with this email address it appears here.'));
       box.appendChild(e); return;
     }
     list.forEach(function (t) {
@@ -251,11 +255,14 @@
     });
   }
 
+  function loadTickets() {
+    if (!state.claimEmail) return Promise.resolve();
+    return api('/tickets').then(function (d) { state.tickets = d.tickets || []; renderTickets(); }).catch(function () {});
+  }
+
   function loadAll() {
     return Promise.all([
-      api('/stats').then(function (d) { state.stats = d; }).catch(function () {}),
       api('/tickets').then(function (d) { state.tickets = d.tickets || []; }).catch(function () {}),
-      api('/chats').then(function (d) { state.sessions = d.sessions || []; }).catch(function () {}),
       api('/config').then(function (d) { state.cfg = d; }).catch(function () {})
     ]).then(function () {
       var ok = !!state.stats;
@@ -287,6 +294,30 @@
       if (miss) bad = true;
     });
     return !bad;
+  }
+
+  function wireClaim() {
+    var form = $('claim-form'); if (!form) return;
+    var input = $('claim-email');
+    var saved = '';
+    try { saved = localStorage.getItem('wps_claim_email') || ''; } catch (e) {}
+    if (saved && input) { input.value = saved; state.claimEmail = saved; state.claimed = true;
+      var head = $('queue-head'); if (head) head.classList.remove('hidden');
+      var cf = $('claim-form'); if (cf) cf.classList.add('hidden'); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = (input.value || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        var err = form.querySelector('.err'); if (err) err.classList.add('show');
+        return;
+      }
+      state.claimEmail = v; state.claimed = true;
+      try { localStorage.setItem('wps_claim_email', v); } catch (e2) {}
+      form.classList.add('hidden');
+      var head = $('queue-head'); if (head) head.classList.remove('hidden');
+      var box = $('console-tickets'); if (box) box.innerHTML = '<div class="empty"><strong>Loading…</strong>Fetching your requests.</div>';
+      loadTickets();
+    });
   }
 
   function wireForm() {
@@ -355,7 +386,7 @@
   }
 
   function init() {
-      ensureNodes(); wireForm(); wireControls(); wireChatOpener(); loadAll();
+      ensureNodes(); wireForm(); wireClaim(); wireControls(); wireChatOpener(); loadAll();
     // A new visitor message must appear within a few seconds, not on the slow full refresh.
     setInterval(refreshChats, 4000);
     setInterval(function () { if (!document.hidden) loadAll(); }, 12000);

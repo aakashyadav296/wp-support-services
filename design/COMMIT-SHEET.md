@@ -1,4 +1,4 @@
-# WP Support Pro — commit sheet (2026-11-30)
+# RelyStack — commit sheet (2026-11-30)
 
 1. **Peak / signature element** — a live WebGL orbital service network in the hero, with three generated image planes floating in 3D and pointer tilt on the image frames. It makes the technology/IT-services promise visible before any copy is read.
 2. **Color** — Apple black #000, white #fff, true off-white #f5f5f7, ink #1d1d1f; restrained accent #0071e3, link-on-dark #2997ff. Commitment tier: restrained. This is not lavender, not cream, and not a generic SaaS purple-blue theme.
