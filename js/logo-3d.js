@@ -273,6 +273,9 @@
         } else {
           anchor.dockX = 16; anchor.dockY = 14;
         }
+        // hero visibility window (used by the rAF gate)
+        heroVisibleTop = Math.max(0, hr.top + window.scrollY - 120);
+        heroVisibleH = Math.max(320, hr.height + 120);
         // Store initial header position
         if (heroHeader && anchor.headerY === undefined) {
           var hr2 = heroHeader.getBoundingClientRect();
@@ -282,9 +285,10 @@
       }
       measure();
 
+      var heroVisibleTop = 0, heroVisibleH = 800;
       var target = { p: 0, mx: 0, my: 0 };
       var cur = { p: 0, mx: 0, my: 0, y: 0, x: 0, s: 1 };
-      var heroVisible = true, docked = false;
+      var heroVisible = true, docked = false, rafId = 0;
 
       /* pointer parallax — stored, applied inside the single rAF loop */
       if (matchMedia('(pointer: fine)').matches && !reduce) {

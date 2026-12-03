@@ -115,3 +115,12 @@
 @keyframes wpsFade { from{opacity:0} to{opacity:1} }
 @keyframes wpsRise { from{opacity:0;transform:translateY(16px) scale(.985)} to{opacity:1;transform:none} }
 @media (max-width:640px){ .wps-find-btn span,.wps-find-btn kbd { display:none; } .wps-finder-cat{display:none;} }
+
+/* ---- grid helpers (author.html, site-check.html) ---- */
+.grid2,.grid3,.grid4{display:grid;gap:22px;margin-top:24px}
+.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid2>.card,.grid3>.card,.grid4>.card{width:auto;height:100%;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr;gap:16px}}
+@media(min-width:641px) and (max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
