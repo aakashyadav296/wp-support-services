@@ -17,8 +17,8 @@ function render(q){
   if(!n){var e=document.createElement('div');e.className='mega-empty';e.textContent='No service matches. Ask us on Teams and we will point you to the right one.';cats.appendChild(e);return;}
   order.forEach(function(c,ci){
     var box=document.createElement('div');box.className='mega-cat';box.style.setProperty('--ci',ci);
-    var h=document.createElement('h3');h.textContent=c;box.appendChild(h);
-    var ul=document.createElement('ul');
+      var ul=document.createElement('ul');
+      var h=document.createElement('li');h.className='mega-cat-h';h.textContent=c;ul.appendChild(h);
     groups[c].forEach(function(x){
       var li=document.createElement('li');var a=document.createElement('a');
       a.href=BASE+'/'+x.url;a.textContent=x.name;a.title=x.name;li.appendChild(a);ul.appendChild(li);
