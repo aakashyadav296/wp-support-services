@@ -21,7 +21,7 @@ function render(q){
     var ul=document.createElement('ul');
     groups[c].forEach(function(x){
       var li=document.createElement('li');var a=document.createElement('a');
-      a.href=BASE+'/'+x.url;a.textContent=x.name;li.appendChild(a);ul.appendChild(li);
+      a.href=BASE+'/'+x.url;a.textContent=x.name;a.title=x.name;li.appendChild(a);ul.appendChild(li);
     });
     box.appendChild(ul);cats.appendChild(box);
   });
