@@ -130,5 +130,28 @@
     setTimeout(function () { t.style.opacity = '0'; t.style.transition = 'opacity .25s'; setTimeout(function () { t.remove(); }, 250); }, 3200);
   }
 
-  resolveApi(function (base) { API = base; });
+  function bootMagic() {
+    var q = new URLSearchParams(location.search || '');
+    var tok = q.get('t') || q.get('token') || '';
+    if (!tok) return;
+    var st = $('lookup-status');
+    st.textContent = 'Opening your secure ticket link…';
+    st.classList.remove('hidden');
+    fetch(API + '/api/tickets/track?token=' + encodeURIComponent(tok))
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (res) {
+        if (res.status !== 200 || !res.body || !res.body.ticket) {
+          st.textContent = 'This link has expired or was not recognised. Use the ticket ID + email lookup below — or message us on Teams.';
+          return;
+        }
+        st.classList.add('hidden');
+        render(res.body.ticket);
+        /* remember the token so the secure note box can post into this thread */
+        try { localStorage.setItem('wps_magic_token_' + res.body.ticket.id, tok); } catch (e) {}
+      })
+      .catch(function () {
+        st.textContent = 'Ticket service is unreachable right now. Please try again shortly or use Teams chat.';
+      });
+  }
+  resolveApi(function (base) { API = base; bootMagic(); });
 })();

@@ -257,7 +257,8 @@
         '<td class="py-3.5 px-4 align-top"><span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ' + (map[t.status] || map.open) + '">' + (label[t.status] || t.status) + '</span></td>' +
         '<td class="py-3.5 px-4 align-top text-right"><select onchange="setTicketStatus(\'' + esc(t.id) + '\', this.value)" class="text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-teal">' +
           ['open', 'in_progress', 'resolved', 'closed'].map(function (s) { return '<option value="' + s + '"' + (s === t.status ? ' selected' : '') + '>' + label[s] + '</option>'; }).join('') +
-        '</select></td></tr>';
+        '</select></td>' +
+        '<td class="py-3.5 px-4 align-top text-right"><button onclick="copyMagicLink(\'' + esc(t.id) + '\')" title="Copy the signed tracker link for this client" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap">Copy tracker link</button></td></tr>';
     }).join('');
     $('nav-ticket-badge').textContent = tickets.length;
   }
@@ -494,6 +495,25 @@
   };
 
   /* ------------------------------------------------------------ utilities */
+
+  window.copyMagicLink = function (id) {
+    showToast('Minting a signed tracker link…', 'info');
+    api('/api/tickets/magic', { method: 'POST', body: JSON.stringify({ id: id }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.token) {
+          /* endpoints ship with the api container rebuild - tell the admin the
+             interim path instead of failing silently */
+          copyText(location.origin + location.pathname.replace(/ops-portal\.html$/, '') + 'track-ticket.html', 'Tracker page link copied — paste it with the ticket ID + email (signed links arrive with the api update)');
+          return;
+        }
+        copyText(j.trackUrl, 'Signed tracker link copied — send it to the client (valid ' + (j.expiresInDays || 30) + ' days)');
+      })
+      .catch(function () {
+        showToast('Could not mint a link — API unreachable', 'error');
+      });
+  };
+
   window.closeModal = function (id) { $(id).classList.add('hidden'); };
   window.copyTextById = function (id, msg) {
     var el = $(id); copyText(el.value !== undefined ? el.value : el.textContent, msg);
