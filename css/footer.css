@@ -1,0 +1,28 @@
+/* RelyStack unified footer — loaded after style.css so these rules win.
+   Standardises the footer menu on every page regardless of which base
+   stylesheets that page includes. */
+.footer{background:#f5f5f7;border-top:1px solid #e5e5eb;padding:44px 0 0;margin-top:40px}
+.footer .container,.footer-container{max-width:1200px;margin:0 auto;padding:0 24px}
+.footer-grid{display:grid;grid-template-columns:2fr 1.4fr 1.4fr;gap:48px;margin-bottom:36px}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+.footer-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.footer-col h5{font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px;color:#1d1d1f}
+.footer-brand-link{display:inline-block}
+.footer-brand-logo,.footer-brand img{height:34px;width:auto;display:block}
+@media(max-width:520px){.footer-brand-logo,.footer-brand img{height:28px}}
+.footer-tagline{color:#86868b;font-size:14px;line-height:1.6;margin:14px 0 0;max-width:42ch}
+/* the menu: one link per line, evenly spaced */
+.footer-nav{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.footer-nav a{color:#424245;text-decoration:none;font-size:14px;line-height:1.5;transition:color .15s ease;padding:2px 0}
+.footer-nav a:hover{color:#218682}
+.footer-bottom{margin-top:0;padding:22px 0 26px;border-top:1px solid #e0e0e5;font-size:13px;color:#86868b;text-align:center}
+.footer-bottom a{color:#86868b;text-decoration:none}
+.footer-bottom a:hover{color:#218682}
+.legal-bar{background:#f5f5f7;text-align:center;padding:12px 16px;font-size:13px;color:#86868b;border-top:1px solid #e0e0e5}
+.legal-bar a{color:#424245;text-decoration:none;margin:0 5px}
+.legal-bar a:hover{color:#218682}
+.legal-bar span{color:#86868b}
+/* legacy .footer-brand text rule must not fight the logo image */
+.footer-brand{font-size:0;font-weight:400;margin:0}
+.footer-brand img,.footer-brand .footer-brand-logo{font-size:initial}
+@media (prefers-reduced-motion:reduce){.footer-nav a,.legal-bar a{transition:none}}
