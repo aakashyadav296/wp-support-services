@@ -42,6 +42,7 @@
       '#tpm-logo-3d.ready{opacity:1}' +
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
       '@media (max-width:900px){#tpm-logo-3d{display:none}}' +
+      '@media (max-width:900px){.tpm-logo-fallback{display:none}}' +
       '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:none}' +
       '@media (max-width:900px){.tpm-logo-fallback{left:12px;top:84px;width:64px;height:64px}}' +
       '.tpm-logo-fallback .ring{transform-origin:50% 50%;animation:tpm-spin 26s linear infinite}' +
