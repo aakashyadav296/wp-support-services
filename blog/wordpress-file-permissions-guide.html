@@ -390,6 +390,17 @@ exec "$@"
 <li><strong>Running wp-cli as www-data.</strong> wp-cli creates files owned by www-data in code directories. Run as deploy user.</li>
 </ul>
 
+
+<h2>Verifying Permissions After Every Change</h2>
+<p>Permission changes are the kind of fix that silently reintroduces itself. A plugin update can reset an uploads rule; a migration can carry the wrong ownership across; a well-meaning teammate can chmod 777 "to make it work". The countermeasure is a five-minute verification pass after any change that touches the filesystem, run on the same schedule as your update cycle:</p>
+<ul>
+<li><strong>Listing drift:</strong> capture a baseline with <code>find . -type f -perm /o+w</code> (world-writable files should return nothing outside tmp) and diff it weekly. Any new hit is investigated, never explained away.</li>
+<li><strong>Ownership drift:</strong> <code>find . -not -user www-data -not -user wp-deploy</code> on a standard two-user model returns nothing. A file owned by root inside wp-content is the classic signature of a plugin installed from an SSH session as the wrong user.</li>
+<li><strong>Writable surface:</strong> only <code>wp-content/uploads</code>, <code>wp-content/upgrade</code>, <code>wp-content/cache</code> and (when in use) <code>.well-known</code> should be writable by the web user. Everything else read-only is the steady state you are defending.</li>
+<li><strong>wp-config mode:</strong> <code>stat -c '%a' wp-config.php</code> must print 600 (or 640 with a shared group). Anything looser fails the check and gets an alert.</li>
+</ul>
+<p>Log the four checks as one script with a pass/fail exit code, wire it into the same cron that runs updates, and the permission posture becomes self-verifying &mdash; the state you can measure is the state you can keep.</p>
+
 <h2>Frequently Asked Questions</h2>
 <p><strong>What are the correct WordPress file permissions?</strong> Directories: 755 (drwxr-xr-x). Files: 644 (-rw-r--r--). wp-config.php: 600 (-rw-------). Owner: the user that PHP-FPM runs as (e.g., www-data). Group: a shared group for deployments (e.g., wp-deploy). The web server user must own wp-content/uploads and be able to write there.</p>
 <p><strong>Should wp-config.php be 600 or 644?</strong> 600. It contains database credentials, salts, and API keys. Only the file owner (the PHP-FPM user) should read it. 644 allows any user on the server to read it via local file inclusion or backup scripts. If PHP-FPM runs as www-data, <code>chown www-data:wp-deploy wp-config.php && chmod 600 wp-config.php</code>.</p>

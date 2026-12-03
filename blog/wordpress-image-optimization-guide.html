@@ -350,6 +350,18 @@ echo "Verification complete."
 <li><strong>Ignoring CDN resizing.</strong> On-demand resizing at the edge eliminates origin generation, storage, and maintenance.</li>
 </ul>
 
+
+<h2>The Order of Operations That Keeps Image Work Cheap</h2>
+<p>Teams burn hours optimising images in the wrong order. The sequence below compounds: each step makes the next one cheaper, and skipping a step wastes the effort spent on the later ones.</p>
+<ol>
+<li><strong>Resize at the source.</strong> A 4000px photo served in a 720px column is wasted bytes no format can save. Downscale before anything else.</li>
+<li><strong>Pick the format by job.</strong> Photographs to AVIF (WebP fallback), screenshots and flat art to WebP/PNG-8, icons to SVG. One decision per image type, applied by template.</li>
+<li><strong>Compress to a quality floor, not a number.</strong> AVIF quality 50&ndash;60 and WebP 75&ndash;80 hit the visual threshold for most photography; below that, artefacts appear on gradients and text edges.</li>
+<li><strong>Generate responsive sizes once.</strong> Register the size map in the theme, regenerate metadata, and let <code>srcset</code> do its job &mdash; never hand-maintain per-image variants.</li>
+<li><strong>Only then attach the CDN.</strong> A CDN resizing on top of unoptimised originals doubles the work; on top of steps 1&ndash;4 it is nearly free.</li>
+</ol>
+<p>Follow the order and the LCP hero usually lands under the 100&nbsp;KB budget without a dedicated optimisation sprint; fight it in the wrong order and every stage fights the last one.</p>
+
 <h2>Frequently Asked Questions</h2>
 <p><strong>What image format should I use in 2026?</strong> AVIF for best compression (50-60% smaller than JPEG), WebP as fallback (30-50% smaller), JPEG/PNG for compatibility. Serve AVIF to supporting browsers via &lt;picture&gt;, WebP to others, JPEG/PNG as final fallback. WordPress 6.5+ supports AVIF upload natively.</p>
 <p><strong>How do I generate responsive images in WordPress?</strong> WordPress core generates srcset/sizes automatically for images uploaded after 4.4. Define custom sizes in functions.php: <code>add_image_size('custom-name', 800, 600, true);</code> Then use the_image_tag filter or wp_get_attachment_image() with the size name. For full control, use a plugin like ShortPixel Adaptive Images or a CDN that resizes on-demand (Cloudflare Images, imgix, Cloudinary).</p>
