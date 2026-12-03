@@ -42,10 +42,11 @@
     var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
     if (state.page > pages) state.page = pages;
     var from = (state.page - 1) * PER_PAGE;
-    var show = {};
-    list.forEach(function (c, i) { show[i >= from && i < from + PER_PAGE] = c; });
+    var to = from + PER_PAGE;
     cards.forEach(function (c) { c.hidden = true; });
-    Object.keys(show).forEach(function (k) { show[k].hidden = false; });
+    for (var i = from; i < to && i < list.length; i++) {
+      list[i].hidden = false;
+    }
     if (countEl) {
       countEl.textContent = list.length
         ? 'Showing ' + (from + 1) + '–' + Math.min(from + PER_PAGE, list.length) + ' of ' + list.length + ' guides'
