@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPress PHP Version Upgrade: The Safe Sequence | The People Meet</title>
-<meta name="description" content="Upgrade WordPress PHP safely: compatibility scan, staging canary, extension checks, OPcache reset, rollback plan, deprecation handling. Zero-downtime sequence for production sites.">
+<title>WordPress PHP Upgrade: The Safe Sequence | The People Meet</title>
+<meta name="description" content="Upgrade WordPress PHP safely: compatibility scan, staging canary, extension checks, OPcache reset, rollback plan, deprecations.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
@@ -64,7 +64,7 @@
    <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
 <p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
 
-<p><strong>A PHP version upgrade on WordPress is a compatibility event, not a server admin task. The binary switch takes seconds; the work is proving that every plugin, theme, and line of custom code survives the deprecation boundary before you flip production.</strong> This guide gives you the exact sequence we use on client estates — from a 50-site university multisite at OculusIT to enterprise WooCommerce stores — so the upgrade completes with zero surprise regressions.</p>
+<p><strong>A PHP version upgrade on WordPress is a compatibility event, not a server admin task. The binary switch takes seconds; the work is proving that every plugin, theme, and line of custom code survives the deprecation boundary before you flip production.</strong> This guide gives you the exact sequence we use on client estates, from single-brand stores to 200+ site university multisites, so the upgrade completes with zero surprise regressions.</p>
 
 <h2>Why PHP Version Matters in 2026</h2>
 <p>PHP 7.4 reached end of life in November 2022. It receives no security patches, no performance improvements, and no new features. PHP 8.2 and 8.3 deliver 15-25% throughput gains over 7.4 on typical WordPress workloads, native readonly properties, DNF types, and the Random extension. WordPress 6.7 will drop 7.4 support entirely. Running EOL PHP is a compliance failure for any site handling user data, payments, or institutional credentials.</p>
@@ -118,7 +118,7 @@ phpcs -p --standard=PHPCompatibilityWP \
 <p>Export the full report to <code>/tmp/phpcs-83-report.txt</code>. If the blocking list is empty, proceed. If not, each blocker needs a fix or a vendor ticket before Phase 2.</p>
 
 <h2>Phase 2: Staging Canary</h2>
-<p>Never upgrade production first. Provision a staging environment that mirrors production: same PHP-FPM pool configuration, same nginx rules, same Redis instance (separate key prefix), same database snapshot, same CDN rules. At Emeritus we clone the production stack into a dedicated staging VPC; at OculusIT we use a namespaced Kubernetes namespace with identical Helm values.</p>
+<p>Never upgrade production first. Provision a staging environment that mirrors production: same PHP-FPM pool configuration, same nginx rules, same Redis instance (separate key prefix), same database snapshot, same CDN rules. On enterprise estates we clone the production stack into a dedicated staging VPC or a namespaced Kubernetes namespace with identical Helm values.</p>
 <p>Deploy the staging site, then switch its PHP-FPM pool to the target version:</p>
 <pre><code># Nginx upstream for staging
 upstream php83_staging {
