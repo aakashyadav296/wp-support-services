@@ -1,0 +1,112 @@
+name: Approve Tool Submission
+# Zero-cost community pipeline: maintainers label an issue 'approved', and this
+# workflow appends the entry to ai-directory/data/tools.json via a PR.
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  append-approved-tool:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Parse issue body and validate
+        id: parse
+        run: |
+          python3 - "${{ github.event.issue.body }}" <<'PY'
+          import json, re, sys
+          body = sys.argv[1]
+          def field(label):
+              m = re.search(r'\*\*' + label + r':\*\*\s*(.+)', body)
+              return m.group(1).strip() if m else ''
+          name = field('Tool')
+          url = field('URL')
+          category = field('Category') or 'WordPress & CMS'
+          pricing = field('Pricing') or 'Free'
+          free = field('Free tier')
+          allowed_cats = {'WordPress & CMS','AI Agents & MCP','Coding & DevTools','SEO & Marketing',
+                          'Image, WebP & Core Web Vitals','Developer & JSON/Regex/API','Security & DNS Audit',
+                          'Marketing, UTM & Ad Copy','CRM & Automation','Local LLMs','Chrome Built-in AI & SEO'}
+          allowed_pricing = {'Free & Open Source','Free','Freemium','Free Tier (No Card)'}
+          ok = True
+          reason = ''
+          if not name:
+              ok, reason = False, 'missing tool name'
+          elif not re.match(r'^https?://', url or ''):
+              ok, reason = False, 'URL must start with http(s)://'
+          elif category not in allowed_cats:
+              ok, reason = False, 'category not in the allowed list'
+          elif pricing not in allowed_pricing:
+              ok, reason = False, 'pricing type not in the allowed list'
+          print(f"valid={'yes' if ok else 'no'}")
+          print(f"reason={reason}")
+          print(f"tool_name={name}")
+          if ok:
+              slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+              entry = {
+                  "id": "auto-" + slug,
+                  "slug": slug,
+                  "name": name,
+                  "tagline": (field('Tagline') or '')[:200],
+                  "task_category": category,
+                  "tags": [t.strip().lower() for t in (field('Tags') or category).split(',') if t.strip()][:6],
+                  "pricing_type": pricing,
+                  "free_tier_details": free,
+                  "url": url,
+                  "github_repo": field('Source') or "",
+                  "release_date": "${{ github.event.issue.created_at }}".split('T')[0],
+                  "saves_count": 0,
+                  "featured": False,
+              }
+              with open('entry.json', 'w') as fh:
+                  json.dump(entry, fh, indent=1)
+          if not ok:
+              with open('rejection.txt','w') as fh:
+                  fh.write(reason)
+          PY
+
+      - name: Reject invalid submission
+        if: steps.parse.outputs.valid == 'no'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: 'Thanks — this submission could not be appended automatically: reason — ' + '${{ steps.parse.outputs.reason }}' + '. Please edit the issue and a maintainer will re-check it.'
+            });
+
+      - name: Append entry to catalog
+        if: steps.parse.outputs.valid == 'yes'
+        run: |
+          python3 <<'PY'
+          import json
+          with open('entry.json') as fh:
+              entry = json.load(fh)
+          path = 'ai-directory/data/tools.json'
+          with open(path) as fh:
+              data = json.load(fh)
+          if any(t.get('slug') == entry['slug'] for t in data):
+              print('Already present'); raise SystemExit(0)
+          data.append(entry)
+          with open(path, 'w') as fh:
+              json.dump(data, fh, indent=1, ensure_ascii=False)
+          print('appended', entry['slug'])
+          PY
+          git config user.name "ai-directory-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -b tool/${ENTRY:-submission}
+          git add ai-directory/data/tools.json
+          git commit -m "directory: add approved tool submission (#${{ github.event.issue.number }})"
+          git push -u origin HEAD
+          gh pr create --fill --title "Add approved tool submission" --body "Closes #${{ github.event.issue.number }}"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

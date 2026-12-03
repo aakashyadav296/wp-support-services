@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free AI Tools Directory — WordPress, MCP & Automation | The People Meet</title>
+<meta name="description" content="Search 90+ genuinely free and open-source AI tools for WordPress, MCP servers, local LLMs, coding and SEO. Ask our local in-browser AI matcher what to use — zero cost.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/ai-directory/">
+<meta property="og:title" content="Free AI Tools Directory — WordPress, MCP & Automation">
+<link rel="stylesheet" href="../../css/style.css?v=20261201f"><link rel="stylesheet" href="../../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/nav.css?v=20261201f">
+<link rel="stylesheet" href="../../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="css/directory.css?v=20261203d">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Free AI Tools Directory","url":"https://aakashyadav296.github.io/wp-support-services/ai-directory/","description":"Directory of free and open-source AI tools for WordPress, MCP and automation, with local in-browser matching.","publisher":{"@type":"Organization","name":"The People Meet"}}
+</script>
+<script type="application/ld+json" id="dir-jsonld"></script>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261203c"></script>
+
+<header class="dir-hero">
+<p style="margin:0 0 8px;font-size:13px;letter-spacing:.08em;opacity:.85;">FREE AI TOOLS DIRECTORY · ZERO SERVER COST</p>
+<h1>Find the free AI tool for the job</h1>
+<p>90+ genuinely free and open-source tools for WordPress, MCP servers, local LLMs, coding and SEO — searchable, and matched locally in your browser with Chrome&rsquo;s Built-in AI. No accounts, no paid tiers required.</p>
+<form class="dir-search" id="dir-search" role="search" onsubmit="return false;">
+<input id="dir-search-input" type="search" placeholder="I want to… automate WordPress SEO" aria-label="Describe the task in your own words" autocomplete="off">
+<button id="dir-ai-btn" class="btn-ai hidden" type="button" title="Runs locally with Chrome Built-in AI">✨ Ask AI Matcher</button>
+<button id="dir-submit-btn" class="btn-ai" type="button">+ Submit a tool</button>
+</form>
+<div id="dir-ai-result" aria-live="polite"></div>
+</header>
+
+<div class="dir-ticker" id="dir-ticker"></div>
+
+<div class="dir-filters">
+<h2 id="dir-count">Loading…</h2>
+<div class="pills" data-filter-group="pricing">
+<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;">Pricing:</span>
+<button class="pill active" data-value="all" type="button">All</button>
+<button class="pill" data-value="Free" type="button">Free</button>
+<button class="pill" data-value="Free & Open Source" type="button">Open Source</button>
+<button class="pill" data-value="Freemium" type="button">Freemium</button>
+<button class="pill" data-value="Free Tier (No Card)" type="button">Free tier, no card</button>
+</div>
+<div class="pills" data-filter-group="category">
+<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;">Category:</span>
+<button class="pill active" data-value="all" type="button">All</button>
+<button class="pill" data-value="WordPress & CMS" type="button">WordPress & CMS</button>
+<button class="pill" data-value="AI Agents & MCP" type="button">AI Agents & MCP</button>
+<button class="pill" data-value="Local LLMs" type="button">Local LLMs</button>
+<button class="pill" data-value="Coding & DevTools" type="button">Coding</button>
+<button class="pill" data-value="Chrome Built-in AI & SEO" type="button">Chrome AI & SEO</button>
+<button class="pill" data-value="Security & DNS Audit" type="button">Security</button>
+</div>
+<select id="dir-sort" class="pill" aria-label="Sort order" style="padding:6px 10px;">
+<option value="trending">Trending (saves)</option>
+<option value="newest">Newest releases</option>
+<option value="az">A–Z</option>
+</select>
+</div>
+
+<main class="dir-grid" id="dir-grid"><div class="dir-empty">Loading the catalog…</div></main>
+
+<div class="dir-saved-bar" id="dir-saved-bar"><span class="count"></span><a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent,#0071e3);">Ask us to wire one up on Teams →</a></div>
+
+<div class="dir-modal" id="dir-modal" role="dialog" aria-modal="true" aria-label="Tool detail"><div class="backdrop"></div><div class="sheet"><div class="sheet-body"></div></div></div>
+
+<section class="section" style="max-width:820px;margin:0 auto;padding:0 20px 20px;">
+<h2 style="font-size:22px;">Why a directory</h2>
+<p>Every tool listed here has a genuinely usable free path — a self-hosted build, a free tier without a card, or an open-source licence. Nothing in the catalog requires a paid SaaS seat to start. Where a tool is our own (marked with <em>this site</em> links), it runs entirely in your browser and sends nothing anywhere.</p>
+<p>The AI matcher runs on-device through Chrome&rsquo;s Built-in AI (<code>window.LanguageModel</code>). Your task text never leaves the browser. If your browser does not support it, keyword search still works everywhere, and you can ask us directly on <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>.</p>
+<h2 style="font-size:22px;">Submit a tool</h2>
+<p>Found a free or open-source tool that belongs here? Press <em>+ Submit a tool</em> — it opens a pre-filled GitHub issue so the entry can be reviewed and merged into the catalog. Submissions are moderated; commercial tools without a real free tier are declined.</p>
+</section>
+
+<footer class="dir-legal">
+<div>&copy; 2026 The People Meet · <a href="../index.html">Home</a> · <a href="../services.html">Services</a> · <a href="../blog/index.html">Blog</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">GDPR</a></div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="js/directory-app.js?v=20261203d"></script>
+<script src="../../js/cookie.js?v=20261201f"></script>
+</body></html>
