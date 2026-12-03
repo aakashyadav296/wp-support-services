@@ -41,7 +41,8 @@ function build(data){
     '<span class="mega-count" id="mega-count"></span><span class="mega-sp"></span>'+
     '<input class="mega-search" id="mega-search" type="search" placeholder="Search 105 services..." aria-label="Search services">'+
     '<button class="mega-close" id="mega-close" type="button">Close</button></div>'+
-    '<div class="mega-actions"><a href="services.html">Full catalog</a><a href="'+BASE+'/blog/">Blog</a>'+ "+ '\n    '<a href="'+BASE+'/site-check.html">Free site check</a><a href="'+BASE+'/author.html">About</a>'
+    '<div class="mega-actions"><a href="services.html">Full catalog</a><a href="'+BASE+'/blog/">Blog</a>'+
+    '<a href="'+BASE+'/site-check.html">Free site check</a><a href="'+BASE+'/author.html">About</a>'+
     '<a href="'+TEAMS+'" target="_blank" rel="noopener">Connect on Teams</a>'+
     '<a href="n8n.html">n8n automation</a><a href="agentic-ai.html">Agentic AI</a>'+
     '<a href="tickets.html">Ticket console</a></div><div class="mega-cats" id="mega-cats"></div></div>';
