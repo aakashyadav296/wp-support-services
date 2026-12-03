@@ -118,7 +118,7 @@ wp eval '$plugins = get_plugins(); foreach ($plugins as $p => $d) { echo $p."\n"
 </ul>
 <p>The order of those last two steps is the whole trick. Migrate first, swap reads second, verify third, drain last — and drain only when you are confident, because draining closes the door on the easy rollback. If verification is still failing three days later, you live with sync on and drag the drain window; costs nothing, keeps the door open.</p>
 
-<h2>Step 3: zero-downtime cutover mechanics</h2>
+<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#f0f7ff;border:1px solid #c8dfff;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#003d82;"><strong>Need this at scale?</strong> <a href="../services/catalog/woocommerce-hpos-migration.html">WooCommerce HPOS Migration</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Step 3: zero-downtime cutover mechanics</h2>
 <p>The window where the store is at its theoretical riskiest is the read-swap itself, and it is a minute-long operation if the preceding stages held. The mechanics:</p>
 <ol>
 <li><strong>T-24h:</strong> full backup (database + files), staging rehearsal of the cutover performed end-to-end, rollback plan printed and in front of the operator.</li>

@@ -123,7 +123,7 @@ wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
 </table>
 <p>Two notes on the 2.2 additions. The new criteria — 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7 — are where sites that passed a 2.1 audit now fail, and they are disproportionately about <em>chrome</em> (sticky headers, cookie bars, chat overlays, sliders) rather than content. And the most common <em>root</em> causes across the fifteen are three: a plugin injecting markup, a theme suppressing focus outlines, and placeholder-only labels from a page builder — all of which our <a href="../services/catalog/custom-wordpress-theme-development.html">theme development</a> standards and the <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration programme</a> address at source, before an audit ever runs.</p>
 
-<h2>Remediation order</h2>
+<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#f0f7ff;border:1px solid #c8dfff;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#003d82;"><strong>Need this at scale?</strong> <a href="../services/catalog/web-accessibility-eaa-wcag.html">Web Accessibility Audit (EAA / WCAG 2.2)</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Remediation order</h2>
 <p>Remediation is sequenced, not alphabetical:</p>
 <ol>
 <li><strong>Critical first:</strong> anything blocking checkout, payment, registration or contact submission — keyboard traps, contrast failures on primary CTAs, unlabelled form fields. These are blocker findings; they block revenue and the audit in the same stroke.</li>

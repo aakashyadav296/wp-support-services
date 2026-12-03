@@ -193,7 +193,7 @@ register_block_pattern( 'mytheme/hero', [
 ] );</code></pre>
 <p>Patterns carry the design language the audit catalogued: hero bands, CTA strips, FAQ accordions, footer columns, card grids. They are also the client's editing vocabulary, which is why they are built with locked regions (below) and named per the client's content vocabulary, not per the developer's block names.</p>
 
-<h2>Phase 3: the hybrid phase</h2>
+<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#f0f7ff;border:1px solid #c8dfff;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#003d82;"><strong>Need this at scale?</strong> <a href="../services/catalog/block-theme-migration.html">Classic to Block Theme Migration</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Phase 3: the hybrid phase</h2>
 <p>The hybrid theme is the phase that makes the migration safe. The site keeps the classic theme's PHP available, while block templates and parts are introduced for the areas that are ready:</p>
 <ul>
 <li><strong>Ship the hybrid first.</strong> A hybrid theme has theme.json and block parts but also falls back to PHP templates for anything not yet converted. The Site Editor works; the site never had to stop.</li>
