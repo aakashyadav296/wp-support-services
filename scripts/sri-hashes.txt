@@ -1,0 +1,16 @@
+# scripts/sri-hashes.txt — Subresource Integrity registry for external scripts.
+# Rule: any NEW external <script src="https://..."> MUST be listed here with a
+# sha384 hash before merge. js/safe-dom.js applySriGuard() warns at runtime when a
+# page loads an unregistered external script.
+#
+# Generate:  curl -s <url> | openssl dgst -sha384 -binary | openssl base64 -A
+# Verify:   sha384-<value>
+#
+# Currently first-party-only policy: the site ships no external CDN scripts by
+# design (zero-cost, zero-supply-chain-risk static architecture). This file stays
+# as the registry and pre-commit gate for any future external load.
+#
+# Example format:
+# https://cdn.example.com/lib.js  sha384-EXAMPLEBAS64VALUE
+#
+# (intentionally empty — no external scripts are loaded)
