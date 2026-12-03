@@ -118,3 +118,8 @@ html,body{overflow-x:hidden}
   .tpm-nav .nav-cta{padding:7px 13px;font-size:12px}
   .tpm-nav .burger{margin-left:4px}
 }
+
+/* permanent AI-tools entry point in the nav */
+.nav-ai-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(33,134,130,.16);border:1px solid rgba(125,211,200,.35);color:#7dd3c8!important;font-weight:600;font-size:13px;line-height:1.2;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.nav-ai-pill:hover{background:rgba(33,134,130,.32);border-color:rgba(125,211,200,.6);color:#a7e8df!important}
+@media(max-width:900px){.nav-ai-pill{margin:6px 0}}

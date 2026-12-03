@@ -15,6 +15,11 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var s = document.currentScript;
   var BASE = s ? s.src.replace(/\/js\/logo-3d\.js.*$/, '') : '';
+  /* permanent click target: the floating emblem + its headline pill lead to
+     the AI tools directory on every page */
+  var AI_LINK = BASE ? BASE + '/ai-directory/index.html' : 'ai-directory/index.html';
+  var PILL_HTML = '<span class="tpm-logo-pill-k">Free AI tools</span>'
+                + '<span class="tpm-logo-pill-v">90+ free tools &#8594;</span>';
 
   /* ------------------------------------------------------------ capability */
   function lowPower() {
@@ -37,13 +42,22 @@
     var css = document.createElement('style');
     css.id = 'tpm-logo3d-css';
     css.textContent =
-      '#tpm-logo-3d{position:fixed;left:0;top:0;width:190px;height:190px;z-index:60;pointer-events:none;' +
+      '#tpm-logo-3d{position:fixed;left:0;top:0;width:190px;height:190px;z-index:60;pointer-events:auto;cursor:pointer;' +
       'will-change:transform;contain:layout style;opacity:0;transition:opacity .4s ease}' +
       '#tpm-logo-3d.ready{opacity:1}' +
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
-      '@media (max-width:900px){#tpm-logo-3d{display:none}}' +
-      '@media (max-width:900px){.tpm-logo-fallback{display:none}}' +
-      '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:none}' +
+      '.tpm-logo-pill{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
+      '.tpm-logo-pill:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
+      '.tpm-logo-pill:focus-visible{outline:2px solid #7dd3c8;outline-offset:2px}' +
+      '.tpm-logo-pill-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#7dd3c8;text-transform:uppercase;line-height:1.2}' +
+      '.tpm-logo-pill-v{font-size:12.5px;font-weight:600;color:#fff;line-height:1.25}' +
+      'html.is-logo-docked .tpm-logo-pill{opacity:0;pointer-events:none}' +
+      '@media (max-width:900px){#tpm-logo-3d{width:104px;height:104px}}' +
+      '@media (max-width:900px){.tpm-logo-pill{padding:5px 11px;margin-top:2px}}' +
+      '@media (max-width:900px){.tpm-logo-pill-k{font-size:9px;letter-spacing:.1em}}' +
+      '@media (max-width:900px){.tpm-logo-pill-v{font-size:11px}}' +
+      '@media (max-width:900px){.tpm-logo-fallback{width:84px;height:84px}}' +
+      '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:auto;cursor:pointer}' +
       '@media (max-width:900px){.tpm-logo-fallback{left:12px;top:84px;width:64px;height:64px}}' +
       '.tpm-logo-fallback .ring{transform-origin:50% 50%;animation:tpm-spin 26s linear infinite}' +
       '.tpm-logo-fallback .ring2{animation-duration:38s;animation-direction:reverse}' +
@@ -70,6 +84,27 @@
     '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">' +
     '<stop offset="0" stop-color="#218682"/><stop offset="1" stop-color="#195259"/></linearGradient></defs></svg>';
 
+  /* The emblem is a permanent click target to the AI tools directory.
+     Both the WebGL host and the SVG fallback get the same pill + handlers. */
+  function attachPill(hostEl) {
+    if (!hostEl || hostEl.querySelector('.tpm-logo-pill')) return;
+    var pill = document.createElement('a');
+    pill.className = 'tpm-logo-pill';
+    pill.href = AI_LINK;
+    pill.innerHTML = PILL_HTML;
+    hostEl.appendChild(pill);
+    hostEl.setAttribute('role', 'link');
+    hostEl.setAttribute('tabindex', '0');
+    hostEl.setAttribute('aria-label', 'Free AI tools directory: 90+ free tools');
+    hostEl.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.tpm-logo-pill')) return; // native anchor
+      window.location.href = AI_LINK;
+    });
+    hostEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); window.location.href = AI_LINK; }
+    });
+  }
+
   function renderFallback() {
     injectStyle();
     var host = document.createElement('div');
@@ -77,6 +112,7 @@
     host.setAttribute('aria-hidden', 'true');
     host.innerHTML = FALLBACK_SVG;
     document.body.appendChild(host);
+    attachPill(host);
   }
 
   /* ------------------------------------------------------------ three boot */
@@ -238,8 +274,13 @@
       document.body.appendChild(host);
     }
     host.classList.add('ready');
+    attachPill(host);
 
-    var hero = document.querySelector('header.hero, header.sec.dark') || document.body;
+    /* no hero (inner pages): pin the emblem to the bottom-right corner
+       permanently instead of running the hero float/dock choreography */
+    var realHero = document.querySelector('header.sec.dark.hero, header.hero');
+    var staticMode = !realHero;
+    var hero = realHero || document.body;
     var navBrand = document.querySelector('#tpm-nav .brand');
 
     loadThree().then(function (THREE) {
@@ -263,6 +304,14 @@
       
       function measure() {
         var hr = hero.getBoundingClientRect();
+        if (staticMode) {
+          /* permanent bottom-right badge on pages without a hero */
+          anchor.heroX = Math.max(16, innerWidth - (innerWidth < 900 ? 120 : 214));
+          anchor.heroY = Math.max(16, innerHeight - (innerWidth < 900 ? 154 : 286)) - (document.getElementById('tpm-cookie-banner') ? 8 : 0);
+          anchor.dockX = anchor.heroX; anchor.dockY = anchor.heroY;
+          heroVisibleTop = 0; heroVisibleH = Math.max(320, document.body.scrollHeight + 120);
+          return;
+        }
         var heroW = Math.max(hr.width, 320);
         anchor.heroX = Math.min(hr.right - 230, innerWidth - 230);
         anchor.heroX = Math.max(anchor.heroX, 16);
@@ -347,12 +396,12 @@
 
             function tick() {
         var p = Math.max(0, Math.min(1, (scrollY - heroVisibleTop) / heroVisibleH));
-        cur.p += (p - cur.p) * 0.08;
+        if (staticMode) { cur.p = 0; } else { cur.p += (p - cur.p) * 0.08; }
         cur.mx += (target.mx - cur.mx) * 0.08;
         cur.my += (target.my - cur.my) * 0.08;
 
         /* hero visible gate */
-        heroVisible = scrollY < heroVisibleTop + heroVisibleH * 0.9;
+        heroVisible = staticMode || scrollY < heroVisibleTop + heroVisibleH * 0.9;
         if (heroVisible && !host.classList.contains('visible')) host.classList.add('visible');
         if (!heroVisible && !docked) host.classList.remove('visible');
 

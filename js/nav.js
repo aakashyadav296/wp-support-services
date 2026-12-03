@@ -2,7 +2,7 @@
 'use strict';
 var s=document.currentScript;var BASE=s?s.src.replace(/\/js\/nav\.js.*$/,''):'';
 function L(p){return p?(BASE+'/'+p):'#';}
-var links=[['Services','services.html','mega'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html']];
+var links=[['Services','services.html','mega'],['Free AI Tools','ai-directory/index.html','pill'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html']];
 var mobileOnly=[['n8n','n8n.html'],['Agentic AI','agentic-ai.html'],['Help articles','reference.html']];
 links=links.concat(mobileOnly.map(function(l){l.push('only-m');return l;}));
 var nav=document.getElementById('tpm-nav');if(!nav)return;if(nav.dataset.ready)return;nav.dataset.ready='1';
@@ -16,6 +16,7 @@ burger.setAttribute('aria-expanded','false');burger.textContent='\u2630';inner.a
 var wrap=document.createElement('div');wrap.className='links';inner.appendChild(wrap);
 links.forEach(function(l){var a=document.createElement('a');a.href=l[1].indexOf('http')===0?l[1]:L(l[1]);
  a.textContent=l[0];if(l[2]==='mega'){a.dataset.mega='1';a.setAttribute('aria-haspopup','true');}
+ if(l[2]==='pill'){a.className='nav-ai-pill';a.dataset.aiPill='1';}
  if(l[3]==='only-m'){a.className='only-m';}
  wrap.appendChild(a);});
 /* href-guard: mobile-only trio is enforced by href, not by array position */
