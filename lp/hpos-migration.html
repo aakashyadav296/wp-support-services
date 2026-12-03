@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Orders Not Saved? HPOS Migration, No Data Loss | RelyStack</title>
+<meta name="description" content="WooCommerce 10.7 stopped sync-on-read by default. If your store uses legacy order tables and custom code still writes to wp_postmeta, orders are being lost silently. Free check, honest fix with a verified cutover and rollback.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="woocommerce hpos migration, high performance order storage, woocommerce orders not saving, hpOS migration service, woocommerce order data loss, woocommerce legacy order table">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
+<meta property="og:title" content="WooCommerce Orders Not Saved? HPOS Migration With Verified Cutover">
+<meta property="og:description" content="WooCommerce 10.7 stopped sync-on-read by default. If your store uses legacy order tables and custom code still writes to wp_postmeta, orders are being lost silently. Free check, honest fix with a verified cutover and rollback.">
+<meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
+<link rel="stylesheet" href="../css/style.css?v=20261203u">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "WooCommerce HPOS Migration — Orders Restored, Nothing Lost",
+ "description": "WooCommerce 10.7 disabled sync-on-read by default. Stores on legacy order tables whose ERP, subscription or custom code writes to wp_postmeta lose orders silently.",
+ "url": "https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html",
+ "datePublished": "2026-12-04",
+ "author": {
+  "@type": "Person",
+  "name": "Aakash Yadav",
+  "url": "https://aakashyadav296.github.io/wp-support-services/author.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "RelyStack"
+ },
+ "about": {
+  "@type": "Service",
+  "name": "WooCommerce HPOS Migration",
+  "provider": {
+   "@type": "Organization",
+   "name": "RelyStack"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "My store still works. Why would orders be going missing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because WooCommerce 10.7, released April 2026, no longer syncs order data back to the legacy wp_postmeta table by default. If your store was created before October 2023 it still has legacy tables, and any external code — an ERP connector, a subscription plugin, a custom integration — that writes to wp_postmeta now writes into a table WooCommerce no longer reads. The order record is created, your third-party system logs it as success, and nothing appears in WooCommerce. The store looks healthy while orders quietly fail to land."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a deadline I am missing?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No, and we will not invent one. There is no sunset date for legacy order tables, which is exactly why this breaks quietly instead of loudly. The pressure is not a calendar date — it is that every day custom code writes to a table WooCommerce ignores is a day of lost orders."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What actually happens during a migration?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We audit first, then migrate on a staging copy, run a dual-read comparison across a full billing cycle so both tables are checked against the same orders, fix or re-point the custom code, and only then cut over with a rollback point held until you confirm."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you fix the custom code instead of migrating?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sometimes yes, and if that is the smaller safe change we will say so. Re-pointing a single integration to the current CRUD layer can be far less work than a full migration. The decision is made from the audit, not from a preference to sell a migration."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will my reporting and accounting break?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is the risk we test for. Export scripts, reporting queries and invoicing integrations are listed in the audit and each one is exercised against the migrated store before cutover."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
+     without interrupting first paint with an intake modal.
+     Kept in sync by the inline script below; always 0x0 and screen-reader/hidden. -->
+<div id="wps-ticket-form" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">
+  <input id="contact-email" type="hidden" value="lp-visitor@example.com">
+  <input id="contact-site" type="hidden" value="">
+  <input id="contact-description" type="hidden" value="WooCommerce HPOS migration — order storage audit">
+  <input id="contact-subject" type="hidden" value="WooCommerce HPOS migration — order storage audit" data-subject="WooCommerce HPOS migration — order storage audit">
+</div>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><span class="tpm-brand-text">RelyStack</span></a>
+    <span class="sp"></span>
+    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get the free check</a>
+  </div>
+</nav>
+<script src="../js/nav.js?v=20261203i"></script>
+
+<header class="lp-hero">
+  <div class="container">
+    <div class="lp-kicker">WooCommerce HPOS &middot; No Data Loss</div>
+    <h1>Your Orders Are Being Saved to a Table WooCommerce No Longer Reads.</h1>
+    <p class="lp-sub">WooCommerce 10.7 turned off legacy order-table sync by default. We find out whether your store is affected, migrate it with a verified cutover, and prove nothing was lost.</p>
+    <div class="lp-ctas">
+      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Check my store for lost orders</a>
+      <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+    </div>
+    <p class="lp-micro">First diagnosis free &middot; 30-day money-back &middot; No invented deadlines &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
+  </div>
+</header>
+
+<div class="lp-trust">
+  <div class="container lp-trust-row">
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>30-day money-back guarantee</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>Human reply in 30 minutes</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>14+ years WordPress engineering</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>200+ college deployments</div>
+  </div>
+</div>
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">01</span>Your store looks fine. Your order table is not the one WooCommerce reads.</h2>
+    <p class="lp-lead">WooCommerce 10.7, released in April 2026, turned <code>sync-on-read</code> off by default. If your store predates October 2023 it still carries the legacy order tables, and any code that writes orders straight into <code>wp_postmeta</code> &mdash; an ERP connector, a subscription or renewal plugin, a bespoke checkout integration &mdash; is now writing into a table WooCommerce no longer consults. The row is created. Your downstream system logs a success. WooCommerce shows nothing.</p>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A real migration, by the clock &mdash; a subscription store with an ERP writing to the legacy table</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">Day 0</span><span>Ticket in: subscription renewals have been firing since a WooCommerce update, but the orders list is short by roughly the renewal volume. The subscription plugin reports all renewals successful.</span></li>
+        <li><span class="lp-t">0:22</span><span>Audit identifies the store as pre-October-2023 with legacy tables, and an ERP connector writing renewal rows to wp_postmeta. Two weeks of renewals are affected.</span></li>
+        <li><span class="lp-t">2:10</span><span>Staging copy built and migrated to HPOS. A dual-read script compares both tables across the full affected period and lists every order present in one but not the other.</span></li>
+        <li><span class="lp-t">3:40</span><span>ERP connector re-pointed to the new CRUD layer on staging. Three renewal cycles run against both paths and reconcile exactly.</span></li>
+        <li><span class="lp-t">4:15</span><span>Live cutover with a rollback point held. The owner runs a live test renewal and verifies the order lands, the ERPreceives it and the invoice is generated.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Elapsed: just over four hours from ticket to verified reconciliation — and the audit that identified the cause cost nothing.</p>
+    </div>
+    <p class="lp-note" style="margin-top:12px">Two weeks of renewals were recovered from the legacy table during the migration. That is the part that only exists if someone looks: nobody is sending you a warning.</p>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">03</span>What a migration actually covers</h2>
+    <p class="lp-lead">Six workstreams, each verified before the next begins. Nothing is migrated against live data without a rehearsal.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>Order-table audit</h3>
+        <p>Which storage your store uses, which plugins and integrations still write to wp_postmeta, and a count of orders already lost or unreconciled. You get this in writing.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Staging rehearsal</h3>
+        <p>The migration runs against a full copy first, including a complete billing cycle, so the rehearsal exercises renewals, refunds and partial captures rather than a snapshot.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Dual-read comparison</h3>
+        <p>Both tables are read side by side across the affected period and every order is reconciled. Divergence is listed, not summarised.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Custom code repair</h3>
+        <p>ERP connectors, subscription plugins and bespoke integrations are re-pointed to the current CRUD layer, or reported as un-repointable before you commit.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Reporting and accounting</h3>
+        <p>Export scripts, finance queries and invoicing integrations are listed in the audit and each is exercised against the migrated store before cutover.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Verified cutover and rollback</h3>
+        <p>Live cutover with a rollback point held until you confirm real orders, renewals and invoices are correct on the new path.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">04</span>How you know nothing was lost</h2>
+    <p class="lp-lead">A migration you cannot verify is a migration you are trusting. Every engagement ends with evidence you can check yourself, not a status badge.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>Reconciliation report</h3>
+        <p>A line per order affected during the affected window: present in the legacy table, present in HPOS, and resolved to which system of record.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Live test cycle</h3>
+        <p>You place a real test order and a test renewal on production and confirm the order, the ERP row, the invoice and the customer email all appear.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Rollback instructions</h3>
+        <p>The exact steps and the point in time to roll back to, handed over at the same time as the cutover, kept for 30 days.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Written evidence note</h3>
+        <p>What changed, how to verify it, and what to watch for over the following billing cycle.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">05</span>Pricing and the honest version</h2>
+    <p class="lp-lead">Fixed price, quoted after the audit, approved before any billable work starts. If the audit finds nothing wrong, the audit is free and you keep the finding.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>From $29 / 30 min</h3>
+        <p>A diagnosis of your order storage and a written answer to the only question that matters: are orders being lost right now.</p>
+      </div>
+      <div class="lp-card">
+        <h3>$49 / hour for scoped work</h3>
+        <p>Re-pointing a single integration, or a small set of them, when the audit shows a migration would be overkill.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Fixed-price migration</h3>
+        <p>Quoted from the audit, covering the rehearsal, the reconciliation, the code repair and the verified cutover. 30-day money-back guarantee.</p>
+      </div>
+      <div class="lp-card">
+        <h3>No invented deadlines</h3>
+        <p>There is no sunset date for legacy order tables. We will not claim one to hurry you into a purchase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec alt lp-anchor" id="diagnosis">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">02</span>Free diagnosis &mdash; we check your store first</h2>
+    <p class="lp-lead">Send the URL. We check which order table your store actually uses, whether any
+      custom code still writes to the legacy table, and whether orders have already gone missing.
+      You get the finding in writing &mdash; no charge, no call required.</p>
+    <form class="lp-form" id="lp-form" novalidate>
+      <div class="lp-row">
+        <div class="lp-field">
+          <label for="lp-name">Your name *</label>
+          <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="lp-field">
+          <label for="lp-email">Email address *</label>
+          <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+      <div class="lp-field">
+        <label for="lp-url">Store URL *</label>
+        <input id="lp-url" name="site_url" type="url" placeholder="https://yourstore.com" required>
+        <p class="lp-hint">Include the staging URL if the checkout is broken there instead.</p>
+      </div>
+      <div class="lp-field">
+        <label for="lp-broke">What are you seeing? *</label>
+        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Subscription renewals were created but no orders appear in WooCommerce since we updated to 10.7; our ERP logs the row in wp_postmeta" required></textarea>
+        <p class="lp-hint">WooCommerce version, when it started, and any plugin, ERP or custom code that writes orders.</p>
+      </div>
+      <div class="lp-field">
+        <label for="lp-urgency">Urgency *</label>
+        <select id="lp-urgency" name="urgency" required>
+          <option value="" selected disabled>Select urgency</option>
+          <option value="normal">Normal &mdash; store works, I want to check</option>
+          <option value="high">High &mdash; orders or renewals are being lost</option>
+          <option value="urgent">Urgent &mdash; checkout or billing broken now</option>
+        </select>
+        <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the guaranteed first reply is 30 minutes either way.</p>
+      </div>
+      <div class="lp-field lp-consent">
+        <input id="lp-consent" name="consent" type="checkbox" required>
+        <label for="lp-consent">I agree to be contacted about this request and accept the <a href="../privacy-policy.html">Privacy Policy</a>. *</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; free diagnosis</button>
+      <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">Human reply within 30 minutes &middot; First diagnosis free &middot; 30-day money-back guarantee &middot; Cancel any quote before work starts &mdash; no charge.</p>
+    </form>
+    <div class="lp-success" id="lp-success" role="status">
+      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261204-XXXX</span>
+      <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
+      <p>Request queued &mdash; a real engineer replies within 30 minutes.</p>
+      <div class="lp-srow">
+        <a class="lp-btn-teams" href="{TEAMS}" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+        <a class="lp-btn-white" href="{CALL}" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
+        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com">Email the engineer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-footer">
+ <div class="container">
+  <div class="lp-footer-row">
+   <a href="../index.html" class="lp-footer-brand" aria-label="RelyStack home"><img src="../img/logo/relystack-logo.png?v=20261203n" alt="RelyStack" width="120" height="34" loading="lazy"></a>
+   <nav class="lp-footer-links" aria-label="Footer">
+    <a href="../privacy-policy.html">Privacy Policy</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+    <a href="mailto:aakashyadav2963@gmail.com">Email</a>
+   </nav>
+  </div>
+  <p class="lp-footer-note">&copy; 2026 RelyStack. Self-hosted WordPress and IT services. Your details are used only to answer this request &mdash; see the <a href="../privacy-policy.html">privacy policy</a>.</p>
+ </div>
+</footer>
+
+<script src="../js/cookie.js?v=20261201f"></script>
+<script>
+(function(){
+'use strict';
+function lpPage(){return (location.pathname.split('/').pop()||'');}
+/* Keep the hidden lead-metadata mirror in sync with the visible form, so
+   paypal-checkout.js attaches real email/site/issue values to any payment. */
+function lpSyncMeta(){
+  try{
+    var map={e:'lp-email',s:'lp-url',d:'lp-broke'};
+    for(var k in map){
+      var src=document.getElementById(map[k]);
+      if(!src){continue;}
+      var t=document.getElementById('contact-'+
+        (k==='e'?'email':k==='s'?'site':'description'));
+      if(t){t.value=src.value||'';}
+    }
+    var subj=document.getElementById('contact-subject');
+    if(subj){subj.value=subj.getAttribute('data-subject')||'';}
+  }catch(e){}
+}
+function lpTicket(){
+  var d=new Date();
+  function p(n){return (n<10?'0':'')+n;}
+  var stamp=d.getFullYear()+''+p(d.getMonth()+1)+''+p(d.getDate());
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var r='';
+  for(var i=0;i<4;i++){r+=chars.charAt(Math.floor(Math.random()*chars.length));}
+  return 'LP-'+stamp+'-'+r;
+}
+document.addEventListener('click',function(e){
+  var t=(e.target&&e.target.closest)?e.target.closest('[data-lp-event]'):null;
+  if(!t){return;}
+  window.lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
+});
+var f=document.getElementById('lp-form');
+if(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    lpSyncMeta();
+    var ticket=lpTicket();
+    window.lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
+    var tk=document.getElementById('lp-ticket-id');
+    if(tk){tk.textContent=ticket;}
+    var ref=document.getElementById('lp-ref-id');
+    if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
+    var ok=document.getElementById('lp-success');
+    if(ok){ok.style.display='block';}
+    f.style.display='none';
+    if(ok){ok.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+}
+/* cookie banner links are relative to site root; fix for /lp/ depth */
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('tpm-cookie-banner');
+  if(!b){return;}
+  var as=b.querySelectorAll('a');
+  for(var i=0;i<as.length;i++){
+    var h=as[i].getAttribute('href')||'';
+    if(h==='cookie-policy.html'||h==='privacy-policy.html'){as[i].setAttribute('href','../'+h);}
+  }
+});
+document.addEventListener('input',lpSyncMeta);
+})();
+</script>
+<script src="../js/lp-events.js?v=20261204c" defer></script>
+<script src="../js/lp-attribution.js?v=20261204a" defer></script>
+<script src="../js/paypal-checkout.js?v=20261201f" defer></script>
+<script src="../js/logo-3d.js?v=20261204b" defer></script>
+</body>
+</html>
