@@ -30,7 +30,7 @@
     }
   };
 </script>
-<link rel="stylesheet" href="../css/style.css?v=20261204c">
+<link rel="stylesheet" href="../css/style.css?v=20261204d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -97,7 +97,7 @@
 }
 </script>
 <link rel="stylesheet" href="../css/animations.css?v=20261201f">
-<link rel="stylesheet" href="../css/support.css?v=20261203v">
+<link rel="stylesheet" href="../css/support.css?v=20261204d">
 <link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
 <link rel="stylesheet" href="../css/art.css?v=20261201f">
@@ -557,6 +557,34 @@ var f=document.getElementById('lp-form');
 if(f){
   f.addEventListener('submit',function(e){
     e.preventDefault();
+    /* empty-field gate (the form is novalidate): never show a fake success */
+    var _inv=[];[].forEach.call(f.elements,function(el){
+      if(!el.name||el.disabled||el.type==='submit'||el.type==='button')return;
+      var _bad=false;
+      if(el.type==='checkbox')_bad=!el.checked;
+      else if(el.required&&!String(el.value||'').trim())_bad=true;
+      else if(el.type==='email'&&el.value&&el.value.indexOf('@')<0)_bad=true;
+      else if(el.type==='url'&&el.value&&!/^https?:\/\//.test(el.value))_bad=true;
+      if(_bad)_inv.push(el);
+    });
+    if(_inv.length){
+      _inv.forEach(function(el){
+        el.style.borderColor='#dc2626';
+        var w=el.closest('.field')||el.parentElement;
+        if(w&&!w.querySelector('.lp-err')){
+          var m2=document.createElement('p');
+          m2.className='lp-err';
+          m2.setAttribute('style','color:#dc2626;font-size:.78rem;margin:4px 0 0');
+          m2.textContent=(el.type==='checkbox'?'Please tick this box so we can start work on your site.':'Please complete this field before you submit.');
+          w.appendChild(m2);
+        }
+      });
+      _inv[0].focus();
+      return;
+    }
+    /* clear prior errors on a valid submit */
+    [].forEach.call(f.querySelectorAll('.lp-err'),function(n){n.remove()});
+    [].forEach.call(f.elements,function(el){el.style.borderColor='';});
     var ticket=lpTicket();
     window.lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
     var tk=document.getElementById('lp-ticket-id');

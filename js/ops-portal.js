@@ -241,6 +241,8 @@
     kpis();
   }
 
+  window.renderTable = renderTable; /* inline oninput="renderTable()" reaches the global scope only through window */
+
   function renderTickets() {
     var rows = tickets.filter(function (t) { return ticketFilter === 'ALL' || t.status === ticketFilter; });
     var map = { open: 'bg-sky-50 text-sky-700 border-sky-200', in_progress: 'bg-amber-50 text-amber-700 border-amber-200', resolved: 'bg-emerald-50 text-brand-forest border-emerald-200', closed: 'bg-slate-100 text-slate-700 border-slate-300' };
