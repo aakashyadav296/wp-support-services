@@ -148,8 +148,21 @@
       lp_page: (location.pathname.split('/').pop() || ''),
       lp_form: f.id,
       lead_email_domain: (function () {
-        var i = f.querySelector('[name="email"], #lp-email');
-        var v = i && i.value ? String(i.value).split('@')[1] : '';
+        // Three naming schemes exist on the site: /ads/ pages use name="email",
+        // /lp/ pages use #lp-email, and a legacy variant uses #contact-email.
+        // Check the submitting form first, then the hidden ticket mirror that
+        // paypal-checkout.js keeps in sync, so a late-binding UI still reports.
+        var sel = '[name="email"], #lp-email, #contact-email, '
+                + '[name="e"], input[type="email"]';
+        var scopes = [f, document.getElementById('wps-ticket-form')];
+        var v = '';
+        for (var i = 0; i < scopes.length && !v; i++) {
+          if (!scopes[i]) continue;
+          var el = scopes[i].querySelector(sel);
+          if (el && el.value && el.value.indexOf('@') > 0) {
+            v = el.value.split('@')[1];
+          }
+        }
         return v || 'unknown';       // domain only — never the address
       })()
     });
@@ -157,8 +170,18 @@
 
   /* ------------------------------------------- expose for diagnostics --- */
   window.lpEventsDebug = function () {
+    // re-read: lp-attribution.js writes the URL-captured IDs into localStorage
+    // after this bus has already loaded, and its own wrapper owns the
+    // enrichment - so report the live state, not the module-load snapshot.
+    var live = store(KEY_IDS) || {};
+    var liveIds = {};
+    ['gclid', 'gbraid', 'wbraid'].forEach(function (k) { if (live[k]) liveIds[k] = live[k]; });
+    if (!Object.keys(liveIds).length) liveIds = ids;
+    var liveLabel = liveIds.gclid ? 'gclid=' + liveIds.gclid
+                   : liveIds.gbraid ? 'gbraid=' + liveIds.gbraid
+                   : liveIds.wbraid ? 'wbraid=' + liveIds.wbraid : '';
     return {
-      click_ids: ids, click_label: label(), landing: landing,
+      click_ids: liveIds, click_label: liveLabel, landing: landing,
       aw_configured: !!AW,
       conversion_map: CONV,
       queued_events: (store(QUEUE_KEY) || []).length
