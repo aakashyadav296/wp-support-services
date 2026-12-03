@@ -354,6 +354,13 @@ def api_cases():
         check(s8 in (200, 400), "API 28 bogus ticket status handled", f"HTTP {s8}")
     s9, j9 = api("/api/paypal/orders", "POST", {"tier": "emergency_29"})
     check(s9 in (404, 503), "API 31 PayPal endpoint fails safe pre-restart (404/503)", f"HTTP {s9}")
+    # magic-link endpoints: 404 on the old image, 200/404 (id check) on the new one
+    s11, j11 = api("/api/tickets/magic", "POST", {"id": "WPS-E2E-CHECK"})
+    check(s11 in (404, 200, 201), "API 33 magic-link endpoint live or failsafe", f"HTTP {s11}")
+    if s11 == 200:
+        tok = j11.get("token")
+        s12, j12 = api("/api/tickets/track?token=" + tok if tok else "/api/tickets/track?token=bad")
+        check(j12.get("ticket", {}).get("id") == "WPS-E2E-CHECK" or s12 == 404, "API 34 magic token resolves or fails safe", f"HTTP {s12}")
     s10, j10 = api("/api/stats")
     check(s10 == 200 and j10.get("tickets", 0) >= 0, "API 30 stats endpoint healthy", f"tickets={j10.get('tickets')}")
     check(head200(f"{SITE}/ops-portal.html") == 200 and head200(f"{SITE}/checkout/ticket.html") == 200 and head200(f"{SITE}/track-ticket.html") == 200, "API 31 all three portal pages serve 200")

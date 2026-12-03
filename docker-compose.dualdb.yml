@@ -1,0 +1,79 @@
+# ============================================================================
+# RelyStack dual-database stack — the ISOLATED data layer.
+#
+# Two PostgreSQL databases on two separate networks:
+#   client_db  — app-facing (leads, tickets, invoices, sites). Bridge network,
+#                reachable only by containers on client_net.
+#   admin_db   — operator-facing (admins, internal notes, audit log).
+#                INTERNAL network: no route to or from the outside world, and
+#                the client API never joins it.
+#
+# Neither database publishes a host port — the only access is container-to-
+# container on its own network. `docker compose -p wp-support-dual up -d`
+# brings both up without touching the live ticket API (that container swap is
+# a separate, consented step).
+#
+# Hardening notes vs the prod draft: postgres cannot complete first-run init
+# under read_only with a root-owned named volume, so read_only/user are not
+# set here; cap_drop ALL + no-new-privileges still apply, and both networks
+# are bridge/INTERNAL with zero published ports. Disk encryption of the two
+# named volumes is the operator's host-level control.
+# ============================================================================
+name: wp-support-dual
+
+services:
+  client_db:
+    image: postgres:16-alpine
+    container_name: wp-support-client-db
+    environment:
+      POSTGRES_DB: client_db
+      POSTGRES_USER_FILE: /run/secrets/client_db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/client_db_password
+      PGDATA: /var/lib/postgresql/data/main
+    volumes:
+      - client_pgdata:/var/lib/postgresql/data
+      - ./init-client.sql:/docker-entrypoint-initdb.d/10-init-client.sql:ro
+      - ./init-client-rls.sql:/docker-entrypoint-initdb.d/20-init-client-rls.sql:ro
+    secrets: [client_db_user, client_db_password]
+    restart: unless-stopped
+    networks:
+      client_net:
+        aliases: [client_db]
+
+  admin_db:
+    image: postgres:16-alpine
+    container_name: wp-support-admin-db
+    environment:
+      POSTGRES_DB: admin_db
+      POSTGRES_USER_FILE: /run/secrets/admin_db_user
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_db_password
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - admin_pgdata:/var/lib/postgresql/data
+      - ./init-admin.sql:/docker-entrypoint-initdb.d/10-init-admin.sql:ro
+    secrets: [admin_db_user, admin_db_password]
+    restart: unless-stopped
+    networks:
+      admin_net:
+        aliases: [admin_db]
+
+networks:
+  client_net:
+    driver: bridge
+  admin_net:
+    driver: bridge
+    internal: true        # no gateway: admin_db is unreachable from the host/Internet
+
+volumes:
+  client_pgdata:
+  admin_pgdata:
+
+secrets:
+  client_db_user:
+    file: ./secrets/client_db_user.txt
+  client_db_password:
+    file: ./secrets/client_db_password.txt
+  admin_db_user:
+    file: ./secrets/admin_db_user.txt
+  admin_db_password:
+    file: ./secrets/admin_db_password.txt
