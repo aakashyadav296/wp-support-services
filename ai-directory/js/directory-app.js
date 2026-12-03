@@ -91,12 +91,12 @@
     var html = '';
     if (t.featured) html += '<span class="featured-flag">EDITORS’ PICK</span>';
     html += '<span class="badge ' + badgeClass(t.pricing_type) + '">' + esc(t.pricing_type) + '</span>';
-    html += '<h3>' + esc(t.name) + '</h3>';
+    html += '<h3><a href="tool/' + esc(t.slug) + '.html" style="color:inherit;text-decoration:none;">' + esc(t.name) + '</a></h3>';
     html += '<p class="tagline">' + esc(t.tagline) + '</p>';
     html += '<div class="meta"><span class="cat">' + esc(t.task_category) + '</span>';
     html += '<button class="save' + (isSaved(t.slug) ? ' saved' : '') + '" type="button" aria-pressed="' + (isSaved(t.slug) ? 'true' : 'false') + '">';
     html += '<span aria-hidden="true">' + (isSaved(t.slug) ? '♥' : '♡') + '</span> ' + esc(String(t.saves_count + (isSaved(t.slug) ? 1 : 0))) + '</button></div>';
-    html += '<a class="visit" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">Visit tool ↗</a>';
+    html += '<div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;"><a class="visit" href="tool/' + esc(t.slug) + '.html">Full review &rarr;</a><a class="visit" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer" style="color:var(--muted-foreground,#6b7280);font-weight:500;">Visit tool &#8599;</a></div>';
     el.innerHTML = html;
     el.querySelector('.save').addEventListener('click', function (e) {
       e.stopPropagation();
@@ -110,6 +110,8 @@
       if (e.target.closest('a') || e.target.closest('.save')) return;
       openDetail(t);
     });
+    var h3a = el.querySelector('h3 a');
+    if (h3a) h3a.addEventListener('click', function (e) { e.stopPropagation(); });
     return el;
   }
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
@@ -158,7 +160,7 @@
     h += '<p>' + esc(t.tagline) + '</p>';
     h += '<dl class="kv"><dt>Free tier</dt><dd>' + esc(t.free_tier_details) + '</dd>';
     h += '<dt>Tags</dt><dd>' + (t.tags || []).map(esc).join(', ') + '</dd>';
-    h += '<dt>Links</dt><dd><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">Visit tool ↗</a>' + (t.github_repo ? ' · <a href="' + esc(t.github_repo) + '" target="_blank" rel="noopener noreferrer">Source ↗</a>' : '') + '</dd></dl>';
+    h += '<dt>Links</dt><dd><a href="tool/' + esc(t.slug) + '.html">Full review &rarr;</a> &middot; <a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">Visit tool &#8599;</a>' + (t.github_repo ? ' &middot; <a href="' + esc(t.github_repo) + '" target="_blank" rel="noopener noreferrer">Source &#8599;</a>' : '') + '</dd></dl>';
     h += '<p><button class="pill modal-save" type="button">' + (isSaved(t.slug) ? '♥ Saved' : '♡ Save for later') + '</button></p>';
     h += '<h3>Alternative to</h3><div class="alt-pills" id="alt-pills"></div>';
     h += '<h3>A prompt you can run</h3><div class="prompt-box" id="prompt-box"></div>';
