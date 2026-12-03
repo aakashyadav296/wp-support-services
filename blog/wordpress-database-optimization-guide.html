@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Database Optimization: Autoload, Revisions, Indexes | The People Meet</title>
+<meta name="description" content="Optimize WordPress database: audit autoloaded options, limit revisions, clean postmeta, add strategic indexes, WP-CLI commands, safe scheduling. Measurable performance gains.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress database optimization, wordpress autoload cleanup, wp_postmeta index, revision limit, wp-cli database optimization, mysql wordpress performance">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-database-optimization-guide.html">
+<meta property="og:title" content="WordPress Database Optimization: Autoload, Revisions, Indexes">
+<meta property="og:description" content="A production guide to WordPress database optimization: autoload audit, revision limits, postmeta cleanup, strategic indexes, WP-CLI commands, and safe scheduling.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Database Optimization: Autoload, Revisions, Indexes",
+ "description": "A production guide to WordPress database optimization: autoload audit, revision limits, postmeta cleanup, strategic indexes, WP-CLI commands, and safe scheduling.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-database-optimization-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is a healthy autoload size for WordPress?","acceptedAnswer":{"@type":"Answer","text":"300 KB to 1 MB is healthy. 3-8 MB indicates bloat from deleted plugins. Over 10 MB means every page load parses megabytes of junk options, adding 200-500ms to TTFB. Measure with: wp db query \"SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS autoload_mb FROM wp_options WHERE autoload = 'yes';\""}},
+  {"@type":"Question","name":"How many post revisions should I keep?","acceptedAnswer":{"@type":"Answer","text":"5-10 revisions per post is sufficient for editorial workflows. Unlimited revisions (the default) can grow wp_posts to millions of rows. Set in wp-config.php: define('WP_POST_REVISIONS', 5); For existing revisions, use wp-cli: wp post delete $(wp post list --post_type=revision --format=ids) --force."}},
+  {"@type":"Question","name":"Which indexes should I add to wp_postmeta?","acceptedAnswer":{"@type":"Answer","text":"The core indexes exist but are incomplete for common query patterns. Add a composite index for meta_key + post_id lookups: ALTER TABLE wp_postmeta ADD INDEX meta_key_post_id (meta_key(191), post_id); Also consider post_id_meta_key (post_id, meta_key(191)) for the reverse pattern. Index only the meta_keys your code actually filters on — each index slows writes."}},
+  {"@type":"Question","name":"Can I safely delete transients from the database?","acceptedAnswer":{"@type":"Answer","text":"Yes. Expired transients are only cleaned when accessed, so they accumulate. Delete with: wp db query \"DELETE FROM wp_options WHERE option_name LIKE '_transient_%' AND option_name NOT LIKE '_transient_timeout_%';\" Then move live transient reads to Redis object cache so they never hit MySQL again."}},
+  {"@type":"Question","name":"How do I find slow queries in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Enable MySQL slow query log at 1 second: SET GLOBAL slow_query_log = 'ON'; SET GLOBAL long_query_time = 1; SET GLOBAL log_queries_not_using_indexes = 'ON'; Run a day of traffic, then analyse with mysqldumpslow or pt-query-digest. Focus on queries hitting wp_options (autoload), wp_postmeta (meta_key filters), and wp_posts (taxonomy joins)."}},
+  {"@type":"Question","name":"When should I run database optimization — maintenance window or live?","acceptedAnswer":{"@type":"Answer","text":"Autoload cleanup and transient deletion: live, low impact. Revision deletion: live if using wp-cli batch (wp post delete --force), but schedule during low traffic. Index additions: maintenance window only — ALTER TABLE locks the table (or uses ALGORITHM=INPLACE in MySQL 8.0+ but still impacts write throughput). Schedule indexes for your quietest hour."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Database Optimization: Autoload, Revisions, Indexes</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>The WordPress database is the hidden bottleneck on most sites. Every page load reads the autoloaded options, joins postmeta without indexes, and scans revisions that nobody needs. This guide gives you the exact commands to measure, clean, and index — with the safety guards we use on the OculusIT university network (200+ sites) and Emeritus enterprise estates.</strong></p>
+
+<h2>Why Database Optimization Matters</h2>
+<p>A typical WordPress page executes 80-200 SQL queries. The slowest 5-10 queries dominate TTFB. The three largest contributors:</p>
+<ol>
+<li><strong>Autoloaded options:</strong> Every request reads all rows where <code>autoload = 'yes'</code>. Bloat here is a tax on every page.</li>
+<li><strong>Postmeta scans:</strong> Queries filtering by <code>meta_key</code> without a covering index scan the entire <code>wp_postmeta</code> table.</li>
+<li><strong>Revision bloat:</strong> Unlimited revisions inflate <code>wp_posts</code>, slowing <code>post_type</code> and <code>post_status</code> indexes.</li>
+</ol>
+<p>We routinely see 200-600ms TTFB reduction from database work alone — before touching PHP, Redis, or nginx.</p>
+
+<h2>1. Autoload Audit and Cleanup</h2>
+
+<h3>Measure Current Autoload</h3>
+<pre><code># Total autoload size in MB
+wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS autoload_mb FROM wp_options WHERE autoload = 'yes';"
+
+# Top 30 autoloaded options by size
+wp db query "SELECT option_name, ROUND(LENGTH(option_value)/1024, 2) AS size_kb FROM wp_options WHERE autoload = 'yes' ORDER BY size_kb DESC LIMIT 30;"
+
+# Count of autoloaded rows
+wp db query "SELECT COUNT(*) AS autoload_count FROM wp_options WHERE autoload = 'yes';"
+</code></pre>
+
+<p><strong>Thresholds:</strong></p>
+<ul>
+<li><strong>0-1 MB:</strong> Healthy. No action needed.</li>
+<li><strong>1-3 MB:</strong> Review top offenders. Likely a few large options from active plugins.</li>
+<li><strong>3-8 MB:</strong> Bloat. Almost certainly includes deleted plugin leftovers.</li>
+<li><strong>> 8 MB:</strong> Critical. Every page load parses megabytes. Immediate cleanup required.</li>
+</ul>
+
+<h3>Identify Orphaned Options</h3>
+<p>Options belonging to deleted plugins are safe to remove <em>only after</em> confirming the plugin is gone and the prefix matches.</p>
+<pre><code># List all distinct option prefixes (first segment before _)
+wp db query "SELECT SUBSTRING_INDEX(option_name, '_', 1) AS prefix, COUNT(*) AS count, ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS mb FROM wp_options WHERE autoload = 'yes' GROUP BY prefix ORDER BY mb DESC;"
+
+# For a specific prefix (e.g., 'oldplugin'), verify plugin is deleted
+wp plugin list --field=name | grep -i oldplugin || echo "Plugin not installed — safe to clean"
+
+# Dry-run delete (show what would be deleted)
+wp db query "SELECT option_name, ROUND(LENGTH(option_value)/1024, 2) AS kb FROM wp_options WHERE autoload = 'yes' AND option_name LIKE 'oldplugin_%';"
+
+# Actual delete (after verification)
+wp db query "DELETE FROM wp_options WHERE autoload = 'yes' AND option_name LIKE 'oldplugin_%';"
+</code></pre>
+
+<h3>Common Bloated Options</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Option Pattern</th><th style="padding:8px;border:1px solid #e5e5ea;">Typical Source</th><th style="padding:8px;border:1px solid #e5e5ea;">Action</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>wpseo_*</code> (large)</td><td style="padding:8px;border:1px solid #e5e5ea;">Yoast SEO</td><td style="padding:8px;border:1px solid #e5e5ea;">Keep — active plugin. Check Yoast tools for cleanup.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>_transient_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Core / plugins</td><td style="padding:8px;border:1px solid #e5e5ea;">Delete expired (see Transients section).</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>jetpack_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Jetpack</td><td style="padding:8px;border:1px solid #e5e5ea;">Keep if active; delete if Jetpack removed.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>elementor_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Elementor</td><td style="padding:8px;border:1px solid #e5e5ea;">Keep if active.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>wpr_*</code>, <code>wprocket_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">WP Rocket</td><td style="padding:8px;border:1px solid #e5e5ea;">Keep if active.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>redux_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Redux Framework</td><td style="padding:8px;border:1px solid #e5e5ea;">Often orphaned after theme change.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>fusion_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Avada/Fusion Builder</td><td style="padding:8px;border:1px solid #e5e5ea;">Often orphaned after theme change.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>vc_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">WPBakery</td><td style="padding:8px;border:1px solid #e5e5ea;">Often orphaned after theme change.</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>td_*</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Newspaper theme</td><td style="padding:8px;border:1px solid #e5e5ea;">Often orphaned after theme change.</td></tr>
+</tbody>
+</table>
+
+<h2>2. Revision Limits and Cleanup</h2>
+
+<h3>Set Revision Limit</h3>
+<p>Add to <code>wp-config.php</code> (before <code>/* That's all, stop editing! */</code>):</p>
+<pre><code>define('WP_POST_REVISIONS', 5);  // Keep 5 revisions per post
+// define('WP_POST_REVISIONS', false); // Disable entirely (not recommended for editorial teams)
+</code></pre>
+
+<p>This only affects <em>future</em> revisions. Existing revisions must be cleaned separately.</p>
+
+<h3>Clean Existing Revisions</h3>
+<pre><code># Count revisions
+wp db query "SELECT COUNT(*) FROM wp_posts WHERE post_type = 'revision';"
+
+# Delete all revisions (irreversible)
+wp post delete $(wp post list --post_type=revision --format=ids) --force
+
+# Or delete revisions older than 30 days, keeping latest 5 per post
+wp post list --post_type=revision --format=ids --post_status=inherit | while read id; do
+  # Complex logic better done via SQL
+  :
+done
+</code></pre>
+
+<p>For large sites, use a batched SQL approach to avoid long locks:</p>
+<pre><code># Delete in batches of 1000
+while true; do
+  DELETED=$(wp db query "DELETE FROM wp_posts WHERE post_type = 'revision' LIMIT 1000;" 2>&1 | grep -o '[0-9]*' | head -1)
+  [[ "$DELETED" -eq 0 ]] && break
+  echo "Deleted $DELETED revisions"
+  sleep 1
+done
+</code></pre>
+
+<h2>3. Postmeta Cleanup and Indexing</h2>
+
+<h3>Audit Postmeta Size</h3>
+<pre><code># Total postmeta rows and size
+wp db query "SELECT COUNT(*) AS rows, ROUND(SUM(LENGTH(meta_value))/1024/1024, 2) AS mb FROM wp_postmeta;"
+
+# Top meta_keys by row count
+wp db query "SELECT meta_key, COUNT(*) AS cnt FROM wp_postmeta GROUP BY meta_key ORDER BY cnt DESC LIMIT 30;"
+
+# Top meta_keys by data size
+wp db query "SELECT meta_key, ROUND(SUM(LENGTH(meta_value))/1024/1024, 2) AS mb FROM wp_postmeta GROUP BY meta_key ORDER BY mb DESC LIMIT 20;"
+</code></pre>
+
+<h3>Remove Orphaned Postmeta</h3>
+<p>Postmeta rows with <code>post_id</code> not existing in <code>wp_posts</code> are safe to delete.</p>
+<pre><code># Count orphans
+wp db query "SELECT COUNT(*) FROM wp_postmeta pm LEFT JOIN wp_posts p ON pm.post_id = p.ID WHERE p.ID IS NULL;"
+
+# Delete orphans
+wp db query "DELETE pm FROM wp_postmeta pm LEFT JOIN wp_posts p ON pm.post_id = p.ID WHERE p.ID IS NULL;"
+</code></pre>
+
+<h3>Remove Known Bloated Meta Keys</h3>
+<p>Common culprits from deleted plugins:</p>
+<pre><code># _edit_lock, _edit_last — core, keep
+# _wp_old_slug — core redirect slugs, keep if permalinks changed recently
+# _yoast_wpseo_* — Yoast, keep if active
+# _elementor_* — Elementor, keep if active
+# _vc_* — WPBakery, often orphaned
+# _fusion_* — Avada, often orphaned
+# _td_* — Newspaper, often orphaned
+# _wpr_* — WP Rocket, keep if active
+
+# Example: delete orphaned elementor meta if Elementor not active
+wp plugin list --field=name | grep -qi elementor || \
+  wp db query "DELETE FROM wp_postmeta WHERE meta_key LIKE '_elementor_%';"
+</code></pre>
+
+<h3>Strategic Indexes for wp_postmeta</h3>
+<p>WordPress core creates these indexes:</p>
+<ul>
+<li><code>PRIMARY KEY (meta_id)</code></li>
+<li><code>INDEX post_id (post_id)</code></li>
+<li><code>INDEX meta_key (meta_key(191))</code></li>
+</ul>
+
+<p>Missing: composite indexes for the query patterns plugins actually use.</p>
+
+<h4>Index 1: meta_key + post_id (most common)</h4>
+<p>Used when a plugin queries "all posts with meta_key = 'xyz'".</p>
+<pre><code>ALTER TABLE wp_postmeta ADD INDEX meta_key_post_id (meta_key(191), post_id) ALGORITHM=INPLACE, LOCK=NONE;
+</code></pre>
+
+<h4>Index 2: post_id + meta_key (reverse pattern)</h4>
+<p>Used when querying "all meta for post_id = 123 where meta_key = 'xyz'".</p>
+<pre><code>ALTER TABLE wp_postmeta ADD INDEX post_id_meta_key (post_id, meta_key(191)) ALGORITHM=INPLACE, LOCK=NONE;
+</code></pre>
+
+<h4>Index 3: For WooCommerce order meta</h4>
+<pre><code>ALTER TABLE wp_postmeta ADD INDEX wc_order_meta (meta_key(191), meta_value(191), post_id) ALGORITHM=INPLACE, LOCK=NONE;
+</code></pre>
+
+<p><strong>Critical:</strong> Run <code>EXPLAIN</code> on your actual slow queries first. Add indexes only for the <code>meta_key</code> values that appear in the slow query log. Each index adds ~10-20% write overhead on <code>wp_postmeta</code>.</p>
+
+<h3>Verify Index Usage</h3>
+<pre><code># After adding indexes, run a day of traffic then check
+wp db query "SELECT * FROM sys.schema_unused_indexes WHERE object_schema = DATABASE() AND object_name = 'wp_postmeta';"
+# If an index shows up here after 24h of traffic, drop it
+</code></pre>
+
+<h2>4. Transients Cleanup</h2>
+
+<h3>The Problem</h3>
+<p>Transients are stored in <code>wp_options</code> with names <code>_transient_*</code> and <code>_transient_timeout_*</code>. Expired transients are only deleted when <em>read again</em>, so abandoned ones accumulate forever.</p>
+
+<h3>Clean Expired Transients</h3>
+<pre><code># Count expired transients
+wp db query "SELECT COUNT(*) FROM wp_options WHERE option_name LIKE '_transient_timeout_%' AND CAST(option_value AS UNSIGNED) < UNIX_TIMESTAMP();"
+
+# Delete expired transients (both value and timeout rows)
+wp db query "DELETE FROM wp_options WHERE option_name LIKE '_transient_%' AND option_name NOT LIKE '_transient_timeout_%' AND option_name IN (SELECT option_name FROM wp_options WHERE option_name LIKE '_transient_timeout_%' AND CAST(option_value AS UNSIGNED) < UNIX_TIMESTAMP());"
+
+# Simpler: delete all transients (they regenerate on demand)
+wp transient delete --all --allow-root
+</code></pre>
+
+<h3>Move Transients to Redis</h3>
+<p>With Redis object cache active, transients are stored in Redis, not MySQL. This eliminates transient bloat entirely.</p>
+<pre><code># Verify Redis object cache is active
+wp redis status --allow-root
+
+# Transients now use Redis — no MySQL bloat possible
+</code></pre>
+
+<h2>5. Finding and Fixing Slow Queries</h2>
+
+<h3>Enable Slow Query Log</h3>
+<pre><code># MySQL 8.0+ (run as root MySQL user)
+SET GLOBAL slow_query_log = 'ON';
+SET GLOBAL long_query_time = 1;           -- Log queries > 1 second
+SET GLOBAL log_queries_not_using_indexes = 'ON';
+SET GLOBAL slow_query_log_file = '/var/log/mysql/slow.log';
+
+# Verify
+SHOW VARIABLES LIKE 'slow_query%';
+</code></pre>
+
+<p>Let it run for 24 hours (or a full traffic cycle), then analyse:</p>
+<pre><code># Using mysqldumpslow (built-in)
+mysqldumpslow -s t -t 20 /var/log/mysql/slow.log
+
+# Using pt-query-digest (Percona Toolkit — better)
+pt-query-digest /var/log/mysql/slow.log --limit 20
+</code></pre>
+
+<h3>Common Slow Query Patterns and Fixes</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Pattern</th><th style="padding:8px;border:1px solid #e5e5ea;">Cause</th><th style="padding:8px;border:1px solid #e5e5ea;">Fix</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>SELECT * FROM wp_options WHERE option_name = '...'</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Autoload scan (no index on option_name for non-autoload)</td><td style="padding:8px;border:1px solid #e5e5ea;">Reduce autoload; add index if needed: ALTER TABLE wp_options ADD INDEX option_name (option_name);</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>SELECT * FROM wp_postmeta WHERE meta_key = '...' AND meta_value = '...'</code></td><td style="padding:8px;border:1px solid #e5e5ea;">No composite index</td><td style="padding:8px;border:1px solid #e5e5ea;">Add meta_key_post_id index</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>SELECT * FROM wp_posts JOIN wp_term_relationships ...</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Taxonomy query without proper indexes</td><td style="padding:8px;border:1px solid #e5e5ea;">Ensure term_taxonomy_id indexes exist; limit posts_per_page</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>SELECT * FROM wp_posts WHERE post_type = 'post' AND post_status = 'publish' ORDER BY post_date DESC LIMIT 10</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Large wp_posts table, filesort</td><td style="padding:8px;border:1px solid #e5e5ea;">Add composite index: (post_type, post_status, post_date); clean revisions</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>SELECT option_value FROM wp_options WHERE autoload = 'yes'</code></td><td style="padding:8px;border:1px solid #e5e5ea;">Autoload bloat</td><td style="padding:8px;border:1px solid #e5e5ea;">Clean autoload (Section 1)</td></tr>
+</tbody>
+</table>
+
+<h2>6. Safe Scheduling: When to Run What</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Operation</th><th style="padding:8px;border:1px solid #e5e5ea;">Impact</th><th style="padding:8px;border:1px solid #e5e5ea;">Schedule</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Autoload audit (read only)</td><td style="padding:8px;border:1px solid #e5e5ea;">None</td><td style="padding:8px;border:1px solid #e5e5ea;">Any time</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Autoload cleanup (delete)</td><td style="padding:8px;border:1px solid #e5e5ea;">Low — single DELETE</td><td style="padding:8px;border:1px solid #e5e5ea;">Low traffic window</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Revision deletion</td><td style="padding:8px;border:1px solid #e5e5ea;">Medium — DELETE on wp_posts</td><td style="padding:8px;border:1px solid #e5e5ea;">Batch during low traffic (02:00-04:00)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Postmeta orphan cleanup</td><td style="padding:8px:border:1px solid #e5e5ea;">Low-Medium</td><td style="padding:8px:border:1px solid #e5e5ea;">Low traffic window</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Transient deletion</td><td style="padding:8px:border:1px solid #e5e5ea;">Low</td><td style="padding:8px:border:1px solid #e5e5ea;">Any time</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Index creation (ALTER TABLE)</td><td style="padding:8px:border:1px solid #e5e5ea;">High — table rebuild/lock</td><td style="padding:8px:border:1px solid #e5e5ea;">Maintenance window ONLY (quietest hour)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Table optimization (OPTIMIZE TABLE)</td><td style="padding:8px:border:1px solid #e5e5ea;">High — full rebuild</td><td style="padding:8px:border:1px solid #e5e5ea;">Maintenance window ONLY</td></tr>
+</tbody>
+</table>
+
+<h3>Cron Schedule Example (system cron, not WP-Cron)</h3>
+<pre><code># /etc/cron.d/wp-db-maintenance
+# Runs as www-data user
+
+# Daily: transient cleanup (safe, fast)
+0 3 * * * www-data cd /var/www/html && wp transient delete --all --allow-root > /dev/null 2>&1
+
+# Weekly: autoload audit (read only, logs to file)
+0 4 * * 0 www-data cd /var/www/html && wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS autoload_mb FROM wp_options WHERE autoload = 'yes';" >> /var/log/wp-autoload-audit.log 2>&1
+
+# Monthly: revision cleanup (batched, during maintenance window)
+0 2 1 * * www-data /usr/local/bin/wp-revision-cleanup.sh >> /var/log/wp-revision-cleanup.log 2>&1
+
+# Quarterly: index analysis (read only)
+0 3 1 */3 * www-data cd /var/www/html && mysqldumpslow -s t -t 20 /var/log/mysql/slow.log >> /var/log/wp-slow-query-report.log 2>&1
+</code></pre>
+
+<h2>7. Verification: Prove It Worked</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-db-optimization.sh
+set -euo pipefail
+
+echo "=== Database Optimization Verification ==="
+
+# 1. Autoload size
+AUTOLOAD_MB=$(wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) FROM wp_options WHERE autoload = 'yes';" --skip-column-names)
+echo "Autoload: ${AUTOLOAD_MB} MB (target: < 1 MB)"
+
+# 2. Revision count
+REV_COUNT=$(wp db query "SELECT COUNT(*) FROM wp_posts WHERE post_type = 'revision';" --skip-column-names)
+echo "Revisions: ${REV_COUNT} (target: < 5 per post)"
+
+# 3. Postmeta orphans
+ORPHANS=$(wp db query "SELECT COUNT(*) FROM wp_postmeta pm LEFT JOIN wp_posts p ON pm.post_id = p.ID WHERE p.ID IS NULL;" --skip-column-names)
+echo "Postmeta orphans: ${ORPHANS} (target: 0)"
+
+# 4. Transient count
+TRANSIENTS=$(wp db query "SELECT COUNT(*) FROM wp_options WHERE option_name LIKE '_transient_%' AND option_name NOT LIKE '_transient_timeout_%';" --skip-column-names)
+echo "Transients in DB: ${TRANSIENTS} (target: 0 if Redis active)"
+
+# 5. Index usage (run after 24h traffic)
+echo "Unused indexes on wp_postmeta:"
+wp db query "SELECT * FROM sys.schema_unused_indexes WHERE object_schema = DATABASE() AND object_name = 'wp_postmeta';"
+
+# 6. Slow query log (last 24h)
+echo "Top 5 slow queries (last 24h):"
+mysqldumpslow -s t -t 5 /var/log/mysql/slow.log 2>/dev/null || echo "Slow log not available"
+
+# 7. TTFB check (origin, median of 10)
+echo "Origin TTFB (median of 10):"
+for i in {1..10}; do
+  curl -o /dev/null -s -w "%{time_starttransfer}\n" https://example.com/ 2>/dev/null
+done | sort -n | awk 'NR==5 {print $1 "s (median)"}'
+
+echo "Verification complete."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Running OPTIMIZE TABLE on production during peak hours.</strong> It locks the table for the duration. Schedule in maintenance window only.</li>
+<li><strong>Adding indexes blindly.</strong> Every index slows writes. Only index <code>meta_key</code> values that appear in the slow query log.</li>
+<li><strong>Deleting revisions without a backup.</strong> <code>wp post delete --force</code> is irreversible. Export the database first.</li>
+<li><strong>Cleaning autoload without verifying plugin status.</strong> Deleting active plugin options breaks functionality. Check <code>wp plugin list</code> first.</li>
+<li><strong>Ignoring the slow query log.</strong> You cannot fix what you do not measure. Enable it, wait 24h, analyse.</li>
+<li><strong>Running WP-Cron for database maintenance.</strong> WP-Cron runs on visitor requests. Use system cron for predictable, non-blocking execution.</li>
+<li><strong>Not verifying index usage after creation.</strong> An unused index is pure write overhead. Check <code>sys.schema_unused_indexes</code> after 24h.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is a healthy autoload size for WordPress?</strong> 300 KB to 1 MB is healthy. 3-8 MB indicates bloat from deleted plugins. Over 10 MB means every page load parses megabytes of junk options, adding 200-500ms to TTFB. Measure with: <code>wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024/1024, 2) AS autoload_mb FROM wp_options WHERE autoload = 'yes';"</code></p>
+<p><strong>How many post revisions should I keep?</strong> 5-10 revisions per post is sufficient for editorial workflows. Unlimited revisions (the default) can grow wp_posts to millions of rows. Set in wp-config.php: <code>define('WP_POST_REVISIONS', 5);</code> For existing revisions, use wp-cli: <code>wp post delete $(wp post list --post_type=revision --format=ids) --force</code>.</p>
+<p><strong>Which indexes should I add to wp_postmeta?</strong> The core indexes exist but are incomplete for common query patterns. Add a composite index for meta_key + post_id lookups: <code>ALTER TABLE wp_postmeta ADD INDEX meta_key_post_id (meta_key(191), post_id);</code> Also consider <code>post_id_meta_key (post_id, meta_key(191))</code> for the reverse pattern. Index only the meta_keys your code actually filters on — each index slows writes.</p>
+<p><strong>Can I safely delete transients from the database?</strong> Yes. Expired transients are only cleaned when accessed, so they accumulate. Delete with: <code>wp db query "DELETE FROM wp_options WHERE option_name LIKE '_transient_%' AND option_name NOT LIKE '_transient_timeout_%';"</code> Then move live transient reads to Redis object cache so they never hit MySQL again.</p>
+<p><strong>How do I find slow queries in WordPress?</strong> Enable MySQL slow query log at 1 second: <code>SET GLOBAL slow_query_log = 'ON'; SET GLOBAL long_query_time = 1; SET GLOBAL log_queries_not_using_indexes = 'ON';</code> Run a day of traffic, then analyse with <code>mysqldumpslow</code> or <code>pt-query-digest</code>. Focus on queries hitting wp_options (autoload), wp_postmeta (meta_key filters), and wp_posts (taxonomy joins).</p>
+<p><strong>When should I run database optimization — maintenance window or live?</strong> Autoload cleanup and transient deletion: live, low impact. Revision deletion: live if using wp-cli batch (<code>wp post delete --force</code>), but schedule during low traffic. Index additions: maintenance window only — <code>ALTER TABLE</code> locks the table (or uses <code>ALGORITHM=INPLACE</code> in MySQL 8.0+ but still impacts write throughput). Schedule indexes for your quietest hour.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-redis-object-caching-guide.html">Redis object caching guide</a> shows how to move transient and options reads off MySQL entirely, and the <a href="../services/catalog/database-cleanup-query-optimization.html">database cleanup and query optimisation service</a> executes this work end to end. For the full performance picture, see the <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimization guide</a>.</p>
+
+<div class="cta-box">
+<h3>Need Measurable Database Optimization?</h3>
+<p>We audit, clean, index, and verify with before/after TTFB numbers. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Database Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

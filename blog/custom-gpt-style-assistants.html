@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Custom GPT-Style Assistants on Your Own Infrastructure</title>
+<meta name="description" content="Build custom GPT-style assistants on your stack: AnythingLLM or LibreChat, versioned prompts, scoped tools, an evaluation harness and rollout gates.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="custom gpt assistant self-hosted, anythingllm assistant, librechat custom assistant, system prompt version control, ai evaluation harness, internal ai assistant infrastructure">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/custom-gpt-style-assistants.html">
+<meta property="og:title" content="Building Custom GPT-Style Assistants on Your Own Infrastructure">
+<meta property="og:description" content="A practitioner guide to self-hosted assistants: the stack, system prompts as versioned files, tool scoping, an evaluation harness, and rollout gates that stop bad releases.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Building Custom GPT-Style Assistants on Your Own Infrastructure",
+ "description": "Build custom GPT-style assistants on your stack: AnythingLLM or LibreChat, versioned prompts, scoped tools, an evaluation harness and rollout gates.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/custom-gpt-style-assistants.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Why self-host a custom assistant instead of using a hosted GPT builder?","acceptedAnswer":{"@type":"Answer","text":"Data boundary, version control and cost. On your own infrastructure the system prompts, retrieval corpus and conversation history stay inside your boundary; prompts and tools live in git with review; and per-token cost at organisational volume undercuts per-seat platform pricing. Hosted builders are fine for prototypes and wrong for anything with customer or employee data."}},
+  {"@type":"Question","name":"What infrastructure does a self-hosted assistant need?","acceptedAnswer":{"@type":"Answer","text":"A gateway (AnythingLLM or LibreChat), a model endpoint (an OpenAI-compatible API under your key, or a local vLLM/Ollama server), a vector store for retrieval, SSO in front, and TLS via reverse proxy. A 2 vCPU / 4 GB box carries the gateway and retrieval when the model is remote; local models move to GPU hardware."}},
+  {"@type":"Question","name":"Why should system prompts be versioned files?","acceptedAnswer":{"@type":"Answer","text":"Because the prompt is the assistant's behaviour, and behaviour that cannot be diffed cannot be reviewed, rolled back or debugged. A prompt in a git repository gets code review, a change history, and an evaluation run on every change — none of which is possible for a text box edited in a UI."}},
+  {"@type":"Question","name":"How should tools be scoped for an assistant?","acceptedAnswer":{"@type":"Answer","text":"Per-assistant allowlists with least privilege: read-only credentials first, each tool validating its own inputs, explicit timeouts, and no tool that can delete, pay or send without a separate approval path. An assistant's tool list is an access-control decision, not a convenience."}},
+  {"@type":"Question","name":"What does an evaluation harness for an assistant look like?","acceptedAnswer":{"@type":"Answer","text":"A fixed set of 30-50 golden questions with expected answers and expected tool calls, run automatically on every prompt, tool or corpus change. It scores correctness, refusal behaviour and tool choice, and a regression blocks the release the same way a failing test blocks a merge."}},
+  {"@type":"Question","name":"What are the rollout gates before an assistant goes live?","acceptedAnswer":{"@type":"Answer","text":"Four gates: internal dogfooding with the team that will depend on it, a pilot group of friendly users, limited production with a defined user set and kill switch, then general availability. Each gate has written criteria — evaluation pass, error rate, feedback themes — and each can send the release back."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Building Custom GPT-Style Assistants on Your Own Infrastructure</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">AI Automation</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A custom GPT-style assistant is a system prompt, a set of scoped tools and a retrieval corpus assembled around a model endpoint you control — deployed on infrastructure you own, so that the prompts, the documents and the conversation history never leave your boundary.</strong> The hosted GPT builders proved the interaction pattern; they also proved its limits: your prompts sit in someone else's tenant, your knowledge base uploads with it, version control means retyping a text box, and the tools stop where their platform stops. This guide is the self-hosted equivalent done properly — the stack, prompt versioning, tool scoping, the evaluation harness and the rollout gates. It is the method behind the <a href="../services/catalog/custom-gpt-style-assistants.html">custom GPT-style assistants</a> service, and the same discipline described for support channels on the <a href="../services/catalog/ai-support-chatbot-for-wordpress.html">AI support chatbot for WordPress</a> page.</p>
+
+<h2>Why self-host the assistant at all</h2>
+<p>Four reasons, in the order they usually decide projects:</p>
+<ul>
+<li><strong>Data boundary:</strong> an internal assistant reads HR policies, contracts, student records, client documentation. Under GDPR that processing needs a lawful basis, a processor agreement or your own infrastructure — and "your own infrastructure" is the only option that ends the argument in a sentence. Estates like OculusIT's 200+ colleges and institutions under the GUS group such as Arden University and LSBF hold exactly the categories of data that cannot be pasted into a hosted builder.</li>
+<li><strong>Version control:</strong> on hosted builders the prompt is a field in a form. Self-hosted, it is a file with history, review and rollback — the difference between an assistant and a rumour.</li>
+<li><strong>Cost shape:</strong> per-seat platform pricing scales with headcount; token costs scale with usage. A 200-person organisation asking questions daily is hundreds of dollars per month of tokens, not thousands of dollars per month of seats.</li>
+<li><strong>Tool depth:</strong> self-hosted assistants call your systems directly — ticketing, CRM, internal APIs — with your authentication, not through a plugin marketplace's idea of integration.</li>
+</ul>
+
+<h2>The stack, concretely</h2>
+<p>Five components, each swappable:</p>
+<pre><code>Gateway        AnythingLLM (workspaces, per-assistant prompts) or
+               LibreChat (multi-model routing, agents)
+Model          OpenAI-compatible endpoint: hosted API under your key,
+               or local vLLM/Ollama (llama-3.1-8b-instruct Q4 and up)
+Retrieval      Chroma or pgvector; corpus re-embedded on docs deploys
+Tools          webhooks/MCP servers wrapping internal APIs, scoped
+Auth           SSO (OIDC/SAML) in front of the gateway
+TLS            reverse proxy (Traefik/Nginx), never plain HTTP</code></pre>
+<p>Gateway choice is a coin with two sides: AnythingLLM gives per-workspace assistants with independent prompts and corpora — the fastest path to "one assistant per team"; LibreChat gives multi-model routing and agent nodes in one interface — the better fit when different assistants should share tools. Sizing: the gateway and retrieval run on 2 vCPU / 4 GB with a remote model; local models need GPU capacity per the model card (an 8B Q4 model wants 8 GB+ of VRAM). Redis joins when sessions or rate limiting need shared state — the deployment notes on <a href="../services/catalog/mongodb-redis-deployment.html">MongoDB and Redis deployment</a> cover that layer, and the full gateway configuration is on the <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment and configuration</a> page. For assistants that must not be locked to one provider, the <a href="../services/catalog/multi-model-ai-chat-setup.html">multi-model AI chat setup</a> page covers routing two or three model endpoints behind one interface — a decision that pays off the first time a provider has an outage.</p>
+
+<h2>System prompts as versioned files</h2>
+<p>The prompt is code. Treat it like code:</p>
+<pre><code>assistants/
+  it-help/
+    system.md           # the system prompt, versioned
+    tools.yaml          # tool allowlist + credentials reference
+    eval/
+      golden.jsonl      # question / expected answer / expected tool
+      results-2026-12.md
+    CHANGELOG.md</code></pre>
+<p>Rules that make this real rather than ceremonial:</p>
+<ul>
+<li><strong>Every change is a commit</strong> with a message stating what behaviour it fixes. "Tweaked tone" is not a change message; "stops quoting 2025 tuition fees from stale corpus" is.</li>
+<li><strong>Every change runs the evaluation harness</strong> before merge. A prompt that fixes one answer and breaks five is caught by the diff, not by a user.</li>
+<li><strong>The deployed assistant pins a prompt version</strong> — the gateway references the file, deployments promote a version, and any transcript can be traced to the exact prompt that produced it.</li>
+<li><strong>No edits in the UI.</strong> If the gateway exposes prompt editing, treat it as read-only in practice; the repository is the source of truth.</li>
+</ul>
+<p>The prompt itself should state scope ("you answer questions about X using provided documents"), refusal behaviour ("if the documents do not cover it, say so and link the contact"), tool etiquette, and output format. Keep it under a few hundred words; the corpus carries the knowledge, the prompt carries the behaviour.</p>
+
+<h2>Tool scoping: the access-control decision</h2>
+<p>Tools are where assistants become useful and dangerous in the same commit. Scoping rules:</p>
+<ul>
+<li><strong>Allowlist per assistant:</strong> the IT assistant gets <code>ticket.search</code>, <code>ticket.create</code>, <code>kb.search</code> — not the API keys of everything the platform could reach.</li>
+<li><strong>Read-only first:</strong> an assistant earns write access after weeks of clean read-only operation, and write tools stay narrow (create, never delete; draft, never send).</li>
+<li><strong>Each tool validates its own inputs</strong> — IDs must exist, amounts must be in range — because the model will eventually pass something malformed.</li>
+<li><strong>Timeouts and failure behaviour:</strong> a tool that times out returns an error the assistant can express ("I couldn't reach the ticket system — try again or contact IT"), never a silent hallucinated result.</li>
+<li><strong>Approval path for consequential actions:</strong> anything money- or customer-facing goes through the human-gate pattern described in <a href="agentic-ai-workflows.html">agentic AI workflows that actually pay for themselves</a>.</li>
+<li><strong>Credentials are the gateway's, never the prompt's:</strong> no API keys in system prompts, ever — they end up in transcripts and screenshots.</li>
+</ul>
+<p>The injection surface grows with tool count; the wrapping and hardening techniques are the same ones documented for production MCP deployments in <a href="securing-wordpress-mcp-ai-agents-production.html">securing WordPress MCP and AI agents in production</a>.</p>
+
+<h2>The evaluation harness</h2>
+<p>Without a harness, prompt changes are vibes with a changelog. With one, they are engineering. The harness is a fixed question set plus a scorer:</p>
+<ul>
+<li><strong>30-50 golden questions</strong> drawn from real usage: the common asks, the tricky refusals (out of scope, stale data), and every tool path the assistant can take.</li>
+<li><strong>Expected outcomes per question:</strong> the correct answer (or its key facts), the correct tool call, or the correct refusal.</li>
+<li><strong>Automated run on every change</strong> — a script that replays the set against a pinned model and prompt version, and writes a results file into the repo next to the prompt.</li>
+<li><strong>Regression gate:</strong> a new prompt version that drops accuracy below the previous version does not ship. Same rule as failing tests.</li>
+</ul>
+<pre><code>python eval/run.py --assistant it-help \
+  --model gpt-4o-mini --prompt assistants/it-help/system.md \
+  --golden assistants/it-help/eval/golden.jsonl
+# → correctness 94/100, refusals 5/5, tool-choice 12/12, p95 2.8s</code></pre>
+<p>Re-run the harness on model changes too — a model upgrade is a behaviour change, and the harness is the only objective way to see it before users do. Grow the golden set from real transcripts: every incorrect answer a reviewer catches becomes a golden question with the expected behaviour recorded.</p>
+
+<h2>Rollout gates</h2>
+<p>Assistants fail in production for reasons no demo surfaces — real question diversity, real impatience, real stakes. The gate sequence that catches this cheaply:</p>
+<table>
+<tr><th>Gate</th><th>Audience</th><th>Criteria to pass</th></tr>
+<tr><td>1. Dogfood</td><td>the owning team</td><td>harness pass; a week of daily use; transcript review clean</td></tr>
+<tr><td>2. Pilot</td><td>10-30 friendly users</td><td>error rate under ~5%; no data-leak findings; feedback triaged</td></tr>
+<tr><td>3. Limited production</td><td>one department or function</td><td>tool error rate stable; escalation path exercised; kill switch tested</td></tr>
+<tr><td>4. General availability</td><td>the organisation</td><td>all above held for a review cycle; support runbook written</td></tr>
+</table>
+<p>Two properties make the gates real: <strong>a kill switch</strong> — a feature flag or gateway toggle that disables the assistant in seconds, tested at gate 3, not discovered during an incident — and <strong>a defined review cadence</strong>, an hour a week reading transcripts and thumbs-down, which is where the next prompt version's changes come from. The retrieval corpus has its own refresh protocol (re-embed on source-documents deploys, covered in the <a href="../services/catalog/chroma-vector-database-rag.html">Chroma vector database and RAG</a> page), because a prompt that is perfect over a stale corpus is still wrong.</p>
+
+<h2>Operations once live</h2>
+<ul>
+<li><strong>Monitor</strong> latency p95, token spend per day, tool error rate, and refusal rate — a rising refusal rate usually means the corpus drifted, not that users got dumber. Hold each against a baseline: p95 above 5 seconds, spend up 50% week over week, or tool errors above 1% each open an investigation the same day.</li>
+<li><strong>Set cost ceilings from evidence:</strong> the daily token cap comes from the harness's measured tokens per question times expected volume, not from optimism — and the cap degrades gracefully (docs-only answers) rather than erroring.</li>
+<li><strong>Log the configuration per conversation:</strong> prompt version, model, corpus build. Any reported answer traces to its exact setup, which is what makes the weekly transcript review fast instead of forensic.</li>
+<li><strong>Review transcripts weekly</strong> for the first quarter; sample 10% after that.</li>
+<li><strong>Upgrade models on the harness's evidence,</strong> never on a release note.</li>
+<li><strong>Keep the boundary documents current:</strong> who can use it, what data it reads, what it can do — the one-pager an auditor or a nervous department head actually wants.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Prompt edited live in the UI.</strong> No history, no review, no rollback — and no idea which prompt version produced last week's bad answer.</li>
+<li><strong>Tools granted by convenience.</strong> The assistant has the admin key "for now"; "for now" becomes the incident.</li>
+<li><strong>No evaluation harness.</strong> Every prompt change is a coin flip performed on real users.</li>
+<li><strong>Model upgrades taken blind.</strong> The new model is better on benchmarks and worse on your refusal rules; only the harness knows.</li>
+<li><strong>Deployment without SSO or TLS.</strong> An internal assistant with open access is a data leak with a chat interface.</li>
+<li><strong>Corpus staleness.</strong> The prompt is fine, the documents are eighteen months old, and the assistant confidently quotes a policy that was replaced.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Why self-host a custom assistant instead of using a hosted GPT builder?</h3>
+<p>Data boundary, version control and cost. On your own infrastructure the system prompts, retrieval corpus and conversation history stay inside your boundary; prompts and tools live in git with review; and per-token cost at organisational volume undercuts per-seat platform pricing. Hosted builders are fine for prototypes and wrong for anything with customer or employee data.</p>
+<h3>What infrastructure does a self-hosted assistant need?</h3>
+<p>A gateway (AnythingLLM or LibreChat), a model endpoint (an OpenAI-compatible API under your key, or a local vLLM/Ollama server), a vector store for retrieval, SSO in front, and TLS via reverse proxy. A 2 vCPU / 4 GB box carries the gateway and retrieval when the model is remote; local models move to GPU hardware.</p>
+<h3>Why should system prompts be versioned files?</h3>
+<p>Because the prompt is the assistant's behaviour, and behaviour that cannot be diffed cannot be reviewed, rolled back or debugged. A prompt in a git repository gets code review, a change history, and an evaluation run on every change — none of which is possible for a text box edited in a UI.</p>
+<h3>How should tools be scoped for an assistant?</h3>
+<p>Per-assistant allowlists with least privilege: read-only credentials first, each tool validating its own inputs, explicit timeouts, and no tool that can delete, pay or send without a separate approval path. An assistant's tool list is an access-control decision, not a convenience.</p>
+<h3>What does an evaluation harness for an assistant look like?</h3>
+<p>A fixed set of 30-50 golden questions with expected answers and expected tool calls, run automatically on every prompt, tool or corpus change. It scores correctness, refusal behaviour and tool choice, and a regression blocks the release the same way a failing test blocks a merge.</p>
+<h3>What are the rollout gates before an assistant goes live?</h3>
+<p>Four gates: internal dogfooding with the team that will depend on it, a pilot group of friendly users, limited production with a defined user set and kill switch, then general availability. Each gate has written criteria — evaluation pass, error rate, feedback themes — and each can send the release back.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/custom-gpt-style-assistants.html">custom GPT-style assistants service page</a> covers build and operation as a package; <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment</a> and <a href="../services/catalog/chroma-vector-database-rag.html">Chroma RAG</a> cover the two infrastructure halves. On this blog: <a href="agentic-ai-workflows.html">Agentic AI Workflows That Actually Pay for Themselves</a>, <a href="securing-wordpress-mcp-ai-agents-production.html">Securing WordPress MCP and AI Agents in Production</a> and <a href="connect-claude-to-wordpress-mcp-guide-2026.html">Connecting Claude to WordPress via MCP</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>AnythingLLM and LibreChat documentation — workspaces, agents, multi-model routing and SSO</li>
+<li>OWASP Top 10 for LLM Applications — prompt injection, excessive agency and supply-chain guidance</li>
+<li>vLLM and Ollama documentation — serving OpenAI-compatible endpoints and quantised models</li>
+<li>UK ICO guidance on AI and data protection — controller duties for personal data in AI systems</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us the assistant you need and the documents it should know. We scope, build and hand over the full stack — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

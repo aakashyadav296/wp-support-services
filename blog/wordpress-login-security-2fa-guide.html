@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Login Security and 2FA for Teams | The People Meet</title>
+<meta name="description" content="WordPress login security: role hardening, XML-RPC off, login limits, 2FA enforcement, app passwords, admin URL protection, audit trail. Team-ready hardening.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress login security, wordpress 2fa, two factor authentication wordpress, xml-rpc disable, login limit, admin url protection, wordpress audit trail">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-login-security-2fa-guide.html">
+<meta property="og:title" content="WordPress Login Security and 2FA for Teams">
+<meta property="og:description" content="A production guide to WordPress login hardening: role management, XML-RPC, rate limits, 2FA enforcement, app passwords, admin URL protection, and audit trails for teams.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Login Security and 2FA for Teams",
+ "description": "A production guide to WordPress login hardening: role management, XML-RPC, rate limits, 2FA enforcement, app passwords, admin URL protection, and audit trails for teams.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-login-security-2fa-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the minimum 2FA setup for a WordPress team?","acceptedAnswer":{"@type":"Answer","text":"Enforce TOTP (Time-based One-Time Password) for all users with edit_posts capability or higher. Use a plugin like WP 2FA, Two Factor Authentication, or Wordfence Login Security. Disable XML-RPC and REST API authentication for users without 2FA. Require app passwords for external integrations."}},
+  {"@type":"Question","name":"Should I disable XML-RPC entirely?","acceptedAnswer":{"@type":"Answer","text":"Yes, unless you have a specific legacy integration that requires it (Windows Live Writer, old Jetpack features, some mobile apps). XML-RPC enables brute-force amplification (hundreds of login attempts per request) and DDoS via pingback. Disable via: add_filter('xmlrpc_enabled', '__return_false'); or nginx: location = /xmlrpc.php { deny all; }"}},
+  {"@type":"Question","name":"How do I protect wp-admin without breaking AJAX?","acceptedAnswer":{"@type":"Answer","text":"Three layers: (1) Rename wp-admin via plugin (WPS Hide Login) or nginx rewrite. (2) IP allowlist for known offices/VPN in nginx: allow 203.0.113.0/24; deny all; (3) Cloudflare Access or Cloudflare Zero Trust for SSO + MFA before the request reaches your server. admin-ajax.php must remain accessible for frontend AJAX."}},
+  {"@type":"Question","name":"What login rate limits should I set?","acceptedAnswer":{"@type":"Answer","text":"5 attempts per IP per 5 minutes for wp-login.php. 20 attempts per IP per hour for xmlrpc.php (if enabled). 100 attempts per IP per hour for wp-admin/admin-ajax.php. Use nginx rate limiting or a plugin (Limit Login Attempts Reloaded, Wordfence). Log all failed attempts to a central SIEM."}},
+  {"@type":"Question","name":"How do I handle 2FA for external integrations (Zapier, APIs)?","acceptedAnswer":{"@type":"Answer","text":"Use Application Passwords (WordPress 5.6+). Each integration gets a unique 24-character password with a label. Revocable instantly. Never share real user passwords. For REST API, use JWT or OAuth 2.0 plugins (WP OAuth Server, JWT Authentication) with short-lived tokens."}},
+  {"@type":"Question","name":"What should an audit trail capture?","acceptedAnswer":{"@type":"Answer","text":"Every login (success/fail), logout, password change, role change, capability change, 2FA enable/disable, app password create/revoke, plugin/theme install/update/delete, core update, user create/delete. Store in a tamper-evident log (WP Activity Log, WP Security Audit Log) and forward to syslog/SIEM."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Login Security and 2FA for Teams</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>The WordPress login page is the most attacked endpoint on any site. Brute force, credential stuffing, XML-RPC amplification, and session hijacking target it 24/7. This guide implements defence in depth: role hardening, XML-RPC elimination, rate limiting, 2FA enforcement, app passwords, admin URL protection, and tamper-evident audit trails — configured for team workflows, not single-user blogs.</strong></p>
+
+<h2>Threat Model</h2>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Threat</th><th style="padding:8px;border:1px solid #e5e5ea;">Vector</th><th style="padding:8px;border:1px solid #e5e5ea;">Mitigation in This Guide</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Credential stuffing</td><td style="padding:8px;border:1px solid #e5e5ea;">wp-login.php, XML-RPC</td><td style="padding:8px:border:1px solid #e5e5ea;">Rate limits, 2FA, XML-RPC off</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Brute force</td><td style="padding:8px;border:1px solid #e5e5ea;">wp-login.php, xmlrpc.php</td><td style="padding:8px:border:1px solid #e5e5ea;">Rate limits, lockouts, XML-RPC off</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">XML-RPC amplification</td><td style="padding:8px:border:1px solid #e5e5ea;">system.multicall</td><td style="padding:8px:border:1px solid #e5e5ea;">Disable XML-RPC entirely</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Session hijacking</td><td style="padding:8px:border:1px solid #e5e5ea;">Stolen cookies, MITM</td><td style="padding:8px:border:1px solid #e5e5ea;">HTTPS only, secure cookies, short sessions</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Privilege escalation</td><td style="padding:8px:border:1px solid #e5e5ea;">Role editing, user creation</td><td style="padding:8px:border:1px solid #e5e5ea;">Role hardening, audit trail, 2FA on admin</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Supply chain</td><td style="padding:8px:border:1px solid #e5e5ea;">Compromised plugin/theme</td><td style="padding:8px:border:1px solid #e5e5ea;">Plugin audit, auto-update off, staging validation</td></tr>
+</tbody>
+</table>
+
+<h2>1. Role Hardening: Least Privilege</h2>
+<p>WordPress default roles are too permissive for teams. Define custom roles or strip capabilities from existing ones.</p>
+
+<h3>Capability Audit</h3>
+<pre><code># List all roles and capabilities
+wp cap list --allow-root
+
+# Show capabilities for a specific role
+wp cap list editor --allow-root
+</code></pre>
+
+<h3>Recommended Role Configuration</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Role</th><th style="padding:8px;border:1px solid #e5e5ea;">Keep</th><th style="padding:8px;border:1px solid #e5e5ea;">Remove</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Administrator</td><td style="padding:8px;border:1px solid #e5e5ea;">All (but limit to 2-3 people)</td><td style="padding:8px:border:1px solid #e5e5ea;">—</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Editor</td><td style="padding:8px;border:1px solid #e5e5ea;">publish_posts, edit_others_posts, manage_categories, moderate_comments</td><td style="padding:8px:border:1px solid #e5e5ea;">install_plugins, install_themes, update_core, edit_users, manage_options</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Author</td><td style="padding:8px;border:1px solid #e5e5ea;">edit_posts, publish_posts, upload_files</td><td style="padding:8px:border:1px solid #e5e5ea;">edit_others_posts, delete_others_posts, manage_categories</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Contributor</td><td style="padding:8px:border:1px solid #e5e5ea;">edit_posts, read</td><td style="padding:8px:border:1px solid #e5e5ea;">publish_posts, upload_files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Custom: SEO Manager</td><td style="padding:8px;border:1px solid #e5e5ea;">edit_posts, manage_seo (custom cap)</td><td style="padding:8px:border:1px solid #e5e5ea;">Everything else</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Custom: Developer</td><td style="padding:8px:border:1px solid #e5e5ea;">edit_theme_options, manage_options (scoped)</td><td style="padding:8px:border:1px solid #e5e5ea;">install_plugins (use composer), update_core</td></tr>
+</tbody>
+</table>
+
+<h3>Implement via Code (functions.php or mu-plugin)</h3>
+<pre><code><?php
+// Remove dangerous capabilities from Editor
+add_action('admin_init', function() {
+    $editor = get_role('editor');
+    if ($editor) {
+        $remove = [
+            'install_plugins', 'activate_plugins', 'edit_plugins', 'delete_plugins',
+            'install_themes', 'switch_themes', 'edit_themes', 'delete_themes',
+            'update_core', 'update_plugins', 'update_themes',
+            'manage_options', 'edit_users', 'create_users', 'delete_users',
+            'manage_network', 'manage_sites', 'manage_network_users'
+        ];
+        foreach ($remove as $cap) {
+            $editor->remove_cap($cap);
+        }
+    }
+});
+
+// Create custom SEO Manager role
+add_action('init', function() {
+    if (!get_role('seo_manager')) {
+        add_role('seo_manager', 'SEO Manager', [
+            'read' => true,
+            'edit_posts' => true,
+            'edit_published_posts' => true,
+            'publish_posts' => true,
+            // Custom capability granted by SEO plugin
+        ]);
+    }
+});
+</code></pre>
+
+<h2>2. XML-RPC: Disable Completely</h2>
+<p>XML-RPC is a legacy API that enables:</p>
+<ul>
+<li>Brute force amplification: one request = hundreds of login attempts via <code>system.multicall</code></li>
+<li>DDoS via pingback: your site attacks others</li>
+<li>Information disclosure: <code>wp.getUsersBlogs</code> leaks usernames</li>
+</ul>
+
+<h3>Disable in WordPress</h3>
+<pre><code><?php
+// mu-plugin: disable-xmlrpc.php
+add_filter('xmlrpc_enabled', '__return_false');
+add_filter('wp_headers', function($headers) {
+    unset($headers['X-Pingback']);
+    return $headers;
+});
+// Block pingbacks
+add_filter('xmlrpc_methods', function($methods) {
+    unset($methods['pingback.ping']);
+    return $methods;
+});
+</code></pre>
+
+<h3>Block at Web Server (nginx)</h3>
+<pre><code># nginx — return 403 before PHP executes
+location = /xmlrpc.php {
+    deny all;
+    access_log off;
+    return 403;
+}
+
+# Also block wp-trackback.php (legacy)
+location = /wp-trackback.php {
+    deny all;
+    return 403;
+}
+</code></pre>
+
+<h3>Block at Cloudflare (WAF Rule)</h3>
+<pre><code>(http.request.uri.path contains "/xmlrpc.php" or http.request.uri.path contains "/wp-trackback.php")
+Action: Block
+</code></pre>
+
+<h2>3. Login Rate Limiting</h2>
+
+<h3>nginx Rate Limiting (Recommended — Before PHP)</h3>
+<pre><code># /etc/nginx/nginx.conf — http block
+limit_req_zone $binary_remote_addr zone=login:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=xmlrpc:10m rate=20r/h;
+limit_req_zone $binary_remote_addr zone=admin_ajax:10m rate=100r/h;
+
+# /etc/nginx/sites-available/example.com
+server {
+    # wp-login.php — 5 requests per minute per IP
+    location = /wp-login.php {
+        limit_req zone=login burst=3 nodelay;
+        limit_req_status 429;
+        # PHP handler
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    # xmlrpc.php — already denied, but rate limit as backup
+    location = /xmlrpc.php {
+        limit_req zone=xmlrpc burst=5 nodelay;
+        limit_req_status 429;
+        deny all;
+        return 403;
+    }
+
+    # admin-ajax.php — 100 requests per hour per IP
+    location = /wp-admin/admin-ajax.php {
+        limit_req zone=admin_ajax burst=20 nodelay;
+        limit_req_status 429;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}
+</code></pre>
+
+<h3>Plugin Alternative (If No nginx Control)</h3>
+<pre><code># Limit Login Attempts Reloaded — settings
+Lockout threshold: 5 attempts
+Lockout duration: 15 minutes
+Lockout message: "Too many attempts. Try again later."
+Notify on lockout: Yes (email to admin)
+Whitelist IPs: Office VPN ranges
+</code></pre>
+
+<h2>4. Two-Factor Authentication (2FA) Enforcement</h2>
+
+<h3>Plugin Selection</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Plugin</th><th style="padding:8px;border:1px solid #e5e5ea;">2FA Methods</th><th style="padding:8px;border:1px solid #e5e5ea;">Enforcement</th><th style="padding:8px;border:1px solid #e5e5ea;">Team Features</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WP 2FA (WP White Security)</td><td style="padding:8px;border:1px solid #e5e5ea;">TOTP, Email, Backup codes, WebAuthn/FIDO2</td><td style="padding:8px;border:1px solid #e5e5ea;">Per role, grace period</td><td style="padding:8px;border:1px solid #e5e5ea;">Policy reports, CSV export, WP-CLI</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Two Factor Authentication (Plugin Contributors)</td><td style="padding:8px;border:1px solid #e5e5ea;">TOTP, Email, Backup codes</td><td style="padding:8px;border:1px solid #e5e5ea;">Per role</td><td style="padding:8px;border:1px solid #e5e5ea;">Basic</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Wordfence Login Security</td><td style="padding:8px;border:1px solid #e5e5ea;">TOTP, WebAuthn</td><td style="padding:8px:border:1px solid #e5e5ea;">Per role, grace period</td><td style="padding:8px:border:1px solid #e5e5ea;">Integrated with Wordfence firewall</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Solid Security (formerly iThemes)</td><td style="padding:8px:border:1px solid #e5e5ea;">TOTP, Email, Backup codes</td><td style="padding:8px:border:1px solid #e5e5ea;">Per role</td><td style="padding:8px:border:1px solid #e5e5ea;">Dashboard, reports</td></tr>
+</tbody>
+</table>
+
+<h3>Recommended Configuration (WP 2FA Example)</h3>
+<pre><code># WP-CLI setup
+wp plugin install wp-2fa --activate --allow-root
+
+# Configure via WP-CLI (WP 2FA Pro)
+wp w2fa policy create --name="Team Policy" \
+  --roles=administrator,editor,author,seo_manager \
+  --methods=totp,webauthn \
+  --grace-period=7 \
+  --require-2fa=1 \
+  --allow-backup-codes=1 \
+  --allow-app-passwords=1 \
+  --allow-trusted-devices=0 \
+  --allow-remember-device=0 \
+  --allow-sms=0 \
+  --allow-email=0 \
+  --allow-recovery-codes=1 \
+  --recovery-codes-count=10 \
+  --allow-root
+
+# Verify
+wp w2fa policy list --allow-root
+wp w2fa user list --role=administrator --allow-root
+</code></pre>
+
+<h3>2FA Policy Rules</h3>
+<ul>
+<li><strong>Enforce for:</strong> administrator, editor, author, any role with <code>edit_posts</code>, <code>manage_options</code>, or <code>install_plugins</code>.</li>
+<li><strong>Methods:</strong> TOTP (Google Authenticator, Authy, 1Password) + WebAuthn/FIDO2 (YubiKey, TouchID, Windows Hello). Disable email/SMS 2FA (phishable).</li>
+<li><strong>Grace period:</strong> 7 days for existing users to enroll. After that, login blocked without 2FA.</li>
+<li><strong>Backup codes:</strong> 10 per user, single-use. Store in password manager.</li>
+<li><strong>Trusted devices:</strong> Disable. Device fingerprinting is unreliable.</li>
+<li><strong>App passwords:</strong> Enable for external integrations (see Section 5).</li>
+</ul>
+
+<h2>5. Application Passwords for Integrations</h2>
+<p>WordPress 5.6+ includes Application Passwords natively. Each integration gets a unique, revocable 24-character password.</p>
+
+<h3>Enable and Configure</h3>
+<pre><code><?php
+// functions.php or mu-plugin
+// Application Passwords are enabled by default in 5.6+
+// Restrict to users with specific capabilities
+add_filter('wp_is_application_passwords_available', function($available) {
+    return current_user_can('edit_posts'); // Only content creators + admins
+});
+
+// Custom header for easier debugging
+add_filter('application_password_did_authenticate', function($user, $password, $item) {
+    error_log("App password auth: user={$user->user_login}, app={$item['name']}, ip={$_SERVER['REMOTE_ADDR']}");
+    return $user;
+}, 10, 3);
+</code></pre>
+
+<h3>Create App Passwords (WP-CLI)</h3>
+<pre><code># For a specific user
+wp user application-password create "Zapier Integration" --user=jane --porcelain --allow-root
+# Output: jane zapier_integration_abc123def456ghi789jkl
+
+# List all app passwords for a user
+wp user application-password list --user=jane --allow-root
+
+# Revoke compromised password
+wp user application-password delete "Zapier Integration" --user=jane --allow-root
+</code></pre>
+
+<h3>Use in External Tools</h3>
+<pre><code># Zapier, Make, n8n: Basic Auth
+Username: jane
+Password: zapier_integration_abc123def456ghi789jkl
+
+# REST API with curl
+curl -u "jane:zapier_integration_abc123def456ghi789jkl" \
+  https://example.com/wp-json/wp/v2/posts
+
+# Never use real user password for integrations
+</code></pre>
+
+<h2>6. Admin URL Protection</h2>
+
+<h3>Layer 1: Rename wp-admin (WPS Hide Login)</h3>
+<pre><code># WP-CLI
+wp plugin install wps-hide-login --activate --allow-root
+wp option update whl_page "secure-admin-panel-xyz" --allow-root
+# New login URL: https://example.com/secure-admin-panel-xyz
+# wp-login.php returns 404
+</code></pre>
+
+<h3>Layer 2: IP Allowlist at nginx (For Known Offices/VPN)</h3>
+<pre><code># nginx — restrict renamed admin URL
+location = /secure-admin-panel-xyz {
+    allow 203.0.113.0/24;      # Office VPN
+    allow 198.51.100.0/24;     # Secondary office
+    deny all;
+    fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    include fastcgi_params;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+}
+
+# wp-admin directory (for logged-in users already past login)
+location /wp-admin/ {
+    allow 203.0.113.0/24;
+    allow 198.51.100.0/24;
+    deny all;
+    # ... PHP handler
+}
+</code></pre>
+
+<h3>Layer 3: Cloudflare Access / Zero Trust (Best for Distributed Teams)</h3>
+<pre><code># Cloudflare Dashboard > Access > Applications
+# 1. Add application: https://example.com/secure-admin-panel-xyz*
+# 2. Policy: Require SSO (Google, GitHub, Okta, Azure AD) + MFA
+# 3. Policy: Require device posture (managed device, disk encryption)
+# 4. Bypass: API endpoints (/wp-json/*, /xmlrpc.php already blocked)
+
+# Result: No request reaches your server without valid SSO + MFA
+</code></pre>
+
+<h2>7. Audit Trail: Tamper-Evident Logging</h2>
+
+<h3>WP Activity Log (Recommended)</h3>
+<pre><code># WP-CLI
+wp plugin install wp-activity-log --activate --allow-root
+
+# Configure via WP-CLI (premium features)
+wp wpal option set enable_logging 1 --allow-root
+wp wpal option set log_level 3 --allow-root  # 3 = All events
+wp wpal option set retention_period 365 --allow-root
+wp wpal option set external_database 0 --allow-root  # Use local DB
+wp wpal option set syslog_enabled 1 --allow-root
+wp wpal option set syslog_facility LOG_LOCAL0 --allow-root
+</code></pre>
+
+<h3>Events to Capture (Minimum)</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Event Category</th><th style="padding:8px;border:1px solid #e5e5ea;">Specific Events</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Authentication</td><td style="padding:8px;border:1px solid #e5e5ea;">Login success/fail, logout, password change, password reset request, 2FA enable/disable, 2FA challenge success/fail, app password create/revoke/use</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">User Management</td><td style="padding:8px;border:1px solid #e5e5ea;">User create/edit/delete, role change, capability add/remove, email change, profile update</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Content</td><td style="padding:8px;border:1px solid #e5e5ea;">Post/page create/edit/delete/publish/trash, bulk actions, taxonomy changes</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Plugins/Themes</td><td style="padding:8px;border:1px solid #e5e5ea;">Install/activate/deactivate/update/delete, plugin file edit, theme file edit</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Core</td><td style="padding:8px:border:1px solid #e5e5ea;">WordPress update, language pack update, auto-update toggle</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Settings</td><td style="padding:8px:border:1px solid #e5e5ea;">Any option change (via wp-admin or REST API), permalink structure, privacy policy</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Security</td><td style="padding:8px:border:1px solid #e5e5ea;">Failed login lockout, IP block, WAF rule match, file change detection, malware scan result</td></tr>
+</tbody>
+</table>
+
+<h3>Forward to SIEM (Syslog)</h3>
+<pre><code># /etc/rsyslog.d/wp-activity.conf
+local0.*    @siem.example.com:514
+# Or to local file for logrotate
+local0.*    /var/log/wp-activity.log
+
+# Logrotate
+/var/log/wp-activity.log {
+    daily
+    rotate 90
+    compress
+    delaycompress
+    missingok
+    notifempty
+}
+</code></pre>
+
+<h2>8. Verification Checklist</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-login-security.sh
+set -euo pipefail
+
+echo "=== Login Security Verification ==="
+
+# 1. XML-RPC disabled
+curl -s -o /dev/null -w "%{http_code}" -X POST https://example.com/xmlrpc.php -d '<methodCall><methodName>system.listMethods</methodName></methodCall>' | grep -q 403 && echo "✓ XML-RPC blocked" || echo "✗ XML-RPC accessible"
+
+# 2. wp-login.php rate limited
+for i in {1..7}; do
+  curl -s -o /dev/null -w "%{http_code} " -X POST https://example.com/wp-login.php -d "log=test&pwd=test"
+done | grep -q 429 && echo "✓ Rate limiting active" || echo "✗ Rate limiting not working"
+
+# 3. 2FA enforced for admin
+wp user list --role=administrator --field=user_login --allow-root | while read user; do
+  wp w2fa user get $user --format=json --allow-root | grep -q '"enabled":true' && echo "✓ $user: 2FA enabled" || echo "✗ $user: 2FA NOT enabled"
+done
+
+# 4. Admin URL renamed
+curl -s -o /dev/null -w "%{http_code}" https://example.com/wp-login.php | grep -q 404 && echo "✓ wp-login.php hidden" || echo "✗ wp-login.php accessible"
+curl -s -o /dev/null -w "%{http_code}" https://example.com/secure-admin-panel-xyz | grep -q 200 && echo "✓ Custom admin URL works" || echo "✗ Custom admin URL broken"
+
+# 5. IP allowlist on admin
+# Test from non-allowed IP (should 403)
+# Test from allowed IP (should 200)
+
+# 6. Application passwords available
+wp user application-password list --user=admin --allow-root | grep -q . && echo "✓ App passwords configured" || echo "✗ No app passwords"
+
+# 7. Audit log active
+wp wpal option get enable_logging --allow-root | grep -q 1 && echo "✓ Audit logging enabled" || echo "✗ Audit logging disabled"
+
+# 8. Recent audit entries
+wp wpal log list --limit=5 --format=json --allow-root | jq -r '.[] | "\(.datetime) \(.event_id) \(.message)"'
+
+echo "Verification complete."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Enabling 2FA but not enforcing it.</strong> Optional 2FA = 0% adoption. Use a policy with grace period, then enforce.</li>
+<li><strong>Allowing email/SMS 2FA.</strong> Phishable via SIM swap or email compromise. TOTP + WebAuthn only.</li>
+<li><strong>Not disabling XML-RPC.</strong> The #1 brute force amplification vector. Block at nginx + WordPress + Cloudflare.</li>
+<li><strong>No rate limiting on wp-login.php.</strong> Unlimited attempts = guaranteed compromise eventually. nginx rate limit before PHP.</li>
+<li><strong>Sharing real passwords for integrations.</strong> Use Application Passwords. Revocable, auditable, scoped.</li>
+<li><strong>Renaming wp-admin but not IP-restricting it.</strong> Security by obscurity only. Add IP allowlist or Cloudflare Access.</li>
+<li><strong>No audit trail.</strong> You cannot investigate what you do not log. WP Activity Log + syslog forward.</li>
+<li><strong>Too many administrators.</strong> Limit to 2-3 people. Use custom roles for everyone else.</li>
+<li><strong>Not testing lockout recovery.</strong> If you lock yourself out, you need a tested recovery path (database edit, WP-CLI, hosting panel).</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is the minimum 2FA setup for a WordPress team?</strong> Enforce TOTP (Time-based One-Time Password) for all users with edit_posts capability or higher. Use a plugin like WP 2FA, Two Factor Authentication, or Wordfence Login Security. Disable XML-RPC and REST API authentication for users without 2FA. Require app passwords for external integrations.</p>
+<p><strong>Should I disable XML-RPC entirely?</strong> Yes, unless you have a specific legacy integration that requires it (Windows Live Writer, old Jetpack features, some mobile apps). XML-RPC enables brute-force amplification (hundreds of login attempts per request) and DDoS via pingback. Disable via: <code>add_filter('xmlrpc_enabled', '__return_false');</code> or nginx: <code>location = /xmlrpc.php { deny all; }</code></p>
+<p><strong>How do I protect wp-admin without breaking AJAX?</strong> Three layers: (1) Rename wp-admin via plugin (WPS Hide Login) or nginx rewrite. (2) IP allowlist for known offices/VPN in nginx: <code>allow 203.0.113.0/24; deny all;</code> (3) Cloudflare Access or Cloudflare Zero Trust for SSO + MFA before the request reaches your server. admin-ajax.php must remain accessible for frontend AJAX.</p>
+<p><strong>What login rate limits should I set?</strong> 5 attempts per IP per 5 minutes for wp-login.php. 20 attempts per IP per hour for xmlrpc.php (if enabled). 100 attempts per IP per hour for wp-admin/admin-ajax.php. Use nginx rate limiting or a plugin (Limit Login Attempts Reloaded, Wordfence). Log all failed attempts to a central SIEM.</p>
+<p><strong>How do I handle 2FA for external integrations (Zapier, APIs)?</strong> Use Application Passwords (WordPress 5.6+). Each integration gets a unique 24-character password with a label. Revocable instantly. Never share real user passwords. For REST API, use JWT or OAuth 2.0 plugins (WP OAuth Server, JWT Authentication) with short-lived tokens.</p>
+<p><strong>What should an audit trail capture?</strong> Every login (success/fail), logout, password change, role change, capability change, 2FA enable/disable, app password create/revoke, plugin/theme install/update/delete, core update, user create/delete. Store in a tamper-evident log (WP Activity Log, WP Security Audit Log) and forward to syslog/SIEM.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-file-permissions-guide.html">file permissions guide</a> covers the filesystem layer, the <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening service</a> implements this full stack, and the <a href="../services/catalog/wordpress-security-malware-removal.html">malware removal service</a> handles post-breach recovery.</p>
+
+<div class="cta-box">
+<h3>Need Team-Ready Login Security?</h3>
+<p>We harden roles, enforce 2FA, disable XML-RPC, rate limit, protect admin URLs, and deploy audit trails — with tested lockout recovery. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Security Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

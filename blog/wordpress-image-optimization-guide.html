@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Image Optimization: WebP, AVIF and Responsive Sizes | The People Meet</title>
+<meta name="description" content="WordPress image optimization: format selection (WebP, AVIF), srcset/sizes, EXIF stripping, CDN resizing, LCP image budget, media library cleanup. Measurable Core Web Vitals gains.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress image optimization, webp wordpress, avif wordpress, responsive images wordpress, srcset sizes, lcp image optimization, media library cleanup">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-image-optimization-guide.html">
+<meta property="og:title" content="WordPress Image Optimization: WebP, AVIF and Responsive Sizes">
+<meta property="og:description" content="A production guide to WordPress image optimization: format selection, responsive srcset/sizes, EXIF stripping, CDN resizing, LCP budgets, and media library cleanup.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Image Optimization: WebP, AVIF and Responsive Sizes",
+ "description": "A production guide to WordPress image optimization: format selection, responsive srcset/sizes, EXIF stripping, CDN resizing, LCP budgets, and media library cleanup.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-image-optimization-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What image format should I use in 2026?","acceptedAnswer":{"@type":"Answer","text":"AVIF for best compression (50-60% smaller than JPEG), WebP as fallback (30-50% smaller), JPEG/PNG for compatibility. Serve AVIF to supporting browsers via <picture>, WebP to others, JPEG/PNG as final fallback. WordPress 6.5+ supports AVIF upload natively."}},
+  {"@type":"Question","name":"How do I generate responsive images in WordPress?","acceptedAnswer":{"@type":"Answer","text":"WordPress core generates srcset/sizes automatically for images uploaded after 4.4. Define custom sizes in functions.php: add_image_size('custom-name', 800, 600, true); Then use the_image_tag filter or wp_get_attachment_image() with the size name. For full control, use a plugin like ShortPixel Adaptive Images or a CDN that resizes on-demand (Cloudflare Images, imgix, Cloudinary)."}},
+  {"@type":"Question","name":"Should I strip EXIF data from images?","acceptedAnswer":{"@type":"Answer","text":"Yes, always. EXIF adds 10-50KB per image with no visual benefit on the web. Strip on upload via plugin (ShortPixel, EWWW, Smush) or at the CDN layer (Cloudflare Polish, imgix auto=format,compress). Verify with: exiftool image.jpg | grep -i exif (should return nothing after optimization)."}},
+  {"@type":"Question","name":"What is an LCP image budget?","acceptedAnswer":{"@type":"Answer","text":"The Largest Contentful Paint element is often an image. Budget: < 2.5s LCP total, so the LCP image must load in < 1.5s on 3G. Target: < 100KB for hero images (AVIF/WebP), < 50KB for thumbnails. Preload the LCP image: <link rel=\"preload\" as=\"image\" href=\"hero.avif\" type=\"image/avif\">. Use fetchpriority=\"high\" on the img tag."}},
+  {"@type":"Question","name":"How do I clean up the media library?","acceptedAnswer":{"@type":"Answer","text":"Find unattached images: wp post list --post_type=attachment --post_status=inherit --format=ids | xargs -I {} wp post meta get {} _wp_attached_file. Or use a plugin like Media Cleaner. Delete unused sizes: wp db query \"DELETE FROM wp_posts WHERE post_type='attachment' AND post_parent=0 AND post_date < DATE_SUB(NOW(), INTERVAL 1 YEAR);\" Always backup database first."}},
+  {"@type":"Question","name":"Can I use a CDN for image resizing instead of generating sizes in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it's often better. Cloudflare Images, imgix, Cloudinary, Bunny Optimizer, and ShortPixel Adaptive Images resize on-demand at the edge. You upload one high-quality source (e.g., 2400px wide), the CDN serves the exact dimensions each device needs. This eliminates the 5-10 generated sizes per upload and reduces origin storage."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Image Optimization: WebP, AVIF and Responsive Sizes</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>Images are the largest byte payload on most WordPress pages — typically 60-80% of total page weight. The difference between an unoptimised 2 MB hero JPEG and a 120 KB AVIF is 4 seconds of LCP on 3G. This guide covers format selection, responsive markup, EXIF stripping, CDN resizing, LCP budgets, and media library hygiene — the exact workflow we use on the Emeritus enterprise sites (MIT Sloan, Columbia, Wharton) and the GUS multi-brand estate.</strong></p>
+
+<h2>Format Selection: The 2026 Hierarchy</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Format</th><th style="padding:8px;border:1px solid #e5e5ea;">Compression vs JPEG</th><th style="padding:8px;border:1px solid #e5e5ea;">Browser Support (2026)</th><th style="padding:8px;border:1px solid #e5e5ea;">Use Case</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>AVIF</strong></td><td style="padding:8px;border:1px solid #e5e5ea;">50-60% smaller</td><td style="padding:8px;border:1px solid #e5e5ea;">Chrome 85+, Firefox 93+, Safari 16+, Edge 85+ (~95% global)</td><td style="padding:8px;border:1px solid #e5e5ea;">Primary format for photos, hero images</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>WebP</strong></td><td style="padding:8px;border:1px solid #e5e5ea;">30-50% smaller</td><td style="padding:8px;border:1px solid #e5e5ea;">All modern browsers (100% global)</td><td style="padding:8px;border:1px solid #e5e5ea;">Fallback for non-AVIF browsers</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>JPEG XL</strong></td><td style="padding:8px;border:1px solid #e5e5ea;">40-60% smaller</td><td style="padding:8px;border:1px solid #e5e5ea;">Chrome 110+ (behind flag), limited</td><td style="padding:8px;border:1px solid #e5e5ea;">Future-proofing; not production-ready</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>JPEG</strong></td><td style="padding:8px:border:1px solid #e5e5ea;">Baseline</td><td style="padding:8px:border:1px solid #e5e5ea;">Universal</td><td style="padding:8px:border:1px solid #e5e5ea;">Final fallback only</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>PNG</strong></td><td style="padding:8px:border:1px solid #e5e5ea;">Larger than WebP lossless</td><td style="padding:8px:border:1px solid #e5e5ea;">Universal</td><td style="padding:8px:border:1px solid #e5e5ea;">Transparency required, no AVIF/WebP support</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;"><strong>SVG</strong></td><td style="padding:8px:border:1px solid #e5e5ea;">Vector (infinitely scalable)</td><td style="padding:8px:border:1px solid #e5e5ea;">Universal</td><td style="padding:8px:border:1px solid #e5e5ea;">Logos, icons, illustrations</td></tr>
+</tbody>
+</table>
+
+<h3>The <picture> Element Pattern</h3>
+<p>Serve the best format each browser supports:</p>
+<pre><code>&lt;picture&gt;
+  &lt;source type="image/avif" srcset="hero-800.avif 800w, hero-1200.avif 1200w, hero-1600.avif 1600w" sizes="(max-width: 768px) 100vw, 50vw"&gt;
+  &lt;source type="image/webp" srcset="hero-800.webp 800w, hero-1200.webp 1200w, hero-1600.webp 1600w" sizes="(max-width: 768px) 100vw, 50vw"&gt;
+  &lt;img src="hero-1200.jpg" alt="Hero description" width="1600" height="900" loading="eager" fetchpriority="high"&gt;
+&lt;/picture&gt;
+</code></pre>
+
+<p>Key attributes:</p>
+<ul>
+<li><code>width</code>/<code>height</code>: Reserve layout space, prevent CLS.</li>
+<li><code>loading="eager"</code> on LCP image (above fold); <code>loading="lazy"</code> on below-fold.</li>
+<li><code>fetchpriority="high"</code> on LCP image; <code>fetchpriority="low"</code> on others.</li>
+<li><code>sizes</code>: Tell the browser the display width at each breakpoint.</li>
+</ul>
+
+<h2>WordPress Core Responsive Images</h2>
+<p>Since WordPress 4.4, core generates <code>srcset</code> and <code>sizes</code> automatically for every image uploaded. The default sizes:</p>
+<pre><code>// Default intermediate sizes (in wp-admin Settings > Media)
+thumbnail: 150x150 (crop)
+medium: 300x300
+medium_large: 768x0 (height unlimited)
+large: 1024x1024
+1536x1536: 1536x1536 (added in 5.3)
+2048x2048: 2048x2048 (added in 5.3)
+</code></pre>
+
+<h3>Add Custom Sizes</h3>
+<pre><code>// functions.php or site plugin
+add_image_size('hero-desktop', 1600, 900, true);    // 16:9 hero
+add_image_size('hero-tablet', 1024, 576, true);
+add_image_size('hero-mobile', 640, 360, true);
+add_image_size('card-thumb', 400, 300, true);       // 4:3 card
+add_image_size('gallery-large', 1200, 800, false);  // proportional
+
+// Disable unused default sizes to save storage
+function disable_default_image_sizes($sizes) {
+    unset($sizes['1536x1536']);
+    unset($sizes['2048x2048']);
+    return $sizes;
+}
+add_filter('intermediate_image_sizes_advanced', 'disable_default_image_sizes');
+</code></pre>
+
+<h3>Regenerate Thumbnails After Adding Sizes</h3>
+<pre><code># WP-CLI (fast, no memory limit issues)
+wp media regenerate --yes --only-missing --allow-root
+
+# Or with a specific size
+wp media regenerate --yes --image-size=hero-desktop --allow-root
+</code></pre>
+
+<h2>EXIF Stripping: Mandatory</h2>
+<p>EXIF metadata (camera model, GPS coordinates, timestamps, thumbnails) adds 10-50 KB per image with zero visual value on the web. Strip it at upload.</p>
+
+<h3>Via Plugin (Automatic)</h3>
+<pre><code># ShortPixel, EWWW IO, Smush, Imagify all have "strip EXIF" options
+# Enable in plugin settings
+</code></pre>
+
+<h3>Via CDN (Edge-Level)</h3>
+<pre><code># Cloudflare Polish (Lossless or Lossy)
+# Dashboard > Speed > Optimization > Polish > On
+
+# imgix / Cloudinary / Bunny Optimizer
+# Add ?auto=format,compress to image URLs — strips EXIF automatically
+</code></pre>
+
+<h3>Verify Stripping</h3>
+<pre><code># Check a sample image
+exiftool optimized-image.jpg | grep -i exif
+# Should return nothing (or only basic XMP)
+
+# Batch check
+find /var/www/html/wp-content/uploads -name "*.jpg" -exec exiftool {} \; | grep -c "EXIF"
+# Should be 0
+</code></pre>
+
+<h2>CDN-Level Resizing: The Modern Approach</h2>
+<p>Instead of generating 5-10 sizes per upload on your origin server, upload one high-quality source (2400px max width) and let the CDN resize on-demand at the edge.</p>
+
+<h3>Cloudflare Images</h3>
+<pre><code># 1. Enable Cloudflare Images in dashboard
+# 2. Upload via API or WordPress plugin (Cloudflare Images plugin)
+# 3. Serve via variant URLs
+# https://imagedelivery.net/{account_hash}/{image_id}/{variant}
+
+# Variants defined in dashboard:
+# - hero: width=1600, format=avif/webp/jpg
+# - card: width=400, format=avif/webp/jpg
+# - thumb: width=150, format=avif/webp/jpg
+
+# In WordPress template:
+$img = get_field('hero_image'); // Cloudflare Images ID
+echo '<img src="https://imagedelivery.net/' . $account_hash . '/' . $img . '/hero" 
+     srcset="https://imagedelivery.net/' . $account_hash . '/' . $img . '/hero 1600w,
+             https://imagedelivery.net/' . $account_hash . '/' . $img . '/card 400w"
+     sizes="(max-width: 768px) 100vw, 50vw"
+     width="1600" height="900" loading="eager" fetchpriority="high" alt="">';
+</code></pre>
+
+<h3>imgix / Cloudinary / Bunny Optimizer</h3>
+<pre><code># imgix example
+# Source: https://assets.example.com/images/hero.jpg
+# Transformed: https://assets.example.com/images/hero.jpg?w=1600&auto=format,compress&fit=crop
+
+# Cloudinary example
+# https://res.cloudinary.com/demo/image/upload/w_1600,c_fill,f_auto,q_auto/hero.jpg
+
+# Bunny Optimizer (BunnyCDN)
+# https://cdn.bunny.net/images/hero.jpg?width=1600&format=avif&quality=80
+</code></pre>
+
+<h3>Benefits of CDN Resizing</h3>
+<ul>
+<li><strong>One source upload</strong> — no 5-10 generated files per image.</li>
+<li><strong>Exact dimensions per device</strong> — no wasted bytes serving 1600px to a 375px screen.</li>
+<li><strong>Edge delivery</strong> — resized image cached at CDN, origin never hit.</li>
+<li><strong>Format negotiation</strong> — CDN serves AVIF/WebP/JPEG based on Accept header.</li>
+<li><strong>Origin storage savings</strong> — 80-90% less upload storage.</li>
+</ul>
+
+<h2>LCP Image Budget</h2>
+<p>The Largest Contentful Paint element is frequently an image (hero, featured image, product photo). To hit < 2.5s LCP at the 75th percentile:</p>
+
+<h3>Budget Targets</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Image Type</th><th style="padding:8px;border:1px solid #e5e5ea;">Max File Size</th><th style="padding:8px;border:1px solid #e5e5ea;">Dimensions</th><th style="padding:8px:border:1px solid #e5e5ea;">Format</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Hero / LCP image</td><td style="padding:8px;border:1px solid #e5e5ea;">< 100 KB</td><td style="padding:8px;border:1px solid #e5e5ea;">1600-1920w</td><td style="padding:8px;border:1px solid #e5e5ea;">AVIF > WebP > JPEG</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Featured image (post)</td><td style="padding:8px:border:1px solid #e5e5ea;">< 80 KB</td><td style="padding:8px:border:1px solid #e5e5ea;">1200w</td><td style="padding:8px:border:1px solid #e5e5ea;">AVIF > WebP</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Card / thumbnail</td><td style="padding:8px:border:1px solid #e5e5ea;">< 30 KB</td><td style="padding:8px:border:1px solid #e5e5ea;">400w</td><td style="padding:8px:border:1px solid #e5e5ea;">WebP > JPEG</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Gallery image</td><td style="padding:8px:border:1px solid #e5e5ea;">< 150 KB</td><td style="padding:8px:border:1px solid #e5e5ea;">2000w max</td><td style="padding:8px:border:1px solid #e5e5ea;">AVIF > WebP</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Logo / icon</td><td style="padding:8px:border:1px solid #e5e5ea;">< 10 KB</td><td style="padding:8px:border:1px solid #e5e5ea;">Vector</td><td style="padding:8px:border:1px solid #e5e5ea;">SVG</td></tr>
+</tbody>
+</table>
+
+<h3>LCP Image Optimisation Checklist</h3>
+<ol>
+<li><strong>Preload the LCP image</strong> in <code>&lt;head&gt;</code>:
+<pre><code>&lt;link rel="preload" as="image" href="hero.avif" type="image/avif"&gt;
+&lt;link rel="preload" as="image" href="hero.webp" type="image/webp"&gt;
+</code></pre>
+</li>
+<li><strong>Use fetchpriority="high"</strong> on the <code>&lt;img&gt;</code> tag.</li>
+<li><strong>No lazy-loading on LCP image</strong> — <code>loading="eager"</code> (default).</li>
+<li><strong>Explicit width/height</strong> — prevents CLS.</li>
+<li><strong>Serve from same origin or preconnected CDN</strong> — no DNS/TCP/TLS delay.</li>
+<li><strong>Compress to budget</strong> — if AVIF > 100 KB at 1600w, reduce quality to 60-70.</li>
+</ol>
+
+<h2>Media Library Cleanup</h2>
+
+<h3>Find Unattached Images</h3>
+<pre><code># WP-CLI: list attachments with no parent post
+wp post list --post_type=attachment --post_status=inherit --format=csv --fields=ID,post_title,post_date,post_parent,post_mime_type --allow-root | grep ",0$"
+
+# Or via SQL
+wp db query "SELECT ID, post_title, post_date, post_mime_type FROM wp_posts WHERE post_type = 'attachment' AND post_parent = 0 AND post_mime_type LIKE 'image/%';" --allow-root
+</code></pre>
+
+<h3>Find Unused Image Sizes</h3>
+<pre><code># Images that exist on disk but not in DB (orphaned files)
+find /var/www/html/wp-content/uploads -type f \( -name "*.jpg" -o -name "*.png" -o -name "*.webp" -o -name "*.avif" \) | while read file; do
+  # Check if any DB record references this file
+  BASENAME=$(basename "$file")
+  wp db query "SELECT ID FROM wp_posts WHERE post_type = 'attachment' AND post_mime_type LIKE 'image/%' AND (post_excerpt LIKE '%$BASENAME%' OR guid LIKE '%$BASENAME%');" --allow-root | grep -q . || echo "ORPHAN: $file"
+done
+</code></pre>
+
+<h3>Delete Old Unattached Images (Safe)</h3>
+<pre><code># Dry run: show what would be deleted (older than 1 year, unattached)
+wp db query "SELECT ID, post_title, post_date FROM wp_posts WHERE post_type = 'attachment' AND post_parent = 0 AND post_date < DATE_SUB(NOW(), INTERVAL 1 YEAR);" --allow-root
+
+# Actual delete (after backup!)
+wp db query "DELETE FROM wp_posts WHERE post_type = 'attachment' AND post_parent = 0 AND post_date < DATE_SUB(NOW(), INTERVAL 1 YEAR);" --allow-root
+
+# Then delete the physical files (careful!)
+wp media cleanup --allow-root  # Requires media-cleanup plugin or custom script
+</code></pre>
+
+<h3>Remove Unused Registered Sizes</h3>
+<pre><code># If you disabled 1536x1536 and 2048x2048 sizes, delete existing files
+find /var/www/html/wp-content/uploads -type f \( -name "*-1536x1536.*" -o -name "*-2048x2048.*" \) -delete
+
+# Verify storage saved
+du -sh /var/www/html/wp-content/uploads
+</code></pre>
+
+<h2>Automation Pipeline</h2>
+<p>Our production pipeline for every upload:</p>
+
+<pre><code>#!/usr/bin/env bash
+# image-optimization-pipeline.sh — runs via cron or webhook
+
+# 1. New uploads detected (via WP-CLI or webhook)
+# 2. Compress with cwebp / cavif (or use ShortPixel API)
+# 3. Strip EXIF
+# 4. Generate responsive sizes (if not using CDN resizing)
+# 5. Upload to CDN (if using Cloudflare Images / imgix)
+# 6. Update WordPress attachment metadata
+# 7. Purge CDN cache for affected URLs
+# 8. Log results
+
+# Example using cwebp / cavif directly
+for img in /var/www/html/wp-content/uploads/**/*.{jpg,jpeg,png}; do
+  [[ -f "$img" ]] || continue
+  BASE="${img%.*}"
+  
+  # WebP (quality 80)
+  cwebp -q 80 "$img" -o "${BASE}.webp"
+  
+  # AVIF (quality 50, speed 6)
+  cavif -q 50 -s 6 "$img" -o "${BASE}.avif"
+  
+  # Strip EXIF from original (optional, keep original for reprocessing)
+  # exiftool -all= "$img"
+done
+</code></pre>
+
+<h2>Verification Checklist</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-image-optimization.sh
+set -euo pipefail
+
+echo "=== Image Optimization Verification ==="
+
+# 1. Check LCP image size and format
+LCP_URL="https://example.com/wp-content/uploads/hero.avif"
+curl -sI "$LCP_URL" | grep -i content-type
+curl -sI "$LCP_URL" | grep -i content-length
+
+# 2. Check srcset/sizes on a sample page
+curl -s https://example.com/ | grep -o '<img [^>]*srcset="[^"]*"' | head -3
+
+# 3. Check EXIF stripped
+exiftool /var/www/html/wp-content/uploads/hero.avif | grep -i exif && echo "✗ EXIF present" || echo "✓ EXIF stripped"
+
+# 4. Check preload headers
+curl -sI https://example.com/ | grep -i "link:.*preload.*as=image"
+
+# 5. Check fetchpriority on LCP image
+curl -s https://example.com/ | grep -o 'fetchpriority="high"' && echo "✓ fetchpriority=high" || echo "✗ missing fetchpriority"
+
+# 6. Check width/height on images
+curl -s https://example.com/ | grep -o '<img [^>]*width="[0-9]*"[^>]*height="[0-9]*"' | head -5
+
+# 7. Media library stats
+wp db query "SELECT COUNT(*) as total, ROUND(SUM(FILESIZE)/1024/1024, 2) as mb FROM (SELECT ID, (SELECT LENGTH(post_excerpt)) as FILESIZE FROM wp_posts WHERE post_type='attachment') t;" --allow-root
+
+# 8. Core Web Vitals LCP (from Search Console or RUM)
+echo "Check Search Console > Core Web Vitals > LCP for field data"
+
+echo "Verification complete."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Uploading 4000px images for 400px display.</strong> The source should match the largest display size (typically 1600-1920px). Larger wastes origin storage and CDN bandwidth.</li>
+<li><strong>Not stripping EXIF.</strong> 10-50 KB per image × 1000 images = 10-50 MB of pure waste.</li>
+<li><strong>Lazy-loading the LCP image.</strong> <code>loading="lazy"</code> on the hero image adds 200-500ms to LCP. Use <code>loading="eager"</code> + <code>fetchpriority="high"</code>.</li>
+<li><strong>Missing width/height attributes.</strong> Causes CLS. Always set explicit dimensions.</li>
+<li><strong>Generating sizes you don't use.</strong> Default 1536x1536 and 2048x2048 are rarely needed. Disable them.</li>
+<li><strong>Not preloading the LCP image.</strong> Preload saves 100-300ms by starting download during HTML parse.</li>
+<li><strong>Using JPEG for everything.</strong> AVIF/WebP are 30-60% smaller. The <picture> element makes format negotiation trivial.</li>
+<li><strong>No media library cleanup.</strong> Unattached images accumulate forever. Schedule quarterly cleanup.</li>
+<li><strong>Ignoring CDN resizing.</strong> On-demand resizing at the edge eliminates origin generation, storage, and maintenance.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What image format should I use in 2026?</strong> AVIF for best compression (50-60% smaller than JPEG), WebP as fallback (30-50% smaller), JPEG/PNG for compatibility. Serve AVIF to supporting browsers via &lt;picture&gt;, WebP to others, JPEG/PNG as final fallback. WordPress 6.5+ supports AVIF upload natively.</p>
+<p><strong>How do I generate responsive images in WordPress?</strong> WordPress core generates srcset/sizes automatically for images uploaded after 4.4. Define custom sizes in functions.php: <code>add_image_size('custom-name', 800, 600, true);</code> Then use the_image_tag filter or wp_get_attachment_image() with the size name. For full control, use a plugin like ShortPixel Adaptive Images or a CDN that resizes on-demand (Cloudflare Images, imgix, Cloudinary).</p>
+<p><strong>Should I strip EXIF data from images?</strong> Yes, always. EXIF adds 10-50KB per image with no visual benefit on the web. Strip on upload via plugin (ShortPixel, EWWW, Smush) or at the CDN layer (Cloudflare Polish, imgix auto=format,compress). Verify with: <code>exiftool image.jpg | grep -i exif</code> (should return nothing after optimization).</p>
+<p><strong>What is an LCP image budget?</strong> The Largest Contentful Paint element is often an image. Budget: < 2.5s LCP total, so the LCP image must load in < 1.5s on 3G. Target: < 100KB for hero images (AVIF/WebP), < 50KB for thumbnails. Preload the LCP image: <code>&lt;link rel="preload" as="image" href="hero.avif" type="image/avif"&gt;</code>. Use <code>fetchpriority="high"</code> on the img tag.</p>
+<p><strong>How do I clean up the media library?</strong> Find unattached images: <code>wp post list --post_type=attachment --post_status=inherit --format=ids | xargs -I {} wp post meta get {} _wp_attached_file</code>. Or use a plugin like Media Cleaner. Delete unused sizes: <code>wp db query "DELETE FROM wp_posts WHERE post_type='attachment' AND post_parent=0 AND post_date < DATE_SUB(NOW(), INTERVAL 1 YEAR);"</code> Always backup database first.</p>
+<p><strong>Can I use a CDN for image resizing instead of generating sizes in WordPress?</strong> Yes, and it's often better. Cloudflare Images, imgix, Cloudinary, Bunny Optimizer, and ShortPixel Adaptive Images resize on-demand at the edge. You upload one high-quality source (e.g., 2400px wide), the CDN serves the exact dimensions each device needs. This eliminates the 5-10 generated sizes per upload and reduces origin storage.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-core-web-vitals-2026.html">Core Web Vitals 2026 guide</a> explains how image optimization feeds LCP and CLS, and the <a href="../services/catalog/wordpress-performance-optimization.html">WordPress performance optimisation service</a> (or <a href="../services/catalog/caching-cdn-configuration.html">caching and CDN configuration</a> for CDN resizing) implements this pipeline end to end.</p>
+
+<div class="cta-box">
+<h3>Need Measurable Image Optimization?</h3>
+<p>We audit, compress, convert, resize, and verify with before/after LCP and page weight numbers. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Image Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

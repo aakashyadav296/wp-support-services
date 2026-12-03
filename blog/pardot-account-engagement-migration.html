@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Engagement (Pardot) Governance at Scale</title>
+<meta name="description" content="Running Account Engagement as a shared instance for hundreds of programmes: business units, scoring hygiene, completion action audits, GDPR consent.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="account engagement governance, pardot shared instance, pardot business units, pardot scoring model hygiene, completion action audit, pardot gdpr">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/pardot-account-engagement-migration.html">
+<meta property="og:title" content="Account Engagement (Pardot) Governance at Scale">
+<meta property="og:description" content="Shared-instance governance for Account Engagement: business units, folder taxonomy, scoring hygiene, completion action audits and consent propagation.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Account Engagement (Pardot) Governance at Scale",
+ "description": "Shared-instance governance for Account Engagement: business units, folder taxonomy, scoring hygiene, completion action audits and consent propagation.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/pardot-account-engagement-migration.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How do you govern Account Engagement for hundreds of programmes on one instance?","acceptedAnswer":{"@type":"Answer","text":"Business units for hard separation, a shared folder and naming taxonomy inside each unit, a written asset-creation policy, and role-based access so programme teams can build campaigns but cannot change shared infrastructure. Governance is the taxonomy plus the access model, not a policy document nobody reads."}},
+  {"@type":"Question","name":"What does scoring model hygiene involve?","acceptedAnswer":{"@type":"Answer","text":"Category weights reviewed quarterly, score decay for stale engagement, suppression of non-human activity, and one documented owner per scoring category. A score nobody can explain or defend is a liability in a sales conversation, not an asset."}},
+  {"@type":"Question","name":"Why do completion actions need auditing?","acceptedAnswer":{"@type":"Answer","text":"Completion actions are invisible logic: a link click can silently change a field, add a tag or fire a notification for years after the campaign that created it was forgotten. Old actions accumulate into undocumented automation that breaks reporting and, occasionally, sends the wrong signal to sales."}},
+  {"@type":"Question","name":"How is GDPR consent propagated from Account Engagement to the CRM?","acceptedAnswer":{"@type":"Answer","text":"Consent fields are captured in Account Engagement, synced one-way to the CRM as read-only evidence, and enforced as suppression at the platform before sends. The stricter value wins on merges and conversions, and email opt-out — the built-in field — always syncs regardless of custom mapping."}},
+  {"@type":"Question","name":"Should each programme get its own business unit?","acceptedAnswer":{"@type":"Answer","text":"A business unit per distinct brand or regulatory boundary, not per programme. Within a unit, folders and naming conventions separate programmes. Too many units costs licence and governance overhead; too few lets one team's send configuration leak into another's."}},
+  {"@type":"Question","name":"How do you stop hundreds of users from creating divergent assets?","acceptedAnswer":{"@type":"Answer","text":"With a gated asset library: approved email and landing page templates, a naming convention enforced in review, and a lightweight approval flow for new assets. Divergence is a default, so governance has to make the compliant path the easy path."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Account Engagement (Pardot) Governance at Scale</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Pardot</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>Governance is what decides whether an Account Engagement instance with hundreds of programmes runs like an estate or decays like a junk drawer.</strong> The platform happily lets two hundred teams create folders, scores, completion actions and suppression rules with no coordination at all — and then every report becomes archaeology. This is the governance model we deploy on shared Account Engagement instances, drawn from the OculusIT estate of 200+ colleges and the GUS Education institutions including Arden University, LSBF and GISMA, where dozens of programme teams share one instance and none of them may break the others.</p>
+
+<h2>What shared-instance governance covers</h2>
+<p>Governance in Account Engagement is four mechanisms working together:</p>
+<ul>
+<li><strong>Business units:</strong> the hard boundary. Each unit has its own prospects, campaigns, assets and users; nothing crosses except through explicitly configured sync.</li>
+<li><strong>Taxonomy:</strong> folder structure and naming conventions that make any asset's purpose, owner and programme readable from its name.</li>
+<li><strong>Access model:</strong> roles and profiles so programme teams build campaigns while shared infrastructure — scoring categories, suppression lists, send classifications — stays with the central team.</li>
+<li><strong>Audit cadence:</strong> scheduled reviews of the things that drift silently: completion actions, scoring rules, custom redirects, duplicate records.</li>
+</ul>
+<p>The order matters. Taxonomy without the access model is a convention people forget under deadline; the access model without taxonomy produces a well-permissioned mess. Both together, reviewed on a cadence, hold.</p>
+
+<h2>Business units: how many, and where the line sits</h2>
+<p>The question arrives on every shared instance: does each programme get a unit? The rule we apply: <strong>a business unit per distinct brand or regulatory boundary, not per programme</strong>. A college group with five institutions and a shared admissions team is one unit per institution at most; a hundred short courses inside one institution are folders, not units. Business units cost licence entitlements and governance overhead — separate users, separate trackers, separate everything — so the line is drawn where separation is legally or reputationally required, and inside the line, folders do the separating.</p>
+<p>Signals that say "this needs its own unit": a different legal entity under GDPR; a different sending domain and brand identity; a different sales process that must not see the other's prospects. Signals that say "folders are enough": shared suppression needs, shared scoring philosophy, one team administrating sends. When we inherited the OculusIT shared instance, the boundary that worked was college-level units with a central unit for cross-college institutional campaigns — programme-level separation stayed in folders, which kept the governance surface small enough for one central team to actually run.</p>
+
+<h2>Folder taxonomy and naming: readable from the name alone</h2>
+<p>The naming convention we deploy is minimal and enforced at review, not by memorisation:</p>
+<pre><code>[Programme]_[AssetType]_[Term]_[Variant]
+NURS-JAN26_LandingPage_Intake_OpenDay-A
+AGT-Foundation_Email_Nurture_Day3-V2</code></pre>
+<p>Folder structure follows the same logic: top level per business unit area (Campaigns, Emails, Landing Pages, Forms, Automation), second level per programme or campaign family, assets inside. Three rules make it stick:</p>
+<ul>
+<li><strong>No asset outside its folder.</strong> The quarterly audit moves or deletes strays; a stray asset is how orphaned automation is born.</li>
+<li><strong>No asset without a campaign.</strong> Account Engagement campaigns are the reporting container; an email not attached to one is a report you cannot run later.</li>
+<li><strong>Templates live centrally.</strong> Approved email and landing page templates are maintained by the central team in a library folder; programme teams clone, never edit originals.</li>
+</ul>
+<p>The deeper point: governance has to make the compliant path the easy path. A programme marketer under an intake deadline will use whatever template is nearest; if the approved, brand-correct, consent-aware template is the nearest one, governance happens without a memo.</p>
+
+<h2>The access model: who may build what</h2>
+<p>Taxonomy fails without the access model behind it. The role split we deploy on shared instances:</p>
+<ul>
+<li><strong>Central administrators:</strong> the only users who touch shared infrastructure — scoring categories, suppression lists, send classifications, the template library, tracker and domain settings.</li>
+<li><strong>Programme marketers:</strong> builder rights inside their programme folders. They create emails, landing pages, forms and Engagement Studio programmes from approved templates, and attach everything to a campaign. They cannot alter scoring, delete shared assets or edit another programme's folder.</li>
+<li><strong>Read-only stakeholders:</strong> admissions and compliance users who need reporting access without build rights — a role that prevents the well-meant edit that breaks a nurture.</li>
+</ul>
+<p>Two disciplines keep the model honest. Access reviews run quarterly against the CRM's active-user list, so leavers lose Account Engagement access in the same week they leave the CRM rather than three audits later. And every new starter lands in a role chosen from a written mapping — "programme marketer" is a defined bundle of rights, not a conversation about which boxes to tick while the intake campaign waits.</p>
+
+<h2>Scoring model hygiene</h2>
+<p>Account Engagement scoring is a legacy magnet: categories created in 2021, points for events nobody remembers, a "cold" threshold that sales stopped trusting years ago. The hygiene cycle we run quarterly:</p>
+<table>
+<tr><th>Check</th><th>What we look for</th><th>Action</th></tr>
+<tr><td>Category inventory</td><td>Categories with no activity in 12 months</td><td>Retire; map any live rules to current categories</td></tr>
+<tr><td>Weight review</td><td>Score contributions vs actual pipeline outcomes</td><td>Re-weight so score bands predict sales-accepted leads</td></tr>
+<tr><td>Decay</td><td>Stale scores on disengaged prospects</td><td>Apply score decay via automation; aged engagement loses weight</td></tr>
+<tr><td>Non-human activity</td><td>Bots, security scanners, staff test clicks</td><td>Filter by IP and behaviour; exclude internal domains</td></tr>
+<tr><td>Ownership</td><td>Scoring changes made ad hoc</td><td>Single documented owner; changes via change request</td></tr>
+</table>
+<p>The principle: <strong>a score nobody can explain or defend is a liability in a sales conversation</strong>. When a rep asks "why is this prospect a 90?", there must be a one-page answer — what each category means, what the bands trigger, what decay does. That page is a living document owned by the central team, and it is the first thing we write on any governance engagement.</p>
+
+<h2>Completion action audits: finding the invisible automation</h2>
+<p>Completion actions are the quietest failure mode in Account Engagement. An email link click can change a field, add a prospect to a list, adjust a score or fire a notification — configured in 2022, invisible in any campaign view, still firing today. On a 200-programme estate these accumulate into an undocumented automation layer that no one can fully enumerate. The audit we run:</p>
+<ul>
+<li><strong>Enumerate via API.</strong> Pull every email template, form, form handler, landing page and custom redirect with its completion actions. The API is the only complete view; the UI hides actions inside each asset one at a time.</li>
+<li><strong>Classify each action:</strong> still needed, redundant (duplicated by a newer automation), or stale (attached to an asset that no longer ships).</li>
+<li><strong>Look for conflicts.</strong> Two actions on the same asset setting the same field to different values; actions firing on form handlers still receiving legacy traffic; notifications going to people who left.</li>
+<li><strong>Document survivors</strong> in the automation register — one row per action: asset, trigger, effect, owner, last reviewed.</li>
+</ul>
+<p>The register turns invisible logic into governable logic. New requests to "add an automation" are checked against it, and the quarterly audit diffs it against the API pull so drift is caught in weeks, not years. This is also the audit trail that makes platform migrations survivable — an instance whose automation is fully enumerated can be migrated; one that is not can only be abandoned and rebuilt.</p>
+
+<h2>GDPR consent propagation</h2>
+<p>Consent on a shared Account Engagement instance is a propagation problem: capture, evidence, enforcement and CRM sync must agree. The model we deploy:</p>
+<ul>
+<li><strong>Capture with context.</strong> Consent is captured per purpose (marketing, events, programme updates) with timestamp, source and text version — not a single pre-ticked box. Form fields map to dedicated custom fields, never overloaded onto free text.</li>
+<li><strong>One-way sync to CRM.</strong> Consent fields sync from Account Engagement to Salesforce as read-only evidence. The built-in email opt-out field syncs in both directions by platform design — treat that as the emergency stop, and everything else as one-way.</li>
+<li><strong>Enforce at the platform.</strong> Suppression lists and email opt-out are checked before any send; a synced CRM flag is evidence, not the enforcement mechanism, so a sync delay can never cause an unlawful send.</li>
+<li><strong>Stricter value wins.</strong> On merges, imports and lead conversions, an opt-out survives everything. Re-permission campaigns can reverse it only through an affirmative action, never through inactivity.</li>
+</ul>
+<p>On multi-programme estates the consent record also carries programme scope, so a withdrawal from one programme's mail is applied to that programme, with any institution-level opt-out overriding all of them. The legal team reviews this mapping once, and it then holds for years — which is exactly what you want from a compliance mechanism.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>A business unit per programme.</strong> Units are for brand and legal boundaries; programme separation lives in folders, or the governance surface becomes unmanageable.</li>
+<li><strong>Naming conventions enforced by memo.</strong> Enforce at review and template level, or deadlines will eat the convention.</li>
+<li><strong>Scoring changed by whoever asked last.</strong> One owner, change requests, quarterly re-weighting against outcomes.</li>
+<li><strong>Completion actions never enumerated.</strong> The API pull and register are the only complete view; the UI hides actions inside assets one at a time.</li>
+<li><strong>CRM as the consent enforcement point.</strong> Sync delay is real; enforcement happens at the platform before sends.</li>
+<li><strong>Templates cloned by export/import.</strong> Central library with clone rights keeps brand and compliance in one place.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>How do you govern Account Engagement for hundreds of programmes on one instance?</h3>
+<p>Business units for hard brand and legal separation, a shared folder and naming taxonomy inside each unit, role-based access so programme teams build campaigns but cannot touch shared infrastructure, and a quarterly audit cadence for the things that drift silently. Governance is the taxonomy plus the access model plus the audit — not a policy document nobody reads.</p>
+<h3>What does scoring model hygiene involve?</h3>
+<p>Quarterly category inventory and retirement, re-weighting so score bands predict sales-accepted leads, score decay for stale engagement, filtering of bot and internal activity, and a single documented owner for changes. The deliverable is a one-page explanation of the score that a sales rep can read and trust.</p>
+<h3>Why do completion actions need auditing?</h3>
+<p>Because they are invisible logic that outlives the campaigns that created them — a click silently changing a field or firing a notification years later. Enumerate everything via API, classify each action as needed, redundant or stale, and keep a register so new automation requests are checked against what already exists.</p>
+<h3>How is GDPR consent propagated to the CRM?</h3>
+<p>Captured per purpose with timestamp and source, synced one-way to the CRM as read-only evidence, enforced at the platform before sends, with the stricter value winning on merges and conversions. The built-in email opt-out syncs both ways by platform design and serves as the emergency stop; custom consent fields stay one-way.</p>
+<h3>Should each programme get its own business unit?</h3>
+<p>A unit per distinct brand, legal entity or sending identity — not per programme. Within a unit, folders and naming separate programmes. The unit line is drawn where separation is legally or reputationally required; everything else is folder discipline, because every unit multiplies users, trackers and governance overhead.</p>
+<h3>How do you stop hundreds of users creating divergent assets?</h3>
+<p>A gated asset library: centrally maintained approved templates, clone-only access, naming enforced at review, and a lightweight approval flow for new assets. Divergence is the default in a large shared instance, so governance has to make the compliant path the easiest one to take under deadline.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-pardot-account-engagement.html">Account Engagement catalogue page</a> lists the governance and build work we deliver. Sibling posts: <a href="higher-ed-pardot-shared-instance-governance.html">higher-ed Pardot shared instance governance</a> for the education-specific pattern, <a href="pardot-engagement-studio.html">Engagement Studio programme design</a> for the nurture layer, and <a href="pardot-salesforce-sync-architecture.html">Pardot to Salesforce sync architecture</a> for the CRM half of consent and data flow.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Account Engagement business units, user roles and access</li>
+<li>help.salesforce.com — completion actions, scoring categories and prospects sync</li>
+<li>help.salesforce.com — email opt-out handling and GDPR data subject rights in Account Engagement</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your instance structure and what is drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). Engagement terms: 20% on signature, balance Net 14.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

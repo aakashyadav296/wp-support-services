@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress File Permissions: The Correct Matrix | The People Meet</title>
+<meta name="description" content="WordPress file permissions: ownership model, 755/644 rules, wp-config 600, writable directories, what breaks when over-hardened. Production-safe matrix.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress file permissions, wordpress 755 644, wp-config permissions, wordpress ownership, wordpress writable directories, file permissions hardening">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-file-permissions-guide.html">
+<meta property="og:title" content="WordPress File Permissions: The Correct Matrix">
+<meta property="og:description" content="A production guide to WordPress file permissions: ownership model, 755/644 rules, wp-config 600, writable directories, and what breaks when you over-harden.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress File Permissions: The Correct Matrix",
+ "description": "A production guide to WordPress file permissions: ownership model, 755/644 rules, wp-config 600, writable directories, and what breaks when you over-harden.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-file-permissions-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What are the correct WordPress file permissions?","acceptedAnswer":{"@type":"Answer","text":"Directories: 755 (drwxr-xr-x). Files: 644 (-rw-r--r--). wp-config.php: 600 (-rw-------). Owner: the user that PHP-FPM runs as (e.g., www-data). Group: a shared group for deployments (e.g., wp-deploy). The web server user must own wp-content/uploads and be able to write there."}},
+  {"@type":"Question","name":"Should wp-config.php be 600 or 644?","acceptedAnswer":{"@type":"Answer","text":"600. It contains database credentials, salts, and API keys. Only the file owner (the PHP-FPM user) should read it. 644 allows any user on the server to read it via local file inclusion or backup scripts. If PHP-FPM runs as www-data, chown www-data:wp-deploy wp-config.php && chmod 600 wp-config.php."}},
+  {"@type":"Question","name":"Which directories must be writable by the web server?","acceptedAnswer":{"@type":"Answer","text":"wp-content/uploads (and all subdirectories), wp-content/upgrade, wp-content/plugins (for plugin updates via admin), wp-content/themes (for theme updates via admin), .well-known (for ACME/Let's Encrypt). Everything else should be read-only for the web server user."}},
+  {"@type":"Question","name":"What breaks when permissions are over-hardened?","acceptedAnswer":{"@type":"Answer","text":"Plugin/theme updates via admin fail (cannot write to wp-content/plugins or wp-content/themes). Media uploads fail (cannot write to wp-content/uploads). Core updates fail (cannot write to root). .maintenance file cannot be created. Cache plugins cannot write cache files. Let's Encrypt renewal fails (cannot write .well-known)."}},
+  {"@type":"Question","name":"How do I handle deployments with correct permissions?","acceptedAnswer":{"@type":"Answer","text":"Deploy as a deploy user (not the web server user) via CI/CD. The deploy user is in the shared group (wp-deploy) with write access to code directories. After deploy, run a permission fix script that sets ownership to web user for writable dirs and deploy user for code dirs. Never deploy as the web server user."}},
+  {"@type":"Question","name":"Should I use 775/664 for group-writable directories?","acceptedAnswer":{"@type":"Answer","text":"Only for directories that the deploy user and web server user both need to write: wp-content/uploads, wp-content/upgrade. Use 775 (drwxrwxr-x) for these dirs, 664 (-rw-rw-r--) for files within them. Code directories (wp-includes, wp-admin, wp-content/plugins, wp-content/themes) should be 755/644 owned by deploy user, readable by web server group."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress File Permissions: The Correct Matrix</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Security</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>File permissions are the filesystem layer of WordPress security. Wrong permissions = defacement, data theft, or a broken site. Over-hardened = updates fail, uploads fail, cache breaks. This guide gives you the exact ownership model, the 755/644/600 matrix, the writable directory list, and the deployment workflow we use on the OculusIT university network and GUS multi-brand estate.</strong></p>
+
+<h2>The Ownership Model</h2>
+<p>Three principals, two users, one group:</p>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Principal</th><th style="padding:8px;border:1px solid #e5e5ea;">System User</th><th style="padding:8px;border:1px solid #e5e5ea;">Purpose</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Web Server (PHP-FPM)</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>www-data</code> (or <code>nginx</code>, <code>php-fpm</code>)</td><td style="padding:8px;border:1px solid #e5e5ea;">Runs WordPress, serves requests, writes uploads/cache</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Deploy User (CI/CD)</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>wp-deploy</code> (dedicated)</td><td style="padding:8px;border:1px solid #e5e5ea;">Deploys code, runs wp-cli, manages core/plugin/theme updates</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Shared Group</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>wp-deploy</code> (group)</td><td style="padding:8px;border:1px solid #e5e5ea;">Both users are members; enables controlled shared write access</td></tr>
+</tbody>
+</table>
+
+<pre><code># Create users and group (run once on server provisioning)
+groupadd wp-deploy
+useradd -r -s /bin/bash -G wp-deploy www-data   # Usually exists
+useradd -r -s /bin/bash -G wp-deploy wp-deploy  # Dedicated deploy user
+
+# SSH key for wp-deploy (for CI/CD)
+mkdir -p /home/wp-deploy/.ssh
+# Add CI/CD public key to authorized_keys
+chown -R wp-deploy:wp-deploy /home/wp-deploy/.ssh
+chmod 700 /home/wp-deploy/.ssh
+chmod 600 /home/wp-deploy/.ssh/authorized_keys
+</code></pre>
+
+<h2>The Permission Matrix</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Path</th><th style="padding:8px;border:1px solid #e5e5ea;">Owner</th><th style="padding:8px;border:1px solid #e5e5ea;">Group</th><th style="padding:8px;border:1px solid #e5e5ea;">Dir Perm</th><th style="padding:8px;border:1px solid #e5e5ea;">File Perm</th><th style="padding:8px;border:1px solid #e5e5ea;">Notes</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">/ (WordPress root)</td><td style="padding:8px;border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px;border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px;border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Core files, .htaccess, index.php</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">wp-config.php</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">—</td><td style="padding:8px:border:1px solid #e5e5ea;">600</td><td style="padding:8px:border:1px solid #e5e5ea;">Secrets! Only PHP-FPM user reads.</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-includes/</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Read-only for web server</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-admin/</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Read-only for web server</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Parent directory</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/plugins/</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Web server reads; deploy writes updates</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/themes/</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">755</td><td style="padding:8px:border:1px solid #e5e5ea;">644</td><td style="padding:8px:border:1px solid #e5e5ea;">Web server reads; deploy writes updates</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/uploads/</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">775</td><td style="padding:8px:border:1px solid #e5e5ea;">664</td><td style="padding:8px:border:1px solid #e5e5ea;">Both write; recursive</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/upgrade/</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">775</td><td style="padding:8px:border:1px solid #e5e5ea;">664</td><td style="padding:8px:border:1px solid #e5e5ea;">Core updates extract here</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/cache/ (if used)</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">775</td><td style="padding:8px:border:1px solid #e5e5ea;">664</td><td style="padding:8px:border:1px solid #e5e5ea;">Plugin cache (WP Rocket, etc.)</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">.well-known/</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">775</td><td style="padding:8px:border:1px solid #e5e5ea;">664</td><td style="padding:8px:border:1px solid #e5e5ea;">ACME/Let's Encrypt challenges</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">.maintenance</td><td style="padding:8px:border:1px solid #e5e5ea;">www-data</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">—</td><td style="padding:8px:border:1px solid #e5e5ea;">664</td><td style="padding:8px:border:1px solid #e5e5ea;">Created during core updates</td></tr>
+</tbody>
+</table>
+
+<h2>Permission Fix Script (Run After Every Deploy)</h2>
+<pre><code>#!/usr/bin/env bash
+# fix-permissions.sh — run as root or via sudo after deploy
+set -euo pipefail
+
+WEB_ROOT="/var/www/html"
+WEB_USER="www-data"
+DEPLOY_USER="wp-deploy"
+SHARED_GROUP="wp-deploy"
+
+echo "Fixing ownership..."
+# Code directories: owned by deploy user
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-includes
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-admin
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/plugins
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/themes
+chown -R ${DEPLOY_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/languages
+
+# Writable directories: owned by web user
+chown -R ${WEB_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/uploads
+chown -R ${WEB_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/upgrade
+chown -R ${WEB_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-content/cache 2>/dev/null || true
+
+# wp-config.php: owned by web user, 600
+chown ${WEB_USER}:${SHARED_GROUP} ${WEB_ROOT}/wp-config.php
+chmod 600 ${WEB_ROOT}/wp-config.php
+
+echo "Fixing directory permissions..."
+# Standard directories: 755
+find ${WEB_ROOT} -type d -not -path "*/wp-content/uploads/*" -not -path "*/wp-content/upgrade/*" -not -path "*/wp-content/cache/*" -not -path "*/.well-known/*" -exec chmod 755 {} \;
+
+# Writable directories: 775
+find ${WEB_ROOT}/wp-content/uploads -type d -exec chmod 775 {} \;
+find ${WEB_ROOT}/wp-content/upgrade -type d -exec chmod 775 {} \;
+find ${WEB_ROOT}/wp-content/cache -type d -exec chmod 775 {} \; 2>/dev/null || true
+find ${WEB_ROOT}/.well-known -type d -exec chmod 775 {} \; 2>/dev/null || true
+
+echo "Fixing file permissions..."
+# Standard files: 644
+find ${WEB_ROOT} -type f -not -path "*/wp-content/uploads/*" -not -path "*/wp-content/upgrade/*" -not -path "*/wp-content/cache/*" -not -path "*/.well-known/*" -not -name "wp-config.php" -exec chmod 644 {} \;
+
+# Writable files: 664
+find ${WEB_ROOT}/wp-content/uploads -type f -exec chmod 664 {} \;
+find ${WEB_ROOT}/wp-content/upgrade -type f -exec chmod 664 {} \;
+find ${WEB_ROOT}/wp-content/cache -type f -exec chmod 664 {} \; 2>/dev/null || true
+find ${WEB_ROOT}/.well-known -type f -exec chmod 664 {} \; 2>/dev/null || true
+
+# wp-config.php: 600 (already set above)
+chmod 600 ${WEB_ROOT}/wp-config.php
+
+# .htaccess: 644
+find ${WEB_ROOT} -name ".htaccess" -exec chmod 644 {} \;
+
+echo "Setting setgid on writable directories (new files inherit group)..."
+find ${WEB_ROOT}/wp-content/uploads -type d -exec chmod g+s {} \;
+find ${WEB_ROOT}/wp-content/upgrade -type d -exec chmod g+s {} \;
+find ${WEB_ROOT}/wp-content/cache -type d -exec chmod g+s {} \; 2>/dev/null || true
+find ${WEB_ROOT}/.well-known -type d -exec chmod g+s {} \; 2>/dev/null || true
+
+echo "Permission fix complete."
+</code></pre>
+
+<h2>What Breaks When Over-Hardened</h2>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Symptom</th><th style="padding:8px;border:1px solid #e5e5ea;">Cause</th><th style="padding:8px;border:1px solid #e5e5ea;">Fix</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Plugin update fails</td><td style="padding:8px;border:1px solid #e5e5ea;">wp-content/plugins not writable by web server</td><td style="padding:8px:border:1px solid #e5e5ea;">chown www-data:wp-deploy wp-content/plugins && chmod 775 wp-content/plugins</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Theme update fails</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/themes not writable</td><td style="padding:8px:border:1px solid #e5e5ea;">chown www-data:wp-deploy wp-content/themes && chmod 775 wp-content/themes</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Media upload fails</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/uploads not writable</td><td style="padding:8px:border:1px solid #e5e5ea;">chown -R www-data:wp-deploy wp-content/uploads && chmod -R 775 wp-content/uploads</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Core update fails</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/upgrade or root not writable</td><td style="padding:8px:border:1px solid #e5e5ea;">chown www-data:wp-deploy wp-content/upgrade && chmod 775 wp-content/upgrade</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Cache plugin errors</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-content/cache not writable</td><td style="padding:8px:border:1px solid #e5e5ea;">chown -R www-data:wp-deploy wp-content/cache && chmod -R 775 wp-content/cache</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Let's Encrypt renewal fails</td><td style="padding:8px:border:1px solid #e5e5ea;">.well-known not writable</td><td style="padding:8px:border:1px solid #e5e5ea;">chown www-data:wp-deploy .well-known && chmod 775 .well-known</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">.maintenance file not created</td><td style="padding:8px:border:1px solid #e5e5ea;">Root directory not writable by web server</td><td style="padding:8px:border:1px solid #e5e5ea;">chown www-data:wp-deploy /var/www/html && chmod 775 /var/www/html (temp during update)</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">wp-cli fails</td><td style="padding:8px:border:1px solid #e5e5ea;">Running as wrong user</td><td style="padding:8px:border:1px solid #e5e5ea;">sudo -u wp-deploy wp ... (not www-data)</td></tr>
+</tbody>
+</table>
+
+<h2>Deployment Workflow</h2>
+
+<h3>CI/CD Pipeline (GitHub Actions / GitLab CI / Jenkins)</h3>
+<pre><code># .github/workflows/deploy.yml
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Build
+        run: |
+          composer install --no-dev --optimize-autoloader
+          npm ci && npm run build
+      
+      - name: Deploy via rsync
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_USER: wp-deploy
+          DEPLOY_HOST: example.com
+          DEPLOY_PATH: /var/www/html
+        run: |
+          echo "$DEPLOY_KEY" > deploy_key
+          chmod 600 deploy_key
+          rsync -avz --delete \
+            -e "ssh -i deploy_key -o StrictHostKeyChecking=no" \
+            --exclude='wp-content/uploads/' \
+            --exclude='wp-content/upgrade/' \
+            --exclude='wp-content/cache/' \
+            --exclude='.well-known/' \
+            --exclude='wp-config.php' \
+            --exclude='.htaccess' \
+            --exclude='.git/' \
+            ./ ${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/
+      
+      - name: Fix permissions
+        run: |
+          ssh -i deploy_key ${DEPLOY_USER}@${DEPLOY_HOST} \
+            "sudo /usr/local/bin/fix-permissions.sh"
+      
+      - name: Clear caches
+        run: |
+          ssh -i deploy_key ${DEPLOY_USER}@${DEPLOY_HOST} \
+            "sudo -u wp-deploy wp cache flush --path=/var/www/html && sudo -u wp-deploy wp redis flush --path=/var/www/html"
+      
+      - name: Verify
+        run: |
+          curl -sf https://example.com/ > /dev/null && echo "Deploy verified"
+</code></pre>
+
+<h3>Manual wp-cli Updates (Run as Deploy User)</h3>
+<pre><code># SSH as wp-deploy, then:
+cd /var/www/html
+
+# Core update
+wp core update --allow-root
+
+# Plugin updates
+wp plugin update --all --allow-root
+
+# Theme updates
+wp theme update --all --allow-root
+
+# Language updates
+wp language core update --allow-root
+wp language plugin update --all --allow-root
+wp language theme update --all --allow-root
+
+# After updates, fix permissions (run as root or via sudo)
+sudo /usr/local/bin/fix-permissions.sh
+</code></pre>
+
+<h2>Verification Checklist</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-permissions.sh
+set -euo pipefail
+
+WEB_ROOT="/var/www/html"
+WEB_USER="www-data"
+DEPLOY_USER="wp-deploy"
+SHARED_GROUP="wp-deploy"
+
+check_perm() {
+  local path="$1"
+  local expected_owner="$2"
+  local expected_group="$3"
+  local expected_dir_perm="$4"
+  local expected_file_perm="$5"
+  local is_dir="$6"
+  
+  if [[ "$is_dir" == "dir" ]]; then
+    stat=$(stat -c "%U %G %a" "$path")
+    read -r owner group perm <<< "$stat"
+    if [[ "$owner" == "$expected_owner" && "$group" == "$expected_group" && "$perm" == "$expected_dir_perm" ]]; then
+      echo "✓ $path: $owner:$group $perm"
+    else
+      echo "✗ $path: got $owner:$group $perm, expected $expected_owner:$expected_group $expected_dir_perm"
+    fi
+  else
+    stat=$(stat -c "%U %G %a" "$path")
+    read -r owner group perm <<< "$stat"
+    if [[ "$owner" == "$expected_owner" && "$group" == "$expected_group" && "$perm" == "$expected_file_perm" ]]; then
+      echo "✓ $path: $owner:$group $perm"
+    else
+      echo "✗ $path: got $owner:$group $perm, expected $expected_owner:$expected_group $expected_file_perm"
+    fi
+  fi
+}
+
+echo "=== Permission Verification ==="
+
+# Root
+check_perm "$WEB_ROOT" "$DEPLOY_USER" "$SHARED_GROUP" "755" "644" "dir"
+
+# wp-config.php
+check_perm "$WEB_ROOT/wp-config.php" "$WEB_USER" "$SHARED_GROUP" "600" "600" "file"
+
+# Code directories
+check_perm "$WEB_ROOT/wp-includes" "$DEPLOY_USER" "$SHARED_GROUP" "755" "644" "dir"
+check_perm "$WEB_ROOT/wp-admin" "$DEPLOY_USER" "$SHARED_GROUP" "755" "644" "dir"
+check_perm "$WEB_ROOT/wp-content/plugins" "$DEPLOY_USER" "$SHARED_GROUP" "755" "644" "dir"
+check_perm "$WEB_ROOT/wp-content/themes" "$DEPLOY_USER" "$SHARED_GROUP" "755" "644" "dir"
+
+# Writable directories
+check_perm "$WEB_ROOT/wp-content/uploads" "$WEB_USER" "$SHARED_GROUP" "775" "664" "dir"
+check_perm "$WEB_ROOT/wp-content/upgrade" "$WEB_USER" "$SHARED_GROUP" "775" "664" "dir"
+check_perm "$WEB_ROOT/wp-content/cache" "$WEB_USER" "$SHARED_GROUP" "775" "664" "dir"
+check_perm "$WEB_ROOT/.well-known" "$WEB_USER" "$SHARED_GROUP" "775" "664" "dir"
+
+# Sample files
+check_perm "$WEB_ROOT/index.php" "$DEPLOY_USER" "$SHARED_GROUP" "644" "644" "file"
+check_perm "$WEB_ROOT/wp-content/plugins/hello.php" "$DEPLOY_USER" "$SHARED_GROUP" "644" "644" "file" 2>/dev/null || true
+
+# Test write capability
+sudo -u $WEB_USER touch "$WEB_ROOT/wp-content/uploads/test-write-$(date +%s)" && echo "✓ Web user can write to uploads" || echo "✗ Web user CANNOT write to uploads"
+sudo -u $DEPLOY_USER touch "$WEB_ROOT/wp-content/plugins/test-write-$(date +%s)" && echo "✓ Deploy user can write to plugins" || echo "✗ Deploy user CANNOT write to plugins"
+
+# Cleanup test files
+find "$WEB_ROOT/wp-content/uploads" -name "test-write-*" -delete 2>/dev/null || true
+find "$WEB_ROOT/wp-content/plugins" -name "test-write-*" -delete 2>/dev/null || true
+
+echo "Verification complete."
+</code></pre>
+
+<h2>Special Cases</h2>
+
+<h3>Shared Hosting (No Root, No Deploy User)</h3>
+<p>On shared hosting, you typically have one user (your cPanel/SSH user) that runs both PHP-FPM and deployments.</p>
+<pre><code># Typical shared hosting permissions
+# Owner: youruser, Group: youruser
+# Directories: 755
+# Files: 644
+# wp-config.php: 600
+# wp-content/uploads: 755 (or 775 if group needed)
+# wp-content/upgrade: 755
+
+# Fix script for shared hosting
+chown -R youruser:youruser /home/youruser/public_html
+find /home/youruser/public_html -type d -exec chmod 755 {} \;
+find /home/youruser/public_html -type f -exec chmod 644 {} \;
+chmod 600 /home/youruser/public_html/wp-config.php
+chmod -R 755 /home/youruser/public_html/wp-content/uploads
+chmod -R 755 /home/youruser/public_html/wp-content/upgrade
+</code></pre>
+
+<h3>Docker/Kubernetes (Containerised WordPress)</h3>
+<pre><code># Dockerfile snippet
+# Run as non-root user
+RUN groupadd -g 1000 wp-deploy && useradd -u 1000 -g wp-deploy -s /bin/bash wp-deploy
+RUN groupadd -g 33 www-data && usermod -a -G wp-deploy www-data
+
+# Volume mounts with correct ownership
+# docker-compose.yml
+volumes:
+  - ./wp-content/uploads:/var/www/html/wp-content/uploads
+  - ./wp-content/upgrade:/var/www/html/wp-content/upgrade
+  - ./wp-content/cache:/var/www/html/wp-content/cache
+
+# Entrypoint script fixes permissions on container start
+#!/bin/bash
+chown -R wp-deploy:wp-deploy /var/www/html
+chown -R www-data:wp-deploy /var/www/html/wp-content/uploads
+chown -R www-data:wp-deploy /var/www/html/wp-content/upgrade
+chown -R www-data:wp-deploy /var/www/html/wp-content/cache
+chmod 600 /var/www/html/wp-config.php
+# ... rest of fix-permissions.sh
+exec "$@"
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Running everything as www-data.</strong> Deploy user must be separate. CI/CD should never use the web server user.</li>
+<li><strong>Setting wp-config.php to 644.</strong> Database credentials and salts readable by any local user. Must be 600.</li>
+<li><strong>Using 777 anywhere.</strong> World-writable = immediate compromise if any local user or process is exploited.</li>
+<li><strong>Forgetting setgid on writable directories.</strong> New files created by www-data won't have the wp-deploy group, breaking deploy user access.</li>
+<li><strong>Not fixing permissions after deploy.</strong> rsync preserves ownership; new files may have wrong owner. Always run fix script.</li>
+<li><strong>Blocking web server from wp-content/plugins/themes.</strong> Plugin/theme updates via admin will fail. Either allow web server write (775) or disable admin updates and use CI/CD only.</li>
+<li><strong>Ignoring .well-known for Let's Encrypt.</strong> Auto-renewal fails silently. Cert expires, HTTPS breaks.</li>
+<li><strong>Running wp-cli as www-data.</strong> wp-cli creates files owned by www-data in code directories. Run as deploy user.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What are the correct WordPress file permissions?</strong> Directories: 755 (drwxr-xr-x). Files: 644 (-rw-r--r--). wp-config.php: 600 (-rw-------). Owner: the user that PHP-FPM runs as (e.g., www-data). Group: a shared group for deployments (e.g., wp-deploy). The web server user must own wp-content/uploads and be able to write there.</p>
+<p><strong>Should wp-config.php be 600 or 644?</strong> 600. It contains database credentials, salts, and API keys. Only the file owner (the PHP-FPM user) should read it. 644 allows any user on the server to read it via local file inclusion or backup scripts. If PHP-FPM runs as www-data, <code>chown www-data:wp-deploy wp-config.php && chmod 600 wp-config.php</code>.</p>
+<p><strong>Which directories must be writable by the web server?</strong> wp-content/uploads (and all subdirectories), wp-content/upgrade, wp-content/plugins (for plugin updates via admin), wp-content/themes (for theme updates via admin), .well-known (for ACME/Let's Encrypt). Everything else should be read-only for the web server user.</p>
+<p><strong>What breaks when permissions are over-hardened?</strong> Plugin/theme updates via admin fail (cannot write to wp-content/plugins or wp-content/themes). Media uploads fail (cannot write to wp-content/uploads). Core updates fail (cannot write to root). .maintenance file cannot be created. Cache plugins cannot write cache files. Let's Encrypt renewal fails (cannot write .well-known).</p>
+<p><strong>How do I handle deployments with correct permissions?</strong> Deploy as a deploy user (not the web server user) via CI/CD. The deploy user is in the shared group (wp-deploy) with write access to code directories. After deploy, run a permission fix script that sets ownership to web user for writable dirs and deploy user for code dirs. Never deploy as the web server user.</p>
+<p><strong>Should I use 775/664 for group-writable directories?</strong> Only for directories that the deploy user and web server user both need to write: wp-content/uploads, wp-content/upgrade. Use 775 (drwxrwxr-x) for these dirs, 664 (-rw-rw-r--) for files within them. Code directories (wp-includes, wp-admin, wp-content/plugins, wp-content/themes) should be 755/644 owned by deploy user, readable by web server group.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-login-security-2fa-guide.html">login security guide</a> covers the application layer, the <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening service</a> implements the full stack, and the <a href="../services/catalog/wordpress-security-malware-removal.html">malware removal service</a> handles post-breach recovery including permission forensics.</p>
+
+<div class="cta-box">
+<h3>Need Production-Safe File Permissions?</h3>
+<p>We audit, fix, automate, and verify permissions across your fleet — with deployment pipeline integration. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Permission Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

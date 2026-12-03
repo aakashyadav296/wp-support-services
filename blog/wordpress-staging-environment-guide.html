@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A WordPress Staging Environment That Matches Production | The People Meet</title>
+<meta name="description" content="Build a WordPress staging environment that mirrors production: clone files, database, config, scheduled jobs; sanitise data; manage cache layers; define push/pull boundaries; know what never syncs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress staging environment, wordpress staging setup, staging vs production wordpress, clone wordpress site, staging best practices, wordpress deployment pipeline">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-staging-environment-guide.html">
+<meta property="og:title" content="A WordPress Staging Environment That Matches Production">
+<meta property="og:description" content="A production-grade guide to building WordPress staging that actually matches production — what to clone, how to sanitise, cache boundaries, and what never crosses the line.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "A WordPress Staging Environment That Matches Production",
+ "description": "A production-grade guide to building WordPress staging that actually matches production — what to clone, how to sanitise, cache boundaries, and what never crosses the line.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-staging-environment-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the minimum viable staging environment for WordPress?","acceptedAnswer":{"@type":"Answer","text":"A separate database, a separate domain/subdomain, the same PHP version and extensions, the same nginx/Apache config (minus CDN edge rules), and the same plugin/theme versions. If any of these differ, staging results do not predict production behaviour."}},
+  {"@type":"Question","name":"Should staging use the same Redis instance as production?","acceptedAnswer":{"@type":"Answer","text":"No. Use a separate Redis database (e.g., database 1 vs production database 0) or a separate instance. Shared Redis keys cause cache collisions, session bleeding, and object cache pollution. The staging wp-config.php must define a unique WP_CACHE_KEY_SALT."}},
+  {"@type":"Question","name":"How do I sanitise production data for staging without breaking the site?","acceptedAnswer":{"@type":"Answer","text":"Run a search-replace on the database dump before import: replace the production domain with the staging domain, scramble user emails to a staging domain (user+staging@example.com), nullify payment tokens, API keys, and webhook URLs. Keep the data shape — post IDs, term relationships, option structures — so queries behave identically."}},
+  {"@type":"Question","name":"Can I push code from staging to production with a single command?","acceptedAnswer":{"@type":"Answer","text":"Only for pure code (themes, plugins, mu-plugins) via Git. Never push the database, uploads, or wp-config.php. Database changes (content, settings, user edits) flow production → staging only. Code flows staging → production via CI/CD. This one-way data rule prevents the most common staging disaster: overwriting live orders, users, or content with stale staging data."}},
+  {"@type":"Question","name":"What cache layers must differ between staging and production?","acceptedAnswer":{"@type":"Answer","text":"Full-page cache (nginx fastcgi_cache or Varnish): separate cache zone. Object cache (Redis/Memcached): separate database or prefix. CDN: staging should either bypass the CDN entirely or use a separate zone with no-cache headers. Browser cache: set shorter TTLs on staging. OPcache: separate PHP-FPM pool, so separate OPcache segment."}},
+  {"@type":"Question","name":"How do I handle scheduled jobs (WP-Cron) on staging?","acceptedAnswer":{"@type":"Answer","text":"Disable WP-Cron on staging (DISABLE_WP_CRON=true) and run a separate system cron that executes wp-cron.php against the staging database. Never let staging WP-Cron fire real emails, payment captures, API syncs, or webhook deliveries. Use a staging-only cron wrapper that logs but does not execute external side effects."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">A WordPress Staging Environment That Matches Production</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A staging environment that does not match production is a liability. It gives false confidence, misses regressions, and wastes engineering hours debugging differences that do not exist on the live site.</strong> This guide defines the exact clone set, the sanitisation rules, the cache boundaries, and the push/pull discipline we enforce across the OculusIT university network (200+ sites) and the Emeritus enterprise portfolio (MIT Sloan, Columbia, Wharton, Berkeley, Cambridge Judge).</p>
+
+<h2>The Clone Set: What Must Be Identical</h2>
+<p>Staging matches production when these ten layers are identical. Any deviation is a documented, intentional exception with an owner and an expiry date.</p>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Layer</th><th style="padding:8px;border:1px solid #e5e5ea;">Must Match</th><th style="padding:8px;border:1px solid #e5e5ea;">Allowed to Differ</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">PHP version &amp; extensions</td><td style="padding:8px;border:1px solid #e5e5ea;">Yes — binary, ini, modules</td><td style="padding:8px;border:1px solid #e5e5ea;">Nothing</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Web server config</td><td style="padding:8px;border:1px solid #e5e5ea;">nginx/Apache rules, rewrites, SSL params</td><td style="padding:8px;border:1px solid #e5e5ea;">CDN edge rules, WAF managed rules, rate limits</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Database engine &amp; version</td><td style="padding:8px;border:1px solid #e5e5ea;">MySQL 8.0 / MariaDB 10.6+, same sql_mode</td><td style="padding:8px;border:1px solid #e5e5ea;">Hardware specs, replica topology</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Redis/Memcached version</td><td style="padding:8px;border:1px solid #e5e5ea;">Same daemon version, same PHP extension</td><td style="padding:8px;border:1px solid #e5e5ea;">Separate database number or key prefix (mandatory)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WordPress core version</td><td style="padding:8px;border:1px solid #e5e5ea;">Exact minor version (e.g., 6.6.2)</td><td style="padding:8px;border:1px solid #e5e5ea;">Nothing</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Active theme &amp; version</td><td style="padding:8px;border:1px solid #e5e5ea;">Exact commit/tag</td><td style="padding:8px;border:1px solid #e5e5ea;">Child theme modifications under test</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Active plugins &amp; versions</td><td style="padding:8px;border:1px solid #e5e5ea;">Exact versions, same network-activated set</td><td style="padding:8px;border:1px solid #e5e5ea;">Plugins under test (feature-flagged)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">wp-config.php constants</td><td style="padding:8px;border:1px solid #e5e5ea;">DB credentials, salts, WP_DEBUG, FS_METHOD, DISABLE_WP_CRON</td><td style="padding:8px;border:1px solid #e5e5ea;">WP_HOME, WP_SITEURL, WP_CACHE_KEY_SALT, WP_REDIS_PREFIX</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Uploads directory structure</td><td style="padding:8px;border:1px solid #e5e5ea;">Same year/month folders, same permissions</td><td style="padding:8px;border:1px solid #e5e5ea;">Storage backend (local vs S3) — but same path layout</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Scheduled jobs (cron)</td><td style="padding:8px;border:1px solid #e5e5ea;">Same hooks, same schedules</td><td style="padding:8px;border:1px solid #e5e5ea;">External side effects disabled on staging</td></tr>
+</tbody>
+</table>
+
+<h2>Provisioning the Staging Stack</h2>
+<p>We provision staging as code. The same Terraform/Ansible/Helm that builds production builds staging, with a single variable file toggling domain, database name, Redis DB number, and S3 bucket prefix. This eliminates configuration drift.</p>
+
+<h3>Infrastructure as Code Example (Ansible snippet)</h3>
+<pre><code>- name: Provision WordPress staging
+  hosts: staging
+  vars:
+    wp_domain: "staging.example.com"
+    wp_db_name: "wp_staging"
+    wp_db_user: "wp_staging"
+    wp_redis_db: "1"              # Production uses 0
+    wp_redis_prefix: "staging:"   # Production uses "prod:"
+    wp_s3_bucket: "example-staging-uploads"
+    php_version: "8.3"            # Pinned to production version
+  roles:
+    - nginx-wordpress
+    - php-fpm
+    - mysql
+    - redis
+    - wordpress-deploy
+</code></pre>
+
+<h3>nginx Configuration: Production Parity Minus CDN</h3>
+<pre><code># /etc/nginx/sites-available/staging.example.com
+server {
+    listen 443 ssl http2;
+    server_name staging.example.com;
+    root /var/www/staging.example.com;
+
+    # Same SSL profile as production
+    ssl_certificate /etc/letsencrypt/live/staging.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/staging.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    # Same rewrite rules
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # Same PHP handling, separate pool
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.3-fpm-staging.sock;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        fastcgi_param WP_ENV staging;
+    }
+
+    # No CDN caching headers — staging must not be cached at edge
+    add_header Cache-Control "no-store, private, must-revalidate";
+    add_header X-Robots-Tag "noindex, nofollow";
+
+    # Same static asset caching
+    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
+        expires 30d;
+        add_header Cache-Control "public, immutable";
+    }
+
+    # Block search engines entirely
+    location /robots.txt {
+        return 200 "User-agent: *\nDisallow: /\n";
+    }
+}
+</code></pre>
+
+<h2>Database Clone and Sanitisation</h2>
+<p>The database is the hardest layer to clone correctly. A raw dump/restore carries production secrets, real user data, and live integration tokens. Our sanitisation pipeline runs on the dump file before import:</p>
+
+<h3>Sanitisation Script (bash + wp-cli)</h3>
+<pre><code>#!/usr/bin/env bash
+# sanitise-staging.sh — run on production DB dump before staging import
+set -euo pipefail
+
+DUMP_IN="${1:-prod-dump.sql}"
+DUMP_OUT="${2:-staging-sanitised.sql}"
+STAGING_DOMAIN="staging.example.com"
+PROD_DOMAIN="example.com"
+
+# 1. Domain replacement (handles serialized data correctly via wp-cli later)
+# 2. Scramble user emails to staging domain
+# 3. Nullify sensitive fields
+# 4. Strip API keys, webhook secrets, payment tokens
+
+sed -e "s/${PROD_DOMAIN//\./\\.}/${STAGING_DOMAIN//\./\\.}/g" \
+    -e "s/\([\"']\)\(user_email\)[\"']\s*[:=]\s*[\"'][^\"']*[@][^\"']*[\"']/\1\2\1: 'user+staging@${STAGING_DOMAIN}'/g" \
+    -e "s/\([\"']\)\(stripe_secret\|paypal_secret\|braintree_secret\|api_key\|webhook_secret\|access_token\|refresh_token\)[\"']\s*[:=]\s*[\"'][^\"']*[\"']/\1\2\1: ''/g" \
+    -e "s/\([\"']\)\(aws_secret_access_key\|aws_access_key_id\)[\"']\s*[:=]\s*[\"'][^\"']*[\"']/\1\2\1: ''/g" \
+    "${DUMP_IN}" > "${DUMP_OUT}.tmp"
+
+# wp-cli search-replace handles serialized arrays/objects correctly
+wp db import "${DUMP_OUT}.tmp" --allow-root
+wp search-replace "${PROD_DOMAIN}" "${STAGING_DOMAIN}" --all-tables --precise --allow-root
+wp search-replace "https://${PROD_DOMAIN}" "https://${STAGING_DOMAIN}" --all-tables --precise --allow-root
+wp search-replace "http://${PROD_DOMAIN}" "https://${STAGING_DOMAIN}" --all-tables --precise --allow-root
+
+# Scramble all user emails to staging domain
+wp user list --field=ID --allow-root | while read uid; do
+  wp user update "${uid}" --user_email="user${uid}+staging@${STAGING_DOMAIN}" --allow-root
+done
+
+# Nullify known sensitive options
+for opt in stripe_secret_key paypal_client_secret braintree_private_key mailchimp_api_key hubspot_api_key; do
+  wp option update "${opt}" "" --allow-root 2>/dev/null || true
+done
+
+# Regenerate salts
+wp config shuffle-salts --allow-root
+
+wp db export "${DUMP_OUT}" --allow-root
+rm "${DUMP_OUT}.tmp"
+echo "Sanitised dump written to ${DUMP_OUT}"
+</code></pre>
+
+<p>Run this on a staging database instance, never on production. The script is idempotent — safe to re-run if the staging DB needs a fresh clone.</p>
+
+<h2>Cache Layer Boundaries</h2>
+<p>Cache is where staging most often leaks into production or vice versa. Enforce these boundaries:</p>
+
+<h3>Full-Page Cache (nginx fastcgi_cache / Varnish / LiteSpeed)</h3>
+<p>Separate cache zone, separate purge endpoint.</p>
+<pre><code># nginx — separate zone
+fastcgi_cache_path /var/cache/nginx-staging levels=1:2 keys_zone=stagingcache:50m inactive=30m max_size=2g;
+
+server {
+    # ...
+    location ~ \.php$ {
+        fastcgi_cache stagingcache;
+        fastcgi_cache_valid 200 10m;
+        fastcgi_cache_key "$scheme$request_method$host$request_uri";
+        add_header X-Cache-Staging $upstream_cache_status;
+    }
+}
+</code></pre>
+
+<h3>Object Cache (Redis)</h3>
+<p>Different database number or key prefix. In wp-config.php:</p>
+<pre><code>define('WP_REDIS_DATABASE', 1);        // Production uses 0
+define('WP_REDIS_PREFIX', 'staging:'); // Production uses 'prod:'
+define('WP_CACHE_KEY_SALT', 'staging-example-com');
+</code></pre>
+<p>Verify isolation: <code>redis-cli -n 1 KEYS "staging:*" | wc -l</code> should return keys; <code>redis-cli -n 0 KEYS "staging:*"</code> should return zero.</p>
+
+<h3>CDN</h3>
+<p>Staging should either:</p>
+<ul>
+<li>Bypass the CDN entirely (DNS points to origin, no proxy), or</li>
+<li>Use a dedicated CDN zone with <code>Cache-Control: no-store</code> on all HTML, and a separate purge API key.</li>
+</ul>
+<p>Never share a Cloudflare zone with production if you use page rules, Workers, or cache tags — a staging purge could invalidate production cache.</p>
+
+<h3>Browser Cache</h3>
+<p>Set shorter TTLs on staging so developers see changes immediately:</p>
+<pre><code># nginx staging only
+location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2)$ {
+    expires 1h;  # Production: 30d or 1y
+    add_header Cache-Control "public, max-age=3600";
+}
+</code></pre>
+
+<h2>Push/Pull Discipline: The One-Way Data Rule</h2>
+<p>This is the single most violated rule and the source of the worst incidents.</p>
+
+<h3>Code flows Staging → Production (via Git/CI)</h3>
+<ul>
+<li>Themes, plugins, mu-plugins, custom drop-ins: committed to Git, deployed via CI/CD.</li>
+<li>wp-config.php changes (constants, salts): managed in infrastructure code, not pushed from staging.</li>
+<li>.htaccess / nginx includes: infrastructure code.</li>
+</ul>
+
+<h3>Data flows Production → Staging (only)</h3>
+<ul>
+<li>Database: production dump → sanitise → staging import. Never the reverse.</li>
+<li>Uploads: production S3/local → staging sync (one-way). Use <code>aws s3 sync --delete</code> or <code>rsync</code> from prod to staging.</li>
+<li>User-generated content (orders, comments, form entries, analytics events): never copied to staging.</li>
+</ul>
+
+<h3>What Never Syncs</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Item</th><th style="padding:8px;border:1px solid #e5e5ea;">Reason</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Production database (raw)</td><td style="padding:8px;border:1px solid #e5e5ea;">Secrets, PII, live tokens, real orders</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">wp-config.php (full file)</td><td style="padding:8px;border:1px solid #e5e5ea;">DB credentials, salts, environment-specific constants</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">SSL certificates/keys</td><td style="padding:8px;border:1px solid #e5e5ea;">Domain-specific, security boundary</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">CDN/WAF configs</td><td style="padding:8px:border:1px solid #e5e5ea;">Production rules block staging traffic patterns</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Payment gateway credentials</td><td style="padding:8px;border:1px solid #e5e5ea;">Staging uses test/sandbox keys only</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Webhook endpoints (production URLs)</td><td style="padding:8px;border:1px solid #e5e5ea;">Staging webhooks point to staging receivers</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Analytics/GA/GTM containers</td><td style="padding:8px;border:1px solid #e5e5ea;">Staging uses separate measurement IDs</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Email/SMS sending credentials</td><td style="padding:8px;border:1px solid #e5e5ea;">Staging uses test accounts or logs only</td></tr>
+</tbody>
+</table>
+
+<h2>Scheduled Jobs on Staging</h2>
+<p>WP-Cron on staging must never execute real side effects. Our pattern:</p>
+<pre><code># wp-config.php staging
+define('DISABLE_WP_CRON', true);
+
+# System cron on staging server — wrapper script
+*/5 * * * * /usr/local/bin/wp-cron-staging.sh >> /var/log/wp-cron-staging.log 2>&1
+</code></pre>
+<pre><code>#!/usr/bin/env bash
+# /usr/local/bin/wp-cron-staging.sh
+# Runs WP-Cron but intercepts external HTTP calls
+
+cd /var/www/staging.example.com
+
+# Log what would run
+wp cron event list --due-now --format=json --allow-root | jq -r '.[] | "\(.hook) \(.next_run_gmt)"' >> /var/log/wp-cron-staging-due.log
+
+# Run cron but with a HTTP interceptor
+# Option A: Use a plugin that filters wp_remote_request on staging
+# Option B: Run with a custom PHP ini that disables curl streams (too blunt)
+# Option C (recommended): Run normally but ensure all external endpoints are staging-safe
+wp cron event run --due-now --allow-root
+</code></pre>
+<p>Better: install a staging-only mu-plugin that hooks <code>http_request_args</code> and <code>wp_mail</code> to log instead of send. This is how we prevent staging from sending real emails to 50,000 alumni at Emeritus.</p>
+
+<h2>Verification Checklist: Staging Matches Production</h2>
+<p>Run this after every clone refresh. Automate in CI.</p>
+<pre><code>#!/usr/bin/env bash
+# verify-staging-parity.sh
+
+STAGING="https://staging.example.com"
+PROD="https://example.com"
+
+check_layer() {
+  local name="$1"
+  local staging_val="$2"
+  local prod_val="$3"
+  if [[ "$staging_val" == "$prod_val" ]]; then
+    echo "✓ $name: MATCH"
+  else
+    echo "✗ $name: MISMATCH (staging=$staging_val, prod=$prod_val)"
+    exit 1
+  fi
+}
+
+# PHP version
+check_layer "PHP Version" "$(curl -sH "Host: staging.example.com" https://staging.example.com/wp-json/tpm/v1/php-version)" "$(curl -s https://example.com/wp-json/tpm/v1/php-version)"
+
+# WP version
+check_layer "WP Version" "$(wp core version --allow-root --path=/var/www/staging.example.com)" "$(wp core version --allow-root --path=/var/www/example.com)"
+
+# Active theme
+check_layer "Active Theme" "$(wp theme list --status=active --field=name,version --allow-root --path=/var/www/staging.example.com)" "$(wp theme list --status=active --field=name,version --allow-root --path=/var/www/example.com)"
+
+# Active plugins (sorted)
+check_layer "Active Plugins" "$(wp plugin list --status=active --field=name,version --allow-root --path=/var/www/staging.example.com | sort)" "$(wp plugin list --status=active --field=name,version --allow-root --path=/var/www/example.com | sort)"
+
+# Redis prefix
+check_layer "Redis Prefix" "$(wp config get WP_REDIS_PREFIX --allow-root --path=/var/www/staging.example.com)" "staging:"
+
+# DB name
+check_layer "DB Name" "$(wp config get DB_NAME --allow-root --path=/var/www/staging.example.com)" "wp_staging"
+
+echo "All parity checks passed."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Using a plugin to "clone" staging.</strong> Plugins copy the database but miss server config, PHP version, Redis isolation, cron behaviour, and cache layers. The result looks like the site but behaves differently.</li>
+<li><strong>Sharing Redis database 0.</strong> Staging writes pollute production object cache; production purges evict staging keys. Always separate by database number or key prefix.</li>
+<li><strong>Pushing database from staging to production.</strong> Overwrites live orders, users, content. The one-way data rule exists because staging data is stale by definition.</li>
+<li><strong>Forgetting to sanitise webhook URLs.</strong> Staging fires real webhooks to production endpoints (Stripe, HubSpot, custom APIs). Nullify or redirect all external endpoints.</li>
+<li><strong>Running real cron jobs on staging.</strong> Sends real emails, charges real cards, syncs real data. Disable side effects at the application layer.</li>
+<li><strong>Different PHP versions.</strong> A staging site on PHP 8.2 hiding deprecations that explode on production PHP 8.3. Pin PHP version in infrastructure code.</li>
+<li><strong>No verification step.</strong> "It loaded once" is not parity. Automate the checklist in CI on every deploy.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is the minimum viable staging environment for WordPress?</strong> A separate database, a separate domain/subdomain, the same PHP version and extensions, the same nginx/Apache config (minus CDN edge rules), and the same plugin/theme versions. If any of these differ, staging results do not predict production behaviour.</p>
+<p><strong>Should staging use the same Redis instance as production?</strong> No. Use a separate Redis database (e.g., database 1 vs production database 0) or a separate instance. Shared Redis keys cause cache collisions, session bleeding, and object cache pollution. The staging wp-config.php must define a unique WP_CACHE_KEY_SALT.</p>
+<p><strong>How do I sanitise production data for staging without breaking the site?</strong> Run a search-replace on the database dump before import: replace the production domain with the staging domain, scramble user emails to a staging domain (user+staging@example.com), nullify payment tokens, API keys, and webhook URLs. Keep the data shape — post IDs, term relationships, option structures — so queries behave identically.</p>
+<p><strong>Can I push code from staging to production with a single command?</strong> Only for pure code (themes, plugins, mu-plugins) via Git. Never push the database, uploads, or wp-config.php. Database changes (content, settings, user edits) flow production → staging only. Code flows staging → production via CI/CD. This one-way data rule prevents the most common staging disaster: overwriting live orders, users, or content with stale staging data.</p>
+<p><strong>What cache layers must differ between staging and production?</strong> Full-page cache (nginx fastcgi_cache or Varnish): separate cache zone. Object cache (Redis/Memcached): separate database or prefix. CDN: staging should either bypass the CDN entirely or use a separate zone with no-cache headers. Browser cache: set shorter TTLs on staging. OPcache: separate PHP-FPM pool, so separate OPcache segment.</p>
+<p><strong>How do I handle scheduled jobs (WP-Cron) on staging?</strong> Disable WP-Cron on staging (DISABLE_WP_CRON=true) and run a separate system cron that executes wp-cron.php against the staging database. Never let staging WP-Cron fire real emails, payment captures, API syncs, or webhook deliveries. Use a staging-only cron wrapper that logs but does not execute external side effects.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-hosting-migration-checklist.html">hosting migration checklist</a> covers the production cutover that staging validates, and the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup service</a> builds this stack end to end. For database sanitisation at scale, see the <a href="../services/catalog/database-cleanup-query-optimization.html">database cleanup service</a>.</p>
+
+<div class="cta-box">
+<h3>Need a Production-Parity Staging Environment?</h3>
+<p>We provision, sanitise, and verify staging stacks that match your production layer for layer. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Staging Build →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

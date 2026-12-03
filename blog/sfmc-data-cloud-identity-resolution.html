@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salesforce Data Cloud Identity Resolution for Marketers</title>
+<meta name="description" content="How Data Cloud identity resolution works in practice: unified profile design, match rules, harmonisation, segment activation to SFMC, privacy controls.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="salesforce data cloud identity resolution, unified profile, match rules, data harmonisation, sfmc segment activation, customer data platform">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/sfmc-data-cloud-identity-resolution.html">
+<meta property="og:title" content="Salesforce Data Cloud Identity Resolution for Marketers">
+<meta property="og:description" content="A practitioner account of Data Cloud identity resolution: match rules, harmonisation, activating segments to SFMC, and privacy controls.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Salesforce Data Cloud Identity Resolution for Marketers",
+ "description": "A practitioner account of Data Cloud identity resolution: match rules, harmonisation, activating segments to SFMC, and privacy controls.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/sfmc-data-cloud-identity-resolution.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is identity resolution in Salesforce Data Cloud?","acceptedAnswer":{"@type":"Answer","text":"It is the process that links records from every connected source into one unified individual, using an ordered set of match rules against identifiers such as email, phone and CRM ID. The output is a single profile per person, with a data graph of the source records behind it, rather than a loose collection of duplicates."}},
+  {"@type":"Question","name":"Should match rules be strict or fuzzy?","acceptedAnswer":{"@type":"Answer","text":"Start strict: exact email, exact CRM ID. Add fuzzy rules only where the data demands it, one rule at a time, with a reviewed sample before each release. Over-aggressive fuzzy matching merges unrelated people silently, which is far more expensive to unwind than leaving two profiles separate for a week."}},
+  {"@type":"Question","name":"How do Data Cloud segments reach Marketing Cloud?","acceptedAnswer":{"@type":"Answer","text":"Through activation targets: a segment publishes to a shared data extension or MobilePush list that SFMC journeys can read. Design the refresh cadence deliberately, keep consent flags on the published rows, and let the journey enforce suppression rather than assuming the segment is clean."}},
+  {"@type":"Question","name":"What is harmonisation and why does it matter before matching?","acceptedAnswer":{"@type":"Answer","text":"Harmonisation maps each source field to a canonical data model object with one name, one type and one unit. If three systems store phone numbers in three formats or country as free text, match rules compare noise. Harmonise first, match second."}},
+  {"@type":"Question","name":"How is consent handled inside Data Cloud segments?","acceptedAnswer":{"@type":"Answer","text":"Consent travels with the profile as a governed attribute: suppression at the source is respected in every segment, purpose scoping keeps marketing consent separate from service messages, and activation exports carry the consent state so the receiving journey can enforce it again."}},
+  {"@type":"Question","name":"How do we handle data subject requests in a unified profile?","acceptedAnswer":{"@type":"Answer","text":"Handle them at the profile level, not per source system: one request resolves the individual, purges or restricts the unified profile, and the deletion propagates to connected sources through the data space configuration. Test this with a rehearsal subject before the first real request arrives."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Salesforce Data Cloud Identity Resolution for Marketers</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Data Cloud</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>Identity resolution is the process that turns the same person, scattered across a CRM contact, a Marketing Cloud subscriber, a website visitor and an event registration, into one unified individual with one profile that every downstream campaign can trust.</strong> Without it, your "students interested in January intake" segment contains the same applicant three times under three email addresses, and your frequency caps cap the wrong person. This is the practitioner account of how we design identity resolution in Salesforce Data Cloud for marketing teams — including the unified enrolment-profile work delivered for GUS Education institutions such as Arden University, LSBF and GISMA, and the multi-programme learner profiles built for Emeritus programmes covering MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge.</p>
+
+<h2>What identity resolution actually builds</h2>
+<p>Data Cloud ingests data from connected sources — CRM objects, Marketing Cloud data extensions, web and mobile behavioural events, files — and organises it in three layers:</p>
+<ul>
+<li><strong>Data model objects (DMOs):</strong> the canonical schema. Each source field is mapped to a standard object such as Individual, Contact Point Email or Engagement, or to a custom DMO you define.</li>
+<li><strong>The identity graph:</strong> the linkage layer. Match rules run across ingested records and join them into <em>unified individuals</em> — one ID per real person, with every contributing record attached as evidence.</li>
+<li><strong>Profile and related objects:</strong> what you query and segment on. Segments are built against unified individuals, so the unit of targeting is the person, not the row.</li>
+</ul>
+<p>The mental model that keeps teams out of trouble: ingestion is not resolution. A connected source that has not been harmonised and matched is just more noise in the lake. The work that makes Data Cloud worth its licence happens in the next two sections.</p>
+
+<h2>Match rules: the ordering matters more than the matching</h2>
+<p>Match rules are an ordered set of conditions that decide when two records are the same person. Data Cloud evaluates them in sequence, and the sequence is the design. The rule sets we deploy in education and B2B estates, from strongest to weakest:</p>
+<ul>
+<li><strong>Exact CRM ID:</strong> records that carry the same CRM identifier are the same person. Non-negotiable, always first.</li>
+<li><strong>Exact email, normalised:</strong> lower-cased, trimmed, alias-normalised where the client's data supports it.</li>
+<li><strong>Exact phone:</strong> normalised to E.164 before comparison — three systems will store the same mobile number three different ways.</li>
+<li><strong>Fuzzy name plus shared attribute:</strong> name similarity plus a shared organisation, date of birth or post code. Deployed last, narrowest scope, and only with a reviewed sample.</li>
+</ul>
+<p>The discipline that separates a safe deployment from a quiet disaster: <strong>one rule at a time, with a reviewed sample before each release</strong>. Fuzzy rules merge unrelated people silently — two students named "R. Patel" from the same city are not one person, no matter how similar the records look, and un-merging in downstream tools is far more expensive than not merging. Our standing practice is to run a candidate rule in report mode, sample the merges it would create, review fifty by hand, and only then release. The sample review is the audit trail the privacy team will ask for.</p>
+<p>Two failure modes worth naming. Under-matching (two profiles for one person) shows up as duplicate sends and inflated counts — annoying, visible, fixable. Over-matching shows up as one profile for two people — consent decisions applied to the wrong person, and a report nobody can reconcile. We bias deliberately towards under-matching on first deployment: a second profile is a data-quality ticket, a wrong merge is a compliance incident.</p>
+
+<h2>Harmonisation: fixing the unit of comparison before matching</h2>
+<p>Match rules compare fields, and field hygiene is decided in harmonisation — the mapping of every source field to its canonical DMO with one name, one type and one format. The checks we run before any match rule is written:</p>
+<table>
+<tr><th>Attribute</th><th>What breaks matching</th><th>Harmonisation rule</th></tr>
+<tr><td>Email</td><td>Case, whitespace, aliasing</td><td>Lower-case, trim; store raw value alongside</td></tr>
+<tr><td>Phone</td><td>+44 vs 0044 vs 07…</td><td>Normalise to E.164 with default country code</td></tr>
+<tr><td>Country</td><td>"UK", "United Kingdom", "GB"</td><td>Map to ISO codes at ingestion</td></tr>
+<tr><td>Names</td><td>Ordering, diacritics, salutations</td><td>Split given/family, keep display name separate</td></tr>
+<tr><td>Dates</td><td>US vs ISO formats</td><td>Cast to ISO 8601 at mapping time</td></tr>
+</table>
+<p>Harmonisation also decides the <strong>unit consistency</strong> of behavioural data: a "page view" from web analytics and an "email open" from Marketing Cloud are not the same event, and segments that mix them without weighting produce nonsense. Each engagement type keeps its own measure; the unified profile aggregates them as separate, named counters rather than one vague "engagement" score. When teams later ask why a segment "feels wrong", the answer is usually here — two measures with different meanings rolled into one number at mapping time.</p>
+
+<h2>Activating segments into Marketing Cloud</h2>
+<p>A segment in Data Cloud becomes useful when a journey can act on it. The activation path to SFMC is an <strong>activation target</strong>: the segment publishes to a shared data extension (for email and ads audiences) or a MobilePush list, on a refresh schedule you control. The design decisions that matter:</p>
+<ul>
+<li><strong>Refresh cadence vs journey logic.</strong> A daily-refresh segment feeding a journey that checks membership at entry works well for enrolment campaigns; a journey that needs to react within minutes to a behavioural event should be triggered by the event itself, not by waiting for a segment refresh. Match the mechanism to the latency the campaign actually needs.</li>
+<li><strong>Consent on the published rows.</strong> The activation export carries the consent state of every row, and the journey enforces suppression again at send time. Segments are a convenience, not the enforcement layer — the double check costs nothing and catches drift between refreshes.</li>
+<li><strong>Publish the membership columns, not just the keys.</strong> Journeys that branch on "why is this person in the segment" (intake term, programme interest, score band) need those attributes on the data extension; otherwise journey logic re-derives them badly.</li>
+<li><strong>Volume and exclusion symmetry.</strong> An activation that only publishes entrants and never publishes exits will leave people in journeys forever. Publish the exit or the full membership list, and test both directions.</li>
+</ul>
+<p>On multi-programme estates — the shared-platform arrangements we run for OculusIT across 200+ colleges — each programme's segments carry the programme scope as an attribute, so a "nursing applicants" segment at one college cannot be borrowed by another college's journey through a copy-paste mistake. Scope on the row is cheaper than an apology after the send.</p>
+
+<h2>Operating identity resolution day to day</h2>
+<p>Identity resolution is not a project that ends at go-live; it is a system whose behaviour drifts as sources change. The three operating metrics we monitor per refresh cycle:</p>
+<ul>
+<li><strong>Unification rate:</strong> how many ingested records resolved into existing unified individuals versus created new ones. A sudden jump in new-profile creation usually means a source stopped sending its CRM ID — the strongest identifiers have gone quiet and matching has degraded silently.</li>
+<li><strong>Merge review sample:</strong> a standing sample of recent merges reviewed weekly, sized to the estate — fifty merges a week on a large instance is enough to catch a fuzzy rule that started over-matching after a source change.</li>
+<li><strong>Refresh latency:</strong> how long a source record takes to appear in a unified profile. Latency creep is how "the segment refreshed but the CRM data is yesterday's" arguments start.</li>
+</ul>
+<p>Match rules themselves sit under change control: a new rule or a re-tuned threshold is a reviewed change with a report-mode run first, never an edit made during an incident. The rule set is the audit trail's foundation — treat it with the same discipline as the send suppression list, and version it like any other governed asset.</p>
+
+<h2>Privacy controls inside the identity layer</h2>
+<p>Identity resolution concentrates personal data, so the privacy controls are part of the design, not a later annex:</p>
+<ul>
+<li><strong>Consent as a governed attribute.</strong> Suppression at the source (the platform where consent was captured) is respected in every segment. Purpose scoping keeps marketing permission separate from service messages, so a service notification is not blocked by a marketing opt-out and marketing is not permitted by a service relationship.</li>
+<li><strong>Data spaces.</strong> Where several brands or regions share one Data Cloud org, data spaces keep each one's profiles, match rules and activations separated — the boundary that makes a shared instance governable, and the boundary the privacy team will ask you to show them.</li>
+<li><strong>Data subject requests at profile level.</strong> One request resolves the unified individual; deletion or restriction propagates to connected sources through the configured connectors. Rehearse this with a synthetic subject before a real request arrives — propagation behaviour on deletes differs by connector and must be known, not discovered.</li>
+<li><strong>Retention rules.</strong> Behavioural events age out on a defined schedule; a profile is not a hoard. Retention decisions made now are cheaper than a data minimisation project under deadline later.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Connecting everything before harmonising anything.</strong> Match rules run on mapped fields; mapping is the prerequisite, not a clean-up task for later.</li>
+<li><strong>Deploying fuzzy rules on day one.</strong> Start with exact identifiers, add fuzziness one reviewed rule at a time.</li>
+<li><strong>Assuming the segment is the enforcement layer.</strong> Consent flags ride the activation and journeys re-check them at send.</li>
+<li><strong>One "engagement" counter for all events.</strong> Keep event types as separate named measures; blend them in scoring where you can explain the weights.</li>
+<li><strong>No deletion rehearsal.</strong> Data subject propagation is connector-specific behaviour; know it before the first request, not during it.</li>
+<li><strong>Refresh cadence copied from a demo.</strong> Daily refresh is not inherently right; derive cadence from the journey's latency requirement.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What is identity resolution in Salesforce Data Cloud?</h3>
+<p>It is the process that links records from every connected source into one unified individual using an ordered set of match rules against identifiers such as CRM ID, email and phone. The output is a single profile per person with the source records attached as evidence, and segmentation runs on that person-level unit rather than on loose rows.</p>
+<h3>Should match rules be strict or fuzzy?</h3>
+<p>Start strict — exact CRM ID and normalised email — and add fuzzy rules only where the data demands it, one at a time, with a hand-reviewed sample of the merges each rule would create. Under-matching costs you a data-quality ticket; over-matching merges two different people and applies one person's consent decisions to another.</p>
+<h3>How do Data Cloud segments reach Marketing Cloud?</h3>
+<p>Through activation targets: the segment publishes to a shared data extension or MobilePush list that SFMC journeys read, on a refresh schedule you set. Publish consent state and membership attributes with the rows, publish exits as well as entrants, and let the journey enforce suppression at send time rather than trusting the segment refresh.</p>
+<h3>What is harmonisation and why does it come before matching?</h3>
+<p>Harmonisation maps each source field to a canonical data model object with one name, one type and one format — E.164 phone numbers, ISO country codes, ISO dates. Match rules compare what harmonisation produced; if three systems store the same attribute three ways, matching compares noise and the rules silently under- or over-perform.</p>
+<h3>How is consent handled inside Data Cloud segments?</h3>
+<p>Consent is a governed attribute on the profile: source-platform suppression is respected in every segment, purpose scoping separates marketing from service messages, and activation exports carry consent state so journeys enforce it again at send. The enforcement point is the send, always; the segment is targeting, not compliance.</p>
+<h3>How do we handle data subject requests in a unified profile?</h3>
+<p>At profile level: one request resolves the individual, deletion or restriction applies to the unified profile, and propagation to connected sources follows the configured connector behaviour. Rehearse the full path with a synthetic subject first, because delete propagation differs per connector and the rehearsal is the only way to know what actually happens.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> covers the platform work we deliver around Data Cloud activations, and <a href="../services/catalog/crm-mcp-integrations.html">CRM integration</a> covers the source-side connections. Sibling posts: <a href="sfmc-data-model-best-practices.html">SFMC data model best practices</a> for the data-extension discipline beneath segments, <a href="marketing-ops-stack-integration.html">the marketing ops stack integration map</a> for how Data Cloud fits the wider estate, and <a href="sfmc-subscriber-management.html">SFMC subscriber management</a> for the consent and suppression mechanics at the send layer.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Data Cloud identity resolution: match rules, rule sets and unified individuals</li>
+<li>help.salesforce.com — data model objects, data spaces and data subject request handling</li>
+<li>help.salesforce.com — segment activation targets for Marketing Cloud</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your source systems and what your segments should be doing. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). Engagement terms: 20% on signature, balance Net 14.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

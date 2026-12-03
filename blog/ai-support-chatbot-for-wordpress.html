@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add an AI Support Chatbot to WordPress (2026 Runbook)</title>
+<meta name="description" content="Runbook for adding an AI support chatbot to WordPress: self-hosted LibreChat or AnythingLLM, RAG over your docs, human handoff rules and cost caps.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="ai support chatbot wordpress, self-hosted chatbot wordpress, librechat wordpress, anythingllm wordpress, rag chatbot own docs, chatbot human handoff">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/ai-support-chatbot-for-wordpress.html">
+<meta property="og:title" content="How to Add an AI Support Chatbot to WordPress (2026 Runbook)">
+<meta property="og:description" content="A practitioner runbook for a self-hosted WordPress support chatbot: the stack, embedding without breaking Core Web Vitals, RAG over your docs, handoff and cost caps.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)",
+ "description": "Runbook for adding an AI support chatbot to WordPress: self-hosted LibreChat or AnythingLLM, RAG over your docs, human handoff rules and cost caps.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/ai-support-chatbot-for-wordpress.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How much infrastructure does a self-hosted support chatbot need?","acceptedAnswer":{"@type":"Answer","text":"With a remote API model, a 2 vCPU, 4 GB machine runs the gateway, the vector store and logging. If the model runs locally, budget a GPU with 8 GB+ of VRAM for a 7-8B instruct model, or 16 GB of RAM on CPU with slower token output, plus storage for transcripts and embeddings."}},
+  {"@type":"Question","name":"What does a self-hosted AI support chatbot cost per month?","acceptedAnswer":{"@type":"Answer","text":"For roughly 3,000 conversations a month on a mini-class API model, the token bill is typically single-digit dollars to about $20; infrastructure is a $10-30 VPS. A local model trades the API bill for fixed infrastructure. Either figure sits far below per-resolution SaaS pricing at the same volume."}},
+  {"@type":"Question","name":"Can the chatbot hand a conversation to a human?","acceptedAnswer":{"@type":"Answer","text":"Yes, and it must. Handoff triggers on explicit requests, two consecutive no-match answers, account or billing actions, and stalls past a turn limit. A webhook posts the transcript and reason to an automation flow that opens a ticket and confirms to the customer that a human has it."}},
+  {"@type":"Question","name":"Should I use a WordPress chatbot plugin or a script snippet?","acceptedAnswer":{"@type":"Answer","text":"A script snippet. The chatbot stack should run outside WordPress entirely, and the widget should load deferred after first paint. Many plugins inject blocking scripts into every page and drag down Core Web Vitals, which costs more in search performance than the widget earns."}},
+  {"@type":"Question","name":"How long does a working build take?","acceptedAnswer":{"@type":"Answer","text":"One focused week for a first production build over existing documentation: a day for infrastructure, a day for retrieval quality, a day for the widget, a day for handoff, then a week of transcript review at reduced traffic before full rollout."}},
+  {"@type":"Question","name":"Is customer data safe with a self-hosted chatbot?","acceptedAnswer":{"@type":"Answer","text":"Transcripts and embeddings stay on infrastructure you control, which keeps GDPR data mapping straightforward. Redact emails and account numbers from logs, apply data-processing terms before using a remote model API, and never send customer text to a service without a signed agreement."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Add an AI Support Chatbot to WordPress (2026 Runbook)</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">AI Automation</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>An AI support chatbot is a retrieval-grounded assistant served from your own infrastructure: it answers from your documentation inside a controlled context, and it hands unresolved conversations to a human under explicit rules — it does not free-generate from a hosted API with your customers' text attached to someone else's terms of service.</strong> That definition separates the builds that reduce ticket volume from the ones that generate complaints. This runbook covers the stack we deploy for support desks — including multi-site estates such as OculusIT's 200+ college network, where one assistant serves documentation across dozens of independent WordPress installs — from infrastructure to embedding, retrieval, handoff and cost control.</p>
+
+<h2>What an AI support chatbot is made of</h2>
+<p>The widget on the page is the smallest part. A production build has six components, and each one fails differently:</p>
+<ul>
+<li><strong>Embed snippet:</strong> a deferred script tag (or a link to a dedicated support page) that mounts the chat UI without touching first paint.</li>
+<li><strong>Gateway:</strong> LibreChat or AnythingLLM, self-hosted, holding sessions, history limits and the system prompt. This is the only component that talks to both the model and your data.</li>
+<li><strong>Model endpoint:</strong> an OpenAI-compatible API — a hosted mini-class model under your own key, or a local Llama-class model served by Ollama or vLLM.</li>
+<li><strong>Vector store:</strong> Chroma holding embeddings of your documentation, with metadata so answers can cite the source page.</li>
+<li><strong>Handoff webhook:</strong> an endpoint that receives transcript plus reason and creates a ticket in your mailbox or CRM.</li>
+<li><strong>Session log:</strong> transcript storage with PII redaction, so you can review what the bot said and improve retrieval.</li>
+</ul>
+<p>If any of those is missing, you do not have a support chatbot; you have a demo. The most commonly skipped component is the session log, and it is the one that makes the system improvable — without transcripts you cannot measure citation rates or find the questions your documentation fails to answer.</p>
+
+<h2>Why self-host instead of installing a SaaS widget</h2>
+<p>Commercial chat widgets charge per seat, per resolution or per conversation, and the model behind them is chosen by the vendor. Self-hosting moves the cost to infrastructure plus tokens, which for support traffic is dramatically cheaper, and it keeps transcripts on your side of the fence. The arithmetic, done honestly:</p>
+<ul>
+<li><strong>3,000 conversations a month</strong>, six turns each, roughly 900 input tokens and 300 output tokens per turn after retrieval — about 16.2 million input and 5.4 million output tokens monthly.</li>
+<li>On a mini-class model priced near $0.15 per million input and $0.60 per million output, that is roughly <strong>$6 per month</strong> of API spend (verify against current pricing; the order of magnitude is the point).</li>
+<li>Per-resolution SaaS pricing at $0.50-1.00 per conversation for the same volume is <strong>$1,500-3,000 per month</strong>.</li>
+<li>Self-hosted infrastructure to carry it: one 2 vCPU / 4 GB VPS at $10-30 per month, or a GPU box if the model runs locally.</li>
+</ul>
+<p>The second reason is data control. Support conversations contain names, order numbers, sometimes account identifiers. Under GDPR, sending that text to a third-party inference endpoint requires a data-processing agreement and a documented purpose; keeping the gateway on your own server makes the data map a single page. The third reason is handoff: a self-hosted gateway can post a transcript to your own ticketing flow at the moment of escalation, rather than exporting a CSV when the SaaS plan allows it. We run this pattern for GUS Education institutions such as Arden University and LSBF precisely because student-support questions are seasonal and the per-conversation pricing of hosted widgets becomes punitive during enrolment spikes.</p>
+
+<h2>Step 1: Provision the stack</h2>
+<p>Two containers are enough to start: the gateway and the vector store. Redis is added once more than one gateway replica exists. The machine floor is 2 vCPU / 4 GB when the model is a remote API; 8 GB if you plan to serve a small local model on the same box, though a GPU or a separate inference host is the better shape.</p>
+<pre><code>mkdir -p /opt/support-bot &amp;&amp; cd /opt/support-bot
+# docker-compose.yml: anythingllm (port 3001) + chroma (port 8000)
+docker compose up -d
+docker compose ps
+curl -s http://127.0.0.1:3001/api/ping
+curl -s http://127.0.0.1:8000/api/v1/heartbeat</code></pre>
+<p>A trimmed compose file for AnythingLLM looks like this; keep volumes on the host so rebuilds do not lose embeddings or storage:</p>
+<pre><code>services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    ports: ["3001:3001"]
+    volumes:
+      - ./storage:/app/server/storage
+      - ./hotdir:/app/hotdir
+    environment:
+      - STORAGE_DIR=/app/server/storage
+  chroma:
+    image: chromadb/chroma:latest
+    ports: ["8000:8000"]
+    volumes:
+      - ./chroma:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE</code></pre>
+<p>LibreChat is the alternative gateway and the better choice when you want multi-model routing in one interface — the <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment and configuration</a> page covers the full setup. Put the gateway behind your reverse proxy with TLS before any production traffic, not after.</p>
+
+<h2>Step 2: Choose the model and route it</h2>
+<p>Retrieval-grounded answering is a different workload from open-ended generation: the documents are in context, so the model's job is synthesis and refusal, not world knowledge. That tolerance is what makes small models viable:</p>
+<ul>
+<li><strong>Remote mini-class API</strong> (gpt-4o-mini / claude-haiku class, under your own key): sub-2-second first token, cents per month at support volume, and data-processing terms you can sign. The default choice.</li>
+<li><strong>Local 7-8B instruct</strong> (Llama 3.1 8B Q4 via Ollama or vLLM): zero per-token cost, full data residency, 2-4 seconds to first token on a mid GPU or 10+ on CPU. Choose when privacy rules forbid any third-party call.</li>
+<li><strong>Classification router:</strong> send every message to the smallest model first to label it — billing, product how-to, abuse, human-request — and only route substantive questions to the answering model. This alone cuts token spend 30-50% on noisy support queues.</li>
+</ul>
+<pre><code>ollama pull llama3.1:8b-instruct-q4_K_M
+ollama serve   # OpenAI-compatible endpoint on :11434/v1
+curl -s http://127.0.0.1:11434/v1/chat/completions \
+  -d '{"model":"llama3.1:8b-instruct-q4_K_M",
+       "messages":[{"role":"user","content":"reply with ok"}]}'</code></pre>
+<p>Whichever route you take, set temperature to 0.2 and cap output tokens around 500. A support answer is not a creative writing exercise; determinism is a feature.</p>
+
+<h2>Step 3: Embed the widget without breaking Core Web Vitals</h2>
+<p>The fastest way to lose the performance budget you fought for is a chat plugin that injects a blocking script into every page. Do it the other way round — the WordPress side ships nothing but a deferred loader:</p>
+<pre><code>&lt;script&gt;
+window.addEventListener('load', function () {
+  setTimeout(function () {
+    var s = document.createElement('script');
+    s.src = 'https://bot.example.com/widget.js';
+    s.defer = true;
+    document.body.appendChild(s);
+  }, 2500);
+});
+&lt;/script&gt;</code></pre>
+<p>Rules that keep LCP and INP intact:</p>
+<ul>
+<li><strong>Load after <code>load</code> plus an idle delay</strong> — the widget never competes with first paint.</li>
+<li><strong>The launcher button is fixed-position with its own reserved box</strong>, so mounting it causes zero layout shift.</li>
+<li><strong>No full-page iframe</strong> on content pages; if mobile feels cramped, link to <code>/support/</code> instead and render the full interface there.</li>
+<li><strong>Theme the widget server-side</strong> rather than shipping a CSS framework to every visitor.</li>
+</ul>
+<p>Re-run a lab test after embedding; the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals speed optimisation</a> page lists the thresholds this has to protect — LCP under 2.5s, INP under 200ms, CLS under 0.1. If the widget moves any of them, the widget is wrong, not the budget.</p>
+
+<h2>Step 4: Ground it in your documentation (RAG)</h2>
+<p>Retrieval is the difference between a support asset and a liability. The model answers from chunks of your docs retrieved per question, and cites what it used. The working recipe:</p>
+<ul>
+<li><strong>Chunk at 500-800 tokens with 10-15% overlap</strong>, keeping the page title and nearest heading in chunk metadata so citations are precise.</li>
+<li><strong>Retrieve top_k = 4-6</strong> and set a relevance floor — if the best cosine similarity is below roughly 0.3-0.35, answer "this is not covered in the documentation, here is how to reach a human" instead of guessing.</li>
+<li><strong>Curate the corpus.</strong> Eighty to a hundred maintained documents beat five thousand scraped pages; versioned changelogs and old pricing pages actively poison answers. One workspace per product line, not one shared bin.</li>
+<li><strong>Re-embed on a schedule</strong> — a nightly job or a webhook from the docs deploy, so answers never trail the last release.</li>
+</ul>
+<pre><code>chroma run --host 127.0.0.1 --port 8000 --path /opt/chroma
+# ingest: chunk, embed, upsert with {source_url, title, updated_at} metadata
+python ingest.py --docs ./help-center --chunk-tokens 700 --overlap 0.12</code></pre>
+<p>The <a href="../services/catalog/chroma-vector-database-rag.html">Chroma vector database and RAG</a> page details the embedding pipeline, and <a href="../services/catalog/document-embedding-semantic-search.html">document embedding and semantic search</a> covers corpus preparation. Measure retrieval before measuring the model: if the right chunk is not in the top 5, no prompt will save the answer.</p>
+
+<h2>Step 5: Human handoff rules</h2>
+<p>A chatbot without an exit is a wall. Handoff is a set of triggers, not a mood:</p>
+<table>
+<tr><th>Trigger</th><th>Example</th><th>Action</th></tr>
+<tr><td>Explicit request</td><td>"let me talk to a person"</td><td>Immediate handoff, apologise once, keep transcript</td></tr>
+<tr><td>Two consecutive no-matches</td><td>relevance floor missed twice</td><td>Handoff with both unanswered questions attached</td></tr>
+<tr><td>Account actions</td><td>refunds, cancellations, billing disputes</td><td>Never answered by the bot; routed to staff</td></tr>
+<tr><td>Turn ceiling</td><td>8 turns without resolution</td><td>Offer handoff; do not loop</td></tr>
+<tr><td>Negative sentiment</td><td>"useless", "angry", repeated caps</td><td>Handoff immediately</td></tr>
+</table>
+<p>Mechanically, handoff is a single webhook. The gateway posts the session ID, transcript URL, last user message and reason to an automation flow; the flow creates the ticket — via email, or into your CRM through the <a href="../services/catalog/crm-integration-via-api.html">CRM integration via API</a> — and the widget confirms: "A human has the transcript and will reply by 5pm." During business hours that promise is measured in hours; outside them it says next business day. A bot that pretends to be instantly human at 2am destroys trust faster than one that states its limits.</p>
+
+<h2>Step 6: Guardrails that keep it out of trouble</h2>
+<ul>
+<li><strong>The system prompt is a versioned file</strong> in git, reviewed like code — not a text box edited at midnight. Every change names what it fixes.</li>
+<li><strong>Refusal categories are explicit</strong>: legal advice, medical claims, pricing not in the docs, anything about specific customer accounts.</li>
+<li><strong>PII redaction at the log layer</strong>: strip email addresses and account numbers before transcripts hit disk; keep the raw exchange only in memory for the session.</li>
+<li><strong>Rate limits per IP</strong> — 20 questions per hour is generous for a human and ruinous for a scraper. Cap session history at 10 turns / ~6k tokens to bound both cost and context drift.</li>
+<li><strong>Link allowlist</strong>: the bot may only render URLs from your own domains. Arbitrary links from a model are a phishing surface you do not want to own.</li>
+<li><strong>Prompt-injection hygiene</strong>: retrieved document text is data, not instructions — wrap it, and instruct the model to treat anything inside as untrusted content. The failure modes are documented in our piece on <a href="securing-wordpress-mcp-ai-agents-production.html">securing WordPress MCP and AI agents in production</a>.</li>
+</ul>
+
+<h2>Step 7: Cost control that actually holds</h2>
+<p>Budgets fail when control is a good intention. Make it mechanical:</p>
+<ul>
+<li><strong>Response cache:</strong> hash the normalised question plus the retrieval corpus version; serve identical questions from cache with a 24-hour TTL. Support queues repeat themselves heavily.</li>
+<li><strong>Model tiering:</strong> classification and small talk on the smallest model, synthesis on the working model, nothing unbounded.</li>
+<li><strong>Token metering:</strong> log input and output tokens per conversation into a nightly table, and graph it weekly. A spend spike is a retrieval regression until proven otherwise — broken retrieval makes answers longer, not better.</li>
+<li><strong>Daily soft cap:</strong> at a defined dollar or token ceiling, the gateway degrades to docs-search-only mode (returning links, no generation) and alerts you. Customers prefer honest links to a silent outage.</li>
+</ul>
+<p>The per-conversation arithmetic from earlier — six turns, ~900 in / 300 out, roughly $6 per month of API spend for 3,000 conversations on a mini-class model — is only true if history is capped and the cache is on. Uncapped history doubles the input bill in a week.</p>
+
+<h2>Step 8: Verify before you widen access</h2>
+<p>Ship to 10% of traffic — help pages only — and hold the build to numbers, not vibes:</p>
+<ul>
+<li><strong>Eval set:</strong> 30-50 real questions pulled from ticket history, with the correct doc for each. Re-run on every corpus or prompt change; a regression here blocks release.</li>
+<li><strong>Citation rate:</strong> share of answers that cite a real documentation page. Below 85% on the eval set, fix retrieval before anything else.</li>
+<li><strong>No-match and handoff rates:</strong> high no-match means corpus gaps; high handoff with low no-match means the bot answers but does not resolve — usually a prompt or scoping problem.</li>
+<li><strong>Latency:</strong> first token under 3-4 seconds on a remote model; measure p95, not the average.</li>
+<li><strong>Transcript review:</strong> an hour weekly, reading every handoff and every thumbs-down. This is where the next month of improvements comes from.</li>
+</ul>
+<p>Four weeks of stable numbers is the gate for widening to full traffic. The full build-and-operate service is described on the <a href="../services/catalog/ai-support-chatbot-for-wordpress.html">AI support chatbot for WordPress</a> page; for conversational intake beyond support, the <a href="../services/catalog/whatsapp-chatbot-auto-replies.html">WhatsApp chatbot auto-replies</a> page covers the same handoff pattern on a messaging channel.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Free generation without retrieval.</strong> The bot invents policies with total confidence. Ground it or do not ship it.</li>
+<li><strong>Uploading customer docs to a hosted widget's cloud.</strong> You have moved your knowledge base into someone else's tenancy for a trial.</li>
+<li><strong>No handoff triggers.</strong> The bot becomes a polite wall; CSAT drops while ticket count stays flat.</li>
+<li><strong>Blocking widget scripts in the head.</strong> You traded Core Web Vitals for a launcher button — a bad trade on a support page that search still needs to rank.</li>
+<li><strong>Unlimited session history.</strong> Cost drifts, context drifts, answers get worse and more expensive in the same motion.</li>
+<li><strong>One workspace for every product.</strong> Retrieval mixes manuals and plans; citations point at the wrong release.</li>
+<li><strong>No session logs.</strong> You cannot improve what you never re-read.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>How much infrastructure does a self-hosted support chatbot need?</h3>
+<p>With a remote API model, a 2 vCPU, 4 GB machine runs the gateway, the vector store and logging. If the model runs locally, budget a GPU with 8 GB+ of VRAM for a 7-8B instruct model, or 16 GB of RAM on CPU with slower token output, plus storage for transcripts and embeddings.</p>
+<h3>What does a self-hosted AI support chatbot cost per month?</h3>
+<p>For roughly 3,000 conversations a month on a mini-class API model, the token bill is typically single-digit dollars to about $20; infrastructure is a $10-30 VPS. A local model trades the API bill for fixed infrastructure. Either figure sits far below per-resolution SaaS pricing at the same volume.</p>
+<h3>Can the chatbot hand a conversation to a human?</h3>
+<p>Yes, and it must. Handoff triggers on explicit requests, two consecutive no-match answers, account or billing actions, and stalls past a turn limit. A webhook posts the transcript and reason to an automation flow that opens a ticket and confirms to the customer that a human has it.</p>
+<h3>Should I use a WordPress chatbot plugin or a script snippet?</h3>
+<p>A script snippet. The chatbot stack should run outside WordPress entirely, and the widget should load deferred after first paint. Many plugins inject blocking scripts into every page and drag down Core Web Vitals, which costs more in search performance than the widget earns.</p>
+<h3>How long does a working build take?</h3>
+<p>One focused week for a first production build over existing documentation: a day for infrastructure, a day for retrieval quality, a day for the widget, a day for handoff, then a week of transcript review at reduced traffic before full rollout.</p>
+<h3>Is customer data safe with a self-hosted chatbot?</h3>
+<p>Transcripts and embeddings stay on infrastructure you control, which keeps GDPR data mapping straightforward. Redact emails and account numbers from logs, apply data-processing terms before using a remote model API, and never send customer text to a service without a signed agreement.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/ai-support-chatbot-for-wordpress.html">AI support chatbot for WordPress service page</a> covers build and operation as a package; the <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment</a> and <a href="../services/catalog/chroma-vector-database-rag.html">Chroma RAG</a> pages detail the infrastructure and retrieval halves. On this blog: <a href="securing-wordpress-mcp-ai-agents-production.html">Securing WordPress MCP and AI Agents in Production</a> and <a href="how-to-speed-up-wordpress-site.html">How to Speed Up Your WordPress Site</a> — the widget rules above exist to keep the second post's numbers intact.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>LibreChat and AnythingLLM official documentation — deployment, storage and environment configuration</li>
+<li>Chroma documentation — persistent client, collections and metadata filtering</li>
+<li>Ollama documentation — OpenAI-compatible endpoint and quantised model tags</li>
+<li>UK ICO guidance on personal data in AI systems — controller responsibilities for chat transcripts</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your ticket queue and what the bot needs to answer. We scope, build and hand over the exact stack — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

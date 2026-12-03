@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Caching and CDN Configuration: Complete Guide</title>
+<meta name="description" content="Configure WordPress caching and CDN properly: page, object and browser layers, Cloudflare cache rules, edge TTL, purge on deploy, hit-rate monitoring.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress caching, wordpress cdn configuration, cloudflare cache rules wordpress, edge ttl, wordpress page cache, redis object cache, cache purge deploy">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/caching-cdn-configuration.html">
+<meta property="og:title" content="WordPress Caching and CDN Configuration: Complete Guide">
+<meta property="og:description" content="The complete practitioner guide to WordPress caching: what each layer stores, Cloudflare cache rules and edge TTL, purge-on-deploy discipline, WooCommerce exclusions and cache-hit monitoring.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Caching and CDN Configuration: Complete Guide",
+ "description": "Configure WordPress caching and CDN properly: page, object and browser layers, Cloudflare cache rules, edge TTL, purge on deploy, hit-rate monitoring.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/caching-cdn-configuration.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What are the caching layers on a WordPress site?","acceptedAnswer":{"@type":"Answer","text":"From visitor inward: browser cache, CDN or edge cache, full-page cache at the server, object cache (Redis or Memcached) for repeated database reads, and OPcache for compiled PHP. Each layer stores a different artefact with its own TTL and invalidation rule, and a misconfigured layer can neutralise the one above it."}},
+  {"@type":"Question","name":"How long should edge cache TTL be for WordPress pages?","acceptedAnswer":{"@type":"Answer","text":"Static assets: 30 to 365 days with content hashing or version query strings. Anonymous HTML pages on a content site: one to four hours, extended where content changes daily rather than hourly. Cart, checkout, my-account and admin routes: bypass entirely. The TTL trades freshness risk against hit rate, and purge-on-deploy is what lets you keep TTLs long."}},
+  {"@type":"Question","name":"How do I purge the cache safely on deploy?","acceptedAnswer":{"@type":"Answer","text":"Purge surgically in the deploy pipeline: the changed URLs and their sections, or a prefix purge, rather than purge-everything on every release. Flush the page cache and, on schema or option changes, the object cache selectively. Reserve full purges for releases that change sitewide templates."}},
+  {"@type":"Question","name":"Which pages must never be cached on WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"Cart, checkout, my-account and any response that varies per session. Cookie presence (woocommerce_items_in_cart, wordpress_logged_in) must bypass the edge and page cache, and fragment caching covers the dynamic slivers such as the mini-cart inside otherwise cached pages."}},
+  {"@type":"Question","name":"What cache hit rate should a WordPress site target?","acceptedAnswer":{"@type":"Answer","text":"Above 90% of anonymous GET requests served from page or edge cache, measured weekly from response headers (cf-cache-status, x-cache) or server statistics. A rate that collapses after every deploy points at a purge-everything habit; a rate that never recovers points at an exclusion rule that is too broad."}},
+  {"@type":"Question","name":"Do I need a caching plugin if I use server-level caching?","acceptedAnswer":{"@type":"Answer","text":"No, and running both is a common source of stale-page bugs. Nginx FastCGI cache, LiteSpeed cache or an edge cache are the page cache; a plugin then only handles asset optimisation. Pick one owner of the page-cache layer and configure everything else around it."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Caching and CDN Configuration: Complete Guide</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>Caching is the discipline of answering a request once and reusing that answer until the underlying question changes; a CDN is the same discipline moved onto the network edge, closer to the visitor.</strong> Configured properly, four or five layers work together and a WordPress page returns in tens of milliseconds; configured carelessly, the layers fight each other and users see yesterday's page at today's prices. This guide covers what each layer stores, the Cloudflare rules that make the edge behave, purge-on-deploy discipline, the WooCommerce exclusions that prevent the classic cart bugs, and the hit-rate monitoring that tells you the whole stack is still healthy. It is the configuration standard behind the <a href="../services/catalog/caching-cdn-configuration.html">caching and CDN configuration</a> service.</p>
+
+<h2>The layers, and what each one stores</h2>
+<p>Each layer caches a different artefact, with its own TTL and invalidation problem:</p>
+<table>
+<tr><th>Layer</th><th>Stores</th><th>Typical TTL</th><th>Invalidated by</th></tr>
+<tr><td>Browser</td><td>static assets, sometimes HTML</td><td>30-365 days (assets)</td><td>versioned URLs</td></tr>
+<tr><td>Edge / CDN</td><td>assets + anonymous HTML</td><td>1h-365d per rule</td><td>purge API, TTL expiry</td></tr>
+<tr><td>Page cache (server)</td><td>full HTML responses</td><td>5min-24h</td><td>save events, TTL</td></tr>
+<tr><td>Object cache</td><td>query and option results</td><td>persistent</td><td>WP object-cache API, flush</td></tr>
+<tr><td>OPcache</td><td>compiled PHP bytecode</td><td>restart-based</td><td>deploys (opcache_reset)</td></tr>
+</table>
+<p>Why the stack matters: a logged-out page load should never reach PHP at all. Page or edge cache answers it; the origin only regenerates on expiry or purge. Object cache accelerates the requests that do reach PHP — logged-in users, admin screens, WooCommerce lookups. OPcache removes PHP compile time from every request. When TTFB stays high on a cached site, the cause is almost always that requests are bypassing the top of this stack, not that the layers are too slow.</p>
+
+<h2>Why it matters: the arithmetic of TTFB</h2>
+<p>On an uncached mid-size WordPress install, a page request spends 300-900ms inside PHP and MySQL before the first byte leaves the server. With a warm page cache, the same request is served from memory in 5-20ms, and from the edge in roughly the network round-trip alone — often 10-40ms for a visitor near a CDN point of presence. Core Web Vitals inherit that difference directly: LCP is bounded by TTFB, and the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals thresholds</a> (LCP under 2.5s at the 75th percentile) are rarely reachable on dynamic WordPress without at least a server page cache. For high-traffic launches — program intakes at Emeritus partner universities such as MIT Sloan, Columbia and Wharton, where a single email drop lands tens of thousands of visitors on one landing page within minutes — the cache stack is not an optimisation; it is what keeps the site online during the spike.</p>
+
+<h2>Server page cache: configure it once, correctly</h2>
+<p>Pick one owner of the page-cache layer. On Nginx, FastCGI cache is the fast path:</p>
+<pre><code>fastcgi_cache_path /var/cache/nginx levels=1:2 keys_zone=WP:100m inactive=60m;
+map $request_uri $skip_cache {
+  default 0;
+  ~*/wp-admin  1;
+  ~*/wp-login  1;
+  ~*/cart      1;
+  ~*/checkout  1;
+  ~*/my-account 1;
+}
+server {
+  ...
+  location ~ \.php$ {
+    ...
+    fastcgi_cache WP;
+    fastcgi_cache_valid 200 60m;
+    fastcgi_cache_bypass $skip_cache;
+    fastcgi_no_cache $skip_cache;
+    add_header X-Cache $upstream_cache_status;
+  }
+}</code></pre>
+<p>The <code>X-Cache</code> header is the monitoring hook — HIT, MISS or BYPASS per response. On LiteSpeed servers, the server cache replaces this entirely; on shared hosts without server cache access, a plugin (WP Rocket, W3 Total Cache) owns the layer. Exclusions are the same in every implementation: admin, login, cart, checkout, my-account, REST routes that serve personalised data, and any URL the session cookie marks as user-specific.</p>
+
+<h2>Object cache: Redis for the requests that do hit PHP</h2>
+<pre><code>wp plugin install redis-cache --activate
+wp redis enable
+# wp-config.php
+define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);
+define('WP_REDIS_MAXTTL', 86400);</code></pre>
+<p>Object cache pays off where repeated queries dominate: authenticated traffic, WooCommerce product lookups, menus and options loaded on every request. It does not make an anonymous page faster than a page cache — it makes the <em>misses</em> cheaper. Two operational rules: size the memory with headroom and set an eviction policy (<code>maxmemory 512mb</code>, <code>maxmemory-policy allkeys-lru</code> for a pure cache), and flush it selectively on deploys — a schema or option change justifies <code>wp redis flush</code>; a content edit does not. The full treatment is in the sibling post on <a href="wordpress-redis-object-caching.html">WordPress Redis object caching</a>.</p>
+
+<h2>Browser caching: headers that make repeat visits instant</h2>
+<p>Static assets get long-lived, immutable headers; HTML gets <code>no-cache</code> so revalidation is cheap but stale HTML never sticks:</p>
+<pre><code>location ~* \.(css|js|woff2|png|jpe?g|webp|svg)$ {
+  add_header Cache-Control "public, max-age=31536000, immutable";
+}
+location = /index.php { # HTML responses
+  add_header Cache-Control "no-cache, must-revalidate";
+}</code></pre>
+<p>Long asset TTLs only work with versioned URLs — the <code>?ver=</code> parameter WordPress adds by default, or file-name hashing in a build step. Without versioning, a year-long TTL means visitors see old CSS until the next manual purge.</p>
+
+<h2>Cloudflare: cache rules, edge TTL and the cache key</h2>
+<p>The edge is where configuration pays double, because it sits in front of everything. Three rules cover most WordPress estates:</p>
+<ul>
+<li><strong>Cache static assets aggressively.</strong> A cache rule matching <code>*.css, *.js, images, fonts</code> with Edge TTL 1 month+ and Browser TTL 1 year. Static paths can ignore query strings in the cache key to collapse <code>?ver=</code> variants into one cached object.</li>
+<li><strong>Bypass the personalised routes.</strong> wp-admin, wp-login, cart, checkout, my-account, <code>/account/*</code>, and anything behind session cookies: Cache Eligibility off. A cached cart is a support ticket.</li>
+<li><strong>Cache anonymous HTML selectively.</strong> Cache Everything with Edge TTL 1-4 hours for blog and marketing pages on high-traffic sites; leave HTML to origin cache on smaller ones until traffic justifies the edge.</li>
+</ul>
+<p>Respect origin headers where your server sets them correctly (the edge should not fight a correct <code>Cache-Control</code>), and enable tiered caching so regional edge nodes share a cache hierarchy instead of each pulling from origin. A minimal purge call for the deploy pipeline:</p>
+<pre><code>curl -X POST "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/purge_cache" \
+  -H "Authorization: Bearer $CF_TOKEN" \
+  -H "Content-Type: application/json" \
+  --data '{"purge_everything":false,
+           "files":["https://example.com/pricing/",
+                    "https://example.com/style.css?ver=2.1.0"]}'</code></pre>
+<p>For reverse-proxy stacks without a commercial edge, the same behaviour is achievable with Nginx proxy_cache or Varnish — the <a href="../services/catalog/traefik-nginx-reverse-proxy-ssl.html">Traefik and Nginx reverse proxy</a> page covers that side of the house.</p>
+
+<h2>Purge on deploy: the discipline that keeps TTLs long</h2>
+<p>Long TTLs are safe only if deploys purge surgically. The checklist that goes into every release pipeline:</p>
+<ul>
+<li><strong>Purge changed URLs and their parents</strong> (listing pages, home, sitemap) — not everything, or the hit rate collapses for an hour on every release.</li>
+<li><strong>Version the assets</strong> so CSS/JS changes propagate without any purge at all.</li>
+<li><strong>Flush page cache</strong> on content-template changes; <strong>flush object cache</strong> only on schema, option or plugin changes.</li>
+<li><strong>Reset OPcache on deploy</strong> (<code>opcache_reset()</code> via a one-time endpoint, or graceful FPM reload), or PHP keeps executing the previous version of the code you just replaced.</li>
+<li><strong>Verify with headers afterwards:</strong> one curl per changed URL, expecting MISS then HIT — MISS twice means the exclusion rules grew too broad; HIT with old content means the purge did not reach the layer that mattered.</li>
+</ul>
+
+<h2>Cache-hit monitoring: the weekly number</h2>
+<p>The stack is healthy when the hit rate says so. Track weekly, per site: page-cache HIT share of anonymous GETs (target above 90%), edge HIT share where an edge is in play, and BYPASS reasons (a rising bypass rate is the first symptom of a rule gone wrong). Read them from response headers in synthetic checks, or from Nginx and Cloudflare analytics. The <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> setup already probes your pages; have it assert <code>cf-cache-status: HIT</code> or <code>X-Cache: HIT</code> on one anonymous URL so cache regressions page you instead of waiting for a monthly performance review. For the reporting layer, the <a href="../services/catalog/website-care-reports-performance-audits.html">website care, reports and performance audits</a> service includes exactly this metric in monthly client reporting.</p>
+
+<h2>WooCommerce: the exclusions that prevent the classic bugs</h2>
+<p>Cart and checkout must never be cached, at any layer, for any session. The working rule set:</p>
+<ul>
+<li><strong>Bypass on cookies:</strong> <code>wordpress_logged_in_*</code>, <code>woocommerce_items_in_cart</code>, <code>wp_woocommerce_session_*</code> — any of these present means BYPASS.</li>
+<li><strong>Bypass on URL:</strong> cart, checkout, my-account, add-to-cart requests, and the AJAX endpoints (<code>admin-ajax.php</code> with WooCommerce actions, <code>wc-ajax=*</code>).</li>
+<li><strong>Fragment-cache the dynamic slivers:</strong> the mini-cart inside a cached page, stock counts, geolocated prices. WooCommerce ships nonces and per-session values that make naive caching visibly wrong within minutes.</li>
+<li><strong>Watch tax and shipping display:</strong> prices that vary by country either force a cache-key variation or move to client-side display — decide explicitly, do not let it become a complaint from a Scottish customer seeing VAT-inclusive prices.</li>
+</ul>
+<p>Performance-specific fixes beyond caching (checkout field bloat, query races) live on the <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance and bug fixes</a> page, and the sibling post <a href="woocommerce-performance-tuning.html">WooCommerce performance tuning</a> covers the tuning sequence end to end.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Two page caches at once.</strong> A plugin page cache plus server FastCGI cache plus an edge cache with Cache Everything — three copies of HTML, stale in three different ways. One owner per layer.</li>
+<li><strong>Purge-everything on every deploy.</strong> The hit rate never recovers between releases; surgical purges exist for a reason.</li>
+<li><strong>Cache Everything without exclusions.</strong> Cart, admin and logged-in pages cached at the edge — the most expensive five-minute config error on a commerce site.</li>
+<li><strong>Long asset TTLs without versioned URLs.</strong> Visitors run old CSS for a year; the "fixed" bug stays broken for half your audience.</li>
+<li><strong>Testing only as a logged-in admin.</strong> Admins bypass every cache; the site you see is not the site visitors get. Test anonymous, in a clean profile.</li>
+<li><strong>No hit-rate metric.</strong> The stack degrades silently — a plugin update widens an exclusion, and nobody notices for months.</li>
+</ul>
+
+<h2>Verification checklist</h2>
+<ul>
+<li><strong>Anonymous page:</strong> first request MISS, second HIT at the page layer; headers show the cache status.</li>
+<li><strong>Asset request:</strong> HIT with immutable browser headers and a far-future expiry.</li>
+<li><strong>Cart and checkout:</strong> BYPASS at page and edge, cookies intact, mini-cart updates on add-to-cart.</li>
+<li><strong>Deploy:</strong> changed URLs purged, OPcache reset, post-deploy curls show MISS→HIT with new content.</li>
+<li><strong>Weekly:</strong> hit-rate dashboard reviewed; BYPASS rate stable; no growth in origin CPU that a cache would have absorbed.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What are the caching layers on a WordPress site?</h3>
+<p>From visitor inward: browser cache, CDN or edge cache, full-page cache at the server, object cache (Redis or Memcached) for repeated database reads, and OPcache for compiled PHP. Each stores a different artefact with its own TTL and invalidation rule, and a misconfigured layer can neutralise the one above it.</p>
+<h3>How long should edge cache TTL be for WordPress pages?</h3>
+<p>Static assets: 30 to 365 days with content hashing or version query strings. Anonymous HTML on a content site: one to four hours, extended where content changes daily rather than hourly. Cart, checkout, my-account and admin routes: bypass entirely. The TTL trades freshness risk against hit rate, and purge-on-deploy is what lets you keep TTLs long.</p>
+<h3>How do I purge the cache safely on deploy?</h3>
+<p>Purge surgically in the deploy pipeline: the changed URLs and their sections, or a prefix purge, rather than purge-everything on every release. Flush the page cache and, on schema or option changes, the object cache selectively. Reserve full purges for releases that change sitewide templates.</p>
+<h3>Which pages must never be cached on WooCommerce?</h3>
+<p>Cart, checkout, my-account and any response that varies per session. Cookie presence must bypass the edge and page cache, and fragment caching covers the dynamic slivers such as the mini-cart inside otherwise cached pages.</p>
+<h3>What cache hit rate should a WordPress site target?</h3>
+<p>Above 90% of anonymous GET requests served from page or edge cache, measured weekly from response headers or server statistics. A rate that collapses after every deploy points at a purge-everything habit; a rate that never recovers points at an exclusion rule that is too broad.</p>
+<h3>Do I need a caching plugin if I use server-level caching?</h3>
+<p>No, and running both is a common source of stale-page bugs. Nginx FastCGI cache, LiteSpeed cache or an edge cache are the page cache; a plugin then only handles asset optimisation. Pick one owner of the page-cache layer and configure everything else around it.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/caching-cdn-configuration.html">caching and CDN configuration service page</a> covers this as a managed engagement, and <a href="../services/catalog/wordpress-performance-optimization.html">WordPress performance optimisation</a> places the cache stack inside the wider speed programme. On this blog: <a href="wordpress-cdn-setup-guide.html">WordPress CDN Setup Guide</a>, <a href="wordpress-ttfb-optimization.html">WordPress TTFB Optimisation</a> and <a href="how-to-speed-up-wordpress-site.html">How to Speed Up Your WordPress Site</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Nginx documentation — fastcgi_cache, proxy_cache and upstream cache status variables</li>
+<li>Cloudflare documentation — Cache Rules, Edge TTL, cache keys, tiered cache and the purge API</li>
+<li>Redis documentation — maxmemory policies and persistence trade-offs</li>
+<li>Mozilla MDN — Cache-Control directive semantics, including immutable</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and current stack. We audit all cache layers and configure the full stack — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

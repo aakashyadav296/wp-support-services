@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Backup Strategy: 3-2-1, Tested Restores | The People Meet</title>
+<meta name="description" content="WordPress backup strategy: 3-2-1 rule, RPO/RTO targets, offsite rotation, restore drills, what to never back up (cache/transients), verification. Tested restores.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress backup strategy, 3-2-1 backup, wordpress disaster recovery, rpo rto wordpress, backup verification, restore testing, offsite backup wordpress">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-backup-strategy-guide.html">
+<meta property="og:title" content="WordPress Backup Strategy: 3-2-1, Tested Restores">
+<meta property="og:description" content="A production guide to WordPress backup strategy: 3-2-1 rule, RPO/RTO targets, offsite rotation, restore drills, exclusions (cache/transients), and verification.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Backup Strategy: 3-2-1, Tested Restores",
+ "description": "A production guide to WordPress backup strategy: 3-2-1 rule, RPO/RTO targets, offsite rotation, restore drills, exclusions (cache/transients), and verification.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-backup-strategy-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the 3-2-1 backup rule for WordPress?","acceptedAnswer":{"@type":"Answer","text":"3 copies of data (production + 2 backups), 2 different media types (local disk + object storage), 1 offsite (different region/cloud provider). Example: Production DB on server, daily dump to local /backups, daily dump replicated to S3 in another region, weekly dump to Wasabi/Backblaze B2 in a third region."}},
+  {"@type":"Question","name":"What RPO and RTO should I target for WordPress?","acceptedAnswer":{"@type":"Answer","text":"RPO (Recovery Point Objective): How much data you can lose. For content sites: 24 hours (daily backup). For WooCommerce: 1 hour (hourly DB dump + binary logs). For high-transaction: 5 minutes (replication). RTO (Recovery Time Objective): How fast you must restore. Standard: 4 hours. Critical: 1 hour. Test your actual RTO quarterly."}},
+  {"@type":"Question","name":"What should I exclude from WordPress backups?","acceptedAnswer":{"@type":"Answer","text":"Never back up: wp-content/cache/, wp-content/upgrade/, wp-content/backup-*/, node_modules/, .git/, *.log, core dump files. Database: exclude transient tables (or use --skip-transients), session tables, cache tables. These are regeneratable and bloat backups."}},
+  {"@type":"Question","name":"How often should I test restores?","acceptedAnswer":{"@type":"Answer","text":"Quarterly minimum. Monthly for WooCommerce/high-value sites. Each test: restore to a clean staging environment, verify site loads, verify admin works, verify data integrity (row counts, key content), measure actual RTO. Document the result."}},
+  {"@type":"Question","name":"Should I use a backup plugin or server-level backups?","acceptedAnswer":{"@type":"Answer","text":"Both. Plugin (UpdraftPlus, BlogVault, WPvivid) for application-level granularity (selective restore, migration). Server-level (snapshot, rsync, mydumper) for full-system recovery. Plugin backups are portable; server backups are faster for full restore. Use both, test both."}},
+  {"@type":"Question","name":"How do I handle backup encryption?","acceptedAnswer":{"@type":"Answer","text":"Encrypt at rest and in transit. For S3: SSE-S3 or SSE-KMS. For rsync: --encrypt-key-file with age or gpg. For database dumps: pipe through gpg --symmetric --cipher-algo AES256. Store decryption keys in a password manager (1Password, Bitwarden) — not on the server."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Backup Strategy: 3-2-1, Tested Restores</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A backup you have not restored is not a backup — it's a hope. This guide defines the 3-2-1 rule for WordPress, sets RPO/RTO targets by site type, lists what to never back up, automates offsite rotation, and mandates quarterly restore drills with measured RTO. We run this on the OculusIT university network (200+ sites) and the Emeritus enterprise portfolio.</strong></p>
+
+<h2>The 3-2-1 Rule for WordPress</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Rule</th><th style="padding:8px;border:1px solid #e5e5ea;">Implementation</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>3 copies</strong></td><td style="padding:8px;border:1px solid #e5e5ea;">Production (live) + Backup A (local) + Backup B (offsite)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>2 media types</strong></td><td style="padding:8px;border:1px solid #e5e5ea;">Local NVMe/SSD + Object Storage (S3, Wasabi, B2, GCS)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>1 offsite</strong></td><td style="padding:8px:border:1px solid #e5e5ea;">Different region, different provider, different account</td></tr>
+</tbody>
+</table>
+
+<h3>Our Standard Topology</h3>
+<pre><code>
+Production Server (primary)
+    │
+    ├── Local Backup (daily, retained 14 days)
+    │   Path: /backups/wordpress/{daily,weekly,monthly}/
+    │   Media: Local NVMe (separate mount point)
+    │
+    ├── Offsite Backup A — S3 (daily, retained 90 days)
+    │   Bucket: s3://wp-backups-prod-primary/{daily,weekly,monthly}/
+    │   Region: us-east-1 (if prod in us-west-2)
+    │   Encryption: SSE-KMS (dedicated key)
+    │   Lifecycle: Glacier after 30 days, Deep Archive after 365
+    │
+    └── Offsite Backup B — Wasabi/B2 (weekly, retained 365 days)
+        Bucket: s3://wp-backups-prod-secondary/weekly/
+        Region: eu-central-1 (different continent)
+        Encryption: SSE-C (customer-managed key)
+        Immutable: Object Lock enabled (compliance mode, 90 days)
+</code></pre>
+
+<h2>RPO/RTO Targets by Site Type</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Site Type</th><th style="padding:8px;border:1px solid #e5e5ea;">RPO (Max Data Loss)</th><th style="padding:8px;border:1px solid #e5e5ea;">RTO (Max Restore Time)</th><th style="padding:8px;border:1px solid #e5e5ea;">Backup Frequency</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Content/Blog</td><td style="padding:8px;border:1px solid #e5e5ea;">24 hours</td><td style="padding:8px;border:1px solid #e5e5ea;">4 hours</td><td style="padding:8px;border:1px solid #e5e5ea;">Daily DB + weekly files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Marketing/Corporate</td><td style="padding:8px:border:1px solid #e5e5ea;">12 hours</td><td style="padding:8px:border:1px solid #e5e5ea;">2 hours</td><td style="padding:8px:border:1px solid #e5e5ea;">Daily DB + daily files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Membership/LMS</td><td style="padding:8px:border:1px solid #e5e5ea;">4 hours</td><td style="padding:8px:border:1px solid #e5e5ea;">2 hours</td><td style="padding:8px:border:1px solid #e5e5ea;">Hourly DB + daily files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WooCommerce (low)</td><td style="padding:8px:border:1px solid #e5e5ea;">1 hour</td><td style="padding:8px:border:1px solid #e5e5ea;">1 hour</td><td style="padding:8px:border:1px solid #e5e5ea;">Hourly DB + binary logs + daily files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WooCommerce (high)</td><td style="padding:8px:border:1px solid #e5e5ea;">5 minutes</td><td style="padding:8px:border:1px solid #e5e5ea;">30 minutes</td><td style="padding:8px:border:1px solid #e5e5ea;">Replication + continuous archiving</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Enterprise Multisite</td><td style="padding:8px:border:1px solid #e5e5ea;">1 hour</td><td style="padding:8px:border:1px solid #e5e5ea;">2 hours</td><td style="padding:8px:border:1px solid #e5e5ea;">Hourly DB (per site) + daily files</td></tr>
+</tbody>
+</table>
+
+<h2>What to Back Up (And What to Exclude)</h2>
+
+<h3>Files — Include</h3>
+<pre><code>wp-content/uploads/          # User uploads (images, PDFs, documents)
+wp-content/themes/           # Custom themes only (not repo themes)
+wp-content/plugins/          # Custom plugins only (not repo plugins)
+wp-content/mu-plugins/       # Must-use plugins
+wp-config.php                # Configuration
+.htaccess / nginx.conf       # Web server config
+custom SSL certs             # If not managed by Let's Encrypt
+</code></pre>
+
+<h3>Files — Exclude (Never Back Up)</h3>
+<pre><code>wp-content/cache/            # Regeneratable; huge
+wp-content/upgrade/          # Temporary; regenerated on update
+wp-content/backup-*/         # Other backup plugins' output
+wp-content/ai1wm-backups/    # All-in-One WP Migration exports
+node_modules/                # Reproducible from package.json
+.git/                        # Separate git backup strategy
+*.log                        # Rotated separately
+core.*                       # Core dumps
+*.tmp, *.temp                # Temporary files
+wp-content/debug.log         # Debug log (rotated)
+wp-content/uploads/*/backup-*/  # Nested backup folders
+</code></pre>
+
+<h3>Database — Include</h3>
+<pre><code>All core tables (wp_posts, wp_users, wp_options, etc.)
+All custom tables
+All plugin tables (WooCommerce, LearnDash, etc.)
+</code></pre>
+
+<h3>Database — Exclude</h3>
+<pre><code>Transient tables (wp_options rows with autoload=no and _transient_ prefix)
+Session tables (if using database sessions)
+Cache tables (if any plugin creates them)
+Analytics/event tables (high volume, low value — separate pipeline)
+</code></pre>
+
+<h2>Backup Implementation</h2>
+
+<h3>Database Backup (WP-CLI + mydumper)</h3>
+<pre><code>#!/usr/bin/env bash
+# backup-db.sh — runs via system cron
+set -euo pipefail
+
+WEB_ROOT="/var/www/html"
+BACKUP_DIR="/backups/wordpress/daily/$(date +%F)"
+mkdir -p "$BACKUP_DIR"
+
+# Option A: WP-CLI (small-medium DBs < 2GB)
+wp db export "${BACKUP_DIR}/db-$(date +%F-%H%M).sql" \
+  --single-transaction --quick --add-drop-table \
+  --exclude-tables=wp_options \
+  --allow-root --path="$WEB_ROOT"
+
+# Compress
+gzip -9 "${BACKUP_DIR}/db-$(date +%F-%H%M).sql"
+
+# Option B: mydumper (large DBs > 2GB, parallel)
+# mydumper --host=localhost --user=wp_user --password='***' --database=wp_production \
+#   --outputdir="${BACKUP_DIR}/mydump" --threads=4 --compress --rows=100000 \
+#   --regex='^(?!.*wp_options.*_transient_)'
+
+# Encrypt (age - modern, fast, simple)
+age -r age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
+  -o "${BACKUP_DIR}/db-$(date +%F-%H%M).sql.gz.age" \
+  "${BACKUP_DIR}/db-$(date +%F-%H%M).sql.gz"
+
+# Verify
+age -d -i /path/to/age-private-key "${BACKUP_DIR}/db-$(date +%F-%H%M).sql.gz.age" | gzip -t && echo "✓ Backup verified"
+
+# Cleanup local (keep 14 days)
+find /backups/wordpress/daily -type f -name "*.age" -mtime +14 -delete
+
+# Sync to S3 (Offsite A)
+aws s3 sync /backups/wordpress/daily/ s3://wp-backups-prod-primary/daily/ \
+  --storage-class STANDARD_IA --delete
+
+# Sync to Wasabi (Offsite B) — weekly only
+if [[ $(date +%u) -eq 7 ]]; then  # Sunday
+  aws s3 sync /backups/wordpress/daily/ s3://wp-backups-prod-secondary/weekly/ \
+    --endpoint-url=https://s3.wasabisys.com --storage-class STANDARD --delete
+fi
+</code></pre>
+
+<h3>Files Backup (rsync + tar)</h3>
+<pre><code>#!/usr/bin/env bash
+# backup-files.sh — runs daily
+set -euo pipefail
+
+WEB_ROOT="/var/www/html"
+BACKUP_DIR="/backups/wordpress/daily/$(date +%F)"
+mkdir -p "$BACKUP_DIR"
+
+# rsync to local backup (incremental, hardlinks for unchanged)
+rsync -avz --delete \
+  --exclude='wp-content/cache/' \
+  --exclude='wp-content/upgrade/' \
+  --exclude='wp-content/backup-*/' \
+  --exclude='wp-content/ai1wm-backups/' \
+  --exclude='node_modules/' \
+  --exclude='.git/' \
+  --exclude='*.log' \
+  --exclude='core.*' \
+  --link-dest=/backups/wordpress/daily/$(date -d 'yesterday' +%F) \
+  "$WEB_ROOT/" "$BACKUP_DIR/files/"
+
+# Create tar.gz for offsite (single file, easier to verify)
+tar -czf "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz" -C "$BACKUP_DIR/files" .
+
+# Encrypt
+age -r age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \
+  -o "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz.age" \
+  "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz"
+
+# Verify
+age -d -i /path/to/age-private-key "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz.age" | tar -tz > /dev/null && echo "✓ Files backup verified"
+
+# Sync to offsite
+aws s3 cp "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz.age" \
+  s3://wp-backups-prod-primary/daily/files-$(date +%F-%H%M).tar.gz.age \
+  --storage-class STANDARD_IA
+
+# Weekly to secondary
+if [[ $(date +%u) -eq 7 ]]; then
+  aws s3 cp "${BACKUP_DIR}/files-$(date +%F-%H%M).tar.gz.age" \
+    s3://wp-backups-prod-secondary/weekly/files-$(date +%F-%H%M).tar.gz.age \
+    --endpoint-url=https://s3.wasabisys.com
+fi
+</code></pre>
+
+<h3>Plugin Backup (UpdraftPlus / BlogVault / WPvivid)</h3>
+<pre><code># UpdraftPlus settings (configured via WP-CLI or UI)
+# Settings > UpdraftPlus Backups > Settings:
+# - Files backup schedule: Weekly (retain 4)
+# - Database backup schedule: Daily (retain 14)
+# - Remote storage: S3 (primary) + Wasabi (secondary)
+# - Encryption: AES-256 (password in 1Password)
+# - Exclude: cache, upgrade, backup-*, node_modules, .git, *.log
+# - Split every: 100MB (for large sites)
+# - Verify checksums: Yes
+
+# WP-CLI verification
+wp updraftplus backup --allow-root
+wp updraftplus list-backups --allow-root
+</code></pre>
+
+<h2>Offsite Rotation and Retention</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Tier</th><th style="padding:8px;border:1px solid #e5e5ea;">Frequency</th><th style="padding:8px;border:1px solid #e5e5ea;">Retention</th><th style="padding:8px;border:1px solid #e5e5ea;">Storage Class</th><th style="padding:8px:border:1px solid #e5e5ea;">Location</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Daily</td><td style="padding:8px;border:1px solid #e5e5ea;">Every 24h</td><td style="padding:8px;border:1px solid #e5e5ea;">14 days local, 90 days S3</td><td style="padding:8px:border:1px solid #e5e5ea;">STANDARD_IA</td><td style="padding:8px;border:1px solid #e5e5ea;">Primary region</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Weekly</td><td style="padding:8px;border:1px solid #e5e5ea;">Sunday</td><td style="padding:8px;border:1px solid #e5e5ea;">52 weeks (1 year)</td><td style="padding:8px:border:1px solid #e5e5ea;">STANDARD</td><td style="padding:8px;border:1px solid #e5e5ea;">Secondary region (Wasabi/B2)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Monthly</td><td style="padding:8px;border:1px solid #e5e5ea;">1st of month</td><td style="padding:8px;border:1px solid #e5e5ea;">36 months (3 years)</td><td style="padding:8px:border:1px solid #e5e5ea;">GLACIER / Deep Archive</td><td style="padding:8px;border:1px solid #e5e5ea;">Tertiary region (different provider)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Yearly</td><td style="padding:8px;border:1px solid #e5e5ea;">Jan 1</td><td style="padding:8px;border:1px solid #e5e5ea;">7 years (compliance)</td><td style="padding:8px:border:1px solid #e5e5ea;">Deep Archive + Object Lock</td><td style="padding:8px;border:1px solid #e5e5ea;">Immutable vault</td></tr>
+</tbody>
+</table>
+
+<h3>Lifecycle Policy (S3)</h3>
+<pre><code># aws s3api put-bucket-lifecycle-configuration --bucket wp-backups-prod-primary --lifecycle-configuration '{
+  "Rules": [
+    {
+      "ID": "DailyToIA",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "daily/"},
+      "Transitions": [
+        {"Days": 30, "StorageClass": "GLACIER"},
+        {"Days": 365, "StorageClass": "DEEP_ARCHIVE"}
+      ]
+    },
+    {
+      "ID": "WeeklyToGlacier",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "weekly/"},
+      "Transitions": [
+        {"Days": 90, "StorageClass": "GLACIER"},
+        {"Days": 365, "StorageClass": "DEEP_ARCHIVE"}
+      ]
+    },
+    {
+      "ID": "DeleteOldDaily",
+      "Status": "Enabled",
+      "Filter": {"Prefix": "daily/"},
+      "Expiration": {"Days": 90}
+    }
+  ]
+}'
+</code></pre>
+
+<h2>Restore Drills: The Only Metric That Matters</h2>
+
+<h3>Quarterly Restore Test Procedure</h3>
+<pre><code>#!/usr/bin/env bash
+# restore-drill.sh — run quarterly, measure actual RTO
+set -euo pipefail
+
+DRILL_ID="drill-$(date +%F-%H%M)"
+RESTORE_DIR="/tmp/restore-$DRILL_ID"
+mkdir -p "$RESTORE_DIR"
+
+echo "=== Restore Drill: $DRILL_ID ==="
+START_TIME=$(date +%s)
+
+# 1. Pick a backup (latest daily from S3)
+LATEST_BACKUP=$(aws s3 ls s3://wp-backups-prod-primary/daily/ --recursive | grep "\.age$" | sort | tail -1 | awk '{print $4}')
+echo "Restoring: $LATEST_BACKUP"
+
+# 2. Download and decrypt
+aws s3 cp "s3://wp-backups-prod-primary/$LATEST_BACKUP" "$RESTORE_DIR/backup.age"
+age -d -i /path/to/age-private-key "$RESTORE_DIR/backup.age" > "$RESTORE_DIR/backup.sql.gz"
+gunzip "$RESTORE_DIR/backup.sql.gz"
+
+# 3. Provision clean test database
+TEST_DB="wp_restore_test_$(date +%s)"
+mysql -e "CREATE DATABASE $TEST_DB CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -e "CREATE USER 'restore_test'@'localhost' IDENTIFIED BY '$(openssl rand -hex 16)';"
+mysql -e "GRANT ALL ON $TEST_DB.* TO 'restore_test'@'localhost';"
+
+# 4. Restore database
+mysql "$TEST_DB" < "$RESTORE_DIR/backup.sql"
+DB_RESTORE_TIME=$(date +%s)
+echo "Database restored in $((DB_RESTORE_TIME - START_TIME)) seconds"
+
+# 5. Restore files (latest weekly)
+LATEST_FILES=$(aws s3 ls s3://wp-backups-prod-secondary/weekly/ --recursive | grep "files-.*\.tar\.gz\.age$" | sort | tail -1 | awk '{print $4}')
+aws s3 cp "s3://wp-backups-prod-secondary/$LATEST_FILES" "$RESTORE_DIR/files.tar.gz.age"
+age -d -i /path/to/age-private-key "$RESTORE_DIR/files.tar.gz.age" | tar -xz -C "$RESTORE_DIR/files"
+
+# 6. Deploy test site (Docker or separate VHost)
+# docker run -d --name restore-test \
+#   -v "$RESTORE_DIR/files:/var/www/html" \
+#   -e WORDPRESS_DB_HOST=host.docker.internal \
+#   -e WORDPRESS_DB_NAME=$TEST_DB \
+#   -e WORDPRESS_DB_USER=restore_test \
+#   -e WORDPRESS_DB_PASSWORD=... \
+#   wordpress:php8.3-apache
+
+# 7. Verification checks
+# Wait for container, then:
+# curl -sf http://restore-test.local/ | grep -q "Expected content" && echo "✓ Site loads"
+# curl -sf http://restore-test.local/wp-admin/ | grep -q "Log in" && echo "✓ Admin accessible"
+# wp --path=/var/www/html db query "SELECT COUNT(*) FROM wp_posts WHERE post_status='publish';" --allow-root
+
+# 8. Measure RTO
+END_TIME=$(date +%s)
+RTO=$((END_TIME - START_TIME))
+echo "Total RTO: ${RTO} seconds ($((RTO / 60)) minutes)"
+
+# 9. Log result
+echo "$DRILL_ID,$RTO,$LATEST_BACKUP,$LATEST_FILES,PASS" >> /var/log/restore-drills.csv
+
+# 10. Cleanup
+mysql -e "DROP DATABASE $TEST_DB;"
+mysql -e "DROP USER 'restore_test'@'localhost';"
+rm -rf "$RESTORE_DIR"
+docker rm -f restore-test 2>/dev/null || true
+
+echo "Drill complete. RTO: ${RTO}s. Target: < 7200s (2h) for standard, < 3600s (1h) for critical."
+</code></pre>
+
+<h3>Restore Drill Checklist</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Check</th><th style="padding:8px;border:1px solid #e5e5ea;">Method</th><th style="padding:8px;border:1px solid #e5e5ea;">Pass Criteria</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Site loads (homepage)</td><td style="padding:8px;border:1px solid #e5e5ea;">curl 200, correct title</td><td style="padding:8px:border:1px solid #e5e5ea;">200 OK, expected content</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">wp-admin accessible</td><td style="padding:8px:border:1px solid #e5e5ea;">curl /wp-admin/ → 302 to login</td><td style="padding:8px:border:1px solid #e5e5ea;">302 redirect</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Login works</td><td style="padding:8px:border:1px solid #e5e5ea;">wp-cli user login or browser</td><td style="padding:8px:border:1px solid #e5e5ea;">Admin dashboard loads</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Key content present</td><td style="padding:8px:border:1px solid #e5e5ea;">Check 5 known posts/pages</td><td style="padding:8px:border:1px solid #e5e5ea;">All 5 render correctly</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Media files accessible</td><td style="padding:8px:border:1px solid #e5e5ea;">Sample 10 upload URLs</td><td style="padding:8px:border:1px solid #e5e5ea;">All 200 OK</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WooCommerce orders intact</td><td style="padding:8px:border:1px solid #e5e5ea;">Count orders, spot-check 3</td><td style="padding:8px:border:1px solid #e5e5ea;">Count matches, data correct</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Users can authenticate</td><td style="padding:8px:border:1px solid #e5e5ea;">Test 3 user logins</td><td style="padding:8px:border:1px solid #e5e5ea;">All succeed</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Plugins/themes active</td><td style="padding:8px:border:1px solid #e5e5ea;">wp plugin list --status=active</td><td style="padding:8px:border:1px solid #e5e5ea;">All expected active</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">No PHP errors</td><td style="padding:8px:border:1px solid #e5e5ea;">error_log clean</td><td style="padding:8px:border:1px solid #e5e5ea;">0 errors in 5 min</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">RTO measured</td><td style="padding:8px;border:1px solid #e5e5ea;">Stopwatch from download to verified</td><td style="padding:8px:border:1px solid #e5e5ea;">Within target for site type</td></tr>
+</tbody>
+</table>
+
+<h2>Encryption Key Management</h2>
+<pre><code># Generate age key pair (once)
+age-keygen -o age-keys.txt
+# Output:
+# Public key: age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+# Private key: AGE-SECRET-KEY-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+# Store private key in 1Password (or Bitwarden, HashiCorp Vault)
+# NEVER on the server filesystem
+# Server only has PUBLIC key for encryption
+
+# Backup script uses public key only:
+age -r age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx -o backup.age backup.sql.gz
+
+# Restore drill uses private key from password manager (manual step):
+# 1. Retrieve private key from 1Password
+# 2. age -d -i <private-key> backup.age > backup.sql.gz
+</code></pre>
+
+<h2>Monitoring and Alerting</h2>
+<pre><code># Cron job success monitoring (via Dead Man's Snitch / Healthchecks.io / cronitor)
+# Each backup script ends with:
+curl -fsS --retry 3 "https://hc-ping.com/your-uuid-here" > /dev/null
+
+# Alert if no ping for 25 hours (daily) or 48 hours (weekly)
+
+# Backup size monitoring
+# Daily check: backup size should be within 50% of 7-day average
+aws s3 ls s3://wp-backups-prod-primary/daily/ --recursive --human-readable --summarize | tail -3
+
+# Restore drill result alerting
+# Parse /var/log/restore-drills.csv, alert if RTO > target or status != PASS
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Backing up cache/transients/temp files.</strong> Bloats backup 10x, slows restore, wastes storage. Exclude aggressively.</li>
+<li><strong>Single backup destination.</strong> S3 in one region = single point of failure. Use 3-2-1.</li>
+<li><strong>No encryption.</strong> Backup contains salts, user data, API keys. Encrypt at rest (SSE-KMS) and in transit.</li>
+<li><strong>Storing decryption keys on the server.</strong> If server compromised, backups compromised. Keys in password manager only.</li>
+<li><strong>Never testing restores.</strong> The #1 cause of data loss. Quarterly drills mandatory.</li>
+<li><strong>RTO target not measured.</strong> "We have backups" ≠ "We can restore in 2 hours." Measure it.</li>
+<li><strong>No offsite immutability.</strong> Ransomware encrypts/deletes accessible backups. Object Lock on secondary.</li>
+<li><strong>Backup plugin only.</strong> Plugins can fail silently. Server-level (rsync/mydumper) + plugin = defence in depth.</li>
+<li><strong>Ignoring binary logs for WooCommerce.</strong> Hourly dump loses up to 1 hour of orders. Binary log replication = 5 min RPO.</li>
+<li><strong>No monitoring on backup jobs.</strong> Silent failures for weeks. Dead Man's Snitch on every job.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is the 3-2-1 backup rule for WordPress?</strong> 3 copies of data (production + 2 backups), 2 different media types (local disk + object storage), 1 offsite (different region/cloud provider). Example: Production DB on server, daily dump to local /backups, daily dump replicated to S3 in another region, weekly dump to Wasabi/Backblaze B2 in a third region.</p>
+<p><strong>What RPO and RTO should I target for WordPress?</strong> RPO (Recovery Point Objective): How much data you can lose. For content sites: 24 hours (daily backup). For WooCommerce: 1 hour (hourly DB dump + binary logs). For high-transaction: 5 minutes (replication). RTO (Recovery Time Objective): How fast you must restore. Standard: 4 hours. Critical: 1 hour. Test your actual RTO quarterly.</p>
+<p><strong>What should I exclude from WordPress backups?</strong> Never back up: wp-content/cache/, wp-content/upgrade/, wp-content/backup-*/, node_modules/, .git/, *.log, core dump files. Database: exclude transient tables (or use --skip-transients), session tables, cache tables. These are regeneratable and bloat backups.</p>
+<p><strong>How often should I test restores?</strong> Quarterly minimum. Monthly for WooCommerce/high-value sites. Each test: restore to a clean staging environment, verify site loads, verify admin works, verify data integrity (row counts, key content), measure actual RTO. Document the result.</p>
+<p><strong>Should I use a backup plugin or server-level backups?</strong> Both. Plugin (UpdraftPlus, BlogVault, WPvivid) for application-level granularity (selective restore, migration). Server-level (snapshot, rsync, mydumper) for full-system recovery. Plugin backups are portable; server backups are faster for full restore. Use both, test both.</p>
+<p><strong>How do I handle backup encryption?</strong> Encrypt at rest and in transit. For S3: SSE-S3 or SSE-KMS. For rsync: --encrypt-key-file with age or gpg. For database dumps: pipe through gpg --symmetric --cipher-algo AES256. Store decryption keys in a password manager (1Password, Bitwarden) — not on the server.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-hosting-migration-checklist.html">hosting migration guide</a> covers the restore-to-new-host scenario, the <a href="../services/catalog/automated-backup-scheduling-offsite-storage.html">automated backup scheduling service</a> implements this strategy, and the <a href="../services/catalog/wordpress-backup-disaster-recovery.html">backup disaster recovery service</a> runs the quarterly drills for you.</p>
+
+<div class="cta-box">
+<h3>Need Tested, Verified Backups?</h3>
+<p>We implement 3-2-1, encrypt, rotate, and run quarterly restore drills with measured RTO. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Backup Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress PHP Version Upgrade: The Safe Sequence | The People Meet</title>
+<meta name="description" content="Upgrade WordPress PHP safely: compatibility scan, staging canary, extension checks, OPcache reset, rollback plan, deprecation handling. Zero-downtime sequence for production sites.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress php upgrade, php version upgrade wordpress, php 8.2 wordpress, php 8.3 compatibility, wordpress php migration, safe php upgrade">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-php-version-upgrade-guide.html">
+<meta property="og:title" content="WordPress PHP Version Upgrade: The Safe Sequence">
+<meta property="og:description" content="A production-grade runbook for upgrading PHP on WordPress: scan, stage, test extensions, reset OPcache, and roll back cleanly if something breaks.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress PHP Version Upgrade: The Safe Sequence",
+ "description": "A production-grade runbook for upgrading PHP on WordPress: scan, stage, test extensions, reset OPcache, and roll back cleanly if something breaks.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-php-version-upgrade-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Which PHP versions does WordPress 6.6+ support?","acceptedAnswer":{"@type":"Answer","text":"WordPress 6.6 supports PHP 7.4 through 8.3. PHP 7.4 reached end of life in November 2022 and receives no security patches. The current recommendation is PHP 8.2 or 8.3 for performance and security. WordPress 6.7 will drop PHP 7.4 support entirely."}},
+  {"@type":"Question","name":"How long does a PHP upgrade take on a typical WordPress site?","acceptedAnswer":{"@type":"Answer","text":"The actual PHP binary switch is seconds. The work is in the compatibility scan, staging validation, and extension testing. Budget 2-4 hours for a standard site with 20-30 plugins; 6-12 hours for multisite or sites with custom code. The rollback window should be tested and confirmed before you touch production."}},
+  {"@type":"Question","name":"What breaks most often during a PHP upgrade?","acceptedAnswer":{"@type":"Answer","text":"Three categories: plugins using deprecated functions (create_function, each(), split(), assert() with string), themes with old-style constructors (class Name { function Name() {} }), and custom code relying on removed extensions (mcrypt, mysql_, ereg). The PHP compatibility scan catches 90% of these before you switch."}},
+  {"@type":"Question","name":"Do I need to clear OPcache after switching PHP versions?","acceptedAnswer":{"@type":"Answer","text":"Yes. OPcache is tied to the PHP binary and version. A version switch leaves stale compiled opcodes in shared memory, which causes immediate fatal errors or silent corruption. Always restart PHP-FPM (systemctl restart php8.3-fpm) or send a USR2 signal to force a clean OPcache reinitialisation."}},
+  {"@type":"Question","name":"Can I run multiple PHP versions on the same server for a gradual rollout?","acceptedAnswer":{"@type":"Answer","text":"Yes, using PHP-FPM pools. Each pool binds to a separate socket (e.g., php8.2-fpm.sock, php8.3-fpm.sock). Nginx location blocks route specific sites or staging subdomains to the target pool. This lets you validate one site on PHP 8.3 while the rest stay on 8.2, then migrate pool by pool."}},
+  {"@type":"Question","name":"What if a critical plugin has no PHP 8.3-compatible update?","acceptedAnswer":{"@type":"Answer","text":"Three options, in order of preference: (1) fork the plugin and fix the deprecations yourself — most are straightforward string/function replacements; (2) engage the vendor with a paid support ticket referencing the specific PHP 8.3 errors; (3) isolate the plugin on a legacy PHP-FPM pool while you plan a replacement. Never stay on an EOL PHP version for a single plugin."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress PHP Version Upgrade: The Safe Sequence</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A PHP version upgrade on WordPress is a compatibility event, not a server admin task. The binary switch takes seconds; the work is proving that every plugin, theme, and line of custom code survives the deprecation boundary before you flip production.</strong> This guide gives you the exact sequence we use on client estates — from a 50-site university multisite at OculusIT to enterprise WooCommerce stores — so the upgrade completes with zero surprise regressions.</p>
+
+<h2>Why PHP Version Matters in 2026</h2>
+<p>PHP 7.4 reached end of life in November 2022. It receives no security patches, no performance improvements, and no new features. PHP 8.2 and 8.3 deliver 15-25% throughput gains over 7.4 on typical WordPress workloads, native readonly properties, DNF types, and the Random extension. WordPress 6.7 will drop 7.4 support entirely. Running EOL PHP is a compliance failure for any site handling user data, payments, or institutional credentials.</p>
+
+<h2>Phase 0: Inventory and Baseline</h2>
+<p>Before touching a config file, capture the current state. This is your rollback evidence and your regression detector.</p>
+<pre><code># 1. Current PHP version and modules
+php -v
+php -m | sort
+
+# 2. WordPress core, active theme, plugin versions
+wp core version
+wp theme list --status=active --field=name,version
+wp plugin list --status=active --field=name,version,update_available
+
+# 3. OPcache status (before upgrade)
+php -r "print_r(opcache_get_status());" | grep -E '(opcache_enabled|hit_rate|cache_full|used_memory)'
+
+# 4. Error log baseline (last 200 lines)
+tail -200 /var/log/php-fpm/error.log > /tmp/php-error-baseline.log
+
+# 5. Database backup
+wp db export /tmp/pre-php-upgrade-$(date +%F).sql --add-drop-table
+</code></pre>
+<p>Record the output. If you cannot reproduce the baseline, you cannot prove the upgrade succeeded.</p>
+
+<h2>Phase 1: Compatibility Scan</h2>
+<p>Run the PHP Compatibility checker against the entire codebase — core, plugins, theme, mu-plugins, and any custom drop-ins. We use <code>phpcs</code> with the <code>PHPCompatibilityWP</code> ruleset, which catches deprecated functions, removed extensions, signature changes, and behaviour shifts.</p>
+<pre><code># Install if missing
+composer global require phpcompatibility/php-compatibility
+composer global require dealerdirect/phpcodesniffer-composer-installer
+
+# Scan the WordPress root
+phpcs -p --standard=PHPCompatibilityWP \
+  --runtime-set testVersion 8.3 \
+  --extensions=php \
+  --ignore=*/vendor/*,*/node_modules/*,*/.git/* \
+  /var/www/html
+
+# For a specific plugin or theme only
+phpcs -p --standard=PHPCompatibilityWP \
+  --runtime-set testVersion 8.3 \
+  wp-content/plugins/critical-plugin/
+</code></pre>
+<p>Read every error. Categorise:</p>
+<ul>
+<li><strong>Blocking:</strong> Fatal errors on 8.3 (create_function, each(), mysql_*, split(), ereg, assert(string), old-style constructors).</li>
+<li><strong>Warning:</strong> Deprecated but functional (dynamic property creation, strftime, mb_* encoding defaults).</li>
+<li><strong>Info:</strong> Polyfillable or cosmetic (new attributes, return types).</li>
+</ul>
+<p>Export the full report to <code>/tmp/phpcs-83-report.txt</code>. If the blocking list is empty, proceed. If not, each blocker needs a fix or a vendor ticket before Phase 2.</p>
+
+<h2>Phase 2: Staging Canary</h2>
+<p>Never upgrade production first. Provision a staging environment that mirrors production: same PHP-FPM pool configuration, same nginx rules, same Redis instance (separate key prefix), same database snapshot, same CDN rules. At Emeritus we clone the production stack into a dedicated staging VPC; at OculusIT we use a namespaced Kubernetes namespace with identical Helm values.</p>
+<p>Deploy the staging site, then switch its PHP-FPM pool to the target version:</p>
+<pre><code># Nginx upstream for staging
+upstream php83_staging {
+    server unix:/run/php/php8.3-fpm-staging.sock;
+}
+
+server {
+    server_name staging.example.com;
+    location ~ \.php$ {
+        fastcgi_pass php83_staging;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}
+</code></pre>
+<p>Validate the staging canary with this checklist:</p>
+<ol>
+<li><strong>Front-end render:</strong> Home, archive, single, 404, search — all return 200 with correct HTML.</li>
+<li><strong>wp-admin:</strong> Dashboard, posts, pages, media, plugins, themes, settings — no JS console errors, no PHP warnings in logs.</li>
+<li><strong>WooCommerce (if present):</strong> Cart, checkout, my-account, order admin, email triggers.</li>
+<li><strong>Forms and AJAX:</strong> Contact forms, search, filtered archives, admin-ajax and REST endpoints.</li>
+<li><strong>Scheduled tasks:</strong> Run <code>wp cron event run --due-now</code> manually; verify no failures.</li>
+<li><strong>Logs clean:</strong> <code>tail -f /var/log/php8.3-fpm-staging/error.log</code> shows zero fatals, zero deprecation warnings after 10 minutes of browsing.</li>
+</ol>
+<p>If any check fails, fix in staging, re-scan, re-deploy. Do not proceed until staging is clean for a full traffic replay (we use <code>go-replay</code> or mirrored access logs for 30 minutes).</p>
+
+<h2>Phase 3: Extension and Module Verification</h2>
+<p>PHP 8.3 removes or changes several extensions that older WordPress stacks assume. Verify each on the target version:</p>
+<pre><code># Required for WordPress
+php -m | grep -E '(json|mbstring|mysqli|openssl|curl|xml|zip|gd|imagick|bcmath|intl|sodium)'
+
+# Common extras
+php -m | grep -E '(redis|memcached|ssh2|yaml|apcu)'
+
+# Confirm versions
+php -i | grep -E '(GD Version|ImageMagick|Redis|memcached|APCu)'
+</code></pre>
+<p>Specific gotchas:</p>
+<ul>
+<li><strong>Imagick:</strong> PHP 8.3 requires ImageMagick 7.0.10+. Older versions segfault on HEIC/WEBP. Upgrade ImageMagick before PHP.</li>
+<li><strong>Redis extension:</strong> <code>php-redis</code> 6.x is required for PHP 8.3. <code>pecl install redis</code> pulls the right version; distro packages often lag.</li>
+<li><strong>APCu:</strong> If you use APCu for user cache (rare on WordPress, common on custom code), ensure <code>apc.enable_cli=1</code> and the version matches PHP.</li>
+<li><strong>Sodium:</strong> Built into PHP 7.2+. No separate install needed, but verify <code>extension=sodium</code> is not commented out.</li>
+</ul>
+
+<h2>Phase 4: OPcache Reset and Warm-Up</h2>
+<p>OPcache is version-bound. A PHP-FPM restart on the new binary is mandatory — a reload is insufficient because the shared memory segment persists.</p>
+<pre><code># Stop the old pool, start the new pool
+systemctl stop php8.2-fpm
+systemctl start php8.3-fpm
+systemctl enable php8.3-fpm
+
+# Or, if using a dedicated pool for the site
+systemctl restart php8.3-fpm-site-example
+
+# Verify OPcache is fresh
+php -r "print_r(opcache_get_status());" | grep -E '(opcache_enabled|hit_rate|cache_full|used_memory|memory_usage)'
+</code></pre>
+<p>Warm the cache before live traffic hits. Use <code>wp-cli</code> to prime the full page cache and object cache:</p>
+<pre><code># Prime full-page cache (if using nginx fastcgi_cache or WP Rocket)
+wp eval-file /path/to/cache-warm.php --url=https://example.com
+
+# Prime Redis object cache
+wp redis flush
+wp eval 'foreach (get_option("alloptions") as $k => $v) wp_cache_set($k, $v, "options");'
+
+# Verify Redis hit rate after warm-up
+redis-cli INFO stats | grep -E '(keyspace_hits|keyspace_misses)'
+</code></pre>
+<p>Target: Redis hit rate above 85% within 5 minutes of warm-up. OPcache hit rate above 99% with <code>cache_full=0</code>.</p>
+
+<h2>Phase 5: Production Cutover</h2>
+<p>With staging validated and extensions verified, cut production. Use a maintenance window or a blue-green pool swap for zero downtime.</p>
+<p><strong>Option A: Maintenance window (simpler, 2-5 minutes downtime)</strong></p>
+<pre><code># 1. Enable maintenance mode
+wp maintenance-mode activate
+
+# 2. Switch nginx upstream to new PHP-FPM pool
+# Edit nginx config, then:
+nginx -t && systemctl reload nginx
+
+# 3. Restart PHP-FPM pool for the site
+systemctl restart php8.3-fpm-site-example
+
+# 4. Warm caches (see Phase 4)
+
+# 5. Disable maintenance mode
+wp maintenance-mode deactivate
+</code></pre>
+<p><strong>Option B: Blue-green pool swap (zero downtime)</strong></p>
+<p>Run two PHP-FPM pools simultaneously (php8.2-fpm-prod, php8.3-fpm-prod). Nginx upstream block with <code>backup</code> parameter or a split by cookie/header routes a percentage of traffic to the new pool. Ramp 5% → 25% → 100% over 30 minutes while monitoring error rates. This is how we handle the 200+ college multisite at OculusIT — no maintenance window, no rolled-back deployments.</p>
+
+<h2>Phase 6: Post-Cutover Verification</h2>
+<p>After cutover, run the same verification checklist from Phase 2 against production. Additionally:</p>
+<ul>
+<li>Monitor PHP-FPM slowlog for 30 minutes: <code>tail -f /var/log/php8.3-fpm-prod/slow.log</code></li>
+<li>Check Redis memory: <code>redis-cli INFO memory | grep used_memory_human</code></li>
+<li>Verify Core Web Vitals in Search Console (24-48 hour lag) and RUM data if available.</li>
+<li>Confirm scheduled cron events fire: <code>wp cron event list --fields=hook,next_run_relative</code></li>
+</ul>
+<p>If any regression appears, execute the rollback (Phase 7) immediately. Do not debug in production.</p>
+
+<h2>Phase 7: Rollback Procedure</h2>
+<p>Test this in staging before the upgrade. The rollback must take under 3 minutes.</p>
+<pre><code># 1. Switch nginx upstream back to old pool
+# Edit nginx config to point to php8.2-fpm-prod, then:
+nginx -t && systemctl reload nginx
+
+# 2. Restart old pool (clears any cross-contamination)
+systemctl restart php8.2-fpm-prod
+
+# 3. Flush caches (page + object)
+wp cache flush
+wp redis flush
+
+# 4. Disable maintenance mode if active
+wp maintenance-mode deactivate
+
+# 5. Verify site loads on old PHP
+curl -I https://example.com/ | head -1
+php -v  # should show 8.2.x
+</code></pre>
+<p>Database rollback is only needed if the upgrade included a WordPress core update that ran schema changes. In that case, restore the <code>pre-php-upgrade</code> SQL dump. We keep the dump for 14 days minimum.</p>
+
+<h2>Deprecation Handling: The Common Offenders</h2>
+<p>These patterns appear in 90% of failing scans. Fix them before Phase 2.</p>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Deprecated / Removed</th><th style="padding:8px;border:1px solid #e5e5ea;">PHP Version</th><th style="padding:8px;border:1px solid #e5e5ea;">Replacement</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>create_function()</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.0</td><td style="padding:8px;border:1px solid #e5e5ea;">Anonymous function <code>fn() => ...</code> or <code>function() {}</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>each()</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.0</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>foreach</code> or <code>array_keys()</code> + <code>array_shift()</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>split()</code>, <code>ereg()</code>, <code>eregi()</code></td><td style="padding:8px;border:1px solid #e5e5ea;">7.0 / 8.0</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>preg_split()</code>, <code>preg_match()</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>assert($string)</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.0</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>assert(true === $condition)</code> — never pass a string</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>mysql_*()</code> functions</td><td style="padding:8px;border:1px solid #e5e5ea;">7.0</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>mysqli_*()</code> or <code>wpdb</code> methods</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Old-style constructor <code>class Foo { function Foo() {} }</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.0</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>function __construct() {}</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Dynamic properties <code>$obj->newProp = 'x'</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.2</td><td style="padding:8px;border:1px solid #e5e5ea;">Declare the property or use <code>#[AllowDynamicProperties]</code> attribute</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>strftime()</code>, <code>gmstrftime()</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.1</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>date()</code>, <code>IntlDateFormatter</code></td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><code>utf8_encode()</code>, <code>utf8_decode()</code></td><td style="padding:8px;border:1px solid #e5e5ea;">8.2</td><td style="padding:8px;border:1px solid #e5e5ea;"><code>mb_convert_encoding($str, 'UTF-8', 'ISO-8859-1')</code></td></tr>
+</tbody>
+</table>
+
+<h2>Multisite and Enterprise Considerations</h2>
+<p>On a multisite network, the upgrade sequence is network-wide but the validation is per-site. We use a phased rollout:</p>
+<ol>
+<li>Upgrade the network primary site (usually the root domain) first — it shares the most code.</li>
+<li>Run the compatibility scan across all subsite themes/plugins in parallel.</li>
+<li>Migrate subsites in batches of 10-20, using the blue-green pool swap.</li>
+<li>Keep the old PHP-FPM pool running for 7 days after the last subsite migrates, then decommission.</li>
+</ol>
+<p>For the GUS estate (Arden, Law, LSBF, GISMA, UCW) we maintain a centralised compatibility matrix in a private GitHub repo. Every plugin and theme version is tagged with its minimum and tested PHP version. The CI pipeline blocks any deploy that introduces a blocker for the target PHP version. This turns the upgrade from a reactive fire drill into a planned sprint.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Skipping the compatibility scan.</strong> "It worked on my laptop" is not a validation strategy. The scan catches 90% of blockers in 5 minutes.</li>
+<li><strong>Upgrading PHP and WordPress core simultaneously.</strong> Two variables mean double the regression surface. Upgrade PHP first, stabilise for 48 hours, then update core.</li>
+<li><strong>Forgetting OPcache reset.</strong> A reload leaves stale opcodes. You will see <code>Cannot declare class</code> or silent corruption. Always restart the pool.</li>
+<li><strong>No rollback test.</strong> If you haven't rehearsed the rollback in staging, you don't have one.</li>
+<li><strong>Ignoring extension version mismatches.</strong> Imagick and Redis extensions are the top causes of post-upgrade segfaults. Version-lock them in your provisioning.</li>
+<li><strong>Leaving WP-Cron on page load.</strong> The first visitor after upgrade pays for every scheduled task. Disable WP-Cron and use system cron before the upgrade.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Which PHP versions does WordPress 6.6+ support?</strong> WordPress 6.6 supports PHP 7.4 through 8.3. PHP 7.4 reached end of life in November 2022 and receives no security patches. The current recommendation is PHP 8.2 or 8.3 for performance and security. WordPress 6.7 will drop PHP 7.4 support entirely.</p>
+<p><strong>How long does a PHP upgrade take on a typical WordPress site?</strong> The actual PHP binary switch is seconds. The work is in the compatibility scan, staging validation, and extension testing. Budget 2-4 hours for a standard site with 20-30 plugins; 6-12 hours for multisite or sites with custom code. The rollback window should be tested and confirmed before you touch production.</p>
+<p><strong>What breaks most often during a PHP upgrade?</strong> Three categories: plugins using deprecated functions (create_function, each(), split(), assert() with string), themes with old-style constructors (class Name { function Name() {} }), and custom code relying on removed extensions (mcrypt, mysql_, ereg). The PHP compatibility scan catches 90% of these before you switch.</p>
+<p><strong>Do I need to clear OPcache after switching PHP versions?</strong> Yes. OPcache is tied to the PHP binary and version. A version switch leaves stale compiled opcodes in shared memory, which causes immediate fatal errors or silent corruption. Always restart PHP-FPM (systemctl restart php8.3-fpm) or send a USR2 signal to force a clean OPcache reinitialisation.</p>
+<p><strong>Can I run multiple PHP versions on the same server for a gradual rollout?</strong> Yes, using PHP-FPM pools. Each pool binds to a separate socket (e.g., php8.2-fpm.sock, php8.3-fpm.sock). Nginx location blocks route specific sites or staging subdomains to the target pool. This lets you validate one site on PHP 8.3 while the rest stay on 8.2, then migrate pool by pool.</p>
+<p><strong>What if a critical plugin has no PHP 8.3-compatible update?</strong> Three options, in order of preference: (1) fork the plugin and fix the deprecations yourself — most are straightforward string/function replacements; (2) engage the vendor with a paid support ticket referencing the specific PHP 8.3 errors; (3) isolate the plugin on a legacy PHP-FPM pool while you plan a replacement. Never stay on an EOL PHP version for a single plugin.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-update-management.html">core, theme, and plugin update management</a> guide covers the broader update discipline, and the <a href="../services/catalog/wordpress-core-theme-plugin-update-management.html">update management service</a> applies this sequence across your estate. When the upgrade exposes performance regressions, the <a href="../services/catalog/wordpress-performance-optimization.html">WordPress performance optimisation</a> service isolates and fixes them.</p>
+
+<div class="cta-box">
+<h3>Need a Zero-Risk PHP Upgrade?</h3>
+<p>We run the full sequence — scan, stage, validate, cutover, verify — with measured before/after metrics. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request PHP Upgrade Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

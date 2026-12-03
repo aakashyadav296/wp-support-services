@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Braze Lifecycle Canvas Patterns for Retention</title>
+<meta name="description" content="Retention canvas architecture in Braze: onboarding, activation, win-back and dormant re-engagement with entry/exit criteria, frequency caps, metrics.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="braze lifecycle canvas patterns, braze retention canvas, braze entry exit criteria, braze frequency capping, braze win-back, customer retention automation">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/braze-lifecycle-canvas-patterns.html">
+<meta property="og:title" content="Braze Lifecycle Canvas Patterns for Retention">
+<meta property="og:description" content="A practitioner pattern set for Braze retention canvases: entry and exit criteria, re-eligibility, frequency caps, holdouts and measurement plans.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Braze Lifecycle Canvas Patterns for Retention",
+ "description": "A practitioner pattern set for Braze retention canvases: entry and exit criteria, re-eligibility, frequency caps, holdouts and measurement plans.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/braze-lifecycle-canvas-patterns.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How many lifecycle canvases should a mature Braze workspace run?","acceptedAnswer":{"@type":"Answer","text":"Four to six: onboarding, activation, engagement baseline, win-back, dormant re-engagement and optionally renewal or re-enrolment. Each owns one lifecycle transition with its own entry and exit criteria. One giant canvas that tries to do everything becomes impossible to measure or to change safely."}},
+  {"@type":"Question","name":"How do entry and exit criteria work in practice?","acceptedAnswer":{"@type":"Answer","text":"Entry criteria define who starts and when, including re-eligibility windows. Exit criteria define who leaves early and are checked at every step, not just at entry. The pairing that matters: an activation canvas must exit users who convert, immediately, or the canvas keeps selling something they already bought."}},
+  {"@type":"Question","name":"How should frequency caps be set?","acceptedAnswer":{"@type":"Answer","text":"Set a global cap per channel first — a ceiling on total messages per user per week — then design each canvas to live inside it. Canvas-level quiet hours and priority ordering decide which message wins when two canvases want the same slot. The global cap is the promise to the user; canvas design honours it."}},
+  {"@type":"Question","name":"What defines win-back versus dormant re-engagement?","acceptedAnswer":{"@type":"Answer","text":"Win-back targets users lapsed inside a living relationship — they transacted or engaged within the last one to three cycles and stopped. Dormant re-engagement targets users past that window, where the honest goal is re-permission and list hygiene, not revenue. Different goals, different offers, different exit rules."}},
+  {"@type":"Question","name":"How do you measure a lifecycle canvas honestly?","acceptedAnswer":{"@type":"Answer","text":"A control group on every canvas, held for the full conversion window; step-level conversion metrics; and one primary metric per canvas agreed before launch. Lift measured against the holdout is the only number that survives a board review — message-level click rates do not measure retention."}},
+  {"@type":"Question","name":"What breaks lifecycle canvases most often?","acceptedAnswer":{"@type":"Answer","text":"Missing exit criteria, overlapping canvases with no priority order, re-eligibility windows that never close, and frequency caps set per canvas rather than per user. All four produce the same symptom: users receiving three messages in a day from three canvases that each think they are the only one talking."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Braze Lifecycle Canvas Patterns for Retention</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Braze</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>A retention programme in Braze is not a collection of clever campaigns; it is a small number of canvases, each owning one lifecycle transition, with entry and exit criteria written down before the first message ships.</strong> The difference between a workspace that compounds and one that becomes message noise is structural: who enters, who exits early, how often anyone may be contacted, and what the canvas is actually being measured against. These are the canvas patterns we deploy — on the Emeritus programme estates covering MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge, and on GUS Education institutions such as Arden University, LSBF and GISMA — where the retention question is usually "how do we keep an enquirer moving towards enrolment, and a learner moving towards their next course".</p>
+
+<h2>The lifecycle architecture: few canvases, clear boundaries</h2>
+<p>The workspace shape we standardise on has one canvas per transition:</p>
+<table>
+<tr><th>Canvas</th><th>Owns</th><th>Entry trigger</th><th>Primary metric</th></tr>
+<tr><td>Onboarding</td><td>First-session to habit</td><td>Account created / first event</td><td>Day-7 key-event rate</td></tr>
+<tr><td>Activation</td><td>Habit to first value</td><td>Sign-up complete, no core action</td><td>First core action within window</td></tr>
+<tr><td>Engagement baseline</td><td>Ongoing relationship</td><td>Scheduled, segment-driven</td><td>Retention curve vs control</td></tr>
+<tr><td>Win-back</td><td>Recently lapsed</td><td>Lapse threshold crossed</td><td>Return-to-core-action rate</td></tr>
+<tr><td>Dormant re-engagement</td><td>Long lapsed</td><td>Dormancy definition met</td><td>Re-permission and hygiene events</td></tr>
+</table>
+<p>Each canvas is deliberately narrow. The failure pattern we inherit most often is one large canvas with a dozen branches trying to cover the whole lifecycle; it cannot be measured cleanly because users sit in overlapping states, and it cannot be changed safely because every edit risks every stage. Splitting by transition costs a little more setup and buys the ability to measure, pause or rewrite one stage without touching the rest.</p>
+
+<h2>Onboarding: the first week decides the curve</h2>
+<p>The onboarding canvas runs from account creation to a repeatable habit. The pattern that works:</p>
+<ul>
+<li><strong>Entry:</strong> the account-created event, one entry per user, re-eligibility of 90 days so a returning user gets one refresh pass, not a loop.</li>
+<li><strong>Branch on what the user actually did:</strong> completed the core setup action or not. The completed branch is a short confirmation and next-best-action sequence; the incomplete branch carries the checklist content.</li>
+<li><strong>Exit:</strong> the user performs the core action twice, or the canvas's time window ends. Exit at first action is too early — the second action is the habit signal.</li>
+<li><strong>Channels:</strong> email plus push where the app exists, with the app channel carrying the time-sensitive nudges and email carrying the explanatory content.</li>
+</ul>
+<p>The measurement discipline matters more than the message copy here: the primary metric is the <em>day-7 rate of the key event against a control group</em>, not open rates. A onboarding sequence with beautiful emails that does not move the day-7 number is a content exercise.</p>
+
+<h2>Activation: from habit to first value</h2>
+<p>Activation owns the gap between "user is present" and "user got value". In education estates that gap is enquiry-to-application, or application-to-enrolment; in commerce it is browse-to-first-purchase. The pattern:</p>
+<ul>
+<li><strong>Entry:</strong> the user completed onboarding's core action but not the value action within its expected window.</li>
+<li><strong>Sequenced value framing:</strong> the steps lead with the user's own progress and the next concrete step, not with product catalogue pushes. Social proof works; urgency that does not correspond to a real deadline does not, and on long-cycle products it trains users to ignore you.</li>
+<li><strong>Real-deadline alignment:</strong> where genuine deadlines exist — application cutoffs, intake starts — the canvas accelerates as the deadline approaches. Where they do not, it should not manufacture them.</li>
+<li><strong>Exit:</strong> the value action, checked at every step. This is the most common single fix we make on inherited canvases: activation sequences that keep messaging users who already converted, because the exit filter was only applied at entry.</li>
+</ul>
+
+<h2>Win-back: the recently lapsed</h2>
+<p>Win-back targets users whose relationship is real but cooling — they transacted or engaged within the last one to three cycles and then stopped. The design decisions:</p>
+<ul>
+<li><strong>Define lapse from your own cycle length.</strong> A monthly product lapses at 30–45 days of silence; an education programme's enquiry lapses against the intake calendar, not a fixed day count. The lapse definition is a data decision made with the client's actual cycle, never a copied default.</li>
+<li><strong>Diagnose before offering.</strong> The first message should treat the lapse as a solvable problem — a blocker, a missing piece of information, a wrong-time send — before it treats it as a discount opportunity. Offers burn their effectiveness when they are the first and only tool.</li>
+<li><strong>One cycle of effort, then exit.</strong> The canvas runs its sequence over one lapse cycle, then exits the user to the dormant track. A win-back canvas that loops indefinitely teaches users that silence earns discounts.</li>
+<li><strong>Exit on return:</strong> any core action exits the user immediately, and the return is logged so the engagement baseline can re-serve them.</li>
+</ul>
+
+<h2>Dormant re-engagement: re-permission, not revenue</h2>
+<p>The dormant track serves users past the relationship window, and the honest goal changes: <strong>re-permission and list hygiene, not revenue</strong>. The sequence is short — a "still want to hear from us?" prompt, a final-value message, then suppression. Two details make it work:</p>
+<ul>
+<li><strong>The suppression is the point.</strong> Users who do not respond leave the active base; they stop counting towards sends and stop dragging engagement metrics down. The deliverability benefit of a real dormancy programme shows up in the sends you stop making.</li>
+<li><strong>Respect channel-specific consent.</strong> Email and SMS consent are separate decisions; the dormant prompt is per channel, and a "no" on one is not a "no" on the other unless the user says so.</li>
+</ul>
+<p>On the GUS institutional estates the dormancy definition also carries the academic calendar: a applicant who went quiet after their intake closed is a different case from one who went quiet mid-cycle, and the dormant copy differs accordingly — the first is a "next intake" message, the second is a genuine re-permission ask.</p>
+
+<h2>Entry and exit criteria: the mechanics that make or break it</h2>
+<p>The four mechanics, in the order we always configure them:</p>
+<ul>
+<li><strong>Re-eligibility windows.</strong> Every entry trigger carries a window — how long before the same user can re-enter. Without it, an event that fires twice enters the user twice and the canvas runs in parallel.</li>
+<li><strong>Priority across canvases.</strong> When two canvases can message the same user on the same day, Braze's priority and capping settings decide. We set an explicit order — transactional and service always first, then onboarding, then activation, then win-back — rather than leaving priority implicit.</li>
+<li><strong>Exit filters at every step.</strong> Conversion and suppression filters are applied on each step, not only at entry, so a user who converts mid-canvas leaves mid-canvas.</li>
+<li><strong>A maximum steps-and-days budget per canvas.</strong> A canvas that can, in principle, message a user every day for a year is a bug. We cap message count per user per canvas at design time.</li>
+</ul>
+
+<h2>Frequency caps: one promise, kept everywhere</h2>
+<p>Frequency capping is a promise to the user, and it only works if it is global first. The configuration:</p>
+<ul>
+<li><strong>Global caps per channel:</strong> a ceiling on total messages per user per week, set in the workspace, applied across all canvases.</li>
+<li><strong>Quiet hours</strong> respected per user timezone — late-night pushes are the fastest way to turn an engaged user into an app-settings change.</li>
+<li><strong>Canvas designs that fit inside the cap:</strong> if the onboarding and activation canvases together need five slots a week, the cap is not five. Cap first, design second.</li>
+</ul>
+<p>The diagnostic for "our engagement is falling" is frequently here: three canvases each politely sending two messages a week is six messages a week to the same person, and the third-canvas message is the one that gets the opt-out.</p>
+
+<h2>Measurement: holdouts and one primary metric</h2>
+<p>Every canvas ships with a measurement plan, written before launch:</p>
+<ul>
+<li><strong>A control group</strong> — five to ten percent of eligible users — held out for the full conversion window. The lift against that group is the only retention number that survives scrutiny; click rates measure the message, not the behaviour.</li>
+<li><strong>One primary metric per canvas</strong> (the table above), agreed with the client before launch. Secondary metrics exist, but the canvas is judged on the primary.</li>
+<li><strong>Step-level metrics</strong> for diagnosis: where users drop in the sequence tells you which step to rewrite. This is a different question from "did the canvas work".</li>
+</ul>
+<p>The reporting cadence follows: weekly step-level review during the first month after launch, then monthly lift reporting per canvas. On the Emeritus programme estates this cadence is what lets a central team serve dozens of programmes — each canvas's lift is reported per programme, and the programmes compare honestly against their own controls rather than against each other's segments.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>One mega-canvas for the whole lifecycle.</strong> Split by transition; measure and change one stage at a time.</li>
+<li><strong>Exit filters at entry only.</strong> Converted users keep receiving activation messages until the filter runs at every step.</li>
+<li><strong>Re-eligibility windows never set.</strong> Re-firing events enter users twice and canvases run in parallel.</li>
+<li><strong>Frequency caps per canvas.</strong> The cap is a per-user promise; canvas-level caps add up to a broken one.</li>
+<li><strong>Discounts as the first win-back move.</strong> Diagnose the lapse before discounting it; looping offers train silence.</li>
+<li><strong>Dormancy measured in revenue.</strong> The dormant track is judged on re-permission and hygiene events; revenue is the win-back track's metric.</li>
+<li><strong>No control group.</strong> Without a holdout, every canvas looks like it works and none can be compared.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>How many lifecycle canvases should a mature Braze workspace run?</h3>
+<p>Four to six — onboarding, activation, an engagement baseline, win-back, dormant re-engagement, and renewal or re-enrolment where the product has cycles. Each owns one lifecycle transition with its own entry, exit and primary metric. One canvas covering everything cannot be measured cleanly or changed safely.</p>
+<h3>How do entry and exit criteria work in practice?</h3>
+<p>Entry criteria define who starts and when, including a re-eligibility window. Exit criteria are conversion and suppression filters applied at every step, not just at entry. The pairing matters: an activation canvas must exit users who convert immediately, or it keeps messaging people who already did the thing it was asking for.</p>
+<h3>How should frequency caps be set?</h3>
+<p>A global cap per channel first — total messages per user per week across all canvases — then canvas designs that fit inside it, with quiet hours per user timezone and an explicit priority order for when two canvases want the same slot. The global cap is the promise; canvas design honours it.</p>
+<h3>What defines win-back versus dormant re-engagement?</h3>
+<p>Win-back is for users lapsed inside a living relationship, measured against your actual cycle length, with diagnosis-first messaging and one cycle of effort. Dormant re-engagement is for users past that window, where the goal is re-permission and list hygiene and the success event includes suppression. Different goals, different offers, different exits.</p>
+<h3>How do you measure a lifecycle canvas honestly?</h3>
+<p>A five to ten percent control group held for the full conversion window, one primary metric per canvas agreed before launch, and lift against the holdout as the headline number. Step-level metrics answer the separate question of which step to rewrite. Click rates measure the message, not the retention behaviour.</p>
+<h3>What breaks lifecycle canvases most often?</h3>
+<p>Missing exit criteria, overlapping canvases with no priority order, re-eligibility windows that never close, and per-canvas frequency caps. The symptom is always the same — users receiving multiple messages a day from canvases that each believe they are the only one talking — and the fix is structural, not copywriting.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/braze-customer-engagement.html">Braze catalogue page</a> lists the workspace build and canvas work we deliver. Sibling posts: <a href="braze-canvas-lifecycle-campaigns.html">Braze canvas lifecycle campaigns</a> for the campaign-pattern view of the same canvases, <a href="braze-cross-channel-messaging.html">Braze cross-channel messaging</a> for the channel layer, and <a href="lifecycle-email-journey-design.html">lifecycle email journey design</a> for the platform-neutral journey patterns.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>braze.com/docs — Canvas entry criteria, re-eligibility, audiences and priority</li>
+<li>braze.com/docs — frequency capping rules, quiet hours and rate limiting</li>
+<li>braze.com/docs — Canvas conversion tracking and control groups</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your workspace structure and which lifecycle stage is leaking. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). Engagement terms: 20% on signature, balance Net 14.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

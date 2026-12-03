@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Web Vitals 2026: LCP, INP and CLS in Field Data | The People Meet</title>
+<meta name="description" content="Core Web Vitals 2026: what CrUX measures vs Lighthouse, LCP element priority, INP debugging, CLS causes, the 75th-percentile target, measurement cadence. Field data guide.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="core web vitals 2026, lcp inp cls, wordpress core web vitals, crux field data, lighthouse vs crux, 75th percentile, web vitals measurement">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-core-web-vitals-guide.html">
+<meta property="og:title" content="Core Web Vitals 2026: LCP, INP and CLS in Field Data">
+<meta property="og:description" content="A production guide to Core Web Vitals 2026: what CrUX measures vs Lighthouse, LCP element priority, INP debugging, CLS causes, the 75th-percentile target, and measurement cadence.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Core Web Vitals 2026: LCP, INP and CLS in Field Data",
+ "description": "A production guide to Core Web Vitals 2026: what CrUX measures vs Lighthouse, LCP element priority, INP debugging, CLS causes, the 75th-percentile target, and measurement cadence.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-core-web-vitals-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the difference between CrUX and Lighthouse data?","acceptedAnswer":{"@type":"Answer","text":"CrUX (Chrome User Experience Report) is real-user field data from opted-in Chrome users — actual devices, networks, locations. Lighthouse is synthetic lab data from a controlled environment (fast CPU, throttled network). CrUX determines Google ranking; Lighthouse helps you debug. CrUX reports the 75th percentile; Lighthouse reports a single run. Always optimise for CrUX, use Lighthouse to find causes."}},
+  {"@type":"Question","name":"What is the 75th percentile and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"The 75th percentile (p75) means 75% of user experiences are at or better than this value. Google uses p75 for ranking assessment because it represents the majority experience without being skewed by outliers. If your p75 LCP is 2.4s, 75% of users see LCP ≤ 2.4s. The thresholds: LCP ≤ 2.5s (good), ≤ 4.0s (needs improvement), > 4.0s (poor). INP ≤ 200ms (good), ≤ 500ms (needs improvement), > 500ms (poor). CLS ≤ 0.1 (good), ≤ 0.25 (needs improvement), > 0.25 (poor)."}},
+  {"@type":"Question","name":"How do I find which element is the LCP candidate?","acceptedAnswer":{"@type":"Answer","text":"In Lighthouse: Performance > LCP element. In Chrome DevTools: Performance panel > Timings > LCP marker. In PageSpeed Insights: Diagnostics > LCP element. In CrUX BigQuery: not directly visible — use RUM (web-vitals library) to capture the actual LCP element per page view. Common LCP elements: hero image, featured image, H1 text block, largest text paragraph, video poster."}},
+  {"@type":"Question","name":"How do I debug INP (Interaction to Next Paint)?","acceptedAnswer":{"@type":"Answer","text":"INP measures the latency of all click/tap/keyboard interactions, reporting the worst (or 98th percentile for >50 interactions). Debug: (1) Lighthouse > TBT (Total Blocking Time) correlates with INP. (2) Chrome DevTools Performance > Long Tasks (>50ms). (3) web-vitals library with attribution: captures the specific element and event type. (4) Common causes: heavy JS on main thread, large React/Vue hydration, third-party scripts, complex event handlers. Fix: code splitting, web workers, defer non-critical JS, reduce third-party impact."}},
+  {"@type":"Question","name":"What causes CLS (Cumulative Layout Shift) in WordPress?","acceptedAnswer":{"@type":"Answer","text":"Top causes: (1) Images without width/height attributes (browser reserves 0px, shifts on load). (2) Ads/embeds without reserved space. (3) Web fonts causing FOIT/FOUT (font-display: swap without size-adjust). (4) Dynamic content injected above existing content (cookie banners, newsletter popups). (5) CSS animations on layout properties (width, height, top, left) instead of transform. Fix: explicit dimensions, font-display: optional + size-adjust, reserve space for dynamic content, use transform/opacity for animations."}},
+  {"@type":"Question","name":"How often should I measure Core Web Vitals?","acceptedAnswer":{"@type":"Answer","text":"CrUX updates monthly (28-day rolling window). Lighthouse CI: on every PR/deploy. RUM (web-vitals): continuous, aggregate daily. PageSpeed Insights: weekly for key URLs. Search Console: monthly review. The cadence: lab on every change, field daily via RUM, CrUX monthly for ranking signal. Alert on p75 regression > 10% week-over-week."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Core Web Vitals 2026: LCP, INP and CLS in Field Data</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Performance</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>Core Web Vitals are the only performance metrics that directly affect Google rankings. Lab tools (Lighthouse, PageSpeed) help you debug; field data (CrUX, RUM) determines whether you pass. This guide explains what CrUX measures vs Lighthouse, how to identify and fix the LCP element, debug INP with attribution, eliminate CLS causes, hit the 75th-percentile targets, and set the right measurement cadence — using data from the Emeritus enterprise sites and the GUS multi-brand estate.</strong></p>
+
+<h2>CrUX vs Lighthouse: Field vs Lab</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Dimension</th><th style="padding:8px;border:1px solid #e5e5ea;">CrUX (Field)</th><th style="padding:8px;border:1px solid #e5e5ea;">Lighthouse (Lab)</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Data source</td><td style="padding:8px;border:1px solid #e5e5ea;">Real Chrome users (opted-in)</td><td style="padding:8px;border:1px solid #e5e5ea;">Synthetic run on Google servers</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Devices</td><td style="padding:8px;border:1px solid #e5e5ea;">Actual user devices (mobile/desktop)</td><td style="padding:8px;border:1px solid #e5e5ea;">Emulated (Moto G4 / high-end)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Network</td><td style="padding:8px:border:1px solid #e5e5ea;">Real user connections (3G/4G/5G/WiFi)</td><td style="padding:8px:border:1px solid #e5e5ea;">Throttled (150ms RTT, 1.6Mbps down)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Location</td><td style="padding:8px:border:1px solid #e5e5ea;">Global (where users are)</td><td style="padding:8px;border:1px solid #e5e5ea;">Single data centre</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Cache state</td><td style="padding:8px:border:1px solid #e5e5ea;">Real (mixed warm/cold)</td><td style="padding:8px:border:1px solid #e5e5ea;">Cold (no cache) by default</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Metric reported</td><td style="padding:8px;border:1px solid #e5e5ea;">75th percentile (p75)</td><td style="padding:8px:border:1px solid #e5e5ea;">Single run (median of 3-5 runs)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Ranking impact</td><td style="padding:8px:border:1px solid #e5e5ea;">Direct</td><td style="padding:8px;border:1px solid #e5e5ea;">Indirect (debugging only)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Update frequency</td><td style="padding:8px;border:1px solid #e5e5ea;">Monthly (28-day rolling)</td><td style="padding:8px;border:1px solid #e5e5ea;">On demand</td></tr>
+</tbody>
+</table>
+
+<p><strong>Rule:</strong> Optimise for CrUX. Use Lighthouse to find the causes of CrUX failures.</p>
+
+<h2>2026 Thresholds (p75)</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Metric</th><th style="padding:8px;border:1px solid #e5e5ea;">Good</th><th style="padding:8px;border:1px solid #e5e5ea;">Needs Improvement</th><th style="padding:8px;border:1px solid #e5e5ea;">Poor</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>LCP</strong> (Largest Contentful Paint)</td><td style="padding:8px;border:1px solid #e5e5ea;">≤ 2.5 s</td><td style="padding:8px;border:1px solid #e5e5ea;">2.5 – 4.0 s</td><td style="padding:8px;border:1px solid #e5e5ea;">> 4.0 s</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>INP</strong> (Interaction to Next Paint)</td><td style="padding:8px;border:1px solid #e5e5ea;">≤ 200 ms</td><td style="padding:8px;border:1px solid #e5e5ea;">200 – 500 ms</td><td style="padding:8px:border:1px solid #e5e5ea;">> 500 ms</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;"><strong>CLS</strong> (Cumulative Layout Shift)</td><td style="padding:8px:border:1px solid #e5e5ea;">≤ 0.1</td><td style="padding:8px;border:1px solid #e5e5ea;">0.1 – 0.25</td><td style="padding:8px;border:1px solid #e5e5ea;">> 0.25</td></tr>
+</tbody>
+</table>
+
+<p>All three must be "Good" at p75 to pass the Core Web Vitals assessment.</p>
+
+<h2>LCP: Largest Contentful Paint</h2>
+
+<h3>What CrUX Measures for LCP</h3>
+<p>The render time of the largest image or text block visible in the viewport. Candidates:</p>
+<ul>
+<li><code>&lt;img&gt;</code> elements (hero, featured image)</li>
+<li><code>&lt;video&gt;</code> poster images</li>
+<li>Background images via <code>url()</code> (if largest)</li>
+<li>Block-level text elements (<code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code> with text)</li>
+</ul>
+
+<h3>Identify the LCP Element</h3>
+<pre><code># 1. Lighthouse (Lab)
+# Run Lighthouse > Performance > LCP element
+# Shows: element selector, size, load time, phase breakdown
+
+# 2. Chrome DevTools (Lab)
+# Performance panel > Record > Reload > Timings track > LCP marker
+# Hover shows element
+
+# 3. PageSpeed Insights (Lab + Field)
+# https://pagespeed.web.dev/ > Diagnostics > LCP element
+
+# 4. RUM with web-vitals library (Field — actual users)
+import {onLCP} from 'web-vitals';
+onLCP(metric => {
+  console.log('LCP:', metric.value, 'Element:', metric.entries[0].element);
+  // Send to your analytics endpoint
+});
+</code></pre>
+
+<h3>LCP Phase Breakdown (Where Time Goes)</h3>
+<pre><code>
+TTFB (server)     ████████████ 200ms
+Resource Load     ██████████████████████████ 800ms  ← Hero image download
+Render            ██████ 100ms
+TOTAL LCP                                       1100ms
+</code></pre>
+
+<h3>LCP Optimization Checklist</h3>
+<ol>
+<li><strong>Preload the LCP image</strong> in <code>&lt;head&gt;</code>:
+<pre><code>&lt;link rel="preload" as="image" href="/hero.avif" type="image/avif"&gt;
+&lt;link rel="preload" as="image" href="/hero.webp" type="image/webp"&gt;
+</code></pre>
+</li>
+<li><strong>Use fetchpriority="high"</strong> on the <code>&lt;img&gt;</code> tag.</li>
+<li><strong>Explicit width/height</strong> — prevents CLS, reserves space.</li>
+<li><strong>Compress to budget</strong> — < 100 KB for hero (AVIF), < 150 KB (WebP).</li>
+<li><strong>Serve from same origin or preconnected CDN</strong> — <code>&lt;link rel="preconnect" href="https://cdn.example.com"&gt;</code>.</li>
+<li><strong>Reduce TTFB</strong> — see <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimization guide</a>.</li>
+<li><strong>Eliminate render-blocking CSS</strong> — inline critical CSS, defer non-critical.</li>
+<li><strong>Text-based LCP</strong> — if H1 is LCP, ensure web font loads fast (<code>font-display: optional</code>, preload font).</li>
+</ol>
+
+<h2>INP: Interaction to Next Paint</h2>
+
+<h3>What INP Measures</h3>
+<p>The latency of <strong>all</strong> click, tap, and keyboard interactions during a page's lifetime. Reports the <strong>worst interaction</strong> (or 98th percentile if > 50 interactions). Replaced FID in March 2024.</p>
+
+<h3>INP vs TBT (Total Blocking Time)</h3>
+<ul>
+<li><strong>TBT</strong> (Lab): Sum of all main-thread tasks > 50ms between FCP and TTI. Correlates with INP.</li>
+<li><strong>INP</strong> (Field): Actual user interaction latency. What users feel.</li>
+</ul>
+<p><strong>Rule:</strong> If TBT is high, INP will be high. Fix TBT to fix INP.</p>
+
+<h3>Debug INP with Attribution</h3>
+<pre><code># web-vitals library with attribution (captures element, event, timing)
+import {onINP} from 'web-vitals/attribution';
+
+onINP(metric => {
+  const {name, value, entries} = metric;
+  const interaction = entries[entries.length - 1]; // worst interaction
+  console.log({
+    inp: value,
+    target: interaction.target,           // CSS selector of element
+    eventType: interaction.name,          // click, keydown, etc.
+    startTime: interaction.startTime,     // when interaction started
+    processingStart: interaction.processingStart,
+    processingEnd: interaction.processingEnd,
+    duration: interaction.duration        // total interaction latency
+  });
+  // Send to analytics
+});
+</code></pre>
+
+<h3>Common INP Causes in WordPress</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Cause</th><th style="padding:8px;border:1px solid #e5e5ea;">Symptom</th><th style="padding:8px:border:1px solid #e5e5ea;">Fix</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Heavy theme JS</td><td style="padding:8px;border:1px solid #e5e5ea;">Long tasks on load, TBT > 500ms</td><td style="padding:8px:border:1px solid #e5e5ea;">Code split, defer, remove unused</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Page builder runtime (Elementor, Divi, WPBakery)</td><td style="padding:8px;border:1px solid #e5e5ea;">Large JS bundles, hydration cost</td><td style="padding:8px:border:1px solid #e5e5ea;">Static CSS output, delay JS, use native blocks</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Third-party scripts (chat, analytics, ads)</td><td style="padding:8px:border:1px solid #e5e5ea;">Long tasks from external domains</td><td style="padding:8px:border:1px solid #e5e5ea;">Defer, lazy-load, self-host, remove</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Complex event handlers</td><td style="padding:8px:border:1px solid #e5e5ea;">Click takes > 200ms to respond</td><td style="padding:8px:border:1px solid #e5e5ea;">Debounce, web workers, simplify logic</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">WooCommerce cart fragments (ajax)</td><td style="padding:8px:border:1px solid #e5e5ea;">Add to cart blocks main thread</td><td style="padding:8px:border:1px solid #e5e5ea;">Disable fragments, use mini-cart JS</td></tr>
+</tbody>
+</table>
+
+<h3>INP Fixes</h3>
+<ol>
+<li><strong>Code split</strong> — only load JS for current page/template.</li>
+<li><strong>Defer non-critical JS</strong> — <code>&lt;script defer&gt;</code> or type=module.</li>
+<li><strong>Web workers</strong> — move heavy computation off main thread.</li>
+<li><strong>Reduce third-party impact</strong> — self-host Google Fonts, delay chat widgets until interaction.</li>
+<li><strong>Optimize WooCommerce</strong> — disable cart fragments, use <code>wc-ajax=get_refreshed_fragments</code> only on cart page.</li>
+<li><strong>Use <code>isInputPending()</code></strong> — yield to browser between heavy tasks.</li>
+</ol>
+
+<h2>CLS: Cumulative Layout Shift</h2>
+
+<h3>What CLS Measures</h3>
+<p>The sum of all <strong>unexpected</strong> layout shifts during the page lifespan. A shift = visible element moves from one frame to the next. Expected shifts (user-triggered) are excluded.</p>
+
+<h3>Top CLS Causes in WordPress</h3>
+<ol>
+<li><strong>Images without dimensions</strong> — Browser reserves 0×0, shifts when image loads.
+<pre><code>&lt;!-- Bad --&gt;
+&lt;img src="hero.jpg" alt="Hero"&gt;
+
+&lt;!-- Good --&gt;
+&lt;img src="hero.jpg" alt="Hero" width="1600" height="900"&gt;
+</code></pre>
+</li>
+<li><strong>Ads/embeds without reserved space</strong> — Reserve min-height.
+<pre><code>&lt;div id="ad-slot" style="min-height: 250px;"&gt;&lt;/div&gt;
+</code></pre>
+</li>
+<li><strong>Web fonts (FOIT/FOUT)</strong> — Font loads, text reflows.
+<pre><code>&lt;!-- Best: font-display: optional + size-adjust --&gt;
+@font-face {
+  font-family: 'Inter';
+  src: url('/fonts/inter.woff2') format('woff2');
+  font-display: optional;
+  size-adjust: 100%; /* matches fallback */
+}
+</code></pre>
+</li>
+<li><strong>Dynamic content injected above fold</strong> — Cookie banners, newsletter popups, announcements.
+<pre><code>&lt;!-- Reserve space --&gt;
+&lt;div id="cookie-banner" style="min-height: 80px;"&gt;&lt;/div&gt;
+</code></pre>
+</li>
+<li><strong>CSS animations on layout properties</strong> — Use transform/opacity.
+<pre><code>&lt;!-- Bad: triggers layout --&gt;
+@keyframes slide { from { top: -100px; } to { top: 0; } }
+
+&lt;!-- Good: transform only --&gt;
+@keyframes slide { from { transform: translateY(-100px); } to { transform: translateY(0); } }
+</code></pre>
+</li>
+</ol>
+
+<h3>Measure CLS in Field</h3>
+<pre><code>import {onCLS} from 'web-vitals/attribution';
+
+onCLS(metric => {
+  console.log('CLS:', metric.value);
+  metric.entries.forEach(entry => {
+    console.log('Shift source:', entry.sources); // Array of {node, previousRect, currentRect}
+  });
+});
+</code></pre>
+
+<h2>Measurement Cadence</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Tool</th><th style="padding:8px;border:1px solid #e5e5ea;">Frequency</th><th style="padding:8px;border:1px solid #e5e5ea;">Purpose</th><th style="padding:8px;border:1px solid #e5e5ea;">Alert Threshold</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Lighthouse CI</td><td style="padding:8px;border:1px solid #e5e5ea;">Every PR / deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">Catch regressions before production</td><td style="padding:8px:border:1px solid #e5e5ea;">Any metric worse than baseline</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">PageSpeed Insights API</td><td style="padding:8px;border:1px solid #e5e5ea;">Daily (key URLs)</td><td style="padding:8px:border:1px solid #e5e5ea;">Lab trend tracking</td><td style="padding:8px:border:1px solid #e5e5ea;">LCP > 2.5s, INP > 200ms, CLS > 0.1</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">RUM (web-vitals)</td><td style="padding:8px;border:1px solid #e5e5ea;">Continuous (daily aggregate)</td><td style="padding:8px:border:1px solid #e5e5ea;">Real user experience, element attribution</td><td style="padding:8px:border:1px solid #e5e5ea;">p75 regression > 10% WoW</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">CrUX (BigQuery / API)</td><td style="padding:8px:border:1px solid #e5e5ea;">Monthly (28-day rolling)</td><td style="padding:8px:border:1px solid #e5e5ea;">Ranking signal, competitive benchmark</td><td style="padding:8px:border:1px solid #e5e5ea;">Any metric crosses "Poor" threshold</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Search Console</td><td style="padding:8px;border:1px solid #e5e5ea;">Monthly review</td><td style="padding:8px:border:1px solid #e5e5ea;">Google's official view, URL groups</td><td style="padding:8px:border:1px solid #e5e5ea;">URLs move from Good → Needs Improvement</td></tr>
+</tbody>
+</table>
+
+<h3>CrUX BigQuery Query (Monthly)</h3>
+<pre><code># Standard SQL — run monthly, store results
+SELECT
+  origin,
+  DATE_TRUNC(yyyymm, MONTH) AS month,
+  -- LCP
+  APPROX_QUANTILES(CAST(JSON_EXTRACT_SCALAR(metrics, '$.largest_contentful_paint.histogram[0].density') AS FLOAT64), 100)[OFFSET(75)] AS lcp_p75,
+  -- INP (experimental in CrUX, use RUM for now)
+  -- CLS
+  APPROX_QUANTILES(CAST(JSON_EXTRACT_SCALAR(metrics, '$.cumulative_layout_shift.histogram[0].density') AS FLOAT64), 100)[OFFSET(75)] AS cls_p75
+FROM `chrome-ux-report.all.202412`  -- latest month
+WHERE origin IN ('https://example.com', 'https://competitor.com')
+GROUP BY origin, month
+ORDER BY month DESC;
+</code></pre>
+
+<h3>RUM Implementation (Minimal)</h3>
+<pre><code>&lt;!-- In &lt;head&gt; --&gt;
+&lt;script&gt;
+  // Minimal web-vitals sender (no npm needed)
+  function sendVitals(metric) {
+    const body = JSON.stringify({
+      name: metric.name,
+      value: metric.value,
+      rating: metric.rating,
+      delta: metric.delta,
+      id: metric.id,
+      url: window.location.href,
+      timestamp: Date.now()
+    });
+    navigator.sendBeacon('/wp-json/tpm/v1/vitals', body);
+  }
+  
+  // Load web-vitals from CDN
+  const script = document.createElement('script');
+  script.src = 'https://unpkg.com/web-vitals@4/dist/web-vitals.attribution.iife.js';
+  script.onload = () => {
+    webVitals.onCLS(sendVitals);
+    webVitals.onINP(sendVitals);
+    webVitals.onLCP(sendVitals);
+  };
+  document.head.appendChild(script);
+&lt;/script&gt;
+</code></pre>
+
+<h3>WordPress REST Endpoint for Vitals</h3>
+<pre><code><?php
+// functions.php or mu-plugin
+add_action('rest_api_init', function() {
+  register_rest_route('tpm/v1', '/vitals', [
+    'methods' => 'POST',
+    'callback' => function($request) {
+      $data = json_decode($request->get_body(), true);
+      // Validate, sanitize, store in custom table or send to analytics
+      // Minimal: error_log with structured JSON
+      error_log('WEB_VITALS: ' . wp_json_encode($data));
+      return rest_ensure_response(['success' => true]);
+    },
+    'permission_callback' => '__return_true',
+  ]);
+});
+</code></pre>
+
+<h2>WordPress-Specific CWV Fixes</h2>
+
+<h3>LCP Fixes for WordPress</h3>
+<ul>
+<li>Preload hero/featured image in theme <code>header.php</code> or via plugin (Perfmatters, WP Rocket).</li>
+<li>Use <code>wp_get_attachment_image()</code> with explicit width/height — core adds them automatically since 5.5.</li>
+<li>Convert hero to AVIF/WebP via <a href="../blog/wordpress-image-optimization-guide.html">image optimization guide</a>.</li>
+<li>Inline critical CSS for above-fold (WP Rocket, Autoptimize, or manual).</li>
+<li>Reduce TTFB — <a href="../blog/wordpress-ttfb-optimization.html">TTFB guide</a>.</li>
+</ul>
+
+<h3>INP Fixes for WordPress</h3>
+<ul>
+<li>Disable unused blocks/scripts — <code>wp_deregister_script()</code> for blocks not used.</li>
+<li>Delay JavaScript execution — WP Rocket "Delay JS", Perfmatters, or manual <code>defer</code>.</li>
+<li>Optimize WooCommerce — disable cart fragments, use <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance service</a>.</li>
+<li>Self-host Google Fonts — <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO service</a> includes this.</li>
+<li>Remove heavy page builder runtime on frontend — switch to native blocks.</li>
+</ul>
+
+<h3>CLS Fixes for WordPress</h3>
+<ul>
+<li>Ensure all images have width/height — core does this, but check custom themes/page builders.</li>
+<li>Add <code>min-height</code> for ad slots, cookie banners, dynamic widgets.</li>
+<li>Use <code>font-display: optional</code> with <code>size-adjust</code> for web fonts.</li>
+<li>Reserve space for cookie consent banner (GDPR/CCPA).</li>
+<li>Audit CSS animations — replace layout properties with transform.</li>
+</ul>
+
+<h2>Verification Checklist</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-cwv.sh
+set -euo pipefail
+
+URL="https://example.com"
+
+echo "=== Core Web Vitals Verification ==="
+
+# 1. Lighthouse CI (local)
+# npx lighthouse "$URL" --preset=desktop --output=json --output-path=lighthouse-report.json
+# jq '.categories.performance.score' lighthouse-report.json
+
+# 2. PageSpeed Insights API (requires API key)
+# curl "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=$URL&key=$PSI_KEY&category=PERFORMANCE" | jq '.lighthouseResult.audits.metrics.details.items[0]'
+
+# 3. CrUX API (requires API key)
+# curl "https://chromeuxreport.googleapis.com/v1/records:queryRecord?key=$CRUX_KEY" \
+#   -H "Content-Type: application/json" \
+#   -d "{\"origin\": \"$URL\", \"metrics\": [\"largest_contentful_paint\", \"interaction_to_next_paint\", \"cumulative_layout_shift\"]}" | jq '.record.metrics[] | {name: .name, p75: .percentiles.p75}'
+
+# 4. Search Console (manual) - check Enhancements > Core Web Vitals
+
+# 5. RUM data check (if implemented)
+# curl -s "https://example.com/wp-json/tpm/v1/vitals/stats" | jq '.lcp.p75, .inp.p75, .cls.p75'
+
+# 6. Quick manual checks
+echo "Checking LCP element..."
+curl -s "$URL" | grep -o '<img [^>]*fetchpriority="high"[^>]*>' | head -1
+echo "Checking width/height on images..."
+curl -s "$URL" | grep -c 'width="[0-9]*" height="[0-9]*"' || echo "Some images missing dimensions"
+echo "Checking font-display..."
+curl -s "$URL" | grep -o 'font-display:\s*\w*' | sort -u
+
+# 7. INP proxy: TBT from Lighthouse
+# npx lighthouse "$URL" --only-categories=performance --output=json | jq '.audits.total-blocking-time'
+
+echo "Verification complete. Review Lighthouse report, CrUX data, and RUM dashboards."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Optimising for Lighthouse, not CrUX.</strong> Lab score 100, field p75 LCP 4.2s. Fix field issues: TTFB, hero image, third-party scripts.</li>
+<li><strong>Ignoring INP because FID was good.</strong> INP measures all interactions; FID only first. Page builders, cart fragments, chat widgets kill INP.</li>
+<li><strong>No width/height on images.</strong> The #1 CLS cause. WordPress core adds them, but page builders and custom themes often strip them.</li>
+<li><strong>Font-display: swap without size-adjust.</strong> Text still shifts when font loads. Use <code>optional</code> + <code>size-adjust</code> or system font stack.</li>
+<li><strong>Cookie banner shifts content.</strong> Reserve space with <code>min-height</code> or load banner after layout stable.</li>
+<li><strong>Measuring once a month.</strong> CrUX is 28-day rolling. A regression lasts 4 weeks in the data. RUM daily, Lighthouse CI every deploy.</li>
+<li><strong>No attribution on INP/CLS.</strong> "INP is 400ms" is not actionable. "Click on .add-to-cart takes 400ms" is.</li>
+<li><strong>Hero image not preloaded.</strong> LCP image discovered late in HTML. Preload in <code>&lt;head&gt;</code> saves 200-500ms.</li>
+<li><strong>Third-party scripts blocking main thread.</strong> Chat widgets, analytics, ads. Delay until interaction or self-host.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>What is the difference between CrUX and Lighthouse data?</strong> CrUX (Chrome User Experience Report) is real-user field data from opted-in Chrome users — actual devices, networks, locations. Lighthouse is synthetic lab data from a controlled environment (fast CPU, throttled network). CrUX determines Google ranking; Lighthouse helps you debug. CrUX reports the 75th percentile; Lighthouse reports a single run. Always optimise for CrUX, use Lighthouse to find causes.</p>
+<p><strong>What is the 75th percentile and why does it matter?</strong> The 75th percentile (p75) means 75% of user experiences are at or better than this value. Google uses p75 for ranking assessment because it represents the majority experience without being skewed by outliers. If your p75 LCP is 2.4s, 75% of users see LCP ≤ 2.4s. The thresholds: LCP ≤ 2.5s (good), ≤ 4.0s (needs improvement), > 4.0s (poor). INP ≤ 200ms (good), ≤ 500ms (needs improvement), > 500ms (poor). CLS ≤ 0.1 (good), ≤ 0.25 (needs improvement), > 0.25 (poor).</p>
+<p><strong>How do I find which element is the LCP candidate?</strong> In Lighthouse: Performance > LCP element. In Chrome DevTools: Performance panel > Timings > LCP marker. In PageSpeed Insights: Diagnostics > LCP element. In CrUX BigQuery: not directly visible — use RUM (web-vitals library) to capture the actual LCP element per page view. Common LCP elements: hero image, featured image, H1 text block, largest text paragraph, video poster.</p>
+<p><strong>How do I debug INP (Interaction to Next Paint)?</strong> INP measures the latency of all click/tap/keyboard interactions, reporting the worst (or 98th percentile for >50 interactions). Debug: (1) Lighthouse > TBT (Total Blocking Time) correlates with INP. (2) Chrome DevTools Performance > Long Tasks (>50ms). (3) web-vitals library with attribution: captures the specific element and event type. (4) Common causes: heavy JS on main thread, large React/Vue hydration, third-party scripts, complex event handlers. Fix: code splitting, web workers, defer non-critical JS, reduce third-party impact.</p>
+<p><strong>What causes CLS (Cumulative Layout Shift) in WordPress?</strong> Top causes: (1) Images without width/height attributes (browser reserves 0px, shifts on load). (2) Ads/embeds without reserved space. (3) Web fonts causing FOIT/FOUT (font-display: swap without size-adjust). (4) Dynamic content injected above existing content (cookie banners, newsletter popups). (5) CSS animations on layout properties (width, height, top, left) instead of transform. Fix: explicit dimensions, font-display: optional + size-adjust, reserve space for dynamic content, use transform/opacity for animations.</p>
+<p><strong>How often should I measure Core Web Vitals?</strong> CrUX updates monthly (28-day rolling window). Lighthouse CI: on every PR/deploy. RUM (web-vitals): continuous, aggregate daily. PageSpeed Insights: weekly for key URLs. Search Console: monthly review. The cadence: lab on every change, field daily via RUM, CrUX monthly for ranking signal. Alert on p75 regression > 10% week-over-week.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimization guide</a> covers the server foundation, the <a href="../blog/wordpress-image-optimization-guide.html">image optimization guide</a> covers the LCP element, the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals speed optimization service</a> implements the full fix, and the <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring service</a> includes CWV alerting.</p>
+
+<div class="cta-box">
+<h3>Need Measurable Core Web Vitals Improvements?</h3>
+<p>We audit field data, identify LCP/INP/CLS causes, implement fixes, and verify with CrUX and RUM. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request CWV Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

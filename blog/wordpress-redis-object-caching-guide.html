@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redis Object Caching for WordPress Multisite | The People Meet</title>
+<meta name="description" content="Redis object caching for WordPress Multisite: drop-in setup, cache groups, invalidation on multisite, hit-rate monitoring, flush groups vs full flush. Production configuration.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="redis object cache wordpress, wordpress multisite redis, wp redis cache, object cache drop-in, redis cache groups, wordpress cache invalidation">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-redis-object-caching-guide.html">
+<meta property="og:title" content="Redis Object Caching for WordPress Multisite">
+<meta property="og:description" content="A production guide to Redis object caching on WordPress Multisite: drop-in installation, cache groups, site-aware invalidation, hit-rate monitoring, and granular flush strategies.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Redis Object Caching for WordPress Multisite",
+ "description": "A production guide to Redis object caching on WordPress Multisite: drop-in installation, cache groups, site-aware invalidation, hit-rate monitoring, and granular flush strategies.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-redis-object-caching-guide.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Does Redis object cache work on WordPress Multisite?","acceptedAnswer":{"@type":"Answer","text":"Yes, but it requires a site-aware prefix (WP_REDIS_PREFIX) so each subsite has its own cache namespace. Without it, subsites share cache keys and overwrite each other's data. The Redis Object Cache plugin handles this automatically when WP_REDIS_PREFIX is set per site."}},
+  {"@type":"Question","name":"What is a good Redis hit rate for WordPress?","acceptedAnswer":{"@type":"Answer","text":"85-95% is healthy. Below 80% means the working set exceeds memory or keys expire faster than they are reused. Check with: redis-cli INFO stats | awk -F: '/keyspace_hits/{h=$2} /keyspace_misses/{m=$2} END{printf \"%.1f%%\", h/(h+m)*100}'."}},
+  {"@type":"Question","name":"How do I flush cache for a single subsite on Multisite?","acceptedAnswer":{"@type":"Answer","text":"Use the WP-CLI command: wp redis flush --site=subsite.example.com (if using the plugin's multisite support) or redis-cli --scan --pattern 'subsite-prefix:*' | xargs redis-cli DEL. Never run FLUSHALL on a shared Redis instance — it wipes all subsites."}},
+  {"@type":"Question","name":"Should I use a dedicated Redis instance for object cache?","acceptedAnswer":{"@type":"Answer","text":"Yes. Shared Redis (with sessions, page cache, rate limiting) risks eviction of object cache keys under memory pressure. A dedicated instance with maxmemory-policy noeviction fails fast instead of silently dropping hot keys. Size it at 2-3x your working set (typically 512MB-2GB for enterprise multisite)."}},
+  {"@type":"Question","name":"What cache groups does WordPress use by default?","acceptedAnswer":{"@type":"Answer","text":"Core groups: options, posts, post_meta, terms, users, userlogins, useremail, userslugs, user_meta, comments, comment_meta, themes, plugins, site-options, site-transients, transients, blog-details, blog-id-cache, blog-lookup, global-posts, networks, sites. Custom plugins add their own groups."}},
+  {"@type":"Question","name":"How do I monitor Redis object cache health in production?","acceptedAnswer":{"@type":"Answer","text":"Track: (1) Hit rate (target > 85%). (2) Used memory vs maxmemory (target < 70%). (3) Evicted keys (target 0 with noeviction). (4) Connected clients (should equal PHP-FPM workers + 1). (5) Replication lag if using replica. Alert on hit rate < 80%, memory > 80%, evictions > 0, or replication lag > 1s."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Redis Object Caching for WordPress Multisite</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>Page caching serves anonymous visitors. Redis object caching serves everyone else — logged-in users, cart sessions, REST API calls, wp-admin, cron jobs, and multisite network queries. Without it, every dynamic request hits MySQL. With it, 85-95% of object reads come from memory in sub-millisecond latency.</strong> This guide covers the drop-in setup, multisite cache isolation, cache groups, invalidation strategy, hit-rate monitoring, and the flush discipline we run on the OculusIT network (200+ subsites) and the GUS multi-brand estate.</p>
+
+<h2>Why Object Cache, Not Just Page Cache</h2>
+<p>nginx full-page cache (or Varnish, Cloudflare, WP Rocket) only serves <em>anonymous</em> visitors a pre-rendered HTML response. It bypasses PHP entirely for cache HITs. But these requests <em>never touch the page cache</em>:</p>
+<ul>
+<li>Logged-in users (admin, editors, members, customers)</li>
+<li>WooCommerce cart, checkout, my-account</li>
+<li>REST API and GraphQL endpoints</li>
+<li>wp-admin (every screen)</li>
+<li>Cron jobs (WP-Cron or system cron)</li>
+<li>Search results with user-specific filters</li>
+<li>Multisite network queries (switch_to_blog)</li>
+</ul>
+<p>On a typical enterprise site, 30-60% of requests are dynamic. Each dynamic request executes 80-200 SQL queries. Redis object cache intercepts the <code>wp_cache_get/set</code> calls that WordPress core and plugins make, serving them from RAM instead of MySQL.</p>
+
+<h2>Architecture: Redis + WordPress Multisite</h2>
+
+<pre><code>
+                    ┌─────────────────────────────────────┐
+                    │         WordPress Multisite         │
+                    │  (single install, multiple blogs)   │
+                    └──────────────┬──────────────────────┘
+                                   │
+                    ┌──────────────▼──────────────────────┐
+                    │      WP Object Cache API            │
+                    │  wp_cache_get/set/add/delete/flush  │
+                    └──────────────┬──────────────────────┘
+                                   │
+                    ┌──────────────▼──────────────────────┐
+                    │   Redis Object Cache Drop-in        │
+                    │   (object-cache.php in wp-content)  │
+                    └──────────────┬──────────────────────┘
+                                   │
+              ┌────────────────────┼────────────────────┐
+              ▼                    ▼                    ▼
+       ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
+       │  Site A     │      │  Site B     │      │  Site N     │
+       │  Prefix:    │      │  Prefix:    │      │  Prefix:    │
+       │  site-a:    │      │  site-b:    │      │  site-n:    │
+       └─────────────┘      └─────────────┘      └─────────────┘
+              │                    │                    │
+              └────────────────────┼────────────────────┘
+                                   ▼
+                    ┌─────────────────────────────────────┐
+                    │         Redis Instance              │
+                    │  Database 0 (or dedicated instance) │
+                    │  maxmemory-policy: noeviction       │
+                    └─────────────────────────────────────┘
+</code></pre>
+
+<h2>1. Redis Server Hardening</h2>
+<p>Provision Redis as a dedicated service — not shared with sessions, page cache, or rate limiting.</p>
+
+<h3>Installation (Ubuntu/Debian)</h3>
+<pre><code>apt update && apt install redis-server php-redis
+
+# Or from source for latest (recommended for PHP 8.3)
+pecl install redis
+echo "extension=redis.so" > /etc/php/8.3/mods-available/redis.ini
+phpenmod redis
+</code></pre>
+
+<h3>/etc/redis/redis.conf — Production Settings</h3>
+<pre><code># Network
+bind 127.0.0.1 ::1          # Or private VPC IP only
+port 6379
+protected-mode yes
+requirepass ${REDIS_PASSWORD}  # Strong password, stored in vault
+
+# Memory — dedicated instance, no eviction
+maxmemory 2gb
+maxmemory-policy noeviction     # Fail fast, don't silently drop hot keys
+maxmemory-samples 5
+
+# Persistence — RDB for warm restarts, AOF for durability
+save 900 1
+save 300 10
+save 60 10000
+appendonly yes
+appendfilename "appendonly.aof"
+appendfsync everysec
+auto-aof-rewrite-percentage 100
+auto-aof-rewrite-min-size 64mb
+
+# Replication (if HA needed)
+# replicaof <master-ip> 6379
+# masterauth ${REDIS_PASSWORD}
+
+# Security
+rename-command FLUSHALL ""
+rename-command FLUSHDB ""
+rename-command CONFIG ""
+rename-command DEBUG ""
+rename-command EVAL ""
+# Keep FLUSHALL disabled — use SCAN + DEL for granular flush
+
+# Performance
+tcp-keepalive 60
+timeout 0
+tcp-backlog 511
+databases 16  # We use DB 0 for prod, DB 1 for staging
+lazyfree-lazy-eviction yes
+lazyfree-lazy-expire yes
+lazyfree-lazy-server-del yes
+replica-lazy-flush yes
+
+# Logging
+loglevel notice
+logfile /var/log/redis/redis-server.log
+syslog-enabled yes
+syslog-ident redis
+</code></pre>
+
+<h3>Systemd Hardening</h3>
+<pre><code># /etc/systemd/system/redis-server.service.d/override.conf
+[Service]
+LimitNOFILE=65535
+LimitMEMLOCK=infinity
+MemoryLimit=3G
+CPUAccounting=yes
+MemoryAccounting=yes
+TasksAccounting=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+NoNewPrivileges=yes
+</code></pre>
+
+<h2>2. WordPress Drop-in Installation</h2>
+
+<h3>Via WP-CLI (Recommended)</h3>
+<pre><code># On each multisite install (network-activated)
+wp plugin install redis-cache --activate --network --allow-root
+
+# Enable and configure
+wp redis enable --allow-root
+
+# Verify
+wp redis status --allow-root
+</code></pre>
+
+<h3>wp-config.php Constants (Per Site on Multisite)</h3>
+<p>For multisite, these must be set <strong>per site</strong> via a sunrise.php or site-specific config. The plugin reads them at runtime.</p>
+<pre><code># Required for multisite isolation
+define('WP_REDIS_PREFIX', 'site-slug:');  // Unique per subsite
+define('WP_REDIS_DATABASE', 0);           // Or per-site DB number
+define('WP_CACHE_KEY_SALT', 'example-com-site-slug');
+
+# Connection (same for all sites on same Redis)
+define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);
+define('WP_REDIS_PASSWORD', '${REDIS_PASSWORD}');
+define('WP_REDIS_CLIENT', 'phpredis');    // or 'predis' if phpredis unavailable
+
+# Performance
+define('WP_REDIS_MAXTTL', 86400);         // 24h max TTL
+define('WP_REDIS_TIMEOUT', 1);            // Connection timeout (seconds)
+define('WP_REDIS_READ_TIMEOUT', 1);       // Read timeout
+define('WP_REDIS_RETRY_INTERVAL', 100);   // Retry interval (ms)
+
+# Diagnostics
+define('WP_REDIS_DISABLED', false);       // Set true to disable instantly
+define('WP_REDIS_GRACEFUL', true);        // Fail open if Redis down
+</code></pre>
+
+<h3>Multisite Prefix Strategy</h3>
+<p>We use a sunrise.php to set the prefix dynamically per site:</p>
+<pre><code><?php
+// wp-content/sunrise.php
+// Loaded by define('SUNRISE', 'on'); in wp-config.php
+
+$current_site = get_current_site(); // Requires ms-settings.php loaded
+$blog_id = get_current_blog_id();
+
+// Map blog_id to short slug
+$prefix_map = [
+    1 => 'main:',
+    2 => 'law:',
+    3 => 'business:',
+    4 => 'tech:',
+    // ... add all sites
+];
+
+$prefix = $prefix_map[$blog_id] ?? "blog{$blog_id}:";
+
+define('WP_REDIS_PREFIX', $prefix);
+define('WP_CACHE_KEY_SALT', 'example-com-' . $prefix);
+</code></pre>
+
+<p>In wp-config.php (network-wide):</p>
+<pre><code>define('SUNRISE', 'on');
+define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);
+define('WP_REDIS_PASSWORD', '${REDIS_PASSWORD}');
+define('WP_REDIS_CLIENT', 'phpredis');
+define('WP_REDIS_DATABASE', 0);
+define('WP_REDIS_MAXTTL', 86400);
+define('WP_REDIS_GRACEFUL', true);
+</code></pre>
+
+<h2>3. Cache Groups: What WordPress Caches</h2>
+<p>WordPress core registers these cache groups. Plugins add their own.</p>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Group</th><th style="padding:8px;border:1px solid #e5e5ea;">Contents</th><th style="padding:8px;border:1px solid #e5e5ea;">Typical TTL</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">options</td><td style="padding:8px;border:1px solid #e5e5ea;">All autoloaded options + individual get_option()</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry (until changed)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">posts</td><td style="padding:8px;border:1px solid #e5e5ea;">WP_Post objects from get_post()</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">post_meta</td><td style="padding:8px;border:1px solid #e5e5ea;">get_post_meta() results</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">terms</td><td style="padding:8px;border:1px solid #e5e5ea;">Term objects (categories, tags, custom taxonomies)</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">users</td><td style="padding:8px;border:1px solid #e5e5ea;">WP_User objects</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">user_meta</td><td style="padding:8px;border:1px solid #e5e5ea;">get_user_meta() results</td><td style="padding:8px;border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">transients</td><td style="padding:8px;border:1px solid #e5e5ea;">set_transient()/get_transient()</td><td style="padding:8px;border:1px solid #e5e5ea;">Per transient TTL</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">site-options</td><td style="padding:8px;border:1px solid #e5e5ea;">Network options (Multisite)</td><td style="padding:8px:border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">blog-details</td><td style="padding:8px:border:1px solid #e5e5ea;">get_blog_details()</td><td style="padding:8px:border:1px solid #e5e5ea;">No expiry</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">blog-lookup</td><td style="padding:8px;border:1px solid #e5e5ea;">Domain/path → blog_id mapping</td><td style="padding:8px:border:1px solid #e5e5ea;">No expiry</td></tr>
+</tbody>
+</table>
+
+<h3>Custom Cache Groups</h3>
+<p>Plugins should use their own group names to allow granular flushing:</p>
+<pre><code>// Good: plugin-specific group
+wp_cache_set('my_plugin_data', $data, 'my-plugin-slug', 3600);
+
+// Bad: using 'default' or 'options' group
+wp_cache_set('my_plugin_data', $data); // Hard to flush selectively
+</code></pre>
+
+<h2>4. Multisite Invalidation Strategy</h2>
+<p>The core challenge: when Site A updates an option, Site B's cached copy must be invalidated. WordPress core handles this for network-wide options (site-options group) but not for per-site data.</p>
+
+<h3>How the Drop-in Handles Multisite</h3>
+<p>The Redis Object Cache plugin (by Till Krüss) uses the <code>WP_REDIS_PREFIX</code> to namespace all keys. When <code>switch_to_blog()</code> is called, the prefix changes, so each site reads/writes its own namespace. This is automatic — no code changes needed.</p>
+
+<h3>Network-Wide Invalidation</h3>
+<p>For actions that affect all sites (plugin update, network option change, core update), flush the <code>global-posts</code>, <code>blog-details</code>, <code>blog-lookup</code>, and <code>site-options</code> groups across all prefixes.</p>
+<pre><code># WP-CLI: flush specific groups network-wide
+wp redis flush-group global-posts --network --allow-root
+wp redis flush-group blog-details --network --allow-root
+wp redis flush-group blog-lookup --network --allow-root
+wp redis flush-group site-options --network --allow-root
+</code></pre>
+
+<h3>Per-Site Invalidation</h3>
+<p>For site-specific changes (post publish, option update, user edit), the drop-in handles invalidation automatically via the <code>wp_cache_flush</code> and <code>wp_cache_delete</code> hooks. No manual action needed.</p>
+
+<h3>Custom Invalidation Hooks</h3>
+<p>For plugin data that spans sites (e.g., a shared user directory), add explicit invalidation:</p>
+<pre><code>// When shared data changes
+function my_plugin_invalidate_shared_cache($blog_id = null) {
+    $prefix = $blog_id ? "blog{$blog_id}:" : WP_REDIS_PREFIX;
+    wp_cache_flush_group('my-plugin-shared', $prefix);
+    // Or delete specific keys
+    wp_cache_delete('shared-user-directory', 'my-plugin-shared');
+}
+add_action('my_plugin_data_updated', 'my_plugin_invalidate_shared_cache');
+</code></pre>
+
+<h2>5. Hit-Rate Monitoring and Alerting</h2>
+
+<h3>Key Metrics</h3>
+<pre><code># Hit rate (target > 85%)
+redis-cli INFO stats | awk -F: '/keyspace_hits/{h=$2} /keyspace_misses/{m=$2} END{printf "Hit rate: %.1f%%\n", h/(h+m)*100}'
+
+# Memory usage (target < 70% of maxmemory)
+redis-cli INFO memory | awk -F: '/used_memory_human/{u=$2} /maxmemory_human/{m=$2} END{print "Used: " u ", Max: " m}'
+
+# Evicted keys (target 0 with noeviction)
+redis-cli INFO stats | grep evicted_keys
+
+# Connected clients (should match PHP-FPM workers + 1)
+redis-cli INFO clients | grep connected_clients
+
+# Keyspace breakdown by prefix (multisite)
+redis-cli --scan --pattern 'site-a:*' | wc -l
+redis-cli --scan --pattern 'site-b:*' | wc -l
+</code></pre>
+
+<h3>Prometheus Exporter (for Grafana)</h3>
+<pre><code># Install redis-exporter
+docker run -d --name redis-exporter \
+  -p 9121:9121 \
+  oliver006/redis_exporter \
+  --redis.addr=redis://:password@127.0.0.1:6379 \
+  --check-keys=wp_*
+
+# Key metrics exposed:
+# redis_keyspace_keys_total{database="0",prefix="site-a:"}
+# redis_keyspace_hits_total
+# redis_keyspace_misses_total
+# redis_memory_used_bytes
+# redis_memory_max_bytes
+# redis_connected_clients
+</code></pre>
+
+<h3>Grafana Alert Rules</h3>
+<pre><code># Hit rate below 80% for 5 minutes
+- alert: RedisHitRateLow
+  expr: (rate(redis_keyspace_hits_total[5m]) / (rate(redis_keyspace_hits_total[5m]) + rate(redis_keyspace_misses_total[5m]))) < 0.80
+  for: 5m
+  labels:
+    severity: warning
+  annotations:
+    summary: "Redis object cache hit rate below 80%"
+
+# Memory above 80%
+- alert: RedisMemoryHigh
+  expr: (redis_memory_used_bytes / redis_memory_max_bytes) > 0.80
+  for: 5m
+  labels:
+    severity: warning
+
+# Evictions > 0 (should never happen with noeviction)
+- alert: RedisEvictions
+  expr: increase(redis_evicted_keys_total[5m]) > 0
+  for: 1m
+  labels:
+    severity: critical
+  annotations:
+    summary: "Redis evicting keys — maxmemory too low or policy wrong"
+
+# Replication lag > 1s (if using replica)
+- alert: RedisReplicationLag
+  expr: redis_replication_lag_seconds > 1
+  for: 2m
+  labels:
+    severity: warning
+</code></pre>
+
+<h2>6. Flush Strategies: Granular vs Full</h2>
+
+<h3>Never Use FLUSHALL</h3>
+<p>On a shared Redis instance, <code>FLUSHALL</code> wipes every database — production, staging, other applications. The drop-in renames FLUSHALL to prevent accidental use.</p>
+
+<h3>Granular Flush Commands</h3>
+<pre><code># Flush a single cache group for current site
+wp redis flush-group options --allow-root
+
+# Flush a group for a specific subsite (multisite)
+wp redis flush-group options --site=law.example.com --allow-root
+
+# Flush all groups for current site (equivalent to wp_cache_flush)
+wp redis flush --allow-root
+
+# Flush all groups for a specific subsite
+wp redis flush --site=law.example.com --allow-root
+
+# Flush a group network-wide (all subsites)
+wp redis flush-group blog-details --network --allow-root
+
+# Via Redis CLI (when WP-CLI unavailable)
+# Delete all keys matching a prefix (site-specific)
+redis-cli --scan --pattern 'law:*' | xargs -r redis-cli DEL
+
+# Delete a specific group across all prefixes (complex, use with care)
+redis-cli --scan --pattern '*:options:*' | xargs -r redis-cli DEL
+</code></pre>
+
+<h3>Flush Decision Matrix</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Event</th><th style="padding:8px;border:1px solid #e5e5ea;">Flush Scope</th><th style="padding:8px;border:1px solid #e5e5ea;">Command</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Post published/updated</td><td style="padding:8px;border:1px solid #e5e5ea;">Auto (drop-in handles)</td><td style="padding:8px;border:1px solid #e5e5ea;">—</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Option updated (single site)</td><td style="padding:8px;border:1px solid #e5e5ea;">Auto</td><td style="padding:8px;border:1px solid #e5e5ea;">—</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Network option updated</td><td style="padding:8px:border:1px solid #e5e5ea;">Network-wide: site-options, blog-details, blog-lookup</td><td style="padding:8px:border:1px solid #e5e5ea;">wp redis flush-group site-options --network</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Plugin/theme update</td><td style="padding:8px:border:1px solid #e5e5ea;">Network-wide: global-posts, plugins, themes</td><td style="padding:8px:border:1px solid #e5e5ea;">wp redis flush-group global-posts --network</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Core update</td><td style="padding:8px:border:1px solid #e5e5ea;">Full site flush (all groups)</td><td style="padding:8px:border:1px solid #e5e5ea;">wp redis flush --network</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Manual cache clear (admin UI)</td><td style="padding:8px:border:1px solid #e5e5ea;">Current site only</td><td style="padding:8px:border:1px solid #e5e5ea;">wp redis flush</td></tr>
+<tr><td style="padding:8px:border:1px solid #e5e5ea;">Staging deploy</td><td style="padding:8px:border:1px solid #e5e5ea;">Staging prefix only</td><td style="padding:8px:border:1px solid #e5e5ea;">redis-cli --scan --pattern 'staging:*' | xargs redis-cli DEL</td></tr>
+</tbody>
+</table>
+
+<h2>7. Troubleshooting Common Issues</h2>
+
+<h3>Hit Rate Below 80%</h3>
+<ol>
+<li>Check memory: <code>redis-cli INFO memory</code>. If <code>used_memory > maxmemory * 0.8</code>, increase maxmemory.</li>
+<li>Check TTL distribution: keys expiring too fast. <code>redis-cli --scan --pattern '*:transient:*' | head -20 | xargs -I {} redis-cli TTL {}</code></li>
+<li>Check for cache stampede: many workers requesting same missing key. Use <code>WP_REDIS_GRACEFUL</code> and consider a cache warming script.</li>
+</ol>
+
+<h3>Redis Connection Errors in PHP Logs</h3>
+<pre><code># Check PHP Redis extension
+php -m | grep redis
+php -i | grep redis
+
+# Test connection
+php -r "\$r = new Redis(); \$r->connect('127.0.0.1', 6379); \$r->auth('password'); var_dump(\$r->ping());"
+</code></pre>
+
+<h3>Memory Fragmentation</h3>
+<pre><code>redis-cli INFO memory | grep mem_fragmentation_ratio
+# Ratio > 1.5 indicates fragmentation
+# Fix: CONFIG SET activedefrag yes (Redis 4.0+) or restart Redis
+</code></pre>
+
+<h3>Multisite Cache Bleeding</h3>
+<p>Symptoms: Site A shows Site B's theme options, user counts wrong, network admin shows mixed data.</p>
+<p>Cause: <code>WP_REDIS_PREFIX</code> not set per site, or sunrise.php not loading.</p>
+<p>Fix: Verify prefix per site:</p>
+<pre><code>wp eval 'echo WP_REDIS_PREFIX . "\n";' --url=https://site-a.example.com --allow-root
+wp eval 'echo WP_REDIS_PREFIX . "\n";' --url=https://site-b.example.com --allow-root
+# Must output different prefixes
+</code></pre>
+
+<h2>8. Verification Checklist</h2>
+<pre><code>#!/usr/bin/env bash
+# verify-redis-object-cache.sh
+set -euo pipefail
+
+echo "=== Redis Object Cache Verification ==="
+
+# 1. Drop-in exists
+[[ -f /var/www/html/wp-content/object-cache.php ]] && echo "✓ Drop-in present" || echo "✗ Drop-in missing"
+
+# 2. Plugin active
+wp plugin is-active redis-cache --allow-root && echo "✓ Plugin active" || echo "✗ Plugin inactive"
+
+# 3. Status
+wp redis status --allow-root
+
+# 4. Hit rate
+HIT_RATE=$(redis-cli INFO stats | awk -F: '/keyspace_hits/{h=$2} /keyspace_misses/{m=$2} END{printf "%.1f", h/(h+m)*100}')
+echo "Hit rate: ${HIT_RATE}% (target > 85%)"
+(( $(echo "$HIT_RATE > 85" | bc -l) )) && echo "✓ Hit rate healthy" || echo "✗ Hit rate low"
+
+# 5. Memory
+MEM_PCT=$(redis-cli INFO memory | awk -F: '/used_memory:/{u=$2} /maxmemory:/{m=$2} END{printf "%.1f", u/m*100}')
+echo "Memory: ${MEM_PCT}% (target < 70%)"
+(( $(echo "$MEM_PCT < 70" | bc -l) )) && echo "✓ Memory healthy" || echo "✗ Memory pressure"
+
+# 6. Evictions
+EVICTED=$(redis-cli INFO stats | grep evicted_keys | cut -d: -f2)
+echo "Evicted keys: ${EVICTED} (target 0)"
+[[ "$EVICTED" -eq 0 ]] && echo "✓ No evictions" || echo "✗ Evictions occurring"
+
+# 7. Multisite prefixes (if multisite)
+if wp core is-installed --network --allow-root; then
+  echo "Multisite prefixes:"
+  wp site list --field=domain,path --allow-root | while read url; do
+    PREFIX=$(wp eval 'echo WP_REDIS_PREFIX . "\n";' --url="https://${url}" --allow-root 2>/dev/null)
+    echo "  ${url}: ${PREFIX}"
+  done
+fi
+
+# 8. TTFB check (dynamic page)
+echo "Dynamic page TTFB (wp-admin):"
+for i in {1..5}; do
+  curl -o /dev/null -s -w "%{time_starttransfer}\n" -b "wordpress_logged_in=test" https://example.com/wp-admin/ 2>/dev/null
+done | sort -n | awk 'NR==3 {print $1 "s (median)"}'
+
+echo "Verification complete."
+</code></pre>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Sharing Redis with page cache or sessions.</strong> Memory pressure evicts object cache keys, hit rate collapses. Dedicated instance or dedicated database with <code>noeviction</code>.</li>
+<li><strong>No multisite prefix.</strong> Subsites overwrite each other's cache. Always set <code>WP_REDIS_PREFIX</code> per site via sunrise.php.</li>
+<li><strong>Using FLUSHALL.</strong> Wipes all Redis databases. Use granular flush commands only.</li>
+<li><strong>Ignoring hit rate.</strong> A 50% hit rate means half your dynamic requests still hit MySQL. Alert on < 80%.</li>
+<li><strong>No monitoring on evictions.</strong> With <code>noeviction</code>, evictions = 0 always. If you see evictions, your policy is wrong or memory is exhausted.</li>
+<li><strong>Not setting maxmemory.</strong> Redis uses all available RAM, OOM kills the process. Set <code>maxmemory</code> to 80% of instance RAM.</li>
+<li><strong>Running without persistence.</strong> Restart loses warm cache. Enable RDB + AOF for warm restarts.</li>
+<li><strong>Default TTL too short.</strong> <code>WP_REDIS_MAXTTL</code> default is 0 (no expiry). Set to 86400 (24h) to prevent stale data forever.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>Does Redis object cache work on WordPress Multisite?</strong> Yes, but it requires a site-aware prefix (WP_REDIS_PREFIX) so each subsite has its own cache namespace. Without it, subsites share cache keys and overwrite each other's data. The Redis Object Cache plugin handles this automatically when WP_REDIS_PREFIX is set per site.</p>
+<p><strong>What is a good Redis hit rate for WordPress?</strong> 85-95% is healthy. Below 80% means the working set exceeds memory or keys expire faster than they are reused. Check with: <code>redis-cli INFO stats | awk -F: '/keyspace_hits/{h=$2} /keyspace_misses/{m=$2} END{printf "%.1f%%", h/(h+m)*100}'</code>.</p>
+<p><strong>How do I flush cache for a single subsite on Multisite?</strong> Use the WP-CLI command: <code>wp redis flush --site=subsite.example.com</code> (if using the plugin's multisite support) or <code>redis-cli --scan --pattern 'subsite-prefix:*' | xargs redis-cli DEL</code>. Never run FLUSHALL on a shared Redis instance — it wipes all subsites.</p>
+<p><strong>Should I use a dedicated Redis instance for object cache?</strong> Yes. Shared Redis (with sessions, page cache, rate limiting) risks eviction of object cache keys under memory pressure. A dedicated instance with <code>maxmemory-policy noeviction</code> fails fast instead of silently dropping hot keys. Size it at 2-3x your working set (typically 512MB-2GB for enterprise multisite).</p>
+<p><strong>What cache groups does WordPress use by default?</strong> Core groups: options, posts, post_meta, terms, users, userlogins, useremail, userslugs, user_meta, comments, comment_meta, themes, plugins, site-options, site-transients, transients, blog-details, blog-id-cache, blog-lookup, global-posts, networks, sites. Custom plugins add their own groups.</p>
+<p><strong>How do I monitor Redis object cache health in production?</strong> Track: (1) Hit rate (target > 85%). (2) Used memory vs maxmemory (target < 70%). (3) Evicted keys (target 0 with noeviction). (4) Connected clients (should equal PHP-FPM workers + 1). (5) Replication lag if using replica. Alert on hit rate < 80%, memory > 80%, evictions > 0, or replication lag > 1s.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-ttfb-optimization.html">TTFB optimization guide</a> shows where object cache fits in the full stack, and the <a href="../services/catalog/mongodb-redis-deployment.html">Redis deployment service</a> provisions and hardens the instance. For database-side optimization that complements object caching, see the <a href="../blog/wordpress-database-optimization-guide.html">database optimization guide</a>.</p>
+
+<div class="cta-box">
+<h3>Need Production-Grade Redis Object Caching?</h3>
+<p>We install, harden, tune, and monitor Redis for WordPress Multisite — with measured hit rates and alerting. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Redis Setup →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

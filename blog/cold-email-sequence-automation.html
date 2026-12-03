@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Email Sequence Automation That Stays Compliant</title>
+<meta name="description" content="Build compliant cold email sequences: consent capture, unsubscribe plumbing, SPF/DKIM/DMARC, per-mailbox caps, cadence design and bounce handling.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="cold email sequence automation, cold email compliance, gdpr cold email b2b, list unsubscribe header, email sending limits, n8n cold email, spf dkim dmarc outreach">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/cold-email-sequence-automation.html">
+<meta property="og:title" content="Cold Email Sequence Automation That Stays Compliant">
+<meta property="og:description" content="A build-side guide to cold email automation that survives enforcement: consent records, one-click unsubscribe, authenticated domains, mailbox caps, cadence design and bounce handling.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Cold Email Sequence Automation That Stays Compliant",
+ "description": "Build compliant cold email sequences: consent capture, unsubscribe plumbing, SPF/DKIM/DMARC, per-mailbox caps, cadence design and bounce handling.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/cold-email-sequence-automation.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Is cold email to businesses legal under GDPR?","acceptedAnswer":{"@type":"Answer","text":"It depends on jurisdiction and basis. UK PECR permits outreach to corporate subscribers where there is a relevant business relationship or reasonable expectation; Germany and much of the EU require consent for direct electronic marketing even in B2B. The compliant position is per-jurisdiction rules in one policy, a documented legitimate-interest assessment where used, and suppression honoured everywhere."}},
+  {"@type":"Question","name":"What sending limits should each mailbox respect?","acceptedAnswer":{"@type":"Answer","text":"Keep well under provider ceilings: 20-40 warm, personalised sends per mailbox per day rather than Gmail's ~500 technical cap, ramping gradually on any new or dormant mailbox. Volume is not the objective; replies per mailbox per week is the metric that matters."}},
+  {"@type":"Question","name":"How does one-click unsubscribe work?","acceptedAnswer":{"@type":"Answer","text":"The message carries List-Unsubscribe and List-Unsubscribe-Post headers with an HTTPS endpoint; Gmail and Yahoo treat the one-click POST as the required mechanism for bulk senders, and the endpoint must suppress the address within two days across every tool that sends for you, not just the one that sent the message."}},
+  {"@type":"Question","name":"What authentication records does cold outreach need?","acceptedAnswer":{"@type":"Answer","text":"SPF, DKIM and an aligned DMARC record on the sending domain, verified before volume. Outreach should run on subdomains isolated from your corporate domain, so reputation problems stay contained, with each sending domain checked with dig or MXToolbox before a campaign starts."}},
+  {"@type":"Question","name":"How should bounce and complaint signals be handled?","acceptedAnswer":{"@type":"Answer","text":"Hard bounces are suppressed permanently on first occurrence; soft bounces retry at most three times over two weeks before suppression; complaints suppress the address globally the same day. A spam-trap hit stops the acquisition channel that sourced the address until the list's origin is re-verified."}},
+  {"@type":"Question","name":"Which cadence works without becoming harassment?","acceptedAnswer":{"@type":"Answer","text":"Four to six touches over four to six weeks, stopping immediately on reply, unsubscribe or bounce, with the final touch a genuine close-the-file message. Anything beyond that burns the domain's reputation with providers and the recipient's goodwill in equal measure."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EE%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Cold Email Sequence Automation That Stays Compliant</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Email</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A compliant cold email sequence is an automated outreach programme built on documented consent where consent is required, working one-click unsubscribe plumbing, authenticated sending domains, per-mailbox volume caps, and bounce handling that stops on evidence — automation multiplies whichever sending practice you already have, good or bad.</strong> The tooling is the easy part; the compliance architecture is what separates a programme that compounds for years from a domain that gets burned in a month. This is the build order we follow on the <a href="../services/catalog/cold-email-sequence-automation.html">cold email sequence automation</a> service, step by step.</p>
+
+<h2>What compliance actually requires</h2>
+<p>The obligations come from three directions at once, and they differ:</p>
+<ul>
+<li><strong>Mailbox providers (enforced technically):</strong> Google and Yahoo's bulk-sender rules require SPF and DKIM, DMARC for bulk senders, one-click unsubscribe on marketing mail, and spam-complaint rates under 0.3% — enforced by throttling and spam-foldering, not by letters.</li>
+<li><strong>Privacy law (enforced legally):</strong> CAN-SPAM in the US is opt-out based; UK PECR distinguishes corporate subscribers from individuals; Germany and much of the EU require consent for electronic direct marketing even B2B. GDPR applies to the personal data either way — a business contact's name and work email are still personal data.</li>
+<li><strong>Contract and platform terms:</strong> most ESPs and sending APIs contractually forbid purchased lists; breach them and the account, not just the campaign, is gone.</li>
+</ul>
+<p>The practical synthesis: a single written policy per campaign stating the lawful basis per jurisdiction, a suppression list checked by every sending tool, and technical enforcement (authentication, caps, unsubscribe) that matches the promises. Outreach that is lawful in Manchester can be unlawful in Munich; the automation needs to know the difference through a region field, not a hope.</p>
+
+<h2>Consent capture: build the evidence, not just the list</h2>
+<p>Where you rely on opt-in, the record is the compliance artefact. Every captured lead stores: email, timestamp, source (form, event, content download), the exact consent text version shown, and IP or region. A consent log table in the CRM or the automation database is enough:</p>
+<pre><code>CREATE TABLE consent_log (
+  email        TEXT,
+  captured_at  TIMESTAMPTZ,
+  source       TEXT,      -- 'webinar-dec26', 'site-form-b2b'
+  consent_text TEXT,      -- versioned copy of what was shown
+  ip_country   TEXT,      -- jurisdiction routing field
+  double_optin BOOLEAN
+);
+CREATE INDEX idx_consent_email ON consent_log (email);</code></pre>
+<p>Where you rely on legitimate interest (UK/US corporate B2B), the assessment is a one-page document per campaign: who, why relevant, what expectation, what data, how long kept. It takes twenty minutes and it is the first thing any complaint process asks for. Lead capture mechanics — form to record to qualification — are covered on the <a href="../services/catalog/lead-capture-qualification-automation.html">lead capture and qualification automation</a> page; this section only adds the consent and jurisdiction fields that outreach adds downstream.</p>
+
+<h2>Unsubscribe plumbing: one-click, everywhere, in two days</h2>
+<p>The unsubscribe mechanism is a plumbing project, not a footer link. Requirements:</p>
+<ul>
+<li><strong>Headers on every message:</strong> <code>List-Unsubscribe: &lt;https://unsub.example.com/u?e=...&gt;</code> and <code>List-Unsubscribe-Post: List-Unsubscribe=One-Click</code>. Gmail and Yahoo honour the one-click POST for bulk senders; the ESP usually adds these if configured — verify by reading the raw headers of a test send.</li>
+<li><strong>Suppression is global and immediate:</strong> the endpoint writes to one suppression store, and every sending path — the sequence tool, the CRM, the n8n flows, the ESP — checks it at send time. An address that opts out of one tool but not another is the classic enforcement finding.</li>
+<li><strong>Two-day processing ceiling,</strong> honoured in practice within minutes: the endpoint is synchronous, so the opt-out lands before the next touch could fire.</li>
+<li><strong>Preference vs suppression:</strong> an opt-out of cold outreach is permanent; a "pause" option can exist for newsletters, but never for the suppression itself.</li>
+</ul>
+
+<h2>SPF, DKIM, DMARC: authenticate before you send</h2>
+<pre><code>; DNS records to verify before any volume
+dig +short TXT example.com                    # one SPF record, one only
+dig +short TXT s1._domainkey.mail.example.com # DKIM key present
+dig +short TXT _dmarc.mail.example.com        # p=quarantine; rua=...
+dig +short MX mail.example.com                # A record resolves</code></pre>
+<p>Rules that prevent the common failures: exactly one SPF record per domain (two nullify each other); DKIM selectors actually signing the mail (verify on a test send); DMARC aligned with the visible From domain. Send outreach from dedicated subdomains — <code>mail.example.com</code> for sequences, corporate <code>example.com</code> reserved for real correspondence — so a reputation problem in outreach cannot take down invoicing. Run the <a href="../services/catalog/email-deliverability-audit.html">email deliverability audit</a> checklist before the first campaign and after every domain change; the sibling post <a href="email-deliverability-audit-2026.html">Email Deliverability Audit 2026</a> walks the full record set.</p>
+
+<h2>Per-mailbox caps and warm-up</h2>
+<p>Provider ceilings (roughly 500/day for consumer Google, ~2,000 for Workspace, ~360 for Microsoft 365) are limits, not targets. The working caps we hold campaigns to:</p>
+<table>
+<tr><th>Parameter</th><th>Working value</th><th>Note</th></tr>
+<tr><td>Sends per mailbox per day</td><td>20-40</td><td>personalised, not bulk-blasted</td></tr>
+<tr><td>New/dormant mailbox ramp</td><td>5→20 over 2-3 weeks</td><td>warm with real replies, not just volume</td></tr>
+<tr><td>Mailboxes per domain</td><td>2-3</td><td>more concentrates risk on one domain</td></tr>
+<tr><td>Replies monitored</td><td>daily</td><td>reply rate is the health metric</td></tr>
+<tr><td>Spam-complaint ceiling</td><td>0.1% per send</td><td>below Google's 0.3% red line with margin</td></tr>
+</table>
+<p>Distribute volume across a small pool of mailboxes and rotate; monitor each mailbox's reply rate independently, because a single burned mailbox drags the pool. If reply rate falls below roughly 1-2% sustained, stop and diagnose list quality — throttling by providers will follow on its own schedule otherwise.</p>
+
+<h2>Sequence design: cadence that earns replies</h2>
+<p>The cadence that survives contact with recipients is short and responsive to signals:</p>
+<pre><code>Day 0   Touch 1   relevant hook, one clear ask, plain text
+Day 3   Touch 2   add the specific evidence (their context)
+Day 8   Touch 3   different angle, shorter
+Day 15  Touch 4   social proof one-liner, restate ask
+Day 30  Touch 5   close-the-file: "assuming this isn't a priority"
+
+Global stops (checked before every send):
+  - any reply received            -> stop sequence, notify owner
+  - unsubscribe / suppression hit -> stop permanently
+  - hard bounce                   -> suppress address, stop
+  - negative reply                -> stop, mark disposition</code></pre>
+<p>Content rules that are also compliance rules: a real human sender with a monitored inbox (no no-reply addresses), a subject line that does not lie about content, the sender's postal address in the footer where CAN-SPAM applies, and personalisation drawn from data you can justify holding. Personalisation fields come from the CRM sync described on the <a href="../services/catalog/crm-integration-via-api.html">CRM integration via API</a> page — enrichment must respect the same minimisation rules as sending.</p>
+
+<h2>Bounce and complaint handling</h2>
+<ul>
+<li><strong>Hard bounce (5.1.1, user unknown):</strong> suppress permanently on first occurrence. Re-sending to dead addresses is the fastest route to a spam-trap hit.</li>
+<li><strong>Soft bounce (mailbox full, temporary):</strong> retry at most three times over two weeks, then suppress.</li>
+<li><strong>Complaint (feedback loop):</strong> suppress globally the same day; log the campaign; check the complaint rate per send before the next one runs.</li>
+<li><strong>Spam-trap signal (sudden reputation drop with no volume change):</strong> stop the acquisition channel that sourced recent addresses until their origin is re-verified — list purchase leaks usually announce themselves exactly this way.</li>
+</ul>
+<p>A weekly hygiene job keeps all four behaviours from depending on anyone's memory: one query over the send and event tables, writing its output straight into the suppression table, so dead addresses and complaint sources leave the rotation the same week they signal:</p>
+<pre><code>-- weekly hygiene: any address with a hard bounce in 30 days -> suppression
+SELECT s.recipient, s.campaign_id,
+       COUNT(*) AS sends,
+       SUM(CASE WHEN e.type = 'hard_bounce' THEN 1 ELSE 0 END) AS hard_bounces,
+       SUM(CASE WHEN e.type = 'complaint'  THEN 1 ELSE 0 END) AS complaints
+FROM sends s
+JOIN events e ON e.message_id = s.message_id
+WHERE e.occurred_at &gt; now() - interval '30 days'
+GROUP BY s.recipient, s.campaign_id
+HAVING SUM(CASE WHEN e.type = 'hard_bounce' THEN 1 ELSE 0 END) &gt; 0
+    OR SUM(CASE WHEN e.type = 'complaint'  THEN 1 ELSE 0 END) &gt; 0;
+-- the result set is inserted into suppression(email, reason, suppressed_at)</code></pre>
+<p>The same job reports the list-level numbers that gate volume decisions for the week ahead: bounce rate per campaign, complaint rate per campaign, and the share of sends going to addresses with zero engagement after three touches — the early-warning cohort for list fatigue. Run it on the same day every week, and treat a rising bounce rate as a list-sourcing problem rather than a sending problem, because that is almost always what it is.</p>
+
+<h2>The n8n build</h2>
+<p>On n8n the sequence is a queue of scheduled checks plus a send path with every guard in series:</p>
+<pre><code>Schedule (every 15 min)
+  → due touches query (next touch per contact, per cadence)
+  → Suppression check (global store)      -> stop if present
+  → Jurisdiction check (consent_log)      -> skip region if basis missing
+  → Mailbox cap check (sent today < cap)  -> defer if exceeded
+  → Send (Microsoft Graph / SMTP / ESP API, per-connector throttle)
+  → Log event (send, message-id)          -> bounce/complaint webhooks
+                                              write back to suppression
+  → Schedule next touch or stop</code></pre>
+<p>Every guard is its own node so failures are visible and auditable — the pattern matches the workflow construction on the <a href="../services/catalog/n8n-workflow-design-build.html">n8n workflow design and build</a> page, with the inbound half (replies landing as webhooks) documented in <a href="n8n-webhook-integration-guide.html">the n8n webhook integration guide</a>. For teams already inside a marketing platform, the same guards map onto SFMC send classifications and journey exits — the compliance architecture is identical, only the plumbing differs.</p>
+
+<h2>Verification before volume</h2>
+<ul>
+<li><strong>Authentication:</strong> dig lookups clean; a test send's raw headers show SPF pass, DKIM pass, DMARC aligned.</li>
+<li><strong>Seed test:</strong> placement across Gmail, Outlook and a corporate filter, all primary inbox before the campaign starts.</li>
+<li><strong>Unsubscribe:</strong> one-click POST flips suppression in under a minute; the next scheduled touch for that address does not send.</li>
+<li><strong>Caps:</strong> per-mailbox counters enforced in the workflow, not in someone's spreadsheet.</li>
+<li><strong>Reputation:</strong> Google Postmaster Tools and Microsoft SNDS registered for the sending domains, checked weekly.</li>
+<li><strong>Content scoring:</strong> a spam-filter score on the template — aim for 9-10 on a 10-point tester — re-run after any template change, because one spammy phrase can shift placement for the whole pool.</li>
+<li><strong>Seed reuse:</strong> the same seed addresses every cycle, across Gmail consumer and Workspace, Outlook and at least one corporate filter, so this week's placement compares to last week's instead of to nothing.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Purchased lists.</strong> Contracts with ESPs, consent law and spam traps all break at once; there is no compliant way to make a bought list work.</li>
+<li><strong>Suppression checked in one tool only.</strong> The opt-out exists in the ESP but the CRM flow still sends — a complaint waiting to happen.</li>
+<li><strong>Sending from the corporate domain.</strong> One bad campaign and invoicing lands in spam company-wide. Subdomains exist for this.</li>
+<li><strong>Treating provider caps as targets.</strong> Hitting 500/day on a fresh mailbox is not volume, it is a throttling request.</li>
+<li><strong>One region's rules applied everywhere.</strong> The UK basis does not clear Germany; the automation needs the jurisdiction field.</li>
+<li><strong>Never cleaning the list.</strong> Bounce rates above 3-4% sustained will cost more reputation than the dead addresses were ever worth.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Is cold email to businesses legal under GDPR?</h3>
+<p>It depends on jurisdiction and basis. UK PECR permits outreach to corporate subscribers where there is a relevant business relationship or reasonable expectation; Germany and much of the EU require consent for direct electronic marketing even in B2B. The compliant position is per-jurisdiction rules in one policy, a documented legitimate-interest assessment where used, and suppression honoured everywhere.</p>
+<h3>What sending limits should each mailbox respect?</h3>
+<p>Keep well under provider ceilings: 20-40 warm, personalised sends per mailbox per day rather than Gmail's ~500 technical cap, ramping gradually on any new or dormant mailbox. Volume is not the objective; replies per mailbox per week is the metric that matters.</p>
+<h3>How does one-click unsubscribe work?</h3>
+<p>The message carries List-Unsubscribe and List-Unsubscribe-Post headers with an HTTPS endpoint; Gmail and Yahoo treat the one-click POST as the required mechanism for bulk senders, and the endpoint must suppress the address within two days across every tool that sends for you, not just the one that sent the message.</p>
+<h3>What authentication records does cold outreach need?</h3>
+<p>SPF, DKIM and an aligned DMARC record on the sending domain, verified before volume. Outreach should run on subdomains isolated from your corporate domain, so reputation problems stay contained, with each sending domain checked before a campaign starts.</p>
+<h3>How should bounce and complaint signals be handled?</h3>
+<p>Hard bounces are suppressed permanently on first occurrence; soft bounces retry at most three times over two weeks before suppression; complaints suppress the address globally the same day. A spam-trap hit stops the acquisition channel that sourced the address until the list's origin is re-verified.</p>
+<h3>Which cadence works without becoming harassment?</h3>
+<p>Four to six touches over four to six weeks, stopping immediately on reply, unsubscribe or bounce, with the final touch a genuine close-the-file message. Anything beyond that burns the domain's reputation with providers and the recipient's goodwill in equal measure.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/cold-email-sequence-automation.html">cold email sequence automation service page</a> covers this as a managed build; the <a href="../services/catalog/email-deliverability-audit.html">email deliverability audit</a> is the pre-flight every campaign should pass. On this blog: <a href="email-deliverability-audit-2026.html">Email Deliverability Audit 2026</a>, <a href="hubspot-lead-scoring-model.html">HubSpot Lead Scoring Model</a> and <a href="n8n-workflow-automation-patterns.html">n8n Workflow Automation Patterns</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Google Email Sender Guidelines — bulk sender requirements including one-click unsubscribe and 0.3% spam threshold</li>
+<li>Yahoo Sender Hub — equivalent bulk-sender requirements</li>
+<li>UK ICO — electronic mail marketing guidance under PECR and UK GDPR</li>
+<li>RFC 8058 — One-Click Unsubscribe for List-Unsubscribe headers</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your current sending setup and campaign goals. We build the compliant sequence infrastructure — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

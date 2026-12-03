@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dedicated IP Warm-Up and Recovery Playbook</title>
+<meta name="description" content="The dedicated IP warm-up and recovery playbook: a 30-45 day ramp schedule, volume thresholds, Postmaster watchpoints, blacklist delisting, SFMC notes.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="dedicated ip warm up, email deliverability recovery, ip blacklist removal, postmaster tools, email volume ramp, sfmc dedicated ip warmup">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/email-deliverability-warm-up.html">
+<meta property="og:title" content="Dedicated IP Warm-Up and Recovery Playbook">
+<meta property="og:description" content="A 30-45 day warm-up schedule, the thresholds that gate each ramp step, Postmaster watchpoints, blacklist recovery steps and the SFMC enterprise specifics.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Dedicated IP Warm-Up and Recovery Playbook",
+ "description": "A 30-45 day warm-up schedule, the thresholds that gate each ramp step, Postmaster watchpoints, blacklist recovery steps and the SFMC enterprise specifics.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/email-deliverability-warm-up.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How long does a dedicated IP warm-up take?","acceptedAnswer":{"@type":"Answer","text":"Thirty days is the floor for a clean list and steady cadence; forty-five is the realistic plan for B2B or mixed-quality lists. The schedule is gated by metrics, not the calendar — a ramp step that produces bounces or complaints above threshold holds until they clear, however many days that takes."}},
+  {"@type":"Question","name":"What volume increases are safe during warm-up?","acceptedAnswer":{"@type":"Answer","text":"Roughly double every two to three days while metrics hold, never more than 50% per step, and always to progressively wider engagement cohorts. The most engaged recipients go first; unengaged and re-permission segments wait for the final steps."}},
+  {"@type":"Question","name":"What should we watch in Google Postmaster Tools during a warm-up?","acceptedAnswer":{"@type":"Answer","text":"Domain reputation, IP reputation and spam rate, checked after every send. Domain reputation dropping to Low is a stop signal and resets the ramp; a spam rate above 0.1% needs a list-source investigation before the next step."}},
+  {"@type":"Question","name":"How do we recover from a blacklist listing?","acceptedAnswer":{"@type":"Answer","text":"Identify the list and the reason, fix the cause (trap hits mean an acquisition-source problem, not a sending problem), then request delisting with the remediation documented. Spamhaus delistings require evidence the cause is fixed; re-listing after a hasty request lasts far longer than the first one."}},
+  {"@type":"Question","name":"Does SFMC handle warm-up differently?","acceptedAnswer":{"@type":"Answer","text":"The mechanics are the same; the specifics are the Sender Authentication Package, IP pools per business unit, and the fact that a dedicated IP on an Enterprise 2.0 account cannot be shared between business units. Multi-brand estates plan warm-up stagger by brand before contracting."}},
+  {"@type":"Question","name":"Can we warm up a new IP by migrating an old reputation?","acceptedAnswer":{"@type":"Answer","text":"No. IP reputation does not transfer; the new IP starts cold regardless of the domain's history. The domain helps — an authenticated, established domain warms faster than a new one — but the IP earns its own reputation from its own sends."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Dedicated IP Warm-Up and Recovery Playbook</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
+<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+
+<p><strong>A dedicated IP has no reputation at birth, and mailbox providers treat unknown senders with suspicion by default — so a warm-up is the controlled process of proving, send by send, that this IP deserves inbox placement.</strong> The companion discipline is recovery: what to do when the warm-up went too fast, when a campaign poisoned the pool, or when a listing appears. Both are runbook work, not art. This is the playbook we run — on the GUS Education institutional senders including Arden University, LSBF and GISMA, and the shared-college infrastructure delivered with OculusIT across 200+ colleges — where warm-ups are seasonal, staggered and audited.</p>
+
+<h2>Why warm-up works: the provider's point of view</h2>
+<p>Mailbox providers score sending IPs on volume trajectory, complaint and bounce behaviour, authentication and engagement. A brand-new IP sending 500,000 messages on day one has no history to explain that volume, so it is treated as an attack pattern — throttled, bulked or blocked. A warm-up works because it shows the provider a <em>consistent, slowly growing volume with good engagement</em>, which is the signature of a legitimate sender. Three consequences follow, and they are the rules behind every step below:</p>
+<ul>
+<li><strong>Consistency beats bursts.</strong> A steady daily volume at each step reads as normal; one giant weekly blast reads as a pattern break.</li>
+<li><strong>Engaged recipients first.</strong> Opens, replies and folder pulls from the first sends teach the filter that this IP's mail is wanted. Unengaged recipients teach the opposite.</li>
+<li><strong>Mistakes are remembered.</strong> A complaint spike or trap hit during warm-up sets the IP's reputation back disproportionately, because there is no positive history to absorb it.</li>
+</ul>
+<p>One expectation to set before starting: <strong>IP reputation does not transfer</strong>. Moving from a shared pool to a dedicated IP, or migrating providers, starts the clock at zero for the IP even if the domain is well established. An authenticated, long-lived domain does help the IP warm faster — the signals reinforce — but the IP earns its own record.</p>
+
+<h2>The 30–45 day ramp schedule</h2>
+<p>The schedule below is our standard for a dedicated IP ramping to roughly 200,000 messages per day, adjusted per client's actual target. It assumes a clean, consented list and steady daily cadence. B2B-heavy and mixed-quality lists run the same shape over 45 days with each step held one extra cycle.</p>
+<pre><code>Day    Daily volume     Cohort added
+1-2    1,000            Most engaged: 30-day openers and clickers
+3-4    2,000            + 60-day engaged
+5-7    4,000            + 90-day engaged
+8-10   8,000            + active base, opened in 6 months
+11-14  16,000           + engaged base per brand/programme
+15-21  40,000           + healthy inactive (clicked 3-6m ago)
+22-30  100,000          + rest of active consent base
+31-45  200,000          + warm reactivation and re-permission cohorts</code></pre>
+<p>The schedule is <strong>gated by metrics, not the calendar</strong>. Each step holds until its checks pass; a failing step repeats, and a badly failing step steps back. The gates:</p>
+<ul>
+<li><strong>Hard bounce rate under 2%</strong> per send — above that, the list source is the problem and volume is the last thing to touch.</li>
+<li><strong>Complaint rate under 0.1%</strong> — approaching Google's published 0.3% spam threshold is a stop-and-investigate, because the next step compounds it.</li>
+<li><strong>No sustained throttling or deferral waves</strong> from major providers — 4xx deferrals climbing over consecutive sends means the step was too big.</li>
+<li><strong>Domain reputation Medium or High</strong> in Postmaster Tools, and inbox placement holding on the seed list.</li>
+</ul>
+<p>When a step fails, the response is ordered: hold volume flat for two to three days; if metrics recover, resume; if they worsen, drop back one step. What we never do during warm-up is introduce a new acquisition source — every cohort added should be from sources already proven on the previous steps.</p>
+
+<h2>Postmaster watchpoints: what to record after every send</h2>
+<p>Reputation data is the dashboard of a warm-up, and the discipline is recording, not glancing. After every send during the ramp we log, per IP and domain:</p>
+<table>
+<tr><th>Signal</th><th>Source</th><th>Healthy</th><th>Stop signal</th></tr>
+<tr><td>Domain reputation</td><td>Google Postmaster Tools</td><td>High / Medium</td><td>Low — reset the ramp</td></tr>
+<tr><td>IP reputation</td><td>Postmaster Tools / SNDS</td><td>High / Medium</td><td>Low or falling two sends running</td></tr>
+<tr><td>Spam rate</td><td>Postmaster Tools</td><td>&lt; 0.1%</td><td>&gt; 0.3% — Google's threshold</td></tr>
+<tr><td>Authentication</td><td>Postmaster Tools / DMARC reports</td><td>&gt; 95% aligned</td><td>Alignment failures after DNS changes</td></tr>
+<tr><td>Seed placement</td><td>Inbox seed test</td><td>Primary inbox, all providers</td><td>Any provider bulked two tests running</td></tr>
+</table>
+<p>The trend is the signal: one soft reading after a large step is noise, two consecutive is a pattern, and the log is what distinguishes them. DMARC aggregate reports deserve a specific mention — during any DNS or branding change they are the fastest evidence of alignment breakage, and they arrive daily without any tooling beyond the report mailbox.</p>
+
+<h2>Provider-specific behaviour: Gmail, Outlook and corporate filters</h2>
+<p>The major receivers fail differently, and a warm-up that treats them as one audience misreads its own results:</p>
+<ul>
+<li><strong>Gmail:</strong> the most engagement-sensitive. Its reputation tiers respond quickly to positive signals — replies, pulls to primary, moves out of spam — and equally quickly to complaints. Watch the consumer-versus-Workspace split too: a B2B list full of Workspace domains behaves differently from a consumer-heavy one, and Postmaster Tools reads them together.</li>
+<li><strong>Outlook and Microsoft:</strong> stricter on IP history and sensitive to volume spikes; deferral waves from Microsoft often mean the last step was too large, and SNDS is the only window into why. Junk placement that persists despite good Postmaster numbers is usually a Microsoft-side content-filter judgement — vary the template, not just the volume.</li>
+<li><strong>Corporate filters (Proofpoint, Mimecast and peers):</strong> invisible in Postmaster dashboards but decisive for B2B placement. They weigh URL reputation, attachment behaviour and domain age, and they cache judgements for days. Seed tests should include at least one filtered corporate address, because a clean Gmail reading says nothing about a list of finance directors.</li>
+</ul>
+
+<h2>Recovery: the blacklist and reputation playbook</h2>
+<p>Recovery starts with diagnosis, because the fix depends on the cause:</p>
+<ul>
+<li><strong>Trap hit (Spamhaus, SpamCop, Barracuda):</strong> a trap hit means a list-quality failure — a purchased or scraped source, an old unpruned segment, or a reactivated dead domain. The fix is at the source: stop the offending acquisition channel, prune the affected cohort, and only then request delisting with the remediation documented. Spamhaus in particular requires evidence the cause is fixed; a hasty request followed by re-listing is far more damaging than the first listing.</li>
+<li><strong>Complaint-driven listing (provider-specific blocks):</strong> diagnosed from Postmaster/feedback loops. The fix is the sending pattern: volume down, targeting to engaged cohorts, and a review of what the last campaigns asked for. Delisting requests to providers like Outlook/Microsoft go through their sender support process with the SNDS data attached.</li>
+<li><strong>Reputation trough without listing:</strong> the common warm-up failure. Volume down a step, cohorts back to the most engaged, cadence steady, and hold until the trend recovers. No delisting request applies; the reputation is earned back.</li>
+</ul>
+<p>The standing rule across all three: <strong>fix the cause before the request</strong>. Delisting without remediation is a short lease — re-listing happens faster and with less patience each time, and repeat listings are what push an IP into the long-memory blocks that take quarters, not weeks, to unwind.</p>
+
+<h2>SFMC and enterprise specifics</h2>
+<p>On Salesforce Marketing Cloud the playbook gains four enterprise specifics:</p>
+<ul>
+<li><strong>The Sender Authentication Package first.</strong> SAP covers the SPF/SenderID records, DKIM CNAMEs against your subdomains, and reply-mail management. No warm-up should start before SAP is live and verified with a lookup — warming an unauthenticated IP builds reputation you will then have to rebuild.</li>
+<li><strong>IP pools per brand or business unit.</strong> Where several brands send from one account, IP pools keep reputations separate — a seasonal blast by one brand should not tax another brand's transactional stream. Pools are configured at send-classification level, so the plan belongs in the account design, not in a mid-crisis change.</li>
+<li><strong>Enterprise 2.0 constraints:</strong> a dedicated IP cannot be shared between business units, so a multi-brand estate buying dedicated IPs is buying one per high-volume brand — and each needs its own warm-up, staggered so they do not overlap in the same seasonal window. On the education estates this is the admissions-season collision problem, and the stagger is planned a term ahead.</li>
+<li><strong>Dormancy on dedicated IPs.</strong> A dedicated IP that goes quiet for months decays; between intakes, a low-volume steady drip to engaged subscribers maintains the reputation far more cheaply than re-warming each season.</li>
+</ul>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Warming with the full list.</strong> Unengaged recipients in the first sends convert the ramp into spam-folder placement and complaints.</li>
+<li><strong>Calendar-driven ramps.</strong> The schedule is gated by metrics; a failing step held to a calendar date digs the hole deeper.</li>
+<li><strong>New acquisition sources mid-warm-up.</strong> Unproven sources carry trap risk into the IP's most impressionable weeks.</li>
+<li><strong>Delisting without remediation.</strong> Fix the source first; repeat listings are the expensive ones.</li>
+<li><strong>Multi-brand warm-ups overlapping.</strong> Stagger brand ramps, especially in the same seasonal window; shared infrastructure shares consequences.</li>
+<li><strong>No drip between seasons.</strong> Dormancy decays a dedicated IP; a small steady send maintains it.</li>
+<li><strong>Ignoring DMARC reports during DNS changes.</strong> Alignment breakage is invisible in sending metrics until placement drops; the reports show it on day one.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>How long does a dedicated IP warm-up take?</h3>
+<p>Thirty days is the floor for a clean list and steady cadence; forty-five is realistic for B2B or mixed-quality lists. The schedule is metric-gated, so a step producing bounces or complaints holds until they clear — the calendar is the outer bound, not the driver.</p>
+<h3>What volume increases are safe during warm-up?</h3>
+<p>Roughly doubling every two to three days while metrics hold, never more than 50% per step, with each increase widening the cohort progressively from most-engaged to full consent base. New acquisition sources never join mid-ramp; they wait until the IP has a proven record on known sources.</p>
+<h3>What should we watch in Google Postmaster Tools?</h3>
+<p>Domain reputation, IP reputation and spam rate after every send, plus DMARC aggregate reports during any DNS change. A domain reputation reading of Low is a stop-and-reset signal; a spam rate above 0.1% needs a list-source investigation before the next ramp step.</p>
+<h3>How do we recover from a blacklist listing?</h3>
+<p>Identify the list and its cause, fix the cause — trap hits mean a list-source problem, not a sending problem — then request delisting with the remediation documented. Providers like Spamhaus require evidence the cause is fixed, and a hasty request that leads to re-listing costs far more than the first listing.</p>
+<h3>Does SFMC handle warm-up differently?</h3>
+<p>The mechanics are identical; the specifics are the Sender Authentication Package before the first send, IP pools keeping brand reputations separate, Enterprise 2.0 rules preventing a dedicated IP being shared between business units, and staggered multi-brand warm-ups planned before contracting. Between seasons, a low-volume drip maintains the IP.</p>
+<h3>Can we warm up a new IP by migrating an old reputation?</h3>
+<p>No — IP reputation does not transfer between IPs or providers. An authenticated, established domain helps the new IP warm faster, but the IP itself earns its record from its own sends, which is why the cohort-first ramp and the metric gates are not negotiable.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/email-deliverability-audit.html">email deliverability audit catalogue page</a> lists the audit and remediation work we deliver. Sibling posts: <a href="sfmc-email-deliverability.html">SFMC deliverability: SAP, dedicated IPs and warm-up schedules</a> for the platform-specific half, <a href="email-deliverability-audit-2026.html">the full email deliverability audit methodology</a>, and <a href="sfmc-subscriber-management.html">SFMC subscriber management</a> for the list hygiene that keeps warm IPs warm.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>Google Postmaster Tools — domain and IP reputation, spam rate documentation</li>
+<li>Microsoft SNDS and Outlook.com sender support — complaint data and delisting process</li>
+<li>Spamhaus — policy documentation on listings and delisting requirements</li>
+<li>help.salesforce.com — Sender Authentication Package, IP pools and business unit IP behaviour</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your sending profile and what your IP reputation is doing. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). Engagement terms: 20% on signature, balance Net 14.</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

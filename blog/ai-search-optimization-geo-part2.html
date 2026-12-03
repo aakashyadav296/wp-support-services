@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics</title>
+<meta name="description" content="Measure GEO/AEO properly: prompt-set design, citation-share baselines, AI crawler access (GPTBot, PerplexityBot) and monthly reporting discipline.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="geo measurement, aeo tracking, ai citations tracking, gptbot robots.txt, perplexitybot, chatgpt citations, ai search visibility reporting">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/ai-search-optimization-geo-part2.html">
+<meta property="og:title" content="GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics">
+<meta property="og:description" content="The measurement half of generative engine optimisation: fixed prompt sets, citation share and position, crawler access verification, and the monthly reporting cadence that produces a real trend line.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics",
+ "description": "Measure GEO/AEO properly: prompt-set design, citation-share baselines, AI crawler access (GPTBot, PerplexityBot) and monthly reporting discipline.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/ai-search-optimization-geo-part2.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"What is the primary metric for generative engine optimisation?","acceptedAnswer":{"@type":"Answer","text":"Citation share: the percentage of a fixed prompt set for which an AI engine cites your domain in its answer, tracked per engine. It is the generative equivalent of share of voice, and unlike rankings it measures presence inside the answer rather than position in a list nobody scrolls past."}},
+  {"@type":"Question","name":"How large should a measurement prompt set be?","acceptedAnswer":{"@type":"Answer","text":"50 to 100 prompts covering your revenue topics, split across informational, comparison and transactional intents, written the way customers actually ask. The set stays fixed for at least two quarters so the trend line means something, with a 20% rotation each quarter to retire stale prompts and admit new ones."}},
+  {"@type":"Question","name":"Which AI crawlers must be allowed to reach a site?","acceptedAnswer":{"@type":"Answer","text":"GPTBot and OAI-SearchBot for OpenAI's training and search indexes, PerplexityBot for Perplexity, ClaudeBot for Anthropic, and Google-Extended where you want control over Gemini grounding — while Googlebot itself must stay open for AI Overviews. Blocking the crawlers and hoping for citations is a contradiction."}},
+  {"@type":"Question","name":"How do you baseline citation performance?","acceptedAnswer":{"@type":"Answer","text":"Run the full prompt set against each engine on a fixed day of the month, record the answer, every cited URL, and the position of your domain among citations. That first month is the baseline; every later month is compared against it. Without the baseline, later numbers have no denominator."}},
+  {"@type":"Question","name":"Can AI referral traffic be measured in analytics?","acceptedAnswer":{"@type":"Answer","text":"Partially. ChatGPT and Perplexity referrals appear with distinct referrers and can be segmented, but the volume is directional only — users copy links, and some engines strip referrers. Treat referral traffic as a secondary signal and citation share as the primary one."}},
+  {"@type":"Question","name":"How often should GEO reporting run, and what does it contain?","acceptedAnswer":{"@type":"Answer","text":"Monthly, on a fixed date, with the same prompt set and engines: citation share per engine, first-cited position share, competitor share, citation accuracy errors found, and crawler-access checks. One page, trend lines against baseline, and actions tied to the pages that lost citations."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics</h1>
+   <div class="meta">By The People Meet Team · December 3, 2026 · <span class="blog-tag">GEO/AEO</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>GEO measurement is the practice of tracking whether AI answer engines cite your pages — and whether they cite them accurately — using a fixed prompt set, per-engine citation share, and a monthly cadence that produces a trend line; rankings, impressions and raw traffic are the vanity metrics here, because an AI answer collapses ten blue links into one response and the only visibility that counts is being inside it.</strong> This is the measurement half of the discipline; the content half — quotable definitions, structured answers, entity clarity — is covered in <a href="how-to-get-cited-by-chatgpt-perplexity.html">how to get cited by ChatGPT and Perplexity</a> and delivered through the <a href="../services/catalog/ai-search-optimization-geo.html">AI search optimisation (GEO)</a> service. Measurement without a fixed method produces anecdotes; this piece is the method.</p>
+
+<h2>What GEO/AEO measurement is</h2>
+<p>Generative engine optimisation (GEO) and answer engine optimisation (AEO) share one measurable object: the citation. When a user asks ChatGPT, Perplexity, Google's AI Overviews or Copilot a question in your category, the engine either cites your domain in the answer or it does not. The measurement stack has four metrics:</p>
+<ul>
+<li><strong>Citation share:</strong> cited prompts ÷ total prompts, per engine. The headline number.</li>
+<li><strong>First-cited share:</strong> how often your domain appears among the first citations rather than the fifth — position inside the answer correlates with follow-through.</li>
+<li><strong>Competitor share:</strong> the same two numbers for named competitors, so "our 12%" has a denominator and a direction.</li>
+<li><strong>Citation accuracy:</strong> when you are cited, does the engine state correct things about you? Wrong pricing or an old positioning line cited confidently is worse than absence.</li>
+</ul>
+<p>Why it matters commercially: query behaviour is already split — a growing share of informational and comparison queries ends inside an AI surface without a click-through. If the answer engine is the new front page, citation share is the share of the front page you own. And unlike classic SEO, the mechanism is auditable: the same prompt asked a month apart either cites you or it does not, on the record.</p>
+
+<h2>Designing the prompt set</h2>
+<p>The prompt set is the instrument; build it like one:</p>
+<ul>
+<li><strong>50-100 prompts</strong> covering the topics that generate revenue — product categories, comparison questions ("best X for Y"), problem questions ("how to fix X"), and brand queries.</li>
+<li><strong>Three intents in a deliberate mix:</strong> roughly 50% informational, 30% comparison, 20% transactional. Engines cite differently by intent; a set that is all informational flatters content sites and hides commercial gaps.</li>
+<li><strong>Written as customers ask,</strong> not as marketers write: "why is my wordpress site slow after migration", not "WordPress post-migration performance remediation strategies".</li>
+<li><strong>Per-engine consideration:</strong> prompts that trigger AI Overviews on Google may be answered differently by Perplexity; keep one set but record per-engine answers — differences are themselves findings.</li>
+<li><strong>Fixed for two quarters,</strong> with 20% rotation per quarter: retire prompts that no longer reflect the business, admit new ones, and record the change in the report so the trend is interpreted honestly.</li>
+</ul>
+<p>Log the set in a versioned file or sheet — prompt ID, intent text, target topic, competitor list — so anyone can re-run the instrument and get comparable numbers.</p>
+
+<h2>Baselining and the monthly run</h2>
+<p>The first run is the baseline, and it exists to give every later number a denominator. The run protocol is deliberately boring:</p>
+<ul>
+<li><strong>Fixed day each month</strong> (engines drift week to week; the date is the constant).</li>
+<li><strong>Logged-out, clean sessions</strong> per engine, ideally from the same region as your market.</li>
+<li><strong>Record per prompt:</strong> the answer text or a screenshot, every cited URL in order, your domain's position among citations, competitor presence, and any factual error about your business.</li>
+<li><strong>Compute the four metrics</strong> and store one row per prompt per engine. A spreadsheet is fine; the discipline matters more than the tooling.</li>
+</ul>
+<table>
+<tr><th>Metric</th><th>Definition</th><th>Healthy direction</th></tr>
+<tr><td>Citation share</td><td>cited prompts ÷ prompts, per engine</td><td>trending up against baseline</td></tr>
+<tr><td>First-cited share</td><td>your domain in the first 2 citations</td><td>growing share of total citations</td></tr>
+<tr><td>Competitor share</td><td>same, computed for 2-3 rivals</td><td>your delta narrowing or positive</td></tr>
+<tr><td>Accuracy errors</td><td>incorrect facts stated about you</td><td>zero; each one gets a correction task</td></tr>
+</table>
+<p>Automation can carry parts of this — scheduled API calls where the engine offers one, browser automation where it does not — but keep screenshots for a sample; answers change, and the evidence is the screenshot, not the memory.</p>
+<p>One row per prompt per engine, in a schema stable enough to plot against itself for years:</p>
+<pre><code>run_date, engine, prompt_id, intent,
+cited            -- yes/no
+cited_urls       -- ordered list as the engine showed them
+our_position     -- 1..n, or empty when uncited
+competitor_cited -- named competitors present in the answer
+accuracy_error   -- description or blank
+answer_ref       -- screenshot filename / response id</code></pre>
+<p>The schema looks dull and that is its virtue: three years from now the trend line still resolves, because the columns never moved. Teams that log prose notes instead of columns lose the ability to compare by the second month.</p>
+
+<h2>Crawler access: the gate you control</h2>
+<p>Citations require the engine to have read your pages. The gate is robots.txt, and the defaults matter:</p>
+<pre><code># robots.txt — the AI-crawler section
+User-agent: GPTBot          # OpenAI training index
+Allow: /
+User-agent: OAI-SearchBot   # OpenAI search index
+Allow: /
+User-agent: ChatGPT-User    # live user-fetch in ChatGPT
+Allow: /
+User-agent: PerplexityBot   # Perplexity index
+Allow: /
+User-agent: ClaudeBot       # Anthropic index
+Allow: /
+
+User-agent: Google-Extended # Gemini grounding; decide deliberately
+Allow: /</code></pre>
+<p>Googlebot itself must remain open regardless — AI Overviews are served from Google's own index, so blocking Google-Extended while allowing Googlebot keeps classic search alive. Two operational checks belong in the monthly run: fetch robots.txt and assert the agents are not disallowed (a CDN rule or WAF update silently blocking AI user-agents is a common regression), and grep the last 30 days of server logs for the agents' hits. An edge rule that blocks them is invisible in analytics but fatal to citation share — and Cloudflare's AI-bot blocking features make this an active, deliberate decision, not a default.</p>
+
+<h2>Content structure that survives verification</h2>
+<p>Measurement tells you where you are not cited; structure usually explains why. The attributes engines extract reliably — and that the on-page standards on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema markup</a> page systematise — are worth restating as the checklist behind the metrics:</p>
+<ul>
+<li><strong>A quotable definition in the first 100 words</strong> of every money page: the sentence an engine can lift verbatim with attribution intact.</li>
+<li><strong>Numbers with provenance:</strong> statistics with a named source; engines preferentially cite claims they can ground.</li>
+<li><strong>Question-formatted subheads</strong> that match the prompt set's phrasing, answered directly in the first sentence below.</li>
+<li><strong>Dates on updates</strong> — engines weight freshness for anything time-sensitive.</li>
+<li><strong>Entity clarity:</strong> consistent name, author, and about-page signals so the engine can attribute the claim to a real organisation. The analytics layer that ties citations to downstream behaviour sits on the <a href="../services/catalog/google-analytics-search-console-setup.html">Google Analytics and Search Console setup</a> page.</li>
+</ul>
+<p>Where content production itself needs to keep pace — answer-shaped briefs, refresh cycles, citation monitoring feeding back into the editorial queue — that is the pipeline described on the <a href="../services/catalog/seo-content-pipeline-automation.html">SEO content pipeline automation</a> page.</p>
+
+<h2>Interpreting movement</h2>
+<p>Numbers only help when their causes are read correctly. Four patterns cover most months:</p>
+<ul>
+<li><strong>Single-prompt noise:</strong> one prompt flipping cited/uncited is usually the engine re-sampling, not your content changing. React to movements that hold across a cluster of related prompts, not to single rows.</li>
+<li><strong>Engine drift:</strong> all engines move their answers weekly as models update. When your share falls on every engine at once, suspect your side (a crawler block, a page restructure); when it falls on one engine only, suspect the engine and verify before rebuilding anything.</li>
+<li><strong>Competitor entry:</strong> a competitor appearing in answers you used to own almost always traces to a new, well-structured page of theirs. Read the page; the cause is usually legible — a cleaner definition, better data, fresher date.</li>
+<li><strong>Crawler regression:</strong> the silent killer. A drop across many prompts with no content change warrants the robots.txt and log checks before any content work — it is the only cause that fixes in five minutes.</li>
+</ul>
+<p>Resist explaining every movement. A monthly instrument on 50-100 prompts has noise built in; the report exists to catch real trends and regressions, not to narrate variance. Two consecutive months of movement in one direction is a signal; one month is weather.</p>
+
+<h2>Monthly reporting discipline</h2>
+<p>The report is one page, on a fixed date, with the trend against baseline as its spine:</p>
+<ul>
+<li><strong>Citation share per engine,</strong> this month vs baseline vs last month.</li>
+<li><strong>Changes explained:</strong> for every prompt where citation was gained or lost, the cited page and the likely cause (content refresh, competitor move, engine drift, crawler block).</li>
+<li><strong>Accuracy errors found</strong> and the correction task each one opened — a mis-stated price in an AI answer is a support ticket you have not received yet.</li>
+<li><strong>Crawler-access check:</strong> robots.txt assertions pass; log hits from AI agents non-zero.</li>
+<li><strong>Referral context:</strong> AI-surface referrals as a directional secondary line, never as the headline.</li>
+</ul>
+<p>An action threshold keeps the report operational rather than decorative: a drop of more than 10 percentage points in citation share on any engine triggers an investigation that month, not next quarter. For estates with many properties — the OculusIT college network among them, where dozens of institutional sites compete for the same "best online degree" prompt space — the same instrument runs per property, and the roll-up shows whether a loss is sitewide or single-property.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Tracking rankings and calling it GEO.</strong> Rankings measure the list; AI answers remove the list. Measure the answer.</li>
+<li><strong>Changing the prompt set every month.</strong> Without a constant instrument there is no trend, only anecdotes.</li>
+<li><strong>Blocking AI crawlers while expecting citations.</strong> The contradiction is invisible in dashboards and total in effect.</li>
+<li><strong>Measuring ChatGPT only.</strong> Perplexity and AI Overviews behave differently and index differently; one engine is one data point.</li>
+<li><strong>No baseline.</strong> "We got cited 30% of the time" means nothing without the first month's denominator.</li>
+<li><strong>Counting mentions without URLs.</strong> A brand mention with no citation is not visitable; track citations to pages.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>What is the primary metric for generative engine optimisation?</h3>
+<p>Citation share: the percentage of a fixed prompt set for which an AI engine cites your domain in its answer, tracked per engine. It is the generative equivalent of share of voice, and unlike rankings it measures presence inside the answer rather than position in a list nobody scrolls past.</p>
+<h3>How large should a measurement prompt set be?</h3>
+<p>50 to 100 prompts covering your revenue topics, split across informational, comparison and transactional intents, written the way customers actually ask. The set stays fixed for at least two quarters so the trend line means something, with a 20% rotation each quarter.</p>
+<h3>Which AI crawlers must be allowed to reach a site?</h3>
+<p>GPTBot and OAI-SearchBot for OpenAI's training and search indexes, PerplexityBot for Perplexity, ClaudeBot for Anthropic, and Google-Extended where you want control over Gemini grounding — while Googlebot itself must stay open for AI Overviews. Blocking the crawlers and hoping for citations is a contradiction.</p>
+<h3>How do you baseline citation performance?</h3>
+<p>Run the full prompt set against each engine on a fixed day of the month, record the answer, every cited URL, and the position of your domain among citations. That first month is the baseline; every later month is compared against it. Without the baseline, later numbers have no denominator.</p>
+<h3>Can AI referral traffic be measured in analytics?</h3>
+<p>Partially. ChatGPT and Perplexity referrals appear with distinct referrers and can be segmented, but the volume is directional only — users copy links, and some engines strip referrers. Treat referral traffic as a secondary signal and citation share as the primary one.</p>
+<h3>How often should GEO reporting run, and what does it contain?</h3>
+<p>Monthly, on a fixed date, with the same prompt set and engines: citation share per engine, first-cited position share, competitor share, citation accuracy errors found, and crawler-access checks. One page, trend lines against baseline, and actions tied to the pages that lost citations.</p>
+
+<p><strong>Keep reading:</strong> the <a href="../services/catalog/ai-search-optimization-geo.html">AI search optimisation (GEO) service page</a> covers measurement and content work as one programme; part one of this pair is <a href="how-to-get-cited-by-chatgpt-perplexity.html">How to Get Cited by ChatGPT and Perplexity</a>. The measurement habits above slot directly into the monthly cadence of <a href="../services/catalog/website-care-reports-performance-audits.html">website care, reports and performance audits</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>OpenAI documentation — GPTBot, OAI-SearchBot and ChatGPT-User crawler purposes</li>
+<li>Perplexity documentation — PerplexityBot user agent and indexing behaviour</li>
+<li>Anthropic documentation — ClaudeBot crawler and robots.txt controls</li>
+<li>Google documentation — Google-Extended control and AI Overviews grounding</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your domain and top prompts. We build the measurement instrument and first baseline report — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>

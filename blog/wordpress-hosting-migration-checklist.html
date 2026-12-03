@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Hosting Migration Checklist with Zero Data Loss | The People Meet</title>
+<meta name="description" content="Complete WordPress hosting migration checklist: inventory, DNS TTL planning, file and database transfer, search-replace pitfalls, cutover checklist, rollback procedure. Zero data loss guarantee.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg">
+<meta name="keywords" content="wordpress hosting migration, migrate wordpress host, wordpress migration checklist, zero downtime migration, wordpress host transfer, dns cutover wordpress">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hosting-migration-checklist.html">
+<meta property="og:title" content="WordPress Hosting Migration Checklist with Zero Data Loss">
+<meta property="og:description" content="A production-grade migration runbook covering inventory, DNS TTL strategy, file/database transfer, search-replace safety, cutover verification, and tested rollback.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261201f">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Hosting Migration Checklist with Zero Data Loss",
+ "description": "A production-grade migration runbook covering inventory, DNS TTL strategy, file/database transfer, search-replace safety, cutover verification, and tested rollback.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"The People Meet"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hosting-migration-checklist.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How long should DNS TTL be before a migration?","acceptedAnswer":{"@type":"Answer","text":"Set TTL to 300 seconds (5 minutes) at least 24 hours before cutover. Some registrars and DNS providers enforce minimums of 1 hour or cache longer; verify the actual propagated TTL with dig +trace. After cutover, keep TTL low for 24 hours, then raise to 3600+."}},
+  {"@type":"Question","name":"What is the safest way to transfer a large WordPress database?","acceptedAnswer":{"@type":"Answer","text":"Use wp-cli with --single-transaction and --quick flags for the dump, compress with gzip -9, transfer via rsync over SSH or scp, then import with wp db import. For databases over 2 GB, use mydumper/myloader for parallel dump/restore. Never use phpMyAdmin for production migrations — it times out and truncates."}},
+  {"@type":"Question","name":"How do I handle search-replace for domain changes without breaking serialized data?","acceptedAnswer":{"@type":"Answer","text":"Use wp-cli search-replace with --all-tables --precise. It unserializes, replaces, and re-serializes correctly. Never run raw SQL REPLACE on wp_options, wp_postmeta, or wp_usermeta — it corrupts serialized arrays and objects. For multisite, include --network and run per subsite."}},
+  {"@type":"Question","name":"What constitutes a valid rollback trigger during migration?","acceptedAnswer":{"@type":"Answer","text":"Any of: (1) Critical plugin/theme fatal error on new host after cache flush. (2) Database import incomplete or corrupted (row count mismatch > 0.1%). (3) SSL/TLS handshake failures on new host. (4) Email delivery broken (test transactional + marketing). (5) Core Web Vitals regression > 20% on RUM sample. Rollback must be executable in under 10 minutes."}},
+  {"@type":"Question","name":"Should I migrate files and database simultaneously?","acceptedAnswer":{"@type":"Answer","text":"No. Transfer files first (rsync -avz --delete), verify checksums, then transfer database. The file set must be frozen during database dump. If files change during dump, you get orphaned attachments or missing assets. Use a maintenance mode page or read-only database during the final sync."}},
+  {"@type":"Question","name":"How do I verify the migration succeeded before DNS cutover?","acceptedAnswer":{"@type":"Answer","text":"Test against the new host IP directly using hosts file or curl --resolve. Check: (1) Home page 200, correct HTML. (2) wp-admin loads, no console errors. (3) 5 random posts/pages render. (4) Forms submit. (5) WooCommerce cart/checkout (if applicable). (6) Search works. (7) Media library loads. (8) Scheduled cron fires. (9) No PHP errors in logs. (10) Redis object cache hit rate > 80%."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261201f">
+<link rel="stylesheet" href="../css/support.css?v=20261201f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='43' font-size='34' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261201f">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/popup.css?v=20261203d">
+<link rel="stylesheet" href="../css/nav.css?v=20261201f">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261203c"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Hosting Migration Checklist with Zero Data Loss</h1>
+   <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
+<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+
+<p><strong>A hosting migration is a data integrity event, not a server switch. The files and database must arrive bit-for-bit identical, the domain must resolve to the new origin without a window of split-brain, and the rollback must be tested before the first byte moves.</strong> This checklist is the exact runbook we execute for the OculusIT university network (200+ sites, zero data loss incidents) and the GUS multi-brand estate (Arden, Law, LSBF, GISMA, UCW).</p>
+
+<h2>Phase 0: Inventory and Baseline (T-7 Days)</h2>
+<p>Capture the complete current state. This is your rollback target and your verification checklist.</p>
+
+<pre><code>#!/usr/bin/env bash
+# inventory.sh — run on current production host
+set -euo pipefail
+
+OUTDIR="/tmp/migration-inventory-$(date +%F)"
+mkdir -p "${OUTDIR}"
+
+# 1. WordPress core
+wp core version > "${OUTDIR}/wp-version.txt"
+wp core verify-checksums > "${OUTDIR}/core-checksums.txt" 2>&1
+
+# 2. Active theme + version
+wp theme list --status=active --format=csv > "${OUTDIR}/active-theme.csv"
+
+# 3. All plugins + versions + update status
+wp plugin list --format=csv > "${OUTDIR}/plugins.csv"
+
+# 4. PHP version and modules
+php -v > "${OUTDIR}/php-version.txt"
+php -m | sort > "${OUTDIR}/php-modules.txt"
+
+# 5. MySQL version and config
+mysql --version > "${OUTDIR}/mysql-version.txt"
+mysql -e "SHOW VARIABLES LIKE 'sql_mode';" > "${OUTDIR}/sql-mode.txt"
+mysql -e "SHOW VARIABLES LIKE 'max_allowed_packet';" > "${OUTDIR}/max-packet.txt"
+
+# 6. Redis version and memory
+redis-cli INFO server | grep redis_version > "${OUTDIR}/redis-version.txt"
+redis-cli INFO memory | grep used_memory_human > "${OUTDIR}/redis-memory.txt"
+
+# 7. nginx/Apache config (relevant vhosts)
+cp /etc/nginx/sites-enabled/* "${OUTDIR}/nginx-vhosts/" 2>/dev/null || true
+cp /etc/apache2/sites-enabled/* "${OUTDIR}/apache-vhosts/" 2>/dev/null || true
+
+# 8. wp-config.php (redacted)
+grep -v -E "(DB_PASSWORD|AUTH_KEY|SECURE_AUTH_KEY|LOGGED_IN_KEY|NONCE_KEY|AUTH_SALT|SECURE_AUTH_SALT|LOGGED_IN_SALT|NONCE_SALT)" \
+  /var/www/html/wp-config.php > "${OUTDIR}/wp-config-redacted.php"
+
+# 9. Disk usage
+df -h > "${OUTDIR}/disk-usage.txt"
+du -sh /var/www/html/* > "${OUTDIR}/dir-sizes.txt"
+
+# 10. Database size and table counts
+wp db size --tables --human-readable > "${OUTDIR}/db-sizes.txt"
+wp db query "SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema=DATABASE() ORDER BY table_rows DESC;" > "${OUTDIR}/table-rows.txt"
+
+# 11. Cron jobs
+wp cron event list --format=csv > "${OUTDIR}/cron-jobs.csv"
+
+# 12. SSL certificate expiry
+openssl x509 -in /etc/letsencrypt/live/example.com/cert.pem -noout -dates > "${OUTDIR}/ssl-expiry.txt"
+
+echo "Inventory complete in ${OUTDIR}"
+</code></pre>
+
+<p>Store this inventory in version control (private repo) or encrypted object storage. You will compare the new host against it.</p>
+
+<h2>Phase 1: DNS TTL Strategy (T-24 Hours)</h2>
+<p>DNS propagation is the only variable you cannot control. Minimise its impact:</p>
+<ol>
+<li><strong>Lower TTL to 300 seconds</strong> on all A/AAAA/CNAME records for the domain and www subdomain at least 24 hours before cutover. Verify with <code>dig +trace example.com</code> that the authoritative nameservers return the new TTL.</li>
+<li><strong>Add the new host IP as a secondary A record</strong> (if your DNS provider supports weighted records) or create a <code>migrate.example.com</code> subdomain pointing to the new IP for direct testing.</li>
+<li><strong>Document the current TTL and provider</strong>. Some registrars (GoDaddy, Network Solutions) enforce minimums of 1 hour regardless of zone settings. Cloudflare, Route53, DNSMadeEasy, and Google Cloud DNS honour 300s.</li>
+<li><strong>Prepare the rollback DNS change</strong> — a script or API call that restores the old IP in under 60 seconds.</li>
+</ol>
+
+<h2>Phase 2: New Host Provisioning (T-12 Hours)</h2>
+<p>Provision the new host to match the inventory exactly. Use infrastructure as code (Terraform, Ansible, Helm) so the new host is a deterministic replica.</p>
+
+<h3>Critical Parity Checks</h3>
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Component</th><th style="padding:8px;border:1px solid #e5e5ea;">Must Match Inventory</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">PHP version (minor)</td><td style="padding:8px;border:1px solid #e5e5ea;">Yes — 8.3.x exactly</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">PHP extensions</td><td style="padding:8px;border:1px solid #e5e5ea;">All modules from inventory</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">MySQL/MariaDB version</td><td style="padding:8px;border:1px solid #e5e5ea;">Same major.minor</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">sql_mode</td><td style="padding:8px;border:1px solid #e5e5ea;">Exact string match</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">max_allowed_packet</td><td style="padding:8px;border:1px solid #e5e5ea;">Equal or larger</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Redis version</td><td style="padding:8px;border:1px solid #e5e5ea;">Same major.minor</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">nginx/Apache version</td><td style="padding:8px;border:1px solid #e5e5ea;">Same major</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">SSL/TLS config</td><td style="padding:8px;border:1px solid #e5e5ea;">Same protocols, ciphers, HSTS</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">OPcache settings</td><td style="padding:8px;border:1px solid #e5e5ea;">memory_consumption, max_accelerated_files</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">PHP-FPM pool sizing</td><td style="padding:8px;border:1px solid #e5e5ea;">max_children, start_servers, max_requests</td></tr>
+</tbody>
+</table>
+
+<h3>wp-config.php on New Host</h3>
+<p>Generate from template, injecting only environment-specific values:</p>
+<pre><code># Database (new host credentials)
+define('DB_NAME', 'wp_production');
+define('DB_USER', 'wp_prod_user');
+define('DB_PASSWORD', '${NEW_DB_PASSWORD}');
+define('DB_HOST', 'localhost:3306');
+define('DB_CHARSET', 'utf8mb4');
+define('DB_COLLATE', 'utf8mb4_unicode_ci');
+
+# Salts — generate NEW unique salts for the new host
+# wp config shuffle-salts will do this
+
+# Environment constants
+define('WP_ENV', 'production');
+define('DISABLE_WP_CRON', true);
+define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);
+define('WP_REDIS_DATABASE', 0);
+define('WP_REDIS_PREFIX', 'prod:');
+define('WP_CACHE_KEY_SALT', 'example-com-prod');
+
+# File system
+define('FS_METHOD', 'direct');
+define('WP_AUTO_UPDATE_CORE', false);
+
+# Debug (off in production)
+define('WP_DEBUG', false);
+define('WP_DEBUG_LOG', false);
+define('WP_DEBUG_DISPLAY', false);
+</code></pre>
+
+<h2>Phase 3: File Transfer (T-6 Hours)</h2>
+<p>Transfer the entire WordPress installation. Use rsync with checksum verification.</p>
+
+<pre><code>#!/usr/bin/env bash
+# sync-files.sh — run from OLD host to NEW host
+set -euo pipefail
+
+OLD_HOST="old.example.com"
+NEW_HOST="new.example.com"
+WEB_ROOT="/var/www/html"
+EXCLUDES="--exclude='wp-content/cache/*' --exclude='wp-content/upgrade/*' --exclude='.git/' --exclude='node_modules/' --exclude='*.log' --exclude='wp-config.php'"
+
+# 1. Initial sync (can run while site is live)
+rsync -avz --progress --checksum ${EXCLUDES} ${WEB_ROOT}/ ${NEW_HOST}:${WEB_ROOT}/
+
+# 2. Verify checksums on a sample
+ssh ${NEW_HOST} "find ${WEB_ROOT} -type f -name '*.php' | head -20 | xargs md5sum" > /tmp/new-checksums.txt
+find ${WEB_ROOT} -type f -name '*.php' | head -20 | xargs md5sum > /tmp/old-checksums.txt
+diff -u /tmp/old-checksums.txt /tmp/new-checksums.txt && echo "Sample checksums match"
+
+# 3. Final sync (requires maintenance mode or read-only DB)
+# Enable maintenance mode on OLD host
+wp maintenance-mode activate --path=${WEB_ROOT}
+
+# Final rsync with delete (removes files deleted on old)
+rsync -avz --progress --checksum --delete ${EXCLUDES} ${WEB_ROOT}/ ${NEW_HOST}:${WEB_ROOT}/
+
+# 4. Full checksum manifest (run on both, compare)
+ssh ${NEW_HOST} "find ${WEB_ROOT} -type f -exec md5sum {} + | sort -k2" > /tmp/new-manifest.txt
+find ${WEB_ROOT} -type f -exec md5sum {} + | sort -k2 > /tmp/old-manifest.txt
+diff -u /tmp/old-manifest.txt /tmp/new-manifest.txt > /tmp/manifest-diff.txt
+
+if [[ -s /tmp/manifest-diff.txt ]]; then
+  echo "MANIFEST MISMATCH — investigate before proceeding"
+  exit 1
+fi
+
+echo "File transfer complete and verified"
+</code></pre>
+
+<h3>Critical: wp-config.php is NOT synced</h3>
+<p>The new host uses its own wp-config.php (generated in Phase 2). Never copy the old wp-config.php — it contains old DB credentials, old salts, and old environment constants.</p>
+
+<h2>Phase 4: Database Transfer (T-2 Hours)</h2>
+<p>Dump, compress, transfer, import, verify. Zero tolerance for data loss.</p>
+
+<pre><code>#!/usr/bin/env bash
+# migrate-db.sh — run from OLD host
+set -euo pipefail
+
+OLD_HOST="old.example.com"
+NEW_HOST="new.example.com"
+DB_NAME="wp_production"
+DUMP_FILE="/tmp/wp-migration-$(date +%F-%H%M).sql"
+
+# 1. Put old site in maintenance mode (already done from file sync)
+# wp maintenance-mode activate
+
+# 2. Dump with single transaction and quick (no memory buffering)
+wp db export "${DUMP_FILE}" --single-transaction --quick --add-drop-table --allow-root
+
+# 3. Compress
+gzip -9 "${DUMP_FILE}"
+DUMP_GZ="${DUMP_FILE}.gz"
+
+# 4. Verify dump integrity
+zcat "${DUMP_GZ}" | head -5
+zcat "${DUMP_GZ}" | tail -5
+wp db size --human-readable  # Compare with import later
+
+# 5. Transfer via rsync (resumable, checksummed)
+rsync -avz --progress --checksum "${DUMP_GZ}" ${NEW_HOST}:/tmp/
+
+# 6. On NEW host: import
+ssh ${NEW_HOST} << 'REMOTE'
+set -euo pipefail
+DUMP_GZ="/tmp/wp-migration-$(date +%F-%H%M).sql.gz"
+wp db import "${DUMP_GZ}" --allow-root
+# Verify row counts match
+wp db query "SELECT table_name, table_rows FROM information_schema.tables WHERE table_schema='wp_production' ORDER BY table_rows DESC;" > /tmp/new-table-rows.txt
+REMOTE
+
+# 7. Compare table row counts
+scp ${NEW_HOST}:/tmp/new-table-rows.txt /tmp/new-table-rows.txt
+diff -u /tmp/table-rows.txt /tmp/new-table-rows.txt > /tmp/row-diff.txt
+
+if [[ -s /tmp/row-diff.txt ]]; then
+  echo "ROW COUNT MISMATCH — investigate"
+  cat /tmp/row-diff.txt
+  exit 1
+fi
+
+echo "Database transfer complete and verified"
+</code></pre>
+
+<h3>For Large Databases (>2 GB)</h3>
+<p>Use <code>mydumper</code> and <code>myloader</code> for parallel dump/restore:</p>
+<pre><code># On OLD host
+mydumper --host=localhost --user=wp_user --password='***' --database=wp_production \
+  --outputdir=/tmp/mydump --threads=4 --compress --rows=100000
+
+# Transfer the /tmp/mydump directory
+rsync -avz /tmp/mydump/ ${NEW_HOST}:/tmp/mydump/
+
+# On NEW host
+myloader --host=localhost --user=wp_user --password='***' --database=wp_production \
+  --directory=/tmp/mydump --threads=4 --overwrite-tables
+</code></pre>
+
+<h2>Phase 5: Search-Replace (Domain/URL Updates)</h2>
+<p>If the domain changes (rare for host migrations, common for staging→production), run search-replace on the NEW host only. If the domain stays the same, skip this phase.</p>
+
+<pre><code># On NEW host only
+wp search-replace 'old-domain.com' 'new-domain.com' --all-tables --precise --allow-root
+wp search-replace 'http://old-domain.com' 'https://new-domain.com' --all-tables --precise --allow-root
+wp search-replace '//old-domain.com' '//new-domain.com' --all-tables --precise --allow-root
+</code></pre>
+
+<p><strong>Never run raw SQL REPLACE.</strong> It corrupts serialized data in <code>wp_options</code>, <code>wp_postmeta</code>, <code>wp_usermeta</code>, and custom tables. The <code>--precise</code> flag handles PHP serialization correctly.</p>
+
+<h2>Phase 6: Pre-Cutover Verification (T-30 Minutes)</h2>
+<p>Test the new host directly using <code>curl --resolve</code> or a hosts file entry. Do not rely on DNS yet.</p>
+
+<pre><code>#!/usr/bin/env bash
+# verify-new-host.sh
+set -euo pipefail
+
+NEW_IP="203.0.113.10"
+DOMAIN="example.com"
+HOST_HEADER="Host: ${DOMAIN}"
+
+check() {
+  local name="$1"
+  local url="$2"
+  local expected="$3"
+  local result
+  result=$(curl -s -o /dev/null -w "%{http_code}" --resolve "${DOMAIN}:443:${NEW_IP}" -H "${HOST_HEADER}" "https://${DOMAIN}${url}")
+  if [[ "${result}" == "${expected}" ]]; then
+    echo "✓ ${name}: ${result}"
+  else
+    echo "✗ ${name}: got ${result}, expected ${expected}"
+    exit 1
+  fi
+}
+
+# 1. Home page
+check "Home page" "/" "200"
+
+# 2. wp-admin (should redirect to login)
+check "wp-admin" "/wp-admin/" "302"
+
+# 3. Login page
+check "Login page" "/wp-login.php" "200"
+
+# 4. Random posts (get 5 post URLs from sitemap or DB)
+for post_url in $(wp post list --post_type=post --status=publish --posts_per_page=5 --field=url --allow-root --path=/var/www/html); do
+  check "Post: ${post_url}" "${post_url}" "200"
+done
+
+# 5. REST API
+check "REST API root" "/wp-json/" "200"
+
+# 6. Media library (sample)
+check "Media library" "/wp-admin/upload.php" "302"  # redirects to login
+
+# 7. Search
+check "Search" "/?s=test" "200"
+
+# 8. Forms (if contact form 7, gravity forms, etc.)
+# check "Contact form" "/contact/" "200"
+
+# 9. WooCommerce (if present)
+# check "Shop page" "/shop/" "200"
+# check "Cart" "/cart/" "200"
+# check "Checkout" "/checkout/" "302"
+
+# 10. PHP error log (last 50 lines — should be clean)
+ssh ${NEW_HOST} "tail -50 /var/log/php-fpm/error.log | grep -v '^$'" && echo "✗ PHP errors found" || echo "✓ PHP error log clean"
+
+# 11. Redis hit rate
+redis_hit_rate=$(ssh ${NEW_HOST} "redis-cli INFO stats | awk -F: '/keyspace_hits/{h=\$2} /keyspace_misses/{m=\$2} END{printf \"%.1f\", h/(h+m)*100}'")
+echo "✓ Redis hit rate: ${redis_hit_rate}%"
+
+# 12. Cron test
+ssh ${NEW_HOST} "cd /var/www/html && wp cron event run --due-now --allow-root" && echo "✓ Cron executed"
+
+echo "All pre-cutover checks passed"
+</code></pre>
+
+<h2>Phase 7: Cutover (T-0)</h2>
+<p>The moment of truth. Execute in order:</p>
+
+<ol>
+<li><strong>Final file sync</strong> (if any uploads occurred during migration window): <code>rsync -avz --checksum --delete ...</code></li>
+<li><strong>Final database sync</strong> (if writes occurred): repeat Phase 4 for incremental changes, or use binary log replication for zero-downtime.</li>
+<li><strong>Flush all caches on new host</strong>:
+<pre><code>wp cache flush --allow-root
+wp redis flush --allow-root
+# nginx cache
+ssh ${NEW_HOST} "rm -rf /var/cache/nginx/*"
+# OPcache
+ssh ${NEW_HOST} "systemctl reload php8.3-fpm"
+</code></pre>
+</li>
+<li><strong>Disable maintenance mode on old host</strong>: <code>wp maintenance-mode deactivate</code></li>
+<li><strong>Switch DNS</strong>: Update A/AAAA records to new IP. If using weighted records, shift 100% weight to new IP.</li>
+<li><strong>Monitor DNS propagation</strong>: <code>watch -n 10 "dig +short example.com"</code> from multiple locations.</li>
+</ol>
+
+<h2>Phase 8: Post-Cutover Verification (T+5 Minutes to T+24 Hours)</h2>
+
+<table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;">
+<thead><tr style="background:#f5f5f7;"><th style="padding:8px;border:1px solid #e5e5ea;">Check</th><th style="padding:8px;border:1px solid #e5e5ea;">Method</th><th style="padding:8px;border:1px solid #e5e5ea;">Pass Criteria</th></tr></thead>
+<tbody>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Home page loads</td><td style="padding:8px;border:1px solid #e5e5ea;">curl from 3 regions</td><td style="padding:8px;border:1px solid #e5e5ea;">200, correct HTML, < 2s TTFB</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">wp-admin accessible</td><td style="padding:8px;border:1px solid #e5e5ea;">Browser login</td><td style="padding:8px;border:1px solid #e5e5ea;">Dashboard loads, no JS errors</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Forms submit</td><td style="padding:8px;border:1px solid #e5e5ea;">Test each form</td><td style="padding:8px;border:1px solid #e5e5ea;">Entry recorded, email sent</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">WooCommerce flow</td><td style="padding:8px;border:1px solid #e5e5ea;">Cart → Checkout → Order</td><td style="padding:8px;border:1px solid #e5e5ea;">Order created, payment captured (test mode)</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Search works</td><td style="padding:8px;border:1px solid #e5e5ea;">Search queries</td><td style="padding:8px;border:1px solid #e5e5ea;">Results return, no 500s</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Media uploads</td><td style="padding:8px;border:1px solid #e5e5ea;">Upload image</td><td style="padding:8px;border:1px solid #e5e5ea;">File in uploads, serves via CDN</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Scheduled jobs</td><td style="padding:8px;border:1px solid #e5e5ea;">wp cron event list</td><td style="padding:8px;border:1px solid #e5e5ea;">Next run times updating</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">SSL/TLS</td><td style="padding:8px;border:1px solid #e5e5ea;">SSL Labs test</td><td style="padding:8px;border:1px solid #e5e5ea;">A+ grade, no chain issues</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Email delivery</td><td style="padding:8px;border:1px solid #e5e5ea;">Test transactional + marketing</td><td style="padding:8px;border:1px solid #e5e5ea;">Delivered, SPF/DKIM/DMARC pass</td></tr>
+<tr><td style="padding:8px;border:1px solid #e5e5ea;">Core Web Vitals (RUM)</td><td style="padding:8px;border:1px solid #e5e5ea;">Search Console / GA4</td><td style="padding:8px;border:1px solid #e5e5ea;">No regression > 20% at 75th percentile</td></tr>
+</tbody>
+</table>
+
+<h2>Phase 9: Rollback Procedure (Tested Before Migration)</h2>
+<p>If any Phase 8 check fails critically, execute rollback immediately. This must be rehearsed in staging.</p>
+
+<pre><code>#!/usr/bin/env bash
+# rollback.sh — execute on decision
+set -euo pipefail
+
+OLD_IP="198.51.100.5"
+NEW_IP="203.0.113.10"
+DOMAIN="example.com"
+
+# 1. Switch DNS back to old IP (API call or manual)
+# Example for Cloudflare:
+curl -X PUT "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/dns_records/${RECORD_ID}" \
+  -H "Authorization: Bearer ${CF_TOKEN}" \
+  -H "Content-Type: application/json" \
+  --data '{"type":"A","name":"'${DOMAIN}'","content":"'${OLD_IP}'","ttl":300,"proxied":false}'
+
+# 2. Verify DNS propagation (should be fast with 300s TTL)
+# 3. Flush caches on OLD host
+wp cache flush --allow-root
+wp redis flush --allow-root
+systemctl reload php8.2-fpm  # old PHP version
+
+# 4. Disable maintenance mode on OLD host (if somehow enabled)
+wp maintenance-mode deactivate --allow-root
+
+# 5. Verify old host serves traffic
+curl -s -o /dev/null -w "%{http_code}" --resolve "${DOMAIN}:443:${OLD_IP}" "https://${DOMAIN}/" | grep -q 200 && echo "Rollback verified"
+
+echo "Rollback complete. Old host is live."
+</code></pre>
+
+<p>Rollback target: <strong>under 10 minutes</strong> from decision to verified old host serving traffic.</p>
+
+<h2>Common Migration Pitfalls</h2>
+<ul>
+<li><strong>Forgetting to lower DNS TTL.</strong> 4-hour TTL means 4 hours of split traffic after cutover. Some users hit old host, some new. Sessions break, carts break, caches diverge.</li>
+<li><strong>Using phpMyAdmin for database export/import.</strong> Times out on large databases, truncates silently, corrupts UTF-8. Use wp-cli or mydumper/myloader.</li>
+<li><strong>Running raw SQL search-replace.</strong> Breaks serialized data. Always use <code>wp search-replace --precise</code>.</li>
+<li><strong>Not verifying row counts after import.</strong> A partial import with no error (MySQL max_allowed_packet too low) leaves missing data. Row count diff catches this.</li>
+<li><strong>Copying wp-config.php.</strong> Old DB credentials, old salts, old Redis prefix. The new host cannot connect or shares cache with old.</li>
+<li><strong>Skipping the pre-cutover verification.</strong> "It worked in staging" is not a guarantee. Test the actual new host IP directly.</li>
+<li><strong>No rollback rehearsal.</strong> The first time you run rollback should not be during a production incident.</li>
+<li><strong>Migrating during peak traffic.</strong> Schedule for lowest traffic window (typically 02:00-04:00 local time).</li>
+<li><strong>Ignoring email delivery.</strong> New host IP has no reputation. Warm it up or use a transactional email service (SendGrid, Mailgun, SES) with dedicated IPs.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<p><strong>How long should DNS TTL be before a migration?</strong> Set TTL to 300 seconds (5 minutes) at least 24 hours before cutover. Some registrars and DNS providers enforce minimums of 1 hour or cache longer; verify the actual propagated TTL with dig +trace. After cutover, keep TTL low for 24 hours, then raise to 3600+.</p>
+<p><strong>What is the safest way to transfer a large WordPress database?</strong> Use wp-cli with --single-transaction and --quick flags for the dump, compress with gzip -9, transfer via rsync over SSH or scp, then import with wp db import. For databases over 2 GB, use mydumper/myloader for parallel dump/restore. Never use phpMyAdmin for production migrations — it times out and truncates.</p>
+<p><strong>How do I handle search-replace for domain changes without breaking serialized data?</strong> Use wp-cli search-replace with --all-tables --precise. It unserializes, replaces, and re-serializes correctly. Never run raw SQL REPLACE on wp_options, wp_postmeta, or wp_usermeta — it corrupts serialized arrays and objects. For multisite, include --network and run per subsite.</p>
+<p><strong>What constitutes a valid rollback trigger during migration?</strong> Any of: (1) Critical plugin/theme fatal error on new host after cache flush. (2) Database import incomplete or corrupted (row count mismatch > 0.1%). (3) SSL/TLS handshake failures on new host. (4) Email delivery broken (test transactional + marketing). (5) Core Web Vitals regression > 20% on RUM sample. Rollback must be executable in under 10 minutes.</p>
+<p><strong>Should I migrate files and database simultaneously?</strong> No. Transfer files first (rsync -avz --delete), verify checksums, then transfer database. The file set must be frozen during database dump. If files change during dump, you get orphaned attachments or missing assets. Use a maintenance mode page or read-only database during the final sync.</p>
+<p><strong>How do I verify the migration succeeded before DNS cutover?</strong> Test against the new host IP directly using hosts file or curl --resolve. Check: (1) Home page 200, correct HTML. (2) wp-admin loads, no console errors. (3) 5 random posts/pages render. (4) Forms submit. (5) WooCommerce cart/checkout (if applicable). (6) Search works. (7) Media library loads. (8) Scheduled cron fires. (9) No PHP errors in logs. (10) Redis object cache hit rate > 80%.</p>
+
+<p>Related reading: our <a href="../blog/wordpress-staging-environment-guide.html">staging environment guide</a> covers the environment that validates migrations, and the <a href="../services/catalog/wordpress-migration-hosting.html">WordPress migration hosting service</a> executes this checklist end to end. For database-specific work, see the <a href="../services/catalog/database-cleanup-query-optimization.html">database cleanup service</a>.</p>
+
+<div class="cta-box">
+<h3>Need a Zero-Data-Loss Migration?</h3>
+<p>We run the full checklist — inventory, sync, verify, cutover, monitor — with measured rollback times. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver). 20% on signature, balance Net 14.</p>
+<a href="../contact.html" class="btn btn-primary">Request Migration Audit →</a>
+</div>
+
+<div class="cta-box" style="margin:46px 0 10px;">
+  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 The People Meet. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261201f"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261201f"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261203d"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+</body>
+</html>
