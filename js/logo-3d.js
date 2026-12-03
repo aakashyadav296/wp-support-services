@@ -257,6 +257,9 @@
 
       /* anchor positions: hero start + dock target (nav brand) */
       var anchor = { heroX: 0, heroY: 0, dockX: 0, dockY: 0, dockScale: 0.34 };
+      // Cache header element reference
+      var heroHeader = document.querySelector('header.sec.dark.hero');
+      
       function measure() {
         var hr = hero.getBoundingClientRect();
         var heroW = Math.max(hr.width, 320);
@@ -269,6 +272,12 @@
           anchor.dockY = br.top + (br.height - 190 * anchor.dockScale) / 2 - 4;
         } else {
           anchor.dockX = 16; anchor.dockY = 14;
+        }
+        // Store initial header position
+        if (heroHeader && anchor.headerY === undefined) {
+          var hr2 = heroHeader.getBoundingClientRect();
+          anchor.headerY = hr2.top;
+          anchor.headerH = hr2.height;
         }
       }
       measure();
@@ -331,52 +340,46 @@
         resizeT = setTimeout(function () { measure(); size(); if (heroVisible || docked) renderer.render(scene, camera); }, 140);
       });
 
-      function tick() {
-        requestAnimationFrame(tick);
-        if (document.hidden) return; /* tab hidden: render pause */
-        if (!heroVisible && !docked) return; /* IO pause: hero out of view */
-        var delta = 1 / 60;
-        var ease = 1 - Math.pow(0.0016, delta);
+            function tick() {
+        var p = Math.max(0, Math.min(1, (scrollY - heroVisibleTop) / heroVisibleH));
+        cur.p += (p - cur.p) * 0.08;
+        cur.mx += (target.mx - cur.mx) * 0.08;
+        cur.my += (target.my - cur.my) * 0.08;
 
-        cur.p += (target.p - cur.p) * ease;
-        cur.mx += (target.mx - cur.mx) * (ease * 0.7);
-        cur.my += (target.my - cur.my) * (ease * 0.7);
-
-        var p = cur.p;
-        var pE = p * p * (3 - 2 * p); /* smoothstep */
-
-        /* base state: slow hero float */
-        var t = performance.now() * 0.001;
-        var floatY = reduce ? 0 : Math.sin(t * 0.9) * 0.06;
-        var floatR = reduce ? 0 : t * 0.18;
-
-        /* morph on scroll: Y/Z rotation + squeeze + ring counter-tilt */
-        group.rotation.y = floatR + pE * Math.PI * 1.45 + cur.mx * 0.45;
-        group.rotation.x = floatY + pE * 0.34 + cur.my * 0.3;
-        group.rotation.z = pE * 0.5;
-        var squeeze = 1 - Math.sin(pE * Math.PI) * 0.22;
-        core.scale.set(1 + Math.sin(pE * Math.PI) * 0.12, squeeze, 1 + Math.sin(pE * Math.PI) * 0.12);
-        wire.scale.setScalar(core.scale.x);
-        for (var i = 0; i < rings.length; i++) {
-          rings[i].rotation.z += (i % 2 ? 0.0016 : -0.0012);
-          rings[i].rotation.x = ringBase(rings[i]) + pE * 0.9;
-        }
+        /* hero visible gate */
+        heroVisible = scrollY < heroVisibleTop + heroVisibleH * 0.9;
+        if (heroVisible && !host.classList.contains('visible')) host.classList.add('visible');
+        if (!heroVisible && !docked) host.classList.remove('visible');
 
         /* dock transform */
-        var s = 1 - pE * (1 - anchor.dockScale);
-        var x = anchor.heroX + (anchor.dockX - anchor.heroX) * pE;
-        var y = anchor.heroY + (anchor.dockY - anchor.heroY) * pE;
+        var s = 1 - cur.p * (1 - anchor.dockScale);
+        var x = anchor.heroX + (anchor.dockX - anchor.heroX) * cur.p;
+        var y = anchor.heroY + (anchor.dockY - anchor.heroY) * cur.p;
+
         host.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
 
-        var shouldDock = p > 0.985;
-        if (shouldDock !== docked) {
-          docked = shouldDock;
-          document.documentElement.classList.toggle('is-logo-docked', docked);
+        /* HEADER FLOW: hero header fades out and moves up as logo docks */
+        if (heroHeader && anchor.headerY !== undefined) {
+          var headerProgress = Math.min(1, cur.p * 1.2); // header animates slightly faster
+          var headerY = anchor.headerY - anchor.headerH * headerProgress;
+          var headerOpacity = Math.max(0, 1 - headerProgress * 1.5);
+          heroHeader.style.transform = 'translate3d(0,' + headerY.toFixed(1) + 'px,0)';
+          heroHeader.style.opacity = headerOpacity.toFixed(3);
+          heroHeader.style.transition = 'none'; // we control it via rAF
         }
 
-        renderer.render(scene, camera);
-      }
-      function ringBase(r) {
+        /* docked state */
+        var wasDocked = docked;
+        docked = cur.p > 0.95;
+        if (docked !== wasDocked) {
+          document.documentElement.classList.toggle('is-logo-docked', docked);
+          if (docked) { host.style.opacity = '0'; host.style.pointerEvents = 'none'; }
+          else { host.style.opacity = ''; host.style.pointerEvents = ''; }
+        }
+
+        if (heroVisible || docked) renderer.render(scene, camera);
+        rafId = requestAnimationFrame(tick);
+      }      function ringBase(r) {
         if (r.__baseRX == null) r.__baseRX = r.rotation.x;
         return r.__baseRX;
       }
