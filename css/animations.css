@@ -57,7 +57,7 @@ p,li { text-wrap: pretty; }
   color:#fff; overflow-y:auto; overscroll-behavior:contain; }
 .mega-overlay.is-open { display:block; animation:wpsFade .22s ease both; }
 @keyframes wpsFade { from{opacity:0} to{opacity:1} }
-.mega-inner { max-width:1280px; margin:0 auto; padding:32px 28px 80px; }
+.mega-inner { max-width:1280px; margin:0 auto; padding:20px 28px 48px; }
 .mega-top { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:8px; }
 .mega-top h2 { font-size:clamp(22px, 1.8vw, 30px); letter-spacing:-.02em; margin:0; font-weight:700; background:linear-gradient(90deg, #fff, #2997ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
 .mega-count { font-size:11px; color:rgba(255,255,255,.55); font-weight:500; }
@@ -71,23 +71,21 @@ p,li { text-wrap: pretty; }
   padding:8px 18px; cursor:pointer; font:inherit; font-size:12px; font-weight:500;
   transition:background .2s ease, border .2s ease, color .2s ease; }
 .mega-close:hover { background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.4); }
-.mega-actions { display:flex; gap:10px; margin:20px 0 28px; flex-wrap:wrap; }
+.mega-actions { display:flex; gap:8px; margin:14px 0 20px; flex-wrap:wrap; }
 .mega-actions a { color:#fff; text-decoration:none; font-size:13px; font-weight:500; border:1px solid rgba(41,151,255,.35);
   padding:9px 18px; border-radius:980px; background:linear-gradient(135deg, rgba(41,151,255,.12), rgba(139,92,246,.12));
   transition:all .2s ease; }
 .mega-actions a:hover { background:linear-gradient(135deg, rgba(41,151,255,.25), rgba(139,92,246,.25)); border-color:rgba(41,151,255,.6); transform:translateY(-1px); box-shadow:0 4px 12px rgba(41,151,255,.2); }
-.mega-cats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 48px; }
-@media (max-width:1000px){ .mega-cats{grid-template-columns:repeat(2,1fr)} }
-@media (max-width:640px){ .mega-cats{grid-template-columns:1fr} }
-.mega-cat { opacity:0; transform:translateY(16px); animation:wpsRise .6s cubic-bezier(.16,1,.3,1) both;
-  animation-delay:calc(var(--ci,0) * 50ms); }
-.mega-cat h3 { font-size:12px; font-weight:700; color:#2997ff; margin:0 0 14px; letter-spacing:-.01em; text-transform:uppercase; }
-.mega-cat ul { list-style:none; padding:0; margin:0; }
+.mega-cats { display:flex; flex-direction:column; gap:14px; }
+.mega-cat { opacity:0; transform:translateY(12px); animation:wpsRise .5s cubic-bezier(.16,1,.3,1) both;
+  animation-delay:calc(var(--ci,0) * 35ms); }
+.mega-cat h3 { font-size:10px; font-weight:700; color:#2997ff; margin:0 0 7px; letter-spacing:.06em; text-transform:uppercase; }
+.mega-cat ul { list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:5px; }
 .mega-cat li { margin:0; }
-.mega-cat a { display:block; padding:9px 10px; color:rgba(255,255,255,.82); text-decoration:none;
-  font-size:13px; line-height:1.4; border-radius:8px; border-bottom:none;
-  background:transparent; transition:all .15s ease; }
-.mega-cat a:hover { color:#2997ff; background:rgba(41,151,255,.08); padding-left:10px; }
+.mega-cat a { display:inline-block; padding:4px 10px; color:rgba(255,255,255,.78); text-decoration:none;
+  font-size:11.5px; line-height:1.3; border-radius:980px; border:1px solid rgba(255,255,255,.09);
+  background:rgba(255,255,255,.04); transition:all .14s ease; white-space:nowrap; }
+.mega-cat a:hover { color:#fff; background:rgba(41,151,255,.22); border-color:rgba(41,151,255,.55); transform:translateY(-1px); }
 .mega-empty { color:rgba(255,255,255,.5); padding:40px 0; text-align:center; font-size:14px; }
 
 /* ── CHAT handoff states (no dead-end errors) ── */
