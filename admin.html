@@ -13,12 +13,32 @@
 <link rel="stylesheet" href="css/admin.css?v=20261201f">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: {
+              forest: '#0F5132',
+              forestDark: '#0A3622',
+              teal: '#0D9488',
+              tealDark: '#0B7A70',
+              slate: '#0F172A',
+              mist: '#F8FAFC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+<script>
   window.TPM_PAYPAL_CONFIG = { clientId: 'YOUR_PAYPAL_CLIENT_ID', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
 </script>
 <link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
 <link rel="stylesheet" href="css/footer.css?v=20261203w">
 </head>
 <body class="admin-body">
+<div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <!-- ── passcode gate (courtesy gate; the API is bound to the local Docker origin) ── -->
 <div class="adm-gate" id="adm-gate">
@@ -157,6 +177,11 @@
     </div>
 
   <div id="adm-view-crm" hidden>
+   <div class="adm-crm-bar">
+    <p class="api-status"><span id="api-dot" class="api-dot api-off"></span><span id="api-label">Checking ticket API&hellip;</span></p>
+    <span class="crm-counts">Leads <b id="nav-lead-badge">0</b> &middot; Tickets <b id="nav-ticket-badge">0</b></span>
+    <button type="button" class="adm-crm-refresh" onclick="refreshAll()">Refresh CRM</button>
+   </div>
 <section id="view-leads" class="space-y-6">
 
       <!-- KPI strip -->

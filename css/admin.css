@@ -163,3 +163,16 @@
 .adm-tab:hover { background: #f1f5f9; color: #0f172a; }
 .adm-tab.active { background: rgba(13,148,136,.12); border-color: rgba(13,148,136,.35); color: #0D9488; }
 #adm-view-crm .adv-hero { display: none; } /* the CRM sits inside the console; no second hero */
+
+/* CRM status bar inside the admin portal */
+.adm-crm-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; background: #fff; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font-size: 12.5px; color: #475569; }
+.api-status { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
+.api-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+.api-live { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+.api-off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+.crm-counts b { color: #0f172a; }
+.adm-crm-refresh { appearance: none; border: 1px solid var(--line, #e5e7eb); background: #f8fafc; font: inherit; font-size: 12px; font-weight: 600; color: #334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; margin-left: auto; }
+.adm-crm-refresh:hover { background: #f1f5f9; }
+/* CRM view extras (ported from ops-portal) */
+.fade-in { animation: fadeIn .2s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
