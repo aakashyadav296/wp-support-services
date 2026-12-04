@@ -1,6 +1,6 @@
 /* RelyStack — real WebGL technology scene, local MIT Three.js.
    Uses generated image textures on 3D planes, an orbital node network and
-   soft blue lighting. Static fallback is the existing generated artwork. */
+   brand teal/forest lighting. Static fallback is the existing generated artwork. */
 (function () {
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -67,19 +67,19 @@
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(36, w / h, .1, 100); camera.position.set(0, 0, 8.4);
     var group = new THREE.Group(); group.position.x = w > 760 ? 1.8 : 0.9; scene.add(group);
-    var blue = 0x2997ff, deep = 0x0071e3;
+    var teal = 0x14b8a6, forest = 0x0f5132;
     var ico = new THREE.IcosahedronGeometry(2.15, 2);
     var wire = new THREE.LineSegments(new THREE.WireframeGeometry(ico),
-      new THREE.LineBasicMaterial({ color: blue, transparent: true, opacity: .24 }));
+      new THREE.LineBasicMaterial({ color: teal, transparent: true, opacity: .24 }));
     group.add(wire);
     var edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.45, 2.45, 2.45)),
-      new THREE.LineBasicMaterial({ color: blue, transparent: true, opacity: .55 }));
+      new THREE.LineBasicMaterial({ color: teal, transparent: true, opacity: .55 }));
     edges.rotation.set(.35, .4, .1); group.add(edges);
     var orb = new THREE.Mesh(new THREE.SphereGeometry(.48, 32, 24),
-      new THREE.MeshPhongMaterial({ color: 0x061522, emissive: 0x003d80, shininess: 90 }));
+      new THREE.MeshPhongMaterial({ color: 0x061522, emissive: 0x0f5132, shininess: 90 }));
     group.add(orb);
     var ring = new THREE.Mesh(new THREE.TorusGeometry(2.9, .012, 8, 128),
-      new THREE.MeshBasicMaterial({ color: blue, transparent: true, opacity: .42 }));
+      new THREE.MeshBasicMaterial({ color: teal, transparent: true, opacity: .42 }));
     ring.rotation.x = Math.PI * .42; group.add(ring);
     var ring2 = ring.clone(); ring2.rotation.y = Math.PI * .34; group.add(ring2);
     var pointsGeo = new THREE.BufferGeometry(), pts = [];
@@ -88,10 +88,10 @@
       pts.push(Math.cos(a) * r, (Math.random() - .5) * 3.4, Math.sin(a) * r * .5);
     }
     pointsGeo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
-    group.add(new THREE.Points(pointsGeo, new THREE.PointsMaterial({ color: 0x8fc5ff, size: .026, transparent: true, opacity: .8 })));
+    group.add(new THREE.Points(pointsGeo, new THREE.PointsMaterial({ color: 0x5eead4, size: .026, transparent: true, opacity: .8 })));
     // The generated art is used as real 3D textured planes, not as a flat background.
     var loader = new THREE.TextureLoader();
-    ['hero-flow.jpg', 'hero-mesh.jpg', 'hero-orb.jpg'].forEach(function (name, i) {
+    ['hero-flow.jpg', 'hero-mesh.jpg', 'hero-code.jpg'].forEach(function (name, i) {
       var tex = loader.load(BASE + '/img/' + name);
       tex.colorSpace = THREE.SRGBColorSpace;
       var plane = new THREE.Mesh(new THREE.PlaneGeometry(1.4, .86),
@@ -100,8 +100,8 @@
       plane.position.set(Math.cos(a) * 3.4, (i - 1) * .8, Math.sin(a) * 1.1 - .4);
       plane.rotation.set(-.08, a + .5, 0); group.add(plane);
     });
-    scene.add(new THREE.AmbientLight(0x8cbfff, .8));
-    var light = new THREE.PointLight(0x2997ff, 28, 20); light.position.set(3, 2, 4); scene.add(light);
+    scene.add(new THREE.AmbientLight(0x8fd6c8, .8));
+    var light = new THREE.PointLight(0x14b8a6, 28, 20); light.position.set(3, 2, 4); scene.add(light);
     var mx = 0, my = 0;
     host.addEventListener('pointermove', function (e) {
       var r = host.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;

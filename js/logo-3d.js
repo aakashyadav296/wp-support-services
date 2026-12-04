@@ -78,9 +78,9 @@
     '<g class="ring ring2" fill="none" stroke="#0F5132" stroke-width="1.4" opacity=".8">' +
     '<ellipse cx="50" cy="50" rx="16" ry="44"/></g>' +
     '<g class="core">' +
-    '<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="url(#lg)" stroke="#a5b4fc" stroke-width="1"/>' +
+    '<polygon points="50,18 78,34 78,66 50,82 22,66 22,34" fill="url(#lg)" stroke="#5eead4" stroke-width="1"/>' +
     '<text x="50" y="58" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" ' +
-    'font-weight="700" fill="#e0e7ff">R</text></g>' +
+    'font-weight="700" fill="#e0fbf5">R</text></g>' +
     '<defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">' +
     '<stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0F5132"/></linearGradient></defs></svg>';
 
@@ -175,24 +175,24 @@
 
     /* PBR emblem: faceted core + orbit rings + node network */
     var coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x2563eb, metalness: 0.62, roughness: 0.22,
+      color: 0x0d9488, metalness: 0.62, roughness: 0.22,
       clearcoat: 1, clearcoatRoughness: 0.28,
-      emissive: 0x0b1220, emissiveIntensity: 0.4
+      emissive: 0x0b1f1a, emissiveIntensity: 0.4
     });
     var core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 1), coreMat);
     group.add(core);
 
     var wire = new THREE.LineSegments(
       new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.07, 1)),
-      new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.35 })
+      new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.35 })
     );
     group.add(wire);
 
     var ringMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1d4ed8, metalness: 0.85, roughness: 0.15,
-      emissive: 0x1e40af, emissiveIntensity: 0.25
+      color: 0x0f5132, metalness: 0.85, roughness: 0.15,
+      emissive: 0x0b3d2e, emissiveIntensity: 0.25
     });
-    var nodeMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, metalness: 0.3, roughness: 0.4, emissive: 0x0ea5e9, emissiveIntensity: 0.6 });
+    var nodeMat = new THREE.MeshPhysicalMaterial({ color: 0x14b8a6, metalness: 0.3, roughness: 0.4, emissive: 0x0d9488, emissiveIntensity: 0.6 });
     var rings = [];
     var ringDefs = [
       { r: 1.55, tilt: [Math.PI / 2.1, 0.2], tube: 0.02 },
@@ -214,18 +214,18 @@
       rings.push(pivot);
     });
 
-    /* rim lighting: cool back-left, warm back-right, soft ambient */
-    scene.add(new THREE.AmbientLight(0x24304a, 0.9));
+    /* rim lighting: brand teal back-left, deep teal back-right, light teal top */
+    scene.add(new THREE.AmbientLight(0x243a34, 0.9));
     var key = new THREE.DirectionalLight(0xffffff, 2.2);
     key.position.set(2.5, 3, 4);
     scene.add(key);
-    var rim1 = new THREE.PointLight(0x38bdf8, 36, 14, 2);
+    var rim1 = new THREE.PointLight(0x14b8a6, 36, 14, 2);
     rim1.position.set(-3, -1.5, 2.5);
     scene.add(rim1);
-    var rim2 = new THREE.PointLight(0x818cf8, 30, 14, 2);
+    var rim2 = new THREE.PointLight(0x218682, 30, 14, 2);
     rim2.position.set(3, 1.5, -2.5);
     scene.add(rim2);
-    var rim3 = new THREE.PointLight(0xe879f9, 14, 12, 2);
+    var rim3 = new THREE.PointLight(0x5eead4, 14, 12, 2);
     rim3.position.set(0, 3, -3);
     scene.add(rim3);
 
@@ -237,7 +237,7 @@
         cv.width = cv.height = 32;
         var ctx = cv.getContext('2d');
         var g = ctx.createLinearGradient(0, 0, 0, 32);
-        g.addColorStop(0, '#334155'); g.addColorStop(0.55, '#0f172a'); g.addColorStop(1, '#020617');
+        g.addColorStop(0, '#233f38'); g.addColorStop(0.55, '#0f172a'); g.addColorStop(1, '#020617');
         ctx.fillStyle = g; ctx.fillRect(0, 0, 32, 32);
         faces.push(cv);
       }
