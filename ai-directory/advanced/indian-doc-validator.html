@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Indian Document Format Validator | RelyStack Advanced</title>
+<meta name="description" content="Validate PAN, Aadhaar, Voter ID, Passport, Driving Licence and GSTIN formats and checksums before submitting to Indian portals, banks or forms.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../css/style.css?v=20261204k">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../../img/logo/relystack-mark-32.png?v=20261203n" type="image/png">
+<link rel="stylesheet" href="../../css/nav.css?v=20261204h">
+<link rel="stylesheet" href="../../css/footer.css?v=20261203w">
+<link rel="stylesheet" href="../css/advanced.css?v=20261204a">
+<link rel="stylesheet" href="css/tool.css?v=20261204a">
+<script>
+  window.TPM_PAYPAL_CONFIG = { clientId: 'YOUR_PAYPAL_CLIENT_ID', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.trycloudflare.com https://*.paypal.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261204f"></script>
+
+<header class="adv-hero">
+  <p class="adv-eyebrow">ADVANCED · INDIAN DOCUMENT VALIDATOR</p>
+  <h1>Check Indian documents before submitting</h1>
+  <p style="max-width:640px;margin:0 auto;opacity:.92;font-size:15px;line-height:1.5">PAN, Aadhaar, Voter ID, Passport, Driving Licence and GSTIN — format and checksum validation for ITR, GST, Udyam, bank KYC and visa forms. Runs entirely on your device.</p>
+</header>
+
+<main style="max-width:880px;margin:0 auto;padding:24px 20px 60px">
+  <div class="adv-tool">
+    <div class="adv-tool-grid">
+      <label>PAN (e.g. ABCDE1234F)<input id="idv-pan" placeholder="ABCDE1234F" autocomplete="off"></label>
+      <label>Aadhaar (12 digits)<input id="idv-aadhaar" placeholder="123456789012" autocomplete="off"></label>
+      <label>Voter ID (EPIC)<input id="idv-voter" placeholder="ABC1234567" autocomplete="off"></label>
+      <label>Passport<input id="idv-passport" placeholder="M1234567" autocomplete="off"></label>
+      <label>Driving Licence<input id="idv-dl" placeholder="10–13 digits" autocomplete="off"></label>
+      <label>GSTIN (15 chars)<input id="idv-gstin" placeholder="27ABCDE1234F1Z5" autocomplete="off"></label>
+    </div>
+    <button class="adv-run" id="idv-run" type="button">Validate documents</button>
+    <div id="idv-result" class="adv-result" aria-live="polite"></div>
+    <p class="adv-disclaimer">Only GSTIN carries a verified checksum (documented mod-36 algorithm). PAN, Aadhaar, Voter ID, Passport and Driving Licence are format checks &mdash; they do not confirm a document is genuine, unexpired or linked to you. Never share your Aadhaar on unsecured sites.</p>
+  </div>
+</main>
+
+<footer class="footer-4col">
+  <div class="footer-grid">
+    <div><a href="../../index.html" class="footer-brand-link"><img src="../../img/logo/relystack-logo-light.png?v=20261203n" alt="RelyStack" width="120" height="33" loading="lazy" class="footer-brand-logo"></a><p class="footer-blurb">WordPress, IT services and agentic AI automation.</p></div>
+    <div><h4>Services</h4><ul><li><a href="../../services.html">WordPress Support</a></li><li><a href="../../agentic-ai.html">Agentic AI</a></li><li><a href="../../services/crm-automation.html">Marketing Automation</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="../index.html">Free AI Tools</a></li><li><a href="../advanced-tools.html">Advanced AI Tools</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../tickets.html">My Support</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://x.com/Aakash2963" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:aakashyadav2963@gmail.com">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 RelyStack</span><span><a href="../../privacy-policy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="../../gdpr.html">GDPR</a></span></div>
+</footer>
+
+<script src="js/indian-doc-validator.js?v=20261204a"></script>
+</body>
+</html>

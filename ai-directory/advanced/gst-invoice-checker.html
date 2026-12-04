@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GST Invoice Pre-Submission Checker | RelyStack Advanced</title>
+<meta name="description" content="Validate a GST invoice before submission — GSTIN checksum, HSN/SAC, CGST/SGST/IGST split vs place of supply, mandatory invoice fields. India, CGST Rules 46/47.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../css/style.css?v=20261204k">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="../../img/logo/relystack-mark-32.png?v=20261203n" type="image/png">
+<link rel="stylesheet" href="../../css/nav.css?v=20261204h">
+<link rel="stylesheet" href="../../css/footer.css?v=20261203w">
+<link rel="stylesheet" href="../css/advanced.css?v=20261204a">
+<link rel="stylesheet" href="css/tool.css?v=20261204a">
+<script>
+  window.TPM_PAYPAL_CONFIG = { clientId: 'YOUR_PAYPAL_CLIENT_ID', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
+</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; script-src 'self'; connect-src 'self' https://*.trycloudflare.com https://*.paypal.com; frame-ancestors 'none'; object-src 'none'; base-uri 'self'">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../../js/nav.js?v=20261204f"></script>
+
+<header class="adv-hero">
+  <p class="adv-eyebrow">ADVANCED · GST INVOICE PRE-SUBMISSION CHECKER</p>
+  <h1>Check a GST invoice before you send it</h1>
+  <p style="max-width:640px;margin:0 auto;opacity:.92;font-size:15px;line-height:1.5">Validates GSTIN checksum, HSN/SAC format, and the CGST/SGST/IGST split against place of supply. Rule-based on CGST Rules 46/47 — no model, no guesses, no data leaves your browser.</p>
+</header>
+
+<main style="max-width:880px;margin:0 auto;padding:24px 20px 60px">
+  <div class="adv-tool" id="gst-tool">
+    <div class="adv-tool-grid">
+      <label>Supplier GSTIN<input id="gst-gstin" placeholder="27ABCDE1234F1Z5" autocomplete="off"></label>
+      <label>Supplier PAN (optional)<input id="gst-pan" placeholder="ABCDE1234F" autocomplete="off"></label>
+      <label>HSN / SAC<input id="gst-hsn" placeholder="4901 or 9986" autocomplete="off"></label>
+      <label>Invoice type<select id="gst-type"><option>Tax Invoice</option><option>Bill of Supply</option><option>Credit Note</option><option>Debit Note</option><option>Refund Certificate</option></select></label>
+      <label>Supply type<select id="gst-supply-type"><option value="intra-state">Intra-state</option><option value="inter-state">Inter-state</option></select></label>
+      <label>Place of supply (state code)<input id="gst-pos" placeholder="e.g. 27 for Maharashtra" autocomplete="off"></label>
+      <label>HSN rate (%)<input id="gst-rate" type="number" min="0" step="0.01" placeholder="18"></label>
+      <label>Quantity<input id="gst-qty" type="number" min="0" step="1" placeholder="10"></label>
+      <label>Taxable value (₹)<input id="gst-taxable" type="number" min="0" step="0.01" placeholder="10000"></label>
+      <label>Discount (₹)<input id="gst-discount" type="number" min="0" step="0.01" placeholder="0"></label>
+      <label>CGST (₹)<input id="gst-cgst" type="number" min="0" step="0.01" placeholder="900"></label>
+      <label>SGST (₹)<input id="gst-sgst" type="number" min="0" step="0.01" placeholder="900"></label>
+      <label>IGST (₹)<input id="gst-igst" type="number" min="0" step="0.01" placeholder="0"></label>
+    </div>
+    <button class="adv-run" id="gst-run" type="button">Check this invoice</button>
+    <div id="gst-result" class="adv-result" aria-live="polite"></div>
+    <p class="adv-disclaimer">This is a pre-submission sanity check against common GSTIN, HSN and tax-split rules. It is not a substitute for a CA or the GST portal's own validation, and it does not verify HSN-wise rates for every product.</p>
+  </div>
+</main>
+
+<footer class="footer-4col">
+  <div class="footer-grid">
+    <div><a href="../../index.html" class="footer-brand-link"><img src="../../img/logo/relystack-logo-light.png?v=20261203n" alt="RelyStack" width="120" height="33" loading="lazy" class="footer-brand-logo"></a><p class="footer-blurb">WordPress, IT services and agentic AI automation.</p></div>
+    <div><h4>Services</h4><ul><li><a href="../../services.html">WordPress Support</a></li><li><a href="../../agentic-ai.html">Agentic AI</a></li><li><a href="../../services/crm-automation.html">Marketing Automation</a></li></ul></div>
+    <div><h4>Tools</h4><ul><li><a href="../index.html">Free AI Tools</a></li><li><a href="../advanced-tools.html">Advanced AI Tools</a></li><li><a href="../../blog/index.html">Blog</a></li><li><a href="../../tickets.html">My Support</a></li></ul></div>
+    <div><h4>Connect</h4><ul><li><a href="https://x.com/Aakash2963" target="_blank" rel="noopener">X / Twitter</a></li><li><a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:aakashyadav2963@gmail.com">Email</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>&copy; 2026 RelyStack</span><span><a href="../../privacy-policy.html">Privacy</a> · <a href="../../terms.html">Terms</a> · <a href="../../gdpr.html">GDPR</a></span></div>
+</footer>
+
+<script src="js/gst-checker.js?v=20261204a"></script>
+</body>
+</html>
