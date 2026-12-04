@@ -4,96 +4,140 @@
     "services": "サービス",
     "pricing": "料金",
     "blog": "ブログ",
-    "about": "私たちについて",
+    "about": "会社概要",
     "contact": "お問い合わせ",
     "mySupport": "マイサポート",
     "freeAiTools": "無料AIツール",
-    "scheduleMeeting": "ミーティングを予約",
-    "getFreeDiagnosis": "無料診断を受ける",
-    "exploreAllServices": "全136サービスを見る"
+    "findService": "サービスを探す",
+    "getHelpNow": "今すぐサポート",
+    "allServices": "すべてのサービス",
+    "allServices105": "全105サービス ›",
+    "exploreAllServices": "すべてのサービスを閲覧 ›",
+    "scheduleMeeting": "ミーティングを予約 - Teams",
+    "startLiveChat": "ライブチャットを開始",
+    "callOnTeams": "Teamsで電話する",
+    "chatOnTeams": "Teamsでチャットする",
+    "chatOnTeamsInstead": "代わりにTeamsでチャットする",
+    "connectOnTeams": "Teamsで接続する",
+    "callUs": "お電話する"
   },
   "hero": {
-    "badge": "24/7 シニアエンジニアが待機 · 30分SLA",
-    "title": "Self-Hosted WordPress、ITサービス、エージェンティックAI",
-    "subtitle": "緊急のWordPress修正、WooCommerce最適化、AIエンジニアリング — 30分以内の対応を保証するSLAのもと、シニアエンジニアが提供します。",
-    "primaryCta": "無料診断を受ける",
-    "secondaryCta": "サービスを見る",
-    "slaBadge": "30分対応SLA",
-    "moneyBack": "30日間返金保証",
-    "aiBadge": "AIエンジニアリング込み",
-    "gdprBadge": "GDPR準拠"
+    "badge": "24時間365日サポート · $29/30分から · $49/時間 · 30日間返金保証 · セルフホストWordPressのみ",
+    "title": "ビジネスを止めないテクノロジー。",
+    "subtitle": "RelyStackは、本物のエンジニアが必要なチームのためのWordPress・ITサービスです。サイトを修復し、定型作業を自動化し、ご自身の管理下にあるインフラ上でエージェンシーAIを構築します。",
+    "aiTagline": "ご自身のインフラ上のエージェンシーAI。",
+    "automationTagline": "眠っている間に動く自動化。",
+    "freeAiToolsCta": "無料AIツール",
+    "freeTools90": "無料ツール90点以上 →"
+  },
+  "stats": {
+    "years": "14年以上",
+    "deployments": "200件以上の導入",
+    "colleges": "大学導入実績",
+    "services136": "136/136サービス",
+    "services78": "78サービス"
+  },
+  "sections": {
+    "thePractice": "プラクティス",
+    "theEngineer": "エンジニア",
+    "aboutArchitect": "建築家について",
+    "cmsCommerce": "CMS・コマースプラットフォーム",
+    "crmRevenue": "CRM・収益プラットフォーム",
+    "cloudNative": "クラウドネイティブプラットフォーム",
+    "all": "すべて"
+  },
+  "serviceCards": {
+    "agenticAiFoundry": "エージェンシーAIファウンドリ",
+    "agenticAiAutomation": "エージェンシーAIと自動化",
+    "aiChatRag": "AIチャット、RAG、LibreChat",
+    "chromaRag": "ChromaベクターDBとRAG",
+    "aiAgentWorkflows": "AIエージェントのワークフロー",
+    "crmDataAutomation": "CRMデータ・自動化・移行サービス",
+    "crmDesc": "Salesforce、Dynamics、ZohoをまたぐCRMデータ品質、重複排除、ルート設定、移行。",
+    "n8nDesc": "n8nでリード獲得、チケット振り分け、コンテンツ、通知のワークフローを構築。",
+    "brazeDesc": "Canvasのライフサイクルジャーニー、クロスチャネル配信、大規模リアルタイムセグメンテーション。",
+    "chromaDesc": "ランブック、ページ、チケット、ドキュメントをChromaまたはpgvectorで検索。",
+    "stackSummary": "CRM、CMS、マーケティングオートメーション、その下のセルフホストスタック — 34のプラットフォーム、一つの責任あるチーム。"
   },
   "pricing": {
     "emergency": "$29 / 30分",
     "hourly": "$49 / 時間",
-    "basic": "ベーシック $195 / 6ヶ月（5時間）",
+    "perYear": "/年",
+    "basic": "ベーシック $195 / 6か月（5時間）",
     "silver": "シルバー $499 / 年（15時間）",
     "gold": "ゴールド $870 / 年（30時間）",
     "lifetime": "ライフタイム $1399",
-    "platinum": "プラチナ $2849 / 5年（150時間）",
-    "bestValue": "一番お得",
-    "moneyBackNote": "全プランに30日間返金保証",
+    "platinum": "プラチナム $2849 / 5年（150時間）",
+    "bestValue": "最良の価値",
+    "moneyBackNote": "全プラン30日間返金保証",
     "cta": "プランを選択"
   },
   "form": {
     "name": "氏名",
     "namePlaceholder": "例：Sarah Jenkins",
-    "email": "勤務先メールアドレス",
+    "email": "業務用メール",
     "emailPlaceholder": "sarah@company.com",
     "website": "ウェブサイトURL",
     "websitePlaceholder": "https://yourstore.com",
     "details": "プロジェクト / 問題の詳細",
-    "detailsPlaceholder": "エラーメッセージ、プラグインの競合、統合の範囲などをご記入ください...",
+    "detailsPlaceholder": "エラーメッセージ、プラグインの競合、連携範囲をご記入ください...",
     "amount": "見積金額",
     "submit": "無料診断を受ける",
     "submitSuccess": "リクエストを受け付けました。30分以内にご返信します。",
     "validationRequired": "この項目は必須です。",
     "validationEmail": "有効なメールアドレスを入力してください。",
-    "validationUrl": "https:// で始まる有効なURLを入力してください",
-    "selectPackage": "サービスパッケージを選択"
+    "validationUrl": "https:// で始まる有効なURLを入力してください。",
+    "selectPackage": "サービスプランを選択"
   },
   "packages": {
     "emergencyFix": {
       "name": "緊急バグ修正",
       "price": "$29",
-      "desc": "WSOD、致命的エラー、決済画面の不具合、30分SLA。"
+      "desc": "WSOD、致命的エラー、チェックアウト破損、30分SLA。"
     },
     "speedAudit": {
       "name": "速度・セキュリティ監査",
       "price": "$149",
-      "desc": "Core Web Vitalsのチューニング、マルウェアスキャン、WAF強化。"
+      "desc": "Core Web Vitalsの調整、マルウェアスキャン、WAF強化。"
     },
     "carePlan": {
       "name": "月額ケアプラン",
       "price": "$199",
-      "desc": "24/7アップタイム監視、ステージングでの更新、バックアップ。"
+      "desc": "24時間365日の稼働監視、ステージング更新、バックアップ。"
     },
     "customMcp": {
       "name": "カスタム見積 / MCP",
       "price": "カスタム",
-      "desc": "SFMC、HubSpot、Claude MCP、カスタムプラグイン開発。"
+      "desc": "SFMC、HubSpot、Claude MCP、またはカスタムプラグイン開発。"
     }
   },
   "sla": {
     "response30": "30分緊急対応",
-    "uptime247": "24/7アップタイム監視",
+    "fix30": "30分で修正",
+    "fix90": "90分",
+    "uptime247": "24時間365日稼働監視",
+    "chat247": "24時間365日チャットサポート",
+    "phone247": "24時間365日電話サポート",
     "stagingFirst": "本番前のステージング検証",
-    "backupsDaily": "毎日のオフサイトバックアップ",
+    "backupsDaily": "毎日オフサイトバックアップ",
+    "backupBefore": "変更前のバックアップ",
+    "cleanedHardened": "クリーンアップ・強化済み",
+    "checkoutRecovered": "チェックアウトのホワイトスクリーン復旧",
     "buyerProtection": "PayPal購入者保護"
   },
   "trust": {
-    "gdprEaa": "GDPR・EAA WCAG 2.2準拠",
-    "dataSovereignty": "データ主権 · セルフホスト型ローカルAI",
-    "slaWorldwide": "30分緊急SLA（世界中どこでも）",
-    "teamsChat": "Teamsでチャット",
-    "talkWorkflow": "ワークフローについて相談"
+    "gdprEaa": "GDPRおよびEAA WCAG 2.2準拠",
+    "dataSovereignty": "データ主権 · セルフホストのローカルAI",
+    "slaWorldwide": "世界中の30分緊急SLA",
+    "teamsChat": "代わりにTeamsでチャット",
+    "talkWorkflow": "ワークフローを一緒に確認"
   },
   "footer": {
-    "copyright": "© 2026 RelyStack. セルフホスト型WordPress、ITサービス、エージェンティックAI。",
+    "copyright": "© 2026 RelyStack。セルフホストWordPress、ITサービス、エージェンシーAI。",
     "privacyPolicy": "プライバシーポリシー",
     "terms": "利用規約",
-    "cookiePolicy": "クッキーポリシー",
-    "connect": "つながる",
+    "cookiePolicy": "Cookieポリシー",
+    "connect": "接続",
     "explore": "探索",
     "teamsChat": "Teamsチャット",
     "x": "X",
@@ -101,25 +145,34 @@
     "email": "メール"
   },
   "cookie": {
-    "title": "プライバシーを尊重します",
-    "body": "ブラウジング体験の向上、サイトトラフィックの分析、関連コンテンツの表示のため、クッキーを使用しています。すべて受け入れるか、許可するカテゴリを選択できます。",
-    "acceptAll": "すべて受け入れる",
-    "rejectAll": "すべて拒否する",
-    "customize": "カスタマイズ"
+    "title": "プライバシーを大切にしています",
+    "body": "当サイトでは、ブラウジング体験の改善、サイトトラフィックの分析、関連コンテンツの表示にCookieを使用しています。すべてを承諾するか、カテゴリを選択して許可できます。",
+    "acceptAll": "すべて承諾",
+    "rejectAll": "必須以外を拒否",
+    "customize": "カスタマイズ",
+    "notice": "このサイトの運営に必須のCookieと、ご同意いただいた場合のプライバシーに配慮した分析Cookieを使用しています。Cookieポリシーとプライバシーポリシーをご確認ください。",
+    "notNow": "今はしない",
+    "languageNote": "このサイトは以下でもご利用いただけます",
+    "openEdition": "オープン",
+    "edition": "エディション",
+    "translateWithGoogle": "Googleで翻訳 — 上位40",
+    "officialEditions": "公式エディション",
+    "nativeTranslations": "ネイティブ翻訳",
+    "machineNote": "Googleによる機械翻訳。品質は異なる場合があります。"
   },
   "tools": {
-    "title": "無料のAI・WordPressツール",
-    "subtitle": "90以上の無料ツール — 登録不要、制限なし、APIキー不要。",
+    "title": "無料AI・WordPressツール",
+    "subtitle": "90以上の無料ツール — サインアップ不要、制限なし、APIキー不要。",
     "cta": "無料ツールにアクセス",
-    "ctaSub": "90以上の無料ツール →"
+    "ctaSub": "無料ツール90点以上 →"
   },
   "blog": {
-    "title": "WordPress・ITインサイト",
+    "title": "WordPressとITの知見",
     "readMore": "続きを読む",
-    "pagination": "{{total}}ページ中 {{page}}ページ目",
+    "pagination": "{{page}}ページ / 全{{total}}ページ",
     "searchPlaceholder": "記事を検索...",
-    "categories": "カテゴリー",
-    "allPosts": "すべての記事",
+    "categories": "カテゴリ",
+    "allPosts": "すべての投稿",
     "backToBlog": "ブログに戻る"
   },
   "tickets": {
@@ -129,7 +182,7 @@
     "claim": "チケットを表示",
     "noTickets": "このメールアドレスのチケットは見つかりませんでした。",
     "status": {
-      "open": "未対応",
+      "open": "オープン",
       "inProgress": "対応中",
       "resolved": "解決済み",
       "closed": "クローズ"
@@ -143,42 +196,81 @@
   "checkout": {
     "title": "お支払いを完了",
     "slaBadge": "30分SLA有効",
-    "adRef": "広告クリック参照ID",
+    "adRef": "広告クリック参照",
     "tierEmergency": "$29 緊急修正",
     "tierAudit": "$50 速度・セキュリティ監査",
-    "tierRescue": "$100 優先レスキュー",
-    "customQuote": "カスタム見積が必要ですか？15分の通話を予約できます。",
-    "payWithPaypal": "PayPalで支払う",
-    "secure": "支払いはPayPalが安全に処理します"
+    "tierRescue": "$100 優先レスポンス救助",
+    "customQuote": "カスタム見積が必要ですか？15分の通話を予約してください。",
+    "payWithPaypal": "PayPalで支払い",
+    "secure": "支払いはPayPalにより安全に処理されます"
   },
   "lp": {
     "emergency": {
       "title": "緊急WordPress修正",
-      "subtitle": "サイトがダウン？致命的エラー？30分以内に修正します。できなければ料金はいただきません。",
+      "subtitle": "サイトが落ちた？致命的エラー？30分以内に直します。直らなければ費用はいただきません。",
       "cta": "今すぐ修正 — $29"
     },
     "hpos": {
       "title": "WooCommerce HPOS移行",
-      "subtitle": "Sync-on-readは非推奨になりました。ストアが壊れる前に移行します。",
+      "subtitle": "Sync-on-readは非推奨です。ストアが壊れる前に移行します。",
       "cta": "移行監査を予約"
     },
     "eaa": {
       "title": "EAAアクセシビリティ準拠",
-      "subtitle": "2025年6月28日から法的に義務化。サイトをWCAG 2.2 AA対応にします。",
+      "subtitle": "2025年6月28日から適用。サイトをWCAG 2.2 AAへ。",
       "cta": "アクセシビリティ監査を予約"
     },
     "aiSearch": {
-      "title": "AI検索最適化",
-      "subtitle": "GEOでChatGPT、Perplexity、AI Overviewsに引用されましょう。",
+      "title": "AI検索最適化（GEO/AEO）",
+      "subtitle": "GEOでChatGPT、Perplexity、AI Overviewに引用されます。",
       "cta": "AI検索監査を受ける"
     }
   },
+  "services": {
+    "wordpress": "WordPress",
+    "woocommerce": "WooCommerce",
+    "malwareCleanup": "マルウェア除去",
+    "coreWebVitals": "Core Web Vitals",
+    "n8n": "n8n",
+    "whatsappApi": "WhatsApp API",
+    "sfmc": "SFMC",
+    "hubspot": "HubSpot",
+    "pardot": "Pardot",
+    "salesforceDataCloud": "Salesforce Data Cloud",
+    "docker": "Docker",
+    "redis": "Redis",
+    "librechat": "LibreChat",
+    "chroma": "Chroma",
+    "braze": "Braze",
+    "agenticAi": "エージェンシーAI",
+    "adManagement": "広告管理",
+    "adobeMarketo": "Adobe Marketo Engage",
+    "adobeTarget": "Adobe Targetパーソナライゼーションサービス",
+    "adobeExperience": "Adobe Experience Platformサービス",
+    "appModernization": "アプリケーション近代化",
+    "backupScheduling": "自動バックアップスケジュールとオフサイトストレージ",
+    "cachingCdn": "キャッシュとCDNの設定",
+    "checkoutRepair": "チェックアウト修復",
+    "coldEmail": "コールドメールシーケンス自動化",
+    "classicToBlock": "クラシックテーマからブロックテーマへの移行",
+    "aiChatbotWp": "WordPress向けAIサポートチャットボット",
+    "aiSearchGEO": "AI検索最適化（GEO/AEO）",
+    "aiWorkflow": "AIワークフロー自動化サービス",
+    "agenticAutomationServices": "エージェンシーAI自動化サービス",
+    "crmIntegration": "API経由のCRM統合",
+    "cmsMcp": "ClaudeによるCMS MCP連携",
+    "crmMcp": "ClaudeによるCRM MCP連携",
+    "broadcastMessaging": "ブロードキャストとキャンペーンメッセージ",
+    "brazeEngagement": "Braze顧客エンゲージメント",
+    "brazeEngagementServices": "Braze顧客エンゲージメントプラットフォームサービス",
+    "disclaimer": "すべての製品名、ロゴ、ブランドはそれぞれの権利者に帰属します。これらの名称の使用は推奨を意味するものではありません。"
+  },
   "currency": {
     "approx": "約",
-    "usdNote": "すべての支払いはPayPal経由でUSDで決済されます"
+    "usdNote": "すべての決済はPayPal経由でUSDで決済されます"
   },
   "timezones": {
-    "sla": "現地時間：{{time}}",
+    "sla": "現地時間: {{time}}",
     "teamsCall": "お住まいのタイムゾーンでTeams通話を予約"
   }
 }

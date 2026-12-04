@@ -150,3 +150,37 @@ footer.desk { background:#fff; border-top:1px solid var(--line); padding:30px 0;
 #queue-head{margin-top:8px;border-top:1px solid var(--border,#e5e7eb);padding-top:14px}
 
 .empty--compact{padding:28px 20px;border:1px dashed #d2d2d7;border-radius:12px;background:#fbfbfd}
+
+/* ticket comment thread + attachments */
+.tc-thread{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.tc-thread-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.tc-thread-head h4{margin:0;font-size:13px;font-weight:700;color:var(--muted,#6e6e73);text-transform:uppercase;letter-spacing:.06em}
+.tc-thread-toggle{font-size:13px;font-weight:600;color:#0D9488;background:none;border:0;cursor:pointer;padding:6px 8px;min-height:36px}
+.tc-thread-toggle:hover{color:#0F5132}
+.tc-thread-body{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.tc-comment{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.tc-comment.admin{background:#f0fdfa;border-color:rgba(13,148,136,.35)}
+.tc-comment .tc-comment-meta{display:flex;gap:8px;align-items:baseline;font-size:11px;color:#6e6e73;margin-bottom:4px;flex-wrap:wrap}
+.tc-comment .tc-comment-meta b{color:var(--ink);font-size:12px}
+.tc-comment .tc-comment-from{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:10px;color:#0D9488}
+.tc-comment .tc-comment-from.admin{color:#0F5132}
+.tc-comment p{margin:0;white-space:pre-wrap;word-break:break-word;line-height:1.5}
+.tc-comment-form{margin-top:10px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.tc-comment-form textarea{flex:1 1 220px;min-height:44px;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical;min-width:0}
+.tc-comment-form .cta{flex:none;min-height:42px}
+.tc-attach{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.tc-attach-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tc-attach-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;flex-wrap:wrap}
+.tc-attach-row .a-name{font-weight:600;color:var(--ink);word-break:break-all}
+.tc-attach-row .a-meta{color:#6e6e73;font-size:11px}
+.tc-attach-row a{color:#0D9488;font-weight:600;text-decoration:none;margin-left:auto}
+.tc-attach-row a:hover{color:#0F5132;text-decoration:underline}
+.tc-attach-form{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tc-attach-form input[type=file]{font-size:12px;max-width:260px}
+.tc-attach-form .cta{min-height:38px;font-size:13px;padding:8px 14px}
+.tc-attach-hint{font-size:11px;color:#6e6e73;margin-top:6px;line-height:1.45}
+.tc-progress{font-size:12px;color:#0D9488;font-weight:600}
+@media(max-width:640px){
+  .tc-comment-form textarea{flex:1 1 100%}
+  .tc-attach-row a{margin-left:0}
+}

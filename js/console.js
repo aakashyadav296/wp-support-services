@@ -3,11 +3,12 @@
 (function () {
   'use strict';
   var BASE = (function () {
-    var s = document.currentScript;
-    if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/console\.js/.test(a[i].src)) { s = a[i]; break; } } }
-    return s ? s.src.replace(/\/js\/console\.js.*$/, '') : '';
-  })();
-  var API = null, apiResolving = null;
+      var s = document.currentScript;
+      if (!s) { for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) { if (/console\.js/.test(a[i].src)) { s = a[i]; break; } } }
+      return s ? s.src.replace(/\/js\/console\.js.*$/, '') : '';
+    })();
+    var API = null, apiResolving = null;
+    var API_READY = '';   // resolved API base, used for absolute attachment links
   function isLocalOrigin() {
     return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
            location.port === '8088' || location.port === '8090';
@@ -33,15 +34,16 @@
     return apiResolving;
   }
   function api(path, opts, ms) {
-    return resolveApi().then(function (base) {
-      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 6000) : null;
-      return fetch(base + path, Object.assign({ headers: { 'Content-Type': 'application/json' },
-        signal: ctl ? ctl.signal : undefined }, opts || {}))
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-        .finally(function () { if (timer) clearTimeout(timer); });
-    });
-  }
+      return resolveApi().then(function (base) {
+        API_READY = base;
+        var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 6000) : null;
+        return fetch(base + path, Object.assign({ headers: { 'Content-Type': 'application/json' },
+          signal: ctl ? ctl.signal : undefined }, opts || {}))
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .finally(function () { if (timer) clearTimeout(timer); });
+      });
+    }
   var TEAMS_CHAT = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
   var TEAMS_CALL = 'https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com';
   var EMAIL = 'aakashyadav2963@gmail.com';
@@ -206,27 +208,187 @@
       sel.addEventListener('change', function () { changeStatus(t, sel); });
       actions.appendChild(sel);
       var em = el('a', '', 'Email them'); em.href = 'mailto:' + t.email + '?subject=' + encodeURIComponent('Re: ' + t.id + ' ' + t.subject);
-      actions.appendChild(em);
-      var tm = el('a', '', 'Reply on Teams');
-      tm.href = teamsWith('Ticket ' + t.id + ': ' + t.subject + '\nFrom ' + t.email + '\n\n' + (t.description || ''));
-      tm.target = '_blank'; tm.rel = 'noopener'; actions.appendChild(tm);
-      card.appendChild(actions);
-      box.appendChild(card);
+            actions.appendChild(em);
+            var tm = el('a', '', 'Reply on Teams');
+            tm.href = teamsWith('Ticket ' + t.id + ': ' + t.subject + '\nFrom ' + t.email + '\n\n' + (t.description || ''));
+            tm.target = '_blank'; tm.rel = 'noopener'; actions.appendChild(tm);
+            card.appendChild(actions);
+
+            /* ---- comment thread (view + add) ---- */
+            var thread = el('div', 'tc-thread');
+            var tHead = el('div', 'tc-thread-head');
+            tHead.appendChild(el('h4', '', 'Conversation (' + (t.comments || []).length + ')'));
+            var tog = el('button', 'tc-thread-toggle', 'Show');
+            tog.type = 'button';
+            var tBody = el('div', 'tc-thread-body hidden');
+            tog.addEventListener('click', function () {
+              var hidden = tBody.classList.toggle('hidden');
+              tog.textContent = hidden ? 'Show' : 'Hide';
+            });
+            tHead.appendChild(tog);
+            thread.appendChild(tHead);
+            thread.appendChild(tBody);
+            renderComments(t, tBody);
+            /* add-comment form */
+            var cForm = el('form', 'tc-comment-form');
+            cForm.addEventListener('submit', function (e) { e.preventDefault(); submitComment(t, cBox, tBody, tHead, thread); });
+            var cBox = el('textarea');
+            cBox.placeholder = 'Add a comment, an update, or a question…';
+            cBox.setAttribute('aria-label', 'Add a comment to ticket ' + t.id);
+            cForm.appendChild(cBox);
+            var cBtn = el('button', 'cta blue', 'Post comment');
+            cBtn.type = 'submit';
+            cForm.appendChild(cBtn);
+            thread.appendChild(cForm);
+            card.appendChild(thread);
+
+            /* ---- attachments (upload + list) ---- */
+            var att = el('div', 'tc-attach');
+            var aFiles = t.attachments || [];
+            att.appendChild(el('h4', '', 'Files (' + aFiles.length + ')'));
+            var aList = el('div', 'tc-attach-list');
+            if (!aFiles.length) {
+              aList.style.display = 'none';
+            } else {
+              aFiles.forEach(function (a) {
+                var row = el('div', 'tc-attach-row');
+                var icon = el('span', '', /^image\//.test(a.content_type) ? '🖼' : /pdf/.test(a.content_type) ? '📄' : '📎');
+                row.appendChild(icon);
+                var name = el('span', 'a-name', a.filename);
+                row.appendChild(name);
+                var meta = el('span', 'a-meta', a.author + ' · ' + fmtSize(a.size) + ' · ' + fmt(a.ts));
+                row.appendChild(meta);
+                var dl = el('a', '', /^image\//.test(a.content_type) ? 'Open' : 'Download');
+                dl.href = attUrl(t.id, a.stored_name);
+                dl.target = '_blank'; dl.rel = 'noopener';
+                row.appendChild(dl);
+                aList.appendChild(row);
+              });
+            }
+            att.appendChild(aList);
+            var aForm = el('form', 'tc-attach-form');
+            aForm.addEventListener('submit', function (e) { e.preventDefault(); submitAttachment(t, aInput, aForm); });
+            var aInput = el('input');
+            aInput.type = 'file';
+            aInput.accept = '.png,.jpg,.jpeg,.gif,.webp,.pdf,.txt,.log,.zip';
+            aInput.setAttribute('aria-label', 'Attach a file to ticket ' + t.id);
+            aForm.appendChild(aInput);
+            var aBtn = el('button', 'cta blue', 'Attach');
+            aBtn.type = 'submit';
+            aForm.appendChild(aBtn);
+            att.appendChild(aForm);
+            att.appendChild(el('p', 'tc-attach-hint', 'Images, PDF, text/log or ZIP — up to ~1.5 MB each, 8 files per ticket.'));
+            card.appendChild(att);
+
+            box.appendChild(card);
     });
   }
 
   function changeStatus(t, sel) {
-    var want = sel.value;
-    api('/tickets/' + encodeURIComponent(t.id), { method: 'PATCH', body: JSON.stringify({ status: want }) })
-      .then(function (d) {
-        if (d.ticket) { t.status = d.ticket.status; t.updated = d.ticket.updated; }
-        toast('Saved: ' + (STATUS_LABEL[t.status] || t.status)); loadAll();
-      })
-      .catch(function () {
-        sel.value = t.status;
-        toast('Could not save that change. Nothing was lost, try again.', 'err');
+      var want = sel.value;
+      api('/tickets/' + encodeURIComponent(t.id), { method: 'PATCH', body: JSON.stringify({ status: want }) })
+        .then(function (d) {
+          if (d.ticket) { t.status = d.ticket.status; t.updated = d.ticket.updated; }
+          toast('Saved: ' + (STATUS_LABEL[t.status] || t.status)); loadAll();
+        })
+        .catch(function () {
+          sel.value = t.status;
+          toast('Could not save that change. Nothing was lost, try again.', 'err');
+        });
+    }
+
+    /* ---------- comment thread + attachments (client side) ---------- */
+    function fmtSize(bytes) {
+      var b = Number(bytes || 0);
+      if (b < 1024) return b + ' B';
+      if (b < 1024 * 1024) return (b / 1024).toFixed(0) + ' KB';
+      return (b / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+    function attUrl(ticketId, storedName) {
+      /* email-gated download: the API checks ?email= against the ticket owner */
+      return API_READY + '/tickets/' + encodeURIComponent(ticketId) + '/attachments/' +
+        encodeURIComponent(storedName) + '?email=' + encodeURIComponent(state.claimEmail || '');
+    }
+    function renderComments(t, body) {
+      body.innerHTML = '';
+      var cs = t.comments || [];
+      if (!cs.length) {
+        body.appendChild(el('p', '', 'No comments yet. Ask a question or add an update below.'));
+        return;
+      }
+      cs.forEach(function (c) {
+        var b = el('div', 'tc-comment' + (c.from === 'admin' ? ' admin' : ''));
+        var m = el('div', 'tc-comment-meta');
+        m.appendChild(el('b', '', c.author || (c.from === 'admin' ? 'Support' : 'You')));
+        m.appendChild(el('span', 'tc-comment-from' + (c.from === 'admin' ? ' admin' : ''), c.from || 'client'));
+        m.appendChild(el('span', '', fmt(c.ts)));
+        b.appendChild(m);
+        b.appendChild(el('p', '', c.text));
+        body.appendChild(b);
       });
-  }
+    }
+
+    function submitComment(t, box, body, head, thread) {
+      var text = box.value.trim();
+      if (!text) { toast('Type a comment first.', 'err'); box.focus(); return; }
+      var btn = thread.querySelector('.tc-comment-form button');
+      if (btn) btn.disabled = true;
+      api('/tickets/' + encodeURIComponent(t.id) + '/comments', {
+        method: 'POST',
+        body: JSON.stringify({ text: text, author: state.claimEmail || 'Client', from: 'client', email: state.claimEmail })
+      })
+        .then(function (d) {
+          if (d.comment) { if (!Array.isArray(t.comments)) t.comments = []; t.comments.push(d.comment); }
+          box.value = '';
+          renderComments(t, body);
+          var h = head.querySelector('h4');
+          if (h) h.textContent = 'Conversation (' + (t.comments || []).length + ')';
+          if (btn) btn.disabled = false;
+          body.classList.remove('hidden');
+          toast('Comment added.', 'ok');
+        })
+        .catch(function () {
+          if (btn) btn.disabled = false;
+          toast('Could not post the comment. Nothing was lost — try again or send it on Teams.', 'err');
+        });
+    }
+
+    function submitAttachment(t, input, form) {
+      var file = input.files && input.files[0];
+      if (!file) { toast('Choose a file first.', 'err'); return; }
+      if (file.size > 1.6 * 1024 * 1024) { toast('File is too large (max ~1.5 MB).', 'err'); return; }
+      var ok = /^(image\/(png|jpeg|jpg|gif|webp)|application\/pdf|text\/plain|application\/(zip|x-zip-compressed))$/.test(file.type);
+      if (!ok && !/\.(png|jpe?g|gif|webp|pdf|txt|log|zip)$/i.test(file.name)) {
+        toast('Unsupported file type. Use an image, PDF, text/log or ZIP.', 'err'); return;
+      }
+      var btn = form.querySelector('button');
+      if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
+      var reader = new FileReader();
+      reader.onload = function () {
+        api('/tickets/' + encodeURIComponent(t.id) + '/attachments', {
+          method: 'POST',
+          body: JSON.stringify({
+            filename: file.name, data_url: String(reader.result),
+            content_type: file.type || 'application/octet-stream',
+            author: state.claimEmail || 'Client', email: state.claimEmail,
+          })
+        })
+          .then(function (d) {
+            if (d.attachment) { if (!Array.isArray(t.attachments)) t.attachments = []; t.attachments.push(d.attachment); }
+            input.value = '';
+            loadTickets();
+            toast('File attached.', 'ok');
+          })
+          .catch(function (e2) {
+            toast('Upload failed: ' + (e2 && e2.message ? e2.message : 'try again'), 'err');
+          })
+          .finally(function () {
+            if (btn) { btn.disabled = false; btn.textContent = 'Attach'; }
+          });
+      };
+      reader.onerror = function () { toast('Could not read that file.', 'err'); if (btn) { btn.disabled = false; btn.textContent = 'Attach'; } };
+      reader.readAsDataURL(file);
+    }
 
   function renderChats() {
     var box = $('console-chats'); if (!box) return;

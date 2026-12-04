@@ -7,178 +7,270 @@
     "about": "من نحن",
     "contact": "اتصل بنا",
     "mySupport": "دعمي",
-    "freeAiTools": "أدوات الذكاء الاصطناعي المجانية",
-    "scheduleMeeting": "احجز موعدًا",
-    "getFreeDiagnosis": "احصل على تشخيص مجاني",
-    "exploreAllServices": "استكشف جميع الخدمات البالغ عددها 136"
+    "freeAiTools": "أدوات AI المجانية",
+    "findService": "ابحث عن خدمة",
+    "getHelpNow": "تلقى المساعدة الآن",
+    "allServices": "جميع الخدمات",
+    "allServices105": "جميع الخدمات الـ105 ›",
+    "exploreAllServices": "استكشف جميع الخدمات ›",
+    "scheduleMeeting": "احجز اجتماعًا - Teams",
+    "startLiveChat": "ابدأ المحادثة المباشرة",
+    "callOnTeams": "اتصل على Teams",
+    "chatOnTeams": "تحدّث على Teams",
+    "chatOnTeamsInstead": "تحدّث على Teams بدلًا من ذلك",
+    "connectOnTeams": "اتصل على Teams",
+    "callUs": "اتصل بنا"
   },
   "hero": {
-    "badge": "مهندسون كبار جاهزون على مدار الساعة 24/7 · SLA خلال 30 دقيقة",
-    "title": "استضافة ذاتية لـ WordPress، وخدمات تقنية المعلومات، والذكاء الاصطناعي الوكيلي",
-    "subtitle": "إصلاحات طارئة لـ WordPress، وتحسين WooCommerce، وهندسة الذكاء الاصطناعي — يقدّمها مهندسون كبار مع SLA استجابة خلال 30 دقيقة.",
-    "primaryCta": "احصل على تشخيص مجاني",
-    "secondaryCta": "استكشف الخدمات",
-    "slaBadge": "استجابة خلال 30 دقيقة وفق SLA",
-    "moneyBack": "ضمان استرداد الأموال خلال 30 يومًا",
-    "aiBadge": "هندسة الذكاء الاصطناعي مشمولة",
-    "gdprBadge": "متوافق مع GDPR"
+    "badge": "دعم 24/7 · من $29/30 دقيقة · $49/ساعة · ضمان استرداد 30 يومًا · WordPress مستضاف ذاتيًا فقط",
+    "title": "تقنية تُبقي أعمالك متقدمة.",
+    "subtitle": "RelyStack ممارسة خدمات ويب وIT مخصصة للفرق التي تحتاج مهندسًا حقيقيًا لا صندوق تذاكرًا آخر. نصلح المواقع، ونأتمت العمل المتكرر، ونبني ذكاءً اصطناعيًا وكلافيًا على البنية التحتية التي تتحكم بها.",
+    "aiTagline": "ذكاء اصطناعي وكلافي على البنية التحتية التي تتحكم بها.",
+    "automationTagline": "أتمتة تعمل بينما أنت نائم.",
+    "freeAiToolsCta": "أدوات AI مجانية",
+    "freeTools90": "90+ أداة مجانية →"
+  },
+  "stats": {
+    "years": "14+ عامًا",
+    "deployments": "200+ تنفيذًا",
+    "colleges": "تسليمات في الكليات",
+    "services136": "136 من 136 خدمة",
+    "services78": "78 خدمة"
+  },
+  "sections": {
+    "thePractice": "الممارسة",
+    "theEngineer": "المهندس",
+    "aboutArchitect": "عن المهندس المعماري",
+    "cmsCommerce": "منصات إدارة المحتوى والتجارة",
+    "crmRevenue": "منصات إدارة العلاقات والإيرادات",
+    "cloudNative": "منصات سحابية أصلية",
+    "all": "الكل"
+  },
+  "serviceCards": {
+    "agenticAiFoundry": "مصنّع الذكاء الاصطناعي الوكلائي",
+    "agenticAiAutomation": "الذكاء الاصطناعي الوكلائي والأتمتة",
+    "aiChatRag": "دردشة AI، RAG وLibreChat",
+    "chromaRag": "قاعدة بيانات متجهة Chroma وRAG",
+    "aiAgentWorkflows": "سير عمل وكيل AI",
+    "crmDataAutomation": "خدمات بيانات CRM والأتمتة والترحيل",
+    "crmDesc": "جودة بيانات CRM، إزالة التكرار، التوجيه والترحيل بين Salesforce وDynamics وZoho.",
+    "n8nDesc": "أنشئ سير عمل لالتقاط العملاء المحتملين وتوجيه التذاكر والمحتوى والإشعارات في n8n.",
+    "brazeDesc": "رحلات دورة حياة Canvas، ورسائل متعددة القنوات، وتقسيم في الوقت الفعلي على نطاق واسع.",
+    "chromaDesc": "استرجاع عبر Chroma أو pgvector على إرشاداتك وصفحاتك وتذاكرك وتوثيقاتك.",
+    "stackSummary": "CRM وCMS وأتمتة التسويق والطبقة الذاتية المستضافة تحتها — 34 منصة، وفريق واحد مسؤول."
   },
   "pricing": {
     "emergency": "$29 / 30 دقيقة",
     "hourly": "$49 / ساعة",
-    "basic": "أساسية $195 / 6 أشهر (5 ساعات)",
-    "silver": "فضية $499 / سنويًا (15 ساعة)",
-    "gold": "ذهبية $870 / سنويًا (30 ساعة)",
+    "perYear": "/ سنويًا",
+    "basic": "أساسي $195 / 6 أشهر (5 ساعات)",
+    "silver": "فضي $499 / سنة (15 ساعة)",
+    "gold": "ذهبي $870 / سنة (30 ساعة)",
     "lifetime": "مدى الحياة $1399",
-    "platinum": "بلاتينية $2849 / 5 سنوات (150 ساعة)",
+    "platinum": "بلاتيني $2849 / 5 سنوات (150 ساعة)",
     "bestValue": "أفضل قيمة",
-    "moneyBackNote": "ضمان استرداد الأموال خلال 30 يومًا على جميع الباقات",
-    "cta": "اختر الباقة"
+    "moneyBackNote": "ضمان استرداد 30 يومًا على جميع الخطط",
+    "cta": "اختر الخطة"
   },
   "form": {
     "name": "الاسم الكامل",
     "namePlaceholder": "مثال: Sarah Jenkins",
-    "email": "البريد الإلكتروني للعمل",
+    "email": "البريد الإلكتروني المهني",
     "emailPlaceholder": "sarah@company.com",
-    "website": "رابط الموقع الإلكتروني",
+    "website": "رابط الموقع",
     "websitePlaceholder": "https://yourstore.com",
-    "details": "تفاصيل المشروع / المشكلة",
-    "detailsPlaceholder": "صف رسالة الخطأ أو تعارض الإضافات أو نطاق التكامل...",
-    "amount": "مبلغ عرض السعر",
+    "details": "تفاصيل المشكلة / المشروع",
+    "detailsPlaceholder": "صف رسالة الخطأ أو تعارض الإضافة أو نطاق التكامل...",
+    "amount": "مبلغ العرض",
     "submit": "احصل على تشخيص مجاني",
-    "submitSuccess": "تم استلام طلبك. سنرد عليك خلال 30 دقيقة.",
+    "submitSuccess": "تم استلام الطلب. سنجيبك خلال 30 دقيقة.",
     "validationRequired": "هذا الحقل مطلوب.",
-    "validationEmail": "يُرجى إدخال عنوان بريد إلكتروني صالح.",
-    "validationUrl": "يُرجى إدخال رابط صالح يبدأ بـ https://",
-    "selectPackage": "اختر باقة الخدمة"
+    "validationEmail": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "validationUrl": "أدخل رابطًا صالحًا يبدأ بـ https://",
+    "selectPackage": "اختر حزمة الخدمة"
   },
   "packages": {
     "emergencyFix": {
-      "name": "إصلاح الأخطاء الطارئ",
+      "name": "إصلاح الأعطال الطارئ",
       "price": "$29",
-      "desc": "الشاشة البيضاء للموت (WSOD)، والأخطاء القاتلة، وإتمام الشراء المعطّل — مع SLA خلال 30 دقيقة."
+      "desc": "WSOD، أخطاء قاتلة، تسجيل دفع معطل، SLA 30 دقيقة."
     },
     "speedAudit": {
       "name": "تدقيق السرعة والأمان",
       "price": "$149",
-      "desc": "ضبط Core Web Vitals، وفحص البرمجيات الخبيثة، وتحصين جدار الحماية WAF."
+      "desc": "ضبط Core Web Vitals، فحص البرمجيات الخبيثة وتقوية WAF."
     },
     "carePlan": {
-      "name": "باقة العناية الشهرية",
+      "name": "خطة صيانة شهرية",
       "price": "$199",
-      "desc": "مراقبة التشغيل على مدار الساعة 24/7، وتحديثات بيئة الاختبار، والنسخ الاحتياطية."
+      "desc": "مراقبة التوفر 24/7 وتحديثات الاختبار والنقاط الاحتياطية."
     },
     "customMcp": {
-      "name": "عرض سعر مخصص / MCP",
+      "name": "عرض مخصص / MCP",
       "price": "مخصص",
-      "desc": "تكامل SFMC وHubSpot، أو بناء Claude MCP، أو تطوير إضافة مخصصة."
+      "desc": "SFMC أو HubSpot أو Claude MCP أو بناء إضافة مخصصة."
     }
   },
   "sla": {
     "response30": "استجابة طارئة خلال 30 دقيقة",
-    "uptime247": "مراقبة التشغيل على مدار الساعة 24/7",
-    "stagingFirst": "التحقق على بيئة الاختبار قبل الإنتاج",
-    "backupsDaily": "نسخ احتياطية يومية خارج الموقع",
-    "buyerProtection": "برنامج PayPal Buyer Protection"
+    "fix30": "إصلاح خلال 30 دقيقة",
+    "fix90": "90 دقيقة",
+    "uptime247": "مراقبة التوفر 24/7",
+    "chat247": "دعم محادثة 24/7",
+    "phone247": "دعم هاتفي 24/7",
+    "stagingFirst": "تحقق في البيئة التجريبية قبل الإنتاج",
+    "backupsDaily": "نقاط احتياطية يومية خارج الموقع",
+    "backupBefore": "نقطة احتياطية قبل التغييرات",
+    "cleanedHardened": "تم التنظيف والتقوية",
+    "checkoutRecovered": "استعادة صفحة الدفع البيضاء",
+    "buyerProtection": "حماية المشتري في PayPal"
   },
   "trust": {
-    "gdprEaa": "متوافق مع GDPR وEAA ومتطلبات WCAG 2.2",
-    "dataSovereignty": "سيادة البيانات · ذكاء اصطناعي محلي مستضاف ذاتيًا",
-    "slaWorldwide": "استجابة طوارئ خلال 30 دقيقة في جميع أنحاء العالم وفق SLA",
-    "teamsChat": "تحدّث عبر Teams بدلًا من ذلك",
-    "talkWorkflow": "ناقش سير عملك عبر مكالمة"
+    "gdprEaa": "متوافق مع GDPR وEAA WCAG 2.2",
+    "dataSovereignty": "سيادة البيانات · AI محلي مستضاف ذاتيًا",
+    "slaWorldwide": "SLA طارئ 30 دقيقة في جميع أنحاء العالم",
+    "teamsChat": "تحدّث على Teams بدلًا من ذلك",
+    "talkWorkflow": "ناقش سير عمل معًا"
   },
   "footer": {
-    "copyright": "© 2026 RelyStack. استضافة ذاتية لـ WordPress، وخدمات تقنية المعلومات، وذكاء اصطناعي وكيلي.",
+    "copyright": "© 2026 RelyStack. WordPress مستضاف ذاتيًا، خدمات IT، وAI وكلافي.",
     "privacyPolicy": "سياسة الخصوصية",
     "terms": "الشروط",
-    "cookiePolicy": "سياسة ملفات تعريف الارتباط",
-    "connect": "تواصل معنا",
+    "cookiePolicy": "سياسة الكوكيز",
+    "connect": "اتصل بنا",
     "explore": "استكشف",
-    "teamsChat": "محادثة Teams",
+    "teamsChat": "دردشة Teams",
     "x": "X",
     "linkedin": "LinkedIn",
     "email": "البريد الإلكتروني"
   },
   "cookie": {
-    "title": "نحن نقدّر خصوصيتك",
-    "body": "نستخدم ملفات تعريف الارتباط لتحسين تجربة تصفحك، وتحليل حركة الزيارات على الموقع، وعرض المحتوى المناسب لك. يمكنك قبول جميع الفئات أو اختيار الفئات التي ترغب بالسماح بها.",
+    "title": "خصوصيتك مهمة لنا",
+    "body": "نستخدم الكوكيز لتحسين تجربة التصفح وتحليل حركة الموقع وعرض محتوى ذي صلة. يمكنك قبول الكل أو اختيار الفئات المسموح بها.",
     "acceptAll": "قبول الكل",
-    "rejectAll": "رفض الكل",
-    "customize": "تخصيص"
+    "rejectAll": "رفض غير الضروري",
+    "customize": "تخصيص",
+    "notice": "نستخدم كوكيز ضرورية لتشغيل هذا الموقع، وكوكيز تحليل صديقة للخصوصية بموافقتك. اقرأ سياسة الكوكيز وسياسة الخصوصية.",
+    "notNow": "ليس الآن",
+    "languageNote": "هذا الموقع متاح أيضًا في",
+    "openEdition": "مفتوح",
+    "edition": "إصدار",
+    "translateWithGoogle": "ترجمة عبر Google — أفضل 40",
+    "officialEditions": "الإصدارات الرسمية",
+    "nativeTranslations": "الترجمات الأصلية",
+    "machineNote": "ترجمة آلية بواسطة Google؛ قد تختلف الجودة"
   },
   "tools": {
-    "title": "أدوات مجانية لـ WordPress والذكاء الاصطناعي",
-    "subtitle": "أكثر من 90 أداة مجانية — دون تسجيل، ودون قيود، ودون مفاتيح API.",
+    "title": "أدوات AI وWordPress المجانية",
+    "subtitle": "90+ أداة مجانية — بدون تسجيل، دون حدود، دون مفاتيح API.",
     "cta": "الوصول إلى الأدوات المجانية",
-    "ctaSub": "أكثر من 90 أداة مجانية →"
+    "ctaSub": "90+ أداة مجانية →"
   },
   "blog": {
-    "title": "رؤى حول WordPress وتقنية المعلومات",
+    "title": "رؤى WordPress وIT",
     "readMore": "اقرأ المزيد",
     "pagination": "الصفحة {{page}} من {{total}}",
-    "searchPlaceholder": "ابحث في المقالات...",
+    "searchPlaceholder": "ابحث عن المقالات...",
     "categories": "الفئات",
     "allPosts": "جميع المقالات",
     "backToBlog": "العودة إلى المدونة"
   },
   "tickets": {
     "title": "تذاكر الدعم الخاصة بي",
-    "claimByEmail": "استلم تذاكرك عبر البريد الإلكتروني",
+    "claimByEmail": "استرداد التذاكر عبر البريد",
     "emailPlaceholder": "you@company.com",
-    "claim": "اعرض تذاكري",
-    "noTickets": "لا توجد تذاكر مرتبطة بهذا البريد الإلكتروني.",
+    "claim": "عرض تذاكري",
+    "noTickets": "لم يتم العثور على تذاكر لهذا البريد الإلكتروني.",
     "status": {
-      "open": "مفتوحة",
+      "open": "مفتوح",
       "inProgress": "قيد التنفيذ",
       "resolved": "تم الحل",
-      "closed": "مغلقة"
+      "closed": "مغلق"
     },
-    "trackTitle": "تتبّع تذكرتك",
-    "trackDesc": "أدخل معرّف التذكرة وبريدك الإلكتروني لعرض الحالة المباشرة.",
-    "ticketId": "معرّف التذكرة",
+    "trackTitle": "تتبّع تذاكرك",
+    "trackDesc": "أدخل معرف التذكرة والبريد الإلكتروني لعرض الحالة المباشرة.",
+    "ticketId": "معرف التذكرة",
     "lookup": "تتبّع التذكرة",
-    "notFound": "لم يتم العثور على التذكرة. تحقق من المعرّف والبريد الإلكتروني."
+    "notFound": "التذكرة غير موجودة. تحقق من المعرف والبريد الإلكتروني."
   },
   "checkout": {
-    "title": "أكمل عملية الدفع",
-    "slaBadge": "استجابة خلال 30 دقيقة وفق SLA نشط",
-    "adRef": "مرجع نقرة الإعلان",
-    "tierEmergency": "إصلاح طارئ — $29",
-    "tierAudit": "تدقيق السرعة والأمان — $50",
-    "tierRescue": "إنقاذ ذو أولوية — $100",
-    "customQuote": "هل تحتاج إلى عرض سعر مخصص؟ احجز مكالمة مدتها 15 دقيقة.",
-    "payWithPaypal": "الدفع عبر PayPal",
-    "secure": "تتم معالجة المدفوعات بأمان عبر PayPal"
+    "title": "إتمام الدفع",
+    "slaBadge": "SLA 30 دقيقة نشط",
+    "adRef": "مرجع النقر الإعلاني",
+    "tierEmergency": "$29 إصلاح طارئ",
+    "tierAudit": "$50 تدقيق السرعة والأمان",
+    "tierRescue": "$100 إنقاذ ذو أولوية",
+    "customQuote": "تحتاج عرضًا مخصصًا؟ احجز مكالمة 15 دقيقة.",
+    "payWithPaypal": "ادفع عبر PayPal",
+    "secure": "تُعالج المدفوعات بأمان عبر PayPal"
   },
   "lp": {
     "emergency": {
-      "title": "إصلاح طارئ لـ WordPress",
-      "subtitle": "موقعك متوقف؟ خطأ قاتل؟ نصلحه خلال 30 دقيقة أو لا تدفع شيئًا.",
-      "cta": "أصلح موقعك الآن — $29"
+      "title": "إصلاح WordPress الطارئ",
+      "subtitle": "موقع معطّل؟ خطأ قاتل؟ نصلحه خلال 30 دقيقة أو لا تدفع.",
+      "cta": "صلّحه الآن — $29"
     },
     "hpos": {
       "title": "ترحيل WooCommerce HPOS",
-      "subtitle": "أصبح وضع المزامنة عند القراءة (Sync-on-read) مهجورًا. سنرحيك قبل أن يُحدِث خللًا في متجرك.",
+      "subtitle": "Sync-on-read قديم. نترحلك قبل أن يتعطل متجرك.",
       "cta": "احجز تدقيق الترحيل"
     },
     "eaa": {
-      "title": "الامتثال لإمكانية الوصول وفق EAA",
-      "subtitle": "قابل للتنفيذ منذ 28 يونيو 2025. نرفع موقعك إلى مستوى الامتثال WCAG 2.2 AA.",
-      "cta": "احجز تدقيق إمكانية الوصول"
+      "title": "الامتثال لـ EAA للوصول",
+      "subtitle": "لازمة منذ 28 Jun 2025. نأخذ موقعك إلى WCAG 2.2 AA.",
+      "cta": "احجز تدقيق الوصول"
     },
     "aiSearch": {
-      "title": "تحسين البحث بالذكاء الاصطناعي",
-      "subtitle": "احصل على ذِكر لموقعك في إجابات ChatGPT وPerplexity وAI Overviews باستخدام GEO.",
+      "title": "تحسين البحث بالذكاء الاصطناعي (GEO/AEO)",
+      "subtitle": "يُستشهد بك من ChatGPT وPerplexity وAI Overviews عبر GEO.",
       "cta": "احصل على تدقيق البحث بالذكاء الاصطناعي"
     }
   },
+  "services": {
+    "wordpress": "WordPress",
+    "woocommerce": "WooCommerce",
+    "malwareCleanup": "إزالة البرمجيات الخبيثة",
+    "coreWebVitals": "Core Web Vitals",
+    "n8n": "n8n",
+    "whatsappApi": "WhatsApp API",
+    "sfmc": "SFMC",
+    "hubspot": "HubSpot",
+    "pardot": "Pardot",
+    "salesforceDataCloud": "Salesforce Data Cloud",
+    "docker": "Docker",
+    "redis": "Redis",
+    "librechat": "LibreChat",
+    "chroma": "Chroma",
+    "braze": "Braze",
+    "agenticAi": "الذكاء الاصطناعي الوكلائي",
+    "adManagement": "إدارة الإعلانات",
+    "adobeMarketo": "Adobe Marketo Engage",
+    "adobeTarget": "خدمات التخصيص في Adobe Target",
+    "adobeExperience": "خدمات منصة Adobe Experience",
+    "appModernization": "تحديث التطبيقات",
+    "backupScheduling": "جدولة النسخ الاحتياطية التلقائية والتخزين الخارجي",
+    "cachingCdn": "إعداد التخزين المؤقت وCDN",
+    "checkoutRepair": "إصلاح تسجيل الدفع",
+    "coldEmail": "أتمتة سلاسل البريد البارد",
+    "classicToBlock": "ترحيل من قالب كلاسيكي إلى قالب بلوك",
+    "aiChatbotWp": "روبوت محادثة دعم AI لـ WordPress",
+    "aiSearchGEO": "تحسين البحث بالذكاء الاصطناعي (GEO/AEO)",
+    "aiWorkflow": "خدمات أتمتة سير عمل AI",
+    "agenticAutomationServices": "خدمات أتمتة الذكاء الاصطناعي الوكلائي",
+    "crmIntegration": "تكامل CRM عبر API",
+    "cmsMcp": "تكاملات CMS MCP مع Claude",
+    "crmMcp": "تكاملات CRM MCP مع Claude",
+    "broadcastMessaging": "رسائل البث والحملات",
+    "brazeEngagement": "تفاعل العملاء في Braze",
+    "brazeEngagementServices": "خدمات منصة تفاعل العملاء في Braze",
+    "disclaimer": "أسماء المنتجات والشعارات والعلامات التجارية ملك لأصحابها. عدم ذكرها لا يعني التوصي بها."
+  },
   "currency": {
-    "approx": "تقريبًا",
-    "usdNote": "تتم تسوية جميع المدفوعات بالدولار الأمريكي عبر PayPal"
+    "approx": "حوالي",
+    "usdNote": "تُسدد جميع المدفوعات بالدولار الأمريكي عبر PayPal"
   },
   "timezones": {
-    "sla": "توقيتك المحلي: {{time}}",
-    "teamsCall": "احجز مكالمة Teams بتوقيت منطقتك الزمنية"
+    "sla": "وقتك المحلي: {{time}}",
+    "teamsCall": "احجز مكالمة Teams في توقيتك"
   }
 }

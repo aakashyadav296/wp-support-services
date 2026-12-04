@@ -8,31 +8,68 @@
     "contact": "Contato",
     "mySupport": "Meu Suporte",
     "freeAiTools": "Ferramentas de IA Gratuitas",
-    "scheduleMeeting": "Agendar uma Reunião",
-    "getFreeDiagnosis": "Obter Diagnóstico Gratuito",
-    "exploreAllServices": "Explorar os 136 serviços"
+    "findService": "Encontre um serviço",
+    "getHelpNow": "Obter Ajuda Agora",
+    "allServices": "Todos os serviços",
+    "allServices105": "Todos os 105 serviços ›",
+    "exploreAllServices": "Explorar todos os serviços ›",
+    "scheduleMeeting": "Agendar uma Reunião - Teams",
+    "startLiveChat": "Iniciar Chat ao Vivo",
+    "callOnTeams": "Ligar no Teams",
+    "chatOnTeams": "Conversar no Teams",
+    "chatOnTeamsInstead": "Conversar no Teams em vez disso",
+    "connectOnTeams": "Conectar no Teams",
+    "callUs": "Ligue para nós"
   },
   "hero": {
-    "badge": "Engenheiros Sêniores de Prontidão 24/7 · SLA de 30 Minutos",
-    "title": "WordPress Auto-hospedado, Serviços de TI e IA Agêntica",
-    "subtitle": "Correções urgentes de WordPress, otimização de WooCommerce e engenharia de IA — entregues por engenheiros sêniores com um SLA de resposta de 30 minutos.",
-    "primaryCta": "Obter Diagnóstico Gratuito",
-    "secondaryCta": "Explorar Serviços",
-    "slaBadge": "SLA de Resposta de 30 Minutos",
-    "moneyBack": "Garantia de Devolução em 30 Dias",
-    "aiBadge": "Engenharia de IA Incluída",
-    "gdprBadge": "Em Conformidade com o GDPR"
+    "badge": "Suporte 24/7 · A partir de $29/30min · $49/hora · Garantia de devolução de 30 dias · Somente WordPress auto-hospedado",
+    "title": "Tecnologia que mantém o seu negócio em movimento.",
+    "subtitle": "A RelyStack é uma prática de serviços de TI e WordPress para equipes que precisam de um engenheiro de verdade, não de mais uma fila de tickets. Consertamos sites, automatizamos trabalho repetitivo e construímos IA agêntica na infraestrutura que você controla.",
+    "aiTagline": "IA agêntica na infraestrutura que você controla.",
+    "automationTagline": "Automação que roda enquanto você dorme.",
+    "freeAiToolsCta": "FERRAMENTAS DE IA GRATUITAS",
+    "freeTools90": "Mais de 90 ferramentas gratuitas →"
+  },
+  "stats": {
+    "years": "14+ anos",
+    "deployments": "200+ implantações",
+    "colleges": "Implantações em faculdades entregues",
+    "services136": "136 de 136 serviços",
+    "services78": "78 serviços"
+  },
+  "sections": {
+    "thePractice": "A PRÁTICA",
+    "theEngineer": "O engenheiro",
+    "aboutArchitect": "Sobre o arquiteto",
+    "cmsCommerce": "Plataformas de CMS e comércio",
+    "crmRevenue": "Plataformas de CRM e receita",
+    "cloudNative": "Plataformas Cloud-Native",
+    "all": "Todos"
+  },
+  "serviceCards": {
+    "agenticAiFoundry": "Foundry de IA Agêntica",
+    "agenticAiAutomation": "IA Agêntica e Automação",
+    "aiChatRag": "Chat de IA, RAG e LibreChat",
+    "chromaRag": "Banco de Dados Vetorial Chroma e RAG",
+    "aiAgentWorkflows": "Fluxos de Trabalho de Agentes de IA",
+    "crmDataAutomation": "Serviços de Dados, Automação e Migração de CRM",
+    "crmDesc": "Qualidade de dados de CRM, deduplicação, roteamento e migração entre Salesforce, Dynamics e Zoho.",
+    "n8nDesc": "Crie fluxos de captura de leads, roteamento de tickets, conteúdo e notificações no n8n.",
+    "brazeDesc": "Jornadas de ciclo de vida no Canvas, mensagens multicanal e segmentação em tempo real em escala.",
+    "chromaDesc": "Recuperação com Chroma ou pgvector sobre seus runbooks, páginas, tickets e documentação.",
+    "stackSummary": "CRM, CMS, automação de marketing e a pilha auto-hospedada por baixo — 34 plataformas, uma equipe responsável."
   },
   "pricing": {
     "emergency": "$29 / 30 min",
     "hourly": "$49 / hora",
+    "perYear": "/ano",
     "basic": "Básico $195 / 6 meses (5 hrs)",
     "silver": "Prata $499 / ano (15 hrs)",
     "gold": "Ouro $870 / ano (30 hrs)",
     "lifetime": "Vitalício $1399",
-    "platinum": "Platino $2849 / 5 anos (150 hrs)",
+    "platinum": "Platina $2849 / 5 anos (150 hrs)",
     "bestValue": "Melhor Custo-Benefício",
-    "moneyBackNote": "Garantia de devolução em 30 dias em todos os planos",
+    "moneyBackNote": "Garantia de devolução de 30 dias em todos os planos",
     "cta": "Escolher Plano"
   },
   "form": {
@@ -61,7 +98,7 @@
     "speedAudit": {
       "name": "Auditoria de Velocidade e Segurança",
       "price": "$149",
-      "desc": "Otimização de Core Web Vitals, varredura de malware e reforço de WAF."
+      "desc": "Ajuste de Core Web Vitals, varredura de malware e reforço de WAF."
     },
     "carePlan": {
       "name": "Plano de Manutenção Mensal",
@@ -71,21 +108,28 @@
     "customMcp": {
       "name": "Orçamento Personalizado / MCP",
       "price": "Personalizado",
-      "desc": "SFMC, HubSpot, Claude MCP ou desenvolvimento de plugin personalizado."
+      "desc": "SFMC, HubSpot, Claude MCP ou criação de plugin personalizado."
     }
   },
   "sla": {
     "response30": "Resposta de Emergência em 30 Minutos",
-    "uptime247": "Monitoramento de Uptime 24/7",
+    "fix30": "Correção em 30 minutos",
+    "fix90": "90 min",
+    "uptime247": "Monitoramento de Disponibilidade 24/7",
+    "chat247": "Suporte por chat 24/7",
+    "phone247": "Suporte por telefone 24/7",
     "stagingFirst": "Verificação em Staging Antes da Produção",
-    "backupsDaily": "Backups Diários Off-Site",
-    "buyerProtection": "Proteção do Comprador PayPal"
+    "backupsDaily": "Backups Diários Fora do Servidor",
+    "backupBefore": "Backup antes das mudanças",
+    "cleanedHardened": "Limpo e endurecido",
+    "checkoutRecovered": "Checkout recuperado da tela branca",
+    "buyerProtection": "Proteção do Comprador do PayPal"
   },
   "trust": {
-    "gdprEaa": "Em Conformidade com GDPR e EAA WCAG 2.2",
+    "gdprEaa": "Conforme GDPR e EAA WCAG 2.2",
     "dataSovereignty": "Soberania de Dados · IA Local Auto-hospedada",
-    "slaWorldwide": "SLA de Emergência de 30 Minutos no Mundo Todo",
-    "teamsChat": "Conversar por Teams",
+    "slaWorldwide": "SLA de Emergência de 30 Minutos em Todo o Mundo",
+    "teamsChat": "Conversar pelo Teams em Vez Disso",
     "talkWorkflow": "Discutir um Fluxo de Trabalho"
   },
   "footer": {
@@ -101,16 +145,25 @@
     "email": "E-mail"
   },
   "cookie": {
-    "title": "Valoramos sua privacidade",
-    "body": "Usamos cookies para melhorar sua experiência de navegação, analisar o tráfego do site e exibir conteúdo relevante. Você pode aceitar todos ou escolher quais categorias permitir.",
-    "acceptAll": "Aceitar Todos",
-    "rejectAll": "Rejeitar Todos",
-    "customize": "Personalizar"
+    "title": "Valorizamos sua privacidade",
+    "body": "Usamos cookies para melhorar sua experiência de navegação, analisar o tráfego do site e exibir conteúdo relevante. Você pode aceitar tudo ou escolher quais categorias permitir.",
+    "acceptAll": "Aceitar Tudo",
+    "rejectAll": "Rejeitar Não Essenciais",
+    "customize": "Personalizar",
+    "notice": "Usamos cookies estritamente necessários para rodar este site e, com seu consentimento, analytics amigáveis à privacidade. Leia nossa Política de Cookies e Política de Privacidade.",
+    "notNow": "Agora não",
+    "languageNote": "Este site também está disponível em",
+    "openEdition": "Aberto",
+    "edition": "edição",
+    "translateWithGoogle": "Traduzir via Google — top 40",
+    "officialEditions": "Edições oficiais",
+    "nativeTranslations": "Traduções nativas",
+    "machineNote": "Tradução automática do Google; a qualidade pode variar"
   },
   "tools": {
     "title": "Ferramentas Gratuitas de IA e WordPress",
     "subtitle": "Mais de 90 ferramentas gratuitas — sem cadastro, sem limites, sem chaves de API.",
-    "cta": "Acessar Ferramentas Gratuitas",
+    "cta": "Acessar as Ferramentas Gratuitas",
     "ctaSub": "Mais de 90 ferramentas gratuitas →"
   },
   "blog": {
@@ -168,10 +221,49 @@
       "cta": "Agendar Auditoria de Acessibilidade"
     },
     "aiSearch": {
-      "title": "Otimização para Busca com IA",
+      "title": "Otimização para Busca com IA (GEO/AEO)",
       "subtitle": "Seja citado pelo ChatGPT, Perplexity e AI Overviews com GEO.",
       "cta": "Obter Auditoria de Busca com IA"
     }
+  },
+  "services": {
+    "wordpress": "WordPress",
+    "woocommerce": "WooCommerce",
+    "malwareCleanup": "Limpeza de malware",
+    "coreWebVitals": "Core Web Vitals",
+    "n8n": "n8n",
+    "whatsappApi": "API do WhatsApp",
+    "sfmc": "SFMC",
+    "hubspot": "HubSpot",
+    "pardot": "Pardot",
+    "salesforceDataCloud": "Salesforce Data Cloud",
+    "docker": "Docker",
+    "redis": "Redis",
+    "librechat": "LibreChat",
+    "chroma": "Chroma",
+    "braze": "Braze",
+    "agenticAi": "IA Agêntica",
+    "adManagement": "Gestão de Anúncios",
+    "adobeMarketo": "Adobe Marketo Engage",
+    "adobeTarget": "Serviços de Personalização do Adobe Target",
+    "adobeExperience": "Serviços da Plataforma Adobe Experience",
+    "appModernization": "Modernização de Aplicativos",
+    "backupScheduling": "Agendamento Automatizado de Backups e Armazenamento Fora do Servidor",
+    "cachingCdn": "Configuração de Cache e CDN",
+    "checkoutRepair": "Reparo de checkout",
+    "coldEmail": "Automação de Sequências de Cold Email",
+    "classicToBlock": "Migração de Tema Clássico para Block",
+    "aiChatbotWp": "Chatbot de Suporte com IA para WordPress",
+    "aiSearchGEO": "Otimização para Busca com IA (GEO/AEO)",
+    "aiWorkflow": "Serviços de Automação de Fluxos de Trabalho com IA",
+    "agenticAutomationServices": "Serviços de Automação de IA Agêntica",
+    "crmIntegration": "Integração de CRM via API",
+    "cmsMcp": "Integrações MCP de CMS com Claude",
+    "crmMcp": "Integrações MCP de CRM com Claude",
+    "broadcastMessaging": "Mensagens de Transmissão e Campanha",
+    "brazeEngagement": "Engajamento do Cliente no Braze",
+    "brazeEngagementServices": "Serviços da Plataforma de Engajamento do Cliente Braze",
+    "disclaimer": "Todos os nomes de produto, logotipos e marcas são propriedade de seus respectivos donos. O uso desses nomes não implica endosso."
   },
   "currency": {
     "approx": "aprox.",

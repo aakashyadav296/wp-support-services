@@ -2,61 +2,98 @@
   "nav": {
     "home": "होम",
     "services": "सेवाएँ",
-    "pricing": "मूल्य",
+    "pricing": "मूल्य निर्धारण",
     "blog": "ब्लॉग",
     "about": "हमारे बारे में",
     "contact": "संपर्क",
-    "mySupport": "मेरा सपोर्ट",
-    "freeAiTools": "मुफ़्त AI टूल्स",
-    "scheduleMeeting": "मीटिंग शेड्यूल करें",
-    "getFreeDiagnosis": "मुफ़्त डायग्नोस्टिक पाएँ",
-    "exploreAllServices": "सभी 136 सेवाएँ देखें"
+    "mySupport": "मेरी सहायता",
+    "freeAiTools": "मुफ्त AI उपकरण",
+    "findService": "सेवा खोजें",
+    "getHelpNow": "अभी मदद पाएं",
+    "allServices": "सभी सेवाएँ",
+    "allServices105": "सभी 105 सेवाएँ ›",
+    "exploreAllServices": "सभी सेवाएँ देखें ›",
+    "scheduleMeeting": "मीटिंग शेड्यूल करें - Teams",
+    "startLiveChat": "लाइव चैट शुरू करें",
+    "callOnTeams": "Teams पर कॉल करें",
+    "chatOnTeams": "Teams पर चैट करें",
+    "chatOnTeamsInstead": "इसके बजाय Teams पर चैट करें",
+    "connectOnTeams": "Teams पर जुड़ें",
+    "callUs": "हमें कॉल करें"
   },
   "hero": {
-    "badge": "24/7 सीनियर इंजीनियर तैयार · 30-मिनट SLA",
-    "title": "Self-Hosted WordPress, IT सेवाएँ और एजेंटिक AI",
-    "subtitle": "आपातकालीन WordPress सुधार, WooCommerce ऑप्टिमाइज़ेशन और AI इंजीनियरिंग — 30-मिनट रिस्पॉन्स SLA के साथ सीनियर इंजीनियरों द्वारा दिया गया।",
-    "primaryCta": "मुफ़्त डायग्नोस्टिक पाएँ",
-    "secondaryCta": "सेवाएँ देखें",
-    "slaBadge": "30-मिनट रिस्पॉन्स SLA",
-    "moneyBack": "30-दिन मनी-बैक गारंटी",
-    "aiBadge": "AI इंजीनियरिंग शामिल",
-    "gdprBadge": "GDPR अनुपालित"
+    "badge": "24/7 समर्थन · $29/30 मिनट से · $49/घंटा · 30 दिन की वापसी गारंटी · केवल सेल्फ-होस्टेड WordPress",
+    "title": "जो तकनीक आपके व्यवसाय को आगे बढ़ाती है।",
+    "subtitle": "RelyStack एक WordPress और IT सेवाएँ का अभ्यास है, जो वे टीमें देखती हैं जिन्हें एक वास्तविक इंजीनियर चाहिए, न कि और टिकट कतार। हम साइट ठीक करते हैं, दोहरावी काम स्वचालित करते हैं, और ऐसा एजेंटिक AI बनाते हैं जो आपके नियंत्रित इंफ्रास्ट्रक्चर पर चलता है।",
+    "aiTagline": "आपके नियंत्रित इंफ्रास्ट्रक्चर पर एजेंटिक AI।",
+    "automationTagline": "आवश्यकता स्वचालन जो सोने के दौरान चलता है।",
+    "freeAiToolsCta": "मुफ्त AI उपकरण",
+    "freeTools90": "90+ मुफ्त उपकरण →"
+  },
+  "stats": {
+    "years": "14+ वर्ष",
+    "deployments": "200+ कार्यान्वयन",
+    "colleges": "कॉलेज कार्यान्वयन उपलब्ध",
+    "services136": "136 में से 136 सेवाएँ",
+    "services78": "78 सेवाएँ"
+  },
+  "sections": {
+    "thePractice": "हमारा अभ्यास",
+    "theEngineer": "इंजीनियर",
+    "aboutArchitect": "आर्किटेक्ट के बारे में",
+    "cmsCommerce": "CMS और कॉमर्स प्लेटफॉर्म",
+    "crmRevenue": "CRM और राजस्व प्लेटफॉर्म",
+    "cloudNative": "क्लाउड-नेटिव प्लेटफॉर्म",
+    "all": "सभी"
+  },
+  "serviceCards": {
+    "agenticAiFoundry": "एजेंटिक AI फाउंड्री",
+    "agenticAiAutomation": "एजेंटिक AI और स्वचालन",
+    "aiChatRag": "AI चैट, RAG और LibreChat",
+    "chromaRag": "Chroma वेक्टर डेटाबेस और RAG",
+    "aiAgentWorkflows": "AI एजेंट वर्कफ़्लो",
+    "crmDataAutomation": "CRM डेटा, स्वचालन और माइग्रेशन सेवाएँ",
+    "crmDesc": "Salesforce, Dynamics और Zoho में CRM डेटा गुणवत्ता, डुप्लीकेट हटाना, रूटिंग और माइग्रेशन।",
+    "n8nDesc": "n8n में लीड कैप्चर, टिकट राउटिंग, कंटेंट और सूचना वर्कफ़्लो बनाएँ।",
+    "brazeDesc": "Canvas लाइफसाइकल जूरिनी, क्रॉस-चैनल संदेश और स्केल पर रीयल-टाइम सेगमेंटेशन।",
+    "chromaDesc": "अपने रनबुक, पेज, टिकट और दस्तावेज़ पर Chroma या pgvector से रिट्रीवल।",
+    "stackSummary": "CRM, CMS, मार्केटिंग ऑटोमेशन और नीचे का सेल्फ-होस्टेड स्टैक — 34 प्लेटफॉर्म, एक ज़िम्मेदार टीम।"
   },
   "pricing": {
-    "emergency": "$29 / 30-मिनट",
+    "emergency": "$29 / 30 मिनट",
     "hourly": "$49 / घंटा",
+    "perYear": "/वर्ष",
     "basic": "बेसिक $195 / 6 महीने (5 घंटे)",
     "silver": "सिल्वर $499 / वर्ष (15 घंटे)",
     "gold": "गोल्ड $870 / वर्ष (30 घंटे)",
     "lifetime": "लाइफटाइम $1399",
-    "platinum": "प्लैटिनम $2849 / 5-वर्ष (150 घंटे)",
-    "bestValue": "सर्वोत्तम मूल्य",
-    "moneyBackNote": "सभी प्लान्स पर 30-दिन मनी-बैक गारंटी",
+    "platinum": "प्लैटिनम $2849 / 5 वर्ष (150 घंटे)",
+    "bestValue": "सबसे अच्छा मूल्य",
+    "moneyBackNote": "सभी प्लानों पर 30 दिन की वापसी गारंटी",
     "cta": "प्लान चुनें"
   },
   "form": {
     "name": "पूरा नाम",
-    "namePlaceholder": "जैसे, Sarah Jenkins",
-    "email": "वर्क ईमेल",
+    "namePlaceholder": "उदा. Sarah Jenkins",
+    "email": "काम का ईमेल",
     "emailPlaceholder": "sarah@company.com",
     "website": "वेबसाइट URL",
-    "websitePlaceholder": "https://aapkidukaan.com",
-    "details": "प्रोजेक्ट / समस्या का विवरण",
-    "detailsPlaceholder": "एरर मैसेज, प्लगइन कॉन्फ्लिक्ट या इंटीग्रेशन स्कोप का वर्णन करें...",
-    "amount": "कोटेशन राशि",
-    "submit": "मुफ़्त डायग्नोस्टिक पाएँ",
+    "websitePlaceholder": "https://yourstore.com",
+    "details": "प्रोजेक्ट / समस्या विवरण",
+    "detailsPlaceholder": "त्रुटि संदेश, प्लगिन टकराव या एकीकरण का दायरा बताएँ...",
+    "amount": "कोट राशि",
+    "submit": "मुफ्त डायग्नोस्टिक्स लें",
     "submitSuccess": "अनुरोध प्राप्त हुआ। हम 30 मिनट के भीतर जवाब देंगे।",
-    "validationRequired": "यह फ़ील्ड आवश्यक है।",
-    "validationEmail": "कृपया एक वैध ईमेल पता दर्ज करें।",
-    "validationUrl": "कृपया https:// से शुरू होने वाला वैध URL दर्ज करें",
-    "selectPackage": "सर्विस पैकेज चुनें"
+    "validationRequired": "यह फ़ील्ड अनिवार्य है।",
+    "validationEmail": "कृपया एक मान्य ईमेल पता डालें।",
+    "validationUrl": "कृपया https:// से शुरू होने वाला मान्य URL डालें।",
+    "selectPackage": "सेवा पैकेज चुनें"
   },
   "packages": {
     "emergencyFix": {
-      "name": "आपातकालीन बग फ़िक्स",
+      "name": "तात्कालिक बग फिक्स",
       "price": "$29",
-      "desc": "WSOD, फ़ेटल एरर, टूटा चेकआउट, 30-मिनट SLA।"
+      "desc": "WSOD, क्रैशिंग त्रुटियाँ, टूटा चेकआउट, 30 मिनट SLA।"
     },
     "speedAudit": {
       "name": "स्पीड और सिक्योरिटी ऑडिट",
@@ -69,116 +106,171 @@
       "desc": "24/7 अपटाइम मॉनिटरिंग, स्टेजिंग अपडेट और बैकअप।"
     },
     "customMcp": {
-      "name": "कस्टम कोटेशन / MCP",
+      "name": "कस्टम कोट / MCP",
       "price": "कस्टम",
-      "desc": "SFMC, HubSpot, Claude MCP या कस्टम प्लगइन डेवलपमेंट।"
+      "desc": "SFMC, HubSpot, Claude MCP या कस्टम प्लगइन निर्माण।"
     }
   },
   "sla": {
-    "response30": "30-मिनट आपातकालीन रिस्पॉन्स",
+    "response30": "30 मिनट की तात्कालिक प्रतिक्रिया",
+    "fix30": "30 मिनट में फिक्स",
+    "fix90": "90 मिनट",
     "uptime247": "24/7 अपटाइम मॉनिटरिंग",
+    "chat247": "24/7 चैट सपोर्ट",
+    "phone247": "24/7 फोन सपोर्ट",
     "stagingFirst": "प्रोडक्शन से पहले स्टेजिंग सत्यापन",
-    "backupsDaily": "दैनिक ऑफ़-साइट बैकअप",
-    "buyerProtection": "PayPal बायर प्रोटेक्शन"
+    "backupsDaily": "रोज़ ऑफ-साइट बैकअप",
+    "backupBefore": "परिवर्तन से पहले बैकअप",
+    "cleanedHardened": "साफ़ और हार्डन्ड",
+    "checkoutRecovered": "चेकआउट सफेद-स्क्रीन से बहाल",
+    "buyerProtection": "PayPal खरीदर सुरक्षा"
   },
   "trust": {
     "gdprEaa": "GDPR और EAA WCAG 2.2 अनुपालित",
-    "dataSovereignty": "डेटा सॉवरेनटी · Self-Hosted लोकल AI",
-    "slaWorldwide": "दुनिया भर में 30-मिनट आपातकालीन SLA",
+    "dataSovereignty": "डेटा संप्रभुता · सेल्फ-होस्टेड लोकल AI",
+    "slaWorldwide": "विश्वभर में 30 मिनट की तात्कालिक SLA",
     "teamsChat": "इसके बजाय Teams पर चैट करें",
-    "talkWorkflow": "वर्कफ़्लो पर बात करें"
+    "talkWorkflow": "वर्कफ़्लो के माध्यम से बात करें"
   },
   "footer": {
-    "copyright": "© 2026 RelyStack। Self-hosted WordPress, IT सेवाएँ और एजेंटिक AI।",
-    "privacyPolicy": "प्राइवेसी पॉलिसी",
+    "copyright": "© 2026 RelyStack. सेल्फ-होस्टेड WordPress, IT सेवाएँ और एजेंटिक AI।",
+    "privacyPolicy": "गोपनीयता नीति",
     "terms": "शर्तें",
-    "cookiePolicy": "कुकी पॉलिसी",
+    "cookiePolicy": "कुकी नीति",
     "connect": "जुड़ें",
-    "explore": "देखें",
+    "explore": "अन्वेषण करें",
     "teamsChat": "Teams चैट",
     "x": "X",
     "linkedin": "LinkedIn",
     "email": "ईमेल"
   },
   "cookie": {
-    "title": "हम आपकी निजता का सम्मान करते हैं",
-    "body": "हम आपके ब्राउज़िंग अनुभव को बेहतर बनाने, साइट ट्रैफ़िक का विश्लेषण करने और प्रासंगिक कंटेंट दिखाने के लिए कुकीज़ का उपयोग करते हैं। आप सभी स्वीकार कर सकते हैं या चुन सकते हैं कि कौन सी श्रेणियाँ अनुमति देनी हैं।",
+    "title": "आपकी गोपनीयता हमारे लिए मायने रखती है",
+    "body": "हम ब्राउज़िंग अनुभव सुधारने, साइट ट्रैफ़िक का विश्लेषण करने और प्रासंगिक कंटेंट दिखाने के लिए कुकीज़ का उपयोग करते हैं। आप सब कुछ स्वीकार कर सकते हैं या चुन सकते हैं कि कौन-सी कैटेगरियों को अनुमति देनी है।",
     "acceptAll": "सभी स्वीकार करें",
-    "rejectAll": "सभी अस्वीकार करें",
-    "customize": "कस्टमाइज़ करें"
+    "rejectAll": "गैर-आवश्यक अस्वीकार करें",
+    "customize": "कस्टमाइज़ करें",
+    "notice": "इस साइट को चलाने के लिए सख्ती से आवश्यक कुकीज़ हम उपयोग करते हैं, और आपकी सहमति से गोपनीयता-अनुकूल एनालिटिक्स। कृपया हमारी कुकी नीति और गोपनीयता नीति पढ़ें।",
+    "notNow": "अभी नहीं",
+    "languageNote": "यह साइट और उपलब्ध है",
+    "openEdition": "खुला",
+    "edition": "संस्करण",
+    "translateWithGoogle": "Google से अनुवाद करें — टॉप 40",
+    "officialEditions": "आधिकारिक संस्करण",
+    "nativeTranslations": "मूल अनुवाद",
+    "machineNote": "Google द्वारा मशीन अनुवाद; गुणवत्ता भिन्न हो सकती है"
   },
   "tools": {
-    "title": "मुफ़्त AI और WordPress टूल्स",
-    "subtitle": "90+ मुफ़्त टूल्स — कोई साइनअप नहीं, कोई सीमा नहीं, कोई API की नहीं।",
-    "cta": "मुफ़्त टूल्स एक्सेस करें",
-    "ctaSub": "90+ मुफ़्त टूल्स →"
+    "title": "मुफ्त AI और WordPress उपकरण",
+    "subtitle": "90+ मुफ्त उपकरण — कोई साइनअप नहीं, कोई सीमा नहीं, कोई API कुंजी नहीं।",
+    "cta": "मुफ्त उपकरण तक पहुँचें",
+    "ctaSub": "90+ मुफ्त उपकरण →"
   },
   "blog": {
-    "title": "WordPress और IT इनसाइट्स",
-    "readMore": "और पढ़ें",
-    "pagination": "कुल {{total}} में से पेज {{page}}",
+    "title": "WordPress और IT अंतर्दृष्टि",
+    "readMore": "अधिक पढ़ें",
+    "pagination": "पेज {{page}} / {{total}}",
     "searchPlaceholder": "लेख खोजें...",
     "categories": "श्रेणियाँ",
-    "allPosts": "सभी लेख",
-    "backToBlog": "ब्लॉग पर वापस जाएँ"
+    "allPosts": "सभी पोस्ट",
+    "backToBlog": "ब्लॉग पर लौटें"
   },
   "tickets": {
     "title": "मेरे सपोर्ट टिकट",
-    "claimByEmail": "ईमेल से टिकट क्लेम करें",
-    "emailPlaceholder": "aap@company.com",
+    "claimByEmail": "ईमेल से टिकट प्राप्त करें",
+    "emailPlaceholder": "you@company.com",
     "claim": "मेरे टिकट देखें",
     "noTickets": "इस ईमेल के लिए कोई टिकट नहीं मिला।",
     "status": {
       "open": "खुला",
       "inProgress": "प्रगति पर",
-      "resolved": "हल हो गया",
+      "resolved": "समाधान हुआ",
       "closed": "बंद"
     },
     "trackTitle": "अपना टिकट ट्रैक करें",
-    "trackDesc": "लाइव स्टेटस देखने के लिए अपना टिकट ID और ईमेल दर्ज करें।",
+    "trackDesc": "लाइव स्थिति देखने के लिए अपना टिकट ID और ईमेल डालें।",
     "ticketId": "टिकट ID",
     "lookup": "टिकट ट्रैक करें",
     "notFound": "टिकट नहीं मिला। ID और ईमेल जाँचें।"
   },
   "checkout": {
-    "title": "अपना भुगतान पूरा करें",
-    "slaBadge": "30-मिनट SLA सक्रिय",
-    "adRef": "एड-क्लिक संदर्भ",
-    "tierEmergency": "$29 आपातकालीन फ़िक्स",
+    "title": "आपका भुगतान पूरा करें",
+    "slaBadge": "30 मिनट SLA सक्रिय",
+    "adRef": "विज्ञापन-क्लिक संदर्भ",
+    "tierEmergency": "$29 तात्कालिक फिक्स",
     "tierAudit": "$50 स्पीड और सिक्योरिटी ऑडिट",
-    "tierRescue": "$100 प्रायोरिटी रेस्क्यू",
-    "customQuote": "कस्टम कोटेशन चाहिए? 15-मिनट की कॉल बुक करें।",
+    "tierRescue": "$100 प्राथमिकता रेस्क्यू",
+    "customQuote": "कस्टम कोट चाहिए? 15 मिनट का कॉल बुक करें।",
     "payWithPaypal": "PayPal से भुगतान करें",
-    "secure": "भुगतान सुरक्षित रूप से PayPal द्वारा प्रोसेस किए जाते हैं"
+    "secure": "भुगतान PayPal द्वारा सुरक्षित रूप से प्रोसेस होता है"
   },
   "lp": {
     "emergency": {
-      "title": "आपातकालीन WordPress फ़िक्स",
-      "subtitle": "साइट डाउन है? फ़ेटल एरर? हम 30 मिनट में ठीक करते हैं, वरना भुगतान नहीं।",
-      "cta": "अभी फ़िक्स कराएँ — $29"
+      "title": "तात्कालिक WordPress फिक्स",
+      "subtitle": "साइट डाउन? क्रैशिंग त्रुटि? हम 30 मिनट में ठीक करते हैं या आप पैसे नहीं देते।",
+      "cta": "अभी ठीक करें — $29"
     },
     "hpos": {
       "title": "WooCommerce HPOS माइग्रेशन",
-      "subtitle": "Sync-on-read अब अप्रचलित है। हम आपको स्टोर टूटने से पहले माइग्रेट करते हैं।",
+      "subtitle": "Sync-on-read समाप्त हो चुका है। हम आपको साइट खराब होने से पहले माइग्रेट करते हैं।",
       "cta": "माइग्रेशन ऑडिट बुक करें"
     },
     "eaa": {
-      "title": "EAA एक्सेसिबिलिटी अनुपालन",
-      "subtitle": "28 जून 2025 से लागू। हम आपकी साइट को WCAG 2.2 AA तक लाते हैं।",
-      "cta": "एक्सेसिबिलिटी ऑडिट बुक करें"
+      "title": "EAA पहुँच अनुपालन",
+      "subtitle": "28 Jun 2025 से लागू। हम आपकी साइट WCAG 2.2 AA लाते हैं।",
+      "cta": "पहुँच ऑडिट बुक करें"
     },
     "aiSearch": {
-      "title": "AI सर्च ऑप्टिमाइज़ेशन",
-      "subtitle": "GEO के साथ ChatGPT, Perplexity और AI Overviews में साइटेड बनें।",
-      "cta": "AI सर्च ऑडिट पाएँ"
+      "title": "AI सर्च ऑप्टिमाइज़ेशन (GEO/AEO)",
+      "subtitle": "GEO के साथ ChatGPT, Perplexity और AI Overviews से उद्धरण प्राप्त करें।",
+      "cta": "AI सर्च ऑडिट लें"
     }
   },
+  "services": {
+    "wordpress": "WordPress",
+    "woocommerce": "WooCommerce",
+    "malwareCleanup": "मैलवेयर सफ़ाई",
+    "coreWebVitals": "Core Web Vitals",
+    "n8n": "n8n",
+    "whatsappApi": "WhatsApp API",
+    "sfmc": "SFMC",
+    "hubspot": "HubSpot",
+    "pardot": "Pardot",
+    "salesforceDataCloud": "Salesforce Data Cloud",
+    "docker": "Docker",
+    "redis": "Redis",
+    "librechat": "LibreChat",
+    "chroma": "Chroma",
+    "braze": "Braze",
+    "agenticAi": "एजेंटिक AI",
+    "adManagement": "विज्ञापन प्रबंधन",
+    "adobeMarketo": "Adobe Marketo Engage",
+    "adobeTarget": "Adobe Target व्यक्तिगतकरण सेवाएँ",
+    "adobeExperience": "Adobe Experience Platform सेवाएँ",
+    "appModernization": "एप्लिकेशन आधुनिकीकरण",
+    "backupScheduling": "स्वचालित बैकअप शेड्यूलिंग और ऑफ-साइट स्टोरेज",
+    "cachingCdn": "कैश और CDN कॉन्फ़िगरेशन",
+    "checkoutRepair": "चेकआउट मरम्मत",
+    "coldEmail": "कोल्ड ईमेल अनुक्रम स्वचालन",
+    "classicToBlock": "क्लासिक से ब्लॉक थीम माइग्रेशन",
+    "aiChatbotWp": "WordPress के लिए AI सपोर्ट चैटबॉट",
+    "aiSearchGEO": "AI सर्च ऑप्टिमाइज़ेशन (GEO/AEO)",
+    "aiWorkflow": "AI वर्कफ़्लो स्वचालन सेवाएँ",
+    "agenticAutomationServices": "एजेंटिक AI स्वचालन सेवाएँ",
+    "crmIntegration": "API के माध्यम से CRM एकीकरण",
+    "cmsMcp": "Claude के साथ CMS MCP एकीकरण",
+    "crmMcp": "Claude के साथ CRM MCP एकीकरण",
+    "broadcastMessaging": "ब्रॉडकास्ट और अभियान संदेश",
+    "brazeEngagement": "Braze ग्राहक एंजॉजमेंट",
+    "brazeEngagementServices": "Braze ग्राहक एंजॉजमेंट प्लेटफॉर्म सेवाएँ",
+    "disclaimer": "सभी उत्पाद नाम, लोगो और ब्रांड उनके संबंधित मालिकों की संपत्ति हैं। इन नामों का उपयोग अनुमोदन का अर्थ नहीं रखता।"
+  },
   "currency": {
-    "approx": "लगभग",
-    "usdNote": "सभी भुगतान PayPal के माध्यम से USD में सेटल होते हैं"
+    "approx": "अनुमानित",
+    "usdNote": "सभी भुगतान PayPal के माध्यम से USD में तय होते हैं"
   },
   "timezones": {
     "sla": "आपका स्थानीय समय: {{time}}",
-    "teamsCall": "अपने टाइमज़ोन में Teams कॉल बुक करें"
+    "teamsCall": "अपने समय क्षेत्र में Teams कॉल बुक करें"
   }
 }
