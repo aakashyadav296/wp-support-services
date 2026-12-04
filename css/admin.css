@@ -156,3 +156,10 @@
   .adm-stats-5 { grid-template-columns: 1fr 1fr; }
   .adm-lead-row { grid-template-columns: 1fr; }
 }
+
+/* ── admin portal tabs (Support Desk | CRM Leads | CRM Tickets | Payments) ── */
+.adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; border-bottom: 1px solid var(--line, #e5e7eb); padding-bottom: 10px; }
+.adm-tab { appearance: none; border: 1px solid transparent; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: #475569; padding: 9px 14px; border-radius: 9px; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.adm-tab:hover { background: #f1f5f9; color: #0f172a; }
+.adm-tab.active { background: rgba(13,148,136,.12); border-color: rgba(13,148,136,.35); color: #0D9488; }
+#adm-view-crm .adv-hero { display: none; } /* the CRM sits inside the console; no second hero */

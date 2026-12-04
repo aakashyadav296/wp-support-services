@@ -11,6 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/admin.css?v=20261201f">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  window.TPM_PAYPAL_CONFIG = { clientId: 'YOUR_PAYPAL_CLIENT_ID', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
+</script>
 <link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
 <link rel="stylesheet" href="css/footer.css?v=20261203w">
 </head>
@@ -45,6 +49,13 @@
     </div>
   </header>
 
+  <nav class="adm-tabs" role="tablist" aria-label="Console sections">
+    <button class="adm-tab active" id="adm-tab-support" role="tab" aria-selected="true" onclick="admSwitchTab('support')" type="button">Support Desk</button>
+    <button class="adm-tab" id="adm-tab-leads" role="tab" aria-selected="false" onclick="admSwitchTab('crm','leads')" type="button">CRM &middot; Leads</button>
+    <button class="adm-tab" id="adm-tab-tickets" role="tab" aria-selected="false" onclick="admSwitchTab('crm','tickets')" type="button">CRM &middot; Tickets</button>
+    <button class="adm-tab" id="adm-tab-paypal" role="tab" aria-selected="false" onclick="admSwitchTab('crm','paypal')" type="button">Payments & Webhooks</button>
+  </nav>
+
   <div class="adm-banner" id="adm-banner" hidden>
     <strong>Admin API not reachable on this origin.</strong>
     The chat/ticket API runs on the local Docker stack. Open
@@ -52,6 +63,7 @@
     copy cannot reach it.
   </div>
 
+  <div id="adm-view-support">
   <section class="adm-stats adm-stats-5" id="adm-stats" aria-label="Console statistics">
     <div class="adm-stat"><b id="st-tickets">—</b><span>tickets total</span></div>
     <div class="adm-stat"><b id="st-open">—</b><span>open</span></div>
@@ -142,7 +154,307 @@
     
   </div>
 
+    </div>
+
+  <div id="adm-view-crm" hidden>
+<section id="view-leads" class="space-y-6">
+
+      <!-- KPI strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Leads</span>
+            <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span></div>
+          <p id="kpi-total" class="text-2xl font-extrabold text-brand-slate mt-2">0</p>
+          <p class="text-xs text-slate-500 mt-1">Active inquiries in pipeline</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Payment</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span></div>
+          <p id="kpi-pending" class="text-2xl font-extrabold text-amber-600 mt-2">$0</p>
+          <p class="text-xs text-slate-500 mt-1">Awaiting PayPal checkout</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Verified Paid Revenue</span>
+            <span class="w-8 h-8 rounded-lg bg-emerald-50 text-brand-forest flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span></div>
+          <p id="kpi-paid" class="text-2xl font-extrabold text-brand-forest mt-2">$0</p>
+          <p class="text-xs text-slate-500 mt-1">Captured via PayPal</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active 30-Min SLAs</span>
+            <span class="w-8 h-8 rounded-lg bg-teal-50 text-brand-teal flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></span></div>
+          <p id="kpi-sla" class="text-2xl font-extrabold text-brand-teal mt-2">0</p>
+          <p class="text-xs text-slate-500 mt-1">Paid, unresolved tickets</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">GCLID Conversions Ready</span>
+            <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3 3 4-4m2-8H7a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2z"/></svg></span></div>
+          <p id="kpi-gclid" class="text-2xl font-extrabold text-sky-600 mt-2">0</p>
+          <p class="text-xs text-slate-500 mt-1">Paid leads carrying a click ID</p>
+        </div>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-1.5" id="filter-bar">
+          <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All Leads</button>
+          <button data-filter="Pending Payment" onclick="setFilter('Pending Payment')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pending Payment</button>
+          <button data-filter="Paid" onclick="setFilter('Paid')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Paid (SLA Urgent)</button>
+          <button data-filter="Custom Quotes" onclick="setFilter('Custom Quotes')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Custom Quotes</button>
+          <button data-filter="In Progress" onclick="setFilter('In Progress')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">In Progress</button>
+          <button data-filter="Completed" onclick="setFilter('Completed')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Completed</button>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input id="crm-search" type="text" oninput="renderTable()" placeholder="Search name, email, ID, site, gclid…" class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          </div>
+          <button onclick="openNewLeadModal()" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg><span>+ New Lead</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Leads table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Lead / Client</th>
+                <th class="py-3.5 px-4">Website & Service</th>
+                <th class="py-3.5 px-4">Amount</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Attribution</th>
+                <th class="py-3.5 px-4">PayPal Payment Link</th>
+                <th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="crm-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="crm-empty" class="hidden py-12 px-4 text-center">
+          <p class="text-sm font-semibold text-slate-700">No leads match the current filter.</p>
+          <p class="text-xs text-slate-500 mt-1">Submit a lead from any landing page, or clear the search above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TAB: SUPPORT TICKETS ======================= -->
+    
+<section id="view-tickets" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-brand-slate">Support ticket queue</h2>
+            <p class="text-xs text-slate-500">Live from the ticket API — every website request, form submission and chat message.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="ticket-filter-bar">
+            <button data-tf="ALL" onclick="setTicketFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+            <button data-tf="open" onclick="setTicketFilter('open')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">New</button>
+            <button data-tf="in_progress" onclick="setTicketFilter('in_progress')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Working</button>
+            <button data-tf="resolved" onclick="setTicketFilter('resolved')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Fixed</button>
+            <button data-tf="closed" onclick="setTicketFilter('closed')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Closed</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Ticket</th><th class="py-3.5 px-4">Client</th>
+                <th class="py-3.5 px-4">Subject</th><th class="py-3.5 px-4">Priority</th>
+                <th class="py-3.5 px-4">Status</th><th class="py-3.5 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ticket-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="ticket-empty" class="hidden py-12 px-4 text-center">
+          <p class="text-sm font-semibold text-slate-700">No tickets in this state.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= TAB: PAYPAL & WEBHOOKS ======================= -->
+    
+<section id="view-paypal" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
+          <div class="border-b border-slate-100 pb-4">
+            <h2 class="text-lg font-bold text-brand-slate">PayPal Link Configuration</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Every generated pay link in the console uses these settings. Links are built client-side — no credentials leave this page.</p>
+          </div>
+          <form id="paypal-settings-form" onsubmit="saveSettings(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Link Format Mode</label>
+              <select id="setting-link-mode" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                <option value="paypalme">PayPal.Me direct amount link</option>
+                <option value="checkout">PayPal Standard checkout URL</option>
+              </select>
+            </div>
+            <div>
+              <label for="setting-handle" class="block text-xs font-semibold text-slate-700 mb-1">PayPal.Me Handle</label>
+              <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-brand-teal">
+                <span class="px-3 py-2.5 bg-slate-50 text-xs font-mono text-slate-500 border-r border-slate-200">paypal.me/</span>
+                <input id="setting-handle" type="text" required placeholder="RelyStackSupport" class="flex-1 px-3 py-2.5 text-sm focus:outline-none" />
+              </div>
+            </div>
+            <div>
+              <label for="setting-email" class="block text-xs font-semibold text-slate-700 mb-1">PayPal Business Merchant Email</label>
+              <input id="setting-email" type="email" required placeholder="billing@relystack.io" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+            </div>
+            <div>
+              <label for="setting-currency" class="block text-xs font-semibold text-slate-700 mb-1">Settlement Currency</label>
+              <select id="setting-currency" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                <option value="USD">USD ($) — United States Dollar</option>
+                <option value="EUR">EUR (€) — Euro</option>
+                <option value="GBP">GBP (£) — British Pound</option>
+                <option value="INR">INR (₹) — Indian Rupee</option>
+              </select>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Live sample preview ($99)</span>
+              <code id="setting-live-preview" class="text-xs font-mono text-brand-forest break-all mt-1 block"></code>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50/60 border border-teal-200">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-brand-tealDark block mb-1">Server price-lock status</span>
+              <p id="lock-status" class="text-xs text-slate-700">PayPal Orders v2 endpoint is not live yet — links are generated client-side and prices are operator-set. When the server-side endpoint goes live (needs the container restart you approve), server price-lock + webhook verification take over automatically.</p>
+            </div>
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition">Save PayPal Configuration</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <!-- Webhook inspector -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
+              <div>
+                <h2 class="text-lg font-bold text-brand-slate">Webhook & Payment Event Ledger</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Simulated captures and operator overrides are audit-logged here. Verified PayPal webhooks appear automatically once the server endpoint is live.</p>
+              </div>
+              <button onclick="copyTextById('webhook-code-block', 'Integration snippet copied!')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Copy Integration Snippet</button>
+            </div>
+            <div id="webhook-list" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+            <div class="mt-5 pt-4 border-t border-slate-100">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Server-side integration (Orders v2 + webhook)</h3>
+              <pre id="webhook-code-block" class="bg-brand-slate text-emerald-300 text-xs font-mono p-4 rounded-xl overflow-x-auto leading-relaxed"><code>// POST /api/leads/intake  -> creates the lead, locks the price, returns the pay link
+// POST /api/paypal/orders -> PayPal Orders v2 (intent CAPTURE), approve URL stored on the lead
+// POST /api/webhooks/paypal -> verify PAYPAL-TRANSMISSION-SIG FIRST, then:
+//    PAYMENT.CAPTURE.COMPLETED -> lead.status = 'PAID', SLA queue unlocked,
+//    gclid flagged for the Google Ads offline-conversion export below.
+app.post('/api/webhooks/paypal', async (req, res) => {
+  const ok = await verifySignature(req.headers);       // no signature -> 400, no writes
+  if (!ok) return res.sendStatus(400);
+  const e = req.body;
+  if (e.event_type === 'PAYMENT.CAPTURE.COMPLETED') {
+    await db.leads.markPaid(e.resource.custom_id, e.resource.id);
+  }
+  res.sendStatus(200);
+});</code></pre>
+            </div>
+          </div>
+
+          <!-- Google Ads conversion export -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-brand-slate">Google Ads offline conversion export</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Every PAID lead carrying a <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">gclid</code> is one row. Import in Google Ads → Tools → Conversions → Uploads.</p>
+              </div>
+              <button onclick="exportGclidCsv()" class="px-4 py-2.5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold shadow-sm transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Download CSV
+              </button>
+            </div>
+            <div class="mt-4 grid grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Rows ready</span><p id="export-count" class="text-lg font-extrabold text-brand-slate mt-0.5">0</p></div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Paid revenue attributed</span><p id="export-rev" class="text-lg font-extrabold text-brand-forest mt-0.5">$0</p></div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Conversion action</span><p class="text-xs font-bold text-brand-slate mt-1">Paid_Order_Capture</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- ============================ MODALS ============================ -->
+  <div id="paypal-checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-[#003087] text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold italic text-xl tracking-tight">Pay<span class="text-[#0079C1] bg-white px-1 rounded ml-0.5 not-italic text-sm">Pal</span></span>
+          <span id="pp-mode-badge" class="text-xs text-blue-200 font-medium">Sandbox / Simulate</span>
+        </div>
+        <button onclick="closeModal('paypal-checkout-modal')" class="text-blue-200 hover:text-white text-lg font-bold">&times;</button>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div><p class="text-xs text-slate-500">Paying merchant</p><p id="pp-modal-merchant" class="text-sm font-bold text-brand-slate"></p></div>
+          <div class="text-right"><p class="text-xs text-slate-500">Total due</p><p id="pp-modal-amount" class="text-xl font-extrabold text-brand-slate"></p></div>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-1.5 text-xs">
+          <div class="flex justify-between"><span class="text-slate-500">Lead / ticket ID:</span><span id="pp-modal-lead-id" class="font-mono font-bold text-slate-800"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Client:</span><span id="pp-modal-client" class="font-semibold text-slate-800"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Service:</span><span id="pp-modal-service" class="font-semibold text-slate-800"></span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Ad click ref:</span><span id="pp-modal-gclid" class="font-mono text-slate-800"></span></div>
+          <div class="pt-2 border-t border-slate-200 mt-2"><span class="text-slate-500 block mb-1">Checkout URL:</span><a id="pp-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="text-[#0070BA] hover:underline font-mono break-all text-[11px]"></a></div>
+        </div>
+        <div class="space-y-2.5">
+          <button onclick="completeSimulatedPayment()" class="w-full py-3.5 px-4 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition">Complete Payment (Simulate Capture → mark PAID)</button>
+          <button onclick="closeModal('paypal-checkout-modal')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-semibold transition">Cancel & return to pipeline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+<div id="pay-link-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Send Pay Link to Client</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Client sees a Pay button on their support dashboard with this exact amount.</p>
+        </div>
+        <button onclick="closeModal('pay-link-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-[11px] uppercase tracking-wider text-slate-500 font-bold">Ticket</p>
+          <p class="font-mono font-bold text-sm text-slate-900" id="ppl-ticket-id">—</p>
+          <p class="text-xs text-slate-500" id="ppl-client">—</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Amount (USD) *</label>
+          <div class="flex items-center rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-brand-teal">
+            <span class="px-3 py-2.5 bg-slate-50 text-sm font-semibold text-slate-500 border-r border-slate-200">$</span>
+            <input id="ppl-amount" type="number" min="1" step="1" value="29" required class="flex-1 px-3 py-2.5 text-sm font-extrabold rounded-none focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1">Description</label>
+          <input id="ppl-desc" type="text" value="30-Min Emergency Fix" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="setQuickAmount(29, '30-Min Emergency Fix')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$29 emergency</button>
+          <button type="button" onclick="setQuickAmount(50, 'Speed & Security Audit')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$50 audit</button>
+          <button type="button" onclick="setQuickAmount(100, 'Priority Rescue')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$100 rescue</button>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 leading-relaxed">
+          <strong>What the client sees:</strong> their ticket card updates with a <strong>Pay $X</strong> button. Clicking it opens checkout with the price locked. They pay and the status flips to Paid in this dashboard automatically.
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('pay-link-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="button" id="ppl-submit" onclick="submitPayLink()" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold">Send pay link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  </div>
+
+</main>
+
 
 <script>
 /* ── config ───────────────────────────────────────────────── */
@@ -419,5 +731,42 @@ function timeAgo(ts) {
  <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="cookie-policy.html">Cookie Policy</a> · <a href="gdpr.html">GDPR</a> · <a href="author.html">About</a> · <a href="archive.html">Site Archive</a> · <span style="opacity:.75;">Language:</span> <a href="hi/index.html">हिन्दी</a> · <a href="es/index.html">Español</a> · <a href="ar/index.html">العربية</a>
 </div>
 <script src="js/logo-3d.js?v=20261204e" defer></script>
+
+<script>
+/* ── admin portal tabs: Support Desk + CRM (leads/tickets/payments) ── */
+var _crmLoaded = false;
+function admLoadCrm(cb) {
+  if (_crmLoaded) { if (cb) cb(); return; }
+  _crmLoaded = true;
+  var s = document.createElement('script');
+  s.src = 'js/ops-portal.js?v=20261204c';
+  s.onload = function () { if (cb) cb(); };
+  document.head.appendChild(s);
+}
+window.admSwitchTab = function (view, crmTab) {
+  var isCrm = view === 'crm';
+  document.getElementById('adm-view-support').hidden = isCrm;
+  document.getElementById('adm-view-crm').hidden = !isCrm;
+  ['support', 'leads', 'tickets', 'paypal'].forEach(function (k) {
+    var b = document.getElementById('adm-tab-' + k);
+    if (!b) return;
+    var active = isCrm ? (k === crmTab) : (k === 'support');
+    b.classList.toggle('active', active);
+    b.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  if (isCrm) {
+    admLoadCrm(function () {
+      if (window.switchTab && crmTab) { window.switchTab(crmTab); }
+      if (window.refreshAll) { window.refreshAll(); }
+    });
+  }
+};
+/* load the CRM once the console is open (after the gate) so its data fetch starts early */
+var _origShowConsole = showConsole;
+showConsole = function () {
+  _origShowConsole();
+  admLoadCrm();
+};
+</script>
 </body>
 </html>
