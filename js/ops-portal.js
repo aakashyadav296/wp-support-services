@@ -637,7 +637,7 @@
 
   window.openTicketDetail = function (id) {
     apiBase(function (base) {
-      fetch(base + '/tickets/' + encodeURIComponent(id))
+      fetch(base + '/api/tickets/' + encodeURIComponent(id))
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) {
           td.id = id; td.data = d.ticket || d;
@@ -668,7 +668,7 @@
   window.changeTicketStatus = function (v) {
     if (!td.id) return;
     apiBase(function (base) {
-      fetch(base + '/tickets/' + encodeURIComponent(td.id), {
+      fetch(base + '/api/tickets/' + encodeURIComponent(td.id), {
         method: 'PATCH', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: v })
       })
@@ -690,7 +690,7 @@
     var amt = parseFloat(($('tdetail-pay-amount') || {}).value);
     if (!amt || amt <= 0) { showToast('Enter an amount > 0', 'error'); return; }
     apiBase(function (base) {
-      fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/payment-request', {
+      fetch(base + '/api/tickets/' + encodeURIComponent(td.id) + '/payment-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ amount: amt, description: '' })
       })
@@ -743,7 +743,7 @@
     var fs = (td.data && td.data.attachments) || [];
     if (!fs.length) { box.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No files yet.</div>'; return; }
     box.innerHTML = fs.map(function (a) {
-      var dl = base + '/tickets/' + encodeURIComponent(td.id) + '/attachments/' + encodeURIComponent(a.stored_name) + '?email=' + encodeURIComponent(td.data.email || '');
+      var dl = base + '/api/tickets/' + encodeURIComponent(td.id) + '/attachments/' + encodeURIComponent(a.stored_name) + '?email=' + encodeURIComponent(td.data.email || '');
       return '<div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white text-xs">' +
         '<span class="text-base">' + fileIcon(a.content_type) + '</span>' +
         '<span class="font-semibold text-slate-800 break-all flex-1">' + esc(a.filename) + '</span>' +
@@ -769,7 +769,7 @@
     var btn = box.form ? box.form.querySelector('button') : null;
     if (btn) btn.disabled = true;
     apiBase(function (base) {
-      fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/comments', {
+      fetch(base + '/api/tickets/' + encodeURIComponent(td.id) + '/comments', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text: box.value, author: 'Support', from: 'admin', email: td.data.email || '' })
       })
@@ -797,7 +797,7 @@
     var reader = new FileReader();
     reader.onload = function () {
       apiBase(function (base) {
-        fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/attachments', {
+        fetch(base + '/api/tickets/' + encodeURIComponent(td.id) + '/attachments', {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             filename: file.name, data_url: String(reader.result),
