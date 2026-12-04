@@ -4,6 +4,30 @@
    Free-directory equivalents link back to /tools/; advanced-only builds get their own URL. */
 window.ADVANCED_TOOLS = [
   {
+    name: 'GST Invoice Pre-Submission Checker',
+    category: 'Documents · India',
+    description: 'Validate a GST invoice before submission — GSTIN checksum, HSN/SAC format, and the CGST/SGST/IGST split against place of supply. Rule-based on CGST Rules 46/47.',
+    url: 'gst-invoice-checker.html',
+    tag: 'Rule-based',
+    badge: 'Live'
+  },
+  {
+    name: 'Indian Document Format Validator',
+    category: 'Documents · India',
+    description: 'Validate PAN, Aadhaar, Voter ID, Passport, Driving Licence and GSTIN formats before ITR, GST, Udyam, bank KYC or visa submission. GSTIN checksum verified; the rest are strict format checks.',
+    url: 'indian-doc-validator.html',
+    tag: 'Format checks',
+    badge: 'Live'
+  },
+  {
+    name: 'Resume Keyword Gap + Bullet Diff',
+    category: 'Careers',
+    description: 'Compare your resume against a job description: keyword gap analysis and bullet review. Never invents experience — add missing terms only where you genuinely have the skill.',
+    url: 'resume-diff.html',
+    tag: 'No-AI',
+    badge: 'Live'
+  },
+  {
     name: 'Bulk Resume & Cover Letter Pack',
     category: 'Careers',
     description: 'Generate tailored resumes and cover letters for many job applications at once — batch templates, per-role keyword matching, and a clean print/PDF layout for each output.',
