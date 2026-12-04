@@ -267,7 +267,7 @@
       elapsed = Date.now() - start;
       var scrolled = (window.scrollY || document.documentElement.scrollTop || 0);
       var max = document.documentElement.scrollHeight - window.innerHeight;
-      if (elapsed > 25000 || (max > 0 && scrolled > max * 0.6)) {
+      if (elapsed > 25000 || (max > 0 && scrolled > max * 0.55)) {
         clearInterval(iv);
         open();
       }
