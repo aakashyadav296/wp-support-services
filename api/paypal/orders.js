@@ -67,6 +67,27 @@ function createOrdersRouter(opts) {
       if (meta.client_email && !validateEmail(meta.client_email)) {
         return send(res, 400, { error: 'invalid email' });
       }
+      /* Click attribution is persisted server-side keyed by orderId because
+         custom_id's 255-char PayPal limit cannot hold a ~90-char gclid plus the
+         intake JSON. The webhook path (no client state) reads it back here. */
+      const attribution = (body.meta && body.meta.attribution) || {};
+      const attributionRec = {
+        click_id: String(attribution.click_id || '').slice(0, 200),
+        gclid: String(attribution.gclid || '').slice(0, 200),
+        gbraid: String(attribution.gbraid || '').slice(0, 200),
+        wbraid: String(attribution.wbraid || '').slice(0, 200),
+        landing_url: String(attribution.landing_url || '').slice(0, 500),
+        utm_source: String(attribution.utm_source || '').slice(0, 200),
+        utm_medium: String(attribution.utm_medium || '').slice(0, 200),
+        utm_campaign: String(attribution.utm_campaign || '').slice(0, 200),
+        utm_term: String(attribution.utm_term || '').slice(0, 200),
+        utm_content: String(attribution.utm_content || '').slice(0, 200),
+        tier_key: tier
+      };
+      if (String(customId).length > 255) {
+        return send(res, 400, { error: 'custom_id too long', detail: 'must be <= 255 characters' });
+      }
+
       const order = await rest.createOrder({
         amount: amount,
         currency: body.currency || 'USD',
@@ -75,6 +96,10 @@ function createOrdersRouter(opts) {
         returnUrl: body.return_url,
         cancelUrl: body.cancel_url
       });
+      if (store && typeof store.saveOrderAttribution === 'function') {
+        try { await store.saveOrderAttribution(order.id, attributionRec); }
+        catch (_e) { /* attribution is never a checkout blocker */ }
+      }
       return send(res, 201, { orderId: order.id, status: order.status, tier: tier, amount: amount, currency: body.currency || 'USD' });
     } catch (e) {
       return send(res, e.status || 500, { error: e.message || 'order create failed' });
@@ -87,6 +112,11 @@ function createOrdersRouter(opts) {
       const orderId = req.params.orderId;
       const captured = await rest.captureOrder(orderId);
       const info = rest.extractCapture(captured, orderId);
+      let attribution = null;
+      if (store && typeof store.getOrderAttribution === 'function') {
+        try { attribution = await store.getOrderAttribution(orderId); }
+        catch (_e) { /* attribution lookup never blocks the ticket */ }
+      }
       if (String(info.status).toUpperCase() !== 'COMPLETED') {
         return send(res, 202, { orderId: orderId, status: info.status || captured.status, note: 'capture pending — the webhook finalizes the ticket' });
       }
@@ -98,6 +128,7 @@ function createOrdersRouter(opts) {
         currency: info.currency,
         customId: info.customId,
         payerEmail: info.payerEmail,
+        attribution: attribution,
         slaMinutes: o.slaMinutes || 30
       });
       return send(res, 200, {

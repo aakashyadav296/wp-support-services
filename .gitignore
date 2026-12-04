@@ -6,3 +6,6 @@ secrets/
 !d39f1e0b12544804b3cb4f2e5e3b9b37.txt
 !c69d1ebb31274bfdacbe4639d5d9c290.txt
 !*indexnow*.txt
+
+# runtime data (order attribution + ticket store) — never commit
+api/data/

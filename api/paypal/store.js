@@ -9,7 +9,16 @@
      findTicketByTransaction(tx) -> ticket|null
      findTicketByEvent(eventId) -> ticket|null
      createTicket(ticket) -> ticket
-     logAlert(alert) -> alert */
+     logAlert(alert) -> alert
+     saveOrderAttribution(orderId, rec) -> rec
+     getOrderAttribution(orderId) -> rec|null
+
+   Order attribution: PayPal's purchase_units[0].custom_id is hard-capped at 255
+   chars (rest.js enforces it), so the paid click ID (gclid is ~90 chars alone)
+   cannot travel inside it. It is persisted here at order creation instead, keyed
+   by orderId, and re-read on capture AND on the webhook — the webhook has no
+   client state, so this store is the only place the click ID can survive the
+   round trip. */
 'use strict';
 
 const fs = require('fs');
@@ -19,7 +28,7 @@ const path = require('path');
 function createJsonlStore(dir) {
   const root = dir || path.join(__dirname, '..', 'data');
   fs.mkdirSync(root, { recursive: true });
-  const files = { clients: root + '/clients.jsonl', tickets: root + '/tickets.jsonl', alerts: root + '/alerts.jsonl' };
+  const files = { clients: root + '/clients.jsonl', tickets: root + '/tickets.jsonl', alerts: root + '/alerts.jsonl', orders: root + '/order-attribution.jsonl' };
 
   function readAll(file) {
     try { return fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)); }
@@ -62,6 +71,15 @@ function createJsonlStore(dir) {
       append(files.alerts, rec);
       return rec;
     }
+    ,
+    async saveOrderAttribution(orderId, rec) {
+      const out = Object.assign({ order_id: String(orderId || ''), created_at: new Date().toISOString() }, rec || {});
+      append(files.orders, out);
+      return out;
+    },
+    async getOrderAttribution(orderId) {
+      return readAll(files.orders).filter((o) => !o._update).reduce((acc, o) => o.order_id === String(orderId) ? o : acc, null);
+    }
   };
 }
 
@@ -76,7 +94,13 @@ function createJsonlStore(dir) {
      created_at timestamptz default now())
    admin_db.alerts(id bigserial pk, type text, ticket_id text, client_id text,
      client_email citext, amount numeric, currency text, transaction_id text,
-     subscription_id text, event_id text, sla_due_at timestamptz, created_at) */
+     subscription_id text, event_id text, sla_due_at timestamptz, created_at)
+   admin_db.order_attribution(order_id text pk, click_id text, gclid text,
+     gbraid text, wbraid text, landing_url text, utm_source text,
+     utm_medium text, utm_campaign text, utm_term text, utm_content text,
+     tier_key text, created_at timestamptz default now())
+   tickets/attribution columns needed for offline-conversion import:
+     admin_db.tickets.click_id text, admin_db.tickets.landing_url text */
 function createPostgresStore(pool) {
   return {
     kind: 'postgres',

@@ -126,6 +126,8 @@ function createWebhookRouter(opts) {
 
       if (eventType === 'PAYMENT.CAPTURE.COMPLETED') {
         fields = {
+          orderId: String((resource.supplementary_data && resource.supplementary_data.related_ids &&
+                           resource.supplementary_data.related_ids.order_id) || ''),
           transactionId: String(resource.id || ''),
           amount: String((resource.amount && resource.amount.value) || ''),
           currency: String((resource.amount && resource.amount.currency_code) || 'USD'),
@@ -161,6 +163,20 @@ function createWebhookRouter(opts) {
         return send(res, 400, { error: 'event resource missing identifiers' });
       }
 
+      /* 4b. Click attribution lives in the order-attribution store, keyed by the
+         orderId we already resolved above — the webhook has no client state, so
+         this is the only place the gclid can come from. Without it a paid order
+         is attributable to nothing and cannot be uploaded as an offline
+         conversion against the UPLOAD_CLICKS actions. */
+      let attribution = null;
+      const webhookOrderId = fields.orderId ||
+        (resource && resource.supplementary_data && resource.supplementary_data.related_ids &&
+         resource.supplementary_data.related_ids.order_id) || '';
+      if (webhookOrderId && store && typeof store.getOrderAttribution === 'function') {
+        try { attribution = await store.getOrderAttribution(webhookOrderId); }
+        catch (e) { console.error('[paypal-webhook] attribution lookup failed:', e.message); }
+      }
+
       /* 5. ticket pipeline: client_db upsert + OPEN_PAID ticket + alerts */
       const result = await recordPaidCapture({
         store: store,
@@ -172,6 +188,7 @@ function createWebhookRouter(opts) {
         currency: fields.currency,
         customId: fields.customId,
         payerEmail: fields.payerEmail,
+        attribution: attribution,
         slaMinutes: o.slaMinutes || 30
       });
 

@@ -363,17 +363,71 @@
   }
 
   /* ------------------------------------------------------------ checkout flows */
+  /* PayPal caps purchase_units[0].custom_id at 255 characters. The previous
+     build emitted issue_summary sliced to 1200 chars, so the JSON routinely ran
+     300+ chars and rest.js's .slice(0, 255) cut it mid-string. A truncated JSON
+     is unparseable, parseCustomId returned an empty object, the ticket pipeline
+     threw NO_EMAIL and NO TICKET WAS CREATED AT ALL — the silent kill path.
+     Fix: cap every value, then drop least-critical fields until the JSON fits,
+     never truncating the string itself. client_email / v / source are never
+     dropped (client_email is what keeps the ticket from failing).
+     Click attribution does NOT travel in custom_id — it is sent in meta and
+     persisted server-side at order creation (see api/paypal/orders.js), so it
+     survives the webhook path which has no client state. */
   function buildCustomId(meta, tier) {
-    return JSON.stringify({
+    var o = {
       v: 1,
       source: 'tpm-web',
-      client_email: meta.client_email || '',
-      wp_site_url: meta.wp_site_url || '',
-      service_tier: TIERS[tier] ? TIERS[tier].name : tier,
-      tier_key: tier,
-      issue_summary: (meta.issue_summary || '').slice(0, 1200),
-      created_at: new Date().toISOString()
-    });
+      client_email: (meta.client_email || '').slice(0, 120),
+      wp_site_url: (meta.wp_site_url || '').slice(0, 200),
+      service_tier: (TIERS[tier] ? TIERS[tier].name : tier).slice(0, 60),
+      tier_key: String(tier).slice(0, 40),
+      issue_summary: (meta.issue_summary || '').slice(0, 60)
+    };
+    var droppable = ['issue_summary', 'wp_site_url', 'service_tier', 'tier_key'];
+    var json = JSON.stringify(o);
+    for (var i = 0; i < droppable.length && json.length > 250; i++) {
+      delete o[droppable[i]];
+      json = JSON.stringify(o);
+    }
+    /* Last resort: if even a 120-char email cannot fit (impossible for a real
+       address, but the guard must be total), shrink the email itself so the
+       JSON always parses. An over-long address is a data problem; a truncated
+       custom_id is a lost-ticket problem. */
+    if (json.length > 255) {
+      var keep = 120, fallback;
+      do {
+        keep -= 10;
+        fallback = JSON.stringify({ v: 1, source: 'tpm-web',
+                                    client_email: (o.client_email || '').slice(0, Math.max(keep, 0)) });
+      } while (fallback.length > 255 && keep > 0);
+      json = fallback;
+    }
+    return json;
+  }
+
+  /* Click attribution for offline-conversion import: read the gclid/gbraid/wbraid
+     and landing URL that lp-attribution.js stored, plus the UTM params the
+     campaign suffix added. Returned flat so it can ride in the POST body's meta
+     without colliding with the 255-char custom_id limit. */
+  function collectAttribution() {
+    var out = { click_id: '', gclid: '', gbraid: '', wbraid: '', landing_url: '' };
+    try {
+      var ids = JSON.parse(localStorage.getItem('wps_lp_click_ids_v1') || 'null') || {};
+      var land = JSON.parse(localStorage.getItem('wps_lp_landing_v1') || 'null');
+      out.gclid = ids.gclid || '';
+      out.gbraid = ids.gbraid || '';
+      out.wbraid = ids.wbraid || '';
+      out.click_id = out.gclid || out.gbraid || out.wbraid || '';
+      out.landing_url = (land && land.url) || '';
+    } catch (e) { /* private mode / no storage */ }
+    try {
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (n) {
+        var v = new URLSearchParams(location.search).get(n);
+        if (v) out[n] = String(v).slice(0, 200);
+      });
+    } catch (e) { /* very old browsers */ }
+    return out;
   }
 
   function startOneTime(mount, tier, amount, meta) {
@@ -410,7 +464,7 @@
               amount: amount,
               currency: CURRENCY,
               custom_id: buildCustomId(meta, tier),
-              meta: meta,
+              meta: Object.assign({}, meta, { attribution: collectAttribution() }),
               description: TIERS[tier] ? TIERS[tier].name : tier
             })
           }).then(function (r) {
@@ -444,7 +498,7 @@
                 tier: tier,
                 plan_id: mount.dataset.planId || (cfg.tiers && cfg.tiers.care_99 && cfg.tiers.care_99.planId) || '',
                 custom_id: buildCustomId(meta, tier),
-                meta: meta
+                meta: Object.assign({}, meta, { attribution: collectAttribution() })
               })
             }).then(function (r) {
               if (!r.ok || !r.body || !r.body.subscriptionId) throw new Error((r.body && r.body.error) || 'subscription create failed');
