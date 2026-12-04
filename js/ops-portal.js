@@ -630,7 +630,7 @@
       if (sampleMode) showToast('Ticket API unreachable — sample pipeline shown', 'info');
     });
   });
-})();
+
 
   /* ---------- ticket detail modal (conversation + files + payment request) ---------- */
   var td = { id: null, data: null };
@@ -822,3 +822,4 @@
   };
 
   /* ---------- expose helpers to the modal ---------- */
+})();
