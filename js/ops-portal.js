@@ -640,7 +640,7 @@
       fetch(base + '/api/tickets/' + encodeURIComponent(id))
         .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (d) {
-          td.id = id; td.data = d.ticket || d;
+          td.id = id; td.data = d.ticket || d; td.apiBase = base;
           $('tdetail-id').textContent = d.ticket ? d.ticket.id : id;
           $('tdetail-subject').textContent = d.ticket ? (d.ticket.subject || '') : '';
           $('tdetail-state').innerHTML = '<span class="text-xs font-bold px-2 py-0.5 rounded-full border ' + (tdStateClass(td.data.status) || 'bg-slate-100 border-slate-300') + '">' + (tdLabel(td.data.status) || '') + '</span>';
@@ -743,7 +743,7 @@
     var fs = (td.data && td.data.attachments) || [];
     if (!fs.length) { box.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No files yet.</div>'; return; }
     box.innerHTML = fs.map(function (a) {
-      var dl = base + '/api/tickets/' + encodeURIComponent(td.id) + '/attachments/' + encodeURIComponent(a.stored_name) + '?email=' + encodeURIComponent(td.data.email || '');
+      var dl = (td.apiBase || '') + '/api/tickets/' + encodeURIComponent(td.id) + '/attachments/' + encodeURIComponent(a.stored_name) + '?email=' + encodeURIComponent(td.data.email || '');
       return '<div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white text-xs">' +
         '<span class="text-base">' + fileIcon(a.content_type) + '</span>' +
         '<span class="font-semibold text-slate-800 break-all flex-1">' + esc(a.filename) + '</span>' +
