@@ -109,21 +109,52 @@
         notes: notes.slice(0, 1900), site_url: site
       });
       var ctl = ('AbortController' in window) ? new AbortController() : null;
-      var t = ctl ? setTimeout(function () { ctl.abort(); }, 6000) : null;
-      fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: body,
-        signal: ctl ? ctl.signal : undefined
-      }).then(function (r) {
-        if (t) clearTimeout(t);
-        try { console.log('[lp-lead] delivered', r.status, url); } catch (e) {}
-      }).catch(function (e) {
-        if (t) clearTimeout(t);
-        /* Never surface this to the visitor: the success panel is already
-           shown and the Teams/email fallbacks are on the page. Log only. */
-        try { console.warn('[lp-lead] delivery failed', String(e && e.message || e)); } catch (e2) {}
-      });
+            /* The page's own success-to-ticket redirect used to fire at 2.5s,
+               which cancelled this POST whenever the API answered slower than
+               that (Cloudflare tunnel latency) — the lead was silently lost.
+               Hold the redirect by keeping this delay comfortably longer than
+               any sane navigation timer; the page now waits on the sentinel
+               below instead of racing it. */
+            var t = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : null;
+
+            function finish(ok, detail) {
+              if (t) clearTimeout(t);
+              /* Delivery sentinel: B7/B8. The page waits for this before showing
+                 a CRM ticket id or redirecting, so a fabricated client-side id is
+                 never presented as a real CRM record and no navigation cancels
+                 the request. */
+              window.__wpsLeadDelivered = { ok: ok, at: Date.now(), detail: detail || null };
+              document.dispatchEvent(new CustomEvent('wps:lead-delivered',
+                { detail: window.__wpsLeadDelivered }));
+              try { console.log('[lp-lead] delivered', detail); } catch (e) {}
+            }
+
+            fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: body,
+              signal: ctl ? ctl.signal : undefined
+            }).then(function (r) {
+              if (!r.ok) { finish(false, r.status); return r.text().catch(function () { return ''; }); }
+              return r.text().then(function (txt) {
+                var lead = null;
+                try { lead = txt ? JSON.parse(txt) : null; } catch (e) {}
+                /* Set the ticket/lead id from the SERVER once we have it, so the
+                   page never shows a client-fabricated id as a CRM record. */
+                if (lead) {
+                  var realId = lead.ticket_id || lead.id || lead.lead_id || null;
+                  var box = document.querySelector('#lp-ticket-id, #ads-ticket-id, [data-wps-ticket-id]');
+                  if (realId && box) box.textContent = String(realId);
+                  window.__wpsLeadId = String(realId || '');
+                }
+                finish(true, r.status);
+              });
+            }).catch(function (e) {
+              finish(false, String((e && e.message) || e));
+              /* Never surface this to the visitor: the success panel is already
+                 shown and the Teams/email fallbacks are on the page. Log only. */
+              try { console.warn('[lp-lead] delivery failed', String(e && e.message || e)); } catch (e2) {}
+            });
     });
   }
 

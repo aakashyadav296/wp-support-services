@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WordPress Site Down or Hacked? Fixed in 30 Minutes | RelyStack</title>
+<title>WordPress Site Down or Hacked? First Response in Under 30 Minutes | RelyStack</title>
 <meta name="description" content="WordPress site down or hacked? A real engineer responds in 30 minutes, 24/7 — WSOD, malware, and checkout fixes. First diagnosis free.">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="ja-JP" href="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html?lang=ja-JP">
 <link rel="alternate" hreflang="en-SG" href="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html?lang=en-SG">
 <link rel="alternate" hreflang="x-default" href="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html">
-<meta property="og:title" content="WordPress Site Down or Hacked? Fixed in Under 30 Minutes | RelyStack">
+<meta property="og:title" content="WordPress Site Down or Hacked? First Response in Under 30 Minutes | RelyStack">
 <meta property="og:description" content="A real engineer responds in 30 minutes, 24/7. First diagnosis free. 30-day money-back guarantee.">
 <meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html">
 <!-- Google Ads conversion wiring. Paste the strings from Goals > Conversions >
@@ -42,7 +42,7 @@
 {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "WordPress Site Down or Hacked? Fixed in Under 30 Minutes",
+ "name": "WordPress Site Down or Hacked? First Response in Under 30 Minutes",
  "description": "24/7 emergency WordPress support: WSOD, hacked sites, broken WooCommerce checkout. A real engineer responds in 30 minutes. First diagnosis free.",
  "url": "https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html",
  "datePublished": "2026-12-03",
@@ -259,7 +259,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 <header class="lp-hero">
   <div class="container">
     <div class="lp-kicker">Emergency WordPress Support &middot; 24/7</div>
-    <h1>WordPress Site Down or Hacked? Fixed in Under 30 Minutes &mdash; 24/7 Emergency Engineers.</h1>
+    <h1>WordPress Site Down or Hacked? First Response in Under 30 Minutes &mdash; 24/7 Emergency Engineers.</h1>
     <p class="lp-sub">A real engineer responds in 30 minutes, 24/7. First diagnosis free.</p>
     <div class="lp-ctas">
       <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get your free diagnosis</a>
@@ -330,7 +330,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
           <option value="high">High &mdash; revenue impact</option>
           <option value="urgent">Urgent &mdash; site down or hacked</option>
         </select>
-        <p class="lp-hint">&ldquo;Urgent&rdquo; goes to the front of the 24/7 on-call queue; the guaranteed first reply is 30 minutes either way.</p>
+        <p class="lp-hint">&ldquo;Urgent&rdquo; goes to the front of the 24/7 on-call queue; the first reply SLA is 30 minutes either way.</p>
       </div>
       <div class="lp-field lp-consent">
         <input id="lp-consent" name="consent" type="checkbox" required>
@@ -639,10 +639,21 @@ if(f){
     if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
     var ok=document.getElementById('lp-success');
     /* 50-year business rule: after submit, redirect to the client's ticket page so they see the ticket created in CRM */
-    setTimeout(function(){
+    /* B8 fix: wait for the delivery sentinel (wps:lead-delivered, up to 8s)
+       before redirecting, so navigation can never cancel the POST. Falls
+       back to the 2.5s timer if lp-lead.js is absent. */
+    var __go=function(){
       var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
       window.location.href='../tickets.html?created=1&email='+email+'&ticket='+encodeURIComponent(tk?tk.textContent:'');
-    },2500);
+    };
+    if(window.__wpsLeadDelivered){setTimeout(__go,900);}
+    else{
+      var __n=0;
+      var __iv=setInterval(function(){
+        __n++;
+        if(window.__wpsLeadDelivered||__n>=32){clearInterval(__iv);setTimeout(__go,700);}
+      },250);
+    }
     if(ok){ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});}
     f.style.display='none';
   });

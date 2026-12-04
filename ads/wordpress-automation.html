@@ -80,7 +80,7 @@
   <!-- Frictionless 3-field form -->
   <section class="form-block">
     <h2>Start Your Automation Journey</h2>
-    <form id="wps-ticket-form" class="form-grid" novalidate action="http://127.0.0.1:8088/wp-support/api/tickets">
+    <form id="wps-ticket-form" class="form-grid" novalidate>
       <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
       <div class="field"><label for="contact-email">Email address *</label><input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
       <div class="field full"><label for="contact-subject">What do you need help with? *</label><input id="contact-subject" name="subject" type="text" required placeholder="e.g. Lead capture workflow n8n"></div>
@@ -119,6 +119,8 @@
 <script src="../js/lp-events.js?v=20261204c" defer></script>
 
 
+<script src="../js/lp-attribution.js?v=20261205a" defer></script>
+<script src="../js/lp-lead.js?v=20261205a" defer></script>
   <!-- Hidden gclid/UTM inputs (captured by ads.js) -->
 <input type="hidden" id="ads-gclid" name="gclid">
 <input type="hidden" id="ads-utm-source" name="utm_source">

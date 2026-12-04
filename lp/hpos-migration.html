@@ -290,7 +290,7 @@
       </div>
       <div class="lp-field">
         <label for="lp-broke">What are you seeing? *</label>
-        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Subscription renewals were created but no orders appear in WooCommerce since we updated to 10.7; our ERP logs the row in wp_postmeta" required></textarea>
+        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Orders missing after 10.7 update; ERP writes to wp_postmeta but WooCommerce shows no orders; legacy table audit needed" required></textarea>
         <p class="lp-hint">WooCommerce version, when it started, and any plugin, ERP or custom code that writes orders.</p>
       </div>
       <div class="lp-field">
@@ -301,7 +301,7 @@
           <option value="high">High &mdash; orders or renewals are being lost</option>
           <option value="urgent">Urgent &mdash; checkout or billing broken now</option>
         </select>
-        <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the guaranteed first reply is 30 minutes either way.</p>
+        <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the first reply SLA is 30 minutes either way.</p>
       </div>
       <div class="lp-field lp-consent">
         <input id="lp-consent" name="consent" type="checkbox" required>
@@ -316,8 +316,8 @@
       <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
       <p>Request queued &mdash; a real engineer replies within 30 minutes.</p>
       <div class="lp-srow">
-        <a class="lp-btn-teams" href="{TEAMS}" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
-        <a class="lp-btn-white" href="{CALL}" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
+        <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
         <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com">Email the engineer</a>
       </div>
     </div>
@@ -432,10 +432,21 @@ if(f){
     if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
     var ok=document.getElementById('lp-success');
     /* 50-year business rule: after submit, redirect to the client's ticket page so they see the ticket created in CRM */
-    setTimeout(function(){
+    /* B8 fix: wait for the delivery sentinel (wps:lead-delivered, up to 8s)
+       before redirecting, so navigation can never cancel the POST. Falls
+       back to the 2.5s timer if lp-lead.js is absent. */
+    var __go=function(){
       var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
       window.location.href='../tickets.html?created=1&email='+email+'&ticket='+encodeURIComponent(tk?tk.textContent:'');
-    },2500);
+    };
+    if(window.__wpsLeadDelivered){setTimeout(__go,900);}
+    else{
+      var __n=0;
+      var __iv=setInterval(function(){
+        __n++;
+        if(window.__wpsLeadDelivered||__n>=32){clearInterval(__iv);setTimeout(__go,700);}
+      },250);
+    }
     if(ok){ok.style.display='block';}
     f.style.display='none';
     if(ok){ok.scrollIntoView({behavior:'smooth',block:'center'});}

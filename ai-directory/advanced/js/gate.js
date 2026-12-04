@@ -1,0 +1,101 @@
+/* RelyStack Advanced Tools — reusable subscription gate.
+   Same contract as advanced-tools.js: read token from URL/localStorage, verify against the
+   live API, render the locked state (paywall + PayPal + manual unlock) or enable the tools.
+   Usage: <div id="adv-gate"></div> then AdvGate.mount(container, onUnlocked). */
+(function () {
+  'use strict';
+
+  var TOKEN_KEY = 'relystack_advanced_token';
+
+  function apiBase() {
+    var BASE = (function () {
+      var s = document.currentScript;
+      if (!s) {
+        var a = document.getElementsByTagName('script');
+        for (var i = a.length - 1; i >= 0; i--) { if (/gate\.js/.test(a[i].src)) { s = a[i]; break; } }
+      }
+      return s ? s.src.replace(/\/js\/gate\.js.*$/, '') : '';
+    })();
+    return fetch(BASE + 'api-base.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { return (j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : BASE) + '/api'; })
+      .catch(function () { return BASE + '/api'; });
+  }
+
+  function getToken() {
+    var p = new URLSearchParams(location.search);
+    var t = p.get('token');
+    if (t) return t;
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
+
+  function verify(token) {
+    return apiBase().then(function (base) {
+      return fetch(base + '/subscription/' + encodeURIComponent(token))
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j && j.active, body: j }; }); });
+    });
+  }
+
+  /* Locked view: PayPal button + manual token unlock */
+  function renderLocked(container) {
+    container.innerHTML =
+      '<div class="gate-locked">' +
+        '<div class="gate-ico">🔒</div>' +
+        '<h2>Advanced tools unlock with the $1.99 one-time key</h2>' +
+        '<p>Validators, compliance checkers and generators for India, GCC, DACH, LATAM, SEA and the US — verified checksums where a public spec exists, format checks where it does not. One-time $1.99, no subscription.</p>' +
+        '<div id="gate-paypal"></div>' +
+        '<p class="gate-note">Secure PayPal checkout · 30-day money-back guarantee</p>' +
+        '<form id="gate-token-form" class="gate-token-form">' +
+          '<label>Email used at purchase<input id="gate-token-email" type="email" placeholder="you@example.com"></label>' +
+          '<label>Token from your confirmation<input id="gate-token-value" type="text" placeholder="ADV-…" autocomplete="off"></label>' +
+          '<button type="submit" class="gate-submit">Verify & unlock</button>' +
+        '</form>' +
+        '<p class="gate-note">Lost the token? Message us on <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams</a> and we re-issue it.</p>' +
+      '</div>';
+    mountPayPal(document.getElementById('gate-paypal'));
+    document.getElementById('gate-token-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var t = document.getElementById('gate-token-value').value.trim();
+      var em = document.getElementById('gate-token-email').value.trim();
+      if (!t) return;
+      verify(t).then(function (r) {
+        if (r.ok) { setToken(t); location.reload(); }
+        else {
+          var f = document.getElementById('gate-token-form');
+          var note = f.querySelector('.gate-err') || (function () {
+            var n = document.createElement('p'); n.className = 'gate-err'; f.appendChild(n); return n;
+          })();
+          note.textContent = 'Token not recognised for that email. Check both fields, or buy access above.';
+        }
+      });
+    });
+  }
+
+  function mountPayPal(mount) {
+    if (!mount) return;
+    mount.innerHTML = '';
+    if (window.TPMPayPal && typeof window.TPMPayPal.mount === 'function' && window.TPMPayPal.TIERS && window.TPMPayPal.TIERS.advanced_199) {
+      var btn = document.createElement('div');
+      btn.setAttribute('data-tier', 'advanced_199');
+      window.TPMPayPal.mount(btn);
+    } else {
+      setTimeout(function () { mountPayPal(mount); }, 300);
+    }
+  }
+
+  window.AdvGate = {
+    tokenKey: TOKEN_KEY,
+    getToken: getToken,
+    verify: verify,
+    /* mount: verify token -> onUnlocked() or renderLocked(). Always fails closed. */
+    mount: function (container, onUnlocked) {
+      var token = getToken();
+      if (!token) { renderLocked(container); return; }
+      verify(token).then(function (r) {
+        if (r.ok) { onUnlocked(token); }
+        else { renderLocked(container); }
+      }).catch(function () { renderLocked(container); });
+    }
+  };
+})();

@@ -35,7 +35,11 @@
      action > "Tag setup" -> "Install the tag yourself" once the AW- id has
      been issued. Until then events are queued locally only.               */
   var CFG = window.WPS_ADS_CONFIG || {};
-  var AW = CFG.AW_ID || null;                 // e.g. 'AW-1234567890'
+    var AW = CFG.AW_ID || null;                 // e.g. 'AW-1234567890'
+    /* A placeholder ('AW-XXXXXXXXXX') is worse than no config: it looks
+       configured, so the branch below would run and build a malformed
+       send_to that Google silently drops. Require the real shape. */
+    var AW_OK = /^AW-\d{9,10}$/.test(String(AW || ''));
   var CONV = CFG.conversions || {
     'gtm-free-diagnosis': 'Paid_Order_Capture',          // form submit = lead
     'gtm-book-call':      'Booked_Discovery_Call',
@@ -95,8 +99,25 @@
   /* --------------------------------------------------- the event itself -- */
   window.dataLayer = window.dataLayer || [];
 
-  window.lpPush = function (ev, extra) {
-    var d = { event: ev };
+  /* Dedupe: the same event name arriving twice within a short window is one
+       real conversion. Two paths legitimately collide — the /ads/ submit button
+       carries data-lp-event (click delegation) AND the form submit handler
+       below, and some /lp/ pages keep an inline lpPush alongside the central
+       submit listener. Fire the conversion once per event per interaction. */
+    var __lastEv = {};
+    var DEDUPE_MS = 3000;
+    function seenRecently(ev) {
+      var now = Date.now();
+      var t = __lastEv[ev] || 0;
+      __lastEv[ev] = now;
+      return (now - t) < DEDUPE_MS;
+    }
+
+    window.lpPush = function (ev, extra) {
+      // A repeat inside the dedupe window still mirrors into the dataLayer for
+      // GA4/observation, but is NOT re-sent to Google Ads as a conversion.
+      var isRepeat = seenRecently(ev);
+      var d = { event: ev, lp_dedup_suppressed: isRepeat || undefined };
     if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) d[k] = extra[k]; } }
 
     // attribution, always
@@ -113,10 +134,12 @@
 
     // Google Ads conversion, only once the AW- id exists and the action is
     // one we treat as a conversion (not an engagement ping).
-    var action = CONV[ev];
-    if (AW && action && window.gtag) {
-      var send = action;                                  // conversion action name
-      if (CONV_LABEL[send]) send = CONV_LABEL[send];      // prefer 'AW-x/yyy' label
+    // Google Ads conversion — once per real interaction (dedupe gate above),
+        // only once a real AW- id exists, the action is mapped, and gtag is live.
+        var action = CONV[ev];
+        if (!isRepeat && AW && AW_OK && action && window.gtag) {
+          var send = action;                                  // conversion action name
+          if (CONV_LABEL[send]) send = CONV_LABEL[send];      // prefer 'AW-x/yyy' label
       try {
         window.gtag('event', 'conversion', {
           send_to: AW + '/' + send,
