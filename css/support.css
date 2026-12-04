@@ -2,7 +2,7 @@
 .teams-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
 .teams-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:200px;
   font-weight:600; font-size:.95rem; text-decoration:none; border:1px solid transparent;
-  background:#5059C9; color:#fff; transition:transform .2s ease, box-shadow .2s ease; }
+  background:#0D9488; color:#fff; transition:transform .2s ease, box-shadow .2s ease; }
 .teams-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(80,89,201,.28); color:#fff; }
 .teams-btn.secondary { background:transparent; color:var(--accent,#0D9488); border-color:var(--border,#d2d2d7); }
 .teams-btn.secondary:hover { box-shadow:0 8px 20px rgba(0,0,0,.08); }
@@ -33,8 +33,8 @@
 .wps-time { display:block; opacity:.65; font-size:.68rem; margin-top:4px; }
 .wps-teams { display:flex; gap:8px; padding:0 14px 10px; }
 .wps-teams-btn { flex:1; text-align:center; padding:9px 6px; border-radius:9px; font-size:.8rem;
-  font-weight:600; text-decoration:none; background:#5059C9; color:#fff; }
-.wps-teams-btn-alt { background:transparent; color:#5059C9; border:1px solid #5059C9; }
+  font-weight:600; text-decoration:none; background:#0D9488; color:#fff; }
+.wps-teams-btn-alt { background:transparent; color:#0D9488; border:1px solid #0D9488; }
 .wps-form { display:flex; gap:8px; padding:0 14px 8px; }
 .wps-input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--border,#d2d2d7);
   background:transparent; color:inherit; font-size:.86rem; font-family:inherit; }
@@ -86,7 +86,7 @@
 .wps-finder-top { display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border,#d2d2d7);
   background:linear-gradient(100deg,rgba(13,148,136,.09),rgba(80,89,201,.07),transparent); }
 .wps-finder-mark { display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:0 0 auto;
-  background:linear-gradient(140deg,#0D9488,#5059C9);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.03em; }
+  background:linear-gradient(140deg,#0D9488,#0D9488);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.03em; }
 .wps-finder-input { flex:1;min-width:0;border:none;outline:none;background:transparent;color:inherit;
   font-family:inherit;font-size:1rem;padding:8px 0; }
 .wps-finder-input::placeholder { color:var(--fg-secondary,#86868b); }
