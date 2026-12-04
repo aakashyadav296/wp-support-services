@@ -234,47 +234,5 @@
     <p class="adv-up-note">Free tools keep working forever. This unlock only adds the advanced set.</p>
   </div>
 </div>
-<script>
-(function () {
-  var KEY = 'relystack_adv_updismiss';
-  try { if (localStorage.getItem(KEY) === '1') return; } catch (e) {}
-  var backdrop = document.getElementById('adv-up-backdrop');
-  if (!backdrop) return;
-  var opened = false;
-  function open() {
-    if (opened) return;
-    var token = '';
-    try { token = localStorage.getItem('relystack_advanced_token') || ''; } catch (e) {}
-    if (token) return; /* already paid — no upsell */
-    opened = true;
-    backdrop.classList.add('open');
-    document.getElementById('adv-up-x').addEventListener('click', function () {
-      backdrop.classList.remove('open');
-      try { localStorage.setItem(KEY, '1'); } catch (e) {}
-    });
-    backdrop.addEventListener('click', function (e) {
-      if (e.target === backdrop) { backdrop.classList.remove('open'); try { localStorage.setItem(KEY, '1'); } catch (e2) {} }
-    });
-  }
-  /* trigger: first visit after 25s or 60% scroll, whichever first */
-  var fired = false;
-  function maybe() {
-    if (fired) return;
-    fired = true;
-    var elapsed = 0;
-    var start = Date.now();
-    var iv = setInterval(function () {
-      elapsed = Date.now() - start;
-      var scrolled = (window.scrollY || document.documentElement.scrollTop || 0);
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      if (elapsed > 25000 || (max > 0 && scrolled > max * 0.55)) {
-        clearInterval(iv);
-        open();
-      }
-    }, 1500);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', maybe);
-  else maybe();
-})();
-</script>
+<script src="js/adv-up.js?v=20261204a"></script>
 </body></html>
