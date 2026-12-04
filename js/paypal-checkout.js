@@ -35,6 +35,11 @@
       amount: null, currency: 'USD', mode: 'quote',
       name: 'Custom MCP / Agentic AI scope',
       description: 'Scope-based build: MCP servers, agentic workflows, RAG. Quote confirmed in writing first.'
+    },
+    advanced_199: {
+      amount: '1.99', currency: 'USD', mode: 'one-time',
+      name: 'Advanced AI Tools — $1.99 (one-time)',
+      description: 'Unlock the advanced AI tools hub: advanced generators, country-specific builders, and premium templates — permanently, no subscription.'
     }
   };
   /* Per-tier overrides from config win over registry defaults. */
@@ -223,6 +228,30 @@
   }
 
   /* ------------------------------------------------------------ success UI */
+  function unlockAdvanced(token, email) {
+    try { localStorage.setItem('relystack_advanced_token', token); } catch (e) {}
+    var old = $('#tpm-pp-overlay');
+    if (old) old.remove();
+    var ov = el('div', 'tpm-pp-overlay');
+    ov.id = 'tpm-pp-overlay';
+    var box = el('div', 'tpm-pp-overlay-box');
+    var tick = el('div', 'tpm-pp-tick');
+    tick.setAttribute('aria-hidden', 'true');
+    tick.textContent = '\u2713';
+    box.appendChild(tick);
+    box.appendChild(el('h3', null, 'Advanced tools unlocked!'));
+    box.appendChild(el('p', 'tpm-pp-ticket',
+      'Your $1.99 payment is recorded. The full advanced tools page is now open to you — no subscription, no expiry.'));
+    var link = el('a', 'tpm-pp-btn', 'Open Advanced AI Tools →');
+    link.href = 'advanced-tools.html?token=' + encodeURIComponent(token) + (email ? '&email=' + encodeURIComponent(email) : '');
+    box.appendChild(link);
+    var note = el('p', 'tpm-pp-overlay-note');
+    note.textContent = 'Tip: this device stays unlocked. Use a different browser and enter your email + token on the page.';
+    box.appendChild(note);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+  }
+
   function showSuccess(ticketId, txn) {
     var old = $('#tpm-pp-overlay');
     if (old) old.remove();
@@ -361,7 +390,11 @@
             return api('/paypal/orders/' + encodeURIComponent(data.orderId) + '/capture', { method: 'POST' })
               .then(function (r) {
                 var b = r.body || {};
-                showSuccess(b.ticket_id, b.transaction_id);
+                if (b.unlockToken) {
+                  unlockAdvanced(b.unlockToken, b.email || (meta && meta.client_email) || '');
+                } else {
+                  showSuccess(b.ticket_id, b.transaction_id);
+                }
               })
               .catch(function () { showSuccess(null, data.orderId); });
           },
@@ -435,6 +468,11 @@
       mount.appendChild(fallbackNode(mount));
     });
   }
+
+  window.TPMUnlockAdvanced = function (token, email) {
+    try { localStorage.setItem('relystack_advanced_token', token); } catch (e) {}
+    return { token: token, email: email || '' };
+  };
 
   /* ------------------------------------------------------------ mount logic */
   function mount(element) {

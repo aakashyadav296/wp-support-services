@@ -125,6 +125,7 @@ html,body{overflow-x:hidden}
 }
 
 /* permanent AI-tools entry point in the nav */
-.nav-ai-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:rgba(33,134,130,.16);border:1px solid rgba(125,211,200,.35);color:#5EEAD4!important;font-weight:600;font-size:13px;line-height:1.2;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.nav-ai-pill{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;background:rgba(33,134,130,.16);border:1px solid rgba(125,211,200,.35);color:#5EEAD4!important;font-weight:600;font-size:13.5px;line-height:1.25;white-space:nowrap;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.tpm-nav a.nav-ai-pill,.tpm-nav a[class*="nav-ai-pill"]{padding:7px 16px!important;border:1px solid rgba(125,211,200,.35)!important}
 .nav-ai-pill:hover{background:rgba(33,134,130,.32);border-color:rgba(125,211,200,.6);color:#a7e8df!important}
 @media(max-width:900px){.nav-ai-pill{margin:6px 0}}
