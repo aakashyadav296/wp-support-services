@@ -1,0 +1,184 @@
+{
+  "nav": {
+    "home": "Startseite",
+    "services": "Leistungen",
+    "pricing": "Preise",
+    "blog": "Blog",
+    "about": "Über uns",
+    "contact": "Kontakt",
+    "mySupport": "Mein Support",
+    "freeAiTools": "Kostenlose KI-Tools",
+    "scheduleMeeting": "Meeting vereinbaren",
+    "getFreeDiagnosis": "Kostenlose Diagnose erhalten",
+    "exploreAllServices": "Alle 136 Leistungen entdecken"
+  },
+  "hero": {
+    "badge": "Senior-Ingenieure rund um die Uhr im Bereitschaftsdienst · 30-Minuten-SLA",
+    "title": "Selbst gehostetes WordPress, IT-Dienstleistungen & agentische KI",
+    "subtitle": "Notfall-Reparaturen für WordPress, WooCommerce-Optimierung und KI-Engineering — ausgeführt von Senior-Ingenieuren mit einer 30-minütigen Reaktions-SLA.",
+    "primaryCta": "Kostenlose Diagnose erhalten",
+    "secondaryCta": "Leistungen entdecken",
+    "slaBadge": "30-Minuten-Reaktions-SLA",
+    "moneyBack": "30 Tage Geld-zurück-Garantie",
+    "aiBadge": "KI-Engineering inklusive",
+    "gdprBadge": "DSGVO-konform"
+  },
+  "pricing": {
+    "emergency": "$29 / 30-Minuten",
+    "hourly": "$49 / Std.",
+    "basic": "Basic $195 / 6 Monate (5 Std.)",
+    "silver": "Silver $499 / Jahr (15 Std.)",
+    "gold": "Gold $870 / Jahr (30 Std.)",
+    "lifetime": "Lifetime $1399",
+    "platinum": "Platinum $2849 / 5 Jahre (150 Std.)",
+    "bestValue": "Bester Wert",
+    "moneyBackNote": "30 Tage Geld-zurück-Garantie auf alle Tarife",
+    "cta": "Tarif wählen"
+  },
+  "form": {
+    "name": "Vollständiger Name",
+    "namePlaceholder": "z. B. Sarah Jenkins",
+    "email": "Geschäftliche E-Mail",
+    "emailPlaceholder": "sarah@firma.de",
+    "website": "Website-URL",
+    "websitePlaceholder": "https://ihrshop.de",
+    "details": "Details zum Projekt / Problem",
+    "detailsPlaceholder": "Beschreiben Sie die Fehlermeldung, den Plugin-Konflikt oder den Umfang der Integration...",
+    "amount": "Angebotsbetrag",
+    "submit": "Kostenlose Diagnose erhalten",
+    "submitSuccess": "Anfrage erhalten. Wir antworten innerhalb von 30 Minuten.",
+    "validationRequired": "Dieses Feld ist erforderlich.",
+    "validationEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+    "validationUrl": "Bitte geben Sie eine gültige URL ein, die mit https:// beginnt.",
+    "selectPackage": "Servicepaket auswählen"
+  },
+  "packages": {
+    "emergencyFix": {
+      "name": "Notfall-Fehlerbehebung",
+      "price": "$29",
+      "desc": "WSOD, schwerwiegende Fehler, defekter Checkout, 30-Minuten-SLA."
+    },
+    "speedAudit": {
+      "name": "Geschwindigkeits- & Sicherheitsaudit",
+      "price": "$149",
+      "desc": "Optimierung der Core Web Vitals, Malware-Scan & WAF-Härtung."
+    },
+    "carePlan": {
+      "name": "Monatlicher Pflegeplan",
+      "price": "$199",
+      "desc": "24/7-Verfügbarkeitsüberwachnung, Staging-Updates & Backups."
+    },
+    "customMcp": {
+      "name": "Individuelles Angebot / MCP",
+      "price": "Individuell",
+      "desc": "SFMC, HubSpot, Claude MCP oder individuelle Plugin-Entwicklung."
+    }
+  },
+  "sla": {
+    "response30": "30-Minuten-Notfallreaktion",
+    "uptime247": "24/7-Verfügbarkeitsüberwachnung",
+    "stagingFirst": "Staging-Verifikation vor dem Produktivbetrieb",
+    "backupsDaily": "Tägliche Off-Site-Backups",
+    "buyerProtection": "PayPal Buyer Protection"
+  },
+  "trust": {
+    "gdprEaa": "DSGVO- & EAA-konform nach WCAG 2.2",
+    "dataSovereignty": "Datensouveränität · Selbst gehostete lokale KI",
+    "slaWorldwide": "30-Minuten-Notfall-SLA weltweit",
+    "teamsChat": "Stattdessen in Teams chatten",
+    "talkWorkflow": "Workflow im Gespräch durchgehen"
+  },
+  "footer": {
+    "copyright": "© 2026 RelyStack. Selbst gehostetes WordPress, IT-Dienstleistungen & agentische KI.",
+    "privacyPolicy": "Datenschutzerklärung",
+    "terms": "AGB",
+    "cookiePolicy": "Cookie-Richtlinie",
+    "connect": "Folgen Sie uns",
+    "explore": "Entdecken",
+    "teamsChat": "Teams-Chat",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "email": "E-Mail"
+  },
+  "cookie": {
+    "title": "Wir schätzen Ihre Privatsphäre",
+    "body": "Wir verwenden Cookies, um Ihr Browsererlebnis zu verbessern, den Website-Traffic zu analysieren und relevante Inhalte anzuzeigen. Sie können alle Cookies akzeptieren oder auswählen, welche Kategorien Sie zulassen möchten.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "customize": "Anpassen"
+  },
+  "tools": {
+    "title": "Kostenlose KI- & WordPress-Tools",
+    "subtitle": "90+ kostenlose Tools — keine Registrierung, keine Limits, keine API-Schlüssel.",
+    "cta": "Kostenlose Tools nutzen",
+    "ctaSub": "90+ kostenlose Tools →"
+  },
+  "blog": {
+    "title": "WordPress- & IT-Einblicke",
+    "readMore": "Weiterlesen",
+    "pagination": "Seite {{page}} von {{total}}",
+    "searchPlaceholder": "Artikel suchen...",
+    "categories": "Kategorien",
+    "allPosts": "Alle Beiträge",
+    "backToBlog": "Zurück zum Blog"
+  },
+  "tickets": {
+    "title": "Meine Support-Tickets",
+    "claimByEmail": "Tickets per E-Mail abrufen",
+    "emailPlaceholder": "name@firma.de",
+    "claim": "Meine Tickets anzeigen",
+    "noTickets": "Keine Tickets für diese E-Mail-Adresse gefunden.",
+    "status": {
+      "open": "Offen",
+      "inProgress": "In Bearbeitung",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen"
+    },
+    "trackTitle": "Ihr Ticket verfolgen",
+    "trackDesc": "Geben Sie Ihre Ticket-ID und E-Mail-Adresse ein, um den Live-Status zu sehen.",
+    "ticketId": "Ticket-ID",
+    "lookup": "Ticket verfolgen",
+    "notFound": "Ticket nicht gefunden. Bitte prüfen Sie ID und E-Mail-Adresse."
+  },
+  "checkout": {
+    "title": "Zahlung abschließen",
+    "slaBadge": "30-Minuten-SLA aktiv",
+    "adRef": "Werbe-Klick-Referenz",
+    "tierEmergency": "$29 Notfall-Fehlerbehebung",
+    "tierAudit": "$50 Geschwindigkeits- & Sicherheitsaudit",
+    "tierRescue": "$100 Prioritätsrettung",
+    "customQuote": "Benötigen Sie ein individuelles Angebot? Vereinbaren Sie ein 15-minütiges Gespräch.",
+    "payWithPaypal": "Mit PayPal bezahlen",
+    "secure": "Zahlungen werden sicher von PayPal abgewickelt"
+  },
+  "lp": {
+    "emergency": {
+      "title": "WordPress-Notfall-Fix",
+      "subtitle": "Website offline? Schwerwiegender Fehler? Wir beheben ihn innerhalb von 30 Minuten — andernfalls zahlen Sie nichts.",
+      "cta": "Jetzt beheben lassen — $29"
+    },
+    "hpos": {
+      "title": "WooCommerce HPOS-Migration",
+      "subtitle": "Sync-on-read ist veraltet. Wir migrieren Sie, bevor es Ihren Shop blockiert.",
+      "cta": "Migrations-Audit buchen"
+    },
+    "eaa": {
+      "title": "EAA-Barrierefreiheits-Konformität",
+      "subtitle": "Seit dem 28. Juni 2025 verbindlich. Wir bringen Ihre Website auf WCAG 2.2 AA.",
+      "cta": "Barrierefreiheits-Audit buchen"
+    },
+    "aiSearch": {
+      "title": "Optimierung für die KI-Suche",
+      "subtitle": "Mit GEO werden Sie von ChatGPT, Perplexity und AI Overviews zitiert.",
+      "cta": "KI-Such-Audit erhalten"
+    }
+  },
+  "currency": {
+    "approx": "ca.",
+    "usdNote": "Alle Zahlungen werden in USD über PayPal abgewickelt"
+  },
+  "timezones": {
+    "sla": "Ihre Ortszeit: {{time}}",
+    "teamsCall": "Vereinbaren Sie ein Teams-Gespräch in Ihrer Zeitzone"
+  }
+}

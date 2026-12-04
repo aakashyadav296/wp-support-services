@@ -1,0 +1,184 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "services": "サービス",
+    "pricing": "料金",
+    "blog": "ブログ",
+    "about": "私たちについて",
+    "contact": "お問い合わせ",
+    "mySupport": "マイサポート",
+    "freeAiTools": "無料AIツール",
+    "scheduleMeeting": "ミーティングを予約",
+    "getFreeDiagnosis": "無料診断を受ける",
+    "exploreAllServices": "全136サービスを見る"
+  },
+  "hero": {
+    "badge": "24/7 シニアエンジニアが待機 · 30分SLA",
+    "title": "Self-Hosted WordPress、ITサービス、エージェンティックAI",
+    "subtitle": "緊急のWordPress修正、WooCommerce最適化、AIエンジニアリング — 30分以内の対応を保証するSLAのもと、シニアエンジニアが提供します。",
+    "primaryCta": "無料診断を受ける",
+    "secondaryCta": "サービスを見る",
+    "slaBadge": "30分対応SLA",
+    "moneyBack": "30日間返金保証",
+    "aiBadge": "AIエンジニアリング込み",
+    "gdprBadge": "GDPR準拠"
+  },
+  "pricing": {
+    "emergency": "$29 / 30分",
+    "hourly": "$49 / 時間",
+    "basic": "ベーシック $195 / 6ヶ月（5時間）",
+    "silver": "シルバー $499 / 年（15時間）",
+    "gold": "ゴールド $870 / 年（30時間）",
+    "lifetime": "ライフタイム $1399",
+    "platinum": "プラチナ $2849 / 5年（150時間）",
+    "bestValue": "一番お得",
+    "moneyBackNote": "全プランに30日間返金保証",
+    "cta": "プランを選択"
+  },
+  "form": {
+    "name": "氏名",
+    "namePlaceholder": "例：Sarah Jenkins",
+    "email": "勤務先メールアドレス",
+    "emailPlaceholder": "sarah@company.com",
+    "website": "ウェブサイトURL",
+    "websitePlaceholder": "https://yourstore.com",
+    "details": "プロジェクト / 問題の詳細",
+    "detailsPlaceholder": "エラーメッセージ、プラグインの競合、統合の範囲などをご記入ください...",
+    "amount": "見積金額",
+    "submit": "無料診断を受ける",
+    "submitSuccess": "リクエストを受け付けました。30分以内にご返信します。",
+    "validationRequired": "この項目は必須です。",
+    "validationEmail": "有効なメールアドレスを入力してください。",
+    "validationUrl": "https:// で始まる有効なURLを入力してください",
+    "selectPackage": "サービスパッケージを選択"
+  },
+  "packages": {
+    "emergencyFix": {
+      "name": "緊急バグ修正",
+      "price": "$29",
+      "desc": "WSOD、致命的エラー、決済画面の不具合、30分SLA。"
+    },
+    "speedAudit": {
+      "name": "速度・セキュリティ監査",
+      "price": "$149",
+      "desc": "Core Web Vitalsのチューニング、マルウェアスキャン、WAF強化。"
+    },
+    "carePlan": {
+      "name": "月額ケアプラン",
+      "price": "$199",
+      "desc": "24/7アップタイム監視、ステージングでの更新、バックアップ。"
+    },
+    "customMcp": {
+      "name": "カスタム見積 / MCP",
+      "price": "カスタム",
+      "desc": "SFMC、HubSpot、Claude MCP、カスタムプラグイン開発。"
+    }
+  },
+  "sla": {
+    "response30": "30分緊急対応",
+    "uptime247": "24/7アップタイム監視",
+    "stagingFirst": "本番前のステージング検証",
+    "backupsDaily": "毎日のオフサイトバックアップ",
+    "buyerProtection": "PayPal購入者保護"
+  },
+  "trust": {
+    "gdprEaa": "GDPR・EAA WCAG 2.2準拠",
+    "dataSovereignty": "データ主権 · セルフホスト型ローカルAI",
+    "slaWorldwide": "30分緊急SLA（世界中どこでも）",
+    "teamsChat": "Teamsでチャット",
+    "talkWorkflow": "ワークフローについて相談"
+  },
+  "footer": {
+    "copyright": "© 2026 RelyStack. セルフホスト型WordPress、ITサービス、エージェンティックAI。",
+    "privacyPolicy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "cookiePolicy": "クッキーポリシー",
+    "connect": "つながる",
+    "explore": "探索",
+    "teamsChat": "Teamsチャット",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "email": "メール"
+  },
+  "cookie": {
+    "title": "プライバシーを尊重します",
+    "body": "ブラウジング体験の向上、サイトトラフィックの分析、関連コンテンツの表示のため、クッキーを使用しています。すべて受け入れるか、許可するカテゴリを選択できます。",
+    "acceptAll": "すべて受け入れる",
+    "rejectAll": "すべて拒否する",
+    "customize": "カスタマイズ"
+  },
+  "tools": {
+    "title": "無料のAI・WordPressツール",
+    "subtitle": "90以上の無料ツール — 登録不要、制限なし、APIキー不要。",
+    "cta": "無料ツールにアクセス",
+    "ctaSub": "90以上の無料ツール →"
+  },
+  "blog": {
+    "title": "WordPress・ITインサイト",
+    "readMore": "続きを読む",
+    "pagination": "{{total}}ページ中 {{page}}ページ目",
+    "searchPlaceholder": "記事を検索...",
+    "categories": "カテゴリー",
+    "allPosts": "すべての記事",
+    "backToBlog": "ブログに戻る"
+  },
+  "tickets": {
+    "title": "マイサポートチケット",
+    "claimByEmail": "メールでチケットを取得",
+    "emailPlaceholder": "you@company.com",
+    "claim": "チケットを表示",
+    "noTickets": "このメールアドレスのチケットは見つかりませんでした。",
+    "status": {
+      "open": "未対応",
+      "inProgress": "対応中",
+      "resolved": "解決済み",
+      "closed": "クローズ"
+    },
+    "trackTitle": "チケットを追跡",
+    "trackDesc": "チケットIDとメールアドレスを入力すると、最新の状況を確認できます。",
+    "ticketId": "チケットID",
+    "lookup": "チケットを追跡",
+    "notFound": "チケットが見つかりません。IDとメールアドレスをご確認ください。"
+  },
+  "checkout": {
+    "title": "お支払いを完了",
+    "slaBadge": "30分SLA有効",
+    "adRef": "広告クリック参照ID",
+    "tierEmergency": "$29 緊急修正",
+    "tierAudit": "$50 速度・セキュリティ監査",
+    "tierRescue": "$100 優先レスキュー",
+    "customQuote": "カスタム見積が必要ですか？15分の通話を予約できます。",
+    "payWithPaypal": "PayPalで支払う",
+    "secure": "支払いはPayPalが安全に処理します"
+  },
+  "lp": {
+    "emergency": {
+      "title": "緊急WordPress修正",
+      "subtitle": "サイトがダウン？致命的エラー？30分以内に修正します。できなければ料金はいただきません。",
+      "cta": "今すぐ修正 — $29"
+    },
+    "hpos": {
+      "title": "WooCommerce HPOS移行",
+      "subtitle": "Sync-on-readは非推奨になりました。ストアが壊れる前に移行します。",
+      "cta": "移行監査を予約"
+    },
+    "eaa": {
+      "title": "EAAアクセシビリティ準拠",
+      "subtitle": "2025年6月28日から法的に義務化。サイトをWCAG 2.2 AA対応にします。",
+      "cta": "アクセシビリティ監査を予約"
+    },
+    "aiSearch": {
+      "title": "AI検索最適化",
+      "subtitle": "GEOでChatGPT、Perplexity、AI Overviewsに引用されましょう。",
+      "cta": "AI検索監査を受ける"
+    }
+  },
+  "currency": {
+    "approx": "約",
+    "usdNote": "すべての支払いはPayPal経由でUSDで決済されます"
+  },
+  "timezones": {
+    "sla": "現地時間：{{time}}",
+    "teamsCall": "お住まいのタイムゾーンでTeams通話を予約"
+  }
+}
