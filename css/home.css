@@ -185,3 +185,14 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
   .arch-stat b{font-size:17px}
 }
 @media (prefers-reduced-motion: reduce){.arch-portrait img{transition:none}}
+
+/* ── hero art: one simple static image beside the copy ──
+   The hero used to host a live WebGL scene (js/tech3d.js + css/tech3d.css).
+   Both are gone from the homepage; the hero is now copy + one PNG. */
+.hero-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:52px;align-items:center}
+.hero-art{position:relative}
+.hero-art img{width:100%;height:auto;display:block;border-radius:22px}
+@media(max-width:900px){
+  .hero-wrap{grid-template-columns:1fr;gap:34px}
+  .hero-art{max-width:540px;margin:0 auto}
+}
