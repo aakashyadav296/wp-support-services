@@ -144,4 +144,11 @@
       });
     }
   };
+
+  /* Auto-boot on DOM ready */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { window.AdvHub.boot(); });
+  } else {
+    window.AdvHub.boot();
+  }
 })();
