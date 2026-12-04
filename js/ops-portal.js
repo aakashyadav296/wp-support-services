@@ -648,7 +648,7 @@
           $('tdetail-desc').textContent = td.data.description || '';
           $('tdetail-meta').textContent = (td.data.created || '') + ' · priority ' + (td.data.priority || 'normal') + ' · ' + (td.data.email || '');
           $('tdetail-status').value = td.data.status || 'open';
-          td.renderPayment();
+          renderTicketPayment();
           renderTicketComments();
           renderTicketFiles();
           $('ticket-detail-modal').classList.remove('hidden');
