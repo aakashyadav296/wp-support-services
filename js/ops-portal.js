@@ -76,6 +76,7 @@
   var ticketFilter = 'ALL';
   var activeCheckoutId = null;
   var activeDetailId = null;
+  var currentPayTicketId = null;
   var sampleMode = false;
 
   var SAMPLE = [
@@ -258,7 +259,7 @@
         '<td class="py-3.5 px-4 align-top text-right"><select onchange="setTicketStatus(\'' + esc(t.id) + '\', this.value)" class="text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-teal">' +
           ['open', 'in_progress', 'resolved', 'closed'].map(function (s) { return '<option value="' + s + '"' + (s === t.status ? ' selected' : '') + '>' + label[s] + '</option>'; }).join('') +
         '</select></td>' +
-        '<td class="py-3.5 px-4 align-top text-right"><button onclick="copyMagicLink(\'' + esc(t.id) + '\')" title="Copy the signed tracker link for this client" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap">Copy tracker link</button></td></tr>';
+        '<td class="py-3.5 px-4 align-top text-right"><button onclick="copyMagicLink(\'' + esc(t.id) + '\')" title="Copy the signed tracker link for this client" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap mr-2">Copy tracker link</button><button onclick="openPayLinkModal(\'' + esc(t.id) + '\')" title="Generate a pay link the client pays from their dashboard" class="text-xs font-bold text-white bg-brand-forest hover:bg-brand-forestDark transition whitespace-nowrap px-2.5 py-1.5 rounded-lg">Send Pay Link' + (t.pay_link_sent ? ' <span class="text-emerald-300">✓</span>' : '') + '</button></td></tr>';
     }).join('');
     $('nav-ticket-badge').textContent = tickets.length;
   }
@@ -535,6 +536,82 @@
     setTimeout(function () { t.style.opacity = '0'; t.style.transition = 'opacity .25s ease'; setTimeout(function () { t.remove(); }, 250); }, 3200);
   };
   window.refreshAll = function () { showToast('Refreshing from the live API…', 'info'); loadLeads().then(renderTable).then(loadTickets).then(renderTickets).then(markApi); };
+
+  /* ==================================================================
+     ADMIN PAY-LINK: set an amount the client pays from their own
+     dashboard. PATCHes /api/tickets/:id with payment_request + flags.
+     ================================================================== */
+  window.setQuickAmount = function (amt, desc) {
+    $('ppl-amount').value = amt;
+    $('ppl-desc').value = desc;
+  };
+
+  window.openPayLinkModal = function (ticketId) {
+    var t = tickets.find(function (x) { return x.id === ticketId; });
+    if (!t) { showToast('Ticket not found in cache — refresh then retry.', 'error'); return; }
+    currentPayTicketId = ticketId;
+    $('ppl-ticket-id').textContent = t.id;
+    $('ppl-client').textContent = (t.name || '') + ' · ' + (t.email || '') + ' · ' + (t.subject || '');
+    $('ppl-desc').value = t.subject || '30-Min Emergency Fix';
+    $('ppl-amount').value = t.payment_request ? t.payment_request.amount : 29;
+    $('ppl-submit').textContent = 'Send pay link';
+    $('pay-link-modal').classList.remove('hidden');
+  };
+
+  window.submitPayLink = function () {
+    var id = currentPayTicketId;
+    if (!id) { showToast('No ticket selected.', 'error'); return; }
+    var amt = Number($('ppl-amount').value || 0);
+    var desc = $('ppl-desc').value.trim() || 'Service request';
+    if (!(amt > 0)) { showToast('Enter an amount greater than 0.', 'error'); return; }
+
+    var btn = $('ppl-submit');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+
+    api('/api/tickets/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      body: JSON.stringify({
+        payment_request: { amount: amt, description: desc, status: 'pending' },
+        pay_link_sent: true,
+      }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      btn.textContent = 'Sent ✓';
+      closeModal('pay-link-modal');
+      showToast('Pay link sent for ' + id + ' — $' + amt.toFixed(2) + '. The client dashboard now shows a Pay button.', 'success');
+      loadTickets().then(renderTickets);
+    }).catch(function (e) {
+      btn.disabled = false;
+      btn.textContent = 'Send pay link';
+      showToast('Failed to send pay link: ' + e.message, 'error');
+    });
+  };
+
+  /* Payment completion from a client dashboard payment (simulate-pay button
+     in the client-side page posts to the live API when online). Exposed here
+     so the admin pipeline can also mark a ticket paid without a new client. */
+  window.confirmPayFromAdmin = function (ticketId) {
+    var t = tickets.find(function (x) { return x.id === ticketId; });
+    if (!t) return;
+    var req = t.payment_request || { amount: 29, description: t.subject || '' };
+    api('/api/tickets/' + encodeURIComponent(ticketId), {
+      method: 'PATCH',
+      body: JSON.stringify({
+        payment_status: 'PAID',
+        amount_paid: String(req.amount || 0),
+        payment_txn: 'SIM-' + Math.floor(100000 + Math.random() * 900000),
+        payment_method: 'simulated',
+        payment_request: { amount: req.amount, description: req.description, status: 'paid' },
+      }),
+    }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      showToast('Payment recorded for ' + ticketId + ' — $' + (req.amount || 0).toFixed(2) + ' PAID.', 'success');
+      loadTickets().then(renderTickets);
+    }).catch(function (e) {
+      showToast('Payment confirm failed: ' + e.message, 'error');
+    });
+  };
 
   function markApi() {
     $('api-dot').className = 'api-dot ' + (apiOnline ? 'api-live' : 'api-off');

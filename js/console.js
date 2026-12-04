@@ -183,6 +183,21 @@
         card.appendChild(more);
       }
       var actions = el('div', 'tc-actions');
+
+      /* PAY ACTION: when an admin has set a payment request on this ticket,
+         show a Pay button that opens the locked checkout page. */
+      if (t.payment_request && t.payment_request.status === 'pending') {
+        var payBtn = el('a', '', 'Pay $' + Number(t.payment_request.amount).toFixed(2) + ' →');
+        payBtn.className = 'cta btn-pay';
+        payBtn.href = 'checkout/ticket.html?ticket=' + encodeURIComponent(t.id) + '&amount=' + encodeURIComponent(t.payment_request.amount) + '&desc=' + encodeURIComponent(t.payment_request.description || t.subject || '');
+        payBtn.title = 'Pay the exact amount the administrator requested';
+        actions.appendChild(payBtn);
+        if (t.pay_link_sent) {
+          var sentNote = el('span', 'tc-pay-note', 'Pay link sent ' + fmt(t.payment_request.requested_at || t.payment_request.ts || ''));
+          actions.appendChild(sentNote);
+        }
+      }
+
       actions.appendChild(el('label', '', 'Mark as:'));
       var sel = el('select'); sel.setAttribute('aria-label', 'Change status for ' + t.id);
       ['open', 'in_progress', 'resolved', 'closed'].forEach(function (s) {

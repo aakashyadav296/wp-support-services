@@ -1,16 +1,13 @@
 /* Checkout ticket page — tier picker, price-locked pay card, simulate capture.
-   The ticket/lead ID and click attribution arrive from the LP form flow:
-     ?ticket=LEAD-20261203-0064  (or WPS- ticket id)
-   Attribution comes from lp-attribution.js (URL capture + localStorage), so a
-   returning visitor keeps the ORIGINAL paid click. */
+   Ticket id + admin amount + description arrive from the client dashboard:
+     ?ticket=WPS-20261204-0012&amount=50&desc=Speed+%26+Security+Audit
+   An admin-set amount locks the tier picker (single locked pay row). */
 (function () {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
 
-  /* ---- fix the copy typos + tidy the PayPal icon on first paint ---- */
   function tidyCopy() {
-    var p = document.querySelector('main p.text-\\[11px\\]');
     var nodes = Array.from(document.querySelectorAll('p')).filter(function (el) {
       return /Teams chatAnswers/.test(el.textContent || '');
     });
@@ -23,13 +20,18 @@
     }
   }
 
-  /* ---- ticket id from the URL: ?ticket=… ---- */
   var TICKET = '';
   var GCLID = '';
+  var ADMIN_AMOUNT = 0;
+  var ADMIN_DESC = '';
+  var LOCKED = false;
+  var selected = { tier: 29, label: 'Emergency Fix' };
+
   function readParams() {
     var q = new URLSearchParams(location.search || '');
     TICKET = q.get('ticket') || q.get('lead') || q.get('id') || '';
-    /* the LP form stashes the generated ticket id in localStorage */
+    ADMIN_AMOUNT = Number(q.get('amount') || 0);
+    ADMIN_DESC = q.get('desc') || '';
     try {
       if (!TICKET) TICKET = localStorage.getItem('wps_last_ticket_id') || '';
       GCLID = q.get('gclid') || localStorage.getItem('wps_lp_click_ids_v1') || '';
@@ -37,8 +39,6 @@
       GCLID = m ? m[1] : (GCLID.indexOf('{') === 0 ? '' : GCLID);
     } catch (e) {}
   }
-
-  var selected = { tier: 29, label: 'Emergency Fix' };
 
   function paintTicket() {
     if (TICKET) {
@@ -48,17 +48,37 @@
       $('ticket-id').textContent = 'RS-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-DEMO';
     }
     $('gclid-ref').textContent = GCLID ? GCLID : 'none (direct visit)';
+    if (ADMIN_DESC) {
+      var descRow = $('ticket-desc-row');
+      if (descRow) {
+        descRow.classList.remove('hidden');
+        $('ticket-desc').textContent = ADMIN_DESC;
+      }
+    }
   }
 
   function paintAmount() {
-    var amt = '$' + Number(selected.tier).toFixed(2);
-    $('amount-due').textContent = amt;
-    $('amount-label').textContent = selected.label + ' · ' + amt;
-    var link = 'https://www.paypal.com/paypalme/RelyStackSupport/' + Number(selected.tier).toFixed(2) + 'USD';
-    $('paypal-link').href = link;
+    var amount = ADMIN_AMOUNT > 0 ? ADMIN_AMOUNT : Number(selected.tier);
+    var label = ADMIN_AMOUNT > 0 ? (ADMIN_DESC || 'Requested by support') : selected.label;
+    $('amount-due').textContent = '$' + amount.toFixed(2);
+    $('amount-label').textContent = label + ' · $' + amount.toFixed(2);
+    $('paypal-link').href = 'https://www.paypal.com/paypalme/RelyStackSupport/' + amount.toFixed(2) + 'USD';
+    if (LOCKED) {
+      var tc = document.getElementById('tier-cards');
+      if (tc) tc.style.display = 'none';
+      if (!document.getElementById('admin-locked-note')) {
+        var note = document.createElement('p');
+        note.id = 'admin-locked-note';
+        note.className = 'mt-2 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800';
+        note.textContent = 'Amount locked by support (' + label + '). This is the only charge on this payment.';
+        var holder = document.getElementById('amount-due');
+        if (holder && holder.parentNode) holder.parentNode.insertBefore(note, holder.nextSibling);
+      }
+    }
   }
 
   window.pickTier = function (btn) {
+    if (LOCKED) return;
     selected.tier = Number(btn.getAttribute('data-tier'));
     selected.label = btn.getAttribute('data-label');
     document.querySelectorAll('.tier-card').forEach(function (c) {
@@ -71,10 +91,9 @@
   };
 
   window.simulatePayment = function () {
-    /* records the capture locally + marks the lead PAID in the API when we
-       can reach it, so the ops console shows the transition end-to-end. */
     var txn = 'TXN-' + Math.floor(100000 + Math.random() * 900000);
-    $('receipt-txn').textContent = txn + ' · ' + TICKET + ($('amount-due').textContent) + (GCLID ? ' · gclid ' + GCLID : '');
+    var amount = ADMIN_AMOUNT > 0 ? ADMIN_AMOUNT : Number(selected.tier);
+    $('receipt-txn').textContent = txn + ' · ' + TICKET + ' · $' + amount.toFixed(2) + (GCLID ? ' · gclid ' + GCLID : '');
     $('receipt').classList.remove('hidden');
     $('receipt').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
@@ -84,14 +103,26 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+        if (TICKET && /^WPS-/.test(TICKET)) {
+          return fetch(base + '/api/tickets/' + encodeURIComponent(TICKET), {
+            method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              payment_status: 'PAID',
+              amount_paid: String(amount),
+              payment_txn: txn,
+              payment_method: 'simulated',
+              payment_request: { amount: amount, description: ADMIN_DESC || 'Requested by support', status: 'paid' },
+            })
+          });
+        }
         if (TICKET && /^LEAD-/.test(TICKET)) {
-          return fetch(base + '/api/leads/' + TICKET, {
+          return fetch(base + '/api/leads/' + encodeURIComponent(TICKET), {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ status: 'qualified' })
           });
         }
       })
-      .catch(function () { /* silent: receipt already shown */ });
+      .catch(function () {});
   };
 
   function showToast(msg) {
@@ -103,18 +134,23 @@
     setTimeout(function () { t.style.opacity = '0'; t.style.transition = 'opacity .25s'; setTimeout(function () { t.remove(); }, 250); }, 3200);
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else { boot(); }
-
   function boot() {
     tidyCopy();
     readParams();
+    if (ADMIN_AMOUNT > 0) {
+      LOCKED = true;
+      selected = { tier: ADMIN_AMOUNT, label: ADMIN_DESC || 'Requested by support' };
+    }
     paintTicket();
     paintAmount();
-    /* default-select the $29 card */
-    var first = document.querySelector('.tier-card');
-    if (first) window.pickTier(first);
+    if (!LOCKED) {
+      var first = document.querySelector('.tier-card');
+      if (first) window.pickTier(first);
+    }
     showToast(TICKET ? 'Ticket ' + TICKET + ' loaded' : 'Ticket reference generated');
   }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else { boot(); }
 })();
