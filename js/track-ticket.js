@@ -64,6 +64,17 @@
           return;
         }
         status.classList.add('hidden');
+        // Fetch Psypsl CRM status for this ticket
+        if (current && API) {
+          fetch(API + '/api/tickets/' + current.id + '/psypsl')
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(function(j) {
+              if (j && j.ok && j.psypsl_status) {
+                var el = $('r-psypsl-status');
+                if (el) { el.textContent = 'CRM: ' + j.psypsl_status; }
+              }
+            });
+        }
         current = mine;
         render(mine);
       })

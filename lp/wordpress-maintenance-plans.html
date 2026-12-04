@@ -632,6 +632,11 @@ if(f){
     var ref=document.getElementById('lp-ref-id');
     if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
     var ok=document.getElementById('lp-success');
+    /* 50-year business rule: after submit, redirect to the client's ticket page so they see the ticket created in CRM */
+    setTimeout(function(){
+      var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
+      window.location.href='../tickets.html?created=1&email='+email;
+    },2500);
     if(ok){ok.style.display='block';ok.scrollIntoView({behavior:'smooth',block:'center'});}
     f.style.display='none';
   });

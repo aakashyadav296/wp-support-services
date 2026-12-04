@@ -247,6 +247,60 @@ img { max-width: 100%; height: auto; }
 .page-header p { color: var(--text-dim); max-width: 600px; margin: 0 auto; }
 
 /* ── Responsive ── */
+
+/* ── Compact Architect Profile Section ── */
+#architect { padding: 40px 0 32px; }
+#architect .split { gap: 24px; align-items: flex-start; }
+#architect .arch-portrait img { width: 112px; height: 112px; }
+#architect .arch-badge { font-size: 0.68rem; padding: 3px 8px; }
+#architect .arch-copy { max-width: 640px; }
+#architect .arch-eyebrow { font-size: 0.72rem; margin-bottom: 6px; }
+#architect h2 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 8px; }
+#architect .arch-name { font-size: 1rem; margin-bottom: 8px; }
+#architect .arch-bio { font-size: 0.9rem; line-height: 1.5; margin-bottom: 14px; }
+#architect .arch-stats { gap: 16px; margin-bottom: 16px; }
+#architect .arch-stat { gap: 4px; }
+#architect .arch-stat b { font-size: 1.1rem; }
+#architect .arch-stat span { font-size: 0.75rem; }
+#architect .arch-cta { gap: 10px; flex-wrap: wrap; }
+#architect .arch-portrait { flex-shrink: 0; }
+#architect .arch-portrait img { border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+
+/* Reduce generic section padding for architect only */
+@media (max-width: 768px) {
+  #architect .split { flex-direction: column; text-align: center; }
+  #architect .arch-stats { justify-content: center; }
+  #architect .arch-cta { justify-content: center; }
+}
+
+
+/* ── Compact Author Page Sections ── */
+#about-section { padding: 40px 0 32px; }
+#about-section .split { gap: 24px; align-items: flex-start; }
+#about-section .arch-portrait img { width: 120px; height: 120px; }
+#about-section .arch-badge { font-size: 0.68rem; padding: 3px 8px; }
+#about-section .arch-copy { max-width: 680px; }
+#about-section .arch-eyebrow { font-size: 0.72rem; margin-bottom: 6px; }
+#about-section h2 { font-size: 1.6rem; line-height: 1.2; margin-bottom: 8px; }
+#about-section .arch-name { font-size: 1rem; margin-bottom: 8px; }
+#about-section .bio { font-size: 0.9rem; line-height: 1.55; margin-bottom: 14px; }
+#about-section .arch-cta { gap: 10px; flex-wrap: wrap; }
+@media (max-width: 768px) {
+  #about-section .split { flex-direction: column; text-align: center; }
+  #about-section .arch-cta { justify-content: center; }
+}
+
+/* Compact other author sections */
+#credentials { padding: 32px 0; }
+#credentials h2 { font-size: 1.3rem; margin-bottom: 16px; }
+#experience { padding: 32px 0; }
+#experience h2 { font-size: 1.3rem; margin-bottom: 16px; }
+#experience p { font-size: 0.9rem; line-height: 1.55; margin-bottom: 12px; }
+#products { padding: 32px 0; }
+#products h2 { font-size: 1.3rem; margin-bottom: 16px; }
+#stack2 { padding: 32px 0; }
+#stack2 h2 { font-size: 1.3rem; margin-bottom: 16px; }
+
 @media (max-width: 900px) {
   .service-grid, .why-grid, .testimonial-grid, .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .pricing-grid { grid-template-columns: repeat(2, 1fr); }
