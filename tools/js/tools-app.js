@@ -192,7 +192,7 @@
   }
   function saltsBlock(keys) {
     return keys.map(function (k) {
-      return "define( '" + k + "',         '" + k.value + "' );";
+      return "define( '" + k.name + "',         '" + k.value + "' );";
     }).join('\n');
   }
   (function saltsTool() {
@@ -231,113 +231,120 @@
   })();
 
   /* ── flagship 2: AI meta title & description (Chrome built-in AI) ─ */
-  (function metaTool() {
-    var statusBox = $('ai-status'), btn = $('ai-generate'), note = $('ai-note'),
-        titleOut = $('ai-title'), descOut = $('ai-desc'),
-        titleCount = $('ai-title-count'), descCount = $('ai-desc-count'),
-        variants = $('ai-variants');
-    var box = outputBox('ai-title', 'AI meta title & description', 'meta-title-description');
+(function metaTool() {
+  var statusBox = $('ai-status'), btn = $('ai-generate'), note = $('ai-note'),
+      titleOut = $('ai-title'), descOut = $('ai-desc'),
+      titleCount = $('ai-title-count'), descCount = $('ai-desc-count'),
+      variants = $('ai-variants');
+  var box = outputBox('ai-title', 'AI meta title & description', 'meta-title-description');
 
-    function detect() {
-      var apis = [
-        { name: 'LanguageModel', obj: window.LanguageModel },
-        { name: 'Summarizer', obj: window.Summarizer },
-        { name: 'Writer', obj: window.Writer },
-        { name: 'Rewriter', obj: window.Rewriter },
-        { name: 'Translator', obj: window.Translator }
-      ];
-      var pend = 0, html = '';
-      apis.forEach(function (a) {
-        var li = document.createElement('span');
-        li.className = 'tp-badge stub'; li.id = 'ai-cap-' + a.name.toLowerCase();
-        li.textContent = a.name + ': checking…';
-        statusBox.appendChild(li);
-        if (!a.obj || typeof a.obj.availability !== 'function') {
-          li.className = 'tp-badge stub'; li.textContent = a.name + ': not in this browser';
-          li.title = 'Chrome 138+ on desktop exposes these APIs. Other browsers get the built-in heuristic fallback.';
-          return;
-        }
-        pend++;
-        try {
-          Promise.resolve(a.obj.availability()).then(function (state) {
-            li.className = state === 'available' ? 'tp-badge ok' : (state === 'downloadable' ? 'tp-badge warn' : 'tp-badge stub');
-            li.textContent = a.name + ': ' + state;
-            li.title = state === 'downloadable'
-              ? 'Available after the on-device model downloads in Chrome.'
-              : 'Runs fully on-device — text never leaves this browser.';
-          }).catch(function () { li.textContent = a.name + ': unavailable'; });
-        } catch (e) { li.textContent = a.name + ': unavailable'; }
-      });
-    }
-    function lenBadge(el, n, max) {
-      el.textContent = n + ' / ' + max + ' characters';
-      el.className = n > max ? 'tp-badge bad' : (n > max * 0.92 ? 'tp-badge warn' : 'tp-badge ok');
-    }
-    function trimWords(s, max) {
-      s = String(s || '').replace(/\s+/g, ' ').trim();
-      if (s.length <= max) { return s; }
-      var cut = s.slice(0, max);
-      var sp = cut.lastIndexOf(' ');
-      return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-–—]+$/, '') + '…';
-    }
-    function heuristic(topic, keyword, brand, benefit) {
-      var k = keyword || topic;
-      var kw = function (s) { return s.split(' ').map(function (w, i) {
-        return (i && w.length > 3) ? w.charAt(0).toUpperCase() + w.slice(1) : w.toLowerCase();
-      }).join(' '); };
-      var titles = [
-        kw(k) + ' — ' + benefit + ' | ' + brand,
-        kw(benefit.replace(/^./, function (c) { return c.toUpperCase(); })) + ' With ' + kw(k) + ': The 2026 Checklist',
-        'How to Fix ' + kw(k) + ' Without Breaking Your Site'
-      ];
-      var descs = [
-        kw(benefit) + ' for ' + k + ' — step-by-step guidance from an engineer who fixes these daily. ' + brand + ', 24/7.',
-        'Everything you need to know about ' + k + ': causes, fixes, and the checks that stop it recurring. ' + benefit + '.'
-      ];
-      return {
-        titles: titles.map(function (t) { return trimWords(t, 60); }),
-        descs: descs.map(function (d) { return trimWords(d, 155); })
-      };
-    }
-    function renderVariants(list) {
-      variants.innerHTML = '';
-      list.forEach(function (v) {
-        var chip = document.createElement('button');
-        chip.type = 'button'; chip.className = 'tp-chip'; chip.textContent = v;
-        chip.title = 'Use this suggestion';
-        chip.addEventListener('click', function () {
-          titleOut.value = v; updateCounts();
-        });
-        variants.appendChild(chip);
-      });
-      variants.classList.remove('tp-hidden');
-    }
-    function updateCounts() {
-      if (titleCount) { lenBadge(titleCount, titleOut.value.length, 60); }
-      if (descCount) { lenBadge(descCount, descOut.value.length, 155); }
-    }
-    function generate() {
-      var topic = $('ai-topic').value.trim();
-      var keyword = $('ai-keyword').value.trim();
-      var brand = $('ai-brand').value.trim() || 'RelyStack';
-      var benefit = $('ai-benefit').value.trim() || 'a practical fix in under 30 minutes';
-      if (!topic && !keyword) {
-        note.className = 'tp-note'; note.textContent = 'Add a page topic or target keyword first.';
+  function detect() {
+    var apis = [
+      { name: 'LanguageModel', obj: window.LanguageModel },
+      { name: 'Summarizer', obj: window.Summarizer },
+      { name: 'Writer', obj: window.Writer },
+      { name: 'Rewriter', obj: window.Rewriter },
+      { name: 'Translator', obj: window.Translator }
+    ];
+    apis.forEach(function (a) {
+      var li = document.createElement('span');
+      li.className = 'tp-badge stub'; li.id = 'ai-cap-' + a.name.toLowerCase();
+      li.textContent = a.name + ': checking…';
+      statusBox.appendChild(li);
+      if (!a.obj || typeof a.obj.availability !== 'function') {
+        li.className = 'tp-badge stub'; li.textContent = a.name + ': not in this browser';
+        li.title = 'Chrome 138+ on desktop exposes these APIs. Other browsers get the built-in heuristic fallback.';
         return;
       }
-      note.className = 'tp-note info'; note.textContent = 'Generating…';
-      btn.disabled = true; btn.textContent = 'Generating…';
-      var h = heuristic(topic, keyword, brand, benefit);
-      titleOut.value = h.titles[0]; descOut.value = h.descs[0];
-      renderVariants(h.titles.slice(0, 3).concat(h.descs.slice(0, 1)));
-      updateCounts();
-      var Summarizer = window.Summarizer;
-      if (!Summarizer || typeof Summarizer.create !== 'function') {
+      try {
+        Promise.resolve(a.obj.availability()).then(function (state) {
+          li.className = state === 'available' ? 'tp-badge ok' : (state === 'downloadable' ? 'tp-badge warn' : 'tp-badge stub');
+          li.textContent = a.name + ': ' + state;
+          li.title = state === 'downloadable'
+            ? 'Available after the on-device model downloads in Chrome.'
+            : 'Runs fully on-device — text never leaves this browser.';
+        }).catch(function () { li.textContent = a.name + ': unavailable'; });
+      } catch (e) { li.textContent = a.name + ': unavailable'; }
+    });
+  }
+  function lenBadge(el, n, max) {
+    el.textContent = n + ' / ' + max + ' characters';
+    el.className = n > max ? 'tp-badge bad' : (n > max * 0.92 ? 'tp-badge warn' : 'tp-badge ok');
+  }
+  function trimWords(s, max) {
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    if (s.length <= max) { return s; }
+    var cut = s.slice(0, max);
+    var sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.6 ? cut.slice(0, sp) : cut).replace(/[\s,;:.\-–—]+$/, '') + '…';
+  }
+  function heuristic(topic, keyword, brand, benefit) {
+    var k = keyword || topic;
+    var kw = function (s) { return s.split(' ').map(function (w, i) {
+      return (i && w.length > 3) ? w.charAt(0).toUpperCase() + w.slice(1) : w.toLowerCase();
+    }).join(' '); };
+    var titles = [
+      kw(k) + ' — ' + benefit + ' | ' + brand,
+      kw(benefit.replace(/^./, function (c) { return c.toUpperCase(); })) + ' With ' + kw(k) + ': The 2026 Checklist',
+      'How to Fix ' + kw(k) + ' Without Breaking Your Site'
+    ];
+    var descs = [
+      kw(benefit) + ' for ' + k + ' — step-by-step guidance from an engineer who fixes these daily. ' + brand + ', 24/7.',
+      'Everything you need to know about ' + k + ': causes, fixes, and the checks that stop it recurring. ' + benefit + '.'
+    ];
+    return {
+      titles: titles.map(function (t) { return trimWords(t, 60); }),
+      descs: descs.map(function (d) { return trimWords(d, 155); })
+    };
+  }
+  function renderVariants(list) {
+    variants.innerHTML = '';
+    list.forEach(function (v) {
+      var chip = document.createElement('button');
+      chip.type = 'button'; chip.className = 'tp-chip'; chip.textContent = v;
+      chip.title = 'Use this suggestion';
+      chip.addEventListener('click', function () {
+        titleOut.value = v; updateCounts();
+      });
+      variants.appendChild(chip);
+    });
+    variants.classList.remove('tp-hidden');
+  }
+  function updateCounts() {
+    if (titleCount) { lenBadge(titleCount, titleOut.value.length, 60); }
+    if (descCount) { lenBadge(descCount, descOut.value.length, 155); }
+  }
+  function generate() {
+    var topic = $('ai-topic').value.trim();
+    var keyword = $('ai-keyword').value.trim();
+    var brand = $('ai-brand').value.trim() || 'RelyStack';
+    var benefit = $('ai-benefit').value.trim() || 'a practical fix in under 30 minutes';
+    if (!topic && !keyword) {
+      note.className = 'tp-note'; note.textContent = 'Add a page topic or target keyword first.';
+      return;
+    }
+    note.className = 'tp-note info'; note.textContent = 'Generating…';
+    btn.disabled = true; btn.textContent = 'Generating…';
+    var h = heuristic(topic, keyword, brand, benefit);
+    titleOut.value = h.titles[0]; descOut.value = h.descs[0];
+    renderVariants(h.titles.slice(0, 3).concat(h.descs.slice(0, 1)));
+    updateCounts();
+    var Summarizer = window.Summarizer;
+    if (!Summarizer || typeof Summarizer.create !== 'function' || typeof Summarizer.availability !== 'function') {
+      note.className = 'tp-note';
+      note.textContent = 'Chrome built-in AI (Summarizer) was not detected in this browser — the on-page heuristic engine produced these candidates instead. Same length rules, no model needed.';
+      btn.disabled = false; btn.textContent = 'Generate again';
+      return;
+    }
+    // Check availability BEFORE creating - don't overwrite heuristic output on failure
+    Promise.resolve(Summarizer.availability()).then(function (state) {
+      if (state !== 'available') {
         note.className = 'tp-note';
-        note.textContent = 'Chrome built-in AI (Summarizer) was not detected in this browser — the on-page heuristic engine produced these candidates instead. Same length rules, no model needed.';
+        note.textContent = 'Chrome AI Summarizer model is not ready (' + state + ') — showing the built-in heuristic candidates instead. No model download needed.';
         btn.disabled = false; btn.textContent = 'Generate again';
         return;
       }
+      // Model is ready - try to use it for polish
       Promise.all([
         Summarizer.create({
           sharedContext: 'Page topic: ' + (topic || keyword) + '. Target keyword: ' + (keyword || topic) +
@@ -363,23 +370,28 @@
         if (t) { titleOut.value = t; }
         if (d) { descOut.value = d; }
         note.className = 'tp-note info';
-        note.textContent = 'Generated on-device with Chrome’s Summarizer API — no text left this browser, no API key, no cost.';
+        note.textContent = 'Generated on-device with Chrome\'s Summarizer API — no text left this browser, no API key, no cost.';
       }).catch(function (err) {
         note.className = 'tp-note';
-        note.textContent = 'Chrome AI could not run here (' + (err && err.message ? err.message : 'unavailable') + ') — showing the built-in heuristic candidates instead.';
+        note.textContent = 'Chrome AI Summarizer failed (' + (err && err.message ? err.message : 'unavailable') + ') — showing the built-in heuristic candidates instead.';
       }).then(function () { btn.disabled = false; btn.textContent = 'Generate again'; updateCounts(); });
-    }
-    if ($('ai-topic')) {
-      detect();
-      btn.addEventListener('click', generate);
-      titleOut.addEventListener('input', updateCounts);
-      descOut.addEventListener('input', updateCounts);
-      box.wire();
-      updateCounts();
-    }
-  })();
+    }).catch(function (err) {
+      note.className = 'tp-note';
+      note.textContent = 'Chrome AI availability check failed (' + (err && err.message ? err.message : 'unavailable') + ') — showing the built-in heuristic candidates instead.';
+      btn.disabled = false; btn.textContent = 'Generate again';
+    });
+  }
+  if ($('ai-topic')) {
+    detect();
+    btn.addEventListener('click', generate);
+    titleOut.addEventListener('input', updateCounts);
+    descOut.addEventListener('input', updateCounts);
+    box.wire();
+    updateCounts();
+  }
+})();
 
-  /* ── flagship 3: .htaccess generator ─────────────────────────────── */
+/* ── flagship 3: .htaccess generator ─────────────────────────────── */
   (function htaccessTool() {
     var box = outputBox('ht-out', '.htaccess generator', 'htaccess');
     var www = $('ht-www');
