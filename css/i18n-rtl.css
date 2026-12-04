@@ -1,0 +1,97 @@
+/* ======================================================================
+   RelyStack — RTL support for ar-AE
+   Loaded ONLY when <html dir="rtl"> is set by js/i18n-engine.js.
+   Uses logical properties + targeted mirrors so nav, cards, arrows,
+   and form inputs flip cleanly without breaking the LTR defaults.
+   ====================================================================== */
+
+html[dir="rtl"] {
+  text-align: start;
+}
+
+html[dir="rtl"] body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Geeza Pro', system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+/* Navigation: mirror the horizontal flow */
+html[dir="rtl"] .tpm-nav-links,
+html[dir="rtl"] .nav-links,
+html[dir="rtl"] .nav-menu {
+  flex-direction: row-reverse;
+}
+
+/* Arrows: reverse the glyph */
+html[dir="rtl"] .arrow-forward::after,
+html[dir="rtl"] a[href^="#"]::after {
+  content: '←' !important;
+}
+
+/* Form inputs & selects: keep text right-aligned, icons on the right */
+html[dir="rtl"] input[type="text"],
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"],
+html[dir="rtl"] input[type="search"],
+html[dir="rtl"] input[type="number"],
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: start;
+}
+
+html[dir="rtl"] .input-icon,
+html[dir="rtl"] .field-icon {
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+}
+
+/* Layout helpers commonly used on the site */
+html[dir="rtl"] .row,
+html[dir="rtl"] .split,
+html[dir="rtl"] .two-col {
+  direction: rtl;
+}
+
+html[dir="rtl"] .chip,
+html[dir="rtl"] .pill,
+html[dir="rtl"] .badge {
+  text-align: start;
+}
+
+/* Numbered lists keep their markers on the right */
+html[dir="rtl"] ol,
+html[dir="rtl"] ul {
+  padding-inline-start: 1.4rem;
+  padding-inline-end: 0;
+}
+
+/* Tables: first column (usually the label) right-aligned */
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: start;
+}
+
+/* Icon glyphs that encode direction */
+html[dir="rtl"] .icon-arrow-right,
+html[dir="rtl"] .icon-chevron-right {
+  transform: scaleX(-1);
+}
+
+/* Toasts and fixed badges mirror to the opposite corner */
+html[dir="rtl"] .toast,
+html[dir="rtl"] .toast-container,
+html[dir="rtl"] #toast-container {
+  inset-inline-start: 20px;
+  inset-inline-end: auto;
+}
+
+html[dir="rtl"] #tpm-logo-3d,
+html[dir="rtl"] .tpm-logo-fallback {
+  inset-inline-start: auto;
+  inset-inline-end: 24px;
+}
+
+/* Prevent horizontal scroll from LTR assumptions */
+html[dir="rtl"] body {
+  overflow-x: hidden;
+}

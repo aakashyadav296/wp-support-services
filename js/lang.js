@@ -81,6 +81,17 @@ function ensureDrop(){
  for(var i=0;i<eds.length;i++){
   h+='<a href="'+eds[i][2]+'"'+(pageLang()===eds[i][0]?' aria-current="page"':'')+'>'+eds[i][1]+'</a>';
  }
+ h+='</div>';
+ /* native-quality JSON translations (powered by js/i18n-engine.js) — same URL with ?lang= */
+ var NATIVE_JSON=[['en-GB','English (UK/IE)'],['de-DE','Deutsch (DACH)'],['fr-FR','Français'],['es-ES','Español (España)'],['es-419','Español (LatAm)'],['pt-BR','Português (BR)'],['hi-IN','हिन्दी (India)'],['ar-AE','العربية (GCC)'],['ja-JP','日本語'],['en-SG','English (SG/AU)']];
+ var curLangParam=(/[?&]lang=([a-zA-Z-]+)/.exec(location.search)||[])[1]||'';
+ h+='<div class="lang-sec">Native translations</div><div class="lang-native">';
+ for(var nk=0;nk<NATIVE_JSON.length;nk++){
+  var ncode=NATIVE_JSON[nk][0];
+  var nhref=location.pathname+location.search.replace(/([?&])lang=[a-zA-Z-]+&?/,function(_,p){return p==='?'?'?':'';});
+  if(nhref.indexOf('?')<0)nhref+='?lang='+ncode;else if(!/[?&]lang=/.test(nhref))nhref+='&lang='+ncode;
+  h+='<a href="'+nhref+'"'+(curLangParam===ncode?' aria-current="page"':'')+' data-native-lang="'+ncode+'">'+NATIVE_JSON[nk][1]+'</a>';
+ }
  h+='</div><div class="lang-sec">Translate via Google — top 40</div><div class="lang-grid">';
  var curT=currentTarget();
  for(var j=0;j<TOP40_LANGS.length;j++){

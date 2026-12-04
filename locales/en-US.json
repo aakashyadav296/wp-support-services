@@ -1,0 +1,184 @@
+{
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "pricing": "Pricing",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact",
+    "mySupport": "My Support",
+    "freeAiTools": "Free AI Tools",
+    "scheduleMeeting": "Schedule a Meeting",
+    "getFreeDiagnosis": "Get Free Diagnosis",
+    "exploreAllServices": "Explore all 136 services"
+  },
+  "hero": {
+    "badge": "24/7 Senior Engineers On Standby · 30-Min SLA",
+    "title": "Self-Hosted WordPress, IT Services & Agentic AI",
+    "subtitle": "Emergency WordPress fixes, WooCommerce optimization, and AI engineering — delivered by senior engineers with a 30-minute response SLA.",
+    "primaryCta": "Get Free Diagnosis",
+    "secondaryCta": "Explore Services",
+    "slaBadge": "30-Minute Response SLA",
+    "moneyBack": "30-Day Money-Back Guarantee",
+    "aiBadge": "AI Engineering Included",
+    "gdprBadge": "GDPR Compliant"
+  },
+  "pricing": {
+    "emergency": "$29 / 30-min",
+    "hourly": "$49 / hr",
+    "basic": "Basic $195 / 6 months (5 hrs)",
+    "silver": "Silver $499 / yr (15 hrs)",
+    "gold": "Gold $870 / yr (30 hrs)",
+    "lifetime": "Lifetime $1399",
+    "platinum": "Platinum $2849 / 5-yr (150 hrs)",
+    "bestValue": "Best Value",
+    "moneyBackNote": "30-day money-back guarantee on all plans",
+    "cta": "Choose Plan"
+  },
+  "form": {
+    "name": "Full Name",
+    "namePlaceholder": "e.g., Sarah Jenkins",
+    "email": "Work Email",
+    "emailPlaceholder": "sarah@company.com",
+    "website": "Website URL",
+    "websitePlaceholder": "https://yourstore.com",
+    "details": "Project / Issue Details",
+    "detailsPlaceholder": "Describe the error message, plugin conflict, or integration scope...",
+    "amount": "Quote Amount",
+    "submit": "Get Free Diagnosis",
+    "submitSuccess": "Request received. We'll respond within 30 minutes.",
+    "validationRequired": "This field is required.",
+    "validationEmail": "Please enter a valid email address.",
+    "validationUrl": "Please enter a valid URL starting with https://",
+    "selectPackage": "Select Service Package"
+  },
+  "packages": {
+    "emergencyFix": {
+      "name": "Emergency Bug Fix",
+      "price": "$29",
+      "desc": "WSOD, fatal errors, broken checkout, 30-min SLA."
+    },
+    "speedAudit": {
+      "name": "Speed & Security Audit",
+      "price": "$149",
+      "desc": "Core Web Vitals tuning, malware scan & WAF hardening."
+    },
+    "carePlan": {
+      "name": "Monthly Care Plan",
+      "price": "$199",
+      "desc": "24/7 uptime monitoring, staging updates & backups."
+    },
+    "customMcp": {
+      "name": "Custom Quote / MCP",
+      "price": "Custom",
+      "desc": "SFMC, HubSpot, Claude MCP or custom plugin build."
+    }
+  },
+  "sla": {
+    "response30": "30-Minute Emergency Response",
+    "uptime247": "24/7 Uptime Monitoring",
+    "stagingFirst": "Staging Verification Before Production",
+    "backupsDaily": "Daily Off-Site Backups",
+    "buyerProtection": "PayPal Buyer Protection"
+  },
+  "trust": {
+    "gdprEaa": "GDPR & EAA WCAG 2.2 Compliant",
+    "dataSovereignty": "Data Sovereignty · Self-Hosted Local AI",
+    "slaWorldwide": "30-Min Emergency SLA Worldwide",
+    "teamsChat": "Chat on Teams Instead",
+    "talkWorkflow": "Talk Through a Workflow"
+  },
+  "footer": {
+    "copyright": "© 2026 RelyStack. Self-hosted WordPress, IT services & agentic AI.",
+    "privacyPolicy": "Privacy Policy",
+    "terms": "Terms",
+    "cookiePolicy": "Cookie Policy",
+    "connect": "Connect",
+    "explore": "Explore",
+    "teamsChat": "Teams chat",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "email": "Email"
+  },
+  "cookie": {
+    "title": "We value your privacy",
+    "body": "We use cookies to improve your browsing experience, analyze site traffic, and show relevant content. You can accept all or choose which categories to allow.",
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject All",
+    "customize": "Customize"
+  },
+  "tools": {
+    "title": "Free AI & WordPress Tools",
+    "subtitle": "90+ free tools — no signup, no limits, no API keys.",
+    "cta": "Access Free Tools",
+    "ctaSub": "90+ free tools →"
+  },
+  "blog": {
+    "title": "WordPress & IT Insights",
+    "readMore": "Read More",
+    "pagination": "Page {{page}} of {{total}}",
+    "searchPlaceholder": "Search articles...",
+    "categories": "Categories",
+    "allPosts": "All Posts",
+    "backToBlog": "Back to Blog"
+  },
+  "tickets": {
+    "title": "My Support Tickets",
+    "claimByEmail": "Claim tickets by email",
+    "emailPlaceholder": "you@company.com",
+    "claim": "View My Tickets",
+    "noTickets": "No tickets found for this email.",
+    "status": {
+      "open": "Open",
+      "inProgress": "In Progress",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "trackTitle": "Track Your Ticket",
+    "trackDesc": "Enter your ticket ID and email to see live status.",
+    "ticketId": "Ticket ID",
+    "lookup": "Track Ticket",
+    "notFound": "Ticket not found. Check the ID and email."
+  },
+  "checkout": {
+    "title": "Complete Your Payment",
+    "slaBadge": "30-Min SLA Active",
+    "adRef": "Ad-Click Reference",
+    "tierEmergency": "$29 Emergency Fix",
+    "tierAudit": "$50 Speed & Security Audit",
+    "tierRescue": "$100 Priority Rescue",
+    "customQuote": "Need a custom quote? Book a 15-min call.",
+    "payWithPaypal": "Pay with PayPal",
+    "secure": "Payments processed securely by PayPal"
+  },
+  "lp": {
+    "emergency": {
+      "title": "Emergency WordPress Fix",
+      "subtitle": "Down site? Fatal error? We fix it in 30 minutes or you don't pay.",
+      "cta": "Get Fixed Now — $29"
+    },
+    "hpos": {
+      "title": "WooCommerce HPOS Migration",
+      "subtitle": "Sync-on-read is deprecated. We migrate you before it breaks your store.",
+      "cta": "Book Migration Audit"
+    },
+    "eaa": {
+      "title": "EAA Accessibility Compliance",
+      "subtitle": "Enforceable since 28 Jun 2025. We bring your site to WCAG 2.2 AA.",
+      "cta": "Book Accessibility Audit"
+    },
+    "aiSearch": {
+      "title": "AI Search Optimization",
+      "subtitle": "Get cited by ChatGPT, Perplexity and AI Overviews with GEO.",
+      "cta": "Get AI Search Audit"
+    }
+  },
+  "currency": {
+    "approx": "approx.",
+    "usdNote": "All payments settle in USD via PayPal"
+  },
+  "timezones": {
+    "sla": "Your local time: {{time}}",
+    "teamsCall": "Book a Teams call in your timezone"
+  }
+}

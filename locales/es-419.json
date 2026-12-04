@@ -1,0 +1,184 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "services": "Servicios",
+    "pricing": "Precios",
+    "blog": "Blog",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "mySupport": "Mi Soporte",
+    "freeAiTools": "Herramientas de IA Gratuitas",
+    "scheduleMeeting": "Agendar una Reunión",
+    "getFreeDiagnosis": "Obtener Diagnóstico Gratuito",
+    "exploreAllServices": "Explorar los 136 servicios"
+  },
+  "hero": {
+    "badge": "Ingenieros Senior de Guardia 24/7 · SLA de 30 Minutos",
+    "title": "WordPress Autohospedado, Servicios de TI e IA Agéntica",
+    "subtitle": "Correcciones urgentes de WordPress, optimización de WooCommerce e ingeniería de IA — realizadas por ingenieros senior con un SLA de respuesta de 30 minutos.",
+    "primaryCta": "Obtener Diagnóstico Gratuito",
+    "secondaryCta": "Explorar Servicios",
+    "slaBadge": "SLA de Respuesta de 30 Minutos",
+    "moneyBack": "Garantía de Devolución de 30 Días",
+    "aiBadge": "Ingeniería de IA Incluida",
+    "gdprBadge": "Cumple con el GDPR"
+  },
+  "pricing": {
+    "emergency": "$29 / 30 min",
+    "hourly": "$49 / hora",
+    "basic": "Básico $195 / 6 meses (5 hrs)",
+    "silver": "Plata $499 / año (15 hrs)",
+    "gold": "Oro $870 / año (30 hrs)",
+    "lifetime": "Vitalicio $1399",
+    "platinum": "Platino $2849 / 5 años (150 hrs)",
+    "bestValue": "Mejor Valor",
+    "moneyBackNote": "Garantía de devolución de 30 días en todos los planes",
+    "cta": "Elegir Plan"
+  },
+  "form": {
+    "name": "Nombre Completo",
+    "namePlaceholder": "p. ej., Sarah Jenkins",
+    "email": "Correo de Trabajo",
+    "emailPlaceholder": "sarah@company.com",
+    "website": "URL del Sitio Web",
+    "websitePlaceholder": "https://tutienda.com",
+    "details": "Detalles del Proyecto / Problema",
+    "detailsPlaceholder": "Describa el mensaje de error, el conflicto de plugins o el alcance de la integración...",
+    "amount": "Monto de la Cotización",
+    "submit": "Obtener Diagnóstico Gratuito",
+    "submitSuccess": "Solicitud recibida. Responderemos dentro de 30 minutos.",
+    "validationRequired": "Este campo es obligatorio.",
+    "validationEmail": "Ingrese un correo electrónico válido.",
+    "validationUrl": "Ingrese una URL válida que comience con https://",
+    "selectPackage": "Seleccionar Paquete de Servicios"
+  },
+  "packages": {
+    "emergencyFix": {
+      "name": "Corrección Urgente de Errores",
+      "price": "$29",
+      "desc": "WSOD, errores fatales, checkout dañado, SLA de 30 min."
+    },
+    "speedAudit": {
+      "name": "Auditoría de Velocidad y Seguridad",
+      "price": "$149",
+      "desc": "Optimización de Core Web Vitals, análisis de malware y endurecimiento del WAF."
+    },
+    "carePlan": {
+      "name": "Plan de Cuidado Mensual",
+      "price": "$199",
+      "desc": "Monitoreo de disponibilidad 24/7, actualizaciones en staging y respaldos."
+    },
+    "customMcp": {
+      "name": "Cotización Personalizada / MCP",
+      "price": "Personalizado",
+      "desc": "SFMC, HubSpot, Claude MCP o desarrollo de plugins personalizados."
+    }
+  },
+  "sla": {
+    "response30": "Respuesta de Emergencia en 30 Minutos",
+    "uptime247": "Monitoreo de Disponibilidad 24/7",
+    "stagingFirst": "Verificación en Staging Antes de Producción",
+    "backupsDaily": "Respaldos Diarios Externos",
+    "buyerProtection": "Protección al Comprador de PayPal"
+  },
+  "trust": {
+    "gdprEaa": "Cumplimiento de GDPR y EAA WCAG 2.2",
+    "dataSovereignty": "Soberanía de Datos · IA Local Autohospedada",
+    "slaWorldwide": "SLA de Emergencia de 30 Minutos en Todo el Mundo",
+    "teamsChat": "Chatear por Teams",
+    "talkWorkflow": "Hablar Sobre un Flujo de Trabajo"
+  },
+  "footer": {
+    "copyright": "© 2026 RelyStack. WordPress autohospedado, servicios de TI e IA agéntica.",
+    "privacyPolicy": "Política de Privacidad",
+    "terms": "Términos",
+    "cookiePolicy": "Política de Cookies",
+    "connect": "Conectar",
+    "explore": "Explorar",
+    "teamsChat": "Chat de Teams",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "email": "Correo electrónico"
+  },
+  "cookie": {
+    "title": "Valoramos su privacidad",
+    "body": "Usamos cookies para mejorar su experiencia de navegación, analizar el tráfico del sitio y mostrar contenido relevante. Puede aceptar todas o elegir qué categorías permitir.",
+    "acceptAll": "Aceptar Todas",
+    "rejectAll": "Rechazar Todas",
+    "customize": "Personalizar"
+  },
+  "tools": {
+    "title": "Herramientas Gratuitas de IA y WordPress",
+    "subtitle": "Más de 90 herramientas gratuitas — sin registro, sin límites, sin claves de API.",
+    "cta": "Acceder a Herramientas Gratuitas",
+    "ctaSub": "Más de 90 herramientas gratuitas →"
+  },
+  "blog": {
+    "title": "Perspectivas de WordPress y TI",
+    "readMore": "Leer Más",
+    "pagination": "Página {{page}} de {{total}}",
+    "searchPlaceholder": "Buscar artículos...",
+    "categories": "Categorías",
+    "allPosts": "Todos los Artículos",
+    "backToBlog": "Volver al Blog"
+  },
+  "tickets": {
+    "title": "Mis Tickets de Soporte",
+    "claimByEmail": "Reclamar tickets por correo electrónico",
+    "emailPlaceholder": "usted@empresa.com",
+    "claim": "Ver Mis Tickets",
+    "noTickets": "No se encontraron tickets para este correo electrónico.",
+    "status": {
+      "open": "Abierto",
+      "inProgress": "En Progreso",
+      "resolved": "Resuelto",
+      "closed": "Cerrado"
+    },
+    "trackTitle": "Rastrear Su Ticket",
+    "trackDesc": "Ingrese el ID de su ticket y su correo electrónico para ver el estado en tiempo real.",
+    "ticketId": "ID del Ticket",
+    "lookup": "Rastrear Ticket",
+    "notFound": "Ticket no encontrado. Verifique el ID y el correo electrónico."
+  },
+  "checkout": {
+    "title": "Complete Su Pago",
+    "slaBadge": "SLA de 30 Minutos Activo",
+    "adRef": "Referencia de Clic en el Anuncio",
+    "tierEmergency": "Corrección de Emergencia por $29",
+    "tierAudit": "Auditoría de Velocidad y Seguridad por $50",
+    "tierRescue": "Rescate Prioritario por $100",
+    "customQuote": "¿Necesita una cotización personalizada? Agende una llamada de 15 minutos.",
+    "payWithPaypal": "Pagar con PayPal",
+    "secure": "Pagos procesados de forma segura por PayPal"
+  },
+  "lp": {
+    "emergency": {
+      "title": "Corrección Urgente de WordPress",
+      "subtitle": "¿Sitio caído? ¿Error fatal? Lo corregimos en 30 minutos o no paga.",
+      "cta": "Corregir Ahora — $29"
+    },
+    "hpos": {
+      "title": "Migración HPOS de WooCommerce",
+      "subtitle": "Sync-on-read está obsoleto. Lo migramos antes de que dañe su tienda.",
+      "cta": "Agendar Auditoría de Migración"
+    },
+    "eaa": {
+      "title": "Cumplimiento de Accesibilidad EAA",
+      "subtitle": "Obligatorio desde el 28 de junio de 2025. Llevamos su sitio a WCAG 2.2 AA.",
+      "cta": "Agendar Auditoría de Accesibilidad"
+    },
+    "aiSearch": {
+      "title": "Optimización para Búsqueda con IA",
+      "subtitle": "Sea citado por ChatGPT, Perplexity y AI Overviews con GEO.",
+      "cta": "Obtener Auditoría de Búsqueda con IA"
+    }
+  },
+  "currency": {
+    "approx": "aprox.",
+    "usdNote": "Todos los pagos se liquidan en USD a través de PayPal"
+  },
+  "timezones": {
+    "sla": "Su hora local: {{time}}",
+    "teamsCall": "Agende una llamada de Teams en su zona horaria"
+  }
+}
