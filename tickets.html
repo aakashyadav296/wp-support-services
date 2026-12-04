@@ -28,6 +28,28 @@
 <link rel="stylesheet" href="css/footer.css?v=20261203w">
 </head>
 <body>
+<div id="psypsl-success" class="hidden" style="background:linear-gradient(135deg,#0D9488,#0B7A70);color:#fff;border-radius:16px;padding:24px;text-align:center;margin:24px auto;max-width:640px;">
+  <h2 style="font-size:1.4rem;margin-bottom:8px;color:#fff;">Ticket created in our CRM ✓</h2>
+  <p style="color:rgba(255,255,255,.9);margin-bottom:16px;">Your request has been synced to the RelyStack CRM. An engineer has been notified and will respond within 30 minutes.</p>
+  <a href="track-ticket.html" style="display:inline-block;background:#fff;color:#0D9488;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;">Track your ticket →</a>
+</div>
+<script>
+  // Show the success banner if ?created=1 is in the URL
+  (function() {
+    var params = new URLSearchParams(location.search);
+    if (params.get('created') === '1') {
+      var banner = document.getElementById('psypsl-success');
+      if (banner) { banner.classList.remove('hidden'); banner.scrollIntoView({behavior:'smooth'}); }
+      // Pre-fill the claim email
+      var email = params.get('email');
+      if (email) {
+        var input = document.getElementById('claim-email');
+        if (input) { input.value = decodeURIComponent(email); }
+      }
+    }
+  })();
+</script>
+
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
 <script src="js/nav.js?v=20261204f"></script>
 
