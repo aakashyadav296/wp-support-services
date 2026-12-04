@@ -259,7 +259,7 @@
         '<td class="py-3.5 px-4 align-top text-right"><select onchange="setTicketStatus(\'' + esc(t.id) + '\', this.value)" class="text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-teal">' +
           ['open', 'in_progress', 'resolved', 'closed'].map(function (s) { return '<option value="' + s + '"' + (s === t.status ? ' selected' : '') + '>' + label[s] + '</option>'; }).join('') +
         '</select></td>' +
-        '<td class="py-3.5 px-4 align-top text-right"><button onclick="copyMagicLink(\'' + esc(t.id) + '\')" title="Copy the signed tracker link for this client" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap mr-2">Copy tracker link</button><button onclick="openPayLinkModal(\'' + esc(t.id) + '\')" title="Generate a pay link the client pays from their dashboard" class="text-xs font-bold text-white bg-brand-forest hover:bg-brand-forestDark transition whitespace-nowrap px-2.5 py-1.5 rounded-lg">Send Pay Link' + (t.pay_link_sent ? ' <span class="text-emerald-300">✓</span>' : '') + '</button></td></tr>';
+        '<td class="py-3.5 px-4 align-top text-right"><button onclick="openTicketDetail(\'' + esc(t.id) + '\')" title="View conversation + files + request payment" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap mr-2">View</button><button onclick="copyMagicLink(\'' + esc(t.id) + '\')" title="Copy the signed tracker link for this client" class="text-xs font-semibold text-brand-teal hover:text-brand-forest transition whitespace-nowrap mr-2">Copy tracker link</button><button onclick="openPayLinkModal(\'' + esc(t.id) + '\')" title="Generate a pay link the client pays from their dashboard" class="text-xs font-bold text-white bg-brand-forest hover:bg-brand-forestDark transition whitespace-nowrap px-2.5 py-1.5 rounded-lg">Send Pay Link' + (t.pay_link_sent ? ' <span class="text-emerald-300">✓</span>' : '') + '</button></td></tr>';
     }).join('');
     $('nav-ticket-badge').textContent = tickets.length;
   }
@@ -631,3 +631,194 @@
     });
   });
 })();
+
+  /* ---------- ticket detail modal (conversation + files + payment request) ---------- */
+  var td = { id: null, data: null };
+
+  window.openTicketDetail = function (id) {
+    apiBase(function (base) {
+      fetch(base + '/tickets/' + encodeURIComponent(id))
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          td.id = id; td.data = d.ticket || d;
+          $('tdetail-id').textContent = d.ticket ? d.ticket.id : id;
+          $('tdetail-subject').textContent = d.ticket ? (d.ticket.subject || '') : '';
+          $('tdetail-state').innerHTML = '<span class="text-xs font-bold px-2 py-0.5 rounded-full border ' + (tdStateClass(td.data.status) || 'bg-slate-100 border-slate-300') + '">' + (tdLabel(td.data.status) || '') + '</span>';
+          $('tdetail-service').textContent = td.data.service || '';
+          $('tdetail-desc').textContent = td.data.description || '';
+          $('tdetail-meta').textContent = (td.data.created || '') + ' · priority ' + (td.data.priority || 'normal') + ' · ' + (td.data.email || '');
+          $('tdetail-status').value = td.data.status || 'open';
+          td.renderPayment();
+          renderTicketComments();
+          renderTicketFiles();
+          $('ticket-detail-modal').classList.remove('hidden');
+        })
+        .catch(function () { showToast('Could not load that ticket', 'error'); });
+    });
+  };
+
+  function tdLabel(s) {
+    return { open: 'New', in_progress: 'Working', resolved: 'Fixed', closed: 'Closed' }[s] || s;
+  }
+  function tdStateClass(s) {
+    return { open: 'bg-sky-50 text-sky-700 border-sky-200', in_progress: 'bg-amber-50 text-amber-700 border-amber-200', resolved: 'bg-emerald-50 text-brand-forest border-emerald-200', closed: 'bg-slate-100 text-slate-700 border-slate-300' }[s] || 'bg-slate-100 border-slate-300';
+  }
+
+  /* ---------- status ---------- */
+  window.changeTicketStatus = function (v) {
+    if (!td.id) return;
+    apiBase(function (base) {
+      fetch(base + '/tickets/' + encodeURIComponent(td.id), {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: v })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          td.data = d.ticket || td.data;
+          $('tdetail-state').innerHTML = '<span class="text-xs font-bold px-2 py-0.5 rounded-full border ' + tdStateClass(td.data.status) + '">' + tdLabel(td.data.status) + '</span>';
+          renderTicketComments();
+          loadTickets().then(renderTickets);
+          showToast('Ticket → ' + tdLabel(td.data.status), 'success');
+        })
+        .catch(function () { showToast('Could not change status', 'error'); });
+    });
+  };
+
+  /* ---------- payment request ---------- */
+  window.requestTicketPayment = function () {
+    if (!td.id) return;
+    var amt = parseFloat(($('tdetail-pay-amount') || {}).value);
+    if (!amt || amt <= 0) { showToast('Enter an amount > 0', 'error'); return; }
+    apiBase(function (base) {
+      fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/payment-request', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ amount: amt, description: '' })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          td.data = d.ticket || td.data;
+          renderTicketComments();
+          loadTickets().then(renderTickets);
+          showToast('Payment request of $' + amt.toFixed(2) + ' set. The client sees a Pay button on their dashboard.', 'success');
+        })
+        .catch(function (e) { showToast('Could not set payment: ' + (e && e.message ? e.message : e), 'error'); });
+    });
+  };
+
+  function renderTicketPayment() {
+    var box = $('tdetail-payment');
+    if (!box) return;
+    var pr = (td.data && td.data.payment_request) || null;
+    if (!pr) {
+      box.textContent = 'No payment requested yet. Set an amount above to show a Pay button to the client.';
+      return;
+    }
+    box.textContent = 'Requested: $' + Number(pr.amount).toFixed(2) + ' — ' + (pr.status || 'pending') + (pr.requested_at ? ' (' + pr.requested_at + ')' : '');
+  }
+
+  function renderTicketComments() {
+    var box = $('tdetail-comments');
+    if (!box) return;
+    var cs = (td.data && td.data.comments) || [];
+    var count = $('tdetail-comment-count');
+    if (count) count.textContent = cs.length + ' message' + (cs.length === 1 ? '' : 's');
+    if (!cs.length) { box.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No messages yet.</div>'; return; }
+    box.innerHTML = cs.slice().reverse().map(function (c) {
+      var isAdmin = c.from === 'admin';
+      return '<div class="p-3 rounded-xl border ' + (isAdmin ? 'border-emerald-200 bg-emerald-50/60' : 'border-slate-200 bg-white') + '">' +
+        '<div class="flex items-center gap-2 flex-wrap">' +
+          '<span class="font-bold text-xs text-slate-800">' + esc(c.author || 'Support') + '</span>' +
+          '<span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded ' + (isAdmin ? 'bg-emerald-100 text-brand-forest' : 'bg-slate-100 text-slate-600') + '">' + (isAdmin ? 'Support' : 'Client') + '</span>' +
+          '<span class="text-[10px] text-slate-400">' + esc(c.ts || '') + '</span>' +
+        '</div>' +
+        '<p class="text-xs text-slate-700 mt-1.5 whitespace-pre-line">' + esc(c.text) + '</p>' +
+      '</div>';
+    }).join('');
+    renderTicketPayment();
+  }
+
+  function renderTicketFiles() {
+    var box = $('tdetail-files');
+    if (!box) return;
+    var fs = (td.data && td.data.attachments) || [];
+    if (!fs.length) { box.innerHTML = '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-500">No files yet.</div>'; return; }
+    box.innerHTML = fs.map(function (a) {
+      var dl = base + '/tickets/' + encodeURIComponent(td.id) + '/attachments/' + encodeURIComponent(a.stored_name) + '?email=' + encodeURIComponent(td.data.email || '');
+      return '<div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-white text-xs">' +
+        '<span class="text-base">' + fileIcon(a.content_type) + '</span>' +
+        '<span class="font-semibold text-slate-800 break-all flex-1">' + esc(a.filename) + '</span>' +
+        '<span class="text-[10px] text-slate-400">' + esc((a.author || '') + ' · ' + (a.size || 0) + ' B · ' + esc(a.ts || '')) + '</span>' +
+        '<a href="' + dl + '" target="_blank" rel="noopener" class="text-brand-teal hover:text-brand-forest font-semibold">Download</a>' +
+      '</div>';
+    }).join('');
+  }
+
+  function fileIcon(ct) {
+    if (/^image\//.test(ct)) return '🖼';
+    if (/pdf/.test(ct)) return '📄';
+    if (/zip/.test(ct)) return '🗜';
+    return '📎';
+  }
+
+  /* ---------- admin comments ---------- */
+  window.submitTicketComment = function (ev) {
+    ev.preventDefault();
+    if (!td.id) return;
+    var box = $('tdetail-comment-text');
+    if (!box || !box.value.trim()) { showToast('Type a reply first', 'error'); return; }
+    var btn = box.form ? box.form.querySelector('button') : null;
+    if (btn) btn.disabled = true;
+    apiBase(function (base) {
+      fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/comments', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: box.value, author: 'Support', from: 'admin', email: td.data.email || '' })
+      })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (d) {
+          if (d.comment) { if (!td.data.comments) td.data.comments = []; td.data.comments.push(d.comment); }
+          box.value = '';
+          renderTicketComments();
+          loadTickets().then(renderTickets);
+        })
+        .catch(function (e) { showToast('Could not post: ' + (e && e.message ? e.message : e), 'error'); })
+        .finally(function () { if (btn) btn.disabled = false; });
+    });
+  };
+
+  window.submitTicketAttachment = function (ev) {
+    ev.preventDefault();
+    if (!td.id) return;
+    var input = $('tdetail-file-input');
+    if (!input || !input.files || !input.files[0]) { showToast('Choose a file first', 'error'); return; }
+    var file = input.files[0];
+    if (file.size > 1.6 * 1024 * 1024) { showToast('File too large (max ~1.5 MB)', 'error'); return; }
+    var btn = input.form ? input.form.querySelector('button') : null;
+    if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      apiBase(function (base) {
+        fetch(base + '/tickets/' + encodeURIComponent(td.id) + '/attachments', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filename: file.name, data_url: String(reader.result),
+            content_type: file.type || 'application/octet-stream',
+            author: 'Support', email: td.data.email || ''
+          })
+        })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (d) {
+            if (d.attachment) { if (!td.data.attachments) td.data.attachments = []; td.data.attachments.push(d.attachment); }
+            if (input) input.value = '';
+            renderTicketFiles();
+            loadTickets().then(renderTickets);
+            showToast('File attached.', 'success');
+          })
+          .catch(function (e) { showToast('Upload failed: ' + (e && e.message ? e.message : e), 'error'); })
+          .finally(function () { if (btn) { btn.disabled = false; btn.textContent = 'Attach file'; } });
+      });
+    };
+    reader.onerror = function () { if (btn) { btn.disabled = false; btn.textContent = 'Attach file'; } };
+    reader.readAsDataURL(file);
+  };
+
+  /* ---------- expose helpers to the modal ---------- */
