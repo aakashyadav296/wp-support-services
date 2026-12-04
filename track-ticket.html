@@ -104,7 +104,66 @@
         <p class="text-[11px] text-slate-400 mt-2">Delivery is recorded against this ticket in the ops console.</p>
       </div>
     </section>
-  </main>
+  
+  <!-- ── your previous requests (own tickets only) ── -->
+  <section id="my-requests" class="mt-10">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-lg font-extrabold tracking-tight">Your previous requests</h2>
+      <p class="mt-1 text-sm text-slate-500">Enter the email you used. You see only the requests filed under that address &mdash; no one else&rsquo;s data is shown.</p>
+      <form id="claim-form" class="mt-4 flex flex-col sm:flex-row gap-3" onsubmit="return claimMyTickets(event)">
+        <input id="claim-email" type="email" required autocomplete="email" placeholder="you@company.com"
+               class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        <button type="submit" class="shrink-0 px-5 py-2.5 rounded-xl bg-brand-slate hover:bg-black text-white text-sm font-bold transition">Show my requests</button>
+      </form>
+      <div id="my-tickets" class="mt-5 space-y-3" aria-live="polite">
+        <p class="text-xs text-slate-400">Your requests appear here once we match the address you used.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── create a new request ── -->
+  <section id="new-ticket" class="mt-6">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-lg font-extrabold tracking-tight">Create a new request</h2>
+      <p class="mt-1 text-sm text-slate-500">Need something new? Send it here and an engineer replies within 30 minutes, 24/7.</p>
+      <form id="new-ticket-form" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return createTicket(event)" novalidate>
+        <div>
+          <label for="n-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your name</label>
+          <input id="n-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div>
+          <label for="n-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email address</label>
+          <input id="n-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="n-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">What is wrong?</label>
+          <input id="n-subject" name="subject" type="text" required placeholder="e.g. White screen after an update" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="n-desc" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tell us a bit more</label>
+          <textarea id="n-desc" name="description" rows="3" required placeholder="What did you see? When did it start?" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea>
+        </div>
+        <div>
+          <label for="n-priority" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">How urgent is it?</label>
+          <select id="n-priority" name="priority" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-teal">
+            <option value="normal">Normal</option><option value="low">Low &mdash; no rush</option>
+            <option value="high">High &mdash; the site is broken</option><option value="urgent">Urgent &mdash; losing orders</option>
+          </select>
+        </div>
+        <div>
+          <label for="n-site" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Website address <span class="font-medium normal-case tracking-normal text-slate-400">(optional)</span></label>
+          <input id="n-site" name="site_url" type="text" placeholder="https://yoursite.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
+          <button type="submit" id="new-ticket-btn" class="px-6 py-3 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition">Send my request</button>
+          <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 text-brand-slate text-sm font-semibold hover:bg-slate-50 transition">Chat on Teams instead</a>
+        </div>
+      </form>
+      <div id="new-ticket-msg" class="hidden mt-4 rounded-xl border p-4 text-sm"></div>
+    </div>
+  </section>
+
+</main>
 
   <footer class="bg-white border-t border-slate-200 py-8">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">

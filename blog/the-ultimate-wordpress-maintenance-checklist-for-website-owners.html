@@ -64,7 +64,6 @@
       <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
       <h1 style="margin-top:12px;">The Ultimate WordPress Maintenance Checklist for Website Owners</h1>
       <div class="meta">By RelyStack &middot; December 02, 2026 &middot; <span class="blog-tag">Maintenance</span></div>
-      <h1>The Complete WordPress Maintenance Checklist: Daily, Weekly, and Monthly Tasks</h1>
 
 <p><strong>WordPress maintenance</strong> is the ongoing process of monitoring, updating, securing, and optimizing a WordPress website to ensure it remains fast, functional, and protected against threats. Just as a vehicle requires regular oil changes and inspections, a WordPress site needs consistent care to prevent security breaches, data loss, and performance degradation. Whether you manage a personal blog, a corporate website, or a WooCommerce store, establishing a structured maintenance routine is the most reliable way to protect your digital investment. This guide breaks down exactly what to do daily, weekly, and monthly, along with proven backup strategies, safe update protocols, database optimization techniques, and monitoring practices.</p>
 
@@ -85,7 +84,116 @@
   <li><strong>Moderate comments and form entries:</strong> Clear spam and trash to keep your database lean and your community clean.</li>
 </ul>
 
+<h2>Daily WordPress Maintenance Tasks</h2>
+
+<p>Daily tasks focus on monitoring and rapid response. You are not necessarily making changes every day, but you should verify that your site is healthy and that automated reports are landing in your inbox. Five checks, five minutes:</p>
+
+<h3>1. Confirm the site is up and serving pages</h3>
+<p>Load the homepage and one interior page in a private window. If a page returns a 5xx error or the browser reports &ldquo;too many redirects,&rdquo; you have a server or plugin problem that is already costing you traffic. An uptime monitor (UptimeRobot, Better Uptime, or a self-hosted Uptime Kuma instance) beats manual checking, because it detects the outage at 3am and pages you instead of waiting for a customer to complain.</p>
+
+<h3>2. Read the automated backup log</h3>
+<p>An unmonitored backup is a hope, not a backup. Confirm the most recent backup completed and note its size. A backup that suddenly shrinks to a fraction of its usual size often means a failure was logged as a success, or that the job only captured part of the filesystem.</p>
+
+<h3>3. Triage the form and checkout queues</h3>
+<p>Submit a test through every public form and, on a store, place a test order end to end. This is the single highest-value daily check: contact forms fail silently when a mail plugin breaks, and a broken checkout is invisible until the revenue report shows it.</p>
+
+<h3>4. Check the security and error inbox</h3>
+<p>Read your Wordfence, Solid Security or fail2ban digest, and skim the PHP error log. One recurring warning is an early signal of a plugin that will fail hard in a week. Do not fix anything yet — collect the evidence so the weekly pass can act on it.</p>
+
+<h3>5. Note anything unusual in search traffic</h3>
+<p>A sudden drop in impressions usually precedes a drop in clicks by several days, and it is the earliest external warning that something broke or the site got manually actioned.</p>
+
 <h2>Weekly WordPress Maintenance Tasks</h2>
+
+<p>Weekly is where the real work happens: apply updates, run backups deliberately, and clean out what accumulated.</p>
+
+<h3>1. Apply core, plugin and theme updates — in the right order</h3>
+<p>Updates are the leading source of both fixes and breakage. Apply them in this order, and never all at once:</p>
+<ol>
+<li>Take a fresh, verified backup first. If the update fails, this is your only route home.</li>
+<li>Update WordPress core, on its own.</li>
+<li>Update plugins in batches of three or four, testing after each batch.</li>
+<li>Update the theme last, and only after confirming no plugin conflict surfaced.</li>
+</ol>
+<p>Testing after each batch is what turns a two-hour outage into a five-minute rollback. If you cannot afford a staging copy, at minimum re-check the homepage, a form submit, and a checkout after every batch.</p>
+
+<h3>2. Take an off-server backup and verify it restores</h3>
+<p>Weekly, export a full backup (database plus <code>wp-content</code>) to storage that is not on the same server. Same-server backups survive a failed plugin update but do not survive the server itself. Then, at least monthly, actually restore that backup somewhere — an untested backup is the most common failure in real incidents.</p>
+
+<h3>3. Clear spam and moderate comments</h3>
+<p>Spam volume is also a signal: a sudden spike means a form lost its protection. Delete spam in bulk, and confirm Akismet or an equivalent filter is still active.</p>
+
+<h3>4. Review user accounts and 2FA coverage</h3>
+<p>List every user. Remove anyone who no longer needs access, downgrade remaining accounts to the lowest role that still lets them work, and confirm administrator accounts all have two-factor authentication enabled. Subscriber accounts are the classic persistence route after a compromise.</p>
+
+<h3>5. Check uptime, 404s and search-console coverage</h3>
+<p>Look at the week's uptime figure, at the top 404 targets in your analytics, and at Search Console coverage. Rising 404s usually means a plugin changed a URL structure or a menu item broke.</p>
+
+<h2>Monthly WordPress Maintenance Tasks</h2>
+
+<h3>1. Optimise and repair the database</h3>
+<p>Every post revision, transient, auto-draft and orphaned meta row accumulates. A tool such as WP-Optimize or WP Sweep removes post revisions, auto-drafts, trashed posts, expired transients and comment spam. Be deliberate about revisions: capping them (for example, keeping the last five per post) prevents the table from re-bloating. Take a backup immediately before running any database cleanup, because these operations are not always reversible.</p>
+
+<h3>2. Test a real backup restore</h3>
+<p>Once a month, restore last week's backup into a staging environment and confirm the site loads, the admin works and content is present. This is the only test that tells you whether your backup strategy actually works.</p>
+
+<h3>3. Run a security scan and patch findings</h3>
+<p>Run a malware and vulnerability scan across the filesystem and compare core file checksums against the official WordPress distribution. A file whose hash does not match is either modified or injected, and both need investigating. Follow with a plugin and theme vulnerability check against WPScan or Patchstack.</p>
+
+<h3>4. Review performance against Core Web Vitals</h3>
+<p>Record Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift from field data — Google PageSpeed Insights, Search Console's Core Web Vitals report, or your own RUM. Field data, not lab data, is what Google scores. Note which template is worst and address it, rather than chasing an aggregate number.</p>
+
+<h3>5. Audit file permissions and the <code>wp-config.php</code> location</h3>
+<p>Directories should be 755, files 644, and <code>wp-config.php</code> should be 400 or 440 where the host allows it. Confirm the security keys in <code>wp-config.php</code> are the generated ones, and that the file sits outside the web root if your host supports that.</p>
+
+<h3>6. Reconcile third-party integrations</h3>
+<p>Check that analytics tags fire once and only once, that the payment gateway is in live mode (and not still sandboxed), that email delivers to the inbox rather than spam, and that any Zapier or webhook integration is still authenticating.</p>
+
+<h2>What Belongs in a Managed WordPress Maintenance Plan</h2>
+
+<p>If you would rather delegate, a competent plan covers all of the above plus these, and you should ask specifically about each:</p>
+<ul>
+<li><strong>Updates tested before they reach production</strong> — applied to a staging copy first, not blindly to the live site.</li>
+<li><strong>A documented rollback point</strong> kept live after every change, until you confirm the fix.</li>
+<li><strong>An evidence note per change</strong>: what changed, how to verify it, and what to watch. You should be able to audit the work without a phone call.</li>
+<li><strong>A written SLA for first response</strong>, and an emergency route that is separate from the routine queue.</li>
+<li><strong>Uptime and security monitoring</strong> that alerts the provider, not only you.</li>
+<li><strong>A defined scope</strong>, so that anything outside it is quoted separately before work starts rather than appearing on an invoice.</li>
+</ul>
+
+<h2>Backup Strategy: What to Keep, Where, and for How Long</h2>
+
+<p>Most sites have one backup and no restore plan. A workable strategy has three parts, and each answers a different failure:</p>
+
+<h3>1. A recent, same-server snapshot</h3>
+<p>Kept hourly or daily on the host. This is your fastest rollback after a bad plugin update — restore takes minutes and does not depend on a network transfer. It does not protect you from the host failing.</p>
+
+<h3>2. An encrypted, off-server copy</h3>
+<p>Exported weekly to object storage you control (S3, Backblaze B2, Wasabi, or a second provider entirely). This is what survives a compromised server, a rogue administrator account, or the host going away. Encrypt it, and keep the key somewhere that is not in the same place as the data.</p>
+
+<h3>3. A long-tail archive</h3>
+<p>A monthly or quarterly copy retained for a year. This covers the failure mode people forget: something is deleted in March and noticed in September. Refunds, legal requests and content recovery all come from the long tail, not the recent snapshot.</p>
+
+<p>Two rules make the difference between a backup and a recovery. First, the backup must include the database — a files-only backup of a dynamic site restores a shell. Second, retention must be automatic; a manual backup history is a backup history that stops the first busy month.</p>
+
+<h2>A Safe Update Protocol</h2>
+
+<p>Updates are the single most common cause of both a fix and an outage. Run them through the same gate every time:</p>
+<ol>
+<li><strong>Read the changelog before you click.</strong> A minor release that says &ldquo;refactored the order data layer&rdquo; is not a routine update for a store.</li>
+<li><strong>Back up immediately before</strong>, and confirm the backup succeeded rather than assuming.</li>
+<li><strong>Apply to staging if it exists</strong>, and test the critical path: homepage, a form submit, a checkout, and the admin dashboard.</li>
+<li><strong>Apply one component at a time</strong> in production, testing between each.</li>
+<li><strong>Keep the rollback point live for at least 24 hours.</strong> A fix that passes at 9am can fail at 4pm once a cron job or a payment callback runs.</li>
+<li><strong>Record what you changed</strong> in one line, so the next person does not have to reconstruct it.</li>
+</ol>
+<p>If your site earns money, the staging step is not optional. A staging copy costs nothing to run and converts every update from a gamble into a procedure.</p>
+
+<h2>The Short Version</h2>
+
+<p>Daily: check uptime, backups, forms, logs and traffic. Weekly: apply updates in tested batches, take an off-server backup, clear spam, review users and 2FA. Monthly: optimise the database, test a restore, scan for malware, measure Core Web Vitals, verify permissions and reconcile integrations.</p>
+
+<p>The sites that stay up are not the ones with fewer plugins. They are the ones where someone looks at the checklist on a schedule.</p>
 
 <p>Weekly maintenance involves deeper inspections and cleanup. These
       

@@ -164,7 +164,7 @@ RemoveType .php .phtml .phar
 <h3>3. What "753 on wp-content/uploads" is actually saying</h3>
 <p>Some hosts' setup instructions stage this permission "temporarily" for uploads to work. 753 gives world read+execute and owner write. For a public media directory, world-read is required; the flags you withhold from "other" are write and delete, which is what matters. The correct hardening is 750 (or 770 where the web server needs group write), not 777 — the point being writable to the one process that serves your images and nothing else.</p>
 
-<h2>Directory listing, indexing and version disclosure</h3>
+<h2>Directory listing, indexing and version disclosure</h2>
 <p>Minor but free wins in the same pass:</p>
 <pre><code>Options -Indexes
 <Files readme.html>

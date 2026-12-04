@@ -9,3 +9,6 @@ secrets/
 
 # runtime data (order attribution + ticket store) — never commit
 api/data/
+
+# local audit artifacts — never published (Pages excludes dotfiles anyway)
+.audit_*.json

@@ -1,4 +1,4 @@
-/* The People Meet — WebGL/3D technology layer and animated brand mark. */
+/* RelyStack — WebGL/3D technology layer and animated brand mark. */
 .tpm-tech-host { position: relative; isolation: isolate; }
 .tpm-tech-host > *:not(.tpm-webgl) { position: relative; z-index: 2; }
 .tpm-webgl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
