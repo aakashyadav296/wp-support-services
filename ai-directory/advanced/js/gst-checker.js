@@ -152,10 +152,13 @@
         // inter-state with CGST+SGST
         if (supplyType === 'inter-state') issues.push('Inter-state supply requires IGST (or CGST+SGST only if the place of supply is the same state).');
       }
-      if (Math.abs(impliedTotal - taxableBase * rate / 100) > 0.5 && taxableBase > 0 && rate > 0) {
-        ok.push('Tax total (' + fmt(impliedTotal) + ') vs rate ' + rate + '% on ' + fmt(taxableBase) + ' = ' + fmt(taxableBase * rate / 100) + ' — close enough to pass.');
-      } else if (impliedTotal > 0 && rate > 0) {
-        issues.push('Tax total ' + fmt(impliedTotal) + ' does not match ' + rate + '% on ' + fmt(taxableBase) + ' (' + fmt(taxableBase * rate / 100) + '). Check the rate and amounts.');
+      var expectedTax = taxableBase * rate / 100;
+      if (impliedTotal > 0 && rate > 0) {
+        if (Math.abs(impliedTotal - expectedTax) > 0.5) {
+          issues.push('Tax total ' + fmt(impliedTotal) + ' does not match ' + rate + '% on ' + fmt(taxableBase) + ' (expected ' + fmt(expectedTax) + '). Check the rate and amounts.');
+        } else {
+          ok.push('Tax total ' + fmt(impliedTotal) + ' matches ' + rate + '% on ' + fmt(taxableBase) + '.');
+        }
       }
     }
 
