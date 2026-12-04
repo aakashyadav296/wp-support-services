@@ -11,9 +11,11 @@
      GET    /api/tickets          support queue (all site requests + chats)
      PATCH  /api/tickets/:id      work stage: open|in_progress|resolved|closed
 
-   API base resolution matches js/main.js / js/lp-lead.js exactly: same-origin
-   on local Docker origins, otherwise api-base.json (the Cloudflare tunnel the
-   watchdog keeps fresh).
+   API base resolution probes candidate bases for a real payload: the path
+      prefix that nginx proxies on local Docker origins, the container root, and
+      the Cloudflare tunnel from api-base.json on public hosts (the watchdog keeps
+      that URL fresh). A bare "same origin" assumption is never trusted, because
+      the container root answers /api/* with the SPA fallback and HTTP 200.
 
    Display status ↔ API status mapping (the API's sales vocabulary is smaller
    than the pipeline's, so delivery stages write to the lead as 'replied' and
@@ -33,19 +35,58 @@
   'use strict';
 
   /* ------------------------------------------------------------ api base */
-  function apiBase(cb) {
-    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
-                location.port === '8088' || location.port === '8090';
-    if (local) { cb(''); return; }
-    var seg = location.pathname.match(/^\/[^/]+\//);
-    fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-        cb(base);
-      })
-      .catch(function () { cb(''); });
-  }
+    /* Two deployment shapes, both must resolve:
+         - GitHub Pages: the Cloudflare tunnel recorded in api-base.json.
+         - Local Docker site (:8088): the repo is rooted under a path prefix and
+           nginx proxies the API only under /api/ and /<prefix>/api/.
+       A bare "same origin" assumption is a trap on the local origin: the
+       container root answers /api/* with the SPA fallback (index.html,
+       HTTP 200), so the JSON parse throws and the console silently drops to
+       sample data. So every candidate is PROBED for a real payload and the
+       first one that answers with one wins; the answer is cached and
+       concurrent callers share a single probe. */
+    var API_CACHE = null;
+    var API_WAITERS = [];
+    function apiBase(cb) {
+      if (API_CACHE !== null) { cb(API_CACHE); return; }
+      API_WAITERS.push(cb);
+      if (API_WAITERS.length > 1) { return; } /* probe already in flight */
+      var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
+                  location.port === '8088' || location.port === '8090';
+      var seg = location.pathname.match(/^\/[^/]+\//);
+      var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
+      function settle(base) {
+        API_CACHE = base;
+        var w = API_WAITERS.slice(); API_WAITERS = [];
+        for (var i = 0; i < w.length; i++) { w[i](base); }
+      }
+      if (local) {
+        probeChain(prefix ? [prefix, ''] : [''], settle);
+        return;
+      }
+      fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+          if (!base) { settle(''); return; }
+          probeChain([base, ''], settle);
+        })
+        .catch(function () { settle(''); });
+    }
+    function probeBase(base, cb) {
+      fetch(base + '/api/leads', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { cb(j && Array.isArray(j.leads) ? base : null); })
+        .catch(function () { cb(null); });
+    }
+    function probeChain(cands, cb) {
+      var i = 0;
+      (function next() {
+        if (i >= cands.length) { cb(''); return; }
+        var b = cands[i++];
+        probeBase(b, function (hit) { if (hit !== null) { cb(hit); return; } next(); });
+      })();
+    }
 
   var API = '';
   function api(path, opts) {
