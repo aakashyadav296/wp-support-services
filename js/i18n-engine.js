@@ -172,6 +172,54 @@
         if (v !== null) a.setAttribute(kv[0].trim(), v);
       }
     }
+    if (current !== DEFAULT) walkTextNodes(document.body);
+  }
+
+  /* ---------- text-walker fallback ----------
+     Translates any text node whose full trimmed text EXACTLY equals an
+     English source value in the dictionary. This covers live copy without
+     needing data-i18n attributes on every element. Skips inputs, code,
+     script/style, [data-no-i18n] and elements whose value is a URL/price. */
+  var srcIndex = null;  // english value -> translated value
+  function buildSrcIndex() {
+    srcIndex = {};
+    var en = cache[DEFAULT] || {};
+    var tr = cache[current] || {};
+    for (var key in en) {
+      if (!Object.prototype.hasOwnProperty.call(en, key)) continue;
+      var enVal = en[key];
+      var trVal = tr[key];
+      if (!enVal || trVal === undefined || trVal === '' || trVal === enVal) continue;
+      srcIndex[enVal] = trVal;
+    }
+  }
+
+  function walkTextNodes(root) {
+    if (!srcIndex) buildSrcIndex();
+    if (!srcIndex || Object.keys(srcIndex).length === 0) return;
+    var walker;
+    try { walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false); }
+    catch (e) { return; }
+    var skipTags = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, NOSCRIPT: 1 };
+    var node;
+    while ((node = walker.nextNode())) {
+      var parent = node.parentNode;
+      if (!parent) continue;
+      var tag = parent.nodeName;
+      if (skipTags[tag]) continue;
+      if (parent.closest && parent.closest('[data-no-i18n]')) continue;
+      var raw = node.nodeValue;
+      if (!raw) continue;
+      var trimmed = raw.trim();
+      if (trimmed.length < 2 || trimmed.length > 300) continue;
+      if (/^(https?:|www\.|\$|€|£|₹|\\d)/.test(trimmed)) continue;
+      var hit = srcIndex[trimmed];
+      if (hit === undefined) continue;
+      // preserve surrounding whitespace
+      var leading = raw.slice(0, raw.indexOf(trimmed));
+      var trailing = raw.slice(raw.indexOf(trimmed) + trimmed.length);
+      node.nodeValue = leading + hit + trailing;
+    }
   }
 
   /* ---------- html attrs + RTL ---------- */
