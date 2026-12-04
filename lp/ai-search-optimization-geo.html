@@ -428,7 +428,7 @@ if(f){
     /* 50-year business rule: after submit, redirect to the client's ticket page so they see the ticket created in CRM */
     setTimeout(function(){
       var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
-      window.location.href='../tickets.html?created=1&email='+email;
+      window.location.href='../tickets.html?created=1&email='+email+'&ticket='+encodeURIComponent(tk?tk.textContent:'');
     },2500);
     if(ok){ok.style.display='block';}
     f.style.display='none';
