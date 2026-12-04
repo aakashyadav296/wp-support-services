@@ -323,4 +323,180 @@
     });
   }
   bootMagic();
+
+/* ------------------------------------------------------------------
+   Own-requests claim + list, and creating a new request.
+   Privacy rule is the same one the client portal uses: the email is saved
+   to localStorage, and EVERY fetched ticket is filtered to that address, so
+   no other client's row is ever rendered. */
+var CLAIM_KEY = 'wps_claim_email';
+var claimEmail = '';
+try { claimEmail = localStorage.getItem(CLAIM_KEY) || ''; } catch (e) {}
+
+function loadClaim() {
+  try { claimEmail = localStorage.getItem(CLAIM_KEY) || ''; } catch (e) {}
+  if (claimEmail) {
+    var f = $('claim-form'); if (f) f.classList.add('hidden');
+    var box = $('my-tickets');
+    if (box) box.innerHTML = '<p class="text-xs font-semibold text-slate-500">Loading your requests...</p>';
+    loadMyTickets();
+  }
+}
+
+/* Escape for innerHTML without writing any HTML entity in this source. */
+function esc(s) {
+  var str = String(s == null ? '' : s);
+  var out = '';
+  var LT = String.fromCharCode(60), GT = String.fromCharCode(62), AMP = String.fromCharCode(38);
+  var DQ = String.fromCharCode(34), SQ = String.fromCharCode(39);
+  var eLT = LT + 'lt;', eGT = GT + 'gt;', eAMP = AMP + 'amp;';
+  var eDQ = AMP + 'quot;', eSQ = AMP + '#' + '39;';
+  for (var i = 0; i < str.length; i++) {
+    var c = str.charAt(i);
+    if (c === LT) out += eLT;
+    else if (c === GT) out += eGT;
+    else if (c === AMP) out += eAMP;
+    else if (c === DQ) out += eDQ;
+    else if (c === SQ) out += eSQ;
+    else out += c;
+  }
+  return out;
+}
+
+window.claimMyTickets = function (e) {
+  e.preventDefault();
+  var v = ($('claim-email').value || '').trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+    toast('Enter a valid email address');
+    return false;
+  }
+  try { localStorage.setItem(CLAIM_KEY, v); } catch (err) {}
+  claimEmail = v;
+  var f = $('claim-form'); if (f) f.classList.add('hidden');
+  var box = $('my-tickets');
+  if (box) box.innerHTML = '<p class="text-xs font-semibold text-slate-500">Loading your requests...</p>';
+  loadMyTickets();
+  return false;
+};
+
+var STATUS_LABEL = { open: 'Awaiting payment', in_progress: 'Paid - engineer assigned', resolved: 'Resolved', closed: 'Closed' };
+var STATUS_CLS = {
+  open: 'bg-amber-50 text-amber-700 border-amber-200',
+  in_progress: 'bg-teal-50 text-brand-tealDark border-teal-200',
+  resolved: 'bg-emerald-50 text-brand-forest border-emerald-200',
+  closed: 'bg-slate-100 text-slate-700 border-slate-300'
+};
+
+/* Only tickets whose email matches the claimant are ever rendered. */
+function loadMyTickets() {
+  if (!claimEmail) return;
+  resolveApi(function () {
+    fetch(API + '/api/tickets')
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) {
+        var mine = (j.tickets || []).filter(function (t) {
+          return String(t.email || '').trim().toLowerCase() === claimEmail;
+        }).sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
+        renderMyTickets(mine);
+      })
+      .catch(function (err) {
+        log('track-ticket: my-requests load failed', err);
+        var box = $('my-tickets');
+        if (box) box.innerHTML = '<p class="text-xs text-slate-500">Could not load your requests just now. Try again shortly, or use Teams chat.</p>';
+      });
+  });
+}
+
+function renderMyTickets(list) {
+  var box = $('my-tickets'); if (!box) return;
+  if (!list.length) {
+    box.innerHTML = '<p class="text-xs text-slate-500">No requests under <b>' + esc(claimEmail) + '</b> yet. Create one below and it will show up here.</p>';
+    return;
+  }
+  var SQ = String.fromCharCode(39);
+  box.innerHTML = list.map(function (t) {
+    var pr = t.payment_request || null;
+    var paid = t.payment_status === 'PAID' || (pr && pr.status === 'paid') || Number(t.amount_paid || 0) > 0;
+    var pay = (!paid && pr && pr.status === 'pending' && Number(pr.amount) > 0)
+      ? '<span class="mt-2 ml-2 inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-700">Pay $' + esc(Number(pr.amount).toFixed(2)) + '</span>'
+      : '';
+    var when = esc(String(t.ts || '').replace('T', ' ').slice(0, 16));
+    var onclick = 'window.__showTicket(' + SQ + esc(t.id) + SQ + ')';
+    return '<button type="button" onclick="' + onclick + '" ' +
+      'class="w-full text-left rounded-xl border border-slate-200 bg-white p-4 hover:border-brand-teal hover:shadow-sm transition">' +
+        '<div class="flex items-start justify-between gap-3">' +
+          '<div class="min-w-0">' +
+            '<p class="font-mono text-[11px] font-bold text-slate-500">' + esc(t.id) + '</p>' +
+            '<p class="mt-1 text-sm font-bold text-brand-slate truncate">' + esc(t.subject || '(no subject)') + '</p>' +
+            '<p class="mt-1 text-[11px] text-slate-400">' + when + ' UTC</p>' +
+          '</div>' +
+          '<span class="shrink-0 inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ' +
+            (STATUS_CLS[t.status] || STATUS_CLS.open) + '">' + esc(STATUS_LABEL[t.status] || t.status) + '</span>' +
+        '</div>' + pay +
+      '</button>';
+  }).join('');
+}
+
+/* clicking a row fills the tracker above and opens that ticket */
+window.__showTicket = function (id) {
+  var i = $('t-id'); if (i) i.value = id;
+  var e = $('t-email'); if (e) e.value = claimEmail;
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+  setTimeout(function () { window.lookup({ preventDefault: function () {} }); }, 350);
+};
+
+window.createTicket = function (e) {
+  e.preventDefault();
+  var form = $('new-ticket-form');
+  var d = {};
+  new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+  var bad = [];
+  if (!d.name) bad.push('name');
+  if (!d.email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad.push('email');
+  if (!d.subject) bad.push('subject');
+  if (!d.description) bad.push('description');
+  if (bad.length) { toast('Please complete: ' + bad.join(', ')); return false; }
+
+  var btn = $('new-ticket-btn'); if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
+  var msg = $('new-ticket-msg');
+  var TEAMS = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
+
+  resolveApi(function () {
+    fetch(API + '/api/tickets', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(d)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.body || !res.body.ticket) throw new Error('no ticket');
+        var id = res.body.ticket.id;
+        msg.className = 'mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-brand-forest';
+        msg.innerHTML = '<b>Got it. Your request is ' + esc(id) + '.</b><br>' +
+          'It is listed above under <b>' + esc(d.email) + '</b>. An engineer replies within 30 minutes, 24/7. ' +
+          'Need us right now? <a class="font-semibold underline" href="' + esc(res.body.teams_chat || TEAMS) + '" target="_blank" rel="noopener">Chat on Teams</a>.';
+        msg.classList.remove('hidden');
+        form.reset();
+        if (!claimEmail) {
+          try { localStorage.setItem(CLAIM_KEY, d.email.toLowerCase()); } catch (e2) {}
+          claimEmail = d.email.toLowerCase();
+          var cf = $('claim-form'); if (cf) cf.classList.add('hidden');
+        }
+        loadMyTickets();
+      })
+      .catch(function (err) {
+        log('track-ticket: create failed', err);
+        msg.className = 'mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800';
+        msg.innerHTML = '<b>We could not reach the desk just now, but nothing is lost.</b><br>' +
+          'Send the same details on <a class="font-semibold underline" href="' + TEAMS + '" target="_blank" rel="noopener">Teams</a> ' +
+          'or by <a class="font-semibold underline" href="mailto:aakashyadav2963@gmail.com?subject=' + encodeURIComponent(d.subject || 'Support request') + '">email</a> ' +
+          'and an engineer will pick it up.';
+        msg.classList.remove('hidden');
+      })
+      .then(function () { var b = $('new-ticket-btn'); if (b) { b.disabled = false; b.textContent = 'Send my request'; } });
+  });
+  return false;
+};
+
+loadClaim();
+
 })();
