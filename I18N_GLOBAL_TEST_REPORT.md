@@ -4,17 +4,17 @@
 
 | Phase | Test | Result | Detail |
 |---|---|---|---|
-| 1 | en-US: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | en-GB: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | de-DE: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | fr-FR: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | es-ES: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | es-419: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | pt-BR: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | ar-AE: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | hi-IN: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | ja-JP: parity + placeholders (132 keys) | ✅ PASS |  |
-| 1 | en-SG: parity + placeholders (132 keys) | ✅ PASS |  |
+| 1 | en-US: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | en-GB: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | de-DE: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | fr-FR: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | es-ES: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | es-419: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | pt-BR: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | ar-AE: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | hi-IN: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | ja-JP: parity + placeholders (216 keys) | ✅ PASS |  |
+| 1 | en-SG: parity + placeholders (216 keys) | ✅ PASS |  |
 | 2 | America/New_York -> en-US | ✅ PASS | got {'lang': 'en', 'i18n': 'en-US'} |
 | 2 | Europe/London -> en-GB | ✅ PASS | got {'lang': 'en', 'i18n': 'en-GB'} |
 | 2 | Europe/Berlin -> de-DE | ✅ PASS | got {'lang': 'de', 'i18n': 'de-DE'} |
