@@ -98,7 +98,6 @@
         var state = gstin.slice(0, 2);
         var stateName = state + ' (state code)';
         ok.push('GSTIN format + checksum valid (state code ' + state + ').');
-        return { ok: true, gstin: gstin, state: state, stateName: stateName };
       }
     } else {
       issues.push('GSTIN is required on a tax invoice for a registered supplier.');
