@@ -3,7 +3,7 @@
    Motion: CSS view-timeline + View Transitions, reduced-motion aware. */
 @view-transition { navigation: auto; }
 :root { color-scheme: light dark; }
-::selection { background: rgba(0,113,227,.22); color: inherit; }
+::selection { background: rgba(13,148,136,.22); color: inherit; }
 :focus-visible { outline: 2px solid #0D9488; outline-offset: 3px; }
 html { scrollbar-color: rgba(120,120,128,.5) transparent; }
 body { font-variant-numeric: tabular-nums; }
@@ -34,7 +34,7 @@ p,li { text-wrap: pretty; }
 /* spotlight border + hover (child carries motion, element stays still) */
 .tile { position:relative; overflow:hidden; }
 .tile::before { content:''; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
-  background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(0,113,227,.16), transparent 62%);
+  background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), rgba(13,148,136,.16), transparent 62%);
   opacity:0; transition:opacity .3s ease; }
 .tile:hover::before { opacity:1; }
 .tile:hover .tile-lift { transform: translateY(-2px); }
@@ -44,7 +44,7 @@ p,li { text-wrap: pretty; }
 .cta:active { transform: scale(.98) translateY(1px); }
 /* scroll progress path */
 .wps-progress { position:fixed; top:0; left:0; height:2px; width:0; z-index:1000;
-  background:var(--blue,#0D9488); box-shadow:0 0 12px rgba(0,113,227,.5); }
+  background:var(--blue,#0D9488); box-shadow:0 0 12px rgba(13,148,136,.5); }
 /* counters */
 [data-count] { font-variant-numeric: tabular-nums; }
 
@@ -85,7 +85,7 @@ p,li { text-wrap: pretty; }
   border-radius:980px; padding:5px 13px; cursor:pointer; font:inherit; font-size:11.5px; font-weight:500;
   white-space:nowrap; transition:all .16s ease; }
 .mega-tab:hover { border-color:rgba(41,151,255,.5); color:#fff; background:rgba(41,151,255,.12); }
-.mega-tab.on { background:linear-gradient(135deg,#14B8A6,#0066cc); border-color:transparent; color:#fff; font-weight:600; }
+.mega-tab.on { background:linear-gradient(135deg,#14B8A6,#0D9488); border-color:transparent; color:#fff; font-weight:600; }
 
 .mega-actions { display:flex; gap:6px; margin:8px 0 12px; flex-wrap:wrap; }
 .mega-actions a { color:#fff; text-decoration:none; font-size:11.5px; font-weight:500;
@@ -130,7 +130,7 @@ p,li { text-wrap: pretty; }
 
 /* ── CHAT handoff states (no dead-end errors) ── */
 .wps-mode { padding:10px 12px; font-size:.78rem; line-height:1.45; color:#0b3d75;
-  background:rgba(0,113,227,.09); border-bottom:1px solid rgba(0,113,227,.16); }
+  background:rgba(13,148,136,.09); border-bottom:1px solid rgba(13,148,136,.16); }
 .wps-mode-hidden { display:none; }
 .wps-handoff { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
 .wps-handoff-btn { display:inline-block; padding:7px 12px; border-radius:980px; font-size:.76rem;

@@ -11,7 +11,7 @@ body { background:#fff; color:#1d1d1f; letter-spacing:-.374px; line-height:1.47;
        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 h1,h2,h3,h4,h5 { font-weight:600; letter-spacing:-.028em; text-wrap:balance; }
 p,li { text-wrap:pretty; }
-a { color:#0066cc; } a:hover { color:#0D9488; }
+a { color:#0D9488; } a:hover { color:#0D9488; }
 .nav { background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(20px);
        -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid #d2d2d7; }
 .nav-inner { height:48px; }
@@ -34,7 +34,7 @@ a { color:#0066cc; } a:hover { color:#0D9488; }
 }
 .btn-secondary, .teams-btn.secondary {
   background:transparent !important; background-image:none !important;
-  color:#0066cc !important; border:1px solid #0066cc !important;
+  color:#0D9488 !important; border:1px solid #0D9488 !important;
 }
 .nav-links a.teams-btn, .nav-links a.teams-btn:hover { color:#fff !important; }
 .teams-btn:hover { box-shadow:none !important; transform:none; }
@@ -55,8 +55,8 @@ a { color:#0066cc; } a:hover { color:#0D9488; }
 .wps-launch { background:#0D9488 !important; background-image:none !important; }
 .wps-teams-btn, .wps-send, .wps-handoff-btn { background:#0D9488 !important; background-image:none !important;
   color:#fff !important; border:1px solid #0D9488 !important; }
-.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0066cc !important;
-  border:1px solid #0066cc !important; }
+.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0D9488 !important;
+  border:1px solid #0D9488 !important; }
 .wps-finder-mark { background:#0D9488 !important; background-image:none !important; }
 .wps-finder-foot a { color:#14B8A6; }
 .wps-find-btn, .wps-open-finder { border-color:#d2d2d7 !important; color:#1d1d1f !important; }
@@ -68,7 +68,7 @@ nav.ap .wps-find-btn:hover { color:#fff !important; border-color:#14B8A6 !import
 .mega-trigger { font-size:12px; }
 /* no decorative gradient text / glows */
 .hero h1 .grad { -webkit-text-fill-color:#14B8A6; }
-::selection { background:rgba(0,113,227,.22); }
+::selection { background:rgba(13,148,136,.22); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.001ms !important; transition-duration:.001ms !important; }
 }

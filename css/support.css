@@ -10,7 +10,7 @@
 #wps-chat { position:fixed; right:24px; bottom:24px; z-index:9999; font-family:inherit; }
 .wps-launch { width:58px; height:58px; border-radius:50%; border:none; cursor:pointer;
   background:var(--accent,#0D9488); color:#fff; display:flex; align-items:center; justify-content:center;
-  box-shadow:0 8px 28px rgba(0,113,227,.34); transition:transform .2s ease; margin-left:auto; position:relative; }
+  box-shadow:0 8px 28px rgba(13,148,136,.34); transition:transform .2s ease; margin-left:auto; position:relative; }
 .wps-launch:hover { transform:scale(1.06); }
 .wps-launch.wps-hidden { display:none; }
 .wps-dot { position:absolute; bottom:4px; right:4px; width:12px; height:12px; border-radius:50%;
@@ -64,7 +64,7 @@
 .wps-ticket-meta { color:var(--fg-secondary,#86868b); font-size:.8rem; margin:6px 0 10px; }
 .wps-ticket-desc { font-size:.9rem; line-height:1.5; white-space:pre-wrap; }
 .wps-badge { font-size:.72rem; padding:4px 10px; border-radius:200px; background:rgba(148,163,184,.2); text-transform:capitalize; }
-.wps-badge.wps-open { background:rgba(0,113,227,.14); }
+.wps-badge.wps-open { background:rgba(13,148,136,.14); }
 .wps-badge.wps-in_progress { background:rgba(234,179,8,.18); }
 .wps-badge.wps-resolved { background:rgba(34,197,94,.18); }
 .wps-status { margin-top:12px; padding:8px 12px; border-radius:8px; border:1px solid var(--border,#d2d2d7);
@@ -84,7 +84,7 @@
   border:1px solid rgba(127,127,127,.22);box-shadow:0 36px 100px rgba(0,0,0,.38);
   animation:wpsRise .24s cubic-bezier(.2,.8,.2,1); }
 .wps-finder-top { display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--border,#d2d2d7);
-  background:linear-gradient(100deg,rgba(0,113,227,.09),rgba(80,89,201,.07),transparent); }
+  background:linear-gradient(100deg,rgba(13,148,136,.09),rgba(80,89,201,.07),transparent); }
 .wps-finder-mark { display:grid;place-items:center;width:34px;height:34px;border-radius:10px;flex:0 0 auto;
   background:linear-gradient(140deg,#0D9488,#5059C9);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.03em; }
 .wps-finder-input { flex:1;min-width:0;border:none;outline:none;background:transparent;color:inherit;
@@ -102,7 +102,7 @@
 .wps-finder-list { flex:1;overflow-y:auto;padding:0 10px 10px; }
 .wps-finder-item { display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;
   text-decoration:none;color:inherit;transition:background .14s ease; }
-.wps-finder-item.sel,.wps-finder-item:hover { background:rgba(0,113,227,.10); }
+.wps-finder-item.sel,.wps-finder-item:hover { background:rgba(13, 148, 136,.10); }
 .wps-finder-num { font-size:.7rem;color:var(--fg-secondary,#86868b);font-variant-numeric:tabular-nums; }
 .wps-finder-name { flex:1;font-size:.92rem;font-weight:550; }
 .wps-finder-cat { font-size:.7rem;color:var(--fg-secondary,#86868b);max-width:220px;text-align:right; }

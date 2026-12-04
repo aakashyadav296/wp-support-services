@@ -5,21 +5,21 @@
 
 :root{
   --t-bg:#0a0e1a; --t-bg2:#111827; --t-card:#161b2e; --t-card2:#1e2540;
-  --t-accent:#3b9eff; --t-accent2:#2dd4bf; --t-accent3:#8b5cf6;
+  --t-accent:#0D9488; --t-accent2:#2dd4bf; --t-accent3:#8b5cf6;
   --t-text:#e2e8f0; --t-dim:#94a3b8; --t-muted:#64748b;
   --t-border:#1e293b; --t-ok:#22c55e; --t-warn:#f59e0b; --t-bad:#ef4444;
   --t-radius:14px; --t-shadow:0 18px 50px rgba(0,0,0,.35);
 }
 html[data-theme="light"]{
   --t-bg:#ffffff; --t-bg2:#f5f5f7; --t-card:#ffffff; --t-card2:#f5f5f7;
-  --t-accent:#0071e3; --t-accent2:#0d9488; --t-accent3:#6d28d9;
+  --t-accent:#0D9488; --t-accent2:#0d9488; --t-accent3:#6d28d9;
   --t-text:#1d1d1f; --t-dim:#515154; --t-muted:#6e6e73;
   --t-border:#d2d2d7; --t-ok:#15803d; --t-warn:#b45309; --t-bad:#b91c1c;
   --t-shadow:0 18px 50px rgba(0,0,0,.10);
 }
 @media (prefers-color-scheme:light){
   html:not([data-theme]){ --t-bg:#ffffff; --t-bg2:#f5f5f7; --t-card:#ffffff; --t-card2:#f5f5f7;
-    --t-accent:#0071e3; --t-accent2:#0d9488; --t-accent3:#6d28d9;
+    --t-accent:#0D9488; --t-accent2:#0d9488; --t-accent3:#6d28d9;
     --t-text:#1d1d1f; --t-dim:#515154; --t-muted:#6e6e73; --t-border:#d2d2d7;
     --t-ok:#15803d; --t-warn:#b45309; --t-bad:#b91c1c; --t-shadow:0 18px 50px rgba(0,0,0,.10); }
 }
@@ -138,12 +138,12 @@ html[data-theme="light"]{
 .tp-empty a{font-weight:650;}
 
 /* ── Final CTA + footer strip ── */
-.tp-final{padding:56px 0;text-align:center;background:linear-gradient(135deg,#0071e3,#2997ff);}
+.tp-final{padding:56px 0;text-align:center;background:linear-gradient(135deg,#0D9488,#14B8A6);}
 .tp-final h2{color:#fff;font-size:clamp(1.4rem,1.1rem+1.6vw,2rem);margin-bottom:10px;}
 .tp-final p{color:rgba(255,255,255,.92);max-width:640px;margin:0 auto 22px;}
 .tp-final .btnrow{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
 .tp-final a{display:inline-block;}
-.tp-final .w{background:#fff;color:#0071e3;border-radius:980px;padding:12px 26px;font-weight:650;}
+.tp-final .w{background:#fff;color:#0D9488;border-radius:980px;padding:12px 26px;font-weight:650;}
 .tp-final .o{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.65);border-radius:980px;padding:12px 26px;font-weight:650;}
 
 /* ── Lead-capture modal ── */
