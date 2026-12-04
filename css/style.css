@@ -221,7 +221,7 @@ img { max-width: 100%; height: auto; }
 .article pre code { background: none; padding: 0; }
 .article .cta-box {
   background: linear-gradient(135deg, rgba(13,148,136,.07), rgba(20,184,166,.07));
-  border: 1px solid var(--accent); border-radius: var(--radius); padding: 24px; margin: 32px 0; text-align: center;
+  border: 1px solid rgba(13,148,136,.35); border-radius: var(--radius); padding: 24px 24px; margin: 32px auto; text-align: center; max-width: var(--max-w);
 }
 .cta-box {
   background: linear-gradient(135deg, rgba(13,148,136,.07), rgba(20,184,166,.07));
