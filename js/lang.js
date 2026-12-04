@@ -1,9 +1,12 @@
-/* RelyStack — language layer v20261201g
+/* RelyStack — language layer v20261205e
    Official editions (en/hi/es/ar) + Google Translate combiner.
-   Runs on the 20 pages that reference it. Never auto-reloads; never hard-redirects. */
+   Runs on the pages that reference it. Language is chosen AUTOMATICALLY from the
+   visitor's country (IP) with their browser language as a first signal, applied
+   once per session; every explicit choice (the pill, ?lang=, a dismissed banner)
+   overrides it for that session. See autoLangFlow(). */
 (function(){
 'use strict';
-var VERSION='20261201g';
+var VERSION='20261205e';
 var s=document.currentScript;
 var BASE=s?s.src.replace(/\/js\/lang\.js.*$/,''):'';
 /* ISO country -> site/google language (full enumerated list from the task spec) */
@@ -175,35 +178,62 @@ function showBanner(msg,btnText,btnHref,onpick){
  document.body.insertBefore(b,document.body.firstChild);
 }
 var lastIpapi=null;
-function runBannerFlow(){
- if(!isEnPage())return;
- if(getCookie('googtrans'))return;
- if(bannerDismissed())return;
- var first='en';
- try{first=((navigator.languages&&navigator.languages.length)?navigator.languages[0]:(navigator.language||'en')).toLowerCase();}catch(_e){}
- var sub=first.split('-')[0];
- if(sub==='hi'||sub==='es'||sub==='ar'){
-  showBanner('This site is also available in '+labelOf(sub)+' ('+ENGLISH_NAMES[sub]+').','Open '+labelOf(sub)+' edition',tpmPrefix(BASE)+sub+'/index.html',null);
-  return;
- }
- if(sub!=='en')return; /* only English browsers get the one-shot IP lookup */
- try{
-  var ctrl=new AbortController(),done=false;
-  var t=setTimeout(function(){if(!done){done=true;try{ctrl.abort();}catch(_e){}}},5000);
-  fetch('https://ipapi.co/json/',{signal:ctrl.signal})
-   .then(function(r){return r.ok?r.json():null;})
-   .then(function(j){
-    if(done)return;done=true;clearTimeout(t);
-    var cc=(j&&j.country_code)?String(j.country_code).toUpperCase():'';
-    var code=cc?COUNTRY_LANG[cc]:null;
-    lastIpapi={cc:cc,code:code||null};
-    if(bannerDismissed()||getCookie('googtrans'))return;
-    if(code&&code!=='en'&&NATIVE.indexOf(code)<0){
-     showBanner('This site is written in English. Open it in '+labelOf(code)+' with Google Translate?','Translate to '+labelOf(code),null,function(){performTranslate(code);});
-    }
-   })
-   .catch(function(){if(!done){done=true;clearTimeout(t);lastIpapi={error:'fetch-failed'};}});
- }catch(_e){lastIpapi={error:'fetch-unavailable'};}
+/* ---------- automatic language selection ---------- */
+var AUTO_KEY='tpm-lang-auto';
+function autoDone(){try{return sessionStorage.getItem(AUTO_KEY)||localStorage.getItem(AUTO_KEY);}catch(_e){return null;}}
+function markAuto(code){try{sessionStorage.setItem(AUTO_KEY,code);}catch(_e){}try{localStorage.setItem(AUTO_KEY,code);}catch(_e){}}
+function explicitLangParam(){return (/[?&]lang=([a-zA-Z-]+)/.exec(location.search)||[])[1]||'';}
+function stillFree(){
+  /* every explicit choice wins over the automatic one */
+  return isEnPage() && !getCookie('googtrans') && !explicitLangParam() && !bannerDismissed() && !autoDone();
+}
+function applyCode(code){
+  if(!code||code==='en')return false;
+  markAuto(code);
+  if(NATIVE.indexOf(code)>=0){
+    /* hand-written edition: navigate once. location.replace so the English page
+       does not sit in the history behind it. */
+    var cur=(location.pathname.split('/').pop()||'index.html');
+    location.replace(tpmPrefix(BASE)+code+'/'+(LOCALIZED_PAGES.indexOf(cur)>=0?cur:'index.html'));
+    return true;
+  }
+  /* machine translation: the same cookie + element combo the pill uses */
+  try{setGoogtrans(code);}catch(_e){}
+  ensureGt();
+  window.setTimeout(function(){location.reload();},60);
+  return true;
+}
+function lookupCountry(){
+  try{
+    var ctrl=new AbortController(),done=false;
+    var tm=setTimeout(function(){if(!done){done=true;try{ctrl.abort();}catch(_e){}}},5000);
+    return fetch('https://ipapi.co/json/',{signal:ctrl.signal})
+      .then(function(r){return r.ok?r.json():null;})
+      .then(function(j){
+        if(done)return null;done=true;clearTimeout(tm);
+        var cc=(j&&j.country_code)?String(j.country_code).toUpperCase():'';
+        var code=cc?COUNTRY_LANG[cc]:null;
+        lastIpapi={cc:cc,code:code||null};
+        return code||null;
+      })
+      .catch(function(){if(!done){done=true;clearTimeout(tm);lastIpapi={error:'fetch-failed'};}return null;});
+  }catch(_e){lastIpapi={error:'fetch-unavailable'};return Promise.resolve(null);}
+}
+function browserLang(){
+  try{return ((navigator.languages&&navigator.languages.length)?navigator.languages[0]:(navigator.language||'en')).toLowerCase();}catch(_e){return 'en';}
+}
+/* Country (IP) first, browser language second. Applies once per session and
+   never overrides an explicit choice, so a visitor who bounces back to English
+   stays there until the next session. */
+function autoLangFlow(){
+  if(!stillFree())return;
+  /* a browser already asking for a native edition is the strongest signal */
+  var bl=browserLang().split('-')[0];
+  if(NATIVE.indexOf(bl)>=0){ if(applyCode(bl))return; }
+  lookupCountry().then(function(code){
+    if(!code||!stillFree())return;
+    applyCode(code);
+  });
 }
 
 /* ---------- init ---------- */
@@ -220,7 +250,7 @@ function init(){
  ensureDrop();
  if(/[?&]langdebug=1/.test(location.search))toggleDrop(true); /* QA: auto-open */
  if(getCookie('googtrans')&&isEnPage())ensureGt(); /* keep chosen translation alive on reload; no further reload */
- runBannerFlow();
+ autoLangFlow();
  document.addEventListener('click',closeOnOutside);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')toggleDrop(false);});
 }

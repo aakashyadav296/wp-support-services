@@ -177,6 +177,42 @@
     return false;
   };
 
+  function renderPayment(t) {
+    var pr = t.payment_request || null;
+    var paid = t.payment_status === 'PAID' || (pr && pr.status === 'paid') || Number(t.amount_paid || 0) > 0;
+    var payEl = $('r-pay'), actEl = $('r-pay-action');
+    if (payEl) {
+      if (paid) { payEl.textContent = 'Paid - verified'; payEl.className = 'font-bold mt-0.5 text-brand-forest'; }
+      else if (pr && Number(pr.amount) > 0) { payEl.textContent = 'Awaiting payment'; payEl.className = 'font-bold mt-0.5 text-amber-600'; }
+      else { payEl.textContent = '-'; payEl.className = 'font-bold mt-0.5 text-slate-400'; }
+    }
+    if (!actEl) { return; }
+    /* locked, server-verified amount: checkout/ticket.html reads ?ticket/amount/desc */
+    if (!paid && pr && pr.status === 'pending' && Number(pr.amount) > 0) {
+      var amt = Number(pr.amount).toFixed(2);
+      var descTxt = pr.description ? ' "' + String(pr.description).replace(/[<>]/g, '') + '"' : '';
+      var q = new URLSearchParams({ ticket: t.id, amount: String(pr.amount), desc: pr.description || t.subject || '' });
+      var href = 'checkout/ticket.html?' + q.toString();
+      actEl.innerHTML =
+        '<div class="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">' +
+          '<p class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-2">Payment requested</p>' +
+          '<p class="text-sm text-slate-600 mb-4">Your engineer has quoted <b class="text-brand-slate">$' + amt + '</b> for' + descTxt +
+          '. Paying starts the 30-minute first-response clock immediately.</p>' +
+          '<a href="' + href + '" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-forest px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-brand-forestDark">' +
+            'Pay $' + amt + ' now' +
+          '</a>' +
+          '<p class="mt-3 text-[11px] leading-relaxed text-slate-500">Locked to this ticket · PayPal · 30-day money-back guarantee</p>' +
+        '</div>';
+      actEl.classList.remove('hidden');
+    } else if (paid && actEl) {
+      actEl.classList.add('hidden');
+      actEl.innerHTML = '';
+    } else if (actEl) {
+      actEl.classList.add('hidden');
+      actEl.innerHTML = '';
+    }
+  }
+
   function render(t) {
     $('r-id').textContent = t.id;
     $('r-subject').textContent = t.subject;
@@ -186,6 +222,13 @@
     $('r-desc').textContent = t.description || '';
     var m = /gclid=([A-Za-z0-9_-]+)/.exec(t.description || '');
     $('r-gclid').textContent = m ? m[1] : '- (direct)';
+
+    /* Payment: show the real state, and a Pay button whenever the CRM has
+       requested one. The admin "Send Pay Link" writes payment_request; the
+       client side used to show a hardcoded "Verified at capture" and no way to
+       pay, so a requested payment looked like a dead end. */
+    renderPayment(t);
+
 
     var step = STEPS[t.status] || 1;
     var names = ['Request received & payment verified', 'Engineer assigned - work in progress', 'Fixed - verified with you'];
