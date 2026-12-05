@@ -203,3 +203,70 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
   .hero-wrap{grid-template-columns:1fr;gap:34px}
   .hero-art{max-width:540px;margin:0 auto}
 }
+
+/* ── Homepage art: bare images, not cards ─────────────────────────────
+   Every .art-frame on this page sat inside a rounded, shadowed box, so the
+   isometric illustrations read as pasted tiles rather than full-width imagery.
+   The card treatment is removed here (homepage only — art.css still frames art
+   on the other ~320 pages, which look right with it): no radius, no drop shadow,
+   no hairline ring on dark sections, no black backing, no hover lift. The
+   gradient scrim and floating chips are kept: they are part of the artwork. */
+.art-frame{
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  overflow:visible !important;
+}
+.art-frame:hover{ transform:none !important; box-shadow:none !important; }
+/* kill the inset ring that only existed because the shadow was invisible */
+.sec.dark .art-frame,
+.sec.dark .art-frame:hover{ box-shadow:none !important; }
+
+/* the image itself fills its column edge-to-edge with no rounding */
+.art-frame img{ border-radius:0 !important; }
+
+/* and the artwork band, where one is used, runs the full measure */
+.art-band{ max-width:100% !important; margin:34px 0 0 !important; }
+/* Full-bleed: each .art-frame is now a direct child of <section> rather than a
+   column inside .wrap.split, so it spans the whole viewport instead of sitting
+   in a 486px box beside the copy. */
+section > .art-frame{
+  width:100% !important;
+  max-width:100% !important;
+  margin:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  display:block;
+}
+section > .art-frame img{ width:100%; height:auto; display:block; border-radius:0 !important; }
+/* keep the floating chips anchored to the (now full-width) artwork */
+section > .art-frame .art-chips{ left:24px; bottom:20px; }
+
+/* the text column no longer shares a row with the art, so it goes full measure */
+section > .wrap.split{ display:block; max-width:980px; margin:0 auto; padding:0 24px; }
+section > .wrap.split > *{ max-width:100%; }
+/* ── Homepage art: FULL-WIDTH, no card ────────────────────────────────────
+   The frames could not simply be re-parented (the split containers re-nest
+   them), so they are broken out with the standard full-bleed trick instead:
+   the frame keeps its place in the flow but is widened to the viewport and
+   pulled clear of the .wrap column with a compensating negative margin.
+   Result: the isometric illustrations run edge-to-edge of the browser window
+   with no radius, no shadow, no ring and no box behind them. */
+.art-frame{
+  width:100vw !important;
+  max-width:none !important;
+  margin-left:calc(-50vw + 50%) !important;
+  margin-right:calc(-50vw + 50%) !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  overflow:visible !important;
+}
+.art-frame:hover{ transform:none !important; box-shadow:none !important; }
+.sec.dark .art-frame, .sec.dark .art-frame:hover{ box-shadow:none !important; }
+.art-frame img{ width:100%; height:auto; display:block; border-radius:0 !important; }
+
+/* while the art is full-bleed, the copy beside/below it keeps the column
+   measure so lines stay readable */
+.wrap.split{ max-width:980px; }
