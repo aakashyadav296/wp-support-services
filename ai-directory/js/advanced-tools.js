@@ -45,15 +45,54 @@
   function mountPaypal() {
     if (!paypalMount) return;
     paypalMount.innerHTML = '';
-    var holder = document.createElement('div');
-    paypalMount.appendChild(holder);
-    if (window.TPMPayPal && typeof window.TPMPayPal.mount === 'function' && window.TPMPayPal.TIERS && window.TPMPayPal.TIERS.advanced_199) {
+    var hasSdk = window.TPMPayPal && typeof window.TPMPayPal.mount === 'function' &&
+                 window.TPMPayPal.TIERS && window.TPMPayPal.TIERS.advanced_2yr;
+    if (hasSdk) {
+      /* The button must be IN THE DOCUMENT before it is mounted. It used to be
+         a detached div, so the PayPal button rendered into a node nobody could
+         see: the purchase path appeared to work and then dead-ended silently,
+         which meant nobody could actually buy. */
       var btn = document.createElement('div');
       btn.setAttribute('data-tier', 'advanced_2yr');
+      var holder = document.createElement('div');
+      holder.className = 'adv-pay-holder';
+      holder.appendChild(btn);
+      paypalMount.appendChild(holder);
       window.TPMPayPal.mount(btn);
+      /* Give the SDK a moment, then show an honest route if it produced nothing
+         (PayPal's own CSP or a missing clientId). A dead end is a lost sale. */
+      setTimeout(function () {
+        if (!holder.querySelector('iframe, button, a')) { manualRoute(paypalMount); }
+      }, 2500);
     } else {
-      setTimeout(mountPaypal, 300);
+      manualRoute(paypalMount);
     }
+  }
+
+  function manualRoute(container) {
+    if (!container) return;
+    container.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'adv-manual-route';
+    var t = document.createElement('p');
+    t.className = 'adv-manual-title';
+    t.textContent = 'Checkout is not loading in this browser.';
+    var d = document.createElement('p');
+    d.className = 'adv-manual-desc';
+    d.textContent = 'Nothing is lost — an engineer can issue your $2/year key directly.';
+    var row = document.createElement('div');
+    row.className = 'adv-manual-row';
+    var TEAMS = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com';
+    var mail = 'mailto:aakashyadav2963@gmail.com' +
+               '?subject=' + encodeURIComponent('RelyStack Advanced AI Tools — $2/year key');
+    [['Chat on Teams', TEAMS], ['Send an email', mail]].forEach(function (pair) {
+      var a = document.createElement('a');
+      a.textContent = pair[0]; a.href = pair[1]; a.className = 'adv-manual-link';
+      if (pair[1].indexOf('http') === 0) { a.target = '_blank'; a.rel = 'noopener'; }
+      row.appendChild(a);
+    });
+    box.appendChild(t); box.appendChild(d); box.appendChild(row);
+    container.appendChild(box);
   }
 
   function unlockWithToken(token, email) {
