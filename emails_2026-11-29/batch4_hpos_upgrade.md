@@ -17,7 +17,7 @@ Three things quietly move store operations:
 2. Order data migration to HPOS in a maintenance window, with a tested rollback path (legacy tables stay intact until verified)
 3. Post-migration monitoring: order sync counts reconciled hourly for 48h via n8n, so nothing drifts silently
 
-WooCommerce-grade lifecycle plumbing is the discipline behind this — the same order-data rigor applied when I ran SFMC/Pardot retention programs for a group university and a group university at a multi-university education group: fix the storage layer once, and every downstream automation gets clean data.
+WooCommerce-grade lifecycle plumbing is the discipline behind this — the same order-data rigor applied when I ran SFMC/Pardot retention programs for Arden University and University of Law at GUS Education: fix the storage layer once, and every downstream automation gets clean data.
 
 For a store with a few thousand orders, the whole job lands in the hourly tier ($49/hr). If useful, take a 15-minute no-deck audit: you bring the order count, I bring the compatibility checklist.
 

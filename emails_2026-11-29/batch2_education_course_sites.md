@@ -17,7 +17,7 @@ I keep both ends working:
 1. The WordPress half — enrolment/course pages fast, patched, backed up daily (30-min fix tier from $29)
 2. The lifecycle half — every applicant flows into Braze/SFMC journeys with clean data, and n8n handles the nudges: deadline reminders, doc chase, deposit prompts
 
-References by example, not adjectives: through a global edtech partner I ran SFMC/Pardot lifecycle for a partner university, and a partner university programmes; through GUS for a group university, a group university, a group institution, a group institution, and a group university; through a Salesforce partner serving 200+ colleges I hold Pardot governance for a preferred partner supporting 200+ colleges.
+References by example, not adjectives: through Emeritus I ran SFMC/Pardot lifecycle for MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge programmes; through GUS for Arden University, University of Law, LSBF, GISMA, and University Canada West; through OculusIT I hold Pardot governance for a preferred partner supporting 200+ colleges.
 
 15-minute no-deck audit — bring your enrolment pages, I bring the walkthrough.
 

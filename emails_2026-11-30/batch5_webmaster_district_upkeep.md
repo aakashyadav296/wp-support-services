@@ -19,7 +19,7 @@ District web work rarely fails dramatically — it drifts. Directories go stale 
 
 Maintenance runs on the $49/hr tier; a stuck site or a bad update gets triaged on the 30-min fix tier ($29).
 
-15-minute no-deck audit — bring your site list and the two pages staff complain about most; I bring the cadence and monitoring plan for both. Context on my side: admissions-platform and site governance alongside 200+ colleges as a preferred partner, plus lifecycle programs for a partner university, and a partner university course teams.
+15-minute no-deck audit — bring your site list and the two pages staff complain about most; I bring the cadence and monitoring plan for both. Context on my side: admissions-platform and site governance alongside 200+ colleges as a preferred partner, plus lifecycle programs for MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge course teams.
 
 Best regards,
 Aakash Yadav

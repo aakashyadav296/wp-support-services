@@ -69,7 +69,7 @@
    <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
 <p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
 
-<p><strong>The 2026 sender requirements from Gmail and Yahoo are not a guideline — they are an enforced gate, and authentication is the floor.</strong> Gmail's bulk-sender enforcement has been ramping since November 2025, with permanent bulk-sender status assigned once the criteria are met; Yahoo requires SPF, DKIM and DMARC all passing plus a working List-Unsubscribe header. Neither provider offers a grace period once the threshold is crossed. This is the audit checklist we run for every sending domain before volume goes out — including the SFMC specifics we deploy at the institutional scale we run for a Salesforce partner serving 200+ colleges across 200+ colleges and the high-volume seasonal sends we manage for a global edtech partner (a partner university, a partner university Haas, a partner university).</p>
+<p><strong>The 2026 sender requirements from Gmail and Yahoo are not a guideline — they are an enforced gate, and authentication is the floor.</strong> Gmail's bulk-sender enforcement has been ramping since November 2025, with permanent bulk-sender status assigned once the criteria are met; Yahoo requires SPF, DKIM and DMARC all passing plus a working List-Unsubscribe header. Neither provider offers a grace period once the threshold is crossed. This is the audit checklist we run for every sending domain before volume goes out — including the SFMC specifics we deploy at the institutional scale we run for OculusIT across 200+ colleges and the high-volume seasonal sends we manage for Emeritus (MIT Sloan, Columbia, Wharton, Berkeley Haas, Cambridge Judge).</p>
 
 <h2>The authentication audit</h2>
 <p>Authentication is the only deliverability lever that lives entirely in DNS, which means it is the only lever you can verify without sending a single email. The three records, in order of set-up:</p>
@@ -136,7 +136,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
 6      150,000         + rest of active consent base
 7      200,000         + warm reactivation cohort
 8      Target volume   Full permissioned base in stages</code></pre>
-<p>Rules that make the schedule stick: increase volume by no more than 30–50% per 3–5 days; warm one IP at a time (on multi-brand estates stagger brands so their warm-ups never overlap in the same admission season — this is the protocol agreed with a Salesforce partner serving 200+ colleges for college senders sharing infrastructure); suppress hard bounces immediately and permanently; fix authentication before volume — SPF, DKIM and DMARC alignment verified with MXToolbox before each ramp step.</p>
+<p>Rules that make the schedule stick: increase volume by no more than 30–50% per 3–5 days; warm one IP at a time (on multi-brand estates stagger brands so their warm-ups never overlap in the same admission season — this is the protocol agreed with OculusIT for college senders sharing infrastructure); suppress hard bounces immediately and permanently; fix authentication before volume — SPF, DKIM and DMARC alignment verified with MXToolbox before each ramp step.</p>
 <p>Recovery when reputation drops (Postmaster Tools shows Low, or SNDS shows yellow/red): <strong>stop volume, keep a small steady drip to engaged subscribers only, re-verify authentication, re-run the warm-up from Week 1</strong>. Do not attempt to "push through" — every send at a Low reputation deepens the hole.</p>
 
 <h2>SFMC specifics: SAP, dedicated IPs and Enterprise 2.0 rules</h2>
@@ -184,7 +184,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
 <li>RFC 7208 — SPF 10-DNS-lookup limit; RFC 8058 — List-Unsubscribe one-click POST</li>
 <li>SFMC documentation — Sender Authentication Package, dedicated IP pools, Enterprise 2.0 IP allocation rules, reply mail management</li>
 <li>Microsoft SNDS and Spamhaus/Barracuda/Proofpoint — public reputation guidance</li>
-<li>Practitioner operations — a partner serving 200+ colleges and a global edtech partner (a partner university, a partner university Haas, a partner university) for institutional-scale SFMC warm-up and seasonal send management</li>
+<li>Practitioner operations — OculusIT (200+ colleges) and Emeritus (MIT Sloan, Columbia, Wharton, Berkeley Haas, Cambridge Judge) for institutional-scale SFMC warm-up and seasonal send management</li>
 </ul>
   </div>
  </div>
