@@ -2,7 +2,7 @@
 .teams-actions { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:18px; }
 .teams-btn { display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:200px;
   font-weight:600; font-size:.95rem; text-decoration:none; border:1px solid transparent;
-  background:#0D9488; color:#fff; transition:transform .2s ease, box-shadow .2s ease; }
+  background:#0B7A70; color:#fff; transition:transform .2s ease, box-shadow .2s ease; }
 .teams-btn:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(80,89,201,.28); color:#fff; }
 .teams-btn.secondary { background:transparent; color:var(--accent,#0D9488); border-color:var(--border,#d2d2d7); }
 .teams-btn.secondary:hover { box-shadow:0 8px 20px rgba(0,0,0,.08); }

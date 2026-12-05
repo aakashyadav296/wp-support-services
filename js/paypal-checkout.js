@@ -38,8 +38,21 @@
     },
     advanced_199: {
       amount: '1.99', currency: 'USD', mode: 'one-time',
+      /* legacy tier: kept so tokens already sold under $1.99 keep working */
       name: 'Advanced AI Tools — $1.99 (one-time)',
-      description: 'Unlock the advanced AI tools hub: advanced generators, country-specific builders, and premium templates — permanently, no subscription.'
+      description: 'Legacy one-time unlock, kept active for existing customers.'
+    },
+    advanced_2yr: {
+      amount: '2.00', currency: 'USD', mode: 'one-time',
+      name: 'Advanced AI Tools — $2 / year',
+      description: 'Unlock the advanced AI tools hub: 31 international validators, compliance checkers and builders. $2 per year, billed once a year; the key expires 12 months after payment and renews with the next $2 payment. No auto-renewal — you pay when you want another year.',
+      /* Set planId (a real PayPal recurring plan) to switch this tier to
+         true auto-renewing billing. Without one it charges $2 once and the
+         server stamps a 365-day expiry on the unlock token — an honest
+         annual key, not a subscription that renews behind your back. */
+      planId: (typeof window !== 'undefined' && window.TPM_PAYPAL_CONFIG &&
+               window.TPM_PAYPAL_CONFIG.tiers && window.TPM_PAYPAL_CONFIG.tiers.advanced_2yr)
+        ? (window.TPM_PAYPAL_CONFIG.tiers.advanced_2yr.planId || '') : ''
     }
   };
   /* Per-tier overrides from config win over registry defaults. */
@@ -241,7 +254,7 @@
     box.appendChild(tick);
     box.appendChild(el('h3', null, 'Advanced tools unlocked!'));
     box.appendChild(el('p', 'tpm-pp-ticket',
-      'Your $1.99 payment is recorded. The full advanced tools page is now open to you — no subscription, no expiry.'));
+      'Your $2/year payment is recorded. The full advanced tools page is now open to you, and the key expires 12 months from today — renew with your next $2 payment.'));
     var link = el('a', 'tpm-pp-btn', 'Open Advanced AI Tools →');
     link.href = 'advanced-tools.html?token=' + encodeURIComponent(token) + (email ? '&email=' + encodeURIComponent(email) : '');
     box.appendChild(link);
@@ -559,6 +572,13 @@
       return;
     }
     if (def.mode === 'subscription') {
+      startSubscription(mountPoint, tier, collectPageMeta());
+      return;
+    }
+    /* Annual tier WITH a real PayPal plan id bills as a true recurring
+       subscription; without one it falls through to the $2/year order below. */
+    if (tier === 'advanced_2yr' && def.planId) {
+      def.mode = 'subscription';
       startSubscription(mountPoint, tier, collectPageMeta());
       return;
     }

@@ -1,5 +1,5 @@
 /* Advanced AI Tools — subscription gate + tool renderer.
-   A one-time $1.99 PayPal payment records a server-side unlock token; the page
+   A $2/year PayPal payment records a server-side unlock token; the page
    verifies it against the live API before showing advanced tools. */
 (function () {
   'use strict';
@@ -38,7 +38,7 @@
     if (paywall) paywall.classList.remove('hidden');
     if (paywallNote && reason) paywallNote.textContent = reason;
     if (grid) grid.innerHTML = '<div class="adv-empty">Your advanced tools unlock after purchase. The free directory keeps working without it.</div>';
-    setStatus('<span class="adv-badge locked">🔒 Locked</span><span class="adv-status-note">Advance tools are one-time $1.99 — no subscription.</span>');
+    setStatus('<span class="adv-badge locked">🔒 Locked</span><span class="adv-status-note">Advanced tools are $2 / year — the key expires after 12 months.</span>');
     mountPaypal();
   }
 
@@ -49,7 +49,7 @@
     paypalMount.appendChild(holder);
     if (window.TPMPayPal && typeof window.TPMPayPal.mount === 'function' && window.TPMPayPal.TIERS && window.TPMPayPal.TIERS.advanced_199) {
       var btn = document.createElement('div');
-      btn.setAttribute('data-tier', 'advanced_199');
+      btn.setAttribute('data-tier', 'advanced_2yr');
       window.TPMPayPal.mount(btn);
     } else {
       setTimeout(mountPaypal, 300);
@@ -75,7 +75,7 @@
   }
 
   function renderTools(sub) {
-    setStatus('<span class="adv-badge unlocked">✓ Advanced tools unlocked</span><span class="adv-status-note">Lifetime access · no subscription · your token is saved on this device.</span>');
+    setStatus('<span class="adv-badge unlocked">✓ Advanced tools unlocked</span><span class="adv-status-note">12 months of access, renewed when you pay again · your token is saved on this device.</span>');
     if (paywall) paywall.classList.add('hidden');
     if (!window.ADVANCED_TOOLS || !window.ADVANCED_TOOLS.length) {
       grid.innerHTML = '<div class="adv-empty">The advanced tools are being loaded…</div>';
@@ -121,7 +121,7 @@
       try { localStorage.setItem('relystack_advanced_email', email); } catch (e) {}
     }
   } else {
-    showPaywall('Purchase with PayPal to unlock the advanced tools — one-time $1.99.');
+    showPaywall('Purchase with PayPal to unlock the advanced tools — $2 per year.');
   }
 
   /* ---- manual unlock link ---- */

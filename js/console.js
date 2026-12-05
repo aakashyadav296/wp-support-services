@@ -447,11 +447,21 @@
   }
 
   function loadAll() {
+    /* Liveness must be derived from what these fetches ACTUALLY did. It used to
+       be `var ok = !!state.stats` while nothing in this function ever assigned
+       state.stats (or even fetched /stats), so ok was permanently false: every
+       client saw "Desk not reachable" + a full OFFLINE banner while the ticket
+       list directly below it was rendering live data from a 200 response.
+       renderStats() still bails on the client portal by design (site-wide stats
+       are admin-only), which is exactly why the flag must not depend on the
+       stats node existing. */
+    var got = {};
     return Promise.all([
-      api('/tickets').then(function (d) { state.tickets = d.tickets || []; }).catch(function () {}),
-      api('/config').then(function (d) { state.cfg = d; }).catch(function () {})
+      api('/tickets').then(function (d) { state.tickets = d.tickets || []; got.tickets = true; }).catch(function () {}),
+      api('/stats').then(function (d) { state.stats = d; got.stats = true; }).catch(function () {}),
+      api('/config').then(function (d) { state.cfg = d; got.config = true; }).catch(function () {})
     ]).then(function () {
-      var ok = !!state.stats;
+      var ok = !!(got.tickets || got.stats || got.config);
       state.live = ok;
       if (ok) {
         setStatus('ok', 'Connected · desk is live · replies show up here automatically');

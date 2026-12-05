@@ -122,7 +122,19 @@
 
   function loadDict(locale) {
     if (cache[locale]) return Promise.resolve(cache[locale]);
-    var base = (window.I18N_BASE || '/');  // override for subdirectory hosting
+    /* The site is published under /wp-support-services/, NOT '/'. Defaulting to '/'
+       fetched /locales/hi.json -> 404, so every non-English visitor silently fell
+       back to English. Derive the base from THIS script's own URL instead. */
+    var base = window.I18N_BASE || (function () {
+      var sc = document.currentScript;
+      if (!sc) {
+        for (var a = document.getElementsByTagName('script'), i = a.length - 1; i >= 0; i--) {
+          if (/i18n-engine\.js/.test(a[i].src)) { sc = a[i]; break; }
+        }
+      }
+      if (!sc || !sc.src) return '';
+      return sc.src.replace(/js\/i18n-engine\.js.*$/, '');
+    })();
     var url = base + 'locales/' + locale + '.json';
     return fetch(url, { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

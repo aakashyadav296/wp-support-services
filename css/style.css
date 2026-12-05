@@ -69,7 +69,7 @@ img { max-width: 100%; height: auto; }
   font-size: 1rem; cursor: pointer; border: none; transition: transform .15s, box-shadow .2s;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-3)); color: #fff; box-shadow: 0 4px 20px rgba(13,148,136,.32); }
+.btn-primary { background: linear-gradient(135deg,#0B7A70,#0f766e); color:#fff; box-shadow: 0 4px 20px rgba(13,148,136,.32); }
 .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 .btn-secondary:hover { border-color: var(--accent); }
 
@@ -112,7 +112,7 @@ img { max-width: 100%; height: auto; }
 .price-card.featured { border-color: var(--accent-2); box-shadow: 0 0 30px rgba(45,212,191,.15); }
 .price-card .badge {
   position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
-  background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: var(--bg);
+  background: linear-gradient(135deg,#0B7A70,#0f766e); color:#fff;
   padding: 4px 16px; border-radius: 20px; font-size: .75rem; font-weight: 700; text-transform: uppercase;
 }
 .price-name { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }

@@ -27,7 +27,7 @@
 .blog-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:32px;flex-wrap:wrap}
 .bpage{border:1px solid var(--border,#d2d2d7);background:#fff;border-radius:980px;padding:9px 18px;font-size:14px;cursor:pointer;color:inherit}
 .bpage:hover:not(:disabled){border-color:var(--accent,#0D9488)}
-.bpage:disabled{opacity:.4;cursor:default}
+.bpage:disabled{opacity:.65;cursor:default}
 .bpage-nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .bnum{border:1px solid var(--border,#d2d2d7);background:#fff;border-radius:10px;min-width:36px;padding:8px 10px;font-size:14px;cursor:pointer;color:inherit}
 .bnum.active{background:var(--accent,#0D9488);border-color:var(--accent,#0D9488);color:#fff}

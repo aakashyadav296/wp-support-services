@@ -145,10 +145,26 @@
     }
   };
 
-  /* Auto-boot on DOM ready */
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { window.AdvHub.boot(); });
-  } else {
-    window.AdvHub.boot();
+  /* FAIL CLOSED. This page is paywalled: AdvHub.boot() is the one call that
+     reveals the paid validators, so it may only ever be invoked by hub-gate-boot.js
+     AFTER AdvGate.mount() has verified a live token. An earlier bug let this file
+     boot unconditionally (and the CSP blocked the bootstrap that was supposed to
+     guard it), which gave every visitor all 11 paid tools for free. */
+  window.AdvHub.boot = (function (orig) {
+    var unlocked = false;
+    window.AdvHub.armUnlock = function () { unlocked = true; };
+    return function () {
+      if (!unlocked) {
+        if (window.console && console.warn) {
+          console.warn('AdvHub.boot() blocked: gate has not verified a token.');
+        }
+        return;
+      }
+      return orig.apply(this, arguments);
+    };
+  })(window.AdvHub.boot);
+
+  if (window.AdvGate && typeof window.AdvGate.autoStart === 'function') {
+    window.AdvGate.autoStart();
   }
 })();

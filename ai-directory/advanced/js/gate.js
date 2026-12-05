@@ -42,8 +42,8 @@
     container.innerHTML =
       '<div class="gate-locked">' +
         '<div class="gate-ico">🔒</div>' +
-        '<h2>Advanced tools unlock with the $1.99 one-time key</h2>' +
-        '<p>Validators, compliance checkers and generators for India, GCC, DACH, LATAM, SEA and the US — verified checksums where a public spec exists, format checks where it does not. One-time $1.99, no subscription.</p>' +
+        '<h2>Advanced tools unlock for $2 / year</h2>' +
+        '<p>Validators, compliance checkers and generators for India, GCC, DACH, LATAM, SEA and the US — verified checksums where a public spec exists, format checks where it does not. $2 per year, billed once a year; the key expires 12 months after payment and renews only when you pay again.</p>' +
         '<div id="gate-paypal"></div>' +
         '<p class="gate-note">Secure PayPal checkout · 30-day money-back guarantee</p>' +
         '<form id="gate-token-form" class="gate-token-form">' +
@@ -77,7 +77,7 @@
     mount.innerHTML = '';
     if (window.TPMPayPal && typeof window.TPMPayPal.mount === 'function' && window.TPMPayPal.TIERS && window.TPMPayPal.TIERS.advanced_199) {
       var btn = document.createElement('div');
-      btn.setAttribute('data-tier', 'advanced_199');
+      btn.setAttribute('data-tier', 'advanced_2yr');
       window.TPMPayPal.mount(btn);
     } else {
       setTimeout(function () { mountPayPal(mount); }, 300);

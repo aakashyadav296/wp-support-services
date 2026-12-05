@@ -3,15 +3,15 @@
    one accent #0D9488, black / #f5f5f7 surfaces, pill buttons, tight type. */
 :root {
   --bg: #ffffff; --bg-2: #f5f5f7; --card: #ffffff; --card-2: #f5f5f7;
-  --accent: #0D9488; --accent-2: #0D9488; --accent-3: #0D9488;
-  --text: #1d1d1f; --text-dim: #515154; --text-muted: #86868b;
+  --accent: #0B7A70; --accent-2: #0B7A70; --accent-3: #0B7A70;
+  --text: #1d1d1f; --text-dim: #515154; --text-muted: #6e6e73;
   --border: #d2d2d7; --radius: 18px;
 }
 body { background:#fff; color:#1d1d1f; letter-spacing:-.374px; line-height:1.47;
        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 h1,h2,h3,h4,h5 { font-weight:600; letter-spacing:-.028em; text-wrap:balance; }
 p,li { text-wrap:pretty; }
-a { color:#0D9488; } a:hover { color:#0D9488; }
+a { color:#0B7A70; } a:hover { color:#0B7A70; }
 .nav { background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(20px);
        -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid #d2d2d7; }
 .nav-inner { height:48px; }
@@ -19,7 +19,7 @@ a { color:#0D9488; } a:hover { color:#0D9488; }
 .nav-links a { font-size:12px; font-weight:400; }
 .nav-burger { color:#1d1d1f; }
 .nav-logo span { color:#0D9488; }
-.nav-cta { background:#0D9488 !important; background-image:none !important; color:#fff !important;
+.nav-cta { background:#0B7A70 !important; background-image:none !important; color:#fff !important;
            border-radius:980px !important; box-shadow:none !important; }
 .hero, .page-header { background:#000 !important; color:#fff; }
 .hero h1, .hero p, .hero h1 .grad, .page-header h1, .page-header p { color:#fff;
@@ -29,7 +29,7 @@ a { color:#0D9488; } a:hover { color:#0D9488; }
   border-radius:980px !important; box-shadow:none !important;
 }
 .btn-primary, .teams-btn:not(.secondary), .btn:not(.btn-secondary):not(.teams-btn) {
-  background:#0D9488 !important; background-image:none !important; color:#fff !important;
+  background:#0B7A70 !important; background-image:none !important; color:#fff !important;
   border:1px solid #0D9488 !important;
 }
 .btn-secondary, .teams-btn.secondary {
@@ -49,10 +49,10 @@ a { color:#0D9488; } a:hover { color:#0D9488; }
 .flow-note { border-radius:14px; padding:22px; }
 .footer { background:#f5f5f7; border-top:1px solid #d2d2d7; }
 .footer-brand, .footer-col h5 { color:#1d1d1f; }
-.footer p, .footer-col a, .footer-bottom { color:#86868b; }
+.footer p, .footer-col a, .footer-bottom { color:#6e6e73; }
 .footer-brand span { color:#0D9488; }
 /* chat widget + finder: drop the purple, use the single accent */
-.wps-launch { background:#0D9488 !important; background-image:none !important; }
+.wps-launch { background:#0B7A70 !important; background-image:none !important; }
 .wps-teams-btn, .wps-send, .wps-handoff-btn { background:#0D9488 !important; background-image:none !important;
   color:#fff !important; border:1px solid #0D9488 !important; }
 .wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0D9488 !important;

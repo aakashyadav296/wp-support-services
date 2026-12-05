@@ -211,17 +211,39 @@
     var pending = leads.filter(function (l) { return l.status === 'New Lead' || l.status === 'Pay Link Sent'; });
     var paid = leads.filter(function (l) { return l.status === 'Paid' || l.status === 'In Progress' || l.status === 'Completed'; });
     var sum = function (arr) { return arr.reduce(function (a, l) { return a + Number(l.amount || 0); }, 0); };
+    /* Tickets carry their own money: payment_request.amount / payment_status /
+       amount_paid, written by the PayPal capture. This dashboard used to sum
+       ONLY lead amounts, so a real paid order on a ticket never reached the
+       KPIs (the API held PAID $47.50 while the panel showed $0). */
+    var tPending = tickets.filter(function (t) {
+      return t.payment_request && t.payment_request.status === 'pending' &&
+             Number(t.payment_request.amount) > 0;
+    });
+    var tPaid = tickets.filter(function (t) {
+      return t.payment_status === 'PAID' || Number(t.amount_paid || 0) > 0;
+    });
+    var tSum = function (arr) {
+      return arr.reduce(function (a, t) {
+        var v = Number(t.amount_paid || 0);
+        if (!v && t.payment_request) v = Number(t.payment_request.amount || 0);
+        return a + v;
+      }, 0);
+    };
+    pending = pending.concat(tPending);
+    paid = paid.concat(tPaid);
+    var pendingTotal = sum(pending) + tSum(tPending);
+    var paidTotal = sum(paid) + tSum(tPaid);
     var gclidReady = paid.filter(function (l) { return l.gclid; }).length;
     var activeSla = tickets.filter(function (t) { return t.status === 'open' || t.status === 'in_progress'; }).length;
     $('kpi-total').textContent = leads.length;
-    $('kpi-pending').textContent = money(sum(pending));
-    $('kpi-paid').textContent = money(sum(paid));
+    $('kpi-pending').textContent = money(pendingTotal);
+    $('kpi-paid').textContent = money(paidTotal);
     $('kpi-sla').textContent = activeSla;
     $('kpi-gclid').textContent = gclidReady;
     $('nav-lead-badge').textContent = leads.length;
     $('nav-ticket-badge').textContent = tickets.length;
     $('export-count').textContent = gclidReady;
-    $('export-rev').textContent = money(sum(paid.filter(function (l) { return l.gclid; })));
+    $('export-rev').textContent = money(paidTotal);
   }
 
   function badge(status) {

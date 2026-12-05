@@ -3,7 +3,7 @@
   --primary: #0D9488;
   --primary-hover: #0D9488;
   --ink: #1a1a1a;
-  --muted: #5a5a5a;
+  --muted: #cbd5e1;
   --success: #28a745;
   --bg-light: #f8f9fa;
 }
@@ -64,7 +64,7 @@
 
 /* --- Frictionless 3-field form --- */
 .form-block { max-width: 1200px; margin: 40px auto 0; padding: 0 20px; }
-.form-block h2 { margin-top: 0; margin-bottom: 24px; color: var(--ink); }
+.form-block h2 { margin-top: 0; margin-bottom: 24px; color: var(--text,#e2e8f0); }
 .form-block form { background: #fff; border: 1px solid #e0e0e0; border-radius: 6px; padding: 32px; }
 .form-block .field { margin-bottom: 20px; }
 .form-block label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--ink); }
