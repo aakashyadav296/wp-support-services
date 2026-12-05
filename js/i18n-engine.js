@@ -311,16 +311,25 @@
     // skip our fallback switcher — one dropdown, three tiers (native dirs,
     // native JSON via this engine, Google Translate).
     if (document.querySelector('#tpm-nav .lang-pill')) return;
-    // header target (preferred) and footer fallback
+    /* Header target. This used to fall back to '#tpm-nav .nav-cta', which on
+       the landing pages meant the language switcher was appended INSIDE the
+       "Get Help Now" pill — the flag, the language name and the caret rendered
+       on top of the button and the two buttons overlapped each other. Host it
+       on the nav's own flex row instead, and insert before the CTA so the two
+       sit side by side. */
     var headerHost = document.querySelector('.i18n-switcher-header') ||
-                     document.querySelector('#tpm-nav .nav-cta') ||
+                     document.querySelector('#tpm-nav .nav-inner') ||
                      document.querySelector('#tpm-nav');
+    var beforeEl = headerHost && headerHost.querySelector &&
+                   (headerHost.querySelector('#tpm-nav .nav-cta') ||
+                    headerHost.querySelector('.nav-cta'));
     var footerHost = document.querySelector('.i18n-switcher-footer') ||
                      document.querySelector('footer .footer-grid');
     if (headerHost) {
       var wrap = document.createElement('div');
       wrap.className = 'i18n-switcher i18n-switcher--header';
-      headerHost.appendChild(wrap);
+      if (beforeEl) headerHost.insertBefore(wrap, beforeEl);
+      else headerHost.appendChild(wrap);
       buildSwitcher(wrap);
     }
     if (footerHost) {

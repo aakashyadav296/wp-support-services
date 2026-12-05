@@ -17,4 +17,4 @@ Best regards,
 Aakash Yadav
 Marketing Automation Architect | 12+ yrs SFMC/Braze/HubSpot
 
-P.S. I've worked with a partner serving 200+ colleges, a global edtech partner (a partner university, Columbia, Wharton), and a multi-university education group subsidiaries (a group university, a group university, a group institution, a group institution, a group university). Real credibility, not braggy numbers.
+P.S. I've worked with a partner serving 200+ colleges, a global edtech partner (a partner university, a partner university, a partner university), and a multi-university education group subsidiaries (a group university, a group university, a group institution, a group institution, a group university). Real credibility, not braggy numbers.

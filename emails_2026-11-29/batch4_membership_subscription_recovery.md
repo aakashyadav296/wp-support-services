@@ -17,7 +17,7 @@ Three levers quietly move recurring revenue:
 2. Dunning handled in your CRM (n8n webhook → Braze/HubSpot), so every failed renewal triggers a rescue sequence, not a quiet lapse
 3. Member/renewal pages fast enough that the paying moment never stalls
 
-I fix the first in about an hour, and wire the other two while I'm in there. The lifecycle discipline behind this is the same that runs a partner university, Columbia, Wharton, and a partner university programme journeys through a global edtech partner — subscriptions are just smaller cohorts.
+I fix the first in about an hour, and wire the other two while I'm in there. The lifecycle discipline behind this is the same that runs a partner university, a partner university, a partner university, and a partner university programme journeys through a global edtech partner — subscriptions are just smaller cohorts.
 
 If useful, take a 15-minute no-deck audit: you bring the churn report, I bring the retry logs. 30-minute fixes start at $29.
 
