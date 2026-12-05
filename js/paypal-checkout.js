@@ -92,7 +92,30 @@
     return apiResolving;
   }
   function api(path, opts, ms) {
-    return resolveApi().then(function (base) {
+      /* Never open an order under a placeholder address. The buyer would pay and
+         be uncontactable, and the server would record an unroutable lead. This is
+         the single choke point for /paypal/orders and /paypal/orders/:id/capture. */
+      if (path.indexOf('/paypal/orders') === 0) {
+        try {
+          var body = opts && opts.body ? JSON.parse(opts.body) : {};
+          var em = (body.meta && (body.meta.client_email || body.meta.email)) || '';
+          if (isPlaceholderEmail(em)) {
+            openMetaModal(body.meta && body.meta.issue_summary
+              ? { issue_summary: body.meta.issue_summary, site: body.meta.wp_site_url }
+              : null, function (filled) {
+                var again = Object.assign({}, body.meta || {}, filled);
+                again.client_email = filled.client_email || again.client_email;
+                if (!isPlaceholderEmail(again.client_email)) {
+                  api(path, Object.assign({}, opts, {
+                    body: JSON.stringify(Object.assign({}, body, { meta: again }))
+                  }), ms);
+                }
+              });
+            return Promise.reject({ placeholder: true, blocked: true });
+          }
+        } catch (e) { /* a malformed body is caught by the server */ }
+      }
+      return resolveApi().then(function (base) {
       var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       var timer = ctl ? setTimeout(function () { ctl.abort(); }, ms || 8000) : null;
       return fetch(base + path, Object.assign({
@@ -115,35 +138,60 @@
   function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v || ''); }
   function esc(s) { return String(s == null ? '' : s); }
 
+
+  /* A paid order under a placeholder address is an unreachable ticket: the
+     customer pays and cannot be contacted. Block it before PayPal opens. */
+  var PLACEHOLDER_EMAIL = /(^|[.@])(example\.(com|org|net)|test\.com|localhost)$/i;
+  function isPlaceholderEmail(e) {
+    var s = String(e || '').trim().toLowerCase();
+    if (!s) return true;
+    if (s.indexOf('@') < 0) return true;
+    if (PLACEHOLDER_EMAIL.test(s)) return true;
+    if (/page-visitor@|lp-visitor@|visitor@|noreply@|no-reply@/.test(s)) return true;
+    return false;
+  }
+
   /* Pre-payment metadata: page forms first, then the last local ticket. */
   function collectPageMeta() {
     var meta = { client_email: '', wp_site_url: '', service_tier: '', issue_summary: '' };
     try {
+      /* VISIBLE field FIRST, hidden mirror last. /lp/ pages seed the hidden
+         #contact-email mirror with a placeholder address, so reading the mirror
+         first made the real-email fallback dead code: the buyer typed a real
+         email, the seed still won, and the ticket was created unreachable.
+         This order matches js/lp-lead.js, which already does it correctly. */
+      var vis = $('#lp-email') || $('input[type="email"]') || $('input[name="email"]');
+      if (vis && vis.value) meta.client_email = vis.value.trim();
+      var visSite = $('#lp-url') || $('#lp-site') || $('input[name="site"]');
+      if (visSite && visSite.value) meta.wp_site_url = visSite.value.trim();
+      var visIssue = $('#lp-broke') || $('#lp-detail') || $('textarea');
+      if (visIssue && visIssue.value) meta.issue_summary = visIssue.value.trim();
+
       var form = $('#wps-ticket-form');
       if (form) {
-        meta.client_email = (($('#contact-email', form) || {}).value || '').trim();
-        meta.wp_site_url = (($('#contact-site', form) || {}).value || '').trim();
-        meta.issue_summary = (($('#contact-description', form) || {}).value || '').trim().slice(0, 1200);
+        if (!meta.client_email) {
+          meta.client_email = (($('#contact-email', form) || {}).value || '').trim();
+        }
+        if (!meta.wp_site_url) {
+          meta.wp_site_url = (($('#contact-site', form) || {}).value || '').trim();
+        }
+        if (!meta.issue_summary) {
+          meta.issue_summary = (($('#contact-description', form) || {}).value || '').trim();
+        }
         meta.service_tier = (($('#contact-subject', form) || {}).value || '').trim();
       }
+
+      /* last resort: the most recent locally recorded lead */
       if (!meta.client_email) {
-        var lp = $('#lp-email') || $('input[type="email"]');
-        if (lp && lp.value) meta.client_email = lp.value.trim();
+        var last = JSON.parse(localStorage.getItem('wps_leads') || '[]');
+        if (last.length && last[last.length - 1].email) {
+          meta.client_email = String(last[last.length - 1].email).trim();
+        }
       }
-      if (!meta.issue_summary) {
-        var t = $('#lp-broke') || $('#lp-detail') || $('textarea');
-        if (t && t.value) meta.issue_summary = t.value.trim().slice(0, 1200);
-      }
-      if (!meta.client_email) {
-        var last = JSON.parse(localStorage.getItem('wps_tickets') || '[]');
-        if (last.length && last[last.length - 1].email) meta.client_email = last[last.length - 1].email;
-      }
-    } catch (e) { /* metadata is best-effort; intake modal fills the gaps */ }
+      if (meta.issue_summary) meta.issue_summary = meta.issue_summary.slice(0, 1200);
+    } catch (e) { /* metadata is best-effort; the intake modal fills the gaps */ }
     return meta;
   }
-
-  /* ------------------------------------------------------------ intake modal */
-  var modalInited = false;
   function ensureModal() {
     if (modalInited) return;
     var wrap = el('div', 'tpm-pp-modal');
