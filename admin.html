@@ -77,11 +77,13 @@
   </nav>
 
   <div class="adm-banner" id="adm-banner" hidden>
-    <strong>Admin API not reachable on this origin.</strong>
-    The chat/ticket API runs on the local Docker stack. Open
-    <code>http://127.0.0.1:8088/wp-support/admin.html</code> — the public GitHub Pages
-    copy cannot reach it.
-  </div>
+      <strong>Support-desk API not reachable from this origin.</strong>
+      The desk is served by the local API through its public tunnel
+      (<code>api-base.json</code>, kept fresh by the watchdog). If that tunnel is
+      down, open the console on the machine itself —
+      <code>http://127.0.0.1:8088/wp-support/admin.html</code> — which reaches the
+      API directly.
+    </div>
 
   <div id="adm-view-support">
   <section class="adm-stats adm-stats-5" id="adm-stats" aria-label="Console statistics">
@@ -483,11 +485,59 @@ app.post('/api/webhooks/paypal', async (req, res) => {
 
 <script>
 /* ── config ───────────────────────────────────────────────── */
-var ADMIN_KEY = 'tpm-admin';          // change this; courtesy gate only (API is local-bound)
-var API = (function () {
-  var m = location.pathname.replace(/(index\.html)?$/, '');
-  return (m.replace(/[^/]*$/, '') + 'api/').replace(/\/wp-support\/+$/, './');
-})();
+var ADMIN_KEY = 'tpm-admin';          // change this; courtesy gate only
+
+/* ── API base: resolved per origin, like the CRM + visitor widgets ──
+   The desk must work wherever this console is opened, so the base is
+   probed, never assumed:
+     - local Docker origins (localhost, :8088, :8090): the repo is rooted
+       under a path prefix and nginx proxies the API only there, so the
+       prefixed path and the bare root are both probed and the first one
+       that answers with a real payload wins (a bare same-origin guess on
+       the container root returns the SPA fallback with HTTP 200, which
+       parses as HTML and silently kills the desk);
+     - static origins (GitHub Pages): the public tunnel recorded in
+       api-base.json (the watchdog keeps it fresh), probed, with the dead
+       same-origin path as the last candidate. */
+var API_P = null;                       /* shared resolution promise */
+function apiBase() {
+  if (API_P) return API_P;
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
+              location.port === '8088' || location.port === '8090';
+  var seg = location.pathname.match(/^\/[^/]+\//);
+  var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
+  if (local) {
+    API_P = probeApiChain(prefix ? [prefix, ''] : ['']);
+  } else {
+    API_P = fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+        return probeApiChain(base ? [base, ''] : ['']);
+      })
+      .catch(function () { return probeApiChain(['']); });
+  }
+  return API_P;
+}
+function probeApiBase(base) {
+  return fetch(base + '/api/leads', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (j && Array.isArray(j.leads)) return base + '/api/';
+      return null;
+    })
+    .catch(function () { return null; });
+}
+function probeApiChain(cands) {
+  var i = 0;
+  function next() {
+    if (i >= cands.length) return Promise.resolve('');
+    return probeApiBase(cands[i++]).then(function (hit) {
+      return hit !== null ? hit : next();
+    });
+  }
+  return next();
+}
 
 /* ── elements ─────────────────────────────────────────────── */
 var $ = function (id) { return document.getElementById(id); };
@@ -514,9 +564,11 @@ var current = null;      // active session id
 var timer = null;
 
 function api(path, opts) {
-  return fetch(API + path, opts).then(function (r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
+  return apiBase().then(function (base) {
+    return fetch(base + path, opts).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    });
   });
 }
 
