@@ -93,7 +93,7 @@
               <h2 class="text-lg font-bold">Payment</h2>
               <p class="text-xs text-slate-500">Server-verified price · PayPal settlement in USD</p>
             </div>
-            <span id="mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Simulate mode</span>
+            <span id="mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Demo mode · no live payments</span>
           </div>
 
           <!-- tier picker -->
@@ -127,10 +127,14 @@
 
           <!-- actions -->
           <div class="space-y-3">
-            <button type="button" onclick="simulatePayment()" class="w-full py-3.5 px-5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              Simulate payment (no money moves)
-            </button>
+            <details class="group">
+              <summary class="list-none cursor-pointer w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-300 text-slate-600 text-xs font-semibold text-center transition hover:bg-slate-50">
+                Testing only — run a demo capture with no money
+              </summary>
+              <button type="button" onclick="simulatePayment()" class="mt-2 w-full py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center gap-2">
+                Demo capture — nothing is charged, ticket is NOT marked paid
+              </button>
+            </details>
             <a id="paypal-link" href="https://www.paypal.com/paypalme/RelyStackSupport/29.00USD" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z" opacity=".0"/><path d="M18. Documentary 337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553H7.076z" opacity=".0"/></svg>
               Pay with PayPal
@@ -145,8 +149,8 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </div>
               <div class="flex-1">
-                <h3 class="text-sm font-extrabold text-brand-slate">Payment captured — engineer assigned</h3>
-                <p class="text-xs text-slate-600 mt-1">Receipt reference <span id="receipt-txn" class="font-mono font-bold"></span>. The 30-minute SLA clock is running. You can track status any time:</p>
+                <h3 class="text-sm font-extrabold text-slate-800">Demo capture — no money was charged</h3>
+                <p class="text-xs text-slate-600 mt-1">Reference <span id="receipt-txn" class="font-mono font-bold"></span>. This did <b>not</b> take a payment and your ticket has <b>not</b> been marked paid. Use the PayPal button above to actually pay. Reference for tracking:</p>
                 <div class="flex flex-wrap gap-2 mt-3">
                   <a href="../track-ticket.html" class="px-3.5 py-2 rounded-xl bg-brand-forest text-white text-xs font-bold transition hover:bg-brand-forestDark">Track this ticket</a>
                   <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold transition hover:bg-slate-50">Message the engineer</a>

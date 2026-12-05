@@ -216,10 +216,16 @@
        ONLY lead amounts, so a real paid order on a ticket never reached the
        KPIs (the API held PAID $47.50 while the panel showed $0). */
     var tPending = tickets.filter(function (t) {
+      if (isDemo(t)) return false;
       return t.payment_request && t.payment_request.status === 'pending' &&
              Number(t.payment_request.amount) > 0;
     });
+    /* A demo capture (payment_method 'simulated') is NOT revenue. The checkout
+       page used to write payment_status:'PAID' for these, so the dashboard
+       reported fake captures as real income. They are excluded here. */
+    var isDemo = function (t) { return (t.payment_method || '').toLowerCase() === 'simulated'; };
     var tPaid = tickets.filter(function (t) {
+      if (isDemo(t)) return false;
       return t.payment_status === 'PAID' || Number(t.amount_paid || 0) > 0;
     });
     var tSum = function (arr) {

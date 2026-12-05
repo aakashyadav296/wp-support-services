@@ -91,11 +91,20 @@
   };
 
   window.simulatePayment = function () {
-    var txn = 'TXN-' + Math.floor(100000 + Math.random() * 900000);
+    /* DEMO ONLY. This used to write payment_status:'PAID' with a randomly
+       generated transaction id, so a client (or anyone) could mark a ticket
+       fully paid without moving any money - and the admin revenue KPIs count
+       payment_status==='PAID', so the dashboard reported the fake captures as
+       real income. It now records an explicit, obviously-fake demo note and
+       NEVER sets a paid state. The real PayPal path is the only thing that
+       marks a ticket paid. */
+    var demoRef = 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
     var amount = ADMIN_AMOUNT > 0 ? ADMIN_AMOUNT : Number(selected.tier);
-    $('receipt-txn').textContent = txn + ' · ' + TICKET + ' · $' + amount.toFixed(2) + (GCLID ? ' · gclid ' + GCLID : '');
+    $('receipt-txn').textContent = demoRef + ' · ' + TICKET + ' · $' + amount.toFixed(2) +
+      (GCLID ? ' · gclid ' + GCLID : '') + ' · DEMO, NOT PAID';
     $('receipt').classList.remove('hidden');
     $('receipt').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showToast('Demo only — no money moved and the ticket is NOT marked paid.');
 
     var base = '';
     var seg = location.pathname.match(/^\/[^/]+\//);
@@ -107,11 +116,10 @@
           return fetch(base + '/api/tickets/' + encodeURIComponent(TICKET), {
             method: 'PATCH', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              payment_status: 'PAID',
-              amount_paid: String(amount),
-              payment_txn: txn,
               payment_method: 'simulated',
-              payment_request: { amount: amount, description: ADMIN_DESC || 'Requested by support', status: 'paid' },
+              demo_payment_ref: demoRef,
+              demo_amount: String(amount),
+              payment_request: { amount: amount, description: ADMIN_DESC || 'Requested by support', status: 'pending' },
             })
           });
         }
