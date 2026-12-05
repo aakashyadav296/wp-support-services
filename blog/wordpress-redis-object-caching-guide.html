@@ -69,7 +69,7 @@
    <div class="meta">By Aakash Yadav · December 3, 2026 · <span class="blog-tag">Engineering</span></div>
 <p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
 
-<p><strong>Page caching serves anonymous visitors. Redis object caching serves everyone else — logged-in users, cart sessions, REST API calls, wp-admin, cron jobs, and multisite network queries. Without it, every dynamic request hits MySQL. With it, 85-95% of object reads come from memory in sub-millisecond latency.</strong> This guide covers the drop-in setup, multisite cache isolation, cache groups, invalidation strategy, hit-rate monitoring, and the flush discipline we run on the OculusIT network (200+ subsites) and the GUS multi-brand estate.</p>
+<p><strong>Page caching serves anonymous visitors. Redis object caching serves everyone else — logged-in users, cart sessions, REST API calls, wp-admin, cron jobs, and multisite network queries. Without it, every dynamic request hits MySQL. With it, 85-95% of object reads come from memory in sub-millisecond latency.</strong> This guide covers the drop-in setup, multisite cache isolation, cache groups, invalidation strategy, hit-rate monitoring, and the flush discipline we run on the [former employer] network (200+ subsites) and the GUS multi-brand estate.</p>
 
 <h2>Why Object Cache, Not Just Page Cache</h2>
 <p>nginx full-page cache (or Varnish, Cloudflare, WP Rocket) only serves <em>anonymous</em> visitors a pre-rendered HTML response. It bypasses PHP entirely for cache HITs. But these requests <em>never touch the page cache</em>:</p>

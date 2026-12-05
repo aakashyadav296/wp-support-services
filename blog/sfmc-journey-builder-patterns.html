@@ -146,7 +146,7 @@ WHERE s.LifecycleStage = 'Prospect'
 <li><strong>Time-in-journey</strong> — contacts still active in journeys older than their stated duration, a leak detector for branches with no exit criteria.</li>
 <li><strong>Send backlog</strong> — queue depth after entry windows, which is the earliest signal that entry volume outgrew the schedule.</li>
 </ul>
-<p>On multi-unit estates — the shared-instance model we operate for OculusIT across 200+ colleges — telemetry is per business unit with a roll-up, so one unit's entry backlog never masquerades as platform-wide latency.</p>
+<p>On multi-unit estates — the shared-instance model we operate for [former employer] across 200+ colleges — telemetry is per business unit with a roll-up, so one unit's entry backlog never masquerades as platform-wide latency.</p>
 
 <h2>Mapping a real programme onto the patterns</h2>
 <p>A worked example: re-enrolment for completed students. Entry is an API event fired when a course status completes, carrying course and cohort. The pre-join SQL adds programme, region and consent to the row, so the journey never looks up contact data. The first activity is a decision split removing bounced and consent-absent contacts; the second splits by engagement band read from the entry row; the third is the send, followed by a wait and a single non-responder nudge. Exit criteria: goal "course page visit" or a maximum time in journey of 30 days.</p>

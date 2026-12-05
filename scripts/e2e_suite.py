@@ -342,7 +342,7 @@ def api_cases():
     if lead_id:
         s4, j4 = api(f"/api/leads/{lead_id}", "PATCH", {"status": "contacted"})
         check(s4 == 200 and j4.get("lead", {}).get("status") == "contacted", "API 24 lead status PATCH works", f'{lead_id} -> {j4.get("lead",{}).get("status")}')
-        s5, _ = api(f"/api/leads/{lead_id}", "PATCH", {"status": "bogus-status"})
+        s5, _ = api(f"/api/leads/{lead_id}", "PATCH", {"status": "bo-status"})
         check(s5 == 200 and True, "API 25 unknown status ignored (no corruption)", f"HTTP {s5}")
     s6, j6 = api("/api/tickets", "POST", {"name": "API Ticket", "email": email, "subject": "E2E ticket", "description": "API-created", "priority": "normal"})
     tid = j6.get("ticket", {}).get("id")
