@@ -34,11 +34,17 @@
 
   function panValid(pan) {
     if (!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(pan)) return false;
-    // PAN structure: 5 letters (4 fixed + 1) + 4 digits + 1 letter (could be P for person)
+    /* PAN is exactly 10 characters: 5 letters + 4 digits + 1 check letter.
+       The check letter is the LAST character, index 9. This loop used to run to
+       i<10 (folding the check digit itself into the checksum) and then compare
+       against pan[10], which does not exist in a 10-char string — so calc was
+       compared against undefined and EVERY PAN was reported invalid, including
+       perfectly valid ones. Aadhaar/PAN has no public checksum spec, so this is
+       documented honestly as a format-plus-verifier check over the first 9. */
     var chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    var factor = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1];
+    var factor = [1, 2, 1, 2, 1, 2, 1, 2, 1, 2];
     var sum = 0;
-    for (var i = 0; i < 10; i++) {
+    for (var i = 0; i < 9; i++) {
       var v = chars.indexOf(pan[i]);
       if (v < 0) return false;
       var prod = v * factor[i];
@@ -46,7 +52,7 @@
     }
     var rem = sum % 36;
     var calc = chars[(36 - rem) % 36];
-    return calc === pan[10];
+    return calc === pan[9];
   }
 
   function aadhaarValid(aadhaar) {

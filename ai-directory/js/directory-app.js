@@ -267,14 +267,21 @@
     }
     var sortSel = document.getElementById('dir-sort');
     if (sortSel) sortSel.addEventListener('change', function () { state.sort = this.value; stateChanged(); });
-    document.querySelectorAll('.pill[data-filter-group]').forEach(function (p) {
-      p.addEventListener('click', function () {
-        var group = this.getAttribute('data-filter-group');
-        this.parentNode.querySelectorAll('.pill').forEach(function (x) { x.classList.remove('active'); });
-        this.classList.add('active');
-        if (group === 'pricing') state.pricing = this.getAttribute('data-value');
-        if (group === 'category') state.category = this.getAttribute('data-value');
-        stateChanged();
+    /* data-filter-group sits on the .pills WRAPPER, never on the .pill buttons.
+       The old selector '.pill[data-filter-group]' therefore matched ZERO
+       elements, so every category and pricing chip on the free directory was
+       inert: you could click them and nothing happened. Bind from the wrapper
+       and read the group once, off the wrapper. */
+    document.querySelectorAll('.pills[data-filter-group]').forEach(function (wrap) {
+      var group = wrap.getAttribute('data-filter-group');
+      wrap.querySelectorAll('.pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          wrap.querySelectorAll('.pill').forEach(function (x) { x.classList.remove('active'); });
+          pill.classList.add('active');
+          if (group === 'pricing') state.pricing = pill.getAttribute('data-value');
+          if (group === 'category') state.category = pill.getAttribute('data-value');
+          stateChanged();
+        });
       });
     });
     var submitBtn = document.getElementById('dir-submit-btn');

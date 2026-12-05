@@ -89,7 +89,7 @@
 <li><strong>Memory.</strong> Autoloaded options load into PHP memory on every uncached request. A 1 MB autoload payload eats ~1 MB of PHP memory per process before any real work begins, which under concurrency pushes stack usage and swap risk up.</li>
 <li><strong>Cache efficiency.</strong> Page and object caches hit less often when queries are slow and memory is tight. A trimmed database keeps hot queries inside the cache budget, which interacts directly with the <a href="../blog/wordpress-redis-object-caching.html">Redis object-cache hit rate</a> covered separately.</li>
 </ul>
-<p>Two reference points from real programmes: OculusIT supports hosting for 200+ colleges, and their size of estate means database hygiene is the difference between a 60 ms and a 600 ms admin query on shared content platforms; Emeritus runs high-traffic programme pages under marketing campaigns where a slow archive query becomes a failed Core Web Vitals submission. Both estates benefit more from routine pruning than from hardware.</p>
+<p>Two reference points from real programmes: a Salesforce partner serving 200+ colleges supports hosting for 200+ colleges, and their size of estate means database hygiene is the difference between a 60 ms and a 600 ms admin query on shared content platforms; a global edtech partner runs high-traffic programme pages under marketing campaigns where a slow archive query becomes a failed Core Web Vitals submission. Both estates benefit more from routine pruning than from hardware.</p>
 
 <h2>How to Do It: Measuring, Then Cleaning</h2>
 <p>Order matters: measure, back up, prune, index, verify. Never prune first.</p>

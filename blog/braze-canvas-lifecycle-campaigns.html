@@ -87,7 +87,7 @@
 <li><strong>Incrementality.</strong> A Canvas can hold back 5&ndash;10% of entrants as a control group. That turns "we sent 100,000 emails and revenue went up" into "the journey produced X% incremental conversion against a control", which is the only version of the number that survives scrutiny.</li>
 <li><strong>Diagnosability.</strong> Step-level reporting shows where users drop out. If 60% of users exit between the day-one push and the day-three email, you have found the step that is losing them, and you can fix that step rather than rewriting the entire programme.</li>
 </ul>
-<p>On an education-lifecycle programme we run for OculusIT &mdash; student communications across 200+ colleges &mdash; the entry rules did more work than the creative. Restricting the onboarding Canvas to genuinely new accounts, rather than "anyone who has not completed profile setup", removed most of the duplicate-message complaints in the first fortnight.</p>
+<p>On an education-lifecycle programme we run for a Salesforce partner serving 200+ colleges &mdash; student communications across 200+ colleges &mdash; the entry rules did more work than the creative. Restricting the onboarding Canvas to genuinely new accounts, rather than "anyone who has not completed profile setup", removed most of the duplicate-message complaints in the first fortnight.</p>
 
 <h2>Building the onboarding Canvas, step by step</h2>
 <p>Onboarding has one job: drive the user to the activation event &mdash; the first action that predicts retention. Everything else is secondary. The build below is the structure we deploy for app-led products and adapt for course platforms.</p>
@@ -135,7 +135,7 @@
 <li><strong>Custom attribute:</strong> "onboarding_step equals profile_done". Deterministic if your backend writes the attribute; brittle if it is set by a campaign and never corrected.</li>
 <li><strong>Event recency:</strong> "has done <em>purchase</em> within 3 days". This is the split you want for branch logic, because it is anchored to the Canvas entry window and cannot drift.</li>
 </ul>
-<p>One rule: whatever the split, both branches must lead somewhere. An empty path is not a decision &mdash; users fall through and the Canvas reports a completion that never happened. For Emeritus-style long-consideration programmes (MIT Sloan, Columbia, Wharton, Berkeley and Cambridge Judge executive courses), splits by engagement recency rather than segment membership are what keep a 90-day nurture honest.</p>
+<p>One rule: whatever the split, both branches must lead somewhere. An empty path is not a decision &mdash; users fall through and the Canvas reports a completion that never happened. For a global edtech partner-style long-consideration programmes (a partner university, a partner university and a partner university executive courses), splits by engagement recency rather than segment membership are what keep a 90-day nurture honest.</p>
 
 <h2>Verification: how you know the Canvas works</h2>
 <p>Do not launch a lifecycle Canvas on the strength of the preview screen. Run this sequence first:</p>

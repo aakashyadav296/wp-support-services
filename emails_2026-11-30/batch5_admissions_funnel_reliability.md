@@ -19,7 +19,7 @@ Application season is the one window where a funnel hiccup turns into lost appli
 
 The reliability work itself runs on the 30-min fix tier ($29); the season-long cadence on the $49/hr maintenance tier.
 
-15-minute no-deck audit — bring your application calendar and the last outage you remember; I bring the monitoring + rollback plan for it. Most of my days are spent behind partner-run programs: lifecycle journeys for MIT Sloan, Columbia, Wharton, Berkeley, and Cambridge Judge courses, and admissions-automation governance alongside 200+ colleges as a preferred partner.
+15-minute no-deck audit — bring your application calendar and the last outage you remember; I bring the monitoring + rollback plan for it. Most of my days are spent behind partner-run programs: lifecycle journeys for a partner university, and a partner university courses, and admissions-automation governance alongside 200+ colleges as a preferred partner.
 
 Best regards,
 Aakash Yadav

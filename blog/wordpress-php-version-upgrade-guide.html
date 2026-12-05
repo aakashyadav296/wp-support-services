@@ -214,7 +214,7 @@ systemctl restart php8.3-fpm-site-example
 wp maintenance-mode deactivate
 </code></pre>
 <p><strong>Option B: Blue-green pool swap (zero downtime)</strong></p>
-<p>Run two PHP-FPM pools simultaneously (php8.2-fpm-prod, php8.3-fpm-prod). Nginx upstream block with <code>backup</code> parameter or a split by cookie/header routes a percentage of traffic to the new pool. Ramp 5% → 25% → 100% over 30 minutes while monitoring error rates. This is how we handle the 200+ college multisite at OculusIT — no maintenance window, no rolled-back deployments.</p>
+<p>Run two PHP-FPM pools simultaneously (php8.2-fpm-prod, php8.3-fpm-prod). Nginx upstream block with <code>backup</code> parameter or a split by cookie/header routes a percentage of traffic to the new pool. Ramp 5% → 25% → 100% over 30 minutes while monitoring error rates. This is how we handle the 200+ college multisite at a Salesforce partner serving 200+ colleges — no maintenance window, no rolled-back deployments.</p>
 
 <h2>Phase 6: Post-Cutover Verification</h2>
 <p>After cutover, run the same verification checklist from Phase 2 against production. Additionally:</p>
@@ -273,7 +273,7 @@ php -v  # should show 8.2.x
 <li>Migrate subsites in batches of 10-20, using the blue-green pool swap.</li>
 <li>Keep the old PHP-FPM pool running for 7 days after the last subsite migrates, then decommission.</li>
 </ol>
-<p>For the GUS estate (Arden, Law, LSBF, GISMA, UCW) we maintain a centralised compatibility matrix in a private GitHub repo. Every plugin and theme version is tagged with its minimum and tested PHP version. The CI pipeline blocks any deploy that introduces a blocker for the target PHP version. This turns the upgrade from a reactive fire drill into a planned sprint.</p>
+<p>For the GUS estate (Arden, Law, a group institution, a group institution, UCW) we maintain a centralised compatibility matrix in a private GitHub repo. Every plugin and theme version is tagged with its minimum and tested PHP version. The CI pipeline blocks any deploy that introduces a blocker for the target PHP version. This turns the upgrade from a reactive fire drill into a planned sprint.</p>
 
 <h2>Common Mistakes</h2>
 <ul>

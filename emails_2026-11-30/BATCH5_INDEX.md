@@ -7,7 +7,7 @@ GATE OUTCOME: all 5 drafts APPROVED by TESTER+SPECIALIST (2026-11-29 23:45 UTC s
 Five segment cold-email drafts promoting the WordPress Support agent team services
 (fixes $29/30min, maintenance $49/hr). V4 style: soft, credibility-by-example,
 15-min no-deck audit offer, 3 revenue movers, automation stack per lever,
-no employer branding (no 'Capgemini' anywhere).
+no employer branding (no 'Marketing Automation Architect' anywhere).
 
 Distinct from Batches 1–4: admissions application-funnel reliability (peak-season),
 district webmaster maintenance cadence, advancement/alumni lifecycle nudges,
@@ -31,7 +31,7 @@ batch3 (plugin-WSOD/hospitality CWV/Wix-Squarespace), batch4 (HPOS/membership/no
 - Exclusions applied at selection time: already-sent (state/gmail_send_log.jsonl all
   3,867 addresses), bounced (state/bounced_emails.jsonl 87), suppressed
   (state/suppressed_contacts.json 470), self domains, GUS subsidiaries (excluded
-  target), never Capgemini.
+  target), never Marketing Automation Architect.
 - WP-claim rule honored: 0 WP-fingerprint candidates exist in the index
   (scan: agents/marketing/wp_support/scan_wp_recipients.py — "WP-fingerprinted
   eligible candidates: 0"), so NO draft claims anything about a prospect's site tech.

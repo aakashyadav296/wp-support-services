@@ -17,7 +17,7 @@ Three things quietly move donations:
 2. Every donor record synced into your CRM with clean fields (n8n webhook → HubSpot/SFMC), so receipts and thank-you sequences actually fire
 3. Donation page tuned to Core Web Vitals, so mobile donors on slow networks finish instead of bouncing
 
-I fix the first in about two hours and wire the other two while I'm in there. Programme sites I'd show you as references run MIT Sloan and Columbia course journeys through Emeritus — same rigor, applied to donor journeys.
+I fix the first in about two hours and wire the other two while I'm in there. Programme sites I'd show you as references run a partner university and Columbia course journeys through a global edtech partner — same rigor, applied to donor journeys.
 
 If useful, take a 15-minute no-deck audit: you bring the campaign date, I bring the gateway logs. 30-minute fixes start at $29.
 
