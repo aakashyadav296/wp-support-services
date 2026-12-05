@@ -86,3 +86,18 @@
 @media (max-width:960px){.dir-cat-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.dir-cat-grid{grid-template-columns:1fr}.dir-static{padding-top:36px}}
 @media (prefers-reduced-motion:reduce){.dir-cat-card{transition:none}.dir-cat-card:hover{transform:none}}
+
+/* ── collision fixes (505-page audit) ─────────────────────────────────────
+   RC-6: long licence strings must wrap inside the value column of .tool-kv. */
+.tool-kv{grid-template-columns:110px minmax(0,1fr)}
+.tool-kv dd{min-width:0;overflow-wrap:anywhere}
+/* RC-9: filter pills were 6px apart and 29px tall. */
+.pills{gap:8px}
+.pill{min-height:40px;padding:8px 14px;display:inline-flex;align-items:center}
+/* RC-10: card save buttons were ~24px tall. */
+.dir-card .save{min-height:40px;min-width:40px;justify-content:center;padding:8px}
+/* RC-12: 'Visit tool' / 'Open' link targets were ~21px tall. */
+.dir-card .visit,.dir-card .open{min-height:40px;display:inline-flex;align-items:center;padding:0 4px}
+/* RC-11 (directory badges): sub-12px text. */
+.dir-card .badge,.dir-card .cat{font-size:12px}
+.featured-flag{font-size:11px}

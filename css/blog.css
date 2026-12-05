@@ -34,3 +34,13 @@
 .blog-empty{text-align:center;padding:40px 0;color:var(--text-muted,#6e6e73)}
 @media (max-width:900px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.blog-grid{grid-template-columns:1fr}.bpills{gap:6px}.bpill{padding:7px 13px;font-size:13px}}
+/* ── 505-page audit fixes ─────────────────────────────────────────────────
+   RC-5: a wide <table> pushed blog/wordpress-speed-optimization to
+   scrollWidth 451 at 390px — tables scroll inside their column instead. */
+.post table,.prose table,.post-body table{display:block;overflow-x:auto;max-width:100%}
+/* RC-7: the two CTA buttons sat 3.9px apart (<8px touch spacing). */
+.cta-box p .btn,.cta-box p .teams-btn{margin-left:10px}
+.cta-box p .btn:first-child,.cta-box p .teams-btn:first-child{margin-left:0}
+/* RC-8: pagination buttons were 36px wide, 6px apart. */
+.bnum{min-width:40px;min-height:40px}
+#bpage-nums{display:flex;gap:8px;flex-wrap:wrap}

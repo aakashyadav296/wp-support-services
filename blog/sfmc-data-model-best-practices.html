@@ -16,7 +16,7 @@
 <meta property="og:description" content="How to structure SFMC data extensions: sendable relationships, primary keys, retention settings and the checks that prevent duplicate sends.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
-<link rel="stylesheet" href="../css/style.css?v=20261204k">
+<link rel="stylesheet" href="../css/style.css?v=20261205j">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,10 +52,10 @@
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
 <link rel="stylesheet" href="../css/art.css?v=20261205a">
 <link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
-<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="../css/popup.css?v=20261203d">
 <link rel="stylesheet" href="../css/nav.css?v=20261204h">
-<link rel="stylesheet" href="../css/footer.css?v=20261203w">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
@@ -68,7 +68,7 @@
    <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Marketing Automation</span></div>
 <p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
 
-<p><strong>An SFMC data model is the contract between your CRM and every message the platform sends: data extensions hold the rows, the sendable relationship binds one email field to All Subscribers, and retention decides how long the contract stays enforceable.</strong> Get those three decisions right and sends, journeys and reports behave predictably at a million rows or a hundred. Get them wrong and you inherit duplicate sends, orphaned rows, broken SQL and a GDPR position you cannot evidence. This is the data-model work we run in production — the same checks we applied on the SFMC governance programme for [former employer] (200+ colleges on a shared instance estate) and on SFMC retention and churn builds for a multi-university education group institutions including Arden University, LSBF and University Canada West.</p>
+<p><strong>An SFMC data model is the contract between your CRM and every message the platform sends: data extensions hold the rows, the sendable relationship binds one email field to All Subscribers, and retention decides how long the contract stays enforceable.</strong> Get those three decisions right and sends, journeys and reports behave predictably at a million rows or a hundred. Get them wrong and you inherit duplicate sends, orphaned rows, broken SQL and a GDPR position you cannot evidence. This is the data-model work we run in production — the same checks we applied on the SFMC governance programme for a higher-ed IT services partner (200+ colleges on a shared instance estate) and on SFMC retention and churn builds for a multi-university education group institutions including Arden University, LSBF and University Canada West.</p>
 
 <h2>What the SFMC data model actually is</h2>
 <p>Marketing Cloud separates identity from audience. <strong>All Subscribers</strong> is the system record for every email address that has ever been sent to or imported, along with its send status — Active, Unsubscribed, Held, Bounced or Deleted. A <strong>data extension</strong> is a table inside SFMC that stores your own attributes. Some data extensions are just storage; others are <strong>sendable</strong>, meaning they carry a relationship that maps a key field to All Subscribers so the send engine can resolve a row into a recipient.</p>
@@ -138,7 +138,7 @@ WHERE s.DateErased IS NOT NULL
 
 <h2>Shared versus local in enterprise accounts</h2>
 <p>In Enterprise 2.0, shared data extensions replicate from parent to child business units and local extensions stay put. Two design consequences follow. First, a schema change to a shared extension is a change for every business unit simultaneously, so shared tables get frozen schemas and versioned field additions — never renames in place. Second, each business unit holds its own All Subscribers list, so a shared sendable extension sends into a business-unit-local subscriber record: suppression, unsubscribes and held statuses are scoped per unit. If one physical audience must respect global opt-outs, the audience SQL must exclude unsubscribes across every unit the extension is shared into — that is a governance rule, not a platform feature, and it belongs in the quarterly audit.</p>
-<p>For multi-brand estates we recommend the rung [former employer] runs for its college portfolio: one shared master extension per brand domain with a governed field contract, business-unit-local audience extensions for sends, and a SQL library whose audience queries are identical across units except for the routing field. Same query, one variable, zero divergence.</p>
+<p>For multi-brand estates we recommend the rung a higher-ed IT services partner runs for its college portfolio: one shared master extension per brand domain with a governed field contract, business-unit-local audience extensions for sends, and a SQL library whose audience queries are identical across units except for the routing field. Same query, one variable, zero divergence.</p>
 
 <h2>Common mistakes</h2>
 <ul>
@@ -255,6 +255,6 @@ HAVING COUNT(*) > 1
 <div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
-<script src="../js/logo-3d.js?v=20261205b" defer></script>
+<script src="../js/logo-3d.js?v=20261205i" defer></script>
 </body>
 </html>

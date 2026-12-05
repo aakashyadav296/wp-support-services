@@ -5,6 +5,7 @@
 .footer .container,.footer-container{max-width:1200px;margin:0 auto;padding:0 24px}
 .footer-grid{display:grid;grid-template-columns:2fr 1.4fr 1.4fr;gap:48px;margin-bottom:36px}
 @media(max-width:900px){.footer-grid{grid-template-columns:1fr;gap:32px}}
+@media(max-width:900px){.footer-nav{flex-wrap:wrap;row-gap:6px;min-width:0}}
 .footer-col{display:flex;flex-direction:column;gap:8px;min-width:0}
 .footer-col h5{font-size:14px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px;color:#1d1d1f}
 .footer-brand-link{display:inline-block}

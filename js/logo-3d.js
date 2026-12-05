@@ -57,6 +57,9 @@
       '@media (max-width:900px){.tpm-logo-pill-k{font-size:9px;letter-spacing:.1em}}' +
       '@media (max-width:900px){.tpm-logo-pill-v{font-size:11px}}' +
       '@media (max-width:900px){.tpm-logo-fallback{width:84px;height:84px}}' +
+      /* RC-1: on phones the floating emblem parks bottom-right exactly where the live-chat FAB lives,
+       so both would be unclickable; the nav pill carries the same link there. */
+      '@media (max-width:900px){#tpm-logo-3d,.tpm-logo-fallback{display:none!important}}' +
       '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:auto;cursor:pointer}' +
       '@media (max-width:900px){.tpm-logo-fallback{left:12px;top:84px;width:64px;height:64px}}' +
       '.tpm-logo-fallback .ring{transform-origin:50% 50%;animation:tpm-spin 26s linear infinite}' +
@@ -93,9 +96,10 @@
     pill.href = AI_LINK;
     pill.innerHTML = PILL_HTML;
     hostEl.appendChild(pill);
-    hostEl.setAttribute('role', 'link');
-    hostEl.setAttribute('tabindex', '0');
-    hostEl.setAttribute('aria-label', 'Free AI tools directory: 90+ free tools');
+    /* RC-3: no role=link/tabindex on the host — it WRAPS an <a>, and nested
+       interactive controls are an a11y defect (626 measured instances). The
+       anchor is the control; the host keeps only its click delegation. */
+    pill.setAttribute('aria-label', 'Free AI tools directory: 90+ free tools');
     hostEl.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.tpm-logo-pill')) return; // native anchor
       window.location.href = AI_LINK;

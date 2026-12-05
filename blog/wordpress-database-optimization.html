@@ -16,7 +16,7 @@
 <meta property="og:description" content="Clean revisions, expired transients and bloated indexes with SQL, wp-cli and safe automation schedules.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
-<link rel="stylesheet" href="../css/style.css?v=20261204k">
+<link rel="stylesheet" href="../css/style.css?v=20261205j">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -53,10 +53,10 @@
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
 <link rel="stylesheet" href="../css/art.css?v=20261205a">
 <link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
-<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="../css/popup.css?v=20261203d">
 <link rel="stylesheet" href="../css/nav.css?v=20261204h">
-<link rel="stylesheet" href="../css/footer.css?v=20261203w">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
@@ -89,7 +89,7 @@
 <li><strong>Memory.</strong> Autoloaded options load into PHP memory on every uncached request. A 1 MB autoload payload eats ~1 MB of PHP memory per process before any real work begins, which under concurrency pushes stack usage and swap risk up.</li>
 <li><strong>Cache efficiency.</strong> Page and object caches hit less often when queries are slow and memory is tight. A trimmed database keeps hot queries inside the cache budget, which interacts directly with the <a href="../blog/wordpress-redis-object-caching.html">Redis object-cache hit rate</a> covered separately.</li>
 </ul>
-<p>Two reference points from real programmes: [former employer] supports hosting for 200+ colleges, and their size of estate means database hygiene is the difference between a 60 ms and a 600 ms admin query on shared content platforms; Emeritus runs high-traffic programme pages under marketing campaigns where a slow archive query becomes a failed Core Web Vitals submission. Both estates benefit more from routine pruning than from hardware.</p>
+<p>Two reference points from real programmes: a higher-ed IT services partner supports hosting for 200+ colleges, and their size of estate means database hygiene is the difference between a 60 ms and a 600 ms admin query on shared content platforms; Emeritus runs high-traffic programme pages under marketing campaigns where a slow archive query becomes a failed Core Web Vitals submission. Both estates benefit more from routine pruning than from hardware.</p>
 
 <h2>How to Do It: Measuring, Then Cleaning</h2>
 <p>Order matters: measure, back up, prune, index, verify. Never prune first.</p>
@@ -265,6 +265,6 @@ ALTER TABLE wp_comments ADD INDEX comment_approved_type ( comment_approved, comm
 <div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
-<script src="../js/logo-3d.js?v=20261205b" defer></script>
+<script src="../js/logo-3d.js?v=20261205i" defer></script>
 </body>
 </html>

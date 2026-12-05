@@ -250,6 +250,9 @@
     document.body.appendChild(wrap);
 
     var state = { tier: null, amount: null, onDone: null };
+    /* 505-page audit: was read in ensureModal() but never declared — under
+       'use strict' that threw ReferenceError and the intake modal never opened. */
+    var modalInited = false;
     wrap.__state = state;
 
     cancel.addEventListener('click', function () { wrap.classList.remove('open'); });

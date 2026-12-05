@@ -16,7 +16,7 @@
 <meta property="og:description" content="Architecture patterns for SFMC Journey Builder: batching entry, pre-joined audiences, decision split design, re-entry rules and monitoring at million-contact scale.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
-<link rel="stylesheet" href="../css/style.css?v=20261204k">
+<link rel="stylesheet" href="../css/style.css?v=20261205j">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -52,10 +52,10 @@
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
 <link rel="stylesheet" href="../css/art.css?v=20261205a">
 <link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
-<link rel="stylesheet" href="../css/cookie.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="../css/popup.css?v=20261203d">
 <link rel="stylesheet" href="../css/nav.css?v=20261204h">
-<link rel="stylesheet" href="../css/footer.css?v=20261203w">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
@@ -146,7 +146,7 @@ WHERE s.LifecycleStage = 'Prospect'
 <li><strong>Time-in-journey</strong> — contacts still active in journeys older than their stated duration, a leak detector for branches with no exit criteria.</li>
 <li><strong>Send backlog</strong> — queue depth after entry windows, which is the earliest signal that entry volume outgrew the schedule.</li>
 </ul>
-<p>On multi-unit estates — the shared-instance model we operate for [former employer] across 200+ colleges — telemetry is per business unit with a roll-up, so one unit's entry backlog never masquerades as platform-wide latency.</p>
+<p>On multi-unit estates — the shared-instance model we operate for a higher-ed IT services partner across 200+ colleges — telemetry is per business unit with a roll-up, so one unit's entry backlog never masquerades as platform-wide latency.</p>
 
 <h2>Mapping a real programme onto the patterns</h2>
 <p>A worked example: re-enrolment for completed students. Entry is an API event fired when a course status completes, carrying course and cohort. The pre-join SQL adds programme, region and consent to the row, so the journey never looks up contact data. The first activity is a decision split removing bounced and consent-absent contacts; the second splits by engagement band read from the entry row; the third is the send, followed by a wait and a single non-responder nudge. Exit criteria: goal "course page visit" or a maximum time in journey of 30 days.</p>
@@ -260,6 +260,6 @@ WHERE s.LifecycleStage = 'Prospect'
 <div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
-<script src="../js/logo-3d.js?v=20261205b" defer></script>
+<script src="../js/logo-3d.js?v=20261205i" defer></script>
 </body>
 </html>

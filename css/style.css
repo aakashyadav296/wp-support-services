@@ -234,7 +234,7 @@ img { max-width: 100%; height: auto; }
 /* ── CTA Banner ── */
 .cta-banner {
   background: linear-gradient(135deg, var(--accent), var(--accent-3));
-  border-radius: var(--radius); padding: 40px; text-align: center; margin: 48px auto;
+  border-radius: var(--radius); padding: 40px; text-align: center; margin: 32px auto;
   max-width: var(--max-w);
 }
 .cta-banner h2 { color: #fff; font-size: 1.8rem; margin-bottom: 8px; }
@@ -321,3 +321,10 @@ img { max-width: 100%; height: auto; }
 .footer-brand-block .footer-brand,.footer-brand-link{display:inline-block}
 .footer-brand-block .footer-brand-logo{height:34px;width:auto;display:block}
 @media(max-width:520px){.footer-brand-block .footer-brand-logo{height:28px}}
+
+/* ── 505-page audit fixes (blog posts load style.css, not blog.css) ──────
+   RC-7: the diagnosis CTA and Teams button sat 3.9px apart (<8px spacing). */
+.cta-box p .btn,.cta-box p .teams-btn{margin-left:10px}
+.cta-box p .btn:first-child,.cta-box p .teams-btn:first-child{margin-left:0}
+/* RC-5: wide tables pushed blog posts to scrollWidth 451 at 390px. */
+.post table,.prose table,.post-body table{display:block;overflow-x:auto;max-width:100%}
