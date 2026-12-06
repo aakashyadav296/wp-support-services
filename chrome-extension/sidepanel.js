@@ -5,6 +5,22 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
 
+  /* Opened as a plain web page (direct link / the public site) — the extension
+     APIs don't exist there and every chrome.* call would throw 'chrome is not
+     defined' (caught by the 505-page sweep). Show a notice instead. */
+  if (typeof chrome === 'undefined' || !chrome.tabs) {
+    document.addEventListener('DOMContentLoaded', function () {
+      var host = document.querySelector('#panel-audit') || document.body;
+      if (!host) return;
+      var n = document.createElement('p');
+      n.setAttribute('role', 'note');
+      n.style.cssText = 'padding:16px;color:#475569;font-size:14px;line-height:1.5';
+      n.textContent = 'This panel runs inside the RelyStack Chrome extension. Click the extension icon in your browser toolbar to open it.';
+      host.appendChild(n);
+    });
+    return;
+  }
+
   /* ------------------------------------------------------------- tabs */
   function showTab(which) {
     var isAudit = which === 'audit';
