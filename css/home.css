@@ -187,9 +187,9 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
    centered 1060px measure as every other section instead of bleeding to the
    viewport edge, so the whole page reads as one column system. The bare
    image treatment (no card, no shadow) is kept; the scrim + chips stay. */
-section > .art-frame{
-  width:1060px;
-  max-width:calc(100% - 48px);
-  margin:34px auto 0;
-}
-section > .art-frame .art-chips{ left:24px; bottom:20px; }
+/* The four bands sit back inside .wrap.split as the SECOND column — copy left,
+   illustration right — the layout the site had before the full-bleed pass.
+   .split is display:grid 1fr 1fr with align-items:center; on ≤900px it stacks. */
+.wrap.split .art-frame{width:100%;margin:0}
+.wrap.split .art-frame .art-chips{left:16px;bottom:14px}
+@media(max-width:900px){.wrap.split .art-frame{max-width:640px;margin:0 auto}}

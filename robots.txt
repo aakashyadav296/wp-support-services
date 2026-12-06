@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /wp-admin/
-Disallow: /admin.html
+Disallow: /admin.html
+Disallow: /ops-portal.html
 Disallow: /tickets.html
 Disallow: /ops-control-9x7a.html
 Disallow: /wp-content/cache/
