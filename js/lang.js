@@ -87,11 +87,13 @@ function ensureDrop(){
  h+='</div>';
  /* native-quality JSON translations (powered by js/i18n-engine.js) — same URL with ?lang= */
  var NATIVE_JSON=[['en-GB','English (UK/IE)'],['de-DE','Deutsch (DACH)'],['fr-FR','Français'],['es-ES','Español (España)'],['es-419','Español (LatAm)'],['pt-BR','Português (BR)'],['hi-IN','हिन्दी (India)'],['ar-AE','العربية (GCC)'],['ja-JP','日本語'],['en-SG','English (SG/AU)']];
- var curLangParam=(/[?&]lang=([a-zA-Z-]+)/.exec(location.search)||[])[1]||'';
+ /* locale codes contain digits (es-419, pt-BR, en-GB, en-SG): the old [a-zA-Z-]
+   pattern truncated them (es-419 -> "es-" leaving "?419&lang=..." mangled hrefs) */
+var curLangParam=(/[?&]lang=([a-zA-Z0-9-]{2,8})/.exec(location.search)||[])[1]||'';
  h+='<div class="lang-sec">Native translations</div><div class="lang-native">';
  for(var nk=0;nk<NATIVE_JSON.length;nk++){
   var ncode=NATIVE_JSON[nk][0];
-  var nhref=location.pathname+location.search.replace(/([?&])lang=[a-zA-Z-]+&?/,function(_,p){return p==='?'?'?':'';});
+  var nhref=location.pathname+location.search.replace(/([?&])lang=[a-zA-Z0-9-]+&?/,function(_,p){return p==='?'?'?':'';});
   if(nhref.indexOf('?')<0)nhref+='?lang='+ncode;else if(!/[?&]lang=/.test(nhref))nhref+='&lang='+ncode;
   h+='<a href="'+nhref+'"'+(curLangParam===ncode?' aria-current="page"':'')+' data-native-lang="'+ncode+'">'+NATIVE_JSON[nk][1]+'</a>';
  }
@@ -109,7 +111,11 @@ function ensureDrop(){
   var btn=e.target.closest?e.target.closest('.lang-tr'):null;
   if(btn){e.preventDefault();performTranslate(btn.getAttribute('data-code'));return;}
   var a=e.target.closest?e.target.closest('.lang-official a'):null;
-  if(a){clearGoogtrans();} /* native editions are hand-written pages, not machine translations */
+    if(a){clearGoogtrans();} /* native editions are hand-written pages, not machine translations */
+    /* persist a native JSON choice so the next page load keeps it (the link alone
+       only carries ?lang=, which the engine's localStorage path used to miss) */
+    var nl=e.target.closest?e.target.closest('a[data-native-lang]'):null;
+    if(nl){try{if(window.RelyStackI18N&&window.RelyStackI18N.setLocale){window.RelyStackI18N.setLocale(nl.getAttribute('data-native-lang'));}}catch(_e){}}
  });
  return drop;
 }
