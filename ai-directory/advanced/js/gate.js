@@ -105,6 +105,7 @@
        Priority: 1) localStorage token, 2) URL token (?token=...), 3) locked. */
     mount: function (container, onUnlocked) {
       var token = getToken();
+      console.log('[AdvGate] mount: localStorage token:', token);
       if (token) {
         verify(token).then(function (r) {
           if (r.ok) { onUnlocked(token); }
@@ -116,7 +117,7 @@
       var urlToken = new URLSearchParams(location.search).get('token');
       if (urlToken) {
         verify(urlToken).then(function (r) {
-          if (r.ok) { setToken(urlToken); onUnlocked(urlToken); }
+          if (r.ok) { console.log('[AdvGate] URL token ok, persisting:', urlToken); setToken(urlToken); console.log('[AdvGate] localStorage after set:', localStorage.getItem('relystack_advanced_token')); onUnlocked(urlToken); }
           else { renderLocked(container); }
         }).catch(function () { renderLocked(container); });
         return;
