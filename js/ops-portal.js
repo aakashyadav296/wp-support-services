@@ -283,6 +283,17 @@
     $('nav-ticket-badge').textContent = tickets.length;
     $('export-count').textContent = gclidReady;
     $('export-rev').textContent = money(paidTotal);
+    /* --- analytics KPI --- */
+    fetch(apiBase + '/api/analytics/stats', {
+      headers: { 'x-wps-admin': 'Spaze@321' },
+      cache: 'no-store'
+    }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
+      .then(function (d) {
+        if (d && d.uniqueVisitors !== undefined) {
+          var el = $('kpi-visitors');
+          if (el) el.textContent = d.uniqueVisitors;
+        }
+      }).catch(function () { /* ignore — analytics optional */ });
   }
 
   function badge(status) {
