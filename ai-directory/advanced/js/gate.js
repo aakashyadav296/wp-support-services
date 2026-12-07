@@ -42,8 +42,8 @@
     container.innerHTML =
       '<div class="gate-locked">' +
         '<div class="gate-ico">🔒</div>' +
-        '<h2>Advanced tools unlock for $2 / year</h2>' +
-        '<p>Validators, compliance checkers and generators for India, GCC, DACH, LATAM, SEA and the US — verified checksums where a public spec exists, format checks where it does not. $2 per year, billed once a year; the key expires 12 months after payment and renews only when you pay again.</p>' +
+        '<h2>Advanced tools unlock for $1.99 / year</h2>' +
+        '<p>Validators, compliance checkers and generators for India, GCC, DACH, LATAM, SEA and the US — verified checksums where a public spec exists, format checks where it does not. $1.99 per year, billed once a year; the key expires 12 months after payment and renews only when you pay again.</p>' +
         '<div id="gate-paypal"></div>' +
         '<p class="gate-note">Secure PayPal checkout · 30-day money-back guarantee</p>' +
         '<form id="gate-token-form" class="gate-token-form">' +
