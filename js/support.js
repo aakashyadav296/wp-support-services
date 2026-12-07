@@ -96,14 +96,15 @@
     } catch (e) {}
   }
   function detectMode() {
-    // GitHub Pages is static: there is no /api backend, so go straight to handoff
-    // instead of a failing request that would log a 404 in the console.
-    if (/github\.io$/.test(location.hostname) || location.protocol === 'file:' ||
-        (location.port && location.port !== '8088')) {
+    /* Probe the real API instead of hard-coding handoff on static hosts:
+       resolveApi() handles local origins (same-origin) AND static/Pages
+       origins (api-base.json -> Cloudflare tunnel). Only an actual failure
+       falls back to Teams handoff. (file:// has no API by definition.) */
+    if (location.protocol === 'file:') {
       mode = 'handoff';
       return Promise.resolve(null);
     }
-    return api('/config', {}, 2500)
+    return api('/config', {}, 4000)
       .then(function (c) { mode = 'live'; return c || {}; })
       .catch(function () { mode = 'handoff'; return null; });
   }
