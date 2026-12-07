@@ -26,7 +26,7 @@
       'Paid_Order_Capture':         'ltELCKWh0sQdEPbA6cED',
       'Qualified_Diagnosis_Submit': 'vaW0CJKk0cQdEPbA6cED',
       'Booked_Discovery_Call':      'VKspCKHM1sQdEPbA6cED',
-      'COnversion':                 'dis0CKvpkWEQ9sDpwQM'
+      'Conversion':                 'dis0CKvpkWEQ9sDpwQM'
     },
 
     /* Event-name -> conversion-action-name mapping. Keys are the

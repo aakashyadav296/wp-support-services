@@ -168,7 +168,8 @@
     forms.forEach(function (f) {
       if (f.dataset && f.dataset.leadWired) return;
       if (f.dataset) f.dataset.leadWired = '1';
-      f.addEventListener('submit', function () {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
         /* after the page's own handler shows the success panel */
         setTimeout(function () { deliver(f); }, 50);
       });
@@ -178,7 +179,8 @@
     var mirror = document.querySelector('#wps-ticket-form');
     if (mirror && mirror.tagName === 'FORM' && !mirror.dataset.leadWired) {
       mirror.dataset.leadWired = '1';
-      mirror.addEventListener('submit', function () {
+      mirror.addEventListener('submit', function (e) {
+        e.preventDefault();
         setTimeout(function () { deliver(mirror); }, 50);
       });
     }
