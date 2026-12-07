@@ -285,7 +285,7 @@
     $('export-rev').textContent = money(paidTotal);
     /* --- analytics KPI --- */
     fetch(apiBase + '/api/analytics/stats', {
-      headers: { 'x-wps-admin': 'Spaze@321' },
+      headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
       cache: 'no-store'
     }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
       .then(function (d) {
