@@ -17,4 +17,4 @@ Best regards,
 Aakash Yadav
 Marketing Automation Architect | 12+ yrs SFMC/Braze/HubSpot
 
-P.S. I've worked with a higher-ed IT services partner (200+ colleges), Emeritus (MIT Sloan, Columbia, Wharton), and a multi-university education group subsidiaries. Real credibility, not braggy numbers.
+P.S. I've worked with a higher-ed IT services partner (200+ colleges), Emeritus (MIT Sloan, Columbia, Wharton), and university group subsidiaries. Real credibility, not braggy numbers.
