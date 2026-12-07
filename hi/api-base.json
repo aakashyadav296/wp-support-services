@@ -1,0 +1,4 @@
+{
+  "api_base": "https://surgeon-insight-country-counted.trycloudflare.com",
+  "note": "Public API base for the ticket/chat desk (Cloudflare quick tunnel -> local wp-support-api). If the tunnel URL changes, this file is updated by the watchdog; all page JS reads it at runtime. Local/Docker origins (localhost, :8088, :8090) use the same-origin API and ignore this file."
+}
