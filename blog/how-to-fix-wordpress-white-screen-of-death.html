@@ -157,6 +157,21 @@ define('WP_DEBUG_DISPLAY', false);</code></pre>
 
 <p>A fair engagement quotes a fixed price before it starts and tells you what the work covers. For a WSOD that normally means: reproduce the failure on a copy, read the actual error, apply the smallest safe change, and hand you a written note of what changed, how to verify it, and what to watch. You should not be billed for discovery that should have been a log read, and you should not be asked to approve an open-ended hourly scope for work whose cause can usually be named in the first 30 minutes. If a provider cannot tell you what broke before proposing a fix, that is the signal to get a second opinion.</p>
 
+<h2>A triage order that holds under pressure</h2>
+
+<p>A blank screen removes the usual evidence, so the value moves from what you see to the order in which you change things. It is the same sequence whether you have ten minutes or an hour — the order is what survives stress. Work it top down and touch exactly one variable per step:</p>
+
+<ol>
+<li>Read the real error from today's debug log before touching anything else.</li>
+<li>Reproduce the blank page with page and object caches bypassed.</li>
+<li>Rule out plugins — rename the plugins directory wholesale, then bisect as you restore.</li>
+<li>Rule out the theme by switching to a default theme folder.</li>
+<li>Check memory limits in <code>wp-config.php</code> and the server's PHP configuration.</li>
+<li>Verify core integrity and reinstall from a fresh download only after the above is clean.</li>
+</ol>
+
+<p>Each step proves or eliminates exactly one cause; skipping steps stacks unknowns, and three simultaneous changes turn a recoverable fault into an unsolvable mystery. Keep a written log as you go — when the screen returns at step four, that log is the record of the fix and the rollback path in one. And when the site recovers, find the trigger — the update or edit that started it — before the same evening repeats next week.</p>
+
 <h2>When to Stop and Get Help</h2>
 
 <p>If the white screen persists after disabling all plugins and switching to a default theme, the cause is in the server layer or in a corrupted core — and continuing to poke at it risks turning a recoverable fault into a data incident. That is the point to hand it to someone with shell access and a staging environment. A competent engineer will reproduce the failure on a copy, read the actual error, apply the smallest safe fix, and give you a written account of what changed and why — rather than reloading the page and hoping.</p>

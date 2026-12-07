@@ -184,6 +184,17 @@ wp transient delete --expired                    # routine hygiene</code></pre>
 <li><strong>Failure behaviour:</strong> stop Redis briefly and confirm the site degrades (slower) rather than errors — WordPress falls back to the in-request cache and MySQL.</li>
 </ol>
 
+<h2>Reading the hit-rate numbers the right way</h2>
+
+<p>A hit rate read in the first minute of a cache's life means nothing — everything is a miss until the cache warms. Measure across a representative window of real traffic, using the counters Redis maintains itself:</p>
+
+<pre><code>redis-cli -h 127.0.0.1 INFO stats
+# keyspace_hits  keyspace_misses  evicted_keys</code></pre>
+
+<p>Hit ratio is <code>keyspace_hits / (keyspace_hits + keyspace_misses)</code> for that window. Read <code>evicted_keys</code> next: if it grows over time, the memory allocation sits below the working set and Redis is evicting entries it will be asked for again — raise the allocation or store less per key. Scan <code>INFO keyspace</code> as well: where Redis is shared across several sites or services, per-database key counts show whether one noisy dataset should move to its own instance.</p>
+
+<p>Watch the trend, not a single reading: graph the ratio across a week of live traffic. A ratio that looks healthy today but decays day over day usually points at an unbounded key set — a plugin writing object entries that nothing expires — and that finding is worth more than any single percentage point. Log the counters somewhere persistent; the value of a cache is proven by its history, not by its first minutes.</p>
+
 <h2>Frequently Asked Questions</h2>
 <h3>Does Redis object caching make WordPress faster?</h3>
 <p>Yes, on dynamic pages. It stores expensive query results in memory, so repeat requests skip the database entirely. Sites with heavy WooCommerce catalogs, WP_Query loops, and transients commonly cut TTFB by 30-60 percent on uncached pages, and it also accelerates wp-admin, which page caching never touches.</p>

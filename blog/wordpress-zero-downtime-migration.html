@@ -173,6 +173,24 @@ location / {
 <li><strong>Monitor from an external uptime checker</strong> for 24 hours; a zero-downtime migration is proven by continuous monitoring, not a single curl. Our <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting</a> engagements watch exactly this window.</li>
 </ol>
 
+<h2>The post-cutover validation checklist</h2>
+
+<p>A cutover is not finished when the homepage loads. The failures that surface an hour or a day later are usually integration failures — something still points at the old host, or a scheduled job never started on the new one. Before you delete anything or declare the migration closed, walk this list end to end.</p>
+
+<ul>
+<li><strong>Logged-out and logged-in.</strong> Load key pages from a clean browser profile, then as an authenticated admin. Sessions and cookie paths break differently on a new host.</li>
+<li><strong>Core integrity.</strong> Run <code>wp core verify-checksums</code> to confirm no file arrived corrupt or modified in transit.</li>
+<li><strong>Leftover hostnames.</strong> <code>wp db search 'old-hostname' --all-tables</code> shows whether the search-replace missed a table; fix it before search engines re-index the old name.</li>
+<li><strong>Inbound integrations.</strong> Webhooks from payment gateways and external services keep whatever URL was typed into their dashboards — confirm they now call the new host.</li>
+<li><strong>Outbound connections.</strong> SMTP settings, API credentials and any host-specific paths in configuration must match the new server.</li>
+<li><strong>Transactional email.</strong> Trigger one real notification end to end — a password reset is the cheapest — and confirm it leaves and arrives.</li>
+<li><strong>Cron schedule.</strong> <code>wp cron event list</code> should show the expected events, and the server crontab or scheduler that replaces WordPress cron must point at the new host.</li>
+<li><strong>Cache and TLS.</strong> Purge page and CDN caches fully, load assets fresh, and confirm the certificate chain and the absence of mixed-content warnings.</li>
+<li><strong>Rollback posture.</strong> Keep the old host frozen exactly as the cutover found it — no edits, nothing migrated off — for the whole rollback window.</li>
+</ul>
+
+<p>Two of these deserve double emphasis. Webhooks are the classic silent failure: nothing shows an error anywhere, the trail surfaces days later as missing payment notifications and abandoned carts. And the old host stays a rollback only while nothing on it changes — one "quick edit" after cutover and there is no rollback, just a merge problem to untangle late at night.</p>
+
 <h2>Frequently Asked Questions</h2>
 <h3>Is a truly zero-downtime WordPress migration possible?</h3>
 <p>Yes, for reads, and effectively for writes. Pre-stage the new host, sync continuously, close the write gap with a brief maintenance window, and switch traffic at DNS or the proxy. Visitors see either the old site or the new one, never an outage page. The only genuine interruption is the seconds-long maintenance window during final sync.</p>

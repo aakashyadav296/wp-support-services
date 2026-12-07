@@ -166,6 +166,30 @@ proxy_cache_key "$scheme$request_method$host$uri$is_args$args";</code></pre>
 <li><strong>Uptime checks exist per subdomain:</strong> confirm every site's URL is monitored, not just the network root — gaps here are how a college discovers its site was down for a week.</li>
 </ol>
 
+<h2>WP-CLI habits that keep a network boring</h2>
+
+<p>On a large network, "which site is broken?" is a worse question than "is the network broken?", because network-wide operations run from the wrong context answer it slowly or not at all. Make wp-cli the only path into network operations: it runs from the shell, respects <code>--url</code> for per-site context, and never dies because a browser tab timed out.</p>
+
+<pre><code># Which subsites exist, and where do they live?
+wp site list --field=home
+
+# What is active on one subsite, not the network default?
+wp plugin list --url=https://campus.example.edu --status=active
+
+# Flush the object cache for exactly one subsite
+wp cache flush --url=https://campus.example.edu
+
+# Prove a search-replace is safe before anything is written
+wp search-replace 'https://old.example.com' 'https://www.example.com' --dry-run --url=https://campus.example.edu</code></pre>
+
+<p>Wrap the repetitive commands in small scripts and run them from cron in site-ID batches — one slice per run, a log line per site, exit cleanly, resume on the next cron tick. A routine that touches 200 sites becomes a background job instead of a maintenance window, and "network operation" stops meaning "web request that will hit max execution time".</p>
+
+<p>Keep per-site evidence as part of every run: command, URL, exit code, timestamp. When a programme owner reports something odd two weeks later, the run log answers whether the state was ever different — instead of an archaeology dig through shell history and half-remembered ticket notes.</p>
+
+<p>The same discipline covers the estate inventory: which plugins are network-activated versus per-site, which domains sit on which server, and how close the staging clone is to production. The inventory is dull until an outage; then it decides which parts of the network you can safely touch and which you cannot.</p>
+
+<p>One more habit pays for itself repeatedly: rehearse every network-wide change against a staging clone of the whole network, not a single-site copy — because what survives one site can still break the loop that touches all of them, and the loop is where scale failures happen. If your staging hosts one subsite, you have no staging for the change that matters most.</p>
+
 <h2>Frequently Asked Questions</h2>
 <h3>How many sites can a WordPress multisite network realistically run?</h3>
 <p>A single well-provisioned network commonly runs 500 to 5,000 subsites. Site count is not the limit; database row counts, cron duration, and uploads volume are. Prune revisions and transients routinely, batch network jobs in wp-cli, and move uploads to object storage well before 500 GB.</p>

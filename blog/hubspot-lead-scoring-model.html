@@ -154,6 +154,18 @@
 <h2>Competitor and internal traffic filtering</h2>
 <p>Before points accrue, filter out the traffic that is never a buyer: your own team's email domains (suppress from scoring at the rules level, not by a cleanup workflow after the fact), known competitor domains (score to zero and exclude from handoff), and traffic from crawlers and security scanners, which inflates engagement scores for pages they should not be visiting. These filters are cheap to configure and remove a meaningful share of false positives from any mature base &mdash; typically the difference between sales trusting the queue and ignoring it.</p>
 
+<h2>Operational caveats that keep scores honest</h2>
+
+<p>Three habits decide whether a scoring model stays trustworthy in daily operation, not just on launch day:</p>
+
+<ul>
+<li><strong>Weight self-reported data fairly.</strong> A form field is an answer, not proof. Declared attributes such as industry or company size get smaller point values than behaviour you can verify yourself, and an unverifiable claim never outscores a repeat visit.</li>
+<li><strong>Test every rule change on a throwaway contact.</strong> Adjust a threshold or negative rule and confirm on one dummy record exactly how the score moves — including whether historical engagement re-scores or keeps its old values — before live routing feels the change.</li>
+<li><strong>Publish the model where sales can read it.</strong> A single page listing current rules, thresholds and known gaps turns "I don't trust the number" into specific, fixable disagreements.</li>
+</ul>
+
+<p>The throwaway-record habit matters most. Score changes that rewrite history retroactively — or that silently do not — reshape last quarter's pipeline either way, and one two-minute test record settles which behaviour your portal actually has. It also documents the change for the next person who inherits the model, which is usually you.</p>
+
 <h2>Common mistakes</h2>
 <ul>
 <li><strong>Scoring opens.</strong> Privacy-driven open changes make them unreliable; clicks and page intent carry the weight.</li>
