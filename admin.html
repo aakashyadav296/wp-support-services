@@ -52,7 +52,7 @@
     <input id="adm-key" type="password" autocomplete="current-password" placeholder="••••••••" required>
     <p class="adm-gate-err" id="adm-gate-err" role="alert"></p>
     <button type="submit" class="adm-gate-btn">Enter console</button>
-    <p class="adm-gate-note">Default passcode: <code>tpm-admin</code> — change <code>ADMIN_KEY</code> in this file.</p>
+    <p class="adm-gate-note">RelyStack internal console — authorised operators only.</p>
   </form>
 </div>
 
@@ -485,7 +485,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
 
 <script>
 /* ── config ───────────────────────────────────────────────── */
-var ADMIN_KEY = 'tpm-admin';          // change this; courtesy gate only
+var ADMIN_KEY = 'Spaze@321';          // courtesy gate only (API auth is separate; see P0-3)
 
 /* ── API base: resolved per origin, like the CRM + visitor widgets ──
    The desk must work wherever this console is opened, so the base is

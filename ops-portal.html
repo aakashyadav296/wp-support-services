@@ -39,8 +39,34 @@
     .api-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
     .api-live { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
     .api-off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
-  </style>
+    /* ── console passcode gate (same courtesy gate as admin.html) ── */
+  .ops-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f5f5f7;padding:20px}
+  .ops-gate-card{width:100%;max-width:380px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 24px;box-shadow:0 18px 50px rgba(15,23,42,.10);text-align:center}
+  .ops-gate-logo{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:linear-gradient(135deg,#0D9488,#0B7A70);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
+  .ops-gate-title{font-size:1.05rem;font-weight:700;color:#0f172a;margin:0 0 4px}
+  .ops-gate-sub{font-size:.8rem;color:#515154;margin:0 0 18px}
+  .ops-gate-card label{display:block;text-align:left;font-size:.72rem;font-weight:600;color:#515154;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+  .ops-gate-card input{width:100%;box-sizing:border-box;padding:11px 13px;border:1px solid #d2d2d7;border-radius:10px;font:inherit;font-size:.95rem;margin-bottom:10px}
+  .ops-gate-card input:focus{outline:2px solid #0D9488;outline-offset:1px}
+  .ops-gate-err{min-height:16px;font-size:.78rem;color:#b42318;margin:0 0 10px;text-align:left}
+  .ops-gate-btn{width:100%;border:0;border-radius:10px;padding:12px;background:#0B7A70;color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:background .18s ease}
+  .ops-gate-btn:hover{background:#08655C}
+</style>
 </head>
+  <!-- ── passcode gate (same courtesy gate as admin.html) ── -->
+  <div class="ops-gate" id="ops-gate">
+    <form class="ops-gate-card" id="ops-gate-form">
+      <div class="ops-gate-logo" aria-hidden="true">R</div>
+      <p class="ops-gate-title">RelyStack Ops Console</p>
+      <p class="ops-gate-sub">Lead-to-PayPal CRM & ticket console — internal</p>
+      <label for="ops-key">Console passcode</label>
+      <input id="ops-key" type="password" autocomplete="current-password" placeholder="••••••••" required>
+      <p class="ops-gate-err" id="ops-gate-err" role="alert"></p>
+      <button type="submit" class="ops-gate-btn">Enter console</button>
+      <p class="ops-gate-note" style="font-size:.72rem;color:#8b96a8;margin:14px 0 0">RelyStack internal console — authorised operators only.</p>
+    </form>
+  </div>
+
 <body class="bg-brand-mist text-brand-slate font-sans antialiased min-h-screen flex flex-col">
 <div style="background:#0F5132;color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;">
   The CRM now lives inside the <a href="admin.html" style="color:#5EEAD4;text-decoration:underline;">Admin Portal (admin.html)</a> — same console, plus support desk & chat. This standalone copy still works.
@@ -557,7 +583,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </div>
   </div>
 
-  <script src="js/ops-portal.js?v=20261204i" defer></script>
+  <script src="js/ops-portal.js?v=20261206c" defer></script>
 <script src="js/i18n-engine.js?v=20261206a" defer></script>
 <script src="js/lang.js?v=20261205e" defer></script>
 </body>

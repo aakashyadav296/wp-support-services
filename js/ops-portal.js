@@ -34,6 +34,36 @@
 (function () {
   'use strict';
 
+  /* ------------------------------------------------------------ passcode gate
+     Same courtesy gate as admin.html (console key only — the API itself has
+     no server-side auth yet; that is the tracked P0-3 gap). The gate key and
+     the sessionStorage flag are SHARED with admin.html on purpose: one
+     passcode, one session, both consoles. The console renders behind an
+     opaque overlay while locked; the overlay is removed on unlock so the
+     already-rendered console is live immediately.                        */
+  var OPS_KEY = 'Spaze@321';
+  var GATE_FLAG = 'tpm_admin_ok';
+  function gateOk() { try { return sessionStorage.getItem(GATE_FLAG) === '1'; } catch (e) { return false; } }
+  function renderGate() {
+    var form = document.getElementById('ops-gate-form');
+    var input = document.getElementById('ops-key');
+    var err = document.getElementById('ops-gate-err');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (input && input.value === OPS_KEY) {
+        try { sessionStorage.setItem(GATE_FLAG, '1'); } catch (ex) {}
+        var g = document.getElementById('ops-gate');
+        if (g) g.remove();
+      } else if (err) {
+        err.textContent = 'Wrong passcode.';
+        if (input) input.value = '';
+      }
+    });
+    if (input) input.focus();
+  }
+  if (!gateOk()) { renderGate(); }
+
   /* ------------------------------------------------------------ api base */
     /* Two deployment shapes, both must resolve:
          - GitHub Pages: the Cloudflare tunnel recorded in api-base.json.
