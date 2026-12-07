@@ -1,45 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RelyStack Ops — Lead-to-PayPal CRM & Ticket Console</title>
-<link rel="icon" href="img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="img/img/logo/relystack-mark-180.png?v=20261205b">
-  <meta name="robots" content="noindex, nofollow" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
-          colors: {
-            brand: {
-              forest: '#0F5132',
-              forestDark: '#0A3622',
-              teal: '#0D9488',
-              tealDark: '#0B7A70',
-              slate: '#0F172A',
-              mist: '#F8FAFC'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #f1f5f9; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-    .fade-in { animation: fadeIn .2s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .api-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
-    .api-live { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
-    .api-off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
-    /* ── console passcode gate (same courtesy gate as admin.html) ── */
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RelyStack Ops — Lead-to-PayPal CRM &amp; Ticket Console</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://surgeon-insight-country-counted.trycloudflare.com http://127.0.0.1:8088 http://127.0.0.1:8090; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+<link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png">
+<link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
+<style>
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f1f5f9; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  .fade-in { animation: fadeIn .2s ease-out; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .api-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
+  .api-live { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
+  .api-off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
+  /* passcode gate */
   .ops-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f5f5f7;padding:20px}
   .ops-gate-card{width:100%;max-width:380px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:28px 24px;box-shadow:0 18px 50px rgba(15,23,42,.10);text-align:center}
   .ops-gate-logo{width:52px;height:52px;margin:0 auto 12px;border-radius:14px;background:linear-gradient(135deg,#0D9488,#0B7A70);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px}
@@ -54,34 +36,32 @@
 </style>
 </head>
 <body class="bg-brand-mist text-brand-slate font-sans antialiased min-h-screen flex flex-col">
-  <!-- ── passcode gate (same courtesy gate as admin.html) ── -->
-  <div class="ops-gate" id="ops-gate">
-    <form class="ops-gate-card" id="ops-gate-form">
+  <!-- passcode gate -->
+  <div class="ops-gate" id="ops-gate" role="dialog" aria-modal="true" aria-labelledby="ops-gate-title">
+    <form class="ops-gate-card" id="ops-gate-form" novalidate>
       <div class="ops-gate-logo" aria-hidden="true">R</div>
-      <p class="ops-gate-title">RelyStack Ops Console</p>
-      <p class="ops-gate-sub">Lead-to-PayPal CRM & ticket console — internal</p>
+      <p id="ops-gate-title" class="ops-gate-title">RelyStack Ops Console</p>
+      <p class="ops-gate-sub">Lead-to-PayPal CRM &amp; ticket console — internal</p>
       <label for="ops-key">Console passcode</label>
-      <input id="ops-key" type="password" autocomplete="current-password" placeholder="••••••••" required>
-      <p class="ops-gate-err" id="ops-gate-err" role="alert"></p>
+      <input id="ops-key" type="password" autocomplete="current-password" placeholder="••••••••" required aria-describedby="ops-gate-err">
+      <p class="ops-gate-err" id="ops-gate-err" role="alert" aria-live="polite"></p>
       <button type="submit" class="ops-gate-btn">Enter console</button>
       <p class="ops-gate-note" style="font-size:.72rem;color:#8b96a8;margin:14px 0 0">RelyStack internal console — authorised operators only.</p>
     </form>
   </div>
 
-<div style="background:#0F5132;color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;">
-  The CRM now lives inside the <a href="admin.html" style="color:#5EEAD4;text-decoration:underline;">Admin Portal (admin.html)</a> — same console, plus support desk & chat. This standalone copy still works.
- </div>
- 
+  <div style="background:#0F5132;color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;">
+    The CRM now lives inside the <a href="admin.html" style="color:#5EEAD4;text-decoration:underline;">Admin Portal (admin.html)</a> — same console, plus support desk &amp; chat. This standalone copy still works.
+  </div>
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- ============================ HEADER ============================ -->
+  <!-- HEADER -->
   <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3.5 gap-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <!-- RelyStack three-bar interlocking geometric mark -->
             <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RelyStack Logo">
               <rect x="4" y="5" width="20" height="6" rx="2" fill="#0D9488"/>
               <rect x="8" y="15" width="24" height="6" rx="2" fill="#0F5132"/>
@@ -117,7 +97,7 @@
           </button>
           <button id="tab-paypal" onclick="switchTab('paypal')" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            PayPal & Webhooks
+            PayPal &amp; Webhooks
           </button>
         </nav>
 
@@ -134,7 +114,7 @@
 
   <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 
-    <!-- ======================= TAB: CRM PIPELINE ======================= -->
+    <!-- TAB: CRM PIPELINE -->
     <section id="view-leads" class="space-y-6">
 
       <!-- KPI strip -->
@@ -169,6 +149,12 @@
           <p id="kpi-gclid" class="text-2xl font-extrabold text-sky-600 mt-2">0</p>
           <p class="text-xs text-slate-500 mt-1">Paid leads carrying a click ID</p>
         </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Visitors</span>
+            <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span></div>
+          <p id="kpi-visitors" class="text-2xl font-extrabold text-sky-600 mt-2">0</p>
+          <p class="text-xs text-slate-500 mt-1">Unique site visitors</p>
+        </div>
       </div>
 
       <!-- Toolbar -->
@@ -199,7 +185,7 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3.5 px-4">Lead / Client</th>
-                <th class="py-3.5 px-4">Website & Service</th>
+                <th class="py-3.5 px-4">Website &amp; Service</th>
                 <th class="py-3.5 px-4">Amount</th>
                 <th class="py-3.5 px-4">Status</th>
                 <th class="py-3.5 px-4">Attribution</th>
@@ -217,7 +203,7 @@
       </div>
     </section>
 
-    <!-- ======================= TAB: SUPPORT TICKETS ======================= -->
+    <!-- TAB: SUPPORT TICKETS -->
     <section id="view-tickets" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -251,7 +237,7 @@
       </div>
     </section>
 
-    <!-- ======================= TAB: PAYPAL & WEBHOOKS ======================= -->
+    <!-- TAB: PAYPAL & WEBHOOKS -->
     <section id="view-paypal" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
@@ -305,7 +291,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
               <div>
-                <h2 class="text-lg font-bold text-brand-slate">Webhook & Payment Event Ledger</h2>
+                <h2 class="text-lg font-bold text-brand-slate">Webhook &amp; Payment Event Ledger</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Simulated captures and operator overrides are audit-logged here. Verified PayPal webhooks appear automatically once the server endpoint is live.</p>
               </div>
               <button onclick="copyTextById('webhook-code-block', 'Integration snippet copied!')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Copy Integration Snippet</button>
@@ -353,15 +339,15 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </section>
   </main>
 
-  <!-- ============================ MODALS ============================ -->
-  <div id="paypal-checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODALS -->
+  <div id="paypal-checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pp-modal-title">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="bg-[#003087] text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="font-extrabold italic text-xl tracking-tight">Pay<span class="text-[#0079C1] bg-white px-1 rounded ml-0.5 not-italic text-sm">Pal</span></span>
           <span id="pp-mode-badge" class="text-xs text-blue-200 font-medium">Sandbox / Simulate</span>
         </div>
-        <button onclick="closeModal('paypal-checkout-modal')" class="text-blue-200 hover:text-white text-lg font-bold">&times;</button>
+        <button onclick="closeModal('paypal-checkout-modal')" class="text-blue-200 hover:text-white text-lg font-bold" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
@@ -377,13 +363,13 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         </div>
         <div class="space-y-2.5">
           <button onclick="completeSimulatedPayment()" class="w-full py-3.5 px-4 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition">Complete Payment (Simulate Capture → mark PAID)</button>
-          <button onclick="closeModal('paypal-checkout-modal')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-semibold transition">Cancel & return to pipeline</button>
+          <button onclick="closeModal('paypal-checkout-modal')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-semibold transition">Cancel &amp; return to pipeline</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div id="lead-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="lead-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="detail-name">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5 flex-wrap">
@@ -391,7 +377,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
           <h3 id="detail-name" class="text-base font-extrabold text-brand-slate"></h3>
           <span id="detail-badge"></span>
         </div>
-        <button onclick="closeModal('lead-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('lead-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
@@ -416,7 +402,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl border border-slate-200 bg-white">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Client & scope</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Client &amp; scope</h4>
             <p id="detail-service" class="text-sm font-bold text-brand-slate"></p>
             <p id="detail-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line"></p>
             <p id="detail-meta" class="text-[11px] text-slate-400 mt-2 font-mono"></p>
@@ -443,8 +429,8 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </div>
   </div>
 
-  <!-- MODAL: TICKET DETAIL (client ticket: conversation + files, admin-managed) -->
-  <div id="ticket-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODAL: TICKET DETAIL -->
+  <div id="ticket-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tdetail-subject">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5 flex-wrap">
@@ -452,7 +438,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
           <h3 id="tdetail-subject" class="text-base font-extrabold text-brand-slate"></h3>
           <span id="tdetail-state"></span>
         </div>
-        <button onclick="closeModal('ticket-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('ticket-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
@@ -508,14 +494,15 @@ app.post('/api/webhooks/paypal', async (req, res) => {
       </div>
     </div>
   </div>
-    <!-- MODAL 3: CREATE MANUAL LEAD -->
-      <div id="new-lead-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
-          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-brand-slate">Create manual CRM lead + pay link</h3>
-        <button onclick="closeModal('new-lead-modal')" class="text-slate-500 hover:text-slate-800 text-lg font-bold">&times;</button>
+
+  <!-- MODAL: CREATE MANUAL LEAD -->
+  <div id="new-lead-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="new-lead-title">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 id="new-lead-title" class="text-base font-extrabold text-brand-slate">Create manual CRM lead + pay link</h3>
+        <button onclick="closeModal('new-lead-modal')" class="text-slate-500 hover:text-slate-800 text-lg font-bold" aria-label="Close">&times;</button>
       </div>
-      <form onsubmit="handleManualLead(event)" class="p-6 space-y-4">
+      <form onsubmit="handleManualLead(event)" class="p-6 space-y-4" novalidate>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div><label class="block text-xs font-semibold text-slate-700 mb-1">Client name *</label><input id="m-name" type="text" required placeholder="David Miller" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" /></div>
           <div><label class="block text-xs font-semibold text-slate-700 mb-1">Client email *</label><input id="m-email" type="email" required placeholder="david@agency.co" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" /></div>
@@ -527,28 +514,28 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Service package *</label>
           <select id="m-service" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
             <option>Emergency Bug Fix — $29/30-min</option>
-            <option>Speed & Security Audit — $49/hr</option>
+            <option>Speed &amp; Security Audit — $49/hr</option>
             <option>Priority Rescue / Care Setup — $99/yr</option>
             <option>Custom Quote / MCP</option>
           </select></div>
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Scope / notes</label><textarea id="m-details" rows="2" placeholder="Inbound Teams/phone inquiry…" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea></div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('new-lead-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold">Create lead & pay link</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold">Create lead &amp; pay link</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 4: ADMIN SEND PAY LINK (client dashboard payment request) -->
-  <div id="pay-link-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODAL: ADMIN SEND PAY LINK -->
+  <div id="pay-link-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ppl-modal-title">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Send Pay Link to Client</h3>
+          <h3 id="ppl-modal-title" class="text-base font-extrabold text-slate-900">Send Pay Link to Client</h3>
           <p class="text-xs text-slate-500 mt-0.5">Client sees a Pay button on their support dashboard with this exact amount.</p>
         </div>
-        <button onclick="closeModal('pay-link-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('pay-link-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 space-y-4">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -569,7 +556,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="setQuickAmount(29, '30-Min Emergency Fix')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$29 emergency</button>
-          <button type="button" onclick="setQuickAmount(50, 'Speed & Security Audit')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$50 audit</button>
+          <button type="button" onclick="setQuickAmount(50, 'Speed &amp; Security Audit')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$50 audit</button>
           <button type="button" onclick="setQuickAmount(100, 'Priority Rescue')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$100 rescue</button>
         </div>
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 leading-relaxed">
@@ -583,8 +570,8 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </div>
   </div>
 
-  <script src="js/ops-portal.js?v=20261206c" defer></script>
-<script src="js/i18n-engine.js?v=20261206a" defer></script>
-<script src="js/lang.js?v=20261206g" defer></script>
+  <script src="js/ops-portal.js?v=20261208e" defer></script>
+  <script src="js/i18n-engine.js?v=20261206a" defer></script>
+  <script src="js/lang.js?v=20261206g" defer></script>
 </body>
 </html>

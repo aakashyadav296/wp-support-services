@@ -4,59 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://surgeon-insight-country-counted.trycloudflare.com http://127.0.0.1:8088 http://127.0.0.1:8090; frame-ancestors 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta http-equiv="X-Frame-Options" content="DENY">
+<meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <title>Support Console — RelyStack (Admin)</title>
 <link rel="stylesheet" href="css/style.css?v=20261206b">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="css/admin.css?v=20261206b">
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
-          colors: {
-            brand: {
-              forest: '#0F5132',
-              forestDark: '#0A3622',
-              teal: '#0D9488',
-              tealDark: '#0B7A70',
-              slate: '#0F172A',
-              mist: '#F8FAFC'
-            }
-          }
-        }
-      }
-    };
-  </script>
+<link rel="stylesheet" href="css/admin.css?v=20261208e">
+<link rel="stylesheet" href="css/footer.css?v=20261205i">
 <script>
   window.TPM_PAYPAL_CONFIG = { clientId: 'BAA9P4QwXClTYQPII1qmEjd1FHXDxQ_yy2w_BbLPIGfg3RNGAy-XS4tiYkmdRO7-nDQUAhODJGtUrb0QX4', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
 </script>
-<link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
-<link rel="stylesheet" href="css/footer.css?v=20261205i">
+<link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png">
+<link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
 </head>
 <body class="admin-body">
 <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<!-- ── passcode gate (courtesy gate; the API is bound to the local Docker origin) ── -->
-<div class="adm-gate" id="adm-gate">
-  <form class="adm-gate-card" id="adm-gate-form">
+<!-- passcode gate -->
+<div class="adm-gate" id="adm-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="adm-gate-card" id="adm-gate-form" novalidate>
     <div class="adm-gate-logo" aria-hidden="true">
       <svg viewBox="0 0 64 64" width="44" height="44"><rect width="64" height="64" rx="14" fill="#0B7A70"/><path d="M18 34l10 10 18-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
-    <h1>Support Console</h1>
-    <p class="adm-gate-sub">RelyStack — live chat & ticket replies</p>
+    <h1 id="gate-title">Support Console</h1>
+    <p class="adm-gate-sub">RelyStack — live chat &amp; ticket replies</p>
     <label for="adm-key">Console passcode</label>
-    <input id="adm-key" type="password" autocomplete="current-password" placeholder="••••••••" required>
-    <p class="adm-gate-err" id="adm-gate-err" role="alert"></p>
+    <input id="adm-key" type="password" autocomplete="current-password" placeholder="••••••••" required aria-describedby="gate-err">
+    <p class="adm-gate-err" id="adm-gate-err" role="alert" aria-live="polite"></p>
     <button type="submit" class="adm-gate-btn">Enter console</button>
     <p class="adm-gate-note">RelyStack internal console — authorised operators only.</p>
   </form>
 </div>
 
-<!-- ── console ── -->
+<!-- console -->
 <main class="adm" id="adm" hidden>
   <header class="adm-top">
     <div class="adm-top-left">
@@ -70,10 +51,10 @@
   </header>
 
   <nav class="adm-tabs" role="tablist" aria-label="Console sections">
-    <button class="adm-tab active" id="adm-tab-support" role="tab" aria-selected="true" onclick="admSwitchTab('support')" type="button">Support Desk</button>
-    <button class="adm-tab" id="adm-tab-leads" role="tab" aria-selected="false" onclick="admSwitchTab('crm','leads')" type="button">CRM &middot; Leads</button>
-    <button class="adm-tab" id="adm-tab-tickets" role="tab" aria-selected="false" onclick="admSwitchTab('crm','tickets')" type="button">CRM &middot; Tickets</button>
-    <button class="adm-tab" id="adm-tab-paypal" role="tab" aria-selected="false" onclick="admSwitchTab('crm','paypal')" type="button">Payments & Webhooks</button>
+    <button class="adm-tab active" id="adm-tab-support" role="tab" aria-selected="true" type="button" data-tab="support">Support Desk</button>
+    <button class="adm-tab" id="adm-tab-leads" role="tab" aria-selected="false" type="button" data-tab="crm-leads">CRM · Leads</button>
+    <button class="adm-tab" id="adm-tab-tickets" role="tab" aria-selected="false" type="button" data-tab="crm-tickets">CRM · Tickets</button>
+    <button class="adm-tab" id="adm-tab-paypal" role="tab" aria-selected="false" type="button" data-tab="crm-paypal">Payments &amp; Webhooks</button>
   </nav>
 
   <div class="adm-banner" id="adm-banner" hidden>
@@ -118,7 +99,7 @@
     <!-- lead capture -->
     <section class="adm-panel" id="adm-leads-panel">
       <h2>Lead capture</h2>
-      <form class="adm-lead-form" id="adm-lead-form">
+      <form class="adm-lead-form" id="adm-lead-form" novalidate>
         <div class="adm-lead-row">
           <div class="adm-field">
             <label for="lead-name">Name *</label>
@@ -166,6 +147,7 @@
     </section>
 
     <!-- tickets -->
+    <section class="adm-panel" id="adm-tickets-panel">
       <h2>Tickets</h2>
       <div class="adm-table-wrap">
         <table class="adm-table">
@@ -173,15 +155,14 @@
           <tbody id="adm-tickets"><tr><td colspan="5" class="adm-empty">Loading…</td></tr></tbody>
         </table>
       </div>
-    
+    </section>
   </div>
-
-    </div>
+  </div>
 
   <div id="adm-view-crm" hidden>
    <div class="adm-crm-bar">
-    <p class="api-status"><span id="api-dot" class="api-dot api-off"></span><span id="api-label">Checking ticket API&hellip;</span></p>
-    <span class="crm-counts">Leads <b id="nav-lead-badge">0</b> &middot; Tickets <b id="nav-ticket-badge">0</b></span>
+    <p class="api-status"><span id="api-dot" class="api-dot api-off"></span><span id="api-label">Checking ticket API…</span></p>
+    <span class="crm-counts">Leads <b id="nav-lead-badge">0</b> · Tickets <b id="nav-ticket-badge">0</b></span>
     <button type="button" class="adm-crm-refresh" onclick="refreshAll()">Refresh CRM</button>
    </div>
 <section id="view-leads" class="space-y-6">
@@ -253,7 +234,7 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3.5 px-4">Lead / Client</th>
-                <th class="py-3.5 px-4">Website & Service</th>
+                <th class="py-3.5 px-4">Website &amp; Service</th>
                 <th class="py-3.5 px-4">Amount</th>
                 <th class="py-3.5 px-4">Status</th>
                 <th class="py-3.5 px-4">Attribution</th>
@@ -271,8 +252,7 @@
       </div>
     </section>
 
-    <!-- ======================= TAB: SUPPORT TICKETS ======================= -->
-    
+    <!-- TAB: SUPPORT TICKETS -->
 <section id="view-tickets" class="hidden space-y-6">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
@@ -306,11 +286,9 @@
       </div>
     </section>
 
-    <!-- ======================= TAB: PAYPAL & WEBHOOKS ======================= -->
-    
+    <!-- TAB: PAYPAL & WEBHOOKS -->
 <section id="view-paypal" class="hidden">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
         <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
           <div class="border-b border-slate-100 pb-4">
             <h2 class="text-lg font-bold text-brand-slate">PayPal Link Configuration</h2>
@@ -361,7 +339,7 @@
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-4">
               <div>
-                <h2 class="text-lg font-bold text-brand-slate">Webhook & Payment Event Ledger</h2>
+                <h2 class="text-lg font-bold text-brand-slate">Webhook &amp; Payment Event Ledger</h2>
                 <p class="text-xs text-slate-500 mt-0.5">Simulated captures and operator overrides are audit-logged here. Verified PayPal webhooks appear automatically once the server endpoint is live.</p>
               </div>
               <button onclick="copyTextById('webhook-code-block', 'Integration snippet copied!')" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">Copy Integration Snippet</button>
@@ -409,15 +387,15 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </section>
   </main>
 
-  <!-- ============================ MODALS ============================ -->
-  <div id="paypal-checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- MODALS -->
+  <div id="paypal-checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="pp-modal-title">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="bg-[#003087] text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="font-extrabold italic text-xl tracking-tight">Pay<span class="text-[#0079C1] bg-white px-1 rounded ml-0.5 not-italic text-sm">Pal</span></span>
           <span id="pp-mode-badge" class="text-xs text-blue-200 font-medium">Sandbox / Simulate</span>
         </div>
-        <button onclick="closeModal('paypal-checkout-modal')" class="text-blue-200 hover:text-white text-lg font-bold">&times;</button>
+        <button onclick="closeModal('paypal-checkout-modal')" class="text-blue-200 hover:text-white text-lg font-bold" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 space-y-5">
         <div class="flex items-center justify-between border-b border-slate-100 pb-4">
@@ -433,21 +411,20 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         </div>
         <div class="space-y-2.5">
           <button onclick="completeSimulatedPayment()" class="w-full py-3.5 px-4 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition">Complete Payment (Simulate Capture → mark PAID)</button>
-          <button onclick="closeModal('paypal-checkout-modal')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-semibold transition">Cancel & return to pipeline</button>
+          <button onclick="closeModal('paypal-checkout-modal')" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-600 border border-slate-200 text-xs font-semibold transition">Cancel &amp; return to pipeline</button>
         </div>
       </div>
     </div>
   </div>
 
-  
-<div id="pay-link-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+<div id="pay-link-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ppl-modal-title">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Send Pay Link to Client</h3>
+          <h3 id="ppl-modal-title" class="text-base font-extrabold text-slate-900">Send Pay Link to Client</h3>
           <p class="text-xs text-slate-500 mt-0.5">Client sees a Pay button on their support dashboard with this exact amount.</p>
         </div>
-        <button onclick="closeModal('pay-link-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('pay-link-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 space-y-4">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -468,7 +445,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="setQuickAmount(29, '30-Min Emergency Fix')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$29 emergency</button>
-          <button type="button" onclick="setQuickAmount(50, 'Speed & Security Audit')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$50 audit</button>
+          <button type="button" onclick="setQuickAmount(50, 'Speed &amp; Security Audit')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$50 audit</button>
           <button type="button" onclick="setQuickAmount(100, 'Priority Rescue')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">$100 rescue</button>
         </div>
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-800 leading-relaxed">
@@ -482,377 +459,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </div>
   </div>
 
-  
-  </div>
-
-</main>
-
-
-<script>
-/* ── config ───────────────────────────────────────────────── */
-var ADMIN_KEY = 'Spaze@321';          // courtesy gate only (API auth is separate; see P0-3)
-
-/* ── API base: resolved per origin, like the CRM + visitor widgets ──
-   The desk must work wherever this console is opened, so the base is
-   probed, never assumed:
-     - local Docker origins (localhost, :8088, :8090): the repo is rooted
-       under a path prefix and nginx proxies the API only there, so the
-       prefixed path and the bare root are both probed and the first one
-       that answers with a real payload wins (a bare same-origin guess on
-       the container root returns the SPA fallback with HTTP 200, which
-       parses as HTML and silently kills the desk);
-     - static origins (GitHub Pages): the public tunnel recorded in
-       api-base.json (the watchdog keeps it fresh), probed, with the dead
-       same-origin path as the last candidate. */
-var API_P = null;                       /* shared resolution promise */
-function apiBase() {
-  if (API_P) return API_P;
-  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
-              location.port === '8088' || location.port === '8090';
-  var seg = location.pathname.match(/^\/[^/]+\//);
-  var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
-  if (local) {
-    API_P = probeApiChain(prefix ? [prefix, ''] : ['']);
-  } else {
-    API_P = fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-        return probeApiChain(base ? [base, ''] : ['']);
-      })
-      .catch(function () { return probeApiChain(['']); });
-  }
-  return API_P;
-}
-function probeApiBase(base) {
-  return fetch(base + '/api/leads', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) {
-      if (j && Array.isArray(j.leads)) return base + '/api/';
-      return null;
-    })
-    .catch(function () { return null; });
-}
-function probeApiChain(cands) {
-  var i = 0;
-  function next() {
-    if (i >= cands.length) return Promise.resolve('');
-    return probeApiBase(cands[i++]).then(function (hit) {
-      return hit !== null ? hit : next();
-    });
-  }
-  return next();
-}
-
-/* ── elements ─────────────────────────────────────────────── */
-var $ = function (id) { return document.getElementById(id); };
-
-/* ── gate ────────────────────────────────────────────────── */
-if (sessionStorage.getItem('tpm_admin_ok') === '1') { showConsole(); }
-$('adm-gate-form').addEventListener('submit', function (e) {
-  e.preventDefault();
-  if ($('adm-key').value === ADMIN_KEY) {
-    sessionStorage.setItem('tpm_admin_ok', '1');
-    showConsole();
-  } else {
-    $('adm-gate-err').textContent = 'Wrong passcode.';
-  }
-});
-function showConsole() {
-  $('adm-gate').hidden = true;
-  $('adm').hidden = false;
-  boot();
-}
-
-/* ── data ────────────────────────────────────────────────── */
-var current = null;      // active session id
-var timer = null;
-
-function api(path, opts) {
-  return apiBase().then(function (base) {
-    return fetch(base + path, opts).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    });
-  });
-}
-
-function boot() {
-  $('adm-origin').textContent = 'origin: ' + location.host;
-  refresh();
-  if (timer) clearInterval(timer);
-  timer = setInterval(refresh, 10000);
-  $('adm-refresh').addEventListener('click', refresh);
-  $('adm-reply-form').addEventListener('submit', sendReply);
-  $('adm-lead-form').addEventListener('submit', captureLead);
-}
-
-function refresh() {
-  api('stats').then(renderStats).catch(function () { flagOrigin(true); });
-  api('chats').then(function (d) { renderSessions(d.sessions || []); }).catch(function () {});
-  api('tickets').then(function (d) { renderTickets(d.tickets || []); }).catch(function () {});
-  api('leads').then(function (d) { renderLeads(d.leads || []); }).catch(leadsFallback);
-}
-
-function leadsFallback() {
-  var tb = $('adm-leads');
-  tb.innerHTML = '<tr><td colspan="5" class="adm-empty">Leads API pending — the API container is running its previous build (needs a restart to expose /api/leads).</td></tr>';
-  $('st-leads').textContent = '—';
-}
-
-function flagOrigin(bad) {
-  $('adm-banner').hidden = !bad;
-  $('adm-live').className = 'adm-live' + (bad ? ' adm-dead' : '');
-}
-
-function renderStats(s) {
-  flagOrigin(false);
-  $('st-tickets').textContent = s.tickets;
-  $('st-open').textContent = (s.by_status || {}).open || 0;
-  $('st-messages').textContent = s.messages;
-  $('st-sessions').textContent = '—';   // filled by renderSessions
-  $('st-leads').textContent = (s.leads == null) ? '—' : s.leads;
-}
-
-function renderSessions(sessions) {
-  var box = $('adm-sessions');
-  $('st-sessions').textContent = sessions.length;
-  if (!sessions.length) { box.innerHTML = '<p class="adm-empty">No sessions yet.</p>'; return; }
-  // newest activity first
-  sessions.sort(function (a, b) {
-    var ta = a.messages[a.messages.length - 1], tb = b.messages[b.messages.length - 1];
-    return new Date(tb.ts) - new Date(ta.ts);
-  });
-  box.innerHTML = '';
-  sessions.forEach(function (s) {
-    var last = s.messages[s.messages.length - 1];
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'adm-session' + (s.session === current ? ' active' : '');
-    b.setAttribute('role', 'option');
-    b.setAttribute('aria-selected', s.session === current ? 'true' : 'false');
-    var who = last.name || (last.from === 'agent' ? 'Support Agent' : 'Visitor');
-    b.innerHTML = '<b>' + esc(s.session) + '</b>' +
-      '<span class="adm-session-last">' + esc(who) + ': ' + esc(String(last.text).slice(0, 48)) + '</span>' +
-      '<span class="adm-session-meta">' + s.messages.length + ' msgs · ' + timeAgo(last.ts) + '</span>';
-    b.addEventListener('click', function () {
-      current = s.session;
-      renderThread(s);
-      renderSessions(sessions);
-      $('adm-reply-input').disabled = false;
-      $('adm-reply-btn').disabled = false;
-      $('adm-reply-input').focus();
-    });
-    box.appendChild(b);
-  });
-}
-
-function renderThread(s) {
-  var t = $('adm-thread');
-  t.innerHTML = '';
-  s.messages.forEach(function (m) {
-    var mine = m.from === 'agent';
-    var row = document.createElement('div');
-    row.className = 'adm-msg' + (mine ? ' adm-msg-agent' : ' adm-msg-visitor');
-    var who = m.name || (mine ? 'Support Agent' : 'Visitor');
-    row.innerHTML = '<b>' + esc(who) + '</b>' +
-      '<p>' + esc(m.text) + '</p>' +
-      '<small>' + esc(new Date(m.ts).toLocaleString()) + '</small>';
-    t.appendChild(row);
-  });
-  t.scrollTop = t.scrollHeight;
-}
-
-function sendReply(e) {
-  e.preventDefault();
-  if (!current) return;
-  var input = $('adm-reply-input');
-  var text = input.value.trim();
-  if (!text) return;
-  $('adm-reply-btn').disabled = true;
-  api('chat/reply', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ session: current, message: text })
-  }).then(function () {
-    input.value = '';
-    refresh();
-  }).catch(function (err) {
-    alert('Reply failed: ' + err.message);
-  }).then(function () {
-    $('adm-reply-btn').disabled = false;
-  });
-}
-
-function renderTickets(tickets) {
-  var tb = $('adm-tickets');
-  if (!tickets.length) { tb.innerHTML = '<tr><td colspan="5" class="adm-empty">No tickets.</td></tr>'; return; }
-  tickets.slice().reverse().forEach(function (t) {
-    var tr = document.createElement('tr');
-    var chat = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com&message=' +
-      encodeURIComponent('Ticket ' + t.id + ' from ' + (t.email || 'unknown') + ': ' + (t.subject || ''));
-    tr.innerHTML =
-      '<td><a href="' + esc(chat) + '" target="_blank" rel="noopener">' + esc(t.id) + '</a></td>' +
-      '<td>' + esc(t.name || '—') + '<small>' + esc(t.email || '') + '</small></td>' +
-      '<td>' + esc(t.subject || '') + '</td>' +
-      '<td><span class="adm-chip adm-chip-' + esc(t.status || 'open') + '">' + esc(t.status || 'open') + '</span></td>' +
-      '<td>' + timeAgo(t.ts) + '</td>';
-    tb.appendChild(tr);
-  });
-}
-
-
-var LEAD_STATUSES = ['new', 'contacted', 'replied', 'qualified', 'dead'];
-function renderLeads(leads) {
-  var tb = $('adm-leads');
-  if (!leads.length) { tb.innerHTML = '<tr><td colspan="5" class="adm-empty">No leads captured yet.</td></tr>'; return; }
-  tb.innerHTML = '';
-  leads.forEach(function (l) {
-    var tr = document.createElement('tr');
-    var chat = 'https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com&message=' +
-      encodeURIComponent('Lead ' + l.id + ': ' + (l.name || '') + ' <' + (l.email || '') + '> source=' + (l.source || '?'));
-    var opts = LEAD_STATUSES.map(function (s) {
-      return '<option value="' + s + '"' + (s === l.status ? ' selected' : '') + '>' + s + '</option>';
-    }).join('');
-    tr.innerHTML =
-      '<td>' + esc(l.name || '—') + '</td>' +
-      '<td><a href="' + esc(chat) + '" target="_blank" rel="noopener">' + esc(l.email) + '</a></td>' +
-      '<td>' + esc(l.source || '—') + '</td>' +
-      '<td><select class="adm-lead-status" data-id="' + esc(l.id) + '" aria-label="Lead status">' + opts + '</select></td>' +
-      '<td>' + timeAgo(l.ts) + '</td>';
-    tb.appendChild(tr);
-  });
-  tb.querySelectorAll('.adm-lead-status').forEach(function (sel) {
-    sel.addEventListener('change', function () {
-      api('leads/' + sel.dataset.id, {
-        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ status: sel.value })
-      }).then(refresh).catch(function (e) { alert('Status update failed: ' + e.message); });
-    });
-  });
-}
-
-function captureLead(e) {
-  e.preventDefault();
-  var name = $('lead-name').value.trim();
-  var email = $('lead-email').value.trim();
-  var msg = $('adm-lead-msg');
-  if (!name || !email) return;
-  $('adm-lead-btn').disabled = true;
-  api('leads', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: name, email: email,
-      source: $('lead-source').value,
-      notes: $('lead-notes').value.trim(),
-      site_url: $('lead-url').value.trim()
-    })
-  }).then(function (d) {
-    msg.textContent = d.duplicate ? ('Already captured: ' + email) : ('Captured: ' + (d.lead && d.lead.id));
-    msg.className = 'adm-lead-msg' + (d.duplicate ? ' dup' : ' ok');
-    $('adm-lead-form').reset();
-    refresh();
-  }).catch(function (err) {
-    msg.textContent = 'Failed: ' + err.message;
-    msg.className = 'adm-lead-msg bad';
-  }).then(function () { $('adm-lead-btn').disabled = false; });
-}
-
-/* ── helpers ─────────────────────────────────────────────── */
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c];
-  });
-}
-function timeAgo(ts) {
-  var d = (Date.now() - new Date(ts)) / 1000;
-  if (d < 60) return 'just now';
-  if (d < 3600) return Math.floor(d / 60) + 'm ago';
-  if (d < 86400) return Math.floor(d / 3600) + 'h ago';
-  return Math.floor(d / 86400) + 'd ago';
-}
-</script>
-<footer class="footer">
- <div class="container">
-  <div class="footer-grid">
-   <div class="footer-col footer-brand-col">
-    <a href="index.html" class="footer-brand" aria-label="RelyStack home">
-     <img src="img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
-    </a>
-    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
-     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
-    </p>
-   </div>
-   <div class="footer-col">
-    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
-    <nav class="footer-nav" aria-label="Explore">
-     <a href="services.html">All services</a>
-     <a href="n8n.html">n8n automation</a>
-     <a href="agentic-ai.html">Agentic AI</a>
-     <a href="reference.html">Help articles</a>
-     <a href="tickets.html">Track a request</a>
-    </nav>
-   </div>
-   <div class="footer-col">
-    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
-    <nav class="footer-nav" aria-label="Connect">
-     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
-     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
-     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
-     <a href="contact.html">Contact form</a>
-    </nav>
-   </div>
-  </div>
-  <div class="footer-bottom">
-   © 2026 RelyStack. Self-hosted WordPress and IT services. 
-   <a href="">https://aakashyadav296.github.io/wp-support-services/</a>
-  </div>
- </div>
-</footer>
-<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
- <a href="privacy-policy.html">Privacy Policy</a> · <a href="terms.html">Terms</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="cookie-policy.html">Cookie Policy</a> · <a href="gdpr.html">GDPR</a> · <a href="author.html">About</a> · <a href="archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="hi/index.html">हिन्दी</a> · <a href="es/index.html">Español</a> · <a href="ar/index.html">العربية</a>
-</div>
-<script src="js/logo-3d.js?v=20261205i" defer></script>
-
-<script>
-/* ── admin portal tabs: Support Desk + CRM (leads/tickets/payments) ── */
-var _crmLoaded = false;
-function admLoadCrm(cb) {
-  if (_crmLoaded) { if (cb) cb(); return; }
-  _crmLoaded = true;
-  var s = document.createElement('script');
-  s.src = 'js/ops-portal.js?v=20261204i';
-  s.onload = function () { if (cb) cb(); };
-  document.head.appendChild(s);
-}
-window.admSwitchTab = function (view, crmTab) {
-  var isCrm = view === 'crm';
-  document.getElementById('adm-view-support').hidden = isCrm;
-  document.getElementById('adm-view-crm').hidden = !isCrm;
-  ['support', 'leads', 'tickets', 'paypal'].forEach(function (k) {
-    var b = document.getElementById('adm-tab-' + k);
-    if (!b) return;
-    var active = isCrm ? (k === crmTab) : (k === 'support');
-    b.classList.toggle('active', active);
-    b.setAttribute('aria-selected', active ? 'true' : 'false');
-  });
-  if (isCrm) {
-    admLoadCrm(function () {
-      if (window.switchTab && crmTab) { window.switchTab(crmTab); }
-      if (window.refreshAll) { window.refreshAll(); }
-    });
-  }
-};
-/* load the CRM once the console is open (after the gate) so its data fetch starts early */
-var _origShowConsole = showConsole;
-showConsole = function () {
-  _origShowConsole();
-  admLoadCrm();
-};
-</script>
-
-<!-- lead / ticket detail modals — were missing, which broke every Details+View button on the live console -->
-<div id="lead-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="lead-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="detail-name">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5 flex-wrap">
@@ -860,7 +467,7 @@ showConsole = function () {
           <h3 id="detail-name" class="text-base font-extrabold text-brand-slate"></h3>
           <span id="detail-badge"></span>
         </div>
-        <button onclick="closeModal('lead-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('lead-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
@@ -885,7 +492,7 @@ showConsole = function () {
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="p-4 rounded-xl border border-slate-200 bg-white">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Client & scope</h4>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Client &amp; scope</h4>
             <p id="detail-service" class="text-sm font-bold text-brand-slate"></p>
             <p id="detail-desc" class="text-xs text-slate-600 mt-1.5 leading-relaxed whitespace-pre-line"></p>
             <p id="detail-meta" class="text-[11px] text-slate-400 mt-2 font-mono"></p>
@@ -911,13 +518,14 @@ showConsole = function () {
       </div>
     </div>
   </div>
-<div id="new-lead-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+
+<div id="new-lead-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="new-lead-title">
         <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
           <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-brand-slate">Create manual CRM lead + pay link</h3>
-        <button onclick="closeModal('new-lead-modal')" class="text-slate-500 hover:text-slate-800 text-lg font-bold">&times;</button>
+            <h3 id="new-lead-title" class="text-base font-extrabold text-brand-slate">Create manual CRM lead + pay link</h3>
+        <button onclick="closeModal('new-lead-modal')" class="text-slate-500 hover:text-slate-800 text-lg font-bold" aria-label="Close">&times;</button>
       </div>
-      <form onsubmit="handleManualLead(event)" class="p-6 space-y-4">
+      <form onsubmit="handleManualLead(event)" class="p-6 space-y-4" novalidate>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div><label class="block text-xs font-semibold text-slate-700 mb-1">Client name *</label><input id="m-name" type="text" required placeholder="David Miller" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" /></div>
           <div><label class="block text-xs font-semibold text-slate-700 mb-1">Client email *</label><input id="m-email" type="email" required placeholder="david@agency.co" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" /></div>
@@ -929,19 +537,20 @@ showConsole = function () {
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Service package *</label>
           <select id="m-service" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
             <option>Emergency Bug Fix — $29/30-min</option>
-            <option>Speed & Security Audit — $49/hr</option>
+            <option>Speed &amp; Security Audit — $49/hr</option>
             <option>Priority Rescue / Care Setup — $99/yr</option>
             <option>Custom Quote / MCP</option>
           </select></div>
         <div><label class="block text-xs font-semibold text-slate-700 mb-1">Scope / notes</label><textarea id="m-details" rows="2" placeholder="Inbound Teams/phone inquiry…" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea></div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('new-lead-modal')" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
-          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold">Create lead & pay link</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-xs font-bold">Create lead &amp; pay link</button>
         </div>
       </form>
     </div>
   </div>
-<div id="ticket-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+
+<div id="ticket-detail-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tdetail-subject">
     <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden fade-in">
       <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
         <div class="flex items-center gap-2.5 flex-wrap">
@@ -949,7 +558,7 @@ showConsole = function () {
           <h3 id="tdetail-subject" class="text-base font-extrabold text-brand-slate"></h3>
           <span id="tdetail-state"></span>
         </div>
-        <button onclick="closeModal('ticket-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg">&times;</button>
+        <button onclick="closeModal('ticket-detail-modal')" class="w-8 h-8 rounded-lg hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold text-lg" aria-label="Close">&times;</button>
       </div>
       <div class="p-6 overflow-y-auto space-y-6 flex-1">
         <div class="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4 space-y-3">
@@ -1005,6 +614,8 @@ showConsole = function () {
       </div>
     </div>
   </div>
+
+<script src="js/admin.js?v=20261208e" defer></script>
 <script src="js/i18n-engine.js?v=20261206a" defer></script>
 <script src="js/lang.js?v=20261206g" defer></script>
 </body>

@@ -1,6 +1,7 @@
 /* ─────────────────────────────────────────────────────────────
    ADMIN SUPPORT CONSOLE — dark ops console, one accent (#14B8A6).
    Local Docker origin only (the API is not on GitHub Pages).
+   Version: 20261208e — CSP hardened, no external deps.
    ───────────────────────────────────────────────────────────── */
 .admin-body {
   --bg: #0a0e14; --surface: #11161f; --surface-2: #161c28; --line: #232b3a;

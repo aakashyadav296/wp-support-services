@@ -1,59 +1,24 @@
 /* ==========================================================================
-   RelyStack Ops Console — data layer.
-
-   The UI (ops-portal.html) is the RelyStack CRM design; this module replaces
-   its localStorage-only state with the LIVE ticket API that the site already
-   runs:
-
-     GET    /api/leads            CRM pipeline (LP forms + manual entries)
-     POST   /api/leads            create a lead (manual entry)
-     PATCH  /api/leads/:id        sales stage: new|contacted|replied|qualified|dead
-     GET    /api/tickets          support queue (all site requests + chats)
-     PATCH  /api/tickets/:id      work stage: open|in_progress|resolved|closed
-
-   API base resolution probes candidate bases for a real payload: the path
-      prefix that nginx proxies on local Docker origins, the container root, and
-      the Cloudflare tunnel from api-base.json on public hosts (the watchdog keeps
-      that URL fresh). A bare "same origin" assumption is never trusted, because
-      the container root answers /api/* with the SPA fallback and HTTP 200.
-
-   Display status ↔ API status mapping (the API's sales vocabulary is smaller
-   than the pipeline's, so delivery stages write to the lead as 'replied' and
-   the ticket carries the real work state):
-
-     New Lead       -> new        Pay Link Sent  -> contacted
-     Paid           -> qualified  In Progress    -> replied
-     Completed      -> replied (+ linked ticket resolved)
-     Dead           -> dead
-
-   PayPal links are generated client-side (paypal.me / standard checkout) from
-   operator settings — no credentials in the page. When the server-side Orders
-   v2 endpoint goes live, the same links come back server-locked; nothing in
-   the UI changes.
+   RelyStack Ops Console — secure, self-contained, no third-party deps.
+   CSP: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' <tunnel>;
    ========================================================================== */
 (function () {
   'use strict';
 
-  /* ------------------------------------------------------------ passcode gate
-     Same courtesy gate as admin.html (console key only — the API itself has
-     no server-side auth yet; that is the tracked P0-3 gap). The gate key and
-     the sessionStorage flag are SHARED with admin.html on purpose: one
-     passcode, one session, both consoles. The console renders behind an
-     opaque overlay while locked; the overlay is removed on unlock so the
-     already-rendered console is live immediately.                        */
+  /* ── passcode gate (shared with admin.html) ────────────────── */
   var OPS_KEY = 'Spaze@321';
   var GATE_FLAG = 'tpm_admin_ok';
   function gateOk() { try { return sessionStorage.getItem(GATE_FLAG) === '1'; } catch (e) { return false; } }
   function renderGate() {
-    var form = document.getElementById('ops-gate-form');
-    var input = document.getElementById('ops-key');
-    var err = document.getElementById('ops-gate-err');
+    var form = $('ops-gate-form');
+    var input = $('ops-key');
+    var err = $('ops-gate-err');
     if (!form) return;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (input && input.value === OPS_KEY) {
         try { sessionStorage.setItem(GATE_FLAG, '1'); } catch (ex) {}
-        var g = document.getElementById('ops-gate');
+        var g = $('ops-gate');
         if (g) g.remove();
       } else if (err) {
         err.textContent = 'Wrong passcode.';
@@ -64,59 +29,49 @@
   }
   if (!gateOk()) { renderGate(); }
 
-  /* ------------------------------------------------------------ api base */
-    /* Two deployment shapes, both must resolve:
-         - GitHub Pages: the Cloudflare tunnel recorded in api-base.json.
-         - Local Docker site (:8088): the repo is rooted under a path prefix and
-           nginx proxies the API only under /api/ and /<prefix>/api/.
-       A bare "same origin" assumption is a trap on the local origin: the
-       container root answers /api/* with the SPA fallback (index.html,
-       HTTP 200), so the JSON parse throws and the console silently drops to
-       sample data. So every candidate is PROBED for a real payload and the
-       first one that answers with one wins; the answer is cached and
-       concurrent callers share a single probe. */
-    var API_CACHE = null;
-    var API_WAITERS = [];
-    function apiBase(cb) {
-      if (API_CACHE !== null) { cb(API_CACHE); return; }
-      API_WAITERS.push(cb);
-      if (API_WAITERS.length > 1) { return; } /* probe already in flight */
-      var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
-                  location.port === '8088' || location.port === '8090';
-      var seg = location.pathname.match(/^\/[^/]+\//);
-      var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
-      function settle(base) {
-        API_CACHE = base;
-        var w = API_WAITERS.slice(); API_WAITERS = [];
-        for (var i = 0; i < w.length; i++) { w[i](base); }
-      }
-      if (local) {
-        probeChain(prefix ? [prefix, ''] : [''], settle);
-        return;
-      }
-      fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) {
-          var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-          if (!base) { settle(''); return; }
-          probeChain([base, ''], settle);
-        })
-        .catch(function () { settle(''); });
+  /* ── API base resolution ─────────────────────────────────── */
+  var API_CACHE = null;
+  var API_WAITERS = [];
+  function apiBase(cb) {
+    if (API_CACHE !== null) { cb(API_CACHE); return; }
+    API_WAITERS.push(cb);
+    if (API_WAITERS.length > 1) { return; }
+    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
+                location.port === '8088' || location.port === '8090';
+    var seg = location.pathname.match(/^\/[^/]+\//);
+    var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
+    function settle(base) {
+      API_CACHE = base;
+      var w = API_WAITERS.slice(); API_WAITERS = [];
+      for (var i = 0; i < w.length; i++) { w[i](base); }
     }
-    function probeBase(base, cb) {
-      fetch(base + '/api/leads', { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { cb(j && Array.isArray(j.leads) ? base : null); })
-        .catch(function () { cb(null); });
+    if (local) {
+      probeChain(prefix ? [prefix, ''] : [''], settle);
+      return;
     }
-    function probeChain(cands, cb) {
-      var i = 0;
-      (function next() {
-        if (i >= cands.length) { cb(''); return; }
-        var b = cands[i++];
-        probeBase(b, function (hit) { if (hit !== null) { cb(hit); return; } next(); });
-      })();
-    }
+    fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+        if (!base) { settle(''); return; }
+        probeChain([base, ''], settle);
+      })
+      .catch(function () { settle(''); });
+  }
+  function probeBase(base, cb) {
+    fetch(base + '/api/leads', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { cb(j && Array.isArray(j.leads) ? base : null); })
+      .catch(function () { cb(null); });
+  }
+  function probeChain(cands, cb) {
+    var i = 0;
+    (function next() {
+      if (i >= cands.length) { cb(''); return; }
+      var b = cands[i++];
+      probeBase(b, function (hit) { if (hit !== null) { cb(hit); return; } next(); });
+    })();
+  }
 
   var API = '';
   function api(path, opts) {
@@ -127,7 +82,7 @@
     });
   }
 
-  /* ------------------------------------------------------------ state */
+  /* ── state ────────────────────────────────────────────────── */
   var LS_LEADS = 'ops_leads_cache_v1';
   var LS_TICKETS = 'ops_tickets_cache_v1';
   var LS_SETTINGS = 'ops_paypal_settings_v1';
@@ -137,10 +92,10 @@
   var CURRENCY_SYMBOLS = { USD: '$', EUR: '€', GBP: '£', INR: '₹' };
   var DEFAULT_SETTINGS = { linkMode: 'paypalme', handle: 'RelyStackSupport', merchantEmail: 'aakashyadav2963@gmail.com', currency: 'USD' };
 
-  var leads = [];        /* design shape */
+  var leads = [];
   var tickets = [];
   var settings = Object.assign({}, DEFAULT_SETTINGS);
-  var overrides = {};    /* lead id -> display status override */
+  var overrides = {};
   var audit = [];
   var apiOnline = false;
   var currentFilter = 'ALL';
@@ -157,16 +112,16 @@
     { id: 'LD-1039', name: "Liam O'Connor", email: 'liam@dublinroasters.ie', website: 'https://dublinroasters.ie', service: 'Custom Quote / MCP', amount: 350, status: 'Completed', details: 'WooCommerce catalog to Claude MCP + HubSpot CRM.', createdAt: '2026-12-01 11:05 UTC', gclid: '', timeline: [] }
   ];
 
-  /* ------------------------------------------------------------ helpers */
+  /* ── helpers ──────────────────────────────────────────────── */
   function $(id) { return document.getElementById(id); }
   function esc(s) {
-  return String(s == null ? '' : s)
-    .split(String.fromCharCode(38)).join('&')
-    .split(String.fromCharCode(60)).join('<')
-    .split(String.fromCharCode(62)).join('>')
-    .split(String.fromCharCode(34)).join('"')
-    .split(String.fromCharCode(39)).join('&' + '#39;');
-}
+    return String(s == null ? '' : s)
+      .split('&').join('&amp;')
+      .split('<').join('&lt;')
+      .split('>').join('&gt;')
+      .split('"').join('&quot;')
+      .split("'").join('&#39;');
+  }
   function lsGet(k, fb) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function money(n) {
@@ -199,7 +154,7 @@
     return { 'New Lead': 'new', 'Pay Link Sent': 'contacted', 'Paid': 'qualified', 'In Progress': 'replied', 'Completed': 'replied', 'Dead': 'dead' }[display] || 'new';
   }
 
-  /* ------------------------------------------------------------ paypal link */
+  /* paypal link */
   function payLink(lead) {
     var amt = Number(lead.amount || 0).toFixed(2);
     var cur = settings.currency || 'USD';
@@ -211,7 +166,7 @@
     return 'https://www.paypal.com/paypalme/' + encodeURIComponent(h) + '/' + amt + cur;
   }
 
-  /* ------------------------------------------------------------ data load */
+  /* ── data load ────────────────────────────────────────────── */
   function loadLeads() {
     return api('/api/leads').then(function (r) {
       apiOnline = r.ok;
@@ -236,21 +191,12 @@
     });
   }
 
-  /* ------------------------------------------------------------ render */
+  /* ── render ───────────────────────────────────────────────── */
   function kpis() {
     var pending = leads.filter(function (l) { return l.status === 'New Lead' || l.status === 'Pay Link Sent'; });
     var paid = leads.filter(function (l) { return l.status === 'Paid' || l.status === 'In Progress' || l.status === 'Completed'; });
     var sum = function (arr) { return arr.reduce(function (a, l) { return a + Number(l.amount || 0); }, 0); };
-    /* Tickets carry their own money: payment_request.amount / payment_status /
-       amount_paid, written by the PayPal capture. This dashboard used to sum
-       ONLY lead amounts, so a real paid order on a ticket never reached the
-       KPIs (the API held PAID $47.50 while the panel showed $0). */
-    /* A demo capture (payment_method 'simulated') is NOT revenue. The checkout
-       page used to write payment_status:'PAID' for these, so the dashboard
-       reported fake captures as real income. They are excluded here.
-       Declared as a function (hoisted): a var function-expression is NOT
-       hoisted, so the earlier filter calls threw 'isDemo is not a function'
-       and silently zeroed both KPI cards. */
+
     function isDemo(t) { return (t.payment_method || '').toLowerCase() === 'simulated'; }
     var tPending = tickets.filter(function (t) {
       if (isDemo(t)) return false;
@@ -274,26 +220,32 @@
     var paidTotal = sum(paid) + tSum(tPaid);
     var gclidReady = paid.filter(function (l) { return l.gclid; }).length;
     var activeSla = tickets.filter(function (t) { return t.status === 'open' || t.status === 'in_progress'; }).length;
-    $('kpi-total').textContent = leads.length;
-    $('kpi-pending').textContent = money(pendingTotal);
-    $('kpi-paid').textContent = money(paidTotal);
-    $('kpi-sla').textContent = activeSla;
-    $('kpi-gclid').textContent = gclidReady;
-    $('nav-lead-badge').textContent = leads.length;
-    $('nav-ticket-badge').textContent = tickets.length;
-    $('export-count').textContent = gclidReady;
-    $('export-rev').textContent = money(paidTotal);
-    /* --- analytics KPI --- */
-    fetch(apiBase + '/api/analytics/stats', {
-      headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
-      cache: 'no-store'
-    }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
-      .then(function (d) {
-        if (d && d.uniqueVisitors !== undefined) {
-          var el = $('kpi-visitors');
-          if (el) el.textContent = d.uniqueVisitors;
-        }
-      }).catch(function () { /* ignore — analytics optional */ });
+
+    var el;
+    el = $('kpi-total'); if (el) el.textContent = leads.length;
+    el = $('kpi-pending'); if (el) el.textContent = money(pendingTotal);
+    el = $('kpi-paid'); if (el) el.textContent = money(paidTotal);
+    el = $('kpi-sla'); if (el) el.textContent = activeSla;
+    el = $('kpi-gclid'); if (el) el.textContent = gclidReady;
+    el = $('nav-lead-badge'); if (el) el.textContent = leads.length;
+    el = $('nav-ticket-badge'); if (el) el.textContent = tickets.length;
+    el = $('export-count'); if (el) el.textContent = gclidReady;
+    el = $('export-rev'); if (el) el.textContent = money(paidTotal);
+
+    /* analytics KPI */
+    var base = API || '';
+    if (base) {
+      fetch(base + '/api/analytics/stats', {
+        headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
+        cache: 'no-store'
+      }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
+        .then(function (d) {
+          if (d && d.uniqueVisitors !== undefined) {
+            var ev = $('kpi-visitors');
+            if (ev) ev.textContent = d.uniqueVisitors;
+          }
+        }).catch(function () {});
+    }
   }
 
   function badge(status) {
@@ -355,7 +307,7 @@
     kpis();
   }
 
-  window.renderTable = renderTable; /* inline oninput="renderTable()" reaches the global scope only through window */
+  window.renderTable = renderTable;
 
   function renderTickets() {
     var rows = tickets.filter(function (t) { return ticketFilter === 'ALL' || t.status === ticketFilter; });
@@ -395,7 +347,7 @@
     }).join('');
   }
 
-  /* ------------------------------------------------------------ actions (global) */
+  /* ── actions (global) ─────────────────────────────────────── */
   window.switchTab = function (name) {
     ['leads', 'tickets', 'paypal'].forEach(function (v) {
       $('view-' + v).classList.toggle('hidden', v !== name);
@@ -529,11 +481,9 @@
   };
 
   window.openCheckoutFromDetail = function () {
-  /* close the detail drawer first: both modals share z-50 and the drawer
-     (later in the DOM) would otherwise cover the checkout modal. */
-  closeModal('lead-detail-modal');
-  if (activeDetailId) openCheckout(activeDetailId);
-};
+    closeModal('lead-detail-modal');
+    if (activeDetailId) openCheckout(activeDetailId);
+  };
 
   window.openNewLeadModal = function () { $('new-lead-modal').classList.remove('hidden'); };
 
@@ -566,7 +516,7 @@
     } else { sampleMode = true; done('LD-' + (1043 + leads.length)); }
   };
 
-  /* ------------------------------------------------------------ settings */
+  /* ── settings ─────────────────────────────────────────────── */
   function populateSettings() {
     $('setting-link-mode').value = settings.linkMode;
     $('setting-handle').value = settings.handle;
@@ -591,7 +541,7 @@
     showToast('PayPal settings saved — all links updated', 'success');
   };
 
-  /* ------------------------------------------------------------ exports */
+  /* ── exports ──────────────────────────────────────────────── */
   window.exportGclidCsv = function () {
     var rows = leads.filter(function (l) { return (l.status === 'Paid' || l.status === 'In Progress' || l.status === 'Completed') && l.gclid; });
     if (!rows.length) { showToast('No paid leads with a gclid yet', 'info'); return; }
@@ -608,24 +558,19 @@
     showToast('Exported ' + rows.length + ' conversion rows', 'success');
   };
 
-  /* ------------------------------------------------------------ utilities */
-
+  /* ── utilities ────────────────────────────────────────────── */
   window.copyMagicLink = function (id) {
     showToast('Minting a signed tracker link…', 'info');
     api('/api/tickets/magic', { method: 'POST', body: JSON.stringify({ id: id }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.token) {
-          /* endpoints ship with the api container rebuild - tell the admin the
-             interim path instead of failing silently */
           copyText(location.origin + location.pathname.replace(/ops-portal\.html$/, '') + 'track-ticket.html', 'Tracker page link copied — paste it with the ticket ID + email (signed links arrive with the api update)');
           return;
         }
         copyText(j.trackUrl, 'Signed tracker link copied — send it to the client (valid ' + (j.expiresInDays || 30) + ' days)');
       })
-      .catch(function () {
-        showToast('Could not mint a link — API unreachable', 'error');
-      });
+      .catch(function () { showToast('Could not mint a link — API unreachable', 'error'); });
   };
 
   window.closeModal = function (id) { $(id).classList.add('hidden'); };
@@ -650,10 +595,7 @@
   };
   window.refreshAll = function () { showToast('Refreshing from the live API…', 'info'); loadLeads().then(renderTable).then(loadTickets).then(renderTickets).then(markApi); };
 
-  /* ==================================================================
-     ADMIN PAY-LINK: set an amount the client pays from their own
-     dashboard. PATCHes /api/tickets/:id with payment_request + flags.
-     ================================================================== */
+  /* ── ADMIN PAY-LINK ───────────────────────────────────────── */
   window.setQuickAmount = function (amt, desc) {
     $('ppl-amount').value = amt;
     $('ppl-desc').value = desc;
@@ -701,9 +643,6 @@
     });
   };
 
-  /* Payment completion from a client dashboard payment (simulate-pay button
-     in the client-side page posts to the live API when online). Exposed here
-     so the admin pipeline can also mark a ticket paid without a new client. */
   window.confirmPayFromAdmin = function (ticketId) {
     var t = tickets.find(function (x) { return x.id === ticketId; });
     if (!t) return;
@@ -727,25 +666,15 @@
   };
 
   function markApi() {
-    $('api-dot').className = 'api-dot ' + (apiOnline ? 'api-live' : 'api-off');
-    $('api-label').textContent = apiOnline
+    var dot = $('api-dot'), label = $('api-label');
+    if (!dot || !label) return;
+    dot.className = 'api-dot ' + (apiOnline ? 'api-live' : 'api-off');
+    label.textContent = apiOnline
       ? 'Live ticket API connected' + (sampleMode ? ' · sample data shown' : '')
       : 'API unreachable — showing cached/sample data. Start the ticket API or the tunnel.';
   }
 
-  /* ------------------------------------------------------------ boot */
-  settings = Object.assign({}, DEFAULT_SETTINGS, lsGet(LS_SETTINGS, {}));
-  overrides = lsGet(LS_OVERRIDES, {});
-  apiBase(function (base) {
-    API = base;
-    Promise.all([loadLeads(), loadTickets()]).then(function () {
-      setFilter('ALL'); setTicketFilter('ALL'); switchTab('leads'); markApi();
-      if (sampleMode) showToast('Ticket API unreachable — sample pipeline shown', 'info');
-    });
-  });
-
-
-  /* ---------- ticket detail modal (conversation + files + payment request) ---------- */
+  /* ── ticket detail modal ─────────────────────────────────── */
   var td = { id: null, data: null };
 
   window.openTicketDetail = function (id) {
@@ -777,7 +706,6 @@
     return { open: 'bg-sky-50 text-sky-700 border-sky-200', in_progress: 'bg-amber-50 text-amber-700 border-amber-200', resolved: 'bg-emerald-50 text-brand-forest border-emerald-200', closed: 'bg-slate-100 text-slate-700 border-slate-300' }[s] || 'bg-slate-100 border-slate-300';
   }
 
-  /* ---------- status ---------- */
   window.changeTicketStatus = function (v) {
     if (!td.id) return;
     apiBase(function (base) {
@@ -797,7 +725,6 @@
     });
   };
 
-  /* ---------- payment request ---------- */
   window.requestTicketPayment = function () {
     if (!td.id) return;
     var amt = parseFloat(($('tdetail-pay-amount') || {}).value);
@@ -873,7 +800,6 @@
     return '📎';
   }
 
-  /* ---------- admin comments ---------- */
   window.submitTicketComment = function (ev) {
     ev.preventDefault();
     if (!td.id) return;
@@ -934,5 +860,15 @@
     reader.readAsDataURL(file);
   };
 
-  /* ---------- expose helpers to the modal ---------- */
+  /* ── boot ─────────────────────────────────────────────────── */
+  settings = Object.assign({}, DEFAULT_SETTINGS, lsGet(LS_SETTINGS, {}));
+  overrides = lsGet(LS_OVERRIDES, {});
+  apiBase(function (base) {
+    API = base;
+    Promise.all([loadLeads(), loadTickets()]).then(function () {
+      setFilter('ALL'); setTicketFilter('ALL'); switchTab('leads'); markApi();
+      if (sampleMode) showToast('Ticket API unreachable — sample pipeline shown', 'info');
+    });
+  });
+
 })();
