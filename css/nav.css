@@ -129,3 +129,42 @@ html,body{overflow-x:hidden}
 .tpm-nav a.nav-ai-pill,.tpm-nav a[class*="nav-ai-pill"]{padding:7px 16px!important;border:1px solid rgba(125,211,200,.35)!important}
 .nav-ai-pill:hover{background:rgba(33,134,130,.32);border-color:rgba(125,211,200,.6);color:#a7e8df!important}
 @media(max-width:900px){.nav-ai-pill{margin:6px 0}}
+
+/* Mobile hamburger menu fixes */
+@media (max-width: 880px) {
+  .tpm-nav .links { 
+    display: none; 
+    position: absolute; 
+    top: 64px; 
+    left: 0; 
+    right: 0; 
+    background: rgba(0,0,0,.96);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    flex-direction: column; 
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 22px 18px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.5);
+    z-index: 999;
+  }
+  .tpm-nav .links.open { display: flex; }
+  .tpm-nav .burger { display: block; }
+  .tpm-nav .nav-find { display: none; }
+  .tpm-nav .links a { 
+    padding: 14px 0; 
+    font-size: 16px; 
+    width: 100%; 
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    min-height: 44px;
+  }
+}
+
+/* Ensure touch targets on mobile */
+@media (max-width: 768px) {
+  .tpm-nav .nav-cta { min-height: 44px; padding: 8px 14px; }
+  .tpm-nav .burger { min-height: 44px; min-width: 44px; padding: 8px; font-size: 24px; }
+  .tpm-nav .brand .tpm-brand-logo { height: 28px; }
+  .tpm-nav .links a { min-height: 44px; font-size: 16px; }
+  .tpm-nav .lang-pill { min-height: 44px; font-size: 13px; padding: 8px 14px; }
+}

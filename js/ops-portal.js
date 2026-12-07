@@ -1,6 +1,7 @@
 /* ==========================================================================
    RelyStack Ops Console — secure, self-contained, no third-party deps.
    CSP: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' <tunnel>;
+   Version: 20261208f — analytics KPI fix (apiBase callback + retry)
    ========================================================================== */
 (function () {
   'use strict';
@@ -233,19 +234,25 @@
     el = $('export-rev'); if (el) el.textContent = money(paidTotal);
 
     /* analytics KPI */
-    var base = API || '';
-    if (base) {
-      fetch(base + '/api/analytics/stats', {
-        headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
-        cache: 'no-store'
-      }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
-        .then(function (d) {
-          if (d && d.uniqueVisitors !== undefined) {
-            var ev = $('kpi-visitors');
-            if (ev) ev.textContent = d.uniqueVisitors;
-          }
-        }).catch(function () {});
+    function loadAnalyticsKPI() {
+      apiBase(function (base) {
+        if (!base) return;
+        fetch(base + '/api/analytics/stats', {
+          headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
+          cache: 'no-store'
+        }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
+          .then(function (d) {
+            if (d && d.uniqueVisitors !== undefined) {
+              var ev = $('kpi-visitors');
+              if (ev) ev.textContent = d.uniqueVisitors;
+            }
+          }).catch(function () {
+            /* retry once after 2s */
+            setTimeout(loadAnalyticsKPI, 2000);
+          });
+      });
     }
+    loadAnalyticsKPI();
   }
 
   function badge(status) {
