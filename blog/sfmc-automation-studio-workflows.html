@@ -63,10 +63,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Marketing Automation</span></div>
-<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.marketingAutomation">Marketing Automation</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>Automation Studio is the batch scheduler of Marketing Cloud, and it fails the same way every time: one SQL activity errors at 02:00, the audience never populates, and nobody finds out until the send fails or — worse — the send succeeds against yesterday's data.</strong> The three disciplines that make it operational are intentional scheduling, explicit step dependencies and alerting you build yourself, because the platform does not email you when an automation fails. This is the operating model we install for clients including the estate-wide SFMC operations run for a higher-ed IT services partner (200+ colleges) and the seasonal campaign operations for a multi-university education group institutions such as Arden University, LSBF and GISMA.</p>
 
@@ -168,7 +168,7 @@ WHERE BuildDate >= DATEADD(DAY, -1, GETDATE())
 <p>Run the automation manually with Run Once, then verify the row counts downstream before the send gate. Never re-run a send automation on top of a stale audience without checking whether the send already went out — reconciliation before catch-up is the rule.</p>
 <p>The reconciliation that precedes catch-up is specific: read the send history for the job in question and compare the recipients delivered against the audience's row count. If the send completed, catch-up is only about the next send's freshness, not a replay. If the send half-completed, the runbook decides — completing the remaining audience is usually safer than a re-send that double-messages everyone already delivered, and that decision belongs in the runbook rather than in the moment, because the person on call at 03:00 is not the person who knows the campaign's tolerance for duplicates.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the automation blocks we deliver; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> catalogue entry covers the data flow; the <a href="../services/migration.html">migration service page</a> shows how legacy automations are carried across. In this series: <a href="sfmc-sql-query-library.html">SFMC SQL Query Library</a> and <a href="sfmc-journey-builder-patterns.html">Journey Builder Patterns That Scale</a>.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the automation blocks we deliver; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> catalogue entry covers the data flow; the <a href="../services/migration.html">migration service page</a> shows how legacy automations are carried across. In this series: <a href="sfmc-sql-query-library.html">SFMC SQL Query Library</a> and <a href="sfmc-journey-builder-patterns.html">Journey Builder Patterns That Scale</a>.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -181,14 +181,14 @@ WHERE BuildDate >= DATEADD(DAY, -1, GETDATE())
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -245,7 +245,7 @@ WHERE BuildDate >= DATEADD(DAY, -1, GETDATE())
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

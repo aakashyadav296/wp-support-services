@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">How to Connect Claude to WordPress with MCP in 2026</h1>
-   <div class="meta">By RelyStack Team &#183; December 3, 2026 &#183; <span class="blog-tag">AI Integration</span></div>
-<p class="byline">By Aakash Yadav &#183; <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team &#183; December 3, 2026 &#183; <span class="blog-tag" data-i18n="blog.tag.aiIntegration">AI Integration</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav &#183; <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 <p><strong>Connecting Claude to WordPress with MCP means giving an AI assistant a standard, permissioned way to read and write your site content instead of copying and pasting between a chat window and the admin dashboard.</strong> In practice it comes down to three things: an authenticated WordPress user with a deliberately narrow role, an MCP server that exposes that site's capabilities as tools, and a verification checklist you run before anyone lets the agent near a production publish button. Everything below is the build order we follow on client sites, written for whoever has to maintain it afterwards.</p>
 
 <h2>What MCP is, in plain terms</h2>
@@ -154,9 +154,9 @@
 <p>Three habits that keep this clean. First, one agent gets one user account; if you run a drafting agent and a reporting agent, give them two accounts so a credential compromise is contained. Second, store the credential in a secrets manager or at minimum in your password manager with a note of what it is for &#8212; not in the workflow definition, not in a shared document. Third, set the account's display name so it is unmistakable in the audit trail when it appears in post revision history.</p>
 
 <div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
-<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;font-weight:600;" data-i18n="blog.bridgeTitle">Need this handled end to end?</p>
 <p style="margin:0 0 6px;">Our <a href="../services/catalog/wordpress-mcp-claude-integration.html">WordPress MCP &amp; Claude integration</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
-<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+<p style="margin:0;font-size:13px;color:#515154;" data-i18n="blog.bridgeNote">30-minute response, 24/7 · from $49/hour.</p>
 </div>
 <h2>Application passwords and OAuth credentials</h2>
 <p>For self-hosted sites, WordPress application passwords are the pragmatic default: a 24-character token generated per user, used in place of the account password for REST authentication, revocable individually from the user's profile screen. On <strong>Users &#8594; Profile &#8594; Application Passwords</strong>, add a new password with a name that says what it is for &#8212; <code>claude-mcp-production</code> &#8212; and copy the value once, because WordPress shows it only at creation.</p>
@@ -223,14 +223,14 @@ claude mcp add --transport http wordpress \
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your URL and what broke. We diagnose the exact failing component &#8212; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &#183; <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> &#183; <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -287,7 +287,7 @@ claude mcp add --transport http wordpress \
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

@@ -125,6 +125,7 @@
 </script>
 <link rel="stylesheet" href="../css/i18n.css?v=20261204b">
 <script src="../js/i18n-engine.js?v=20261204b" defer></script>
+<script src="../js/lang.js?v=20261205e" defer></script>
 </head>
 <body>
 <!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
@@ -140,36 +141,36 @@
   <div class="nav-inner">
     <a class="brand" href="../index.html"><img class="tpm-brand-logo" src="../img/logo/relystack-logo-light.png?v=20261205b" alt="RelyStack" width="132" height="37" loading="eager" decoding="sync"></a>
     <span class="sp"></span>
-    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Get the free check</a>
+    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis" data-i18n="lp.common.navCta.GetFreeCheck">Get the free check</a>
   </div>
 </nav>
 <script src="../js/nav.js?v=20261204f"></script>
 
 <header class="lp-hero">
   <div class="container">
-    <div class="lp-kicker">WooCommerce HPOS &middot; No Data Loss</div>
-    <h1>Your Orders Are Being Saved to a Table WooCommerce No Longer Reads.</h1>
-    <p class="lp-sub">WooCommerce 10.7 turned off legacy order-table sync by default. We find out whether your store is affected, migrate it with a verified cutover, and prove nothing was lost.</p>
+    <div class="lp-kicker" data-i18n="lp.hpos.kicker.WooCommerceHPOSNoDataLoss">WooCommerce HPOS &middot; No Data Loss</div>
+    <h1 data-i18n="lp.hpos.h1.YourOrdersAreBeingSaved">Your Orders Are Being Saved to a Table WooCommerce No Longer Reads.</h1>
+    <p class="lp-sub" data-i18n="lp.hpos.sub.WooCommerce107TurnedOff">WooCommerce 10.7 turned off legacy order-table sync by default. We find out whether your store is affected, migrate it with a verified cutover, and prove nothing was lost.</p>
     <div class="lp-ctas">
-      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Check my store for lost orders</a>
+      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis" data-i18n="lp.hpos.cta.CheckMyStoreLost">Check my store for lost orders</a>
       <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
     </div>
-    <p class="lp-micro">First diagnosis free &middot; 30-day money-back &middot; No invented deadlines &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
+    <p class="lp-micro" data-i18n="lp.hpos.micro.FirstDiagnosisFree30Day">First diagnosis free &middot; 30-day money-back &middot; No invented deadlines &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
   </div>
 </header>
 
 <div class="lp-trust">
   <div class="container lp-trust-row">
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>30-day money-back guarantee</div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>Human reply in 30 minutes</div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>14+ years WordPress engineering</div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span>200+ college deployments</div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.common.trust.30DayMoneyBackGuarantee">30-day money-back guarantee</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.HumanReplyIn30Minutes">Human reply in 30 minutes</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.14YearsWordPressEngineering">14+ years WordPress engineering</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.200CollegeDeployments">200+ college deployments</span></div>
   </div>
 </div>
 <!--lp-kw-block-->
 <section class="lp-sec" id="lp-kw">
   <div class="container">
-    <p class="lp-eyebrow">Search terms this page covers</p>
+    <p class="lp-eyebrow" data-i18n="lp.common.eyebrow.SearchTermsThisPageCovers">Search terms this page covers</p>
     <div class="lp-panel" style="margin-top:14px">
       <p class="lp-lead" style="margin:0 0 10px">This page is the answer for <strong>WooCommerce HPOS migration</strong>, woocommerce orders not saving, high performance order storage migration, woocommerce order data loss, woocommerce legacy order table migration, woocommerce 10.7 update broken and woocommerce orders missing wp_postmeta.</p>
       <p class="lp-note" style="margin:0">This page explains exactly what breaks, what does not, and how the migration is verified before any order table is touched.</p>
@@ -180,16 +181,16 @@
 
 <section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">01</span>Your store looks fine. Your order table is not the one WooCommerce reads.</h2>
+    <h2 class="lp-h2"><span class="lp-num">01</span><span data-i18n="lp.hpos.h2.YourStoreLooksFineYour">Your store looks fine. Your order table is not the one WooCommerce reads.</span></h2>
     <p class="lp-lead">WooCommerce 10.7, released in April 2026, turned <code>sync-on-read</code> off by default. If your store predates October 2023 it still carries the legacy order tables, and any code that writes orders straight into <code>wp_postmeta</code> &mdash; an ERP connector, a subscription or renewal plugin, a bespoke checkout integration &mdash; is now writing into a table WooCommerce no longer consults. The row is created. Your downstream system logs a success. WooCommerce shows nothing.</p>
     <div class="lp-panel" style="margin-top:24px">
-      <p class="lp-eyebrow">A real migration, by the clock &mdash; a subscription store with an ERP writing to the legacy table</p>
+      <p class="lp-eyebrow" data-i18n="lp.common.eyebrow.RealMigrationBy">A real migration, by the clock &mdash; a subscription store with an ERP writing to the legacy table</p>
       <ul class="lp-timeline">
-        <li><span class="lp-t">Day 0</span><span>Ticket in: subscription renewals have been firing since a WooCommerce update, but the orders list is short by roughly the renewal volume. The subscription plugin reports all renewals successful.</span></li>
-        <li><span class="lp-t">0:22</span><span>Audit identifies the store as pre-October-2023 with legacy tables, and an ERP connector writing renewal rows to wp_postmeta. Two weeks of renewals are affected.</span></li>
-        <li><span class="lp-t">2:10</span><span>Staging copy built and migrated to HPOS. A dual-read script compares both tables across the full affected period and lists every order present in one but not the other.</span></li>
-        <li><span class="lp-t">3:40</span><span>ERP connector re-pointed to the new CRUD layer on staging. Three renewal cycles run against both paths and reconcile exactly.</span></li>
-        <li><span class="lp-t">4:15</span><span>Live cutover with a rollback point held. The owner runs a live test renewal and verifies the order lands, the ERPreceives it and the invoice is generated.</span></li>
+        <li><span class="lp-t" data-i18n="lp.common.stepTT.Day0">Day 0</span><span data-i18n="lp.hpos.stepTD.TicketInSubscriptionRenewalsHa">Ticket in: subscription renewals have been firing since a WooCommerce update, but the orders list is short by roughly the renewal volume. The subscription plugin reports all renewals successful.</span></li>
+        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.022">0:22</span><span data-i18n="lp.hpos.stepTD.AuditIdentifiesStoreAs">Audit identifies the store as pre-October-2023 with legacy tables, and an ERP connector writing renewal rows to wp_postmeta. Two weeks of renewals are affected.</span></li>
+        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.210">2:10</span><span data-i18n="lp.hpos.stepTD.StagingCopyBuiltMigrated">Staging copy built and migrated to HPOS. A dual-read script compares both tables across the full affected period and lists every order present in one but not the other.</span></li>
+        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.340">3:40</span><span data-i18n="lp.hpos.stepTD.ERPConnectorRePointed">ERP connector re-pointed to the new CRUD layer on staging. Three renewal cycles run against both paths and reconcile exactly.</span></li>
+        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.415">4:15</span><span data-i18n="lp.hpos.stepTD.LiveCutoverWithRollback">Live cutover with a rollback point held. The owner runs a live test renewal and verifies the order lands, the ERPreceives it and the invoice is generated.</span></li>
       </ul>
       <p class="lp-note" style="margin-top:12px">Elapsed: just over four hours from ticket to verified reconciliation — and the audit that identified the cause cost nothing.</p>
     </div>
@@ -197,78 +198,78 @@
   </div>
 </section><section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">03</span>What a migration actually covers</h2>
+    <h2 class="lp-h2"><span class="lp-num">03</span><span data-i18n="lp.hpos.h2.WhatMigrationActuallyCovers">What a migration actually covers</span></h2>
     <p class="lp-lead">Six workstreams, each verified before the next begins. Nothing is migrated against live data without a rehearsal.</p>
     <div class="lp-grid">
       <div class="lp-card">
-        <h3>Order-table audit</h3>
-        <p>Which storage your store uses, which plugins and integrations still write to wp_postmeta, and a count of orders already lost or unreconciled. You get this in writing.</p>
+        <h3 data-i18n="lp.hpos.cardT.OrderTableAudit">Order-table audit</h3>
+        <p data-i18n="lp.hpos.cardD.WhichStorageYourStoreUses">Which storage your store uses, which plugins and integrations still write to wp_postmeta, and a count of orders already lost or unreconciled. You get this in writing.</p>
       </div>
       <div class="lp-card">
-        <h3>Staging rehearsal</h3>
-        <p>The migration runs against a full copy first, including a complete billing cycle, so the rehearsal exercises renewals, refunds and partial captures rather than a snapshot.</p>
+        <h3 data-i18n="lp.hpos.cardT.StagingRehearsal">Staging rehearsal</h3>
+        <p data-i18n="lp.hpos.cardD.MigrationRunsAgainst">The migration runs against a full copy first, including a complete billing cycle, so the rehearsal exercises renewals, refunds and partial captures rather than a snapshot.</p>
       </div>
       <div class="lp-card">
-        <h3>Dual-read comparison</h3>
-        <p>Both tables are read side by side across the affected period and every order is reconciled. Divergence is listed, not summarised.</p>
+        <h3 data-i18n="lp.hpos.cardT.DualReadComparison">Dual-read comparison</h3>
+        <p data-i18n="lp.hpos.cardD.BothTablesAreReadSide">Both tables are read side by side across the affected period and every order is reconciled. Divergence is listed, not summarised.</p>
       </div>
       <div class="lp-card">
-        <h3>Custom code repair</h3>
-        <p>ERP connectors, subscription plugins and bespoke integrations are re-pointed to the current CRUD layer, or reported as un-repointable before you commit.</p>
+        <h3 data-i18n="lp.hpos.cardT.CustomCodeRepair">Custom code repair</h3>
+        <p data-i18n="lp.hpos.cardD.ERPConnectorsSubscriptionPlugi">ERP connectors, subscription plugins and bespoke integrations are re-pointed to the current CRUD layer, or reported as un-repointable before you commit.</p>
       </div>
       <div class="lp-card">
-        <h3>Reporting and accounting</h3>
-        <p>Export scripts, finance queries and invoicing integrations are listed in the audit and each is exercised against the migrated store before cutover.</p>
+        <h3 data-i18n="lp.hpos.cardT.ReportingAccounting">Reporting and accounting</h3>
+        <p data-i18n="lp.hpos.cardD.ExportScriptsFinanceQueries">Export scripts, finance queries and invoicing integrations are listed in the audit and each is exercised against the migrated store before cutover.</p>
       </div>
       <div class="lp-card">
-        <h3>Verified cutover and rollback</h3>
-        <p>Live cutover with a rollback point held until you confirm real orders, renewals and invoices are correct on the new path.</p>
+        <h3 data-i18n="lp.hpos.cardT.VerifiedCutoverRollback">Verified cutover and rollback</h3>
+        <p data-i18n="lp.hpos.cardD.LiveCutoverWithRollback">Live cutover with a rollback point held until you confirm real orders, renewals and invoices are correct on the new path.</p>
       </div>
     </div>
   </div>
 </section><section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">04</span>How you know nothing was lost</h2>
+    <h2 class="lp-h2"><span class="lp-num">04</span><span data-i18n="lp.hpos.h2.HowYouKnowNothingWas">How you know nothing was lost</span></h2>
     <p class="lp-lead">A migration you cannot verify is a migration you are trusting. Every engagement ends with evidence you can check yourself, not a status badge.</p>
     <div class="lp-grid">
       <div class="lp-card">
-        <h3>Reconciliation report</h3>
-        <p>A line per order affected during the affected window: present in the legacy table, present in HPOS, and resolved to which system of record.</p>
+        <h3 data-i18n="lp.hpos.cardT.ReconciliationReport">Reconciliation report</h3>
+        <p data-i18n="lp.hpos.cardD.LinePerOrderAffected">A line per order affected during the affected window: present in the legacy table, present in HPOS, and resolved to which system of record.</p>
       </div>
       <div class="lp-card">
-        <h3>Live test cycle</h3>
-        <p>You place a real test order and a test renewal on production and confirm the order, the ERP row, the invoice and the customer email all appear.</p>
+        <h3 data-i18n="lp.hpos.cardT.LiveTestCycle">Live test cycle</h3>
+        <p data-i18n="lp.hpos.cardD.YouPlaceRealTest">You place a real test order and a test renewal on production and confirm the order, the ERP row, the invoice and the customer email all appear.</p>
       </div>
       <div class="lp-card">
-        <h3>Rollback instructions</h3>
-        <p>The exact steps and the point in time to roll back to, handed over at the same time as the cutover, kept for 30 days.</p>
+        <h3 data-i18n="lp.hpos.cardT.RollbackInstructions">Rollback instructions</h3>
+        <p data-i18n="lp.hpos.cardD.ExactSteps">The exact steps and the point in time to roll back to, handed over at the same time as the cutover, kept for 30 days.</p>
       </div>
       <div class="lp-card">
-        <h3>Written evidence note</h3>
-        <p>What changed, how to verify it, and what to watch for over the following billing cycle.</p>
+        <h3 data-i18n="lp.hpos.cardT.WrittenEvidenceNote">Written evidence note</h3>
+        <p data-i18n="lp.hpos.cardD.WhatChangedHowVerify">What changed, how to verify it, and what to watch for over the following billing cycle.</p>
       </div>
     </div>
   </div>
 </section><section class="lp-sec">
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">05</span>Pricing and the honest version</h2>
+    <h2 class="lp-h2"><span class="lp-num">05</span><span data-i18n="lp.hpos.h2.PricingHonestVersion">Pricing and the honest version</span></h2>
     <p class="lp-lead">Fixed price, quoted after the audit, approved before any billable work starts. If the audit finds nothing wrong, the audit is free and you keep the finding.</p>
     <div class="lp-grid">
       <div class="lp-card">
-        <h3>From $29 / 30 min</h3>
-        <p>A diagnosis of your order storage and a written answer to the only question that matters: are orders being lost right now.</p>
+        <h3 data-i18n="lp.common.cardT.From2930Min">From $29 / 30 min</h3>
+        <p data-i18n="lp.hpos.cardD.DiagnosisYourOrder">A diagnosis of your order storage and a written answer to the only question that matters: are orders being lost right now.</p>
       </div>
       <div class="lp-card">
-        <h3>$49 / hour for scoped work</h3>
-        <p>Re-pointing a single integration, or a small set of them, when the audit shows a migration would be overkill.</p>
+        <h3 data-i18n="lp.common.cardT.49HourScopedWork">$49 / hour for scoped work</h3>
+        <p data-i18n="lp.hpos.cardD.RePointingSingleIntegration">Re-pointing a single integration, or a small set of them, when the audit shows a migration would be overkill.</p>
       </div>
       <div class="lp-card">
-        <h3>Fixed-price migration</h3>
-        <p>Quoted from the audit, covering the rehearsal, the reconciliation, the code repair and the verified cutover. 30-day money-back guarantee.</p>
+        <h3 data-i18n="lp.hpos.cardT.FixedPriceMigration">Fixed-price migration</h3>
+        <p data-i18n="lp.hpos.cardD.QuotedFromAuditCovering">Quoted from the audit, covering the rehearsal, the reconciliation, the code repair and the verified cutover. 30-day money-back guarantee.</p>
       </div>
       <div class="lp-card">
-        <h3>No invented deadlines</h3>
-        <p>There is no sunset date for legacy order tables. We will not claim one to hurry you into a purchase.</p>
+        <h3 data-i18n="lp.hpos.cardT.NoInventedDeadlines">No invented deadlines</h3>
+        <p data-i18n="lp.hpos.cardD.ThereIsNoSunsetDate">There is no sunset date for legacy order tables. We will not claim one to hurry you into a purchase.</p>
       </div>
     </div>
   </div>
@@ -276,38 +277,38 @@
 
 <section class="lp-sec alt lp-anchor" id="diagnosis">
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">02</span>Free diagnosis &mdash; we check your store first</h2>
+    <h2 class="lp-h2"><span class="lp-num">02</span><span data-i18n="lp.common.h2.FreeDiagnosisWeCheckYour">Free diagnosis &mdash; we check your store first</span></h2>
     <p class="lp-lead">Send the URL. We check which order table your store actually uses, whether any
       custom code still writes to the legacy table, and whether orders have already gone missing.
       You get the finding in writing &mdash; no charge, no call required.</p>
     <form class="lp-form" id="lp-form" novalidate>
       <div class="lp-row">
         <div class="lp-field">
-          <label for="lp-name">Your name *</label>
+          <label for="lp-name" data-i18n="lp.common.flabel.YourName">Your name *</label>
           <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
         </div>
         <div class="lp-field">
-          <label for="lp-email">Email address *</label>
+          <label for="lp-email" data-i18n="lp.common.flabel.EmailAddress">Email address *</label>
           <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
         </div>
       </div>
       <div class="lp-field">
-        <label for="lp-url">Store URL *</label>
+        <label for="lp-url" data-i18n="lp.common.flabel.StoreURL">Store URL *</label>
         <input id="lp-url" name="site_url" type="url" placeholder="https://yourstore.com" required>
         <p class="lp-hint">Include the staging URL if the checkout is broken there instead.</p>
       </div>
       <div class="lp-field">
-        <label for="lp-broke">What are you seeing? *</label>
+        <label for="lp-broke" data-i18n="lp.common.flabel.WhatAreYouSeeing">What are you seeing? *</label>
         <textarea id="lp-broke" name="what_broke" placeholder="e.g. Orders missing after 10.7 update; ERP writes to wp_postmeta but WooCommerce shows no orders; legacy table audit needed" required></textarea>
         <p class="lp-hint">WooCommerce version, when it started, and any plugin, ERP or custom code that writes orders.</p>
       </div>
       <div class="lp-field">
-        <label for="lp-urgency">Urgency *</label>
+        <label for="lp-urgency" data-i18n="lp.common.flabel.Urgency">Urgency *</label>
         <select id="lp-urgency" name="urgency" required>
-          <option value="" selected disabled>Select urgency</option>
-          <option value="normal">Normal &mdash; store works, I want to check</option>
-          <option value="high">High &mdash; orders or renewals are being lost</option>
-          <option value="urgent">Urgent &mdash; checkout or billing broken now</option>
+          <option value="" selected disabled data-i18n="lp.common.opt.SelectUrgency">Select urgency</option>
+          <option value="normal" data-i18n="lp.common.opt.NormalStoreWorksIWant">Normal &mdash; store works, I want to check</option>
+          <option value="high" data-i18n="lp.common.opt.HighOrdersRenewalsAre">High &mdash; orders or renewals are being lost</option>
+          <option value="urgent" data-i18n="lp.common.opt.UrgentCheckoutBillingBroken">Urgent &mdash; checkout or billing broken now</option>
         </select>
         <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the first reply SLA is 30 minutes either way.</p>
       </div>
@@ -315,25 +316,25 @@
         <input id="lp-consent" name="consent" type="checkbox" required>
         <label for="lp-consent">I agree to be contacted about this request and accept the <a href="../privacy-policy.html">Privacy Policy</a>. *</label>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; free diagnosis</button>
+      <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="lp.common.submit.SendItFreeDiagnosis">Send it &mdash; free diagnosis</button>
       <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
       <p class="lp-hint" style="text-align:center">Human reply within 30 minutes &middot; First diagnosis free &middot; 30-day money-back guarantee &middot; Cancel any quote before work starts &mdash; no charge.</p>
     </form>
     <div class="lp-success" id="lp-success" role="status" style="display:none">
       <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261204-XXXX</span>
       <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
-      <p>Request queued &mdash; a real engineer replies within 30 minutes.</p>
+      <p data-i18n="lp.common.success.RealEngineerRepliesWithin">Request queued &mdash; a real engineer replies within 30 minutes.</p>
       <div class="lp-srow">
         <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
-        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
-        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com">Email the engineer</a>
+        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call" data-i18n="lp.common.succCall.Book15MinCall">Book a 15-min call</a>
+        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com" data-i18n="lp.common.succEmail.EmailEngineer">Email the engineer</a>
       </div>
     </div>
   </div>
 </section>
 <section class="lp-sec lp-pay-band" id="lp-pay-hpos_migration" hidden>
   <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">03b</span>Or commission the migration</h2>
+    <h2 class="lp-h2"><span class="lp-num">03b</span><span data-i18n="lp.hpos.h2.CommissionMigration">Or commission the migration</span></h2>
     <p class="lp-lead">HPOS migration is scope work: we audit the custom code that touches orders, rehearse on staging, reconcile dual reads across a full billing cycle, then cut over with a held rollback point. Describe your store and customisations and you get back a fixed scope and price.</p>
     <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
     <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>

@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">EAA for WordPress: WCAG 2.2 Audit and Remediation Guide</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Accessibility</span></div>
-<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.accessibility">Accessibility</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>The European Accessibility Act turns web accessibility from a courtesy into a legal requirement: since 28 June 2025, any business — including non-EU businesses — that offers products or services to EU consumers must make its digital services accessible, with EN 301 549 v4.1.1 (which references WCAG 2.2 Level AA) as the harmonised technical standard.</strong> For a WordPress site owner this is not an abstract compliance conversation; it is a concrete engineering programme with an audit, a remediation list, a published statement, and paperwork a procurement team can inspect. This guide covers who is in scope, the audit protocol we run, the fifteen WCAG 2.2 criteria that fail most often on small-business WordPress sites with the specific fix for each, and the documents you need to be able to hand a buyer.</p>
 
@@ -177,7 +177,7 @@ wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
 <h3>What is a VPAT or ACR and who asks for one?</h3>
 <p>A VPAT is an Accessibility Conformance Report template produced with the ITI VPAT tool; the completed document is the ACR. Enterprise and public-sector buyers ask for it during procurement to see exactly which success criteria a product conforms to and which it does not, with remarks. Expect the question before enterprise deal cycles, not after.</p>
 
-<p><strong>Keep reading:</strong> the <a href="wordpress-accessibility-wcag.html">WordPress accessibility and WCAG</a> post covers the template-by-template discipline behind the audit; the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration</a> catalogue pages cover where the fixes actually land; the <a href="../services/catalog/website-care-reports-performance-audits.html">care reports and performance audits</a> page covers the re-audit cycle; the <a href="woocommerce-checkout-optimization.html">WooCommerce checkout optimisation</a> post covers the revenue-journey remediation where critical findings concentrate; and the <a href="../services/catalog/wordpress-plugin-management.html">plugin management</a> page covers the inventory discipline that keeps overlay-based excuses out of your estate. The <a href="../services/catalog/web-accessibility-eaa-wcag.html">web accessibility EAA/WCAG</a> catalogue page describes the audit-to-statement service that produces these deliverables.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="wordpress-accessibility-wcag.html">WordPress accessibility and WCAG</a> post covers the template-by-template discipline behind the audit; the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration</a> catalogue pages cover where the fixes actually land; the <a href="../services/catalog/website-care-reports-performance-audits.html">care reports and performance audits</a> page covers the re-audit cycle; the <a href="woocommerce-checkout-optimization.html">WooCommerce checkout optimisation</a> post covers the revenue-journey remediation where critical findings concentrate; and the <a href="../services/catalog/wordpress-plugin-management.html">plugin management</a> page covers the inventory discipline that keeps overlay-based excuses out of your estate. The <a href="../services/catalog/web-accessibility-eaa-wcag.html">web accessibility EAA/WCAG</a> catalogue page describes the audit-to-statement service that produces these deliverables.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -194,14 +194,14 @@ wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your URL and which journeys carry revenue. We audit against WCAG 2.2 AA with automated and manual layers, and remediate in severity order — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; support plans from the Basic plan at $195 for six months.</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -258,7 +258,7 @@ wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

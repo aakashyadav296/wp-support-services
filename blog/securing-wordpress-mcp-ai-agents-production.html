@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&#8592; Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">Securing WordPress MCP and AI Agents in Production</h1>
-   <div class="meta">By RelyStack Team &#183; December 3, 2026 &#183; <span class="blog-tag">Security</span></div>
-<p class="byline">By Aakash Yadav &#183; <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team &#183; December 3, 2026 &#183; <span class="blog-tag" data-i18n="blog.tag.security">Security</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav &#183; <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 <p><strong>Securing WordPress MCP and AI agents in production means treating the agent as an untrusted insider: it holds real credentials, it reads content you do not control, and it can be manipulated by that content into actions you never authorised.</strong> The control set that works is unglamorous and mostly conventional &#8212; least-privilege roles, short-lived scoped tokens, a staging environment the agent is not allowed to skip, append-only audit logs, a review gate before any production write, and a rollback procedure you have actually rehearsed. This piece is the threat model first, then each control, then the checklist and the rollback runbook, because the controls only make sense once you know which attack each one answers.</p>
 
 <h2>The threat model</h2>
@@ -173,9 +173,9 @@ add_action('add_attachment', function ($attachment_id) {
 <p>Review the diff, not the rendered page. A change that looks fine on the front end can have altered a custom field another workflow depends on, and that is the class of breakage that surfaces three days later in a report nobody trusts.</p>
 
 <div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0071e3;border-radius:10px;background:#f5f9ff;">
-<p style="margin:0 0 6px;font-weight:600;">Need this handled end to end?</p>
+<p style="margin:0 0 6px;font-weight:600;" data-i18n="blog.bridgeTitle">Need this handled end to end?</p>
 <p style="margin:0 0 6px;">Our <a href="../services/catalog/wordpress-mcp-claude-integration.html">WordPress MCP &amp; Claude integration</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
-<p style="margin:0;font-size:13px;color:#515154;">30-minute response, 24/7 &middot; from $49/hour.</p>
+<p style="margin:0;font-size:13px;color:#515154;" data-i18n="blog.bridgeNote">30-minute response, 24/7 · from $49/hour.</p>
 </div>
 <h2>Countermeasure 6: rate limits and blast radius</h2>
 <p>Bounded throughput is a security control as much as a performance one. A runaway loop that writes to a CRM or to WordPress at full speed is indistinguishable from an attack until someone checks the audit log.</p>
@@ -262,14 +262,14 @@ if (writes_this_run >= MAX_WRITES_PER_RUN) {
 </section>
 
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your URL and what broke. We diagnose the exact failing component &#8212; 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> &#183; <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> &#183; <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -326,7 +326,7 @@ if (writes_this_run >= MAX_WRITES_PER_RUN) {
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

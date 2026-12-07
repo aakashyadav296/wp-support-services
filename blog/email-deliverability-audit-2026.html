@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">Gmail and Yahoo 2026 Sender Rules: SPF DKIM DMARC Checklist</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
-<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.deliverability">Deliverability</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>The 2026 sender requirements from Gmail and Yahoo are not a guideline — they are an enforced gate, and authentication is the floor.</strong> Gmail's bulk-sender enforcement has been ramping since November 2025, with permanent bulk-sender status assigned once the criteria are met; Yahoo requires SPF, DKIM and DMARC all passing plus a working List-Unsubscribe header. Neither provider offers a grace period once the threshold is crossed. This is the audit checklist we run for every sending domain before volume goes out — including the SFMC specifics we deploy at the institutional scale we run for a higher-ed IT services partner across 200+ colleges and the high-volume seasonal sends we manage for Emeritus (MIT Sloan, Columbia, Wharton, Berkeley Haas, Cambridge Judge).</p>
 
@@ -175,7 +175,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
 <h3>What warm-up schedule works for a new dedicated IP?</h3>
 <p>Week 1: 5,000 to the most engaged 90-day openers/clickers. Week 2: 12,000 adding 180-day openers. Week 3: 30,000 adding engaged segments. Week 4: 60,000 adding the full engaged base. Week 5-8: ramp by no more than 30-50% per 3-5 days to target volume. Gates: hard bounces under 2% per send, complaints under 0.1%, no sustained throttling in Postmaster Tools.</p>
 
-<p><strong>Keep reading:</strong> the <a href="sfmc-email-deliverability.html">SFMC deliverability</a> post covers the SAP setup, dedicated IP warm-up SQL and monitoring dashboards; the <a href="sfmc-subscriber-management.html">SFMC subscriber management</a> post covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="sfmc-migration-from-legacy-esp.html">SFMC migration from legacy ESP</a> post covers the send-classification transition; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> and <a href="../services/catalog/klaviyo-email-sms.html">Klaviyo email and SMS</a> catalogue pages cover the platform-agnostic authentication patterns; and the <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening</a> page covers the DNS hardening layer underneath it all. The <a href="../services/catalog/email-deliverability-audit.html">email deliverability audit</a> catalogue page describes the full audit and remediation service.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="sfmc-email-deliverability.html">SFMC deliverability</a> post covers the SAP setup, dedicated IP warm-up SQL and monitoring dashboards; the <a href="sfmc-subscriber-management.html">SFMC subscriber management</a> post covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="sfmc-migration-from-legacy-esp.html">SFMC migration from legacy ESP</a> post covers the send-classification transition; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> and <a href="../services/catalog/klaviyo-email-sms.html">Klaviyo email and SMS</a> catalogue pages cover the platform-agnostic authentication patterns; and the <a href="../services/catalog/security-hardening-vulnerability-patching.html">security hardening</a> page covers the DNS hardening layer underneath it all. The <a href="../services/catalog/email-deliverability-audit.html">email deliverability audit</a> catalogue page describes the full audit and remediation service.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -192,14 +192,14 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your sending domain, ESP and volume. We audit SPF, DKIM, DMARC, List-Unsubscribe and reputation — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -256,7 +256,7 @@ List-Unsubscribe-Post: List-Unsubscribe=One-Click</code></pre>
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

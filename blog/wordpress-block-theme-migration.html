@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">Classic to Block Theme Migration: The Phased Sequence</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Development</span></div>
-<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.development">Development</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>A classic-to-block theme migration is the conversion of a PHP-template WordPress theme into a block theme — templates, template parts, patterns and design tokens — converted in phases so the site never goes dark and no URL changes.</strong> The reason to do it is control: after the migration the client edits layout and styles in the Site Editor instead of filing tickets for a heading colour, and the presentation layer stops depending on a single developer's PHP. The reason to do it <em>in phases</em> is the state of the market: block themes accounted for 44.2% of new 2026 theme submissions, yet classic themes still hold 91.7% of non-default installs — an enormous, mostly legacy estate that exists because big-bang conversions keep going wrong. WP VIP sells a phased Block Editor Transition service for exactly this reason: the migration is a programme, not a plugin install, and this is the sequence we run.</p>
 
@@ -285,7 +285,7 @@ register_block_pattern( 'mytheme/hero', [
 <h3>What is a hybrid block theme?</h3>
 <p>A hybrid theme sits between the two worlds: it ships theme.json and block template parts so the Site Editor is active, while classic PHP templates still render the older parts of the site. It is the recommended first phase of a migration because it lets the site go live in the block paradigm without a big-bang conversion of every template.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance</a> catalogue pages describe the build and the ongoing programme; the <a href="wordpress-theme-development-best-practices.html">theme development best practices</a> post covers the build standards we hold to; <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> covers custom blocks for functionality the core blocks do not cover; and <a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026</a> covers the performance budgets each conversion sprint is measured against. The staging discipline behind every phase gate is on the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment</a> catalogue page, the <a href="../services/catalog/block-theme-migration.html">block theme migration</a> catalogue page describes the phased conversion service itself, and the parity checks are documented on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema</a> page.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/custom-wordpress-theme-development.html">custom theme development</a> and <a href="../services/catalog/wordpress-theme-maintenance.html">theme maintenance</a> catalogue pages describe the build and the ongoing programme; the <a href="wordpress-theme-development-best-practices.html">theme development best practices</a> post covers the build standards we hold to; <a href="wordpress-gutenberg-block-development.html">Gutenberg block development</a> covers custom blocks for functionality the core blocks do not cover; and <a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026</a> covers the performance budgets each conversion sprint is measured against. The staging discipline behind every phase gate is on the <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment</a> catalogue page, the <a href="../services/catalog/block-theme-migration.html">block theme migration</a> catalogue page describes the phased conversion service itself, and the parity checks are documented on the <a href="../services/catalog/on-page-seo-schema-markup.html">on-page SEO and schema</a> page.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -300,14 +300,14 @@ register_block_pattern( 'mytheme/hero', [
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your theme, builder and template list. We scope the phased conversion with SEO parity checks and a rollback plan — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -364,7 +364,7 @@ register_block_pattern( 'mytheme/hero', [
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

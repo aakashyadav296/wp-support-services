@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">How to Add an AI Support Chatbot to WordPress (2026 Runbook)</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">AI Automation</span></div>
-<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.aiAutomation">AI Automation</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>An AI support chatbot is a retrieval-grounded assistant served from your own infrastructure: it answers from your documentation inside a controlled context, and it hands unresolved conversations to a human under explicit rules — it does not free-generate from a hosted API with your customers' text attached to someone else's terms of service.</strong> That definition separates the builds that reduce ticket volume from the ones that generate complaints. This runbook covers the stack we deploy for support desks — including multi-site estates such as a higher-ed IT services partner's 200+ college network, where one assistant serves documentation across dozens of independent WordPress installs — from infrastructure to embedding, retrieval, handoff and cost control.</p>
 
@@ -236,7 +236,7 @@ python ingest.py --docs ./help-center --chunk-tokens 700 --overlap 0.12</code></
 <h3>Is customer data safe with a self-hosted chatbot?</h3>
 <p>Transcripts and embeddings stay on infrastructure you control, which keeps GDPR data mapping straightforward. Redact emails and account numbers from logs, apply data-processing terms before using a remote model API, and never send customer text to a service without a signed agreement.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/ai-support-chatbot-for-wordpress.html">AI support chatbot for WordPress service page</a> covers build and operation as a package; the <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment</a> and <a href="../services/catalog/chroma-vector-database-rag.html">Chroma RAG</a> pages detail the infrastructure and retrieval halves. On this blog: <a href="securing-wordpress-mcp-ai-agents-production.html">Securing WordPress MCP and AI Agents in Production</a> and <a href="how-to-speed-up-wordpress-site.html">How to Speed Up Your WordPress Site</a> — the widget rules above exist to keep the second post's numbers intact.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/ai-support-chatbot-for-wordpress.html">AI support chatbot for WordPress service page</a> covers build and operation as a package; the <a href="../services/catalog/librechat-deployment-configuration.html">LibreChat deployment</a> and <a href="../services/catalog/chroma-vector-database-rag.html">Chroma RAG</a> pages detail the infrastructure and retrieval halves. On this blog: <a href="securing-wordpress-mcp-ai-agents-production.html">Securing WordPress MCP and AI Agents in Production</a> and <a href="how-to-speed-up-wordpress-site.html">How to Speed Up Your WordPress Site</a> — the widget rules above exist to keep the second post's numbers intact.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -251,14 +251,14 @@ python ingest.py --docs ./help-center --chunk-tokens 700 --overlap 0.12</code></
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your ticket queue and what the bot needs to answer. We scope, build and hand over the exact stack — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -315,7 +315,7 @@ python ingest.py --docs ./help-center --chunk-tokens 700 --overlap 0.12</code></
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

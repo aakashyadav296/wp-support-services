@@ -63,10 +63,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">Deliverability</span></div>
-<p class="byline">By Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.deliverability">Deliverability</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>SFMC deliverability rests on three legs: authentication that proves you are who you say you are, an IP strategy that matches your sending profile, and a warm-up discipline that earns reputation before it spends it.</strong> No content trick recovers an unauthenticated sender, and no list growth survives a cold IP hammered to a million sends in week one. This is the configuration sequence we run for clients — including the shared-IP governance and per-brand warm-up planning delivered for a higher-ed IT services partner across 200+ colleges, and the high-volume seasonal sends managed for a multi-university education group institutions such as Arden University, LSBF and GISMA.</p>
 
@@ -178,7 +178,7 @@ GROUP BY s.SendID
 <p>Check Google Postmaster Tools and Microsoft SNDS for domain and IP reputation, run inbox seed tests across major providers, and review the previous four sends' hard bounce and complaint rates. If any of those three is amber, fix authentication and list quality before volume, not after.</p>
 <p>The seed test deserves a word on construction, because a low-quality seed list produces a false green. Seeds should cover the providers that matter for your audience — Gmail accounts across Workspace and consumer domains, Outlook and Hotmail, Yahoo, plus at least one corporate filtering environment if your audience is B2B — and the same seeds must be reused every cycle so the comparison means something. Read the results as placement per provider, not one aggregate number: a single provider's spam placement is the early signal, and it is invisible in an average.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the sendable infrastructure we build; the <a href="sfmc-subscriber-management.html">subscriber management</a> post in this series covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="../services/salesforce-marketing-cloud.html">SFMC service page</a> covers programme delivery. In this series: <a href="sfmc-subscriber-management.html">SFMC Subscriber Management: Status, Publication Lists, and Compliance</a> and <a href="sfmc-migration-from-legacy-esp.html">Migrating to SFMC from a Legacy ESP</a>.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the sendable infrastructure we build; the <a href="sfmc-subscriber-management.html">subscriber management</a> post in this series covers suppression and bounce hygiene as the list-side half of deliverability; the <a href="../services/salesforce-marketing-cloud.html">SFMC service page</a> covers programme delivery. In this series: <a href="sfmc-subscriber-management.html">SFMC Subscriber Management: Status, Publication Lists, and Compliance</a> and <a href="sfmc-migration-from-legacy-esp.html">Migrating to SFMC from a Legacy ESP</a>.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -192,14 +192,14 @@ GROUP BY s.SendID
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -256,7 +256,7 @@ GROUP BY s.SendID
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>

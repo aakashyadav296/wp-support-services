@@ -35,7 +35,9 @@
   /* ---------- detection ---------- */
   function detectLocale() {
     // 1. explicit URL param
-    var m = /[?&]lang=([a-zA-Z-]{2,8})/.exec(location.search);
+    /* locale codes contain digits (es-419, pt-BR, en-GB, en-SG) — the old
+       [a-zA-Z-] class silently rejected them and the URL fell back to en-US */
+    var m = /[?&]lang=([a-zA-Z0-9-]{2,8})/.exec(location.search);
     if (m) {
       var c = normalize(m[1]);
       if (c) return c;

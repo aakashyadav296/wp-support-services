@@ -64,10 +64,10 @@
 <section class="section">
  <div class="container">
   <div class="article">
-   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">← Back to Blog</a>
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
    <h1 style="margin-top:12px;">WooCommerce HPOS Migration: A Zero-Downtime Playbook</h1>
-   <div class="meta">By RelyStack Team · December 3, 2026 · <span class="blog-tag">WooCommerce</span></div>
-<p class="byline">By Aakash Yadav · <a href="../author.html">About the author</a></p>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.woocommerce">WooCommerce</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
 
 <p><strong>An HPOS migration is the switch of WooCommerce's order data from the generic WordPress posts table into dedicated, indexed order tables — and it is now a deadline, not an upgrade.</strong> WooCommerce 10.7 (April 2026) disables the legacy sync-on-read bridge by default, legacy order storage is deprecated with removal targeted for late 2026, and WooCommerce 10.8 requires PHP 8.3 or newer. Done properly, the migration is invisible to customers: the store keeps selling while both storage engines hold the same data, and the cutover itself is a configuration flip inside a maintenance window. Done casually — the way most sites attempted their first plugin updates — it corrupts order data on a live revenue stream. This is the runbook we run on every store, with the verification steps that make rollback a formality rather than a scramble.</p>
 
@@ -195,7 +195,7 @@ GROUP BY DATE(date_created_gmt) ORDER BY d DESC LIMIT 10;</code></pre>
 <h3>What performance gain should I expect from HPOS?</h3>
 <p>On a legacy store doing more than 500 orders a day, our measured benchmarks show order-query load falling by around 62%, with order-processing screens moving from roughly 6 seconds to about 2.1 seconds and core order queries from about 1.8 seconds to about 0.4 seconds after the migration.</p>
 
-<p><strong>Keep reading:</strong> the <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance and bug fixes</a> and <a href="../services/catalog/woocommerce-subscription-membership-setup.html">subscriptions integration</a> catalogue pages cover the supporting work; the <a href="woocommerce-performance-tuning.html">WooCommerce performance tuning</a> post covers the database side in detail; <a href="wordpress-zero-downtime-migration.html">zero-downtime migration</a> covers the same window discipline for host and domain changes; <a href="wordpress-staging-environment.html">staging environments</a> covers the rehearsal ground itself; and <a href="wordpress-database-optimization.html">database optimisation</a> covers the buffer-pool and cron hygiene that makes the post-migration numbers stick. The full store build sequence is on the <a href="../services/catalog/woocommerce-setup-configuration.html">WooCommerce setup and configuration</a> catalogue page, and the <a href="../services/catalog/woocommerce-hpos-migration.html">WooCommerce HPOS migration</a> catalogue page documents the migration service itself.</p>
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/woocommerce-performance-bug-fixes.html">WooCommerce performance and bug fixes</a> and <a href="../services/catalog/woocommerce-subscription-membership-setup.html">subscriptions integration</a> catalogue pages cover the supporting work; the <a href="woocommerce-performance-tuning.html">WooCommerce performance tuning</a> post covers the database side in detail; <a href="wordpress-zero-downtime-migration.html">zero-downtime migration</a> covers the same window discipline for host and domain changes; <a href="wordpress-staging-environment.html">staging environments</a> covers the rehearsal ground itself; and <a href="wordpress-database-optimization.html">database optimisation</a> covers the buffer-pool and cron hygiene that makes the post-migration numbers stick. The full store build sequence is on the <a href="../services/catalog/woocommerce-setup-configuration.html">WooCommerce setup and configuration</a> catalogue page, and the <a href="../services/catalog/woocommerce-hpos-migration.html">WooCommerce HPOS migration</a> catalogue page documents the migration service itself.</p>
 
 <h2>Sources</h2>
 <ul>
@@ -210,14 +210,14 @@ GROUP BY DATE(date_created_gmt) ORDER BY d DESC LIMIT 10;</code></pre>
 
 <!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
 <div class="cta-box">
-  <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your WooCommerce version, order volume and plugin list. We audit HPOS compatibility, rehearse the cutover on staging, and migrate with rollback armed — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
   <p style="margin:14px 0;">
-    <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
-    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
   </p>
-  <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
 </div>
 <script src="../js/main.js?v=20261201f"></script>
 <script src="../js/mega.js?v=20261203g"></script>
@@ -274,7 +274,7 @@ GROUP BY DATE(date_created_gmt) ORDER BY d DESC LIMIT 10;</code></pre>
  <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
 </div>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/i18n-engine.js?v=20261205b" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261205e" defer></script>
 </body>
 </html>
