@@ -36,8 +36,11 @@
   font-weight:600; text-decoration:none; background:#0D9488; color:#fff; }
 .wps-teams-btn-alt { background:transparent; color:#0D9488; border:1px solid #0D9488; }
 .wps-form { display:flex; gap:8px; padding:0 14px 8px; }
-.wps-input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid var(--border,#d2d2d7);
-  background:transparent; color:inherit; font-size:.86rem; font-family:inherit; }
+.wps-input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid #263a52;
+  background:#f4f6fa; color:#0b1220; caret-color:#0b1220; font-size:.86rem; font-family:inherit; }
+.wps-input::placeholder { color:#5b6b7d; opacity:1; }
+.wps-input:focus { outline:2px solid rgba(13,148,136,.55); outline-offset:1px; }
+.wps-input::selection { background:rgba(13,148,136,.30); }
 .wps-send { padding:10px 16px; border-radius:10px; border:none; background:var(--accent,#0D9488);
   color:#fff; font-weight:600; cursor:pointer; font-family:inherit; }
 .wps-foot { text-align:center; padding:8px 0 12px; font-size:.78rem; }
