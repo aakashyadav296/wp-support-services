@@ -1,4 +1,4 @@
-/* RelyStack — language layer v20261205e
+/* RelyStack — language layer v20261208f
    Official editions (en/hi/es/ar) + Google Translate combiner.
    Runs on the pages that reference it. Language is chosen AUTOMATICALLY from the
    visitor's country (IP) with their browser language as a first signal, applied
@@ -10,7 +10,7 @@ var VERSION='20261205e';
 var s=document.currentScript;
 var BASE=s?s.src.replace(/\/js\/lang\.js.*$/,''):'';
 /* ISO country -> site/google language (full enumerated list from the task spec) */
-var COUNTRY_LANG={US:'en',CA:'en',GB:'en',AU:'en',NZ:'en',IE:'en',IN:'hi',PK:'ur',BD:'bn',NP:'ne',LK:'si',BR:'pt',PT:'pt',MX:'es',AR:'es',CL:'es',CO:'es',ES:'es',FR:'fr',BE:'nl',NL:'nl',DE:'de',AT:'de',CH:'de',IT:'it',RU:'ru',UA:'uk',PL:'pl',CZ:'cs',SK:'sk',HU:'hu',RO:'ro',BG:'bg',GR:'el',TR:'tr',SA:'ar',AE:'ar',EG:'ar',QA:'ar',IL:'he',JP:'ja',KR:'ko',CN:'zh-CN',TW:'zh-TW',HK:'zh-TW',SG:'zh-CN',MY:'ms',ID:'id',VN:'vi',TH:'th',PH:'tl',SE:'sv',NO:'no',DK:'da',FI:'fi',ZA:'en',NG:'en',KE:'en'};
+var COUNTRY_LANG={US:'en',CA:'en',GB:'en',AU:'en',NZ:'en',IE:'en',IN:'en',PK:'ur',BD:'bn',NP:'ne',LK:'si',BR:'pt',PT:'pt',MX:'es',AR:'es',CL:'es',CO:'es',ES:'es',FR:'fr',BE:'nl',NL:'nl',DE:'de',AT:'de',CH:'de',IT:'it',RU:'ru',UA:'uk',PL:'pl',CZ:'cs',SK:'sk',HU:'hu',RO:'ro',BG:'bg',GR:'el',TR:'tr',SA:'ar',AE:'ar',EG:'ar',QA:'ar',IL:'he',JP:'ja',KR:'ko',CN:'zh-CN',TW:'zh-TW',HK:'zh-TW',SG:'zh-CN',MY:'ms',ID:'id',VN:'vi',TH:'th',PH:'tl',SE:'sv',NO:'no',DK:'da',FI:'fi',ZA:'en',NG:'en',KE:'en'};
 /* folders that ship as native (hand-written) editions */
 var NATIVE=['hi','es','ar'];
 var ENGLISH_NAMES={hi:'Hindi',es:'Spanish',ar:'Arabic'};
