@@ -173,7 +173,64 @@
     "searchPlaceholder": "記事を検索...",
     "categories": "カテゴリ",
     "allPosts": "すべての投稿",
-    "backToBlog": "ブログに戻る"
+    "backToBlog": "ブログに戻る",
+    "backToPost": "← ブログに戻る",
+    "metaBy": "著者:",
+    "aboutAuthor": "著者について",
+    "ctaLeadTitle": "読むことは第一歩です。実際の問題は私たちが修正します。",
+    "ctaFreeDiagnosis": "無料診断を受ける →",
+    "ctaChatTeams": "Teamsでチャット",
+    "ctaBookCall": "15分の通話を予約",
+    "ctaGdprNote": "GDPR準拠：お客様の情報はリクエストへの対応のみに使用します。",
+    "ctaPrivacy": "プライバシー",
+    "ctaYourRights": "あなたの権利",
+    "ctaExpertTitle": "WordPressの専門家の助けが必要ですか？",
+    "ctaGetFreeDiagnosis": "無料診断を受ける →",
+    "ctaSpeedAudit": "速度監査を受ける →",
+    "ctaPlanMigration": "移行を計画する →",
+    "bridgeTitle": "これを最初から最後まで任せたいですか؟",
+    "bridgeNote": "30分以内に回答、24/7・1時間$49から。",
+    "keepReading": "続けて読む：",
+    "tag": {
+      "aiPersonalisation": "AIとパーソナライゼーション",
+      "aiAutomation": "AI自動化",
+      "aiGovernance": "AIガバナンス",
+      "aiIntegration": "AI統合",
+      "aiSearch": "AI検索",
+      "accessibility": "アクセシビリティ",
+      "automation": "自動化",
+      "braze": "Braze",
+      "crm": "CRM",
+      "crmIntegration": "CRM統合",
+      "contentMarketing": "コンテンツマーケティング",
+      "contentOps": "コンテンツ運用",
+      "dataSql": "データとSQL",
+      "dataCloud": "Data Cloud",
+      "dataQuality": "データ品質",
+      "deliverability": "メール到達率",
+      "development": "開発",
+      "email": "メール",
+      "engineering": "エンジニアリング",
+      "geoAeo": "GEO/AEO",
+      "hosting": "ホスティング",
+      "hubspot": "HubSpot",
+      "infrastructure": "インフラストラクチャ",
+      "integration": "統合",
+      "maintenance": "メンテナンス",
+      "managedIt": "マネージドIT",
+      "marketingAutomation": "マーケティングオートメーション",
+      "marketo": "Marketo",
+      "migration": "移行",
+      "monitoring": "モニタリング",
+      "pardot": "Pardot",
+      "performance": "パフォーマンス",
+      "seo": "SEO",
+      "security": "セキュリティ",
+      "support": "サポート",
+      "troubleshooting": "トラブルシューティング",
+      "woocommerce": "WooCommerce",
+      "workflow": "ワークフロー"
+    }
   },
   "tickets": {
     "title": "マイサポートチケット",
@@ -208,22 +265,1106 @@
     "emergency": {
       "title": "緊急WordPress修正",
       "subtitle": "サイトが落ちた？致命的エラー？30分以内に直します。直らなければ費用はいただきません。",
-      "cta": "今すぐ修正 — $29"
+      "cta": {
+        "GetFreeDiagnosis": "無料診断を受ける",
+        "GetYourFreeDiagnosis": "無料診断を受けてください"
+      },
+      "cardD": {
+        "ChangeIsRehearsedOn": "変更はステージングのコピーでリハーサルされ、テスト注文またはページ読み込みで検証され、ロールバック可能な差分として届きます — カスタマイズはそのまま残ります。",
+        "CorruptTablesBloatedAutoloadFa": "壊れたテーブル、膨らんだ autoload、失敗したマイグレーション。修復はまずスナップショットで実行し、その後ライブテーブルに対して前後チェック付きで行います。",
+        "ExpiredCertificatesMixedConten": "期限切れ証明書、混合コンテンツ、欠けたセキュリティヘッダー、露出したログイン導線。証明書、リダイレクトチェーン、HSTS は curl で検証し、スクリーンショットでは行いません。",
+        "FatalPHPErrorsPlugin": "致命的な PHP エラー、プラグインまたはテーマの競合、枯渇したメモリ上限。障害を再現し、コンポーネントを切り分け、ロールバック経路を用意して修正します。",
+        "ItWorkedYesterdayClass": "「昨日まで动いてた」クラス：変更集合を二分探索し、相互作用するペアを見つけ、症状を抑えるのではなく根本原因を修正します。",
+        "PaymentGatewayErrorsTax": "決済ゲートウェイのエラー、税・送料の設定ミス、放棄されたカート。チェックアウトは本番に触れる前、ステージングで端から端までテストされます。",
+        "SendURL": "URL と症状を送ってください。シニアエンジニア — チャットボットでも待ち行列でもなく — が 30 分で最初の質問とトリアージ計画を返します。",
+        "SpamRedirectsInjectedScriptsRe": "スパムリダイレクト、注入されたスクリプト、再感染、Google ブラックリスト。ペイロードを除去し、侵入口を塞ぎ、認証情報をローテーションし、エビデンスノートを渡します。",
+        "WeReproduceFailureName": "障害を再現し、不具合のコンポーネントを名指しし、手順を列挙した定額見積りを送ります。承認前に課金可能な作業は始まりません。",
+        "YouGetEvidenceNote": "エビデンスノートが届きます：根本原因、すべての変更、検証方法、注意点。ロールバック点は確認できるまで残ります。"
+      },
+      "cardT": {
+        "BrokenWooCommerceCheckout": "壊れた WooCommerce チェックアウト",
+        "DatabaseRepair": "データベース修復",
+        "DescribeBreak": "故障内容を説明",
+        "EvidenceFollowUp": "エビデンスと事後対応",
+        "FreeDiagnosisFixedQuote": "無料診断、定額見積り",
+        "MalwareBackdoorCleanup": "マルウェアとバックドアの除去",
+        "PluginThemeConflicts": "プラグインとテーマの競合",
+        "SSLHardening": "SSL と堅牢化",
+        "SmallestSafeFix": "最小の安全な修正",
+        "WhiteScreenDeathWSOD": "白画面（WSOD）"
+      },
+      "eyebrow": {
+        "RealTicketBy": "実際のチケット、時間計測つき — 金曜の夜に決済で落ちた WooCommerce チェックアウト",
+        "WhatEngagementIncludes": "案件に含まれるもの",
+        "WhatItDoesNotInclude": "含まれないもの"
+      },
+      "faqA": {
+        "30DayMoneyBack": "30 日返金保証が適用されます：合意した結果に届かない場合、失敗した試みの代金は不要で、受けた診断とエビデンスはあなたのものです — 再現、根本原因分析、残された選択肢を、他の事業者へ持っていくために。",
+        "EveryEngagementStartsWith": "すべての案件はスナップショットから始まり、可能な場合はステージングコピーも取ります。変更は最小の安全な差分として届き、ロールバック点は修正を確認できるまで残ります。カスタムコードは障害ではなく依存として扱います — カスタマイズ自体が根本原因のときは、そう正直に言い、適切な修正を別に見積ります。",
+        "OnCallRota": "英国・米・インドの重なる時間帯のシニアエンジニアによる当番ローテーションが時間を覆い、チャットは電話にエスカレートします。30 分の時計は診断計画を伴う最初の人間の返信であり — チャットボットではありません。人員はシニアのみです：エスカレーションがティア 1 の列に戻ることはないので、答えた者が解決までチケットを所有します。",
+        "WordPressAdministratorLoginRed": "WordPress 管理者ログイン（可能なら診断後に Editor に縮減）、およびサーバーが関係する場合は SFTP/SSH かホストパネルのアクセス。認証情報はそのチケットのエンジニアにのみ渡ります。方針で第三者のアクセスが禁じられている場合は、ステージングコピーから作業し、正確なデプロイ手順を御社チームに渡します。",
+        "YesWeReproduceFailure": "はい。障害を再現し、不具合のコンポーネント（プラグイン、テーマ、PHP バージョン、データベースまたはホスト）を特定し、所見と定額見積りを送ります。見積りの承認前に課金可能な作業は始まりません。修正が 1 行のロールバックや設定であることが分かれば、自分で行う方法をお見せすることもよくあります — 長期の保守関係は一度の販売に勝ります。"
+      },
+      "faqQ": {
+        "HowCanYouHonestlyRespond": "午前 3 時に 30 分で回答できるとは、どう誠実に言えるのですか？",
+        "IsFirstDiagnosisReally": "最初の診断は本当に無料ですか？",
+        "WhatAccessDoYouNeed": "始めるためにどのアクセスが必要ですか？",
+        "WhatIfYouCannotFix": "修正できない場合はどうなりますか？",
+        "WillFixBreakMy": "修正でカスタマイズが壊れませんか？"
+      },
+      "flabel": {
+        "WhatBroke": "何が壊れましたか？ *"
+      },
+      "h1": {
+        "WordPressSiteDownHacked": "WordPress サイトがダウンまたはハッキング？初回応答 30 分以内 — 24 時間 365 日の緊急エンジニア。"
+      },
+      "h2": {
+        "FreeDiagnosisDescribeWhatBroke": "無料診断 — 壊れた内容を説明",
+        "HowEmergencyEngagementWorks": "緊急案件の進め方",
+        "ResponseTimesYouCanPlan": "計画できる応答時間",
+        "SkipQueuePay": "または列をスキップ — 今払って、作業は即開始",
+        "StraightPricingNoSurprises": "明確な料金、驚きなし",
+        "WhatWeFix": "修正する対象",
+        "WhiteScreenAt9pm": "午後 9 時の白画面は、分ごとに去っていく売上です"
+      },
+      "kicker": {
+        "EmergencyWordPressSupport247": "緊急 WordPress サポート · 24 時間 365 日"
+      },
+      "micro": {
+        "FirstDiagnosisFree30Day": "最初の診断は無料 · 30 日返金保証 · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "opt": {
+        "HighRevenueImpact": "高 — 売上への影響",
+        "NormalSiteWorksSomethingIs": "通常 — サイトは動く、何かがおかしい",
+        "UrgentSiteDownHacked": "緊急 — サイトダウンまたはハッキング"
+      },
+      "priceLi": {
+        "247ChatPhone": "24 時間 365 日のチャットと電話",
+        "30DayMoneyBack": "30 日返金",
+        "DiagnosisRepairVerification": "診断、修復、検証",
+        "EvidenceNotePerChange": "変更ごとのエビデンスノート",
+        "From1956Months": "$195 から 6 か月分",
+        "OneTask247Chat": "1 作業、24 時間チャット",
+        "SameDiagnosisEngine": "同じ診断エンジン",
+        "UpdatesBackupsMonitoring": "更新、バックアップ、監視"
+      },
+      "priceName": {
+        "30MinuteFix": "30 分修正",
+        "Hourly": "時間単位"
+      },
+      "pricePer": {
+        "6Months5Hours": "6 か月 · 5 時間",
+        "PerHourDeeperWork": "1 時間につき · より深い作業"
+      },
+      "stepTD": {
+        "EvidenceNoteSentWhatChanged": "エビデンスノート送付：何が変わったか、検証方法、注意点。24 時間後もサイトは注文を受け続けています。",
+        "LivePatchDeployedRollbackPoint": "ライブパッチを展開、ロールバック点を保持。オーナーが携帯からさらに 2 件のテスト注文を実行。",
+        "SmallestSafeDiffAppliedOn": "ステージングで最小の安全な差分を適用。完全なテスト注文が端から端まで走ります。オーナーが定額見積りを承認。",
+        "SnapshotTakenStagingCopyBuilt": "スナップショット取得、ステージングコピー構築。診断：古い WooCommerce API に固定された決済ゲートウェイプラグイン。データ損失なし、マルウェアなし。",
+        "TicketInCheckoutFailsAt": "チケット受領：更新後、チェックアウトが決済段階で落ちる。エンジニアが 11 分で応答し、管理者アクセスと失敗した注文のメールを依頼。"
+      },
+      "stepTT": {
+        "1842": "18:42",
+        "1905": "19:05",
+        "1940": "19:40",
+        "2010": "20:10",
+        "2025": "20:25"
+      },
+      "sub": {
+        "RealEngineerRespondsIn": "本物のエンジニアが 30 分で、24 時間 365 日対応します。最初の診断は無料。"
+      },
+      "td": {
+        "BrokenCheckoutPaymentFailure": "壊れたチェックアウト / 決済障害",
+        "CheckoutTestedEndEnd": "デプロイ前にステージングで端到端にテスト",
+        "CleanedVerifiedUnder6": "6 時間以内に除去・検証",
+        "CompletedUnder2Hours": "2 時間以内に完了",
+        "EngineerEngagedIn90Minutes": "90 分でエンジニア投入",
+        "MalwareBackdoorsBlacklist": "マルウェア、バックドア、ブラックリスト",
+        "MigrationCutover": "移行の切替",
+        "PayloadsRemovedEntryPointClose": "ペイロード除去、侵入口遮断、エビデンスノート",
+        "RestoredUnder2Hours": "2 時間以内に復旧",
+        "RollbackPointLiveUntilYou": "新サイトを確認できるまでロールバック点を保持",
+        "RootCauseIdentifiedSiteRestore": "根本原因を特定。サイト復旧または日付付き復旧計画",
+        "WhiteScreenDeath": "白画面（死の白画面）"
+      },
+      "th": {
+        "OurStandard": "当社の基準",
+        "WhatBroke": "壊れた内容",
+        "WhatYouGet": "得られるもの"
+      },
+      "trust": {
+        "12YearsWordPressEngineering": "12 年以上の WordPress エンジニアリング",
+        "200CollegeDeploymentsSupported": "200 件以上の大学導入を支援",
+        "247Engineers365Days": "365 日 24 時間体制のエンジニア"
+      }
     },
     "hpos": {
       "title": "WooCommerce HPOS移行",
       "subtitle": "Sync-on-readは非推奨です。ストアが壊れる前に移行します。",
-      "cta": "移行監査を予約"
+      "cta": {
+        "CheckMyStoreLost": "失われた注文について私のストアを確認"
+      },
+      "cardD": {
+        "BothTablesAreReadSide": "両方のテーブルが影響期間を通じて並列に読まれ、すべての注文が照合されます。差異は要約されず列挙されます。",
+        "DiagnosisYourOrder": "あなたの注文保存の診断と、唯一大事な問いへの書面の回答：今この瞬間に注文は失われていますか？",
+        "ERPConnectorsSubscriptionPlugi": "ERP コネクタ、サブスクリプションプラグイン、特注の統合は現在の CRUD 層へ向け直されるか、あなたが約束する前に非対応と報告されます。",
+        "ExactSteps": "正確な手順と、戻るべき時点 — 切替と同時に渡され、30 日間保管されます。",
+        "ExportScriptsFinanceQueries": "エクスポートスクリプト、財務クエリ、請求統合は監査で列挙され、切替前にそれぞれ移行後のストアで試されます。",
+        "LinePerOrderAffected": "影響ウィンドウ内の影響を受けた注文 1 件につき 1 行：レガシーテーブルにあるか、HPOS にあるか、どちらのシステム記録に解決されたか。",
+        "LiveCutoverWithRollback": "ロールバック点を保持した本番切替 — 新しい経路で実際の注文、更新、請求が正しいと確認できるまで。",
+        "MigrationRunsAgainst": "移行はまず完全なコピーに対して実行されます — 完全な請求周期を含め、リハーサルが更新、返金、部分捕捉を鍛えるように。スナップショットだけではありません。",
+        "QuotedFromAuditCovering": "監査から見積り — リハーサル、照合、コード修復、検証済みの切替を含みます。30 日返金保証。",
+        "RePointingSingleIntegration": "監査で「移行は過剰」と示された場合の、単一または少数の統合の向け直し。",
+        "ThereIsNoSunsetDate": "レガシー注文テーブルに終了日はありません。購入を急がせるために作り出すことはしません。",
+        "WhatChangedHowVerify": "何が変わったか、検証方法、次の請求周期で注意すべきこと。",
+        "WhichStorageYourStoreUses": "あなたのストアがどの保存方式を使っているか、どのプラグインと統合がまだ wp_postmeta に書いているか、すでに失われたまたは未照合の注文の数。これを書面で受け取ります。",
+        "YouPlaceRealTest": "本番で実際のテスト注文とテスト更新を行い、注文、ERP の行、請求書、顧客へのメールがすべて現れることを確認します。"
+      },
+      "cardT": {
+        "CustomCodeRepair": "カスタムコードの修復",
+        "DualReadComparison": "二重読み比較",
+        "FixedPriceMigration": "定額の移行",
+        "LiveTestCycle": "本番テスト周期",
+        "NoInventedDeadlines": "捏造した期限なし",
+        "OrderTableAudit": "注文テーブル監査",
+        "ReconciliationReport": "照合レポート",
+        "ReportingAccounting": "レポーティングと会計",
+        "RollbackInstructions": "ロールバック手順",
+        "StagingRehearsal": "ステージングでのリハーサル",
+        "VerifiedCutoverRollback": "検証済みの切替とロールバック",
+        "WrittenEvidenceNote": "書面のエビデンスノート"
+      },
+      "h1": {
+        "YourOrdersAreBeingSaved": "あなたの注文は、WooCommerce がもう読まないテーブルに保存されています。"
+      },
+      "h2": {
+        "CommissionMigration": "または移行を発注",
+        "HowYouKnowNothingWas": "何も失われていないと分かる根拠",
+        "PricingHonestVersion": "料金と正直な説明",
+        "WhatMigrationActuallyCovers": "移行が実際にカバーする範囲",
+        "YourStoreLooksFineYour": "あなたのストアは正常に見えます。あなたの注文テーブルは、WooCommerce が読むものではありません。"
+      },
+      "kicker": {
+        "WooCommerceHPOSNoDataLoss": "WooCommerce HPOS · データ損失なし"
+      },
+      "micro": {
+        "FirstDiagnosisFree30Day": "最初の診断は無料 · 30 日返金 · 捏造した期限なし · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "stepTD": {
+        "AuditIdentifiesStoreAs": "監査が、レガシーテーブルを持つ 2023 年 10 月以前のストアと、wp_postmeta に更新行を書く ERP コネクタを特定。2 週間分の更新が影響を受けています。",
+        "ERPConnectorRePointed": "ERP コネクタをステージングで新しい CRUD 層へ向け直し。3 つの更新周期が両方の経路で実行され、正確に照合されます。",
+        "LiveCutoverWithRollback": "ロールバック点を保持して本番切替。オーナーが本番のテスト更新を実行し、注文が着地し、ERP が受け取り、請求書が生成されることを検証します。",
+        "StagingCopyBuiltMigrated": "ステージングコピーを構築し HPOS へ移行。二重読みスクリプトが影響期間全体で両テーブルを比較し、一方にのみある全注文を列挙します。",
+        "TicketInSubscriptionRenewalsHa": "チケット受領：WooCommerce の更新以降、サブスクリプションの更新が発生しているが、注文リストが更新量ほど不足している。サブスクリプションプラグインは全更新を成功と報告。"
+      },
+      "stepTT": {
+        "022": "0:22",
+        "210": "2:10",
+        "340": "3:40",
+        "415": "4:15"
+      },
+      "sub": {
+        "WooCommerce107TurnedOff": "WooCommerce 10.7 はレガシー注文テーブルの同期を既定で無効にしました。あなたのストアが影響を受けるかを調べ、検証済みの切替で移行し、何も失われていないことを証明します。"
+      },
+      "trust": {
+        "14YearsWordPressEngineering": "14 年以上の WordPress エンジニアリング",
+        "200CollegeDeployments": "200 件以上の大学導入",
+        "HumanReplyIn30Minutes": "30 分で人間が回答"
+      }
     },
     "eaa": {
       "title": "EAAアクセシビリティ準拠",
       "subtitle": "2025年6月28日から適用。サイトをWCAG 2.2 AAへ。",
-      "cta": "アクセシビリティ監査を予約"
+      "cta": {
+        "GetFreeTriageCheck": "無料トリアージチェックを受ける"
+      },
+      "cardD": {
+        "258MinimumTarget": "2.5.8 最小目標サイズと 2.5.7 ドラッグの代替手段 — 最新の基準であり、後付け修正がほぼ確実に見落とすものです。",
+        "326HelpMechanisms": "3.2.6：全ページで同じ相対順序にあるヘルプ機能 — 通常はページごとではなくテンプレートの修正で済みます。",
+        "AccessibleAuthenticationUnder3": "3.3.8 に基づくアクセシブルな認証：唯一の経路が認知機能テストにならないこと、パスワード欄への貼り付けが許可されていること。",
+        "CheapestMomentFix": "修正する最も安い瞬間は、コンポーネントを構築している間です。公開後にアクセシビリティを後付けすると、数倍の費用がかかります。",
+        "CorrectRolesNamesStates": "支援技術に対する正しいロール、名前、状態 — およびグローバルな色チェック一度きりではなく、コンポーネントごとに検証されたテキストコントラスト。",
+        "EveryInteractiveElementReachab": "すべての操作要素がマウスなしで到達・操作でき、フォーカスは常に見えて閉じ込められない。まさにほとんどのテーマが不合格になる 2.4.11 と 2.4.13 の基準です。",
+        "EverythingThatFailedIsRetested": "不合格だったものはすべて再テストされます — 料金に含まれます。再テストのない報告書は「何が悪かったか」は言えても「直ったか」は言えません。",
+        "LabelsErrorIdentificationError": "チェックアウト、アカウント作成、パスワード復旧におけるラベル、エラー特定、エラー提案、エラー防止 — 最も壊れやすい経路です。",
+        "ProcurementIncreasinglyAsksAcc": "調達はますますアクセシビリティ適合の証拠を求め、WCAG 2.2 AA が参照規格です。同じ監査、同じエビデンスパックがそのまま使えます。",
+        "QuotedFromCrawl": "クロールと障害数から見積り — 報告書、修復、再テスト、エビデンスパックを含みます。",
+        "TemplateLevelComponentLevel": "監査で「少数の変更でほとんどの障害が解消する」と示された箇所の、テンプレートおよびコンポーネントレベル修正。",
+        "TriagePassThatAnswers": "「明白なブロッキング障害があるか」に答えるトリアージ — 何かを発注する前のことです。",
+        "WhiteLabelAuditRemediation": "ホワイトラベルの監査と修復、あなたのブランドで発行するエビデンスパック — 受け入れ基準は御社の開発者が私たちなしで実行できるよう書かれています。",
+        "YouAreInScope": "あなたは対象範囲内で、義務は発効中です。そして調達の質問表が、これが表面化する最も一般的な方法です。日付入りのエビデンスパックがあれば、慌てずに答えられます。"
+      },
+      "cardT": {
+        "AgenciesResellingWork": "仕事を転売するエージェンシー",
+        "AnyoneMidRedesign": "リデザイン途中の人すべて",
+        "Authentication": "認証",
+        "CommerceTeamsSellingInto": "EU に販売するコマースチーム",
+        "ConsistentHelp": "一貫したヘルプ",
+        "FixedPriceAuditRemediation": "定額の監査と修復",
+        "FormsCheckout": "フォームとチェックアウト",
+        "HigherEducationPublicBodies": "高等教育と公的機関",
+        "KeyboardFocus": "キーボードとフォーカス",
+        "RetestIncluded": "再テスト込み",
+        "SemanticsContrast": "セマンティクスとコントラスト",
+        "TargetSizeDragging": "目標サイズとドラッグ"
+      },
+      "h1": {
+        "EuropeanAccessibilityActIs": "欧州アクセシビリティ法は施行されています。あなたのストアはおそらく適合していません。"
+      },
+      "h2": {
+        "CommissionAudit": "または監査を発注",
+        "EnforcementStartedInJune2025": "施行は 2025 年 6 月に始まりました。通告と罰金はすでに発動しています。",
+        "PricingWhat'sIncluded": "料金と含まれるもの",
+        "WhatAuditCovers": "監査がカバーする範囲",
+        "WhoThisIs": "対象となる方"
+      },
+      "kicker": {
+        "EUAccessibilityActWCAG2": "欧州アクセシビリティ法 · WCAG 2.2 AA"
+      },
+      "micro": {
+        "FirstDiagnosisFreeRetestInclud": "最初の診断は無料 · 再テスト込み · 書面のエビデンスパック · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "stepTD": {
+        "CriterionByCriterionMapping": "現状の基準ごとの対応表、日付入り — 規制当局、顧客の調達チーム、後の再監査に耐えます。",
+        "EachFailureWrittenUpWith": "各障害を、その基準・影響コンポーネント・平易な言葉でのユーザー影響・具体的な修復とともに記録。重大度順で、メニュー順ではありません。",
+        "EverythingThatFailedIsRetested": "不合格だったものはすべて再テストされます — キーボードとスクリーンリーダーで手動、自動スキャナーだけでは済ませません。",
+        "FixesShippedWithAcceptanceCrit": "修正は受け入れ基準とともに納品され、作業するチームが各項目の「完了」の意味を知れます。テーマレベルとコンポーネントレベルの問題は分離。",
+        "FullCrawlStore": "ストアの完全クロール、WCAG 2.2 AA の全成功基準が範囲内：フォーカス可視化、目標サイズ、ドラッグ代替、アクセシブル認証、一貫したヘルプ — 加えてコントラスト、セマンティクス、キーボード操作性。"
+      },
+      "stepTT": {
+        "EvidencePack": "エビデンスパック",
+        "Remediation": "修復",
+        "Report": "報告書",
+        "Retest": "再テスト"
+      },
+      "sub": {
+        "EnforceableSince28June2025": "2025 年 6 月 28 日から施行、電子商取引は明示的に対象内。WCAG 2.2 AA の監査、修復、再テスト — 規制当局に提出できる書面のエビデンスパック付き。"
+      },
+      "trust": {
+        "EUAccessibilityActEnforced": "欧州アクセシビリティ法 施行",
+        "WCAG22LevelAA": "WCAG 2.2 レベル AA が範囲",
+        "WrittenEvidencePackNot": "書面のエビデンスパック、バッジではありません"
+      }
     },
     "aiSearch": {
       "title": "AI検索最適化（GEO/AEO）",
       "subtitle": "GEOでChatGPT、Perplexity、AI Overviewに引用されます。",
       "cta": "AI検索監査を受ける"
+    },
+    "adagent": {
+      "faqQD": {
+        "AnswersAreGroundedInYour": "回答はすべて、Chroma/pgvector を使った RAG により、お客様自身の資料に基づいています。送信や公開の前には必ず人間によるレビューゲートを通ります。",
+        "NoReferenceArchitectureUses": "いいえ。参照アーキテクチャはセルフホストのコンテナとローカルモデルルーティングを使います。ある機能にどうしても有料の外部サービスが必要な場合は、正直にお伝えします。"
+      },
+      "faqQT": {
+        "DoYouUsePaidAPI": "有料の API シートを使っていますか？",
+        "HowDoYouEnsureAccuracy": "正確性はどうやって確保しますか？"
+      },
+      "formH2": {
+        "DiscussYourAIUseCase": "AI の活用事例を相談する"
+      },
+      "h1": {
+        "AIAgentSupportGroundedIn": "あなたの資料に根ざした AI エージェント対応"
+      },
+      "heroLead": {
+        "MultiModelChatRetrievalOver": "マルチモデルチャット、お客様のドキュメントへの検索、ツールを使うエージェント — 送信や公開の前に人間によるレビューゲートを挟みます。自分で管理できるインフラであり、有料 SaaS の座席ではありません。"
+      },
+      "painD": {
+        "OffShelfAIHallucinates": "出来合いの AI は幻覚を見たり、あなたの文脈を見落としたりしますか？Chroma または pgvector の検索により、すべての回答をお客様自身のドキュメント、チケット、ランブックに接地させます。",
+        "PaidAIAPIsAddUp": "有料 AI API の料金は積み上がりますか？フォールバックチェーンと明確なクォータ管理を備えたローカルモデルルーティングを使います — シート課金はありません。",
+        "PublishedContentYouCan'tVerify": "検証できない公開コンテンツですか？エージェントの返信はすべて人間のレビューゲートを通ります — 必要に応じて実際のエンジニアにエスカレーションします。"
+      },
+      "painT": {
+        "GenericModelAnswers": "一般的なモデルの回答",
+        "NoReviewGate": "レビューゲートがない",
+        "PerSeatLicenceLockIn": "シート課金のロックイン"
+      }
+    },
+    "adauto": {
+      "faqQD": {
+        "ScopedWorkflowsAreDeliveredIn": "スコープを決めたワークフローは 1〜3 営業日で納品します。作業開始前に範囲と時期を確認します。",
+        "YesReferenceArchitectureUses": "はい。参照アーキテクチャはセルフホストのコンテナとローカルモデルルーティングを使います。ある機能にどうしても有料の外部サービスが必要な場合は、正直にお伝えします。"
+      },
+      "faqQT": {
+        "CanN8nWorkWithout": "n8n は有料 API なしで動きますか？",
+        "HowFastCanWorkflow": "ワークフローはどのくらいの速さで構築できますか？"
+      },
+      "formH2": {
+        "StartYourAutomationJourney": "自動化の旅を始める"
+      },
+      "h1": {
+        "WordPressAutomationThatRunsWhi": "眠っている間も動く WordPress 自動化"
+      },
+      "heroLead": {
+        "TurnRepetitiveTasksIntoSelf": "繰り返し作業をセルフホストのワークフローに変えましょう。n8n、ウェブフック、cron ジョブがリード獲得、絞り込み、レポーティングを担います — シート課金も有料 API のロックインもありません。"
+      },
+      "painD": {
+        "FormsNotTalkingCRMs": "フォームが CRM と連携していませんか？フォーム、Evolution API、チケットシステムの間に冪等な API 連携を配線し、リトライロジックを入れます。",
+        "ManualReportingErrorsDelays": "手作業のレポートに誤りや遅延がありますか？決定論的な n8n ジョブをスケジュールし、メトリクスを取得して受信箱やダッシュボードに届けます。",
+        "YourTeamSpendingHoursOn": "チームがデータ入力に時間を取られていますか？24/7 でリードを自動獲得・絞り込みする n8n ウェブフックフォームを構築します。"
+      },
+      "painT": {
+        "DisconnectedWorkflows": "分断されたワークフロー",
+        "ManualLeadCapture": "手作業のリード獲得",
+        "ReportingWithoutCopyPaste": "コピペ不要のレポーティング"
+      }
+    },
+    "ademerg": {
+      "faqQD": {
+        "NoAllFixesUseSelf": "いいえ。すべての修正はセルフホストのインフラで行います。ある対処にどうしても有料の外部サービスが必要な場合は、正直にお伝えします。",
+        "WeSupportCurrentRelease": "現行リリースと直前の 2 つのメジャーバージョンをサポートします。それ以前のバージョンでは、変更前に互換性を評価します。"
+      },
+      "faqQT": {
+        "DoINeedBuy": "API や有料プランを買う必要がありますか？",
+        "DoYouWorkOnAny": "どのバージョンの WordPress でも対応できますか？"
+      },
+      "formH2": {
+        "GetEmergencyWordPressSupport": "緊急 WordPress サポートを受ける"
+      },
+      "h1": {
+        "EmergencyWordPressSupportAnyti": "緊急 WordPress サポート、いつでも"
+      },
+      "heroLead": {
+        "Don'tLetBrokenSite": "壊れたサイトに顧客を失わせないでください。認定エンジニアが 24/7 で WordPress の緊急事態に対処します — 白画面からハッキングまで、早く、保証付きで。"
+      },
+      "painD": {
+        "PluginConflictsThemeErrors": "プラグイン競合、テーマエラー、PHP 障害でサイトが白くなりますか？原因を再現・特定し、安全なロールバック経路付きで修正します。",
+        "SlowLoadingDrivingVisitorsAway": "表示の遅さが訪問者を遠ざけていますか？Google の性能しきい値に届くよう、画像、キャッシュ、インフラを最適化します。",
+        "YourSiteRedirectedBlacklisted": "サイトがリダイレクトされたりブラックリスト入りしたりしていますか？マルウェアを除去し、バックドアを塞ぎ、アクセスを固め、記録用の完全なエビデンスノートを提供します。"
+      },
+      "painT": {
+        "CoreWebVitals": "Core Web Vitals",
+        "HackedMalware": "ハッキングとマルウェア",
+        "WhiteScreenDeath": "白画面（死の白画面）"
+      }
+    },
+    "ads": {
+      "faqQD": {
+        "YourRequestCreatesTicket": "リクエストはチケット ID を作成し、当社のキューに表示されます。メールで回答するか、そのまま Teams でライブ会話に移れます。30 分以内に回答 — 24 時間 365 日。"
+      },
+      "faqQT": {
+        "WhatHappensAfterISubmit": "送信後はどうなりますか？"
+      },
+      "fbCall": {
+        "CallUsOnTeams": "Teams で電話する"
+      },
+      "fbChat": {
+        "ChatOnTeamsInstead": "代わりに Teams でチャット"
+      },
+      "fbEmail": {
+        "EmailDirectly": "直接メールを書く"
+      },
+      "flabel": {
+        "EmailAddress": "メールアドレス *",
+        "WhatDoYouNeedHelp": "何のお手伝いが必要ですか？ *",
+        "YourName": "お名前"
+      },
+      "hdrCta": {
+        "ScheduleMeeting": "ミーティングを予約"
+      },
+      "micro": {
+        "ReplyWithin30Minutes24": "30 分以内に回答 — 24 時間 365 日"
+      },
+      "prooflbl": {
+        "CollegeDeployments": "大学への導入実績",
+        "EngineersOnStandby": "待機中のエンジニア",
+        "MinMedianFirstResponse": "分 初回応答の中央値",
+        "WordPressIssuesFixed": "修正した WordPress の問題"
+      },
+      "submit": {
+        "SendMyRequest": "リクエストを送信"
+      }
+    },
+    "adwoo": {
+      "faqQD": {
+        "DiagnosedRepairedIn90": "最近の本番作業では 90 分で診断・修正しました。変更前にスコープを確認します。",
+        "YesWeDiagnoseFix": "はい。マルチサイトのプラグイン競合を診断・修正し、ロールバック経路付きの安全な更新を適用し、すべての変更を記録します。"
+      },
+      "faqQT": {
+        "DoYouSupportMultiSite": "マルチサイト WooCommerce に対応していますか？",
+        "HowFastIsFix": "修正はどのくらい速いですか？"
+      },
+      "formH2": {
+        "GetWooCommerceCheckoutSupport": "WooCommerce チェックアウトのサポートを受ける"
+      },
+      "h1": {
+        "WooCommerceCheckoutRecovery": "WooCommerce チェックアウト復旧"
+      },
+      "heroLead": {
+        "WhiteScreenCheckoutPluginColli": "白画面のチェックアウト？プラグイン衝突？90 分で根本原因を突き止め、安全な更新手順を適用し、注文損失ゼロを保証します。"
+      },
+      "painD": {
+        "GatewaysTimingOutReturning": "ゲートウェイがタイムアウトしたりエラーを返したりしますか？連携を固め、リトライロジックを追加し、ステージング環境で端から端までテストします。",
+        "PluginCollisionCrashedYour": "プラグイン衝突でチェックアウトが止まりましたか？根本原因を診断し、安全な更新を適用し、注文を復元します — エビデンス付きで記録。",
+        "SlowQueriesCheckoutLatency": "クエリが遅くチェックアウトの遅延がありますか？データベース、キャッシュ、インフラを最適化し、注文損失なしでピーク流量を処理します。"
+      },
+      "painT": {
+        "CheckoutWhiteScreen": "白画面のチェックアウト",
+        "PaymentGatewayFailures": "決済ゲートウェイの障害",
+        "PerformanceAtScale": "規模での性能"
+      }
+    },
+    "common": {
+      "cardT": {
+        "49HourScopedWork": "スコープ作業は $49 / 時間",
+        "From2930Min": "$29 / 30 分から"
+      },
+      "cta": {
+        "BookHour": "この時間を予約",
+        "SeePlans": "プランを見る",
+        "StartHere": "ここから始める"
+      },
+      "eyebrow": {
+        "QuotedSeparatelyAlwaysInAdvanc": "常に別見積り",
+        "RealMigrationBy": "実際の移行、時間計測つき — レガシーテーブルに書く ERP を持つ定期購読ストア",
+        "SearchTermsThisPageCovers": "このページがカバーする検索語"
+      },
+      "flabel": {
+        "EmailAddress": "メールアドレス *",
+        "SiteURL": "サイト URL *",
+        "StoreURL": "ストア URL *",
+        "Urgency": "緊急度 *",
+        "WhatAreYouSeeing": "何が起きていますか？ *",
+        "YourName": "お名前 *"
+      },
+      "h2": {
+        "FreeDiagnosisWeCheckYour": "無料診断 — まずストアを確認します",
+        "FrequentlyAskedQuestions": "よくある質問"
+      },
+      "navCta": {
+        "GetFreeCheck": "無料チェックを受ける",
+        "GetHelpNow": "今すぐ助けを得る"
+      },
+      "opt": {
+        "HighOrdersRenewalsAre": "高 — 注文や更新が失われている",
+        "NormalStoreWorksIWant": "通常 — ストアは動く、確認したい",
+        "SelectUrgency": "緊急度を選択",
+        "UrgentCheckoutBillingBroken": "緊急 — チェックアウトや請求が今壊れている"
+      },
+      "priceLi": {
+        "UnlimitedSmallTasks": "無制限の小さな作業"
+      },
+      "priceName": {
+        "CarePlans": "ケアプラン"
+      },
+      "pricePer": {
+        "OneTime1Task": "一回 · 1 作業"
+      },
+      "stepTT": {
+        "Audit": "監査",
+        "Day0": "0 日目",
+        "Day5": "5 日目",
+        "Week1": "第 1 週",
+        "Week2": "第 2 週"
+      },
+      "submit": {
+        "SendItFreeDiagnosis": "送信 — 無料診断"
+      },
+      "succCall": {
+        "Book15MinCall": "15 分の通話を予約"
+      },
+      "succEmail": {
+        "EmailEngineer": "エンジニアにメール"
+      },
+      "success": {
+        "RealEngineerRepliesWithin": "— 本物のエンジニアが 30 分以内に回答します。",
+        "RealEngineerRepliesWithin2": "— 本物のエンジニアが 30 分以内に回答します。今すぐ必要ですか？下の Teams チャットへ。"
+      },
+      "trust": {
+        "14YearsEngineering": "14 年以上のエンジニアリング",
+        "30DayMoneyBackGuarantee": "30 日間の返金保証"
+      }
+    },
+    "geo": {
+      "cardD": {
+        "CrawlerPermissionsCanonicalHyg": "クローラー権限、カノニカルの整備、そして単一ページの引用可能性 — 監査でそれが Gap の全部だと示された箇所について。",
+        "DuplicateThinPaginatedPaths": "アシスタントがどのページを引用すべきかを薄める、重複・薄い・ページ分割されたパス — 言語と地域の変種を含めて。",
+        "EachGapWrittenUpWith": "各ギャップを、その原因とそれを埋める具体的な変更とともに記録 — 期待される効果順に。",
+        "ExplicitStructuredData": "引用される事実のための明示的な構造化データ：価格、サービスエリア、資格、エンティティ関係、営業時間。",
+        "IfReMeasureShows": "再測定で引用カバレッジの動きが見られない場合、監査料金は返金されます。",
+        "MachineReadableFacts": "サービス、価格、エンティティ詳細の機械可読な事実 — 関連するスキーマに対して有効。",
+        "PromptAssistantDateCited": "プロンプト、アシスタント、日付、引用されたか、引用された URL、帰属された主張 — あなたが再実行できる、素朴なファイルで。",
+        "PromptSetBuiltFrom": "あなたの商業的な検索クエリから作られたプロンプト集合を、その市場を担うアシスタントと AI Overviews に対して実行 — プロンプトごとに引用有無を記録。",
+        "QuotedFromPromptSet": "プロンプト集合の規模から見積り — ベースライン、所見、修正、30 日後の再測定を含みます。",
+        "SamePromptSetRe": "同じプロンプト集合を再実行し、新しい指標ではなく本物のベースラインに対する動きが見えるようにします。",
+        "TriagePassAnswering": "唯一大事な問いに答えるトリアージ：あなたは今日あなたの市場で引用される可能性があるか。",
+        "WhetherAICrawlersCan": "AI クローラーがあなたのコンテンツに到達できるか — robots ルール、WAF ブロック、ボット対策、そしてそれらを静かに排除する CDN ポリシー。",
+        "WhetherDirectQuotableAnswer": "アシスタントが持ち上げる形の、直接的に引用できる回答があるか — 上部近くの明確な記述であり、叙述の段落に埋もれていないもの。",
+        "WhetherOtherSourcesState": "他の情報源があなたについて同じ事実を述べているか。アシスタントは外部の裏付けを重く評価し、これがページ上だけでは修正できない部分です。"
+      },
+      "cardT": {
+        "30DayMoneyBack": "30 日返金",
+        "30DayReMeasure": "30 日後の再測定",
+        "CanonicalHreflang": "カノニカルと hreflang",
+        "CitabilityFindingsReport": "引用可能性の所見レポート",
+        "CitationBaseline": "引用ベースライン",
+        "CrawlerPermissions": "クローラー権限",
+        "Extractability": "抽出可能性",
+        "FixedPriceAuditRe": "定額の監査と再測定",
+        "MachineReadableFacts": "機械可読な事実",
+        "OffDomainCorroboration": "ドメイン外の裏付け",
+        "PromptLog": "プロンプトログ",
+        "StructuredDataSet": "構造化データセット"
+      },
+      "cta": {
+        "CheckMyCitationBaseline": "引用ベースラインを確認"
+      },
+      "h1": {
+        "YouRankFirstEveryAI": "あなたは 1 位です。すべての AI アシスタントは他人を引用しています。"
+      },
+      "h2": {
+        "CommissionBaseline": "またはベースラインを発注",
+        "HoldingPositionOneIsNo": "1 位を保つことは、もはや見られることと同じではありません。",
+        "PricingPlainly": "料金、明確に",
+        "WhatAuditActuallyChecks": "監査が実際に確認すること",
+        "WhatYouReceive": "受け取るもの"
+      },
+      "kicker": {
+        "AISearchGEOAEO": "AI 検索 · GEO / AEO"
+      },
+      "micro": {
+        "FirstBaselineFree30Day": "最初のベースラインは無料 · 30 日返金 · 再実行可能なエビデンス、ダッシュボードではありません · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "stepTD": {
+        "EachNotCitedPromptTraced": "引用されなかった各プロンプトを特定の原因に遡る：ブロックされたクローラー、抽出可能な回答なし、機械可読な事実の欠如、裏付けなし、または競合他社がその枠を保持。",
+        "FixedPromptSetCovering": "あなたの市場にとって重要な商業クエリを覆う固定のプロンプト集合を、それを担うアシスタントと AI Overviews に対して実行。引用有無、引用された URL、帰属された正確な主張を記録します。",
+        "PageLevelCitabilityWorkStructu": "ページレベルの引用可能性作業、引用可能な事実の構造化データ、クローラー権限、カノニカルと hreflang の整備、ドメイン外の裏付け。",
+        "SamePromptSetRe": "変更後に同じプロンプト集合を再実行し、比較が新しい指標ではなく同一条件で行えるようにします。"
+      },
+      "stepTT": {
+        "Baseline": "ベースライン",
+        "Fixes": "修正",
+        "GapAnalysis": "ギャップ分析",
+        "ReMeasure": "再測定"
+      },
+      "sub": {
+        "AIOverviewsAssistantsAnswer": "AI Overviews とアシスタントは、抽出でき信頼できるコンテンツから答えます。私たちはあなたが引用可能かを測定し、原因を修正し、日付入りのベースラインに対して再測定します。"
+      },
+      "trust": {
+        "MeasuredNotPromised": "測定済み、約束ではありません",
+        "ReRunnableEvidence": "再実行可能なエビデンス",
+        "StructuredDataYouOwn": "あなたが所有する構造化データ"
+      }
+    },
+    "highered": {
+      "cardD": {
+        "50500DepartmentalWordPressSite": "50〜500 以上の学部別 WordPress サイト、WCAG 2.2 AA 適合、Core Web Vitals の基準、役割ベースの統制、プラグイン/テーマ方針の施行、監査ログ付きのステージング昇格パイプライン。",
+        "AccessMonitoringRunbooksSLA": "アクセス、監視、ランブック、SLA 確認が初日に届きます。30 分の重大 SLA は第 1 週が終わる前に発効します。",
+        "BiDirectionalSyncBetweenPublic": "公開ウェブポータル、出願フォーム、Salesforce/HubSpot/Slate CRM、保護された Claude MCP コンテンツワークフローの間の双方向同期 — 最小権限、ステージング優先、監査ログ付き。",
+        "GovernanceModelBackupVerificat": "統制モデル、バックアップ検証、エスカレーション経路が 5 営業日以内に有効に — 段階的な手の見せではなく、NOC/SOC 体制の全体。",
+        "ProactiveServerContainerMonito": "サーバー/コンテナの予防的監視、AWS/Cloudflare WAF 管理、DDoS 軽減、自動化された災害復旧。当番ローテーションは英国・米・インドの重なる時間帯を覆います。",
+        "RegularPenetrationTestingMalwa": "定期的な侵入テスト、マルウェア根絶、ゼロトラストのアクセス制御、GDPR/FERPA 準拠のデータ処理、統制を機関の方針に対応づける vCISO 助言。",
+        "SendEnvironmentOutline": "環境の概要を送ってください。シニアエンジニアが 4 営業時間以内に書面のスコープ、SLA 附属書、定額見積りを返します — 資産群が必要とする場合にのみ調査は 1〜2 日です。",
+        "WeeklyReportsQuarterlyRestoreD": "週次レポート、四半期のリストアドリル、vCISO レビュー、WCAG と Core Web Vitals の CI ゲートが契約全期間を通じて稼働 — 読める監査ログ付きで。",
+        "WhiteLabelDirectEscalation": "教職員、マーケティングチーム、企業のウェブ管理者向けのホワイトラベルまたは直接のエスカレーションデスク — トリアージ、チケット管理、ナレッジベースの保守を含みます。"
+      },
+      "cardT": {
+        "247NOCUptimeCloud": "24/7 NOC、稼働率とクラウド運用",
+        "247Tier23": "24/7 ティア 2/3 ヘルプデスクの受け皿",
+        "CRMSISClaudeMCPIntegration": "CRM、SIS、Claude MCP 統合層",
+        "CriticalPath24Hours": "クリティカルパス、24 時間",
+        "CybersecurityAuditsHardeningVC": "サイバーセキュリティ監査、堅牢化、vCISO 助言",
+        "OperatingRhythm": "運用リズム",
+        "SteadyState5Days": "安定期、5 日",
+        "UniversityEnterpriseMultisiteM": "大学と企業のマルチサイト管理",
+        "WrittenScopeFast": "書面のスコープ、速く"
+      },
+      "cta": {
+        "RequestScopeSLA": "スコープと SLA を依頼",
+        "ScopeThisTier": "この段のスコープを依頼",
+        "StartOnDemand": "オンデマンドで開始"
+      },
+      "eyebrow": {
+        "120SiteUniversityEstate": "120 サイトの大学資産群、最初の 5 日",
+        "IncludedInManagedTiers": "管理対象の段に含まれるもの"
+      },
+      "faqA": {
+        "30MinuteSLAIs": "30 分 SLA とは、P1 インシデント（サイトダウン、活発な侵害、データ流出）に対する診断計画を伴う最初の人間の応答です — 自動受付確認ではありません。時計は警報が当番ローテーション（英国/米/インドの重なる時間帯）に届いた時に始まります。解決目標は重大度ごとに書面の SLA 附属書で合意され、各 P1/P2 はあなたの事故記録に添付できるエビデンスノートで締まります。",
+        "CriticalPathOnboardingAccessMo": "クリティカルパスのオンボーディング（アクセス、監視、ランブック、SLA 確認）は 24 時間で完了します。安定期の完全なカバー範囲 — 統制モデル、バックアップ検証、エスカレーション経路を含む — は通常 5 営業日以内に有効になります。数か月の RFP サイクルは行いません。時計は書面の了承から始まります。御社側のアクセス付与だけが、われわれが管理できない唯一の依存です。",
+        "DataHandlingIsScopedBy": "データ処理は契約附属書で定めます：保存時および通信時の暗号化、目的限定のアクセス、機関の方針に沿った保持日程、書面の承認なき二次処理業者なし。当社の vCISO 助言は統制を FERPA、GDPR、州のプライバシー法に対応づけます。監査ログは契約期間中保持され、要求に応じて出力されます。出願データの流れには、統合が届く前にデータフロー図と保持日程が付きます。",
+        "NoMultiMonthFloorWe": "数か月の下限はありません。書面のスコープ（必要なら 1〜2 日の調査）から始め、モジュール方式の段を備えた定額見積りを出します — $49/時間からのオンデマンド工学、または $999〜$4,999/月の専任リテイナー。支払条件：契約時に 20%、完了時に残額 14 日払い。リテイナーは毎月前払い。課金可能な作業の前に、あなたがスコープと価格を承認します。必要な調査自体も、成果物をあなたが持つ定額報酬のスコープです。",
+        "RoleBasedGovernanceCentralPlat": "役割ベースの統制：中央のプラットフォームチームが中核、プラグイン、テーマ、セキュリティ方針を管理し、学部の編集者は限定された権限を得ます。自動化された CI ゲートで WCAG 2.2 AA と Core Web Vitals の基準を施行します。変更は監査ログ付きのステージング昇格パイプラインを通じてデプロイされます — 数百の学部サイトを持つ大学資産群のために運用している統制モデルです。学部は編集の自由を保ち、プラットフォームはガードレールを保ちます。"
+      },
+      "faqQ": {
+        "HowDoYouGovern50": "マルチサイトネットワーク内の 50〜500 以上の学部別 WordPress サイトを、どのように統制しますか？",
+        "HowDoYouHandleFERPA": "出願 CRM 統合における FERPA および GDPR データをどう扱いますか？",
+        "HowDoesScopingQuoting": "スコープと見積りはどう機能しますか — 下限の拘束はありますか？",
+        "HowFastIsOnboarding": "新しいマネージドサービスの案件でオンボーディングはどのくらい速いですか？",
+        "WhatDoes30Minute": "30 分の重大 SLA は実際に何をカバーしますか？"
+      },
+      "flabel": {
+        "InstitutionCompany": "機関 / 会社 *",
+        "PrimaryStack": "主要スタック *",
+        "SiteCountEstimate": "サイト数（推定） *"
+      },
+      "h1": {
+        "EnterpriseHigherEducationManag": "企業と高等教育のための管理型ウェブ、クラウド、24/7 NOC/SOC 対応 — 数か月のエージェンシーリテイナーなしで。"
+      },
+      "h2": {
+        "CommissionManagedEngagement": "またはマネージド案件を発注",
+        "EnterpriseScopeSLARequest": "企業スコープと SLA の依頼",
+        "FiveOperationalPillarsBuilt": "5 つの運用の柱 — 大学と企業の規模に向けて構築",
+        "LegacyHigherEdITOutsourcers": "旧来の高等教育 IT アウトソーサー 対 RelyStack Enterprise",
+        "OnboardingWithoutRFPCycle": "オンボーディング、RFP サイクルなしで",
+        "TransparentModularPricing": "透明なモジュール料金",
+        "WhatManagedServiceIncludes": "管理サービスに含まれるもの"
+      },
+      "kicker": {
+        "EnterpriseHigherEdManagedServi": "企業・高等教育向け管理サービス · 24 時間 365 日"
+      },
+      "micro": {
+        "30MinCriticalSLASOC": "30 分の重大 SLA · SOC 準拠のセキュリティ · 無停止の移行 · 透明な月額または時間制の段 · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "navCta": {
+        "RequestScopeSLA": "スコープと SLA を依頼"
+      },
+      "opt": {
+        "CriticalSiteDownActive": "重大 — サイトダウンまたは進行中のインシデント",
+        "HeadlessCMSNextJsSanity": "ヘッドレス CMS（Next.js、Sanity、Strapi など）",
+        "HubSpot": "HubSpot",
+        "MixedMultiple": "混在 / 複数",
+        "PlanningScopingNextQuarter": "計画中 — 来四半期のスコープ設定",
+        "SalesforcePardot": "Salesforce / Pardot",
+        "SelectPrimaryStack": "主要スタックを選択",
+        "SlateTechnolutions": "Slate（Technolutions）",
+        "ThisWeekPlanningActiveMigratio": "今週 — 進行中の移行/オンボーディングを計画中",
+        "WordPressMultisite": "WordPress Multisite"
+      },
+      "priceLi": {
+        "247NOCMonitoringWAF": "24/7 NOC 監視 + WAF",
+        "50500MultisiteNetworks": "50〜500 以上のマルチサイトネットワーク",
+        "BilledIn30MinIncrements": "30 分単位で請求",
+        "CRMMCPIntegrationLayer": "CRM/MCP 統合層",
+        "CoreUpdatesBackupsCWVMonitorin": "コア更新、バックアップ、CWV 監視",
+        "HelpDeskOverflowIncluded": "ヘルプデスクの受け皿を含む",
+        "IncidentResponseMigrationsHard": "障害対応、移行、堅牢化",
+        "MonthlyGovernanceReport": "月次の統制レポート",
+        "NOCSOC247Security": "NOC + SOC（24/7 セキュリティ運用）",
+        "NoRetainerNoMinimumHours": "リテイナーなし、最小時間なし",
+        "SeniorEngineer247Availability": "シニアエンジニア、24/7 対応",
+        "Up50WordPressSites": "WordPress サイト 50 まで",
+        "VCISOAdvisoryPentestFERPAGDPR": "vCISO 助言、ペンテスト、FERPA/GDPR"
+      },
+      "priceName": {
+        "EnterpriseHigherEdFull": "企業・高等教育フル",
+        "ManagedWebCloud": "管理型ウェブ＆クラウド",
+        "OnDemandEngineering": "オンデマンド工学"
+      },
+      "pricePer": {
+        "Month": "/月",
+        "PerHour": "1 時間につき"
+      },
+      "stepTD": {
+        "CriticalPathLiveMonitoringOn": "クリティカルパス稼働：全サイトの監視、WAF ルールの点検、当番ローテーションにエスカレーション経路を周知。30 分の重大 SLA が発効中。",
+        "FirstFullRestoreDrillInto": "主要 20 サイト向けにステージングへ初の完全リストアドリル — 測定・計時・記録。優先テンプレートで WCAG 2.2 AA ベースライン監査を開始。",
+        "RunbooksWrittenFive": "この資産群が実際に踏む 5 つの障害に向けたランブックを作成：SAML ログイン、検索停止、フォームスパム、更新競合、証明書更新。",
+        "ScopeCall120DepartmentalSites": "スコープ通話：120 の学部サイト、出願は Slate、中核は WordPress Multisite。4 営業時間以内に書面のスコープと SLA 附属書を送付。",
+        "SteadyStateConfirmedGovernance": "安定期を確認：統制モデルを承認、週次レポート形式を合意、第 1 回の四半期 vCISO レビューを予約。最初の月次請求は段階と一致 — 変更指示はなし。"
+      },
+      "stepTT": {
+        "Day1": "1 日目",
+        "Day2": "2 日目",
+        "Day3": "3 日目"
+      },
+      "sub": {
+        "DedicatedSeniorEngineersUniver": "大学の WordPress Multisite ネットワーク、出願 CRM（Slate、Salesforce、HubSpot）、クラウドインフラ、24/7 セキュリティ運用のための専任シニアエンジニア。"
+      },
+      "submit": {
+        "SubmitScopeRequestGetWritten": "スコープ依頼を送信 — 書面の SLA と見積りを受け取る"
+      },
+      "success": {
+        "SeniorEngineerRepliesWithin": "— シニアエンジニアが 4 営業時間以内に、書面のスコープ、SLA 附属書、定額見積りとともに回答します。今すぐ必要ですか？下の Teams チャットへ。"
+      },
+      "td": {
+        "1BusinessDay": "1 営業日",
+        "24HoursCriticalPath5": "24 時間のクリティカルパス；5 日の安定期",
+        "2BusinessDays": "2 営業日",
+        "2Hours247": "2 時間、24/7",
+        "30MinuteCriticalSLASenior": "30 分の重大 SLA — シニアエンジニアが最初に応答",
+        "30Minutes247": "30 分、24/7",
+        "612WeeksRFPProcurement": "6〜12 週（RFP、調達、移行）",
+        "AIMCPAutomation": "AI/MCP 自動化",
+        "BrokenTemplateSlowPagesNon": "壊れたテンプレート、遅いページ、非重大なプラグイン障害",
+        "CheckoutAdmissionsFormFailing": "チェックアウトまたは出願フォームの不具合、単一サイトの停止",
+        "ClearModularTiersWrittenScope": "明確なモジュール段；書面のスコープ、定額見積り",
+        "EmergencyResponse": "緊急対応",
+        "EngagementFloor": "拘束の下限",
+        "HoursDaysTier1": "数時間から数日；ティア 1 のチケット列",
+        "Inside1BusinessDay": "1 営業日以内",
+        "MonthlyHourlyNoMulti": "月額または時間制。数か月の下限なし",
+        "MultiYearContractsHighMinimums": "複数年契約、高い下限",
+        "NativeClaudeMCPWorkflows": "コンテンツ、CRM、統制のためのネイティブ Claude MCP ワークフロー",
+        "NextScheduledWindowAgreed": "次回の予定窓または合意日",
+        "NoneManualProcessesOnly": "なし — 手作業のプロセスのみ",
+        "OnboardingSpeed": "オンボーディング速度",
+        "OpaqueRFPsHiddenChangeOrder": "不透明な RFP、隠れた変更指示料",
+        "P1Critical": "P1 — 重大",
+        "P2High": "P2 — 高",
+        "P3Standard": "P3 — 標準",
+        "P4Request": "P4 — 依頼",
+        "PricingTransparency": "価格の透明性",
+        "QueuedInsideIncludedHours": "含まれる時間内で順番待ち",
+        "SiteNetworkDownActiveBreach": "サイトネットワーク停止、活発な侵害、データ流出",
+        "SmallEditsContentFixesAccess": "小さな編集、コンテンツ修正、アクセス変更",
+        "WorkaroundInside4HoursPermanen": "4 時間以内に回避策；恒久修正は日付付き"
+      },
+      "th": {
+        "Dimension": "観点",
+        "Example": "例",
+        "FirstResponse": "初回応答",
+        "LegacyOutsourcers": "旧来のアウトソーサー",
+        "RelyStackEnterprise": "RelyStack Enterprise",
+        "Severity": "重大度",
+        "TargetResolution": "目標解決"
+      },
+      "trust": {
+        "30MinuteCriticalSLA": "30 分の重大 SLA",
+        "SOCAlignedSecurityVAPT": "SOC 準拠のセキュリティと VAPT",
+        "TransparentMonthlyHourlyTiers": "透明な月額または時間制の段",
+        "ZeroDowntimeMigrations": "無停止の移行"
+      }
+    },
+    "mcp": {
+      "cardD": {
+        "ConnectorRunsAgainst": "コネクタはまずステージングのコピーに対して実行されます。すべての操作 — 読み取り、下書き、更新、CRM 同期 — が実行者、時刻、変更前後の差分とともに記録されます。何も公開されず、本番公開前にエビデンスを確認できます。",
+        "DedicatedWordPressUserWith": "Editor または Author 役割の専用 WordPress ユーザー — 決して Administrator ではありません。Claude が必要とする正確な権限（コンテンツの読み取り、下書き作成）に絞ったアプリケーションパスワード、またはプラットフォームが対応する場合は OAuth。あなたの管理者パスワードは関与しません。",
+        "OnceStagedRunIs": "ステージングの実行が健全になれば、コネクタは人間のレビューゲートの後ろで本番へ出ます：Claude が下書きし、人間が承認し、そして公開。ゲートは後で開けますが、私たちは黙って開けません。"
+      },
+      "cardT": {
+        "LeastPrivilegeAIUserScoped": "最小権限の AI ユーザー + 絞った認証情報",
+        "ProductionConnectorBehindRevie": "レビューゲートの裏側の本番コネクタ",
+        "StagingFirstValidationWithAudi": "監査ログ付きのステージング優先検証"
+      },
+      "cta": {
+        "ScopeMyConnector": "私のコネクタの範囲を決める",
+        "ScopeThis": "この範囲を決める"
+      },
+      "eyebrow": {
+        "EveryEngagementIncludes": "各案件に含まれるもの",
+        "TypicalStarterConnectorEnd": "典型的なスターターコネクタ、端から端まで — Notion から WordPress へのブリーフから下書きまでのワークフロー",
+        "WhatWeWillNotDo": "私たちがしないこと"
+      },
+      "faqA": {
+        "HubSpotSalesforceCRMPardot": "HubSpot、Salesforce CRM、Pardot/Account Engagement、Zoho、Pipedrive、GoHighLevel — オーケストレーションは n8n、Make、Zapier と組み合わせて。あるプラットフォームが最小権限の内で適切に統合できない場合は、支払いの前にそう言います — 後ではありません。このリスト外の分野では、2 時間の有料調査を行い、最小権限の自動化がそこで可能かを正直に伝えます。",
+        "NoConnectorUses": "いいえ。コネクタは専用の最小権限ユーザー — Editor または Author 役割 — を使い、必要な権限だけに絞ったアプリケーションパスワード、またはプラットフォームが対応する場合は OAuth を使います。あなたの管理者認証情報が AI に渡されたり、コネクタの設定に保存されたりすることはありません。絞った各認証情報は個別に無効化でき、構築の最後にあなたのパスワードマネージャーへ渡します。",
+        "OnlyIfYouExplicitlyChoose": "あなたが書面で明示的に選んだ場合のみです。既定は人間のレビューゲート：Claude が下書きし、人間が承認し、そして公開。すべての操作 — 読み取り、下書き、更新 — が実行者、時刻、差分とともに記録されます。後でゲートを開けたい場合は、その変更を独立したレビュー済みスコープとして計画します — 黙った切り替えはありません。",
+        "SmallScopedConnectorBetween": "Claude とあなたのシステムの間の、小さく絞られたコネクタ。具体的な権限 — 投稿を読む、下書きを作る、CRM の連絡先を更新する — を、独自の認証情報と独自の監査証跡とともに公開します。帽子を変えたフル管理者アクセスではありません。職務記述書のある社員アカウントだと考えてください：名付けられた権限、名付けられた境界、そして 1 クリックで無効化できる上司付きで。",
+        "StarterConnectorIsTypically": "スターターコネクタは通常 24 時間で稼働します。ステージングのリハーサルを含めて。CRM と WordPress の完全なパイプラインは 3〜5 営業日です。企業向けカスタム MCP サーバーは、調査後に書面で範囲を決めるため、作業開始前に価格が分かります。期日はあなたが 1 営業日以内にアクセスを付与できることを前提とし、調達の遅れだけが今まで期日を動かしたものです。"
+      },
+      "faqQ": {
+        "CanAIPublishDirectly": "AI は本番サイトに直接公開できますか？",
+        "DoesClaudeNeedMyWordPress": "Claude に WordPress の管理者パスワードは必要ですか？",
+        "HowLongDoesSetup": "セットアップにはどのくらいかかりますか？",
+        "WhatIsMCPServer": "平たく言って MCP サーバーとは何ですか？",
+        "WhichCRMsToolsDo": "どの CRM とツールに対応していますか？"
+      },
+      "flabel": {
+        "WhatDoYouWantClaude": "Claude に何をしてもらいたいですか？ *",
+        "WordPressCRMURL": "WordPress または CRM の URL *"
+      },
+      "h1": {
+        "ConnectClaudeAIYour": "Claude を WordPress と CRM に 24 時間で安全に接続。"
+      },
+      "h2": {
+        "AIThatTouchesYourSystems": "システムに触れる AI には、パスワードではなくシートベルトが必要です",
+        "CommissionBuild": "または構築を発注",
+        "IntegrationsWeConnect": "私たちがつなぐ統合",
+        "Packages": "パッケージ",
+        "SecurityModelInFive": "セキュリティモデル、5 つの統制で",
+        "TellUsWhatClaudeShould": "Claude に何をすべきか教えてください",
+        "WhatConnectorEngagementInclude": "コネクタ案件に含まれるもの",
+        "WhatWeBuildInThree": "私たちが作るもの、3 ステップで"
+      },
+      "kicker": {
+        "WordPressMCPClaudeAutomation24": "WordPress MCP · Claude 自動化 · 24 時間セットアップ"
+      },
+      "micro": {
+        "LeastPrivilegeByDefaultStaging": "既定で最小権限 · ステージング優先の検証 · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "priceLi": {
+        "CustomMCPServerYour": "あなたのスタック向けカスタム MCP サーバー",
+        "DraftReviewGatePublish": "下書き、レビューゲート、公開の流れ",
+        "ErrorRoutingMonitoring": "エラールーティング + 監視",
+        "HandoverDocumentation": "引き継ぎドキュメント",
+        "LeastPrivilegeUserScopedCreden": "最小権限ユーザー + 絞った認証情報",
+        "MultiSystemLeastPrivilegeBy": "マルチシステム、設計から最小権限",
+        "OneSystemConnectedWordPress": "1 システム接続（WordPress）",
+        "OrchestrationViaN8nMake": "n8n、Make、Zapier によるオーケストレーション",
+        "QuarterlyAccessReviewOption": "四半期のアクセス見直し（オプション）",
+        "SSOSecretsManagementRetentionP": "SSO、シークレット管理、保持方針",
+        "StagingRehearsalAuditLog": "ステージングリハーサル + 監査ログ",
+        "WordPressCRMConnected": "WordPress + CRM 接続済み"
+      },
+      "priceName": {
+        "EnterpriseCustomMCPServer": "企業向けカスタム MCP サーバー",
+        "FullCRMWordPressAIPipeline": "CRM + WordPress の完全な AI パイプライン",
+        "StarterMCPSetup": "スターター MCP セットアップ"
+      },
+      "pricePer": {
+        "35WorkingDays": "3〜5 営業日",
+        "ScopedAfterDiscovery": "調査後に範囲を決定",
+        "TypicallyLiveIn24Hours": "通常 24 時間で稼働"
+      },
+      "stepTD": {
+        "ConnectorRehearsedOnStaging": "コネクタをステージングのコピーでリハーサル。3 つのブリーフを作成。監査ログはすべての読み取りと下書きを変更前後の差分とともに示します。",
+        "DedicatedWordPressUserCreatedA": "専用 WordPress ユーザーを Editor 役割で作成し、絞ったアプリケーションパスワードを設定。管理者パスワードは要求も保存もされません。",
+        "FirstWeeklyAuditLogReview": "初回の週次監査ログレビュー：誰がいつ何を実行し、何を変えたか — ログは継続的な習慣となり、書類作業ではありません。",
+        "ReviewGateProvenDraftsQueue": "レビューゲートを実証：下書きは人間のために並び、そして公開。本番への展開、認証情報はあなたのパスワードマネージャーへ引き渡し。",
+        "ScopeConfirmedInWritingRead": "範囲を書面で確定：Notion からブリーフを読み取り、Editor レビュー用の WordPress 下書きを作成し、著者を HubSpot に戻す。それ以外は何も、黙っての何もありません。"
+      },
+      "stepTT": {
+        "Hour0": "0 時間",
+        "Hour20": "20 時間",
+        "Hour4": "4 時間",
+        "Hour9": "9 時間"
+      },
+      "sub": {
+        "ClaudeCanReadYourWordPress": "Claude はあなたの WordPress を読み、下書きを書き、CRM を同期できます — 管理者パスワードを預からずに。書面の範囲、契約時に 20%、完了時に残額。"
+      },
+      "submit": {
+        "SendItGetMyScope": "送信 — 私の範囲案を受け取る"
+      },
+      "trust": {
+        "24HourTypicalSetup": "通常 24 時間のセットアップ",
+        "AuditLogOnEveryAction": "すべての操作に監査ログ",
+        "LeastPrivilegeAccessByDefault": "既定で最小権限のアクセス",
+        "StagingFirstValidation": "ステージング優先の検証"
+      }
+    },
+    "plans": {
+      "cardD": {
+        "QuarterlyRestoreDrillInto": "ステージングでの四半期リストアドリルが復旧時間を証明し、週次レポートは適用した更新、稼働状況、性能の数値、注意点を列挙します。",
+        "WeekOneFullInventoryCore": "第 1 週：完全な棚卸し — コア、テーマ、プラグイン、PHP バージョン、バックアップ、稼働履歴。認証情報はあなたのエンジニアへ、ランブックが書かれ、監視が始まります。",
+        "WeeklyUpdatesRunOnStaging": "週次の更新はまずステージングで実行され、ロールバック点付きで低トラフィックの時間帯にデプロイされます。監視が稼働状況、SSL の期限、性能の逸脱を見守ります。",
+        "YourTasksAreQueued": "あなたの作業は順番に並び、含まれる時間内で処理されます — コンテンツの編集、フォームの変更、レイアウトの修正 — それぞれに変更内容のメモ付き。"
+      },
+      "cardT": {
+        "DrillsReports": "訓練とレポート",
+        "KickoffSurvey": "開始時アンケート",
+        "SmallEditsQueue": "小さな編集の順番",
+        "SteadyStateMonth": "安定期の月"
+      },
+      "cta": {
+        "ChooseBasic": "Basic を選ぶ",
+        "ChooseGold": "Gold を選ぶ",
+        "ChooseLifetime": "Lifetime を選ぶ",
+        "ChoosePlatinum": "Platinum を選ぶ",
+        "ChooseSilver": "Silver を選ぶ",
+        "GetRecommendation": "提案をもらう"
+      },
+      "eyebrow": {
+        "CoveredByEveryPlan": "どのプランにも含まれるもの",
+        "GoldPlanMonthBy": "Gold プランの 1 か月、週ごとに — 14 サイトの大学資産群"
+      },
+      "faqA": {
+        "BothBackupsRunOnSchedule": "両方です。バックアップは予定通り暗号化されたオフサイトコピーとともに実行され、四半期ごとにステージングでリストアドリルが走ります — 復旧時間を仮定ではなく測定するために。測定された復旧時間はレポートに載り、どの月でも追加費用なしでオンデマンドの訓練を依頼できます。",
+        "CarePlansAreBilledMonthly": "ケアプランは毎月前払いで請求され、1 日に請求書が発行されます。支払いが失敗すると、サービスは一時停止します — 知らされ、黙って見捨てられることはありません — 決済後すぐに再開します。30 日の通知でいつでもキャンセルできます。キャンセルしてもサイトの何も削除されません。要求に応じてバックアップ、認証情報、完全な更新履歴を引き渡します。",
+        "UpdatesRunOnStaging": "更新はまずステージングのコピーで実行され、チェックアウトと主要テンプレートのスモークテストを経て、ロールバック点を用意して低トラフィックの時間帯にデプロイされます。何か後退すれば、その窓内で元に戻し、何が起きたかを正確に伝えます。保守されていないプラグインや悪いことで知られるリリースは保留し、選択肢を示します — 存在するからといって更新を押し付けません。",
+        "WithinYourIncludedHoursTasks": "含まれる時間の中では、作業はチケット料金なしで順番に並び処理されます。時間は正直にエンジニアリング時間で消費されます：10 分の編集と 10 分の確認はどちらも時間のプールに数えられます。残り時間を超える作業はまず承認のために見積ります。順番は到着順ですが、安全に関わるものだけは例外で — 追加費用なしで順番を飛ばします。",
+        "YesUpgradesTakeEffectImmediate": "はい。アップグレードは即時に按分クレジット付きで発効し、ダウングレードとキャンセルは次の更新時に 30 日の通知で発効します。通知期間を超える拘束はありません — 後で戻ってきた場合、以前の時間と履歴は元通り復元されます。"
+      },
+      "faqQ": {
+        "AreBackupsTestedJust": "バックアップはテストされていますか、それとも動いているだけですか？",
+        "CanIUpgradeDowngrade": "プランをアップグレードまたはダウングレードできますか？",
+        "HowDoesBillingWork": "請求はどのように機能しますか？",
+        "WhatDoUnlimitedTasksMean": "ケアプランの無制限のタスクとは何を意味しますか？",
+        "WillUpdatesBreakMySite": "更新でサイトが壊れませんか？"
+      },
+      "flabel": {
+        "WhatShouldPlanHandle": "プランにはあなたのために何を任せたいですか？ *"
+      },
+      "h1": {
+        "247WordPressMaintenanceOffsite": "24/7 WordPress 保守、オフサイトバックアップ、無制限の小さな編集 — 6 か月 $195 から。"
+      },
+      "h2": {
+        "CarePlanIs": "ケアプランは保守の規律であり、定期購入の箱ではありません",
+        "EveryPlanIncludes": "どのプランにも含まれるもの",
+        "HowBillingWorks": "請求の仕組み",
+        "HowCarePlanRuns": "ケアプランが月ごとにどう動くか",
+        "PickPlanAsk": "プランを選ぶ — またはまず尋ねる",
+        "PlansSameNumbersAs": "プラン — 公開中の料金ページと同じ数値",
+        "StartCarePlan": "または今すぐケアプランを開始",
+        "WhatCarePlanCovers": "ケアプランがカバーするもの — しないもの"
+      },
+      "kicker": {
+        "WordPressMaintenance247From": "WordPress 保守 · 24 時間 365 日 · 6 か月 $195 から"
+      },
+      "micro": {
+        "BilledMonthlyInAdvance30": "毎月前払いで請求 · キャンセルは 30 日の通知 · Aakash Yadav、Lead Marketing Automation Architect 作"
+      },
+      "planLi": {
+        "15HoursPerYear": "年 15 時間",
+        "1YearValidity": "1 年の有効期間",
+        "247ChatSupport": "24 時間 365 日のチャット対応",
+        "247PhoneSupport": "24 時間 365 日の電話対応",
+        "5HoursSupport": "5 時間のサポート",
+        "6MonthsValidity": "6 か月の有効期間",
+        "EmailTicketSupport": "メール/チケット対応",
+        "FreeWeeklyReports": "無料の週次レポート",
+        "LifetimeSupport": "生涯サポート",
+        "OneTimePayment": "一回払い",
+        "PhoneSupport": "電話対応",
+        "Reports": "レポート",
+        "UnlimitedTasks": "無制限のタスク"
+      },
+      "planName": {
+        "BasicPlan": "Basic プラン",
+        "LifetimePlan": "Lifetime プラン",
+        "SilverPlan": "Silver プラン"
+      },
+      "planPeriod": {
+        "6Months5Hours": "6 か月 · 5 時間",
+        "OneTimeLifetimeSupport": "一回 · 生涯サポート",
+        "PerYear15Hours": "年あたり · 15 時間"
+      },
+      "stepTD": {
+        "13PluginUpdatesStaged": "13 件のプラグイン更新を準備し検証。2 件は注記付きで保留：1 件は保守されておらず、1 件はイベントカレンダーと競合。どちらも選択肢を示し、押し付けません。",
+        "QuarterlyRestoreDrillIntoStagi": "ステージングでの四半期リストアドリル：完全な復旧を 22 分で完了し、測定・記録。稼働状況、性能、更新履歴を添えた月次レポートを納品。",
+        "ThreeSmallEditsQueuedBy": "マーケティングチームからの小さな編集 3 件 — ヒーローの入れ替え、フォーム欄、スタッフ略歴 — すべて含まれる時間内で完了、使用 41 分。",
+        "UptimeAlertAt0310": "03:10 に稼働アラート：1 サイトでデータベース接続の急増。当番が 9 分で対応。ホスト側の修正を確認し、同日朝にレポート注記を提出。"
+      },
+      "stepTT": {
+        "Week3": "第 3 週",
+        "Week4": "第 4 週"
+      },
+      "sub": {
+        "SeniorEngineersUptimeMonitorin": "シニアエンジニア、稼働監視、検証済みの復旧、そしてサイトを決して落とさない更新。"
+      },
+      "submit": {
+        "SendItGetMyRecommendation": "送信 — 私の提案を受け取る"
+      },
+      "trust": {
+        "RestoresTestedNotAssumed": "復元は検証済み、想定ではありません",
+        "UpdatesThatNeverTake": "サイトを決して落とさない更新",
+        "UptimeMonitoring60SecondChecks": "稼働監視、60 秒ごとの確認"
+      }
+    },
+    "speed": {
+      "cardD": {
+        "BeforeAfterBenchmarkAudit": "変更前後のベンチマーク監査：合意した URL、ツール、デバイス。誰もサイトに触れる前に、数値 — LCP、INP、CLS、TTFB — を確認できます。",
+        "CriticalCSSInlinedNonCritical": "重要な CSS をインライン化し、重要でないスクリプトを遅延させ、テンプレートごとに未使用スタイルを除去し、ウェブフォントが届く前にテキストが描画されるよう font-display を修正します。",
+        "ExpiredTransientsPostRevisions": "期限切れのトランジェント、投稿のリビジョン、autoload の膨張、テーブルの過剰。すべての整理はまずスナップショットに対して実行され、前後で行数を確認します。",
+        "FullPageCacheAnonymous": "匿名トラフィックにはフルページキャッシュ、データベース集約ページにはオブジェクトキャッシュ、正しいブラウザキャッシュヘッダー、そして最初の 1 バイトが訪問者の近くから来るための CDN。",
+        "OneLeverAtTime": "一度に一つのてこ、まずステージングで。チェックアウト、主要テンプレート、フォームはデプロイ前に目視テストされ、ロールバック点は残ります。",
+        "PHPWorkersOPcacheSlow": "PHP ワーカーと OPcache、遅いデータベースクエリ、オブジェクトキャッシュ、そしてホスティング段そのもの。最初に修正します。下流の何も遅い最初の 1 バイトを隠せないからです。",
+        "SameTestsRunAgain": "同じテストを、各変更後に再度実行します。変更前後のレポートと、いつでも自分で再実行できる変更ログを受け取ります。",
+        "WebPAVIFConversionSrcsetSizes": "WebP/AVIF 変換、ブレークポイントごとの srcset サイズ、折り目の下の遅延読み込み、そして最大の描画が最初に始まるよう LCP ヒーロー画像を先読みします。"
+      },
+      "cardT": {
+        "CachingCDN": "キャッシュ + CDN",
+        "DatabaseCleanupAutoload": "データベース整理 + autoload",
+        "ImagesFormatsResponsiveSizes": "画像：形式 + レスポンシブサイズ",
+        "Measure": "測定",
+        "ReMeasureWithEvidence": "エビデンスとともに再測定",
+        "RenderBlockingJSCSS": "レンダリングを妨げる JS/CSS",
+        "ServerResponseTTFB": "サーバー応答（TTFB）",
+        "SmallestSafeChange": "最小の安全な変更"
+      },
+      "cta": {
+        "GetFreeBenchmarkAudit": "無料のベンチマーク監査を受ける"
+      },
+      "eyebrow": {
+        "IncludedInEveryEngagement": "各案件に含まれるもの",
+        "NotIncluded": "含まれないもの",
+        "RealOptimisationBy": "実際の最適化、数値で — モバイル LCP 4.9 秒の WooCommerce ストア"
+      },
+      "faqA": {
+        "BeforeAfterReports": "合意した URL（LCP、INP、CLS、TTFB）の変更前後レポート、触れたすべてのファイルと設定の変更ログ、そしていつでも自分で測定を再実行するための手順。後で数値が後退しても — プラグイン更新、新しいバナー — 変更ログが最初に見るべきものを教えます。",
+        "EveryChangeIsSmallest": "すべての変更は最小の安全な変更であり、まずステージングで行われ、本番に届く前にチェックアウト、主要テンプレート、フォームが目視テストされます。テーマファイルは書き換えられず、ロールバック点は結果を確認できるまで残ります。WooCommerce のカート、バリエーション商品、決済段階は、各デプロイ後にテスト注文で検証されます。",
+        "ModernFormatsWebPAVIFAt": "モダンな形式（WebP/AVIF）をブレークポイントごとのサイズで、折り目の下は遅延読み込み、LCP 画像は先読み。品質は何かが出る前にあなたと並べて比較されます — 元のファイルはそのまま保つので、どの品質判断でもライブラリを再アップロードせずに元に戻せます。",
+        "NotUsuallyTTFBIsFixed": "通常は違います。TTFB はまずサーバーとキャッシュ層で修正します。ホストの移転は、プラットフォーム自体が応答時間を上限づける場合にのみ推奨され、独自のスコープとして見積られます — 黙って束ねられることはありません。ホスト変更が本当に最速のてこであるときは、測定された上限を示し、現実の数値で決めていただきます。",
+        "TargetIsSetWith": "目標は変更前後の監査からあなたと決めます：ツール（PageSpeed Insights、GTmetrix）、URL、モバイルかデスクトップか。90 は一般的なビジネスサイトの通常の目標です。約束する数値は、私たちが共に署名するものです。合意した反復の後で合意目標を逃せば、料金は返金されます。私たちは意図的に 100 を約束しません — いくつかのテーマと広告の構成は物理的な可能性を上限づけ、守れる数値にこそコミットしたいのです。"
+      },
+      "faqQ": {
+        "DoINeedChange": "ホスティングを変える必要がありますか？",
+        "HowDoYouHandleImages": "品質を落とさずに画像をどう扱いますか？",
+        "WhatDoesGuaranteed90PageSpeed": "保証された 90+ PageSpeed とは実際に何を意味しますか？",
+        "WhatEvidenceDoIGet": "どんなエビデンスが得られますか？",
+        "WillOptimizingBreakMyTheme": "最適化でテーマや WooCommerce が壊れませんか？"
+      },
+      "flabel": {
+        "WhichPageIsSlow": "どのページが遅く、何が失敗していますか？ *"
+      },
+      "h1": {
+        "Guaranteed90PageSpeedSubSecond": "保証された 90+ PageSpeed と 1 秒未満の読み込み — テーマを壊さずに。"
+      },
+      "h2": {
+        "BeforeAfterNumbersWe": "変更前 / 後：私たちが約束する数値",
+        "CommissionPerformanceWork": "または性能の作業を発注",
+        "FiveLeversIn": "5 つのてこ、引く順番で",
+        "GetFreeBenchmarkAudit": "無料のベンチマーク監査を受ける",
+        "ProcessMeasureChangeRe": "プロセス：測定、変更、再測定",
+        "SlowIsNumberNot": "遅いは数値であり、意見ではありません",
+        "StraightPricingRefundIfWe": "明確な料金、逃せば返金",
+        "WhatOptimisationEngagementIncl": "最適化の案件に含まれるもの"
+      },
+      "kicker": {
+        "WordPressPerformanceCoreWebVit": "WordPress 性能 · Core Web Vitals · 保証"
+      },
+      "priceLi": {
+        "BeforeNumbersCaptured": "変更前の数値を捕捉",
+        "EvidenceReportAtEnd": "最後にエビデンスレポート",
+        "FiveLeversOneAt": "5 つのてこ、一度に一つ",
+        "NextStepsPrioritised": "次の一手、優先順位付き",
+        "OneBottleneckIdentified": "1 つのボトルネックを特定",
+        "ReMeasuredAfterEachChange": "各変更後に再測定",
+        "SpeedKeptNotJustFixed": "速度を保つ、直すだけではない",
+        "UpdatesPerformanceChecks": "更新 + 性能チェック"
+      },
+      "priceName": {
+        "30MinuteSpeedTriage": "30 分の速度トリアージ",
+        "HourlyOptimization": "時間制の最適化"
+      },
+      "pricePer": {
+        "6MonthsFrom": "6 か月 · から",
+        "PerHourMeasuredWork": "1 時間につき · 測定された作業"
+      },
+      "stepTD": {
+        "BaselineCapturedOnAgreed": "合意した URL でベースラインを捕捉：LCP 4.9 秒、INP 310 ms、TTFB 1.4 秒。LCP 要素は圧縮されていない 2.1 MB のヒーロー PNG と判明。",
+        "CriticalCSSInlinedTag": "重要な CSS をインライン化しタグマネージャのスクリプトを遅延：INP 180 ms、CLS 0.04。各段階の後、チェックアウト、カート、主要テンプレートをスモークテスト。",
+        "ImagesConvertedWebPAt": "画像を WebP に変換しブレークポイントサイズで LCP ヒーローを先読み。LCP は 2.1 秒に着地し、オーナーが承認した並列の品質確認付き。",
+        "LCP17sINP170ms": "LCP 1.7 秒、INP 170 ms、CLS 0.03、TTFB 0.4 秒 — レポートには変更前後のすべての数値があり、オーナーがいつでも再実行できます。",
+        "TTFBFixedFirstObjectCache": "TTFB を最初に修正 — オブジェクトキャッシュと autoload の整理で最初の 1 バイトを 480 ms に。まだ利用者に見える変化はなし。以後のすべての土台。"
+      },
+      "stepTT": {
+        "Final": "最終"
+      },
+      "sub": {
+        "BeforeAfterBenchmarkAuditFirst": "まず変更前後のベンチマーク監査。合意目標を逃せば料金は返金 — 30 日返金保証。"
+      },
+      "submit": {
+        "SendItGetBefore": "送信 — 変更前の数値を受け取る"
+      },
+      "td": {
+        "015030": "0.15–0.30",
+        "0915s": "0.9–1.5 秒",
+        "240350ms": "240–350 ms",
+        "3850s": "3.8–5.0 秒",
+        "CLS": "CLS",
+        "INP": "INP",
+        "LCP": "LCP",
+        "TTFB": "TTFB",
+        "Under01": "0.1 未満",
+        "Under200ms": "200 ms 未満",
+        "Under20s": "2.0 秒未満",
+        "Under600ms": "600 ms 未満"
+      },
+      "tdtail": {
+        "CumulativeLayoutShift": "— 累積レイアウトシフト",
+        "InteractionNextPaint": "— 次回描画までの操作遅延",
+        "LargestContentfulPaint": "— 最大の内容描画",
+        "TimeFirstByte": "— 最初の 1 バイトまでの時間"
+      },
+      "th": {
+        "Metric": "指標",
+        "OurAgreedTarget": "当社の合意目標",
+        "TypicalFailingSite": "典型的な失敗サイト"
+      },
+      "trust": {
+        "BeforeAfterEvidenceAlways": "変更前後のエビデンス、常に",
+        "MissAgreedTargetFee": "合意目標を逃せば料金返金",
+        "StagingFirstCheckoutTested": "ステージング優先、チェックアウト検証済み"
+      }
     }
   },
   "services": {
@@ -328,5 +1469,1339 @@
     "savedBar": {
       "ask": "Teamsでセットアップのご相談を →"
     }
+  },
+  "cat": {
+    "header": {
+      "lead": "専門チームによる迅速なエキスパート支援。"
+    },
+    "cta": {
+      "scheduleTeams": "ミーティングを予約 - Teamsチャット",
+      "callTeams": "Microsoft Teams で通話",
+      "liveChat": "ライブチャット",
+      "discussPrefix": "Teams で「",
+      "onTeamsSuffix": "」を相談する"
+    },
+    "h": {
+      "whatThisServiceCovers": "このサービスの内容",
+      "typicalSituations": "私が対応する典型的な状況",
+      "howWorkDelivered": "作業の進め方",
+      "whatYouGetAtHandover": "納品時にお受け取りいただけるもの",
+      "clientQuestions": "この作業に関するお客様のよくある質問",
+      "frequentlyAsked": "よくある質問",
+      "goodFitBoundaries": "適合条件と明確な境界",
+      "goodFit": "適合するケース",
+      "startWithRealExample": "実際の例から始めましょう",
+      "whatPrefix": "「",
+      "coversSuffix": "」の範囲",
+      "approachPrefix": "アプローチ:「"
+    },
+    "flow": {
+      "connectOnTeams": "Microsoft Teams で直接つながる。",
+      "teamsChat": "Teamsチャット",
+      "teamsCall": "Teams通話",
+      "chatLabel": "チャット:",
+      "callLabel": "通話:",
+      "emailLabel": "メール:"
+    },
+    "breadcrumb": {
+      "allServices": "← すべてのサービス"
+    },
+    "tag": {
+      "supportAfterDelivery": "納品後の24/7サポート",
+      "transparentPricing": "明確な範囲と固定料金",
+      "focusedDelivery": "専門家による迅速で的確な納品"
+    },
+    "deliver": {
+      "testedChange": "テスト済みの変更または実装",
+      "configNotes": "設定と依存関係のメモ",
+      "handoverSteps": "推奨される次のステップを含む簡潔な納品",
+      "verificationEvidence": "ご依頼のシナリオに対する検証証拠"
+    },
+    "faq": {
+      "qStart": "典型的なご依頼の始め方は？",
+      "aStart": "実際の症状に関する15分間の無料レビュー — 対象のページまたはレコード、期待していたことと実際に起きたことを確認します。請求可能な作業が始まる前に、範囲と料金を書面でお渡しします。",
+      "qDiagnose": "適切な診断のために、こちらが必要とする情報は？",
+      "aDiagnose": "対象システムへのアクセス（まだアクセスできない場合はスクリーンショットとエラーテキスト）、問題がいつ始まったか、最後の変更内容。一般的な説明よりも、実際の失敗例を1つお聞きするのが最も確実です。",
+      "qTested": "変更は本番公開前にテストされますか？",
+      "aTested": "はい。すべての変更は、本番に反映する前に、ステージングまたはサンドボックス環境でまず構築・検証し、バックアップと文書化されたロールバック手順を用意します。",
+      "qAfterDelivery": "納品後はどうなりますか？",
+      "aAfterDelivery": "変更内容とその理由の文書、当初の症状に対する検証証拠、そして納品後の24/7サポートが含まれます。修正が効かなくなった場合も、その範囲はサポート対象です。"
+    }
+  },
+  "page": {
+    "about": {
+      "authorProfile": "作者プロフィール",
+      "redirecting": "リダイレクト先："
+    },
+    "agenticAi": {
+      "buildLead": "有料 API 不要、スタック外にデータは出ません。短い Teams 通話で実際に動くパイプラインをお見せします。",
+      "buildTitle": "自分が管理するハードウェア上に構築。",
+      "flowAct": "実行",
+      "flowActDesc": "エージェントがツールを呼び出します：ステータス、ログ、コンテナの健全性、返信下書き。",
+      "flowAsk": "質問",
+      "flowAskDesc": "訪問者がライブチャットで質問を入力するか、チケットを開きます。",
+      "flowHandoff": "引き継ぎ",
+      "flowHandoffDesc": "Microsoft Teams が実際のエンジニアに即座につなぎます。",
+      "flowRetrieve": "検索",
+      "flowRetrieveDesc": "ベクトル検索が該当するランブックや記事を見つけます。",
+      "flowTitle": "質問から解決済みチケットへ。",
+      "flowVerify": "確認",
+      "flowVerifyDesc": "ゲートが回答を確認し、人間が必要かどうかを判断します。",
+      "groundedLead": "回答は汎用モデルの記憶ではなく、ドキュメントの埋め込みから生まれます。",
+      "groundedTitle": "あなた自身のデータに基づいて。",
+      "lead": "自分のインフラ上でのエージェンティック AI 自動化：マルチモデルチャット、ドキュメント検索、ツール利用、計画された自律実行。",
+      "tile1Desc": "エージェント、ファイルアップロード、RAG 対応のマルチモデルチャット UI。ユーザー単位ライセンス不要のセルフホスト。",
+      "tile1Title": "LibreChat のデプロイ",
+      "tile2Desc": "サイトコンテンツとチケットに対する埋め込み、セマンティック検索、ハイブリッド検索。",
+      "tile2Title": "Chroma と pgvector",
+      "tile3Desc": "無料のローカルモデルのみ、プロバイダー間の自動フォールバックチェーンとクォータ制限付き。",
+      "tile3Title": "ローカルモデルのルーティング",
+      "tile4Desc": "計画、ツール呼び出し、検証、信頼度が低い場合の人間への引き継ぎ。",
+      "tile4Title": "エージェントのワークフロー",
+      "tile5Desc": "別途のテスターとスペシャリストが、システム外に出る前に送信や公開を承認します。",
+      "tile5Title": "レビューゲート",
+      "tile6Desc": "ボットは cron で実行され、永続的な状態、ヘルスチェック、レート制限からの復旧を備えています。",
+      "tile6Title": "自律スケジュール",
+      "title": "答えるだけでなく仕事をするエージェント。"
+    },
+    "apple": {
+      "aiLead": "マルチモデルチャット、ドキュメント検索、セマンティック検索、ツール利用、計画されたエージェント。回答は汎用モデルの記憶ではなくお客様自身の資料に基づき、送信や公開の前に人間のレビューゲートを経ます。",
+      "aiLi1": "複数モデル、ファイルアップロード、エージェントワークフローを備えた LibreChat のデプロイ。",
+      "aiLi2": "ランブック、ページ、チケット、ドキュメントに対する Chroma または pgvector 検索。",
+      "aiLi3": "フォールバックチェーンと明示的なクォータ処理を備えたローカルモデルのルーティング。",
+      "aiLi4": "検証ステップ、実際のエンジニアへのエスカレーション、永続的な実行履歴。",
+      "autoLead": "リード獲得、絞り込み、アプローチ下書き、SEO コンテンツ、チケット振り分け、レポーティングのためのセルフホスト n8n ワークフロー。シート単位ライセンス不要で、システム間でデータを移すためだけにモデル API を購入する必要もありません。",
+      "autoLi1": "フォーム、CRM、チャット、メール、チケット間のウェブフックおよび API 連携。",
+      "autoLi2": "フローに組み込まれた再試行ロジック、べき等性キー、抑制リスト、頻度上限。",
+      "autoLi3": "監査可能な配達状態を備えた WhatsApp Business および Evolution API メッセージング。",
+      "autoLi4": "決定論的な作業のための計画付きスクリプトジョブ。状態ファイルと失敗の証拠付き。",
+      "case1Chip1": "90 分で修正",
+      "case1Chip2": "注文損失ゼロ",
+      "case1Desc": "90 分でプラグイン競合の原因を特定。注文の損失ゼロ。安全な更新手順を文書化。",
+      "case1Title": "チェックアウトの白画面を復旧",
+      "case2Chip2": "6 時間で復旧",
+      "case2Desc": "マルウェアを除去しバックドアを閉じコアを強化 — 6 時間で完全な証拠メモとともに復旧。",
+      "case2Tag": "セキュリティ / 高等教育",
+      "case2Title": "ハッキングされたプログラムサイトを復旧",
+      "case3Chip2": "二桁の開封率",
+      "case3Desc": "共有インスタンス障害後、到達性を再構築。エンゲージメントが二桁に回復。",
+      "case3Tag": "Salesforce Marketing Cloud",
+      "case3Title": "IP ウォームアップが学期の送信を救った",
+      "chipCron": "Cron",
+      "chipDiagnose": "診断",
+      "chipLocalModels": "ローカルモデル",
+      "chipRag": "RAG",
+      "chipRealEngineers": "実際のエンジニア",
+      "chipRepair": "修復",
+      "chipReviewGate": "レビューゲート",
+      "chipStandby": " 待機",
+      "chipVerify": "検証",
+      "chipWebhooks": "ウェブフック",
+      "contactDesc": "必須項目は 3 つ、次のステップは明確です。メールで返信します。または Teams で直接ライブ会話に進めます。",
+      "contactTitle": "何が動かなくなったかお知らせください。",
+      "crmLead": "CRM およびマーケティングスタック全体にわたる独立系の専門知識 — 再販の拘束なし。",
+      "discussUseCase": "ユースケースを相談",
+      "doLead": "エラーの名前を知る必要はありません。何が動かなくなったか、いつ始まったか、訪問者に何が見えるかをお知らせください。当社が再現し、原因を切り分け、お客様が使える言葉で修理を説明します。",
+      "doLi1": "WordPress コア、テーマ、プラグイン、データベース、REST API 連携の修復。",
+      "doLi2": "ハッキングされたサイトの復旧、マルウェア除去、脆弱な依存関係の修正、アクセスの強化。",
+      "doLi3": "キャッシュ、画像最適化、整理、CDN 設定で Core Web Vitals を改善。",
+      "doLi4": "検証済みのバックアップ、DNS 計画、ロールバック経路でサイトとストアを移行。",
+      "doLi5": "n8n でリード獲得、チケット振り分け、コンテンツ、通知のワークフローを構築。",
+      "doTitle": "当社が実際に行っていることを、平易な言葉で。",
+      "emergencyWp": "緊急 WordPress サポート",
+      "exploreAi": "エージェンティック AI を見る",
+      "exploreN8n": "n8n 自動化を見る",
+      "fDescLabel": "問題を説明してください *",
+      "fDescPh": "何が表示されましたか。いつ始まりましたか。最近何が変わりましたか。",
+      "fEmailLabel": "メールアドレス *",
+      "fNamePh": "お名前",
+      "fSiteLabel": "サイトのアドレス（任意）",
+      "fSubjectLabel": "何について助けが必要ですか？ *",
+      "fSubjectPh": "例：プラグイン更新後の白画面",
+      "fUrgencyLabel": "緊急度",
+      "faq1A": "WordPress と WooCommerce が中心のサポート業務です。周辺の IT スタック（ホスティング、DNS、SSL、Docker、Redis、Node API、n8n 自動化、WhatsApp、セルフホスト AI）にも対応します。問題がそれらの境界をまたぐ場合は、まさにそこでお力になれます。",
+      "faq1Q": "WordPress のみを扱っていますか？",
+      "faq2A": "いいえ。参照アーキテクチャはセルフホストコンテナとローカルモデルのルーティングを使用します。ご要望の機能が本当に有料の外部サービスを必要とする場合は、黙って追加するのではなく明確にお伝えします。",
+      "faq2Q": "AI API や有料の自動化プランを購入する必要がありますか？",
+      "faq3A": "ライブサポートデスクでは、ご請求でチケット ID が作成され、キューに表示されます。チャットメッセージは双方向です。静的な公開コピーでは、同じボタンが Microsoft Teams やメールに引き継ぐため、行き詰まることはありません。",
+      "faq3Q": "問い合わせるとどうなりますか？",
+      "faq4A": "はい。まずバックアップを取り、最小の安全な変更から行います。リスクの高い更新では、ステージングまたはロールバック計画を使います。検証ステップなしに修正が完了したとは言いません。",
+      "faq4Q": "本番サイトで作業できますか？",
+      "faq5A": "aakashyadav2963@gmail.com で Microsoft Teams チャットまたは通話をご利用ください。各ページの Teams ボタンから直接その連絡先が開きます。",
+      "faq5Q": "実際の担当者にどう届きますか？",
+      "faqTitle": "実際によく寄せられるご質問。",
+      "hbarCaption": "最近の実稼働作業において、報告から検証済みの修正までの時間。",
+      "heroBadge": "24 時間サポート · 49 ドル/時から · 30 日間返金保証 · セルフホスト型 WordPress のみ",
+      "howWeDoIt": "当社の手法 →",
+      "hrow1": "白画面",
+      "hrow1Val": "90 分",
+      "hrow2": "チェックアウト修復",
+      "hrow3Val": "6 時間以内",
+      "hrow4": "移行カットオーバー期間",
+      "marketingAutomation": "マーケティングオートメーション＆ESP",
+      "plan1Desc": "特定のエラー、連携、パフォーマンス問題に対して。",
+      "plan1Li1": "診断と範囲を定めた修復",
+      "plan1Li2": "変更前のバックアップ",
+      "plan1Li3": "平易な言葉での復旧メモ",
+      "plan1Per": "/時",
+      "plan1Title": "的確な修正",
+      "plan2Desc": "小規模サイト向けの継続的な WordPress サポート — 年間 15 時間、時間単価の階段なし。",
+      "plan2Li1": "年間 15 時間のエンジニア時間",
+      "plan2Li2": "更新、バックアップ、定期ケア",
+      "plan2Li3": "障害発生時の優先対応",
+      "plan2Per": "/年",
+      "plan2Title": "シルバーケア",
+      "plan3Desc": "開発、n8n ワークフロー、プロセスに合わせたエージェンティック AI のために。",
+      "plan3Li1": "書面の範囲とマイルストーン",
+      "plan3Li2": "セルフホストでの実装",
+      "plan3Li3": "テストと引き継ぎ資料",
+      "plan3Per": "+",
+      "plan3Title": "構築と自動化",
+      "plansLead": "長期契約の強制はありません。これらは出発点であり、作業開始前に範囲と時期を確認します。",
+      "plansNote": "参考価格は目安であり、範囲未定の固定見積もりを約束するものではありません。30 日間返金保証は対象となるサポート作業に適用されます。",
+      "plansTitle": "実際の問題の規模から始めてください。",
+      "platformsTitle": "当社が日々扱うプラットフォーム。",
+      "proc1Desc": "フォーム、ライブチャット、Teams、メールをご利用ください。見えたもの、開始時期、最近の更新や変更を含めてください。",
+      "proc1Title": "何が起きたか教えてください",
+      "proc2Desc": "ログ、障害コンポーネント、最近の変更、原因を証明する最小の安全なテストを調査します。",
+      "proc2Title": "当社が再現・診断します",
+      "proc3Desc": "変更前にバックアップとロールバック経路を備えた、範囲を定めた修理、移行、ワークフロー、AI 統合。",
+      "proc3Title": "当社が修正または構築します",
+      "proc4Desc": "結果、証拠、変更点、次の手順をお伝えします。人間の判断が必要な場合は、推測せずにお尋ねします。",
+      "proc4Title": "当社が検証・報告します",
+      "proofLead": "実稼働の実績であり、見せかけの指標ではありません。",
+      "proofTitle": "当社が立証できる数字。",
+      "requestLead": "ワークフローは、そうあるべき場面では意図的に地味に、誤った修正がより大きな費用を招く場面では徹底しています。",
+      "requestTitle": "リクエストの進み方。",
+      "resolveTitle": "当社の解決速度",
+      "selfHostedStack": "セルフホストスタック",
+      "stackLead": "同じセルフホスト構成が、本サイトのライブチャット、チケット ID、エージェントの応答、ステータス更新を支えています。Docker、nginx、Redis、Node、n8n、LibreChat、Chroma、Evolution API はプライベートネットワークで接続されています。重要なものは有料 SaaS シートに依存しません。",
+      "stackLi1": "n8n ワークフローとウェブフック",
+      "stackLi2": "Redis のプレゼンスとカウンター",
+      "stackLi3": "Node のチケット・チャット API",
+      "stackLi4": "ヘルスチェック付き Docker コンテナ",
+      "stackLi5": "LibreChat とローカルモデルのルーティング",
+      "stackLi6": "Chroma 検索とセマンティック検索",
+      "stackTitle": "一つのスタック。シート税なし。",
+      "stat1": "修正した WordPress の問題",
+      "stat2": "待機中のエンジニア",
+      "stat4": "初回回答の中央値",
+      "under2h": "2 時間以内",
+      "wpLead": "訪問者を失う問題に備え、実際の開発者が待機しています：更新後の致命的エラー、空白のホームページ、WooCommerce チェックアウトの障害、壊れたフォーム、突然遅くなるサイト。",
+      "wpLi1": "明確な原因と復旧メールを添えた緊急トラブルシューティング。",
+      "wpLi2": "セキュリティクリーンアップ、SSL 設定、脆弱性修正、監視。",
+      "wpLi3": "Core Web Vitals と測定可能なページ挙動に結び付いたパフォーマンス作業。",
+      "wpLi4": "テーマ、プラグイン、マルチサイト、データベース、バックアップ、災害復旧のサポート。",
+      "wpTitle": "眠らない WordPress サポート。"
+    },
+    "archive": {
+      "articles": "記事",
+      "articlesDesc": "長文の下書き",
+      "blog": "ブログ",
+      "blogDesc": "ガイド",
+      "core": "コア",
+      "coreDesc": "ホームページ、無料サイトチェック、料金、お問い合わせ、作者、法務、サポートデスク、成果物、リファレンス",
+      "emails": "メール",
+      "emailsDesc": " outreach メールのサンプル（このサイトから送信されたものではありません）",
+      "intro": "207 ページの完全索引です。すべてのページはここから辿れます。主要ページは हिन्दी、Español、العربية でもご利用いただけます。",
+      "multilingual": "多言語",
+      "multilingualDesc": "हिन्दी / Español / العربية の主要ページ",
+      "services": "サービス",
+      "servicesDesc": "主要サービスページ 25 件 + カタログページ 78 件、それぞれ Teams 連絡先付き",
+      "title": "サイトアーカイブ"
+    },
+    "checkoutTicket": {
+      "adRef": "広告クリック参照",
+      "amountDue": "お支払い金額",
+      "awaitingPayment": "入金待ち",
+      "badge": "安全な決済 · 30 日間の返金保証",
+      "customQuoteLink": "カスタム見積もりを依頼",
+      "customQuotePost": " — 価格はお支払い前に書面で確認されます。",
+      "customQuotePre": "エンタープライズ、WooCommerce、SFMC/HubSpot、またはカスタム範囲؟",
+      "demoCaptureBtn": "デモキャプチャ — 料金は発生せず、チケットは支払い済みとしてマークされません",
+      "demoMode": "デモモード · 実際の支払いはありません",
+      "detectedAuto": "自動検出",
+      "intro": "実際のエンジニアに通知済みです。お支払い確認と同時に計測が始まります — 決済が確定した時点から 30 分以内の初回回答 SLA が適用され、他の料金が発生する前にチケット ID とエンジニア名をお伝えします。",
+      "messageEngineer": "エンジニアに連絡",
+      "payment": "お支払い",
+      "questions": "お支払い前のご質問は？Teams チャットでの回答は無料です — エンジニアが費用が発生する前に回答します。",
+      "receiptA": "。これは",
+      "receiptB": " 支払いを行っておらず、チケットは",
+      "receiptC": " 支払い済みとしてマークされていません。実際にお支払いいただくには、上の PayPal ボタンをご利用ください。追跡用参照：",
+      "receiptRef": "参照 ",
+      "receiptTitle": "デモキャプチャ — 料金は発生しませんでした",
+      "requestedScope": "依頼された範囲",
+      "serverVerified": "サーバー確認済みの価格 · PayPal での USD 決済",
+      "serviceTier": "サービスティア",
+      "slaBadge": "チケット作成済み · 30 分優先 SLA 有効",
+      "smartButtonsNote": "PayPal アプリの認証情報が接続され次第、ライブの PayPal スマートボタンが直接リンクに置き換わります。このページの価格は選択したティアに固定されており、ボタンが開く前にサーバー確認済みの注文が作成されます。",
+      "status": "ステータス",
+      "testingOnly": "テスト専用 — お金のかからないデモキャプチャを実行",
+      "tierAudit": "速度・セキュリティ監査",
+      "tierAuditDesc": "Core Web Vitals + 強化レポート。",
+      "tierEmergency": "緊急修正",
+      "tierEmergencyDesc": "30 分のトリアージ、確実な 1 件の修正。",
+      "tierRescue": "優先レスキュー",
+      "tierRescueDesc": "完全復旧 + ケアプランの設定。",
+      "title": "リクエストは受付队列に入りました。今すぐお支払いいただくと作業を開始します。",
+      "trackThis": "このチケットを追跡"
+    },
+    "cookiePolicy": {
+      "analytics": "分析",
+      "analyticsDesc": " – プライバシーに配慮した集計統計（同意後のみ）。",
+      "functional": "機能",
+      "functionalDesc": " – 設定を記憶します。",
+      "lastUpdated": "最終更新日：2026年12月1日",
+      "managingDesc": "バナーから非必須 Cookie を許可または拒否できます。後で選択を変更するには、ブラウザの Cookie を消去するか、フッターの「Cookie 設定」をクリックしてください。",
+      "managingTitle": "同意の管理",
+      "necessary": " strictly necessary",
+      "necessaryDesc": " – セッション、セキュリティ、Cookie 同意の設定。",
+      "thirdPartyDesc": "Microsoft Teams のリンクを開くと Cookie が設定される場合があります。Microsoft のプライバシーポリシーをご参照ください。",
+      "thirdPartyTitle": "サードパーティ Cookie",
+      "title": "クッキーポリシー",
+      "useTitle": "使用するクッキー",
+      "whatDesc": "サイトの機能を助け、利用状況を把握するために端末に保存される小さなテキストファイルです。",
+      "whatTitle": "クッキーとは？"
+    },
+    "deliverables": {
+      "artifacts": "生成されたアーティファクト",
+      "artifactsDesc": "自動化スタックが生成したトラブルシューティングレポート、パフォーマンスノート、 Outreach の下書き、コンテンツブリーフ。",
+      "kb": "ナレッジベース",
+      "lead": "このサイトが実際に公開しているファイルのライブインデックスです。整理された下書きは削除されるので、ここから 404 につながることはありません。",
+      "servicePages": "サービスページ",
+      "servicePagesDesc": "各サービスには、Microsoft Teams のチャット・通話リンク付きの専用ページがあります。",
+      "title": "成果物とアーティファクト。"
+    },
+    "disclaimer": {
+      "externalDesc": "外部サイトへのリンクは便宜上提供されるもので、その内容について当社は責任を負いません。",
+      "externalTitle": "外部リンク",
+      "generalDesc": "本サイトの情報は一般的な情報提供のみを目的とし、「現状のまま」提供されます。専門的な助言ではありません。",
+      "generalTitle": "一般",
+      "lastUpdated": "最終更新日：2026年12月1日",
+      "limitationDesc": "本サイトの利用から生じる間接的または派生的な損害について、当社は責任を負いません。",
+      "limitationTitle": "責任制限",
+      "outcomesDesc": "記載の結果（速度改善、到達性など）を目指しますが、実際の結果はお客様の環境やサードパーティプラットフォームに依存します。",
+      "outcomesTitle": "結果の保証はありません",
+      "thirdPartyDesc": "Salesforce、HubSpot、Zoho、Microsoft、Braze、Marketo、Klaviyo、WordPress、Pardot、Marketo は各所有者の商標です。RelyStack は独立したサービス提供者であり、明示されない限りこれらとの提携や推薦関係はありません。",
+      "thirdPartyTitle": "サードパーティプラットフォーム",
+      "title": "免責事項"
+    },
+    "gdpr": {
+      "basesTitle": "2. 依拠する適法な根拠",
+      "basisConsent": "同意",
+      "basisConsentWhere": "非必須 Cookie；任意のケーススタディ参照 — いつでも撤回可能",
+      "basisContract": "契約および契約前の手順",
+      "basisContractWhere": "お問い合わせ、見積、チケット対応、有料作業の提供",
+      "basisHeader": "根拠",
+      "basisLegal": "法的義務",
+      "basisLegalWhere": "税務・会計記録、適法な開示要請",
+      "basisLegitimate": "正当な利益",
+      "basisLegitimateWhere": "セキュリティログ、不正防止、基本的なサイト分析",
+      "basisWhereHeader": "適用対象",
+      "breachDesc": "当社が管理・処理するデータに影響する個人データ侵害を認識した場合、当社は関連する監督当局に 72 時間以内に通知し、リスクが高い場合は影響を受けるデータ主体に不当な遅延なく通知します。通知には、発生したこと、関与したデータ、講じた措置、連絡先が記載されます。",
+      "breachTitle": "7. 違反通知",
+      "contactDesc": "GDPR に関する事項は、管理者に直接メールするか、Teams チャットを開いてください。データの扱いに問題があったと思われる場合は、まず当社にお知らせいただき調査できるようにしてください — それでも解決しない場合は、EU 居住加盟国のデータ保護機関または UK Information Commissioner's Office に苦情を申し立てることができます。",
+      "contactTitle": "10. 連絡先と苦情",
+      "eduDesc": "当社の仕事の多くは、より厳格な体制が支配する大学や企業の中で行われます — 米国教育の FERPA、医療プログラム通信の HIPAA 準拠の扱い、機関のセキュリティポリシー。そのような体制の下で顧客が運営されている場合、当社は顧客提供のデータ取り扱い要件を範囲の一部として採用し、AI や自動化ツールに読み込むコンテキストをデフォルトで非個人メタデータに制限し、作業を開始する前に例外を文書化します。",
+      "eduTitle": "9. 高等教育および企業環境での作業",
+      "introLinkTerms": "利用規約",
+      "introMid": " に記載の限定的なデータを保持) として行動します。本方針および当社の",
+      "introPost": "。",
+      "introPre": "このページは、RelyStack が EU および UK の一般データ保護規則にどのように対応しているか、平易な言葉でまとめています。当社はプロセッサ（お客様のシステム内でデータを処理）として、また管理者（当社の",
+      "lastUpdated": "最終更新日：2026年12月3日",
+      "minDesc": "当社の入力フォームが求めるのは、サポートの問題解決に必要なものだけです：名前、メール、サイト URL、問題の説明。顧客リストの保管、購入データによる連絡先の強化、依頼されたサービスの提供を超えたデータ利用は行いません。プロジェクトに関する内部技術メモは別ストアに保存され、顧客向けインターフェースや他の顧客に公開されることはありません。",
+      "minTitle": "4. データ最小化と目的限定",
+      "rightAccess": "アクセス",
+      "rightAccessDesc": " — 当社が保有するお客様の個人データの写しを無料で提供します。",
+      "rightErasure": "消去（「忘れられる権利」）",
+      "rightErasureDesc": " — 法的義務（税務記録、係争中）で保持が必要な場合を除き、データを削除します。その場合は理由をご説明します。",
+      "rightObjection": "異議",
+      "rightObjectionDesc": " — 正当な利益に基づく処理を、差し迫った理由を示さない限り停止します。",
+      "rightPortability": "移植性",
+      "rightPortabilityDesc": " — データを機械可読形式（JSON または CSV）で書き出します。",
+      "rightRect": "訂正",
+      "rightRectDesc": " — 不正確なデータを速やかに訂正します。",
+      "rightRestriction": "制限",
+      "rightRestrictionDesc": " — ご指定の限定的な目的にのみ処理されるようデータに印を付けます。",
+      "rightWithdraw": "同意の撤回",
+      "rightWithdrawDesc": " — 1 通のメールで、同意に基づく処理を直ちに停止します。",
+      "rightsPre": "以下の権利は、件名「Privacy request」のメールを送信することでいつでも行使できます。当社は最大 30 日以内に対応します：",
+      "rightsTitle": "3. データ主体の権利と当社の対応",
+      "rolesDesc": "お問い合わせ、サービスのご購入、チケットの作成時、当社はその関係データの管理者です。WordPress サイトの管理、Salesforce Marketing Cloud、Braze、HubSpot、大学 CRM などの CRM 接続、自動化の運用では、お客様のプロセッサとして文書化された指示に従います。ご要望に応じて標準データ処理契約に署名し、既存の DPA の下で作業することも可能です。",
+      "rolesTitle": "1. 役割：管理者とプロセッサ",
+      "securityDesc": "当社の管理策には、転送中の暗号化、契約エンジニアに限定した最小権限アクセス、当社が運用するデータベースへのパラメータ化クエリ、署名検証済みの決済ウェブフック、レート制限付き認証、分離された内部保存、アクセス権の定期確認が含まれます。終了チケットの認証情報は 7 日以内に抹消します。通常のメールで本番パスワードを送るようお願いすることはありません。",
+      "securityTitle": "8. セキュリティ対策",
+      "subDesc": "当社は意図的に短いリストの再委託先を、GDPR 義務を承継させる書面条件の下で使用しています：GitHub（静的ホスティング）、PayPal（決済）、Microsoft（Teams チャット）、およびトランザクションメール配信事業者。各社はセキュリティ態勢を確認した後にのみ導入し、新しい処理者が顧客データに触れる前にリストを更新し、追加の 30 日以上前に既存顧客へ通知します。",
+      "subTitle": "5. 再委託先",
+      "title": "GDPR およびデータ保護への取り組み",
+      "transferDesc": "当プラクティスはインドに拠点を置き、米国および欧州経済領域のプロセッサを利用しています。EEA 外への移転は、欧州委員会が承認した標準契約条項、または十分性決定、該当する場合は移転影響評価に基づきます。",
+      "transferTitle": "6. 国際移転"
+    },
+    "linkSubmit": {
+      "badge": "リンク送信",
+      "campaignLabel": "キャンペーンラベル",
+      "campaignPh": "例：12 月 LP バッチ",
+      "copyKey": "キーファイル名をコピー",
+      "emptyDesc": "上に URL を貼り付けて送信を押すと、エンジンごとの結果が表示されます。",
+      "emptyTitle": "まだ送信はありません。",
+      "enginePreset": "エンジンのプリセット",
+      "engines": "登録エンジン",
+      "exportCsv": "CSV を書き出す",
+      "failed": "失敗",
+      "filteredCode": "aakashyadav296.github.io/wp-support-services",
+      "filteredPost": " のみ。",
+      "indexnowKey": "IndexNow キー",
+      "keyHostedCode": "/{key}.txt",
+      "keyHostedPost": "。",
+      "keyHostedPre": "サイトルートに配置。Bing + Yandex は以下から読み取ります ",
+      "loadedPost": " URL · 次にフィルタリング ",
+      "loadedPre": "読み込み済み: ",
+      "pending": "保留中",
+      "presetAll": "すべてのエンジン（IndexNow + サイトマップ ping + Wayback + Pingomatic）",
+      "presetIndexnow": "IndexNow のみ（Bing + Yandex + Seznam）",
+      "presetPings": "サイトマップ ping のみ（Google、Bing、Yandex）",
+      "presetWayback": "Wayback + Pingomatic",
+      "queued": "キュー待ち",
+      "resultsTitle": "送信結果",
+      "srTitle": "RelyStack リンク送信コンソール",
+      "stats": "送信統計",
+      "step": "ステップ 1/2",
+      "submitBtn": "選択したエンジンに送信",
+      "submitDesc": "1 行に 1 URL — 最大 500 件のバッチ。サイトマップの URL は読み込み時に自動入力されます。",
+      "submitTitle": "URL を送信してインデックス登録",
+      "submitted": "送信済み",
+      "tagline": "Bing、Yandex、IndexNow、Pingomatic、Wayback にページを登録",
+      "thEngine": "エンジン",
+      "thResponse": "応答",
+      "thStatus": "ステータス",
+      "thUrl": "URL",
+      "urlsLabel": "送信する URL",
+      "urlsPh": "https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html\nhttps://aakashyadav296.github.io/wp-support-services/blog/index.html\nhttps://aakashyadav296.github.io/wp-support-services/ai-directory/index.html"
+    },
+    "n8n": {
+      "buildTitle": "私たちが構築するもの。",
+      "decideLead": "15 分の Teams 通話で現在のプロセスを確認し、何かに手を付ける前に正確なワークフローを設計します。",
+      "decideTitle": "スタックを見てから決めてください。",
+      "lead": "リード獲得、絞り込み、アプローチ、SEO コンテンツ、チケット振り分けのためのセルフホスト n8n ワークフロー。シート単位ライセンス不要、有料 API キー不要。",
+      "pipelineLead": "各段階は実際のスクリプトジョブであり、トークンを浪費する LLM チェーンではありません。",
+      "pipelineTitle": "5 つの段階、1 つのパイプライン。",
+      "stackHelps": "スタックがどう役立つか",
+      "stageDiscover": "発見",
+      "stageDiscoverDesc": "Reddit、フォーラム、求人サイト、ポータルスキャナーが新しい問題を収集します。",
+      "stageDraft": "作成",
+      "stageDraftDesc": "ソフトヘルプ型のアプローチと SEO コンテンツパックがファイルとして生成されます。",
+      "stageQualify": "絞り込み",
+      "stageQualifyDesc": "ルールがリードを評価し、重複を排除し、証拠に基づくレコードを書き込みます。",
+      "stageReport": "報告",
+      "stageReportDesc": "状態ファイル、チケット ID、Telegram ダイジェストがループを締めくくります。",
+      "stageSend": "送信",
+      "stageSendDesc": "Gmail CDP とウェブフックが上限と抑制ゲート付きで配信します。",
+      "tile1Desc": "トリガー、分岐、エラー処理、再試行、べき等性キーにより、再実行でも二重送信になりません。",
+      "tile1Title": "ワークフローの設計と構築",
+      "tile2Desc": "フォーム、ChatGPT 風アシスタント、CRM、チケットを同じプライベート Docker ネットワークに接続します。",
+      "tile2Title": "ウェブフックと API 連携",
+      "tile3Desc": "公開アドレスの出所証明、バウンス抑制、頻度上限をすべてのフローに組み込み。",
+      "tile3Title": "リード獲得と絞り込み",
+      "tile4Desc": "Evolution API のマルチセション配信、自動応答、ウェブフック経由の CRM 同期。",
+      "tile4Title": "WhatsApp とメッセージング",
+      "tile5Desc": "Hermes no_agent スクリプトジョブが予定通り実行され、LLM の呼び出しも費用も発生しません。",
+      "tile5Title": "ゼロトークンの cron パイプライン",
+      "tile6Desc": "コンテナの健全性、再起動ポリシー、ボリューム、バックアップ、アップグレードを最新に維持。",
+      "tile6Title": "セルフホスティングと保守",
+      "title": "寝ている間に動く自動化。"
+    },
+    "privacy": {
+      "changesDesc": "当社の処理が変更された場合、本方針を更新することがあります。上部の「最終更新日」は常に現行版を反映します。データ利用を拡大する重要な変更は、本ページで告知し、同意が法的根拠である場合は再取得します。",
+      "changesTitle": "11. 本方針の変更",
+      "childrenDesc": "当社のサービスは企業および成人を対象としています。18 歳未満から意図的にデータを収集することはなく、発見次第削除します。",
+      "childrenTitle": "10. 子どものプライバシー",
+      "colComms": "通信データ。",
+      "colCommsDesc": " Microsoft Teams チャットでご連絡の場合、その会話の内容、表示名、Teams が提供するテナント ID。",
+      "colContact": "送信された連絡先情報。",
+      "colContactDesc": " コンタクトフォーム、無料サイトチェックフォーム、ランディングページの入力フォームのご利用時や、直接メールでのご連絡時の、氏名、メールアドレス、会社名、メッセージ内容。",
+      "colCookies": "Cookie とローカルストレージ。",
+      "colCookiesDesc": " 第 6 項および当社の",
+      "colCookiesPost": "。",
+      "colPayment": "決済記録。",
+      "colPaymentDesc": " 有料ティアをご購入の場合、決済処理業者（PayPal）が氏名、メール、取引 ID、金額、確定状況を当社に提供します。当社は本サイト上でカード番号全体、CVV、銀行認証情報を受け取ったり保存したりすることはありません。",
+      "colTech": "技術データ。",
+      "colTechDesc": " IP アドレス、ブラウザのユーザーエージェント、参照元ページ、訪問ページ。本サイトはプライバシーに配慮した分析を使用します。サイト横断 ID は構築されず、広告プロファイルは作成されず、保存前に IP アドレスは切り詰められます。",
+      "colTicket": "サポートチケットの内容。",
+      "colTicketDesc": " 問題の件名と説明、WordPress またはサイトの URL、お客様が送信することを選んだアクセス認証情報、およびその後のやり取りの全記録。",
+      "collectPre": "当社が収集するのは、サポート関係に必要なものだけです。カテゴリは次のとおりです：",
+      "collectTitle": "2. 収集する個人データ",
+      "contactAnd": " と ",
+      "contactGdpr": "GDPR への取り組み",
+      "contactLink": "お問い合わせページ",
+      "contactMid": "; 料金および契約条件については当社の",
+      "contactPre": "本方針またはお客様のデータに関するご質問：管理者に直接メールするか、Teams チャットを開いてください。サービスに関するご質問は当社の",
+      "contactTitle": "12. お問い合わせ",
+      "controllerDesc": "本サイトのデータ管理者は Aakash Yadav（RelyStack 名義）です。プライバシーに関するご質問やご要望は、メールまたは Microsoft Teams チャットで直接ご連絡ください。別個の法人はなく、当社の処理規模ではデータ保護責任者は不要です。管理者がすべての請求に個別に対応し、30 日以内（実際には 72 時間以内）に回答します。",
+      "controllerTitle": "1. データ管理者",
+      "cookieAnalytics": "同意に基づく分析",
+      "cookieAnalyticsDesc": " — 同意バナーで受け入れた場合のみ読み込まれます。",
+      "cookieFunc": "機能的なローカルストレージ",
+      "cookieFuncDesc": " — 当社ディレクトリでブックマークした AI ツールと保存されたフォームの下書き。ブラウザにのみ保存され、当社に送信されることはありません。",
+      "cookieNec": "厳密に必要なストレージ",
+      "cookieNecDesc": " — Cookie 同意の選択、ページ表示に必要なセッション ID、セキュリティトークン。",
+      "cookiesPost": "本サイトは広告、リマーケティング、サイト横断トラッキングの Cookie を設定しません。ブラウザ設定からいつでもサイトデータを消去できます。",
+      "cookiesPre": "本サイトは完全に静的ページで動作するため、サーバー側のセッション追跡はありません。使用するもの：",
+      "cookiesTitle": "6. Cookie とブラウザストレージ",
+      "intro1": "RelyStack（「当社」）は Aakash Yadav が運営し、WordPress サポート、マネージド IT、マーケティングオートメーション、CRM 統合、関連するエンジニアリングサービスを提供しています。本方針は、本ウェブサイトおよびサポートチャネルを通じて当社が収集する個人データ、その収集理由、保存期間、お客様の権利について説明します。本方針は、EU および UK の一般データ保護規則（GDPR）、UK GDPR、CPRA により修正されたカリフォルニア州消費者プライバシー法、およびインドのデジタル個人データ保護枠組みを満たすよう作成されています。",
+      "intro2": "当社は個人データを販売しません。広告主と共有しません。本サイトではサードパーティ広告やサイト横断トラッキングピクセルを運用しません。",
+      "keepAnalyticsNum": "14 か月",
+      "keepAnalyticsPost": "、個人を特定する情報は含まれません。",
+      "keepAnalyticsPre": "分析の集計値：",
+      "keepConsentNum": "6 か月",
+      "keepConsentPost": "、EU のガイダンスで推奨されている期間です。",
+      "keepConsentPre": "Cookie 同意の記録：",
+      "keepContactNum": "12 か月",
+      "keepContactPre": "チケットにならないコンタクトフォームの問い合わせ：",
+      "keepPaymentsNum": "7 年",
+      "keepPaymentsPost": "、税務・会計法で義務付けられています。これらの記録には取引メタデータのみが含まれ、カードデータは含まれません。",
+      "keepPaymentsPre": "決済・請求記録：",
+      "keepPost": "当社に優先的な法的保存義務がない場合、早期の削除を依頼できます。",
+      "keepPre": "保存は目的に拘束され、各期間の終了時に削除または匿名化します：",
+      "keepTicketsNum": "24 か月",
+      "keepTicketsPost": " 解決後、その後削除します。認証情報を含む終了チケットは終了から 7 日で抹消されます。",
+      "keepTicketsPre": "サポートチケットとそのメッセージ：",
+      "keepTitle": "4. データの保存期間",
+      "lastUpdated": "最終更新日：2026年12月3日",
+      "procEmail": "当社のメール配信事業者",
+      "procEmailDesc": " — 通常のトランザクションメール配信。同意なしにデータのマーケティング自動化は行いません。",
+      "procGithub": "GitHub, Inc.",
+      "procGithubDesc": " — 本サイトの静的ホスティングおよびコード共同編集の基盤。米国でホスト；標準契約条項および EU-US データプライバシーフレームワークの対象。",
+      "procMicrosoft": "Microsoft Corporation",
+      "procMicrosoftDesc": " — 顧客との会話のための Teams チャット。Microsoft 製品およびサービスのデータ保護補足条項に基づきます。",
+      "procPaypal": "PayPal (Europe) S.à r.l. et Cie, S.C.A.",
+      "procPaypalDesc": " — 有料ティアの決済処理。PayPal は記録上の商人（merchant of record）であり、自社のプライバシーポリシーに基づき決済データを処理します。",
+      "pur1A": "お問い合わせへの回答とサポートの提供",
+      "pur1B": "契約（ご要請による契約前の手順）および法的義務",
+      "pur2A": "購入サービスの提供と請求",
+      "pur2B": "契約の履行；税務・会計上の法的義務",
+      "pur3A": "サイト改善のための分析",
+      "pur3B": "正当な利益（お客様の権利と均衡）; 広告のプロファイリングはなし",
+      "pur4A": "同意に基づく Cookie（受け入れた場合のみ）",
+      "pur4B": "同意（いつでも撤回可能）",
+      "pur5A": "セキュリティログと悪用防止",
+      "pur5B": "正当な利益および法的義務",
+      "pur6A": "未対応チケットに関するサービス通知の送信",
+      "pur6B": "契約；オプトインなしにマーケティングニュースレターは送信しません",
+      "purposesPre": "各処理活動は適法な根拠に基づきます：",
+      "purposesTitle": "3. 目的と適法な根拠",
+      "rightsDesc": "GDPR および UK GDPR のもとで、お客様にはアクセス、訂正、消去、処理の制限、データポータビリティ、正当な利益に基づく処理への異議、いつでも同意を撤回する権利があります。CCPA および CPRA のもとで、知る、削除する、修正する、販売または共有のオプトアウト（当社はいずれも行いません）、差別を受けない権利があります。インドの DPDP 枠組みのもとで、データの要約とその消去を要求できます。権利を行使するには、件名「Privacy request」で管理者にメールを送信してください。当社は最大 30 日以内、実際には 72 時間以内に回答します。ご不满の場合は、お住まいの地域の監督当局（EU では居住加盟国の当局）に苦情を申し立てることができます。",
+      "rightsTitle": "7. お客様の権利",
+      "securityDesc": "当社はトランスポート層の暗号化、最小権限アクセス、データベース使用時のパラメータ化クエリ、決済イベントの署名付きウェブフック、レート制限付き認証、顧客向けインターフェースに公開されない内部メモの分離保存によりデータを保護します。顧客データへのアクセスは、チケット担当エンジニアに限定されます。完全なシステムはありません。お客様のデータに影響する侵害が発生した場合は、認識から 72 時間以内にお客様と関連当局に通知します。",
+      "securityTitle": "9. データのセキュリティ",
+      "sharePost": "当社は法的に義務付けられた場合にのみ当局にデータを開示し、禁止されない限りそのような要請をお知らせします。",
+      "sharePre": "当社は以下の処理者に対し、それぞれ書面のデータ処理条件の下で必要最小限を共有します：",
+      "shareTitle": "5. データの共有先",
+      "thActivity": "処理内容",
+      "thBasis": "法的根拠（GDPR）",
+      "title": "プライバシーポリシー",
+      "transferDesc": "当社のプロセッサは米国および欧州経済領域で運用しています。個人データが EEA、英国、またはインドを離れる場合、移転は欧州委員会が承認した標準契約条項、または十分性決定に基づき、プロセッサを導入する前に受領者の安全対策を確認します。",
+      "transferTitle": "8. 国際移転"
+    },
+    "reference": {
+      "browseAll78": "78 のサービスをすべて見る ›",
+      "err1Post": "、またはデータベースサーバーのダウンが原因です。管理ダッシュボードに「1 つ以上のデータベーステーブルが利用できません」といった別のエラーが表示される場合、データベース自体の修復が必要かもしれません。",
+      "err1Pre": "通常、データベース名、ユーザー、パスワード、またはホストの誤りが原因です：",
+      "err1Title": "データベース接続エラー - 認証情報の誤り",
+      "err2Desc": "エラーメッセージのない白い画面は、通常、PHP がメモリ上限に達したか、プラグイン/テーマが致命的エラーを起こしたことを意味します。当社はデバッグを有効にして再現し、無効化でプラグインを切り分け、必要に応じてメモリ上限を引き上げます。",
+      "err2Title": "ホワイトスクリーン（WSOD）- メモリ枯渇、不良プラグイン",
+      "err3Mid": " ファイル、プラグインの競合、または PHP バージョンの不一致が原因です。サーバーログを確認し、パーマリンクと ",
+      "err3Post": "、を再生成し、プラグインを単純に無効化するのではなくコードレベルで修正します。",
+      "err3Pre": "しばしば破損した ",
+      "err3Title": "内部サーバーエラー - HTTP 500",
+      "err4Desc": "テーマとプラグインの更新、リンク切れの修復、カスタム 404 ページ、ヘルスチェックは、WordPress テーマの継続的な保守の一部です。",
+      "err4Title": "404 ページ、リンク切れ、更新の失敗",
+      "errorsPre": "WordPress はブログやウェブサイトを開発する最良の方法の一つかもしれません — 手頃で、サポートが充実し、驚くほど簡単に使えます。しかしエラーは発生します。以下は当社が最も頻繁に修正するものです。",
+      "errorsTitle": "よくある WordPress エラーと解決方法",
+      "faq1A": "当社は 24 時間、週 7 日、年間 365 日サポートを提供します。",
+      "faq1Q": "24 時間年中無休のテクニカルサポート対応ですか？",
+      "faq2A": "はい - WordPress マルチサイトと WordPress マルチネットワークに対応します。用途と構成は大きく異なるため、チームが開始時から固有の構成を理解できるよう、事前に詳しい情報をお願いしています。",
+      "faq2Q": "WordPress マルチサイトに対応していますか？",
+      "faq3A": "マルウェアを除去し、バックドアを削除し、侵入経路を修正し、サイトを強化し、再発を監視します。",
+      "faq3Q": "ウェブサイトがハッキングされた場合、チームは何をしますか？",
+      "faq4A": "サポートされた代替品を見つけ、データ/設定を移行し、サイトを端到端に検証します。",
+      "faq4Q": "WordPress プラグインがサポートされなくなった場合はどうなりますか？",
+      "faq5A": "当社が修正するのは、セルフホスト型の WordPress ウェブサイト（カスタム開発やサードパーティツールを利用しているもの）のみです。",
+      "faq5Q": "どのサイトに対応していますか؟",
+      "faqTitle": "よくあるご質問",
+      "feat1": "Google Analytics の設定とレポート",
+      "feat2": "サイトのクローン / ステージング環境",
+      "feat3": "セキュリティチェックと稼働監視",
+      "feat4": "サイトケアレポート",
+      "featuresTitle": "当社サポートに含まれる機能",
+      "hack1Desc": "更新された WordPress アプリケーションはハッキングの試みを受けにくくなります。旧版のコア、プラグイン、テーマ、アドオンはサイトを攻撃にさらします。",
+      "hack1Title": "旧版のコア、プラグイン、テーマ",
+      "hack2Desc": "テーマやプラグインのコードが不適切、または WordPress のインストールが旧版の場合、攻撃者がバックドアを仕掛ける可能性があります。当社はそれを除去し、脆弱性を修正し、インストールを強化し、監視を設定します。",
+      "hack2Title": "バックドア攻撃",
+      "hackedTitle": "WordPress サイトがハッキングされる仕組みと、当社の修復方法",
+      "lead": "24 時間年中無休の WordPress サポートエンジニアによる実際の回答。",
+      "noteLink1": "チャットを開始",
+      "noteLink2": "電話する",
+      "notePost": "。平均応答 12 分、24 時間 365 日対応。",
+      "notePre": " Microsoft Teams でチャットまたは通話：",
+      "noteSep": " · ",
+      "price1Desc": "軽微から重大な WordPress の問題まで、一度限りの修正。専門のバックエンド担当者、30 日間返金保証。",
+      "price1Title": "49 ドル/時 - 時間制サポート",
+      "price2Desc": "年間 15 時間のエンジニア時間：小規模サイト向けの更新、バックアップ、定期ケア、優先修正。30 日間返金保証。",
+      "price2Title": "499 ドル/年 - シルバーケアプラン",
+      "price3Desc": "選択できるテーマ 50 種、初年度無料ドメイン、初年度無料ホスティング。",
+      "price3Title": "249 ドル一回限り - スターターウェブサイト",
+      "price4Desc": "一度支払えば永久にホスティング - 更新なし、長期的なコスト削減。",
+      "price4Title": "PLATINUM ホスティング＆サポート",
+      "pricingTitle": "料金",
+      "speedLi1": "WordPress コア技術の更新（必要に応じたシステムのアップグレード）",
+      "speedLi2": "無駄で不要なプラグインを削除",
+      "speedLi3": "不要な装飾を削除",
+      "speedLi4": "適切なブラウザキャッシュ設定と画像最適化",
+      "speedPre": "ページ速度が 1 秒低下するだけで、コンバージョンが 7% 減少する可能性があります。サイトを高速化する戦略：",
+      "speedTitle": "速度の問題とパフォーマンス調整",
+      "stillStuck": "まだお困りですか？",
+      "title": "WordPress サポートナレッジベース"
+    },
+    "siteCheck": {
+      "chatTeams": "Microsoft Teams でチャット",
+      "checksLead": "検索エンジンと AI クローラーがあなたのコンテンツに到達し読めるかどうかを決める 5 つのシグナル。",
+      "checksTitle": "30 秒チェックで見るポイント。",
+      "copyPrompt": "プロンプトをコピー",
+      "faq1A": "はい。登録不要、カード不要、試用不要。有償案件と同じチェックを実行します（詳細な監査を除く）。",
+      "faq1Q": "サイトチェックは本当に無料ですか？",
+      "faq2A": "結果を自分で確認できる、コピー対応の AI プロンプトを受け取ります。修正をご希望の場合は、次のステップは 15 分の通話です — 資料はありません。",
+      "faq2Q": "チェック後はどうなりますか？",
+      "faq3A": "いいえ。チェックを実行し、結果はブラウザに表示されるだけで、何も保存されません。そのためアカウントシステムはありません。",
+      "faq3Q": "URL は保存されますか？",
+      "faq4A": "通常は当日中です。WordPress の緊急問題には、チケットキューのローテーションではなく、実際のエンジニアが数分で対応します。",
+      "faq4Q": "チェックで見つかった問題を修正できますか？",
+      "faqTitle": "よくあるご質問。",
+      "flaggedDesc": "結果を 15 分の通話にお持ちください。資料もスライド劇もありません — 失败しているコンポーネント、修正、証拠だけです。",
+      "flaggedTitle": "チェックで問題が見つかりましたか？",
+      "freeDiagnosis": "無料診断を受ける",
+      "headerSub": "WordPress + AI 検索対応 — GPTBot、llms.txt、sitemap.xml、HTTPS",
+      "headerTitle": "無料 30 秒サイトチェック",
+      "noStorage": "何も保存されません。チェックを実行して結果をお受け取りください。",
+      "panelSub": "URL を貼り付け — 無料、30 秒、登録不要。",
+      "panelTitle": "あなたのサイトは AI 対応ですか？",
+      "promptAria": "コピー＆ペースト用プロンプト",
+      "promptWhy": "ライブチェッカーはセルフホスト版エンジンで動作します。静的ホスティングの訪問者は、このプロンプトを ChatGPT や Perplexity にコピーしてください — 必要なことを正確に尋ねます。",
+      "run": "実行",
+      "sig1Code": "Disallow",
+      "sig1Post": " があるだけで、AI 検索から永久に消えてしまう可能性があります。",
+      "sig1Pre": "GPTBot、OAI-SearchBot、ClaudeBot が誤ってブロックされていないか確認します。1 つの迷った ",
+      "sig1Title": "robots.txt と AI クローラー",
+      "sig2Desc": "サイトの内容を言語モデルに伝える、新しい機械可読ファイルです。存在、構成、ルートで解決できるかを確認します。",
+      "sig2Title": "llms.txt 対応状況",
+      "sig3Desc": "重複または欠落したタイトル、弱い説明は、ランキングを失う最短の道です。検索エンジンやアンサーエンジンが実際に表示するものを指摘します。",
+      "sig3Title": "タイトルとメタの品質",
+      "sig4Desc": "サイトマップが解決され、整形式 XML であり、期待されるページを列挙しているか確認します — 空または到達不能なサイトマップは、静かに索引全体を失わせます。",
+      "sig4Title": "sitemap.xml",
+      "sig5Desc": "安全でない送信はランキングを損ない、AI クローラーの信頼を失わせ、訪問者全員にブラウザ警告を表示します。証明書、リダイレクト、混合コンテンツのリスクを確認します。",
+      "sig5Title": "HTTPS",
+      "urlPh": "https://yoursite.com"
+    },
+    "terms": {
+      "introMid": " と合わせてお読みください。データの取り扱いについて説明しています。",
+      "introPre": "本利用規約は、RelyStack ウェブサイトおよび当社から購入されたサービスの利用を規制します。本サイトの閲覧、フォームの送信、サービスティアの購入により、お客様は本規約に同意したものとみなされます。当社の",
+      "lastUpdated": "最終更新日：2026年12月3日",
+      "s10Desc": "サービスは合理的な技術と注意をもって提供されます。法律で許される最大限の範囲で、当社は合意範囲を超える特定目的への適合性に関する黙示的保証を排除し、当社の総責任は請求前 12 か月にお客様が当社に支払った料金に限定されます。当社が行った作業以外の要因（サードパーティプラットフォームの停止やお客様自身のシステムの障害を含む）による間接的・派生的損害、逸失利益、データ損失について当社は責任を負いません。本規約のいかなる条項も、法律上制限できない責任を制限するものではありません。エンジニアリングサービスであるため、サードパーティプラットフォーム、プラグイン、API が文書通りに動作することを保証できません。動作しない場合はお知らせし、範囲を静かに吸収するのではなく再検討します。",
+      "s10Title": "10. 保証と責任",
+      "s11Desc": "いずれの当事者も 14 日前の書面通知で契約を終了できます。完了した請求可能な作業は終了時に請求されます。未開始の作業に対する前払い済み未使用リテーナーは返金されます。当社が保持するお客様システムへの継続的アクセスは終了時に取り消され、共有認証情報は入れ替えてください。",
+      "s11Title": "11. 解除",
+      "s12Desc": "本規約はインドの法に準拠し、ニューデリーの裁判所が専属管轄権を有します。EU または英国在住の消費者として当社と契約する場合でも、居住国の必須消費者法の保護を受ける権利を奪うものではありません。",
+      "s12Title": "12. 準拠法",
+      "s13Desc": "サービスモデルの変更時に本規約を更新します。上記の日付が現行版を反映し、重要な変更は本ページで告知します。本規約に関するご質問：メールでお問い合わせいただくか、Teams チャットを開いてください。どちらのチャネルからも、作業の範囲を設定する同じエンジニアに届きます。",
+      "s13Title": "13. 変更とお問い合わせ",
+      "s1Desc": "RelyStack は Aakash Yadav の商号であり、WordPress サポート、セキュリティおよび移行作業、マーケティングオートメーションおよび CRM 統合、マネージド IT サービスを提供する独立したエンジニアリング事業体です。「当社」は本事業体を指し、「お客様」「顧客」はサービスを購入する個人または組織を指します。",
+      "s1Title": "1. 当社について",
+      "s2Desc": "各サービスページは定義された成果物を示します。その説明外の作業（追加サイト、カスタム開発、記載容量を超えるデータ移行、当社が評価していないシステムの作業）は、別途書面の範囲が必要です。価格が変わる可能性のある作業を行う前に必ずお知らせします。事前のご同意なく請求することはありません。契約前の診断作業は無料で提供されるため、リスクなく適合性を判断できます。",
+      "s2Title": "2. サービスと範囲",
+      "s3Li1": "オンデマンド：30 分の相談 29 ドル；以後 1 時間 49 ドル。",
+      "s3Li2": "メンテナンスプラン：6 か月 195 ドル、年額 499 ドル、年額 870 ドル、生涯 1399 ドル、5 年 2849 ドル（料金ページ参照）。",
+      "s3Li3": "緊急および優先の修正は、作業開始前に範囲ごとに見積もられます。",
+      "s3Post": "支払いは作業指示書で合意したマイルストーンScheduleに従います：通常、署名時に 20%、2 週間超の作業は残額をマイルストーンに紐付け、リテーナーは毎月前払い。請求書は発行から 14 日以内が期限（ネット 14）。支払い遅延の場合、書面通知後、進行中の作業を一時停止することがあります。停止した作業は精算後に再開します。",
+      "s3Pre": "特に記載のない限り、価格は米ドル建てで、サービスページに列挙された成果物を含みます。本サイトに掲載の価格が正式です：",
+      "s3Title": "3. 料金と支払スケジュール",
+      "s4Desc": "サポートプランにご不满がある場合、購入から 30 日以内に返金を請求していただければ、プラン料金を全額返金します。一度限りの緊急修正、完了した移行、消費された時間ブロックは、返品できないため納入後は返金対象外です — ただし、納入された修正が対象の問題を解決しない場合、無料で再実行するか、できない場合は返金します。PayPal が課す決済手数料は処理業者が保持するため返金対象外です。",
+      "s4Title": "4. 返金と 30 日間保証",
+      "s5Desc": "当社は営業カバー時間帯内の緊急有料チケットについて 30 分以内の初回回答を目標とし、標準チケットは同日営業日の初回回答を目標とします。応答時間はチケット受領から測定する技術目標であり、完了した修正の保証ではありません — 30 分の目標は当社の受付確認に適用され、修理は範囲と複雑性に従います。計画メンテナンス窓口と不可抗力事象は SLA 測定から除外されます。",
+      "s5Title": "5. サービス水準と応答時間",
+      "s6Desc": "作業のため、ウェブサイト、ホスティング、DNS、CRM、決済プラットフォームへのアクセスをお願いする場合があります。必要最小限のアクセスを提供し、可能な場合はメールではなく当社の安全な受付経由で認証情報を移転し、契約終了後にローテーションしてください。ご自身のバックアップの維持はお客様の責任です。移行や更新をご依頼の場合、当社は範囲の一部としてバックアップを確認しますが、データの独立したバックアップの維持はお社の責任となります。当社が作業するシステムをお客様が保有・管理していること、提供資料の当社による利用が第三者の権利を侵害しないことを保証していただきます。",
+      "s6Title": "6. 当社が必要とするアクセスとお客様の責任",
+      "s7Desc": "お客様は、本サイトまたは当社サービスを違法行為のために、当社が運用するインフラを通じたスパムまたは未承諾の大量メール送信のために、知的財産侵害のために、無許可でのシステム攻撃や調査のために、または当社サポートチャネルへのアクセスの転売のために使用しないことに同意します。違法、当社エンジニアへの虐待、またはセキュリティリスクとなる行為に対しては、状況が許す限り書面通知の後、サービスを停止することがあります。",
+      "s7Title": "7. 許容される利用",
+      "s8Desc": "ウェブサイトの全コンテンツ（テキスト、グラフィック、コードサンプル、デザイン）は、当社または当社のライセンサーの財産です。顧客固有の成果物（コード、構成、お客様向けに作成されたドキュメント）は、全額支払いをもってお客様に移転します。プロジェクトに持ち込む既存のツール、テンプレート、ライブラリは、既存のライセンス（常に存続するオープンソースライセンスを含む）を保持します。公開のケーススタディや参照は、書面による同意を得た場合にのみ公開します。",
+      "s8Title": "8. 知的財産",
+      "s9Desc": "両当事者は、非公開の業務、技術、セキュリティ情報を機密として扱います。当社は、同等の義務を負う下請け業者、または法的に義務付けられた場合を除き、お客様のサイト詳細、セキュリティ所見、顧客名、契約条件を第三者に開示しません。プロジェクトに関する内部技術メモは、顧客向けシステムとは別に保存され、他の顧客に公開されることはありません。",
+      "s9Title": "9. 機密性",
+      "title": "利用規約"
+    },
+    "ticketForm": {
+      "claimEmailErr": "ご利用になったメールアドレスを入力してください。",
+      "claimEmailLabel": "あなたのメールアドレス",
+      "descErr": "対応できるよう、簡単な説明をご入力ください。",
+      "descLabel": "もう少し詳しくお知らせください",
+      "descPh": "何が表示されましたか。いつ始まりましたか。",
+      "emailErr": "返信できるよう、有効なメールアドレスをご入力ください。",
+      "emailLabel": "メールアドレス",
+      "emailPh": "you@example.com",
+      "emptyHint": "使用されたアドレスを確認次第、リクエストがここに表示されます。",
+      "emptyStrong": "上記にメールアドレスを入力",
+      "filterAll": "すべて",
+      "filterAria": "ステータスでリクエストを絞り込む",
+      "filterClosed": "クローズ",
+      "filterFixed": "解決済み",
+      "filterNew": "新規",
+      "filterWorking": "対応中",
+      "liveChat": "ライブチャットを開く",
+      "loading": "読み込み中…",
+      "nameErr": "お名前をご入力ください。",
+      "nameLabel": "お名前",
+      "namePh": "例：スニタ",
+      "optional": "任意",
+      "prioHigh": "高 - サイトが停止しています",
+      "prioLow": "低 - 急ぎません",
+      "prioNormal": "通常",
+      "prioUrgent": "緊急 - 受注を失っています",
+      "refresh": "更新",
+      "required": "必須",
+      "searchPh": "リクエストを検索",
+      "showRequests": "自分のリクエストを表示",
+      "siteLabel": "サイトのアドレス",
+      "sitePh": "https://yoursite.com",
+      "subjectErr": "問題を数語でお知らせください。",
+      "subjectLabel": "何が問題ですか？",
+      "subjectPh": "例：更新後の白画面",
+      "submit": "リクエストを送信",
+      "urgencyLabel": "緊急度はどれくらいですか？"
+    },
+    "tickets": {
+      "connecting": "接続を確認中…",
+      "footnote": "このページには、入力したメールアドレスで登録されたリクエストのみが表示されます — 他の人のものはありません。「ライブチャットを開く」ボタンはビジターチャットを開きます。もし何かが動作しなくても、メッセージが失われることはありません。Teams やメールのリンクをご利用ください。エンジニアが対応します。",
+      "heroLead": "助けを求めた後は、いつでも戻ってきて自分のリクエスト、そのステータス、すべての返信を確認できます。使用したメールアドレスを入力すると、あなたのチケットだけが表示されます。",
+      "heroTitle": "自分のリクエスト",
+      "myPanelDesc": "助けを求めたときに使用したメールアドレスを入力してください。そのアドレスで登録されたリクエストのみを表示します。",
+      "myPanelTitle": "あなたのリクエスト",
+      "newPanelDesc": "3つの必須項目を入力し、青いボタンを押してください。こちらからメールでご返信します。",
+      "newPanelTitle": "助けを求める",
+      "successBody": "リクエストは RelyStack の CRM に同期されました。エンジニアに通知済みで、30 分以内に回答します。",
+      "successCta": "チケットを追跡 →",
+      "successTitle": "CRM にチケットを作成しました ✓"
+    },
+    "track": {
+      "attribution": "アトリビューション",
+      "badge": "チケット追跡",
+      "created": "作成日",
+      "credsBody": "チケットサーバーに保存され、担当エンジニアのみが閲覧できます。パスワードをメールや Teams で送ることは絶対にしないでください。",
+      "credsNote": "送信内容はこのチケットのオペレーションコンソールに記録されます。",
+      "credsPh": "ステージング URL + ユーザー名、或いは今表示されたエラーメッセージ…",
+      "credsSend": "安全に送信",
+      "credsTitle": "ステージングや WP の認証情報を安全に共有",
+      "description": "説明",
+      "emailLabel": "使用したメールアドレス",
+      "emailPh": "you@company.com",
+      "idLabel": "チケット ID",
+      "idPh": "WPS-20261204-0001",
+      "intro": "チケット ID と使用したメールアドレスを入力してください。表示されるのはあなた自身のリクエストのみで、他の顧客のデータが表示されることはありません。パスワードは不要です。",
+      "lookup": "チケットを追跡",
+      "newDesc": "新しいご要望ですか？ここから送信すると、エンジニアが 24 時間年中無休で 30 分以内に回答します。",
+      "newTitle": "新しいリクエストを作成",
+      "payVerified": "取得時に確認済み",
+      "payment": "支払い",
+      "prevDesc": "使用したメールアドレスを入力してください。そのアドレスで登録されたリクエストのみが表示され、他の人のデータは表示されません。",
+      "prevTitle": "過去のリクエスト",
+      "prioHighEm": "高 — サイトが停止しています",
+      "prioLowEm": "低 — 急ぎません",
+      "prioUrgentEm": "緊急 — 受注を失っています",
+      "priority": "優先度",
+      "progress": "進捗",
+      "siteOpt": "(任意)",
+      "title": "リクエストを追跡"
+    }
+  },
+  "svc": {
+    "common": {
+      "creativeContentProduction": "クリエイティブ＆コンテンツ制作",
+      "digitalBusinessModernization": "デジタルビジネス＆モダナイゼーション",
+      "digitalMarketingCampaigns": "デジタルマーケティングキャンペーン",
+      "enterpriseMarketingAutomationCrm": "企業向けマーケティングオートメーション＆CRM",
+      "services": "サービス",
+      "webAppDevelopment": "Web・アプリ開発",
+      "goodFitAndClearBoundaries": "適切な案件と明確な範囲",
+      "howTheWorkIsDelivered": "納品の進め方",
+      "questionsClientsAskAboutThisWork": "このサービスによくある質問",
+      "questionsOperationsLeadersAsk": "運用責任者がよく尋ねる質問",
+      "whatThisServiceCovers": "このサービスの範囲",
+      "areChangesTestedBeforeTheyGoLive": "変更は本番反映前にテストされますか？",
+      "canYouIntegrateOurCrmWithOur": "当社のCRMをWebサイトや自動化プラットフォームと連携できますか？",
+      "doYouWorkWithinOurComplianceRequirements": "当社のコンプライアンス要件に沿って対応いただけますか？",
+      "goodFit": "適切な案件",
+      "howDoYouHandleAPlatformWe": "ドキュメントなしで引き継いだプラットフォームにはどう対応しますか？",
+      "howDoesATypicalEngagementStart": "一般的なご依頼はどのように始まりますか؟",
+      "searchTermsThisPageCovers": "このページが対象とする検索キーワード",
+      "startWithARealExample": "実際の事例から始める",
+      "typicalSituationsIHandle": "私が対応する典型的な状況",
+      "whatDoYouNeedFromUsTo": "適切な診断のために、こちらから何を提供すればよいですか？",
+      "whatDoesAnEngagementLookLike": "ご依頼の具体的な流れは？",
+      "whatHappensAfterDelivery": "納品後はどうなりますか؟",
+      "whatYouGetAtHandover": "納品時にお渡しするもの",
+      "tellMeTheTwoSystemsThatHurt": "最も課題になっている2つのシステムと、経営が期待する成果を教えてください。以前の戦略書があれば役に立ちます。特に停滞した部分が重要です。",
+      "callAnEngineer": "エンジニアに電話する",
+      "callOnMicrosoftTeams": "Microsoft Teamsで通話",
+      "emailTheEngineer": "エンジニアにメールする",
+      "liveChat": "ライブチャット",
+      "scheduleAMeetingTeamsChat": "ミーティングを予約 – Teamsチャット",
+      "247SupportAfterDelivery": "納品後も24/7サポート",
+      "backupsThatHaveNeverBeenRestored": "復元されたことがないバックアップ",
+      "fastFocusedDeliveryByASpecialist": "スペシャリストによる迅速で的確な対応",
+      "noEvaluationSoQualityIsAMatter": "評価がないため、品質は意見の問題になる",
+      "noMapOfWhichSystemOwnsWhich": "どのシステムがどのデータを管轄しているかの対応図がない",
+      "transparentScopeAndFixedPricing": "明確な範囲と固定料金",
+      "vendorAdviceThatAlwaysEndsInMore": "結局さらにベンダーを増やすだけのベンダー提案",
+      "allServices": "← すべてのサービス",
+      "connectDirectlyOnMicrosoftTeams": "Microsoft Teamsで直接つながる。",
+      "teamsCall": "Teams通話",
+      "teamsChat": "Teamsチャット"
+    },
+    "ad-management": {
+      "adManagement": "広告管理",
+      "searchSocialDisplayAndVideoAdsStrategy": "検索・ソーシャル・ディスプレイ・動画広告 — 戦略、クリエイティブ指導、予算を測定可能なリターンに変える最適化。",
+      "howIApproachAdManagement": "広告管理への私のアプローチ",
+      "whatAdManagementCovers": "広告管理の範囲",
+      "aGoodFitForAnyAccountWith": "管理すべき実際の予算があるアカウントに適しています。監査前に救済を約束するものではありません — 最初の発見が「このキャンペーンは止めるべき」ということもあり、その場合はそう申し上げます。",
+      "sharePlatformAccessAndTheLast90": "プラットフォームへのアクセスと過去90日間の支出を共有してください。アクセスが難しい場合は、読み取り専用の招待またはプラットフォームのエクスポートだけで監査を開始できます。",
+      "discussAdManagementOnTeams": "広告管理についてTeamsで相談",
+      "anAccountNobodyHasLoggedIntoFor": "何週間もログインされていないアカウント",
+      "moneySpentOnTheDisplayNetworkWith": "ディスプレイネットワークにお金をかけているのに成果がない",
+      "noExclusionListsSoAdsChaseExisting": "除外リストがないため、広告が既存顧客にも配信される",
+      "theSameCreativeRunningForMonthsTired": "同じクリエイティブが何ヶ月も配信され、飽きられ無視されている"
+    },
+    "adobe-target": {
+      "adobeTargetPersonalizationServices": "Adobe Target パーソナライゼーションサービス",
+      "adobeTargetActivitiesAudiencesAndAnalyticsIntegration": "Adobe Target：アクティビティ、オーディエンス、アナリティクス連携をリフトで測定。",
+      "howIApproachAdobeTargetPersonalizationServices": "Adobe Targetパーソナライゼーションサービスへの私のアプローチ",
+      "whatAdobeTargetPersonalizationServicesCovers": "Adobe Targetパーソナライゼーションサービスの範囲",
+      "sendTheActivityOrAudienceNameThe": "アクティビティまたはオーディエンス名、確認した動作、発生日時、最後の変更を送ってください。あればアクティビティURLとQAリンクも添えてください。",
+      "discussAdobeTargetPersonalizationServicesOnTeams": "Adobe TargetパーソナライゼーションサービスについてTeamsで相談",
+      "activitiesReportingZeroTrafficAfterLaunch": "配信開始後にトラフィックがゼロのアクティビティ",
+      "analyticsIntegrationDoubleCountOrMissingMetrics": "アナリティクス連携で二重計上やメトリクス欠落がある",
+      "audiencesOverlappingAndContaminatingTheControl": "オーディエンスが重なり、コントロール群体を汚染している",
+      "customScriptsBreakingOnUnexpectedPageStates": "予期しないページ状態で失敗するカスタムスクリプト",
+      "offersFlickeringOrNotReplacingContent": "オファーがちらつく、またはコンテンツを置き換えない",
+      "qaLinksBehavingDifferentlyForRealVisitors": "実際の訪問者にだけ挙動が異なるQAリンク"
+    },
+    "advisory": {
+      "technologyAdvisoryServices": "テクノロジーアドバイザリーサービス",
+      "cyberPostureSisArchitectureGovernanceAndVirtual": "サイバー体制、SISアーキテクチャ、ガバナンス、バーチャルCISO/CIOリーダーシップ。",
+      "howVirtualCisoAdvisoryEngagementsWork": "バーチャルCISO・アドバイザリーの進め方",
+      "whatTechnologyAdvisoryServicesCovers": "テクノロジーアドバイザリーサービスの範囲",
+      "doYouHelpWithComplianceFrameworksAnd": "コンプライアンスの枠組みや方針作りも支援いただけますか؟",
+      "howDoYouPrioritiseFindingsWhenEverything": "すべてが緊急に見える場合、どう優先順位をつけますか？",
+      "whatCanAVirtualCisoDoThat": "監査ではできないバーチャルCISOにできることとは？",
+      "whatDoesTheEngagementLookLike": "ご依頼の流れは？",
+      "aGoodFitWhenLeadershipCanCommit": "経営が最初のフェーズを確約し、その責任者を指名できる場合に適しています。変革の見せかけを約束するものではありません — 納品物は、リスク順に並べた、チームが実行できる意思決定ドキュメントです。",
+      "discussTechnologyAdvisoryServicesOnTeams": "テクノロジーアドバイザリーサービスについてTeamsで相談",
+      "aiInitiativesStallingBetweenPilotAndProduction": "パイロットと本番運用の間で停滞するAI施策",
+      "anAuditFindingWithNoAffordableRemediation": "手の届く価格で修正できる道がない監査結果",
+      "governanceThatExistsOnPaperOnly": "紙の上にしか存在しないガバナンス",
+      "sisMigrationRisksNobodyHasMapped": "誰も把握していないSIS移行リスク"
+    },
+    "aep": {
+      "adobeExperiencePlatformServices": "Adobe Experience Platform サービス",
+      "aepSchemasDatasetsSegmentsAndDestinationsWired": "AEP：スキーマ、データセット、セグメント、送信先をアクティベーション層に接続。",
+      "howIApproachAdobeExperiencePlatformServices": "Adobe Experience Platformサービスへの私のアプローチ",
+      "whatAdobeExperiencePlatformServicesCovers": "Adobe Experience Platformサービスの範囲",
+      "sendTheSchemaDatasetOrSegmentName": "スキーマ、データセット、セグメント名、確認した動作、サンプルのプロファイルを1つ送ってください。バッチ失敗のメッセージがあれば添えてください。",
+      "discussAdobeExperiencePlatformServicesOnTeams": "Adobe Experience PlatformサービスについてTeamsで相談",
+      "consentAndGovernanceFlagsBlockingLegitimateActivation": "同意とガバナンスのフラグが正当なアクティベーションを妨げている",
+      "datasetBatchesFailingOnSchemaMismatch": "スキーマ不一致で失敗するデータセットのバッチ",
+      "destinationsActivatingWithStaleOrMissingAttributes": "古い属性や欠落した属性でアクティベーションされる送信先",
+      "identityGraphMergingProfilesThatAreNot": "同一人物ではないプロファイルを統合してしまうアイデンティティグラフ",
+      "profileCountsDisagreeingBetweenAepAndThe": "AEPと送信先でプロファイル数が一致しない",
+      "segmentsNotQualifyingProfilesThatShouldMatch": "一致すべきプロファイルを抽出できないセグメント"
+    },
+    "agentic-ai-automation": {
+      "agenticAiAutomation": "エージェンティックAI自動化",
+      "agentsThatUseToolsOnYourOwn": "自社インフラ上でツールを使うエージェントを、人のレビューゲートを経てから本番投入します。",
+      "howIApproachAgenticAiAutomationServices": "エージェンティックAI自動化サービスへの私のアプローチ",
+      "whatAgenticAiAutomationCovers": "エージェンティックAI自動化の範囲",
+      "sendTheWorkflowInWordsWhatTriggers": "ワークフローを言葉で説明してください：エージェントを起動するきっかけ、呼び出すべきツール、正しい回答の形、そして失敗の実例を1つ。",
+      "discussAgenticAiAutomationOnTeams": "エージェンティックAI自動化についてTeamsで相談",
+      "aModelDependencyWithNoFallback": "フォールバックのないモデル依存",
+      "agentsLoopingOnTheSameFailedStep": "同じ失敗ステップを繰り返すエージェント",
+      "anAgentAnsweringConfidentlyAndWrongly": "自信満々に誤答するエージェント",
+      "retrievalReturningIrrelevantDocuments": "無関係なドキュメントを返す検索",
+      "toolCallsFiringWithoutHumanApproval": "人の承認なしに実行されるツール呼び出し"
+    },
+    "agentic-ai-foundry": {
+      "agenticAiFoundry": "Agentic AI Foundry",
+      "aModularFullStackPlatformThatTakes": "エージェンティックAIをパイロットから本番へ導くモジュラー式フルスタックプラットフォーム — 測定可能な成果に合わせたデータ、インフラ、AI。",
+      "howIApproachAgenticAiFoundry": "Agentic AI Foundryへの私のアプローチ",
+      "whatAgenticAiFoundryCovers": "Agentic AI Foundryの範囲",
+      "aGoodFitWhenOneConcreteWorkflow": "1つの具体的なワークフローが測定できる場合に適しています。あらゆる場所での自律を約束するものではありません — プラットフォームはまず1つのワークフローで信頼を得てから、計画的に拡張します。",
+      "describeOneWorkflowWithAClearInput": "明確な入力と検証可能な出力を持つ1つのワークフローを説明してください。測定できれば評価でき、評価できれば安心して拡張できます。",
+      "discussAgenticAiFoundryOnTeams": "Agentic AI FoundryについてTeamsで相談",
+      "agentsThatDemoBrilliantlyAndFailQuietly": "デモでは見事に動き、本番では静かに失敗するエージェント",
+      "everyUseCaseBuiltFromScratchThree": "すべてのユースケースをゼロから3回ずつ作っている",
+      "noPermissionsModelSoTheAgentCan": "権限モデールがないため、エージェントがべき範囲を超えて動作できる"
+    },
+    "ai-automation": {
+      "aiWorkflowAutomation": "AIワークフロー自動化",
+      "aiInsideTheWorkflowsYouAlreadyRun": "既存のワークフローにAIを組み込み — ルーティング、要約、下書き作成をレビューゲート付きで。",
+      "howIApproachAiWorkflowAutomationServices": "AIワークフロー自動化サービスへの私のアプローチ",
+      "whatAiWorkflowAutomationCovers": "AIワークフロー自動化の範囲",
+      "sendTheWorkflowTriggerTheDestinationSystem": "ワークフローのトリガー、送信先システム、移動すべきデータの例を1つ送ってください。あれば最近失敗した実行の出力も添えてください。",
+      "discussAiWorkflowAutomationOnTeams": "AIワークフロー自動化についてTeamsで相談",
+      "costsClimbingBecauseEveryStepCallsThe": "すべてのステップが最大モデルを呼ぶためコストが増大",
+      "draftedContentShippingWithoutAHumanReview": "人のレビューなしで公開される下書きコンテンツ",
+      "noFallbackWhenAProviderIsUnavailable": "プロバイダーが利用不可のときのフォールバックがない",
+      "noLoggingSoNobodyCanExplainA": "ログがないため、過去の決定を説明できる人がいない",
+      "routingRulesMisclassifyingRealRequests": "実際のリクエストを誤分類するルーティングルール",
+      "workflowsFailingSilentlyWhenTheModelTimes": "モデルがタイムアウトすると静かに失敗するワークフロー"
+    },
+    "analytics": {
+      "analyticsDecisionSupport": "アナリティクス＆意思決定支援",
+      "institutionalResearchEnrolmentAnalyticsAndDashboardsOn": "機関調査、入学アナリティクス、自社で管理するインフラ上のダッシュボード。",
+      "howAnalyticsReportingEngagementsWork": "アナリティクス・レポーティングの進め方",
+      "whatAnalyticsDecisionSupportCovers": "アナリティクス＆意思決定支援の範囲",
+      "canYouConnectCrmAndWebsiteData": "CRMとWebサイトのデータを接続できますか؟",
+      "howDoYouBuildReportingPeopleActually": "実際に使われるレポーティングはどう作りますか？",
+      "whatDoesDeliveryLookLike": "納品はどのような形ですか؟",
+      "whyIsOurCurrentReportingWrong": "現在のレポーティングが間違っている理由は؟",
+      "sendThreeQuestionsLeadershipAsksRegularlyAnd": "経営が定期的に尋ねる3つの質問と、その答えが今どこにあるかを送ってください。その質問セットが最初のダッシュボードの受け入れ基準になります。",
+      "discussAnalyticsDecisionSupportOnTeams": "アナリティクス＆意思決定支援についてTeamsで相談",
+      "dashboardsNobodyTrustsBecauseTheNumbersDisagree": "数字が食い違うため誰も信じないダッシュボード",
+      "dataScatteredAcrossSisCrmAndSpreadsheets": "SIS、CRM、スプレッドシートに散らばったデータ",
+      "noLineageSoNobodyKnowsWhereA": "系統がないため、数字の出所が誰にも分からない",
+      "reportsTakingDaysWhenDecisionsTakeHours": "意思決定は数時間なのにレポート作成に数日かかる",
+      "retentionAnalysisRebuiltByHandEveryTerm": "毎期手作業で作り直している継続率分析",
+      "selfHostedAnalyticsStalledAtThePilot": "パイロット段階で停滞するセルフホスト型アナリティクス"
+    },
+    "application-modernization": {
+      "applicationModernization": "アプリケーションモダナイゼーション",
+      "legacyApplicationsRebuiltForOutcomesContinuousModernisation": "成果に向けて再構築するレガシーアプリケーション — 実際に業務を支えるシステムの継続的なモダナイゼーションを、各ステップで証跡を示しながら。",
+      "howIApproachApplicationModernization": "アプリケーションモダナイゼーションへの私のアプローチ",
+      "whatApplicationModernizationCovers": "アプリケーションモダナイゼーションの範囲",
+      "describeWhatTheSystemDoesWhoDepends": "システムの役割、依存する関係者、そして失敗した最後の変更を説明してください。ステージングのコピーにアクセスできれば、同じ週に評価を開始できます。",
+      "discussApplicationModernizationOnTeams": "アプリケーションモダナイゼーションについてTeamsで相談",
+      "aRewriteThatHasEatenTwoYears": "2年を費やして何も出荷できるものができなかったリライト",
+      "aSystemNobodyWantsToTouchBecause": "誰も理解していないため誰も触りたがらないシステム",
+      "dataThatHasBeenMigratedThreeTimes": "3回移行され、どれも信頼されていないデータ",
+      "updatesThatRequireAWeekendOutageTo": "展開に週末の停止を必要とするアップデート"
+    },
+    "braze": {
+      "brazeCustomerEngagementPlatformServices": "Brazeカスタマーエンゲージメントプラットフォームサービス",
+      "brazeCanvasJourneysSegmentsAndLiquidPersonalization": "Braze Canvasジャーニー、セグメント、Liquidパーソナライゼーション — スケールを前提に構築。",
+      "howIApproachBrazeCustomerEngagementPlatform": "Brazeカスタマーエンゲージメントプラットフォームサービスへの私のアプローチ",
+      "whatBrazeCustomerEngagementPlatformServicesCovers": "Brazeカスタマーエンゲージメントプラットフォームサービスの範囲",
+      "sendTheCanvasOrSegmentNameThe": "キャンバスまたはセグメント名、確認した動作、発生日時、最後の変更を送ってください。Liquidの問題では、属性名とユーザーペイロードの例を1つ添えてください。",
+      "discussBrazeCustomerEngagementPlatformServicesOn": "BrazeカスタマーエンゲージメントプラットフォームサービスについてTeamsで相談",
+      "canvasStepsFiringForUsersOutsideThe": "ターゲットセグメント外のユーザーに実行されるキャンバスステップ",
+      "connectedContentCallsTimingOutInsideSends": "送信内でタイムアウトする接続コンテンツ呼び出し",
+      "frequencyCappingNotRespectedAcrossCanvases": "キャンバス間で周波数上限が守られていない",
+      "liquidRenderingRawTagsOnMissingAttributes": "属性欠落時に生のタグを表示してしまうLiquid",
+      "pushTokensStaleAfterAnAppMigration": "アプリ移行後に古くなったプッシュトークン",
+      "segmentsGrowingOrShrinkingWithoutExplanation": "説明なく増減するセグメント"
+    },
+    "cloud-native-platforms": {
+      "cloudNativePlatforms": "クラウドネイティブプラットフォーム",
+      "theShiftToCloudNativePlatformsContainers": "クラウドネイティブプラットフォームへの移行 — コンテナ、オーケストレーション、 infrastructure as codeを、初回デプロイからコスト管理とともに。",
+      "howIApproachCloudNativePlatforms": "クラウドネイティブプラットフォームへの私のアプローチ",
+      "whatCloudNativePlatformsCovers": "クラウドネイティブプラットフォームの範囲",
+      "aGoodFitWhenSomeoneOnYour": "引き渡し後に御社の誰かがプラットフォームを所有できる場合に適しています。ゼロ運用を約束するものではありません — 目標は、私なしでチームが運営できる、退屈で文書化された運用です。",
+      "listTheServicesThatNeedToRun": "稼働が必要なサービス、必要な環境、プラットフォームの所有者を列挙してください。現在のサーバー一覧や請求書は出発点の地図として役立ちます。",
+      "discussCloudNativePlatformsOnTeams": "クラウドネイティブプラットフォームについてTeamsで相談",
+      "aDeployThatRequiresOneSpecificPerson": "特定の人物と運だけに頼ったデプロイ",
+      "cloudBillsNobodyCanAttributeToA": "どのサービスに起因するか分からないクラウド請求",
+      "serversConfiguredByHandAndDocumentedFrom": "手作業で構成し、記憶だけに頼って文書化されたサーバー"
+    },
+    "content-marketing": {
+      "contentMarketing": "コンテンツマーケティング",
+      "contentBuiltFromWhatYourBuyersActually": "購入者が実際に検索し尋ねる内容から作るコンテンツ。注目を集め、ファネルに流れ込む記事、ガイド、比較ページ。",
+      "howIApproachContentMarketing": "コンテンツマーケティングへの私のアプローチ",
+      "whatContentMarketingCovers": "コンテンツマーケティングの範囲",
+      "sendTheThreeQuestionsYourBuyersAsk": "購入者が最もよくする3つの質問と、既存のページを送ってください。サポートの受信箱やチャットログがあれば、それが実際の需要を知る最速の情報源です。",
+      "discussContentMarketingOnTeams": "コンテンツマーケティングについてTeamsで相談",
+      "aBlogWithPostsButNoTraffic": "記事はあるがトラフィックがないブログ",
+      "contentWrittenAroundTheCompanyNotThe": "読者の疑問ではなく会社中心に書かれたコンテンツ",
+      "noInternalLinksSoGoodPagesSit": "内部リンクがないため、良いページが孤立している",
+      "piecesThatCannotBeReusedAnywhereElse": "どこでも再利用できないパーツ"
+    },
+    "creative-communication": {
+      "creativeCommunication": "クリエイティブ＆コミュニケーション",
+      "brandStrategyIdentityAndCreativeCommunicationThat": "ブランド戦略、アイデンティティ、そしてブランドとその体験を高めるクリエイティブコミュニケーション — 第一印象からフォローアップまで。",
+      "howIApproachCreativeCommunication": "クリエイティブ＆コミュニケーションへの私のアプローチ",
+      "whatCreativeCommunicationCovers": "クリエイティブ＆コミュニケーションの範囲",
+      "sendTheCurrentMaterialsTheCompetitorsYou": "現在の素材、比較対象となる競合、そしてブランドに結びつけたい言葉を送ってください。すでに違和感がある場合は、その内容を教えてください。",
+      "discussCreativeCommunicationOnTeams": "クリエイティブ＆コミュニケーションについてTeamsで相談",
+      "aLogoButNoRulesSoEvery": "ロゴはあるがルールがなく、それぞれの素材が別の会社のように見える",
+      "campaignsThatCannotReuseCreativeBecauseNone": "何も体系化されていないためクリエイティブを再利用できないキャンペーン",
+      "freelancersDeliveringWorkThatNeedsTotalRedo": "毎回やり直しが必要な仕事を納品するフリーランサー",
+      "messagingThatChangesWithWhoeverWritesThe": "ページを書く人によってメッセージが変わる"
+    },
+    "crm": {
+      "crmDataAutomationMigrationServices": "CRMデータ・自動化・移行サービス",
+      "crmCleanupRoutingAndMigrationTheUnglamorous": "CRMの整理、ルーティング、移行 — 地味だがすべてのキャンペーンを機能させる仕事。",
+      "howIApproachCrmDataAutomationMigration": "CRMデータ・自動化・移行サービスへの私のアプローチ",
+      "whatCrmDataAutomationMigrationServicesCovers": "CRMデータ・自動化・移行サービスの範囲",
+      "sendTheRecordCountsInvolvedTheSystems": "関係するレコード数、関係システム、そして誤動作の例を1つ送ってください。移行の場合は、ソースのエクスポート形式と対象フィールド一覧も添えてください。",
+      "discussCrmDataAutomationMigrationServicesOn": "CRMデータ・自動化・移行サービスについてTeamsで相談",
+      "10kDuplicateContactsAfterYearsOfImports": "長年のインポートで1万件以上の重複コンタクト",
+      "automationSilentlyFailingOnMissingRequiredFields": "必須項目の欠落で静かに失敗する自動化",
+      "leadsRoutedTwiceOrNotAtAll": "担当領域ごとにリードが二重に、あるいはまったく振り分けられない",
+      "migrationDroppingFieldMappingsBetweenSystems": "システム間のフィールド対応を落とす移行",
+      "ownershipRecordsPointingAtDepartedUsers": "退任したユーザーを指し続ける所有者レコード",
+      "reportsDisagreeingBecauseOfUnstandardizedFields": "標準化されていないフィールドのせいで食い違うレポート"
+    },
+    "data-ai-platforms": {
+      "dataAiPlatforms": "データ＆AIプラットフォーム",
+      "modernDataInfrastructureAndAiPlatformsThat": "パイロットを超えて拡張するモダンなデータ基盤とAIプラットフォーム — 実際のビジネス課題に結びついたパイプライン、検索、評価。",
+      "howIApproachDataAiPlatforms": "データ＆AIプラットフォームへの私のアプローチ",
+      "whatDataAiPlatformsCovers": "データ＆AIプラットフォームの範囲",
+      "aGoodFitWhenARealQuestion": "評価対象となる実際の質問セットが存在する場合に適しています。何でも知っている汎用アシスタントを約束するものではありません — 実際の質問への測定された回答が、広い主張に勝ります。",
+      "sendTenRealQuestionsYourTeamAsks": "チームが実際にする10の質問と、その答えが今どこにあるかを送ってください。その質問セットが初日からの評価基盤になります。",
+      "discussDataAiPlatformsOnTeams": "データ＆AIプラットフォームについてTeamsで相談",
+      "aModelDependencyWithNoFallbackAnd": "フォールバックも予算上限もないモデル依存",
+      "aVectorDatabaseLoadedWithDocumentsNobody": "誰もキュレーションしていないドキュメントで埋まったベクトルデータベース",
+      "anAssistantThatAnswersConfidentlyAndWrongly": "自信満々に誤答するアシスタント",
+      "pilotsThatCannotBeEvaluatedSoCannot": "評価できないため信頼できないパイロット"
+    },
+    "development": {
+      "wordpressWebDevelopment": "WordPress Web開発",
+      "customThemesAndPluginsEngineeredForThe": "編集者体験と次の開発者のために設計されたカスタムテーマとプラグイン。",
+      "howIApproachWordpressDevelopmentCustomThemes": "WordPress開発 — カスタムテーマとプラグインへの私のアプローチ",
+      "whatWordpressWebDevelopmentCovers": "WordPress Web開発の範囲",
+      "sendTheFeatureOrSiteDescriptionThe": "機能またはサイトの説明、コンテンツ構成、既存のテーマやプラグインを送ってください。ステージングURLがあれば最も早く始められます。",
+      "discussWordpressWebDevelopmentOnTeams": "WordPress Web開発についてTeamsで相談",
+      "aThemeThatCannotSurviveItsNext": "次のアップデートに耐えられないテーマ",
+      "anEditorExperienceThatFightsTheContent": "コンテンツチームと戦う編集体験",
+      "noTestsSoEveryChangeIsA": "テストがないため、すべての変更が賭けになる",
+      "pageBuildersLayeredOnPageBuilders": "ページビルダーの重ね塗り",
+      "performanceBudgetBlownByThemeBloat": "テーマの肥大化で性能予算が圧迫されている",
+      "pluginConflictsThatAppearAfterEveryRelease": "毎回のリリース後に現れるプラグインの競合"
+    },
+    "digital-transformation-consulting": {
+      "digitalTransformationConsulting": "デジタルトランスフォーメーションコンサルティング",
+      "advisoryThatEndsInAPlanYour": "チームが実行できる計画で終わるアドバイザリー — 準備状況評価、ロードマップ、そして組織の力量に合った順序付け。",
+      "howIApproachDigitalTransformationConsulting": "デジタルトランスフォーメーションコンサルティングへの私のアプローチ",
+      "whatDigitalTransformationConsultingCovers": "デジタルトランスフォーメーションコンサルティングの範囲",
+      "aGoodFitWhenLeadershipCanCommit": "経営が最初のフェーズを確約し、その責任者を指名できる場合に適しています。変革の見せかけを約束するものではありません — フェーズを行うべきではないという結論なら、ロードマップもそう記します。",
+      "discussDigitalTransformationConsultingOnTeams": "デジタルトランスフォーメーションコンサルティングについてTeamsで相談",
+      "aiPilotsThatNeverReachProduction": "本番化しないAIパイロット",
+      "modernisationDemandedEverywhereAtOnce": "いたる所で一斉に求められるモダナイゼーション"
+    },
+    "dynamics-365": {
+      "microsoftDynamics365SalesCustomerServiceMarketing": "Microsoft Dynamics 365 営業・カスタマーサービス・マーケティング",
+      "dynamics365SalesProcessesServiceWorkflowsAnd": "Dynamics 365：営業プロセス、サービスワークフロー、Power Platform連携。",
+      "howIApproachMicrosoftDynamics365Sales": "Microsoft Dynamics 365 営業・カスタマーサービス・マーケティングへの私のアプローチ",
+      "whatMicrosoftDynamics365SalesCustomerService": "Microsoft Dynamics 365 営業・カスタマーサービス・マーケティングの範囲",
+      "sendTheFlowOrPluginNameThe": "フローまたはプラグイン名、エラーまたは誤動作、発生日時、最後の変更を送ってください。データの問題では、テーブル構造とサンプルレコードを1つ添えてください。",
+      "discussMicrosoftDynamics365SalesCustomerService": "Microsoft Dynamics 365 営業・カスタマーサービス・マーケティングについてTeamsで相談",
+      "businessProcessFlowsSkippingRequiredStages": "必須ステージを飛ばす業務プロセスフロー",
+      "duplicateDetectionRulesNotCatchingWhatThey": "検出すべき重複を検知しない重複検出ルール",
+      "flowsFailingOnConnectionOrLicensingErrors": "接続エラーやライセンスエラーで失敗するフロー",
+      "marketingIntegrationDroppingFormSubmissions": "フォーム送信を取りこぼすマーケティング連携",
+      "pluginOrWorkflowJobsStuckInA": "非同期状態で停止したプラグインまたはワークフローのジョブ",
+      "securityRolesExposingRecordsTheyShouldNot": "本来晒すべきでないレコードを晒すセキュリティロール"
+    },
+    "eloqua": {
+      "oracleEloquaMarketingAutomation": "Oracle Eloqua マーケティングオートメーション",
+      "marketingAutomationCrm": "マーケティングオートメーション＆CRM",
+      "eloquaCampaignsLeadScoringAndCrmSync": "Eloquaキャンペーン、リードスコアリング、CRM同期 — 実装と文書化を伴って。",
+      "howIApproachOracleEloquaMarketingAutomation": "Oracle Eloquaマーケティングオートメーションへの私のアプローチ",
+      "whatOracleEloquaMarketingAutomationCovers": "Oracle Eloquaマーケティングオートメーションの範囲",
+      "canYouWorkInsideOurExistingGovernance": "当社の既存のガバナンスと承認プロセスの中で対応いただけますか؟",
+      "howDoYouDiagnoseAMarketingAutomation": "本番のキャンペーンに触れずにマーケティング自動化の問題をどう診断しますか؟",
+      "whatDoYouNeedFromUsTo": "開始するために何を提供すればよいですか؟",
+      "willTheFixSurviveTheNextData": "その修正は次のデータ同期やプラットフォームのリリース後も持ちこたえますか؟",
+      "sendTheCampaignOrFormNameThe": "キャンペーンまたはフォーム名、エラーまたは誤動作、発生日時、最後の変更を送ってください。同期の問題では、CRMのフィールド対応とサンプルのコンタクトを1つ添えてください。",
+      "discussOracleEloquaMarketingAutomationOnTeams": "Oracle EloquaマーケティングオートメーションについてTeamsで相談",
+      "campaignStepsFiringOutOfSequence": "順番が狂って実行されるキャンペーンステップ",
+      "crmSyncCreatingDuplicateContacts": "CRM同期で重複コンタクトが生まれる",
+      "emailSendsFailingOnSharedCustomObject": "共有カスタムオブジェクトの項目で失敗するメール送信",
+      "formProcessingStepsFailingSilently": "静かに失敗するフォーム処理ステップ",
+      "leadScoresDriftingFromWhatSalesExpects": "営業が期待する値から漂流するリードスコア",
+      "segmentMembershipRulesDoubleCounting": "二重にカウントするセグメント所属ルール"
+    },
+    "enterprise-applications": {
+      "enterpriseApplications": "エンタープライズアプリケーション",
+      "sapOracleAndMicrosoftBusinessApplicationsImplemented": "SAP、Oracle、Microsoftの業務アプリケーション — 実装、統合、CRMとマーケティングのスタックとの歩調を維持。",
+      "howIApproachEnterpriseApplications": "エンタープライズアプリケーションへの私のアプローチ",
+      "whatEnterpriseApplicationsCovers": "エンタープライズアプリケーションの範囲",
+      "listTheSystemsInPlayTheReports": "関係するシステム、経営が信頼するレポート、そして同じデータが食い違う箇所を列挙してください。その食い違いが、最も価値の高い作業への最短ルートです。",
+      "discussEnterpriseApplicationsOnTeams": "エンタープライズアプリケーションについてTeamsで相談",
+      "anImplementationThatWentLiveWithThe": "回避策が未文書化のまま本番稼働した実装",
+      "anIntegrationThatBreaksSilentlyAndNobody": "静かに壊れ、誰も数週間気づかない連携",
+      "reportsThatDisagreeBecauseEachSystemCounts": "システムごとに数え方が違い食い違うレポート",
+      "theSameCustomerExistingThreeTimesIn": "同じ顧客が3つのシステムに3回存在している"
+    },
+    "enterprise-higher-ed-managed-services": {
+      "enterpriseHigherEducationManagedWebCloud24": "企業・高等教育向けの管理型Web、クラウド、24/7 NOC/SOCサポート — 数ヶ月単位のエージェンシー契約は不要。",
+      "managedItSecurity": "マネージドIT＆セキュリティ",
+      "enterpriseScopeSlaRequest": "エンタープライズ範囲・SLAリクエスト",
+      "frequentlyAskedQuestions": "よくある質問",
+      "legacyHigherEdItOutsourcersVsRelystack": "旧来の高等教育IT外部委託先 vs RelyStack Enterprise",
+      "transparentModularPricing": "透明なモジュール式料金",
+      "whatEnterpriseHigherEdManagedSupportCovers": "企業・高等教育向け管理サポートの範囲",
+      "247NocUptimeCloudOperations": "24/7 NOC、稼働率＆クラウド運用",
+      "crmSisClaudeMcpIntegrationLayer": "CRM、SIS＆Claude MCP統合レイヤー",
+      "cybersecurityAuditsHardeningVcisoAdvisory": "サイバーセキュリティ監査、強化、vCISOアドバイザリー",
+      "fiveOperationalPillars": "5つの運用の柱",
+      "universityEnterpriseWebMultisiteManagement": "大学・企業のWeb / マルチサイト管理",
+      "50500DepartmentalWordpressSitesWcag2": "50〜500以上の学部WordPressサイト、WCAG 2.2 AA準拠、Core Web Vitals基準、ロールベースのガバナンス、プラグイン/テーマポリシーの徹底、監査ログ付きのステージング昇格パイプライン。",
+      "biDirectionalSyncBetweenPublicWebPortals": "公開Webポータル、出願フォーム、Salesforce/HubSpot/SlateのCRM、保護されたClaude MCPコンテンツワークフロー間の双方向同期 — 最小権限、ステージング優先、監査ログ記録。",
+      "regularPenetrationTestingMalwareEradicationZeroTrust": "定期的な侵入テスト、マルウェア駆除、ゼロトラストのアクセス制御、GDPR/FERPAに沿ったデータ処理、および統制を機関ポリシーに紐付けるvCISOアドバイザリー。",
+      "bookA15MinCall": "15分の通話を予約",
+      "chatOnTeams": "Teamsでチャット",
+      "discussEnterpriseScopeOnTeams": "エンタープライズ範囲についてTeamsで相談",
+      "30MinuteCriticalSlaSocAlignedSecurity": "30分緊急SLA • SOC準拠のセキュリティ",
+      "transparentMonthlyOrHourlyTiersNoRfp": "明朗な月額・時間課金 • RFPのボトルネックなし",
+      "zeroDowntimeMigrationsWordpressMultisiteGovernance": "無停止移行 • WordPressマルチサイトのガバナンス"
+    },
+    "hosting-integrations": {
+      "hostingIntegrations": "ホスティング＆インテグレーション",
+      "hostingTransfersDnsSslBackupsContainersAnd": "ホスティング移行、DNS、SSL、バックアップ、コンテナ、そしてそれらを支えるインテグレーション。",
+      "howIApproachWordpressHostingThirdParty": "WordPressホスティング＆サードパーティ連携への私のアプローチ",
+      "whatHostingIntegrationsCovers": "ホスティング＆インテグレーションの範囲",
+      "aGoodFitWhenYouNeedA": "文書化された信頼できるプラットフォームが必要な場合に適しています。ゼロ運用を約束するものではありません — 目標は、私なしでチームが運営できる、退屈で文書化された運用です。",
+      "sendTheCurrentHostAndStackThe": "現在のホストとスタック、関係するドメインとDNS、そして最近壊れたものを送ってください。コントロールパネルのアクセス情報は後ほど、安全な経路でお伝えします。",
+      "discussHostingIntegrationsOnTeams": "ホスティング＆インテグレーションについてTeamsで相談",
+      "aReverseProxyRouteThatBreaksAfter": "デプロイのたびに壊れるリバースプロキシのルート",
+      "aTransferThatLostEmailOrDns": "メールやDNSレコードを失った移行",
+      "containersRunningWithNoHealthChecks": "ヘルスチェックなしで稼働するコンテナ",
+      "monitoringThatAlertsOnTheWrongMetric": "間違った指標でアラートを上げる監視",
+      "sslRenewingManuallyAndExpiringAnyway": "手動で更新しているのに期限切れになるSSL"
+    },
+    "hubspot": {
+      "hubspotCrmMarketingHubOperationsHubServices": "HubSpot CRM、Marketing Hub、Operations Hubサービス",
+      "hubspotDoneProperlyCrmStructureWorkflowAutomation": "HubSpotを正しく：CRM構造、ワークフロー自動化、そして維持されるデータ品質。",
+      "howIApproachHubspotCrmMarketingHub": "HubSpot CRM、Marketing Hub、Operations Hubサービスへの私のアプローチ",
+      "whatHubspotCrmMarketingHubOperationsHub": "HubSpot CRM、Marketing Hub、Operations Hubサービスの範囲",
+      "sendTheWorkflowOrPortalNameThe": "ワークフローまたはポータル名、確認した動作、発生日時、最後に行った変更を送ってください。データ作業では、プロパティセットとサンプルレコードを1つ添えてください。",
+      "discussHubspotCrmMarketingHubOperationsHub": "HubSpot CRM、Marketing Hub、Operations HubサービスについてTeamsで相談",
+      "duplicateContactsAndBrokenAssociationsAfterImport": "インポート後の重複コンタクトと壊れたアソシエーション",
+      "lifecycleStageAndLeadScoringDisagreeingWith": "ライフサイクルステージとリードスコアが営業の実態と一致しない",
+      "portalPagesDriftingFromTheDesignSystem": "デザインシステムから離れていくポータルページ",
+      "propertiesUsedInconsistentlyAcrossTeams": "チーム間で一貫性なく使われるプロパティ",
+      "salesforceSyncDuplicatingOrDroppingRecords": "Salesforce同期でレコードを重複させたり消失させたりする",
+      "workflowsEnrollingContactsTheyShouldNotTouch": "本来対象外のコンタクトを登録してしまうワークフロー"
+    },
+    "influencer-marketing": {
+      "influencerMarketing": "インフルエンサーマーケティング",
+      "creatorLedCampaignsAtScaleCastingBriefs": "クリエイター主導のキャンペーンを大規模に — キャスティング、ブリーフ、実行、コンテンツ権利、成果報告を、推測不要で。",
+      "howIApproachInfluencerMarketing": "インフルエンサーマーケティングへの私のアプローチ",
+      "whatInfluencerMarketingCovers": "インフルエンサーマーケティングの範囲",
+      "tellMeTheProductOrServiceThe": "商品またはサービス、リーチしたい層、予算の範囲を教えてください。過去にクリエイターキャンペーンを実施したことがあれば、成功した点と失敗した点を共有してください。",
+      "discussInfluencerMarketingOnTeams": "インフルエンサーマーケティングについてTeamsで相談",
+      "briefsSoTightThatThePostReads": "投稿が広告に見えるほど窮屈なブリーフ",
+      "creatorsPickedByFollowerCountInsteadOf": "オーディエンスの適合ではなくフォロワー数で選ばれたクリエイター",
+      "noWayToTellWhichCreatorActually": "どのクリエイターが実際に成果を出したのか分からない",
+      "noWrittenUsageRightsSoGoodContent": "書面での利用権がないため、契約終了とともに良いコンテンツが失われる"
+    },
+    "international-marketing": {
+      "internationalMarketing": "インターナショナルマーケティング",
+      "marketAwareCampaignsForGlobalBrandsIncluding": "グローバルブランド向けの市場を意識したキャンペーン。インドに参入する国際メーカーも含み、ブランドを損なわずにローカライズ。",
+      "howIApproachInternationalMarketing": "インターナショナルマーケティングへの私のアプローチ",
+      "whatInternationalMarketingCovers": "インターナショナルマーケティングの範囲",
+      "tellMeTheMarketsYouAreEntering": "参入する市場、関係する言語、市場ごとに既に存在するものを教えてください。既存のアナリティクスや市場調査があれば出発点として役立ちます。",
+      "discussInternationalMarketingOnTeams": "インターナショナルマーケティングについてTeamsで相談",
+      "campaignsTranslatedWordForWordAndLanding": "逐字訳されて響かないキャンペーン",
+      "hreflangTagsThatPointAtTheWrong": "誤った言語バージョンを指すhreflangタグ",
+      "noWayToTellWhichMarketProduces": "どの市場が成果を出しているか分からない",
+      "oneEnglishSiteAimedAtEveryMarket": "すべての市場を一度に狙う1つの英語サイト"
+    },
+    "klaviyo": {
+      "klaviyoEmailSmsMarketingServices": "Klaviyo メール・SMSマーケティングサービス",
+      "klaviyoFlowsSegmentsAndSmsComplianceFor": "EC成長のためのKlaviyoフロー、セグメント、SMSコンプライアンス。",
+      "howIApproachKlaviyoEmailSmsMarketing": "Klaviyo メール・SMSマーケティングサービスへの私のアプローチ",
+      "whatKlaviyoEmailSmsMarketingServicesCovers": "Klaviyo メール・SMSマーケティングサービスの範囲",
+      "sendTheFlowOrSegmentNameThe": "フローまたはセグメント名、確認した動作、発生日時、最後の変更を送ってください。連携の問題では、ストアのプラットフォームと関係するイベント名を添えてください。",
+      "discussKlaviyoEmailSmsMarketingServicesOn": "Klaviyo メール・SMSマーケティングサービスについてTeamsで相談",
+      "catalogSyncDroppingOrMismatchingProducts": "商品を取りこぼしたり不一致にしたりするカタログ同期",
+      "flowsSendingToCustomersWhoAlreadyPurchased": "すでに購入済みの顧客に送ってしまうフロー",
+      "integrationEventsDuplicatedBetweenStoreAndKlaviyo": "ストアとKlaviyo間で重複する連携イベント",
+      "revenueAttributionDoubleCountedAcrossFlows": "フロー全体で二重計上される売上属性付け",
+      "segmentsBuiltOnEventDataThatNever": "いつまでも届かないイベントデータで作られたセグメント",
+      "smsSendsFailingConsentCompliance": "同意遵守を満たさないSMS送信"
+    },
+    "maintenance": {
+      "wordpressMaintenanceCarePlans": "WordPressメンテナンス＆ケアプラン",
+      "updatesBackupsMonitoringAndReportingOnA": "チームが予測できる計画に基づく更新、バックアップ、監視、レポーティング。",
+      "howIApproachWordpressMaintenanceCarePlans": "WordPressメンテナンス＆ケアプランへの私のアプローチ",
+      "whatWordpressMaintenanceCarePlansCovers": "WordPressメンテナンス＆ケアプランの範囲",
+      "aGoodFitWhenYouWantPredictable": "証跡のある予測可能なメンテナンスを求める場合に適しています。問題ゼロを約束するものではありません — 納品物は、テスト済みの更新パス、検証済みのバックアップ、そして行動できるレポートです。",
+      "sendTheSiteUrlTheCurrentUpdate": "サイトURL、現在の更新手順、最後にバックアップを復元した時期を送ってください。最近更新で何か壊れた場合は、その詳細も添えてください。",
+      "discussWordpressMaintenanceCarePlansOnTeams": "WordPressメンテナンス＆ケアプランについてTeamsで相談",
+      "backupsNobodyHasRestored": "誰も復元したことがないバックアップ",
+      "monthlyReportsThatSayNothingHappened": "何も起きなかったとだけ書く月次レポート",
+      "noStagingSoEveryUpdateIsA": "ステージングがないため、すべての更新が賭け",
+      "pluginVersionsDriftingOutOfSupport": "サポート対象外になっていくプラグインのバージョン",
+      "updatesAppliedStraightToProduction": "本番環境に直接適用されるアップデート",
+      "uptimeAlertsArrivingAfterUsersReportThe": "ユーザーが障害を報告した後に届く稼働アラート"
+    },
+    "managed-it": {
+      "managedItServices": "マネージドITサービス",
+      "applicationSupportInfrastructureMonitoringAndServiceDesk": "アプリケーションサポート、インフラ監視、サービスデスク — 一つの責任あるチーム。",
+      "howManagedItServicesEngagementsWork": "マネージドITサービスの進め方",
+      "whatManagedItServicesCovers": "マネージドITサービスの範囲",
+      "canYouTakeOverFromOurCurrent": "現在のプロバイダーから引き継げますか؟",
+      "howDoUpdatesHappenWithoutBreakingThe": "サイトを壊さずに更新するには？",
+      "whatIsIncludedInManagedItCoverage": "マネージドITの適用範囲には何が含まれますか؟",
+      "whoDoesTheWorkAndHowIs": "誰が作業し、どのように報告されますか؟",
+      "aGoodFitWhenYouWantA": "システム全体を単一の責任チームに任せたい場合に適しています。インシデントゼロを約束するものではありません — 納品物は、より速い解決、文書化された原因、そして減少していくインシデント率です。",
+      "sendTheCurrentIncidentVolumeTheSystems": "現在のインシデント件数、関係システム、そして解決に時間がかかりすぎた最近の事例を1つ送ってください。",
+      "discussManagedItServicesOnTeams": "マネージドITサービスについてTeamsで相談",
+      "endUserRequestsRoutedByMemoryRather": "ポリシーではなく記憶で振り分けられるエンドユーザーからのリクエスト",
+      "monitoringAlertsNobodyActsOn": "誰も対応しない監視アラート",
+      "noDocumentationSoOnePersonHoldsThe": "文書がないため、一人がシステム全体を握っている",
+      "theSameIncidentRecurringWithNoRoot": "根本原因の記録なく再発する同じインシデント",
+      "vendorSystemsThatAlmostIntegrateAndNever": "ほぼ統合できるのに最後までうまくいかないベンダーシステム"
+    },
+    "marketing-automation": {
+      "marketingAutomationServices": "マーケティングオートメーションサービス",
+      "lifecycleAutomationAcrossSfmcBrazeHubspotAnd": "SFMC、Braze、HubSpot、Pardotを横断するライフサイクル自動化 — 4つのツールではなく、1つのアーキテクチャ。",
+      "howIApproachMarketingAutomationServices": "マーケティングオートメーションサービスへの私のアプローチ",
+      "whatMarketingAutomationServicesCovers": "マーケティングオートメーションサービスの範囲",
+      "sendTheJourneyOrFlowNameThe": "ジャーニーまたはフロー名、確認した動作、発生日時、関係するプラットフォームを送ってください。フローを通過するサンプルレコードが最速のブリーフです。",
+      "discussMarketingAutomationServicesOnTeams": "マーケティングオートメーションサービスについてTeamsで相談",
+      "aSubscriberOptedOutInOneSystem": "あるシステムでは退会済みなのに別のシステムからメールが届く購読者",
+      "journeysInTwoPlatformsSendingTheSame": "2つのプラットフォームで同じメッセージを送るジャーニー",
+      "leadScoringInconsistentBetweenMarketingAndSales": "マーケティングと営業で一致しないリードスコアリング",
+      "manualStepsCreepingBackIntoAutomatedJourneys": "自動化ジャーニーに手作業が舞い戻る",
+      "reportingThatCannotReconcileSendsAcrossPlatforms": "プラットフォーム間の送信を突き合わせられないレポーティング",
+      "suppressionRulesNotSharedAcrossPlatforms": "プラットフォーム間で共有されない抑制ルール"
+    },
+    "marketo": {
+      "adobeMarketoEngageServices": "Adobe Marketo Engage サービス",
+      "marketoImplementationSmartCampaignsAndRevenueCycle": "監査に耐えるMarketo実装、スマートキャンペーン、Revenue Cycle Analytics。",
+      "howIApproachAdobeMarketoEngageServices": "Adobe Marketo Engageサービスへの私のアプローチ",
+      "whatAdobeMarketoEngageServicesCovers": "Adobe Marketo Engageサービスの範囲",
+      "sendTheCampaignOrProgramNameThe": "キャンペーンまたはプログラム名、エラーまたは予期しない動作、発生日時、最後の変更を送ってください。RCA作業では、ステージ名とリード履歴の例を1つ添えてください。",
+      "discussAdobeMarketoEngageServicesOnTeams": "Adobe Marketo EngageサービスについてTeamsで相談",
+      "abmListsMissingAccountsThatSalesExpects": "営業が期待するアカウントが欠けたABMリスト",
+      "programMembershipAndStatusRulesOutOf": "プログラム所属とステータスのルールが不整合",
+      "rcaStagesNotMatchingTheRealSales": "実際の営業プロセスと合わないRCAステージ",
+      "scoringDecayPushingMqlsBelowThresholdUnexpectedly": "スコアの減衰でMQLが予期せず閾値を下回る",
+      "smartCampaignsReFiringOnTheSame": "同じトリガーで再実行されるスマートキャンペーン",
+      "webhookCallsFailingSilentlyInFlowSteps": "フローステップで静かに失敗するWebhook呼び出し"
+    },
+    "migration": {
+      "wordpressMigrationHosting": "WordPress移行＆ホスティング",
+      "siteAndStoreMigrationsWithATested": "テスト済みバックアップ、DNS計画、ロールバック経路を伴うサイトおよびストアの移行。",
+      "howIApproachWordpressMigrationServiceZero": "WordPress移行サービス — 無停止への私のアプローチ",
+      "whatWordpressMigrationHostingCovers": "WordPress移行＆ホスティングの範囲",
+      "sendTheSourceAndTargetHostsThe": "移行元と移行先のホスト、サイトの種類（ストア、会員制、マルチサイト）、許容できる切り替え時間帯を送ってください。最近のDNS変更も重要です。",
+      "discussWordpressMigrationHostingOnTeams": "WordPress移行＆ホスティングについてTeamsで相談",
+      "dnsTtlMistakesExtendingTheCutoverWindow": "切り替え時間帯を延ばすDNS TTLのミス",
+      "emailAndIntegrationDnsRecordsForgotten": "メールと連携のDNSレコードの入れ忘れ",
+      "migrationsPlannedWithNoRollbackPath": "ロールバック経路なしで計画された移行",
+      "moveWordpressToNewHost": "WordPressを新しいホストに移す",
+      "noVerificationAfterTheSwitchSoIssues": "切り替え後の検証がないため、問題が数時間後に表面化する",
+      "serializedDataCorruptedByNaiveFindAnd": "素朴な一括置換で壊れたシリアライズデータ",
+      "storeDataOrdersSubscriptionsLostInThe": "ストアデータ — 注文と定期購入 — 移行で失われる",
+      "wordpressDnsCutover": "WordPressのDNS切り替え",
+      "wordpressMigrationService": "WordPress移行サービス",
+      "wordpressMultisiteMigration": "WordPressマルチサイト移行",
+      "wordpressSslInstallation": "WordPressへのSSL導入",
+      "wordpressStagingEnvironment": "WordPressのステージング環境",
+      "zeroDowntimeWordpressMigration": "無停止WordPress移行"
+    },
+    "mobile-app-development": {
+      "mobileAppDevelopment": "モバイルアプリ開発",
+      "iosAndAndroidApplicationsWithSelfHosted": "セルフホスト型バックエンドを伴うiOS・Androidアプリ — テンプレートではなく、利用者と運用を軸に構築。",
+      "howIApproachMobileAppDevelopment": "モバイルアプリ開発への私のアプローチ",
+      "whatMobileAppDevelopmentCovers": "モバイルアプリ開発の範囲",
+      "sketchTheCoreFlowInWordsWhat": "中心の流れを言葉で描いてください：ユーザーがアプリを開いて何をするか、何のデータを見るか、何を変更できるか。粗い画面一覧が磨かれた資料より勝ります。",
+      "discussMobileAppDevelopmentOnTeams": "モバイルアプリ開発についてTeamsで相談",
+      "aBuildNobodyCanReleaseBecauseSigning": "署名とストア設定が属人的知識のため誰もリリースできないビルド",
+      "anAppIdeaWithNoBackendOr": "バックエンドや管理画面がないアプリのアイデア",
+      "noDocumentationSoEveryChangeIsArchaeology": "文書がないため、すべての変更が考古学になる",
+      "pushNotificationsThatArriveLateOrTwice": "遅れたり二重に届くプッシュ通知"
+    },
+    "noc": {
+      "networkOperationsCenterNoc": "ネットワークオペレーションセンター (NOC)",
+      "roundTheClockNetworkMonitoringIncidentResponse": "24時間年中無休のネットワーク監視、インシデント対応、文書化されたエスカレーション。",
+      "howNetworkOperationsCenterEngagementsWork": "ネットワークオペレーションセンターの進め方",
+      "whatNetworkOperationsCenterNocCovers": "ネットワークオペレーションセンター (NOC)の範囲",
+      "canYouMonitorIntegrationsNotJustServers": "サーバーだけでなく連携も監視できますか？",
+      "howDoYouReduceAlertFatigueFor": "当社チームのアラート疲れをどう減らしますか؟",
+      "whatExactlyIsMonitoredUnderNocCoverage": "NOCの適用範囲では具体的に何が監視されますか؟",
+      "whatResponseTimesShouldOurStakeholdersExpect": "関係者はどのような応答時間を期待すべきですか؟",
+      "aGoodFitWhenYouNeedRound": "証跡のある24時間体制が必要な場合に適しています。ダウンタイムゼロを約束するものではありません — 納品物は、より速い検知、文書化されたエスカレーション、そして減少していくインシデント率です。",
+      "sendTheNetworkSegmentsAndCriticalServices": "ネットワークセグメントと重要なサービス、現在の監視スタック、そして検知が遅れた箇所を示す最近のインシデントのタイムラインを送ってください。",
+      "discussNetworkOperationsCenterNocOnTeams": "ネットワークオペレーションセンター (NOC)についてTeamsで相談",
+      "alertsFiringWithNoRunbookBehindThem": "運用手順書のないまま発報するアラート",
+      "capacityIssuesDiscoveredByUsersNotMonitoring": "ユーザーが気づく容量問題、監視ではない",
+      "changeWindowsRoutinelyOverrunning": "定期的に超過する変更時間帯",
+      "escalationPathsThatExistOnlyInOne": "一人の頭の中にしかないエスカレーション経路",
+      "incidentNotesTooThinToLearnFrom": "学ぶには薄すぎるインシデントメモ",
+      "uptimeNumbersNobodyCanReconcileWithThe": "監視と突き合わせられない稼働率の数字"
+    },
+    "pardot": {
+      "salesforcePardotAccountEngagementServices": "Salesforce Pardot（Account Engagement）サービス",
+      "pardotAccountEngagementNurtureProgramsScoringAnd": "Pardot/Account Engagement: ナーチャープログラム、スコアリング、そして正しく動作するSalesforce同期。",
+      "howIApproachSalesforcePardotAccountEngagement": "Salesforce Pardot（Account Engagement）サービスへの私のアプローチ",
+      "whatSalesforcePardotAccountEngagementServicesCovers": "Salesforce Pardot（Account Engagement）サービスの範囲",
+      "sendTheProgramOrRuleNameThe": "プログラムまたはルール名、確認した動作、発生日時、最後の変更を送ってください。同期の問題では、コネクタのフィールド対応とサンプルのプロスペクトを1つ添えてください。",
+      "discussSalesforcePardotAccountEngagementServicesOn": "Salesforce Pardot（Account Engagement）サービスについてTeamsで相談",
+      "completionActionsFiringOnRepeatFormFills": "フォームの再送信で実行される完了アクション",
+      "dynamicListsMatchingProspectsTheyShouldExclude": "除外すべき見込み客を含んでしまう動的リスト",
+      "emailSendsFailingOnMissingOrMismatched": "未入力や不一致の項目で失敗するメール送信",
+      "prospectsStuckInANurtureProgramAfter": "目標達成後もナーチャープログラムに残る見込み客",
+      "scoringRulesDoubleCountingTheSameAction": "同じアクションを二重にカウントするスコアリングルール",
+      "syncCreatingDuplicateLeadsInSalesforce": "Salesforceでリードを重複させる同期"
+    },
+    "performance": {
+      "performanceSpeedOptimization": "パフォーマンス＆速度の最適化",
+      "coreWebVitalsWorkTiedToMeasurable": "測定可能なページの挙動に結びつくCore Web Vitalsの作業。感覚ではありません。",
+      "howIApproachWordpressSpeedPerformanceOptimization": "WordPressの速度＆パフォーマンス最適化への私のアプローチ",
+      "whatPerformanceSpeedOptimizationCovers": "パフォーマンス＆速度の最適化の範囲",
+      "sendThePageUrlsThatMatterThe": "重要なページのURL、現在見えている指標、ホスティングスタック、そして影響の大きなサードパーティスクリプトを送ってください。",
+      "discussPerformanceSpeedOptimizationOnTeams": "パフォーマンス＆速度の最適化についてTeamsで相談",
+      "aMobileScoreNobodyCanReconcileWith": "デスクトップと突き合わせられないモバイルのスコア",
+      "aSlowSiteThatPassesLabTests": "ラボテストは通るのに実際の利用者には遅いサイト",
+      "cacheConfiguredButNeverActuallyServing": "設定されただけで実際には機能していないキャッシュ",
+      "databaseBloatedByYearsOfRevisionsAnd": "長年のリビジョンとトランジェントで肥大化したデータベース",
+      "imagesHeavierThanThePageTheySit": "載っているページより重い画像",
+      "thirdPartyScriptsBlockingTheMainThread": "メインスレッドをブロックするサードパーティスクリプト"
+    },
+    "performance-marketing": {
+      "performanceMarketing": "パフォーマンスマーケティング",
+      "fullFunnelCampaignsFromAwarenessToConversion": "認知からコンバージョンまでファネル全体のキャンペーンを、端到端で測定。予算は証拠に従い、すべてのチャネルが同じ台帳に対して報告します。",
+      "howIApproachPerformanceMarketing": "パフォーマンスマーケティングへの私のアプローチ",
+      "whatPerformanceMarketingCovers": "パフォーマンスマーケティングの範囲",
+      "bestFitWhenYouCanActOn": "1〜2日以内にリードに対応できる場合に最適です。トラッキングが存在する前に1リードあたりの固定コストを約束するものではありません — ボリュームは証拠に従い、最初の1ヶ月がトラッキングを証明します。",
+      "tellMeYourAverageEnquiryValueHow": "平均的な問い合わせの価値、リードへのフォローアップの速さ、試したことのあるチャネルを教えてください。既存のCRMがあれば、そのCRMにトラッキングを設計します。",
+      "discussPerformanceMarketingOnTeams": "パフォーマンスマーケティングについてTeamsで相談",
+      "budgetSplitEvenlyAcrossChannelsRegardlessOf": "コンバージョンに関係なくチャネルに均等配分される予算",
+      "channelsReportedSeparatelySoNobodyCanSay": "チャネルごとに別々に報告されるため、どのチャネルがリードを獲得したか分からない",
+      "leadsArrivingWithNoRecordOfWhich": "どのキャンペーンが生んだかの記録なく届くリード",
+      "remarketingThatFollowsEveryoneIncludingPeopleWho": "すでにコンバージョンした人も含めて全員につくリマーケティング"
+    },
+    "salesforce-data-cloud": {
+      "salesforceDataCloudData360Services": "Salesforce Data Cloud＆Data 360サービス",
+      "dataCloudUnificationIdentityResolutionAndActivation": "Data Cloud：ガバナンスの整ったデータモデル上での統合、ID解決、アクティベーション。",
+      "howIApproachSalesforceDataCloudData": "Salesforce Data Cloud＆Data 360サービスへの私のアプローチ",
+      "whatSalesforceDataCloudData360Services": "Salesforce Data Cloud＆Data 360サービスの範囲",
+      "sendTheDataStreamOrSegmentName": "データストリームまたはセグメント名、確認した動作、統合プロファイルの例を1つ送ってください。失敗メッセージがあれば添えてください。",
+      "discussSalesforceDataCloudData360Services": "Salesforce Data Cloud＆Data 360サービスについてTeamsで相談",
+      "activationLaggingBehindSourceSystemChanges": "ソースシステムの変更に遅れるアクティベーション",
+      "consentFlagsBlockingLegitimateSegments": "正当なセグメントを妨げる同意フラグ",
+      "dataStreamsFailingOnSchemaOrPermission": "スキーマや権限の変更で失敗するデータストリーム",
+      "identityResolutionRulesCreatingFalseMatches": "誤った一致を生むID解決ルール",
+      "segmentsNotSizingToTheExpectedRecord": "想定のレコード数にサイジングしないセグメント",
+      "unifiedProfilesShowingConflictingAttributes": "矛盾する属性を表示する統合プロファイル"
+    },
+    "salesforce-marketing-cloud": {
+      "salesforceMarketingCloudSfmcServices": "Salesforce Marketing Cloud（SFMC）サービス",
+      "sfmcArchitectureJourneysAndDataBuiltFor": "SFMCアーキテクチャ、ジャーニー、データ — 送信だけでなく到達率のために構築。",
+      "howIApproachSalesforceMarketingCloudSfmc": "Salesforce Marketing Cloud（SFMC）サービスへの私のアプローチ",
+      "whatSalesforceMarketingCloudSfmcServicesCovers": "Salesforce Marketing Cloud（SFMC）サービスの範囲",
+      "sendTheJourneyOrAutomationNameThe": "ジャーニーまたは自動化名、確認したエラーまたは誤動作、発生日時、最後に行った変更を送ってください。データの問題では、データ拡張の構造とサンプル行を1つ添えてください。",
+      "discussSalesforceMarketingCloudSfmcServicesOn": "Salesforce Marketing Cloud（SFMC）サービスについてTeamsで相談",
+      "ampscriptBreakingOnNullOrUnexpectedField": "Nullや予期しない項目値で壊れるAMPscript",
+      "deliverabilityDroppingAfterASharedIpIncident": "共有IPのインシデント後に低下する到達率"
+    }
   }
-}
+}
