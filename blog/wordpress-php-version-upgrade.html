@@ -169,6 +169,29 @@ sudo a2disconf php8.3-fpm && sudo a2enconf php7.4-fpm && sudo systemctl reload a
 <li><strong>Monitor the first hour:</strong> 5xx rate, FPM slow log, and CPU should be flat; a spike in slow log entries points to a pool-size misconfiguration, not the PHP version.</li>
 </ol>
 
+<h2>Runtime parity: extensions, cron and the CLI binary</h2>
+<p>Most post-upgrade surprises are parity problems, not compatibility problems: the web runtime moved and something else did not. Three checks close that gap before they close your site.</p>
+
+<h3>Match the extension set to the new version</h3>
+<p>PHP extensions are installed per version. OPcache, mbstring, curl, gd or imagick, and the Redis or Memcached client extensions do not follow the site when the handler switches — they have to exist for the new version too, compiled for it. Before cutover, diff the extension lists and resolve the deltas:</p>
+<pre><code>php7.4 -m | sort &gt; /tmp/ext-old.txt
+php8.3 -m | sort &gt; /tmp/ext-new.txt
+diff /tmp/ext-old.txt /tmp/ext-new.txt</code></pre>
+<p>The failure mode is distinctive: pages render, then a feature that leans on a missing extension fatals on a specific screen — an image processor on upload, or an object-cache drop-in that cannot bind because its client extension is absent. Verify the drop-in after the switch rather than assuming silence means success, and run the Site Health screen from the admin: it is the fastest way to catch an extension the browser sweep never exercised.</p>
+
+<h3>CLI and cron: same code path, same version</h3>
+<p>The command-line binary and the FPM pool are separate installations that can point at different PHP versions, and system cron uses the CLI path. A site can pass every browser test and still fail at two in the morning, when a cron job invokes the old version against an updated database. Verify the trio — CLI version, resolved binary, cron lines — and pin the cron lines to an explicit binary so an upgrade never strands scheduled work:</p>
+<pre><code>php -v                  # what the CLI (and therefore cron) resolves to
+which php
+crontab -l | grep -i php
+
+# pin the version instead of trusting PATH:
+# 0 2 * * * /usr/bin/php8.3 /var/www/site/wp-cron.php</code></pre>
+<p>The same story applies to WP-CLI: it runs on whichever PHP loads it, so execute <code>wp</code> commands under the new version after the switch. A console operating an upgraded database with old-runtime behavior is a quiet way to corrupt data during a "routine" task.</p>
+
+<h3>Roll the estate in waves, not in one dramatic afternoon</h3>
+<p>For operators running more than one site, the unit of work is a wave: start with low-risk internal properties, verify the full sweep there, then batch the remainder. Per site, record baseline TTFB on a few dynamic URLs before the change, apply the runtime, run the staging-grade sweep again on production, and record the after numbers. Keep the previous FPM pool installed until every site in the wave has verified, and carry per-site exceptions forward with a date and an owner attached.</p>
+<p>Then give the wave a next-day read: error counts, slow-log volume and CPU versus the same window the week before. A quiet day one followed by a busy day two usually tracks warm-up differences — caches refilling, OPcache repopulating — not a regression; confirm with the slow log rather than with reflexes. The anti-pattern is the estate-wide switch on a Friday afternoon. The pattern that holds up is waves, notes, and a rollback you have rehearsed once for real.</p>
 <h2>Frequently Asked Questions</h2>
 <h3>Which PHP version should a WordPress site run in 2026?</h3>
 <p>Run PHP 8.3 on supported stacks. It is the version most managed hosts default to and WordPress fully supports. PHP 8.4 is increasingly viable as plugin support improves, but verify your critical plugins — page builders and niche integrations are usually the last to certify.</p>

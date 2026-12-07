@@ -85,7 +85,46 @@
 <p>With the site verifiably clean, request delisting from each authority that flagged it. In Google Search Console: Security &amp; Manual Actions → Security Issues → request review, with a short written account of what was found and what you fixed; review typically takes a few days. File each other blocklist's review form separately — they do not sync automatically.</p>
 <p>Then harden so the next attempt dies at the door: a web application firewall in front of WordPress, strict file-permission hygiene, 2FA everywhere, and update management that happens on a schedule rather than after incidents. Finally, set a two-week watch: re-scan twice weekly and monitor file changes — reinflection is usually a missed backdoor or a reused credential.</p>
 
-<p><strong>Keep reading on the site:</strong> the <a href="../services/catalog/hacked-site-recovery-malware-cleanup.html">hacked site recovery and malware cleanup</a> service page describes our fixed-scope cleanup; <a href="../services/security.html">WordPress security and hardening</a> covers the prevention layer; and this <a href="./how-to-secure-your-wordpress-site-against-hackers-in-2026.html">2026 WordPress hardening guide</a> pairs with the WAF setup <a href="../services/catalog/web-application-firewall-setup.html">service page</a> to stop the repeat attack.</p>
+<p><strong><h2>Server-level persistence: where file hygiene alone misses</h2>
+<p>Steps 4-5 clean wp-content. Attackers also persist one ring out — in web-server and PHP configuration, and in the hosting account itself. Check each layer before you declare the site clean:</p>
+<ul>
+<li><strong>Rewrite and config blocks.</strong> .htaccess and nginx configurations can carry injected redirects and cloaking rules that serve spam to specific referrers or user agents. Read them end to end; an injection at the bottom of a long file survives a cursory check at the top.</li>
+<li><strong>PHP prepend and append directives.</strong> <code>auto_prepend_file</code> and <code>auto_append_file</code> in php.ini or a .user.ini load a chosen PHP file on every request — a favorite persistence trick. Confirm neither is set unless you set it deliberately.</li>
+<li><strong>Server cron.</strong> Attackers schedule their own re-download jobs. List user and root entries from both the shell and the hosting panel.</li>
+<li><strong>Account-level backdoors.</strong> New FTP or SSH users, unfamiliar public keys, a second administrator on the hosting panel — created during the compromise and still valid after your cleanup.</li>
+</ul>
+<pre><code># recently modified PHP files anywhere the web user can write
+find /var/www -name '*.php' -type f -mtime -30
+
+# cron entries: this user, then root
+crontab -l
+sudo crontab -l</code></pre>
+<p>Fix what you find at the source: remove the directive or cron line, restart the service that caches it — web server, PHP-FPM — and verify with a fresh diff against package defaults. Configuration removed but never re-verified is a re-infection you scheduled.</p>
+
+<h2>Backup posture that makes the next incident survivable</h2>
+<p>The evidence backup from step 1 is an incident-response artifact; a standing backup strategy is an incident-prevention artifact. The standard shape: at least three copies of the site — the live one, one nearby, one off-account — across at least two kinds of storage, with at least one copy outside the hosting account entirely, under separate credentials, protected by its own two-factor authentication. The reason is arithmetic, not paranoia: an attacker with hosting-panel access reaches every backup stored in that account, and neutralizing the undo button is one of the first things a thorough intrusion does.</p>
+<p>Point-in-time depth matters because dwell time stays unknown until the logs are read. Your only clean copy may predate your detection window by weeks, so retain several restore points spanning a generous window rather than a single recent snapshot — and test a restore quarterly: restore to a scratch subdomain, log in, confirm, delete. An untested backup is a belief; a tested one is a capability.</p>
+<h2>Clean in place or rebuild: decide with evidence, not pride</h2>
+<p>Both outcomes are legitimate; the inputs decide. Lean toward cleaning in place when the entry point is identified, diffs of core, plugins and themes against fresh sources come back quiet or explainable, the stack was reasonably current, and the persistence spots you found are few and documented. Lean toward a rebuild when diffs are murky — nulled software, long-unpatched plugins, unknown modifications accumulated across years — when persistence appears at multiple layers at once, or when the logs suggest the intrusion has been resident long enough that "what changed" stopped being answerable in a single session.</p>
+<p>The rebuild path, briefly: stand up a fresh document root with core from the official archive, install plugins and themes from their official sources, re-apply only audited customizations, migrate content with the WordPress exporter rather than a raw database copy, and point the domain last. It feels slower and usually is not: the alternative is a third cleanup pass on an estate you still cannot prove clean.</p>
+
+<h2>Define "clean" as acceptance criteria, not a feeling</h2>
+<p>Write the exit conditions before the final scan, or the finish line keeps moving. A defensible set: a fresh-source diff over core, plugins and themes with zero unexplained differences; two scanner passes over files and database, separated by a few days, both quiet or identical to known-good entries; page fetches with a crawler user agent and a common referrer returning the same content a browser gets; Search Console's Security Issues report empty for the violation classes it originally listed; and no new accounts, keys or cron entries appearing during the monitoring window. Any criterion you skip is the one that resurfaces.</p>
+
+<h2>Write the incident report while it is fresh</h2>
+<p>The report has four audiences: you in six months, blocklist reviewers, the hosting provider, and whoever signs off the budget for the hardening work. Contents, in order:</p>
+<ol>
+<li><strong>Timeline.</strong> First anomaly in the logs, detection, containment, each cleaning pass, delisting requests — with dates.</li>
+<li><strong>Indicators.</strong> File paths, injected patterns, accounts and keys created, IPs and user agents worth blocking.</li>
+<li><strong>Entry point</strong> and the confidence you actually have in the finding.</li>
+<li><strong>Actions.</strong> Every file and table touched, with the backup each action referenced.</li>
+<li><strong>Residual risk</strong> and the watch schedule: what you could not fully rule out and how you will notice it.</li>
+</ol>
+<p>Archive the evidence backup and a copy of the raw logs alongside the report. A report without artifacts is a story; with them, it is an instrument the next incident response starts from.</p>
+<h2>Reading dwell time from the logs</h2>
+<p>Two dates anchor every cleanup: when the site first misbehaved and when someone noticed. The distance between them is dwell time, and it dictates how deep you dig. Work backwards through the access logs week by week until requests look ordinary again — the first anomaly (new POST targets, odd user agents, a spike of hits on one file) marks the probable entry point, and file modification timestamps cluster around it in the same period. Cron history, FTP logs and hosting-panel audit trails narrow it further where they exist.</p>
+<p>Feed both dates back into the two decisions upstream of this section: the entry-point analysis, and the choice between cleaning in place and rebuilding. A short dwell with a known entry point and quiet diffs is a fast finish. A long dwell with murky diffs is a rebuild argument wearing a cleanup's clothing. Either way, write the two dates into the incident report — blocklist reviewers read them before they read anything else.</p>
+Keep reading on the site:</strong> the <a href="../services/catalog/hacked-site-recovery-malware-cleanup.html">hacked site recovery and malware cleanup</a> service page describes our fixed-scope cleanup; <a href="../services/security.html">WordPress security and hardening</a> covers the prevention layer; and this <a href="./how-to-secure-your-wordpress-site-against-hackers-in-2026.html">2026 WordPress hardening guide</a> pairs with the WAF setup <a href="../services/catalog/web-application-firewall-setup.html">service page</a> to stop the repeat attack.</p>
 
 <p><strong>Under attack right now?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we scope the cleanup on a short call, quarantine first, and report what we find.</p>
 

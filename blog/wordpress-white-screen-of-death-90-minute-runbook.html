@@ -85,7 +85,47 @@ define( 'WP_DEBUG_DISPLAY', false );</code></pre>
 <p>Recovery is not the last step; prevention is. Before closing: update plugins/themes one release at a time with debugging still on so the next failure names its file; back up the healthy state; write five lines in your notes — cause, fix, detection gap, owner, next check.</p>
 <p>Harden the patterns that caused this: add a staging environment for update testing if every incident starts at update time, install a lightweight uptime monitor so failures page within minutes instead of days, and cap risky plugins (page-builders-on-every-page is the classic).</p>
 
-<p><strong>Keep reading on the site:</strong> our <a href="../services/catalog/wordpress-emergency-support.html">WordPress emergency support</a> page explains same-day response; the <a href="./how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">full error troubleshooting guide</a> covers the database-connection and 500 class of errors; and <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> is the habit that prevents most update-day WSODs.</p>
+<p><strong><h2>What the fatal log lines actually tell you</h2>
+<p>Debug log entries sort recovery into classes, and each class has a default next step. Read the last lines of debug.log and match:</p>
+<ul>
+<li><strong><code>Call to undefined function X() in /plugins/&lt;name&gt;/...</code></strong> — code called a function that no longer exists, usually a partially updated plugin or a removed vendor library. Reinstall that plugin fresh from its official source; do not hand-patch the file.</li>
+<li><strong><code>Cannot redeclare function X</code> / <code>class X</code></strong> — the same name defined twice, typically two plugins shipping the same helper, or an old copy left behind in mu-plugins. Grep the codebase for the name and leave exactly one owner.</li>
+<li><strong><code>Allowed memory size of N bytes exhausted</code></strong> — the memory story from minutes 45-60: raise the limit to stabilize, then find the consumer to cure. The line names the script that was holding the bag.</li>
+<li><strong><code>Maximum execution time of N seconds exceeded</code></strong> — a loop that never finished: a stuck import, a cron hook, a template with a self-referencing query. Check what was scheduled to run at that timestamp.</li>
+<li><strong><code>Unexpected end of file</code> / syntax errors</strong> — a file truncated mid-transfer after a failed update or an interrupted copy. Re-upload it from the original package; the log names the file and line.</li>
+</ul>
+<p>Each class maps to a short, specific action. If the log names none of these — or nothing at all — stop improvising and move to the isolation step with the timestamps you have. That is what the sequence is for: it keeps momentum from turning into damage.</p>
+
+<h2>Guard the background machinery during the repair</h2>
+<p>By default, WordPress triggers its cron on page loads. During a white-screen repair that means scheduled jobs can fire against a half-working state: an import resuming mid-recovery, an auto-update running while you bisect plugins, an email queue flushing partial data. Two clean options. If your host runs server-side cron against <code>wp-cron.php</code>, set <code>define( 'DISABLE_WP_CRON', true );</code> in wp-config.php for the duration of the repair — the internal page-load trigger stands down while the server's own schedule continues. If the host does not, pause the heavy recurring jobs at their own level — imports, mass mailers, bulk optimizers — so nothing resumes into a moving floor.</p>
+<p>Then verify the machinery came back after recovery. Re-enable what you paused and confirm one full cycle of the recurring work: backups actually run, the cache preload finishes, the import completes and logs its done line. A restore that brings pages back but quietly stops the nightly backup fails again in a month, in a slower and more expensive way — which is exactly the failure mode a runbook exists to prevent.</p>
+<h2>Escalation: the signals that it is beyond your runbook</h2>
+<p>The 90-minute sequence is bounded, and knowing its boundary is part of the skill. Escalate rather than improvise when any of these appear:</p>
+<ul>
+<li>The debug log stays empty after two reloads, and plugin and theme isolation leave the site white — no named culprit means no cheap next step.</li>
+<li>Fatals originate in mu-plugins or drop-ins you did not knowingly deploy, or in core files despite a clean <code>wp core verify-checksums</code> — treat that as hostile or corrupted state, not a bug you patch by hand.</li>
+<li>Your restore fails on staging: a bad backup chain or corruption deeper than the files. Specialist territory.</li>
+<li>The same failure mode appears across several sites on one hosting account — that is one incident with one source, not five incidents to bisect in parallel.</li>
+<li>The host reports instability: FPM pools restarting, segmentation faults in the system log, disk errors. Runtime problems are not debugging problems.</li>
+</ul>
+<p>Hand over with a packet, not a conversation: the debug-log excerpt, the change list, what you tried with timestamps, hosting panel and SFTP access, and where the backups live. Ten minutes of assembling that packet routinely saves the first hour of any engagement, because the specialist starts at your last verified fact instead of re-deriving it.</p>
+
+<h2>Communicate while you work, not after</h2>
+<p>During the outage window, three short notes beat one heroic retrospective. One to stakeholders the moment triage is done — cause as far as you know it, service target as far as you trust it. One when service is restored. One with the five-line post-mortem: cause, fix, detection gap, owner, next check. The notes interrupt the stream of "any update?" messages that make incidents longer, and they leave a timestamped trail that turns the next post-mortem from archaeology into transcription.</p>
+
+<h2>Rehearse before you need it</h2>
+<p>The 90-minute target holds only for hands that have walked the sequence before. Quarterly, run a drill on a staging clone: restore the latest backup, deliberately break a plugin on the clone — roll it back to an older version, or drop in an obsolete PHP snippet — and work the runbook end to end while timing it. The drill doubles as maintenance for every perishable asset the runbook depends on: SFTP credentials still valid, backups recent and actually restorable, staging still standing, debug-log paths unchanged, the runbook itself still matching your current stack. A runbook untested for a year is a document; a runbook drilled quarterly is a recovery.</p>
+<h2>Promote a restore with a migration-grade checklist</h2>
+<p>Restores fail during promotion, not during the restore itself. The backup boots on staging — good — but pushing files and database between environments reintroduces environment differences that were never part of the incident. Work the checklist:</p>
+<ul>
+<li><strong>Run a URL search-replace</strong> if staging ran under a different domain. Serialized PHP structures break under a naive find-and-replace, so use a tool built for it — <code>wp search-replace</code> handles serialization correctly.</li>
+<li><strong>Match the runtimes.</strong> Staging proved the site on the staging PHP version; production should run that version or newer, not an older handler the last staging test never saw.</li>
+<li><strong>Audit the web-server configs.</strong> Compare .htaccess or nginx blocks against the pre-incident state — leftover rules written during the repair belong in version control or nowhere.</li>
+<li><strong>Purge and re-warm caches.</strong> Flush the CDN and the object cache after promotion; stale cached pages will mask the fix and poison your verification.</li>
+<li><strong>Verify with real journeys.</strong> Admin login, one post, one product, one form submission — then watch the error logs for the next hour with WP_DEBUG still on.</li>
+</ul>
+<p>None of this is deep, and all of it has to happen while the staging environment is still standing. The difference between a restore that sticks and a restore that bounces two days later is usually this list, executed the same afternoon.</p>
+Keep reading on the site:</strong> our <a href="../services/catalog/wordpress-emergency-support.html">WordPress emergency support</a> page explains same-day response; the <a href="./how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">full error troubleshooting guide</a> covers the database-connection and 500 class of errors; and <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> is the habit that prevents most update-day WSODs.</p>
 
 <p><strong>Site white right now?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we triage on a short call and usually hand you back a live site, targeted fixes at $49/hr.</p>
 
