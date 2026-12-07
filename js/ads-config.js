@@ -1,17 +1,12 @@
-/* ======================================================================
+/*   ======================================================================
    RelyStack — Google Ads conversion config (SINGLE SOURCE OF TRUTH)
-   ----------------------------------------------------------------------
-   PASTE YOUR 4 REAL STRINGS HERE — ONE EDIT, EVERY PAGE UPDATED.
-   Loaded by /checkout/ and all 5 /ads/ pages via <script src="...ads-config.js">.
-
-   Find these in Google Ads > Goals > Conversions > each conversion action
-   > "Tag setup" > "Install the tag yourself":
-
-     AW_ID ......... the AW-XXXXXXXXXX from the global site snippet
-     <action> ...... the AW-XXXXXXXXXX/YYYYYYYY label for each conversion
-
-   Until you paste them, every event is recorded to the dataLayer/honeypot
-   and the ops console still exports offline conversions — nothing breaks.
+   ----------------------------------------------------------------------✓ CONFIGURED (verified live on Pages, 2026-12-07): AW-943349878 +
+   four conversion labels are pasted and live. gtag conversions fire only
+   when campaigns are ENABLED. This file is loaded by /checkout/ and all 5
+   /ads/ pages via <script src="...ads-config.js">. To change labels later:
+   Google Ads > Goals > Conversions > action > Tag setup > "Use Google Tag
+   Manager" / "Install the tag yourself" gives the AW-XXXXXXXXXX/YYYYYYYY
+   pair. Labels only (no AW- prefix) in conversion_labels below.
    ====================================================================== */
 (function () {
   'use strict';
