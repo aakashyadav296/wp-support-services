@@ -188,7 +188,7 @@ var lastIpapi=null;
 var AUTO_KEY='tpm-lang-auto';
 function autoDone(){try{return sessionStorage.getItem(AUTO_KEY)||localStorage.getItem(AUTO_KEY);}catch(_e){return null;}}
 function markAuto(code){try{sessionStorage.setItem(AUTO_KEY,code);}catch(_e){}try{localStorage.setItem(AUTO_KEY,code);}catch(_e){}}
-function explicitLangParam(){return (/[?&]lang=([a-zA-Z-]+)/.exec(location.search)||[])[1]||'';}
+function explicitLangParam(){return (/[?&]lang=([a-zA-Z0-9-]{2,8})/.exec(location.search)||[])[1]||'';}
 function stillFree(){
   /* every explicit choice wins over the automatic one */
   return isEnPage() && !getCookie('googtrans') && !explicitLangParam() && !bannerDismissed() && !autoDone();
@@ -232,12 +232,22 @@ function browserLang(){
    never overrides an explicit choice, so a visitor who bounces back to English
    stays there until the next session. */
 function autoLangFlow(){
+  /* never hijack deep links to pages with no localized copy (admin.html,
+     ops-portal.html, tickets, blog posts, tools...): the geo-swap only
+     applies where a native edition of THIS page actually exists. */
+  var curAuto=(location.pathname.split('/').pop()||'index.html');
+  if(LOCALIZED_PAGES.indexOf(curAuto)<0)return;
   if(!stillFree())return;
   /* a browser already asking for a native edition is the strongest signal */
   var bl=browserLang().split('-')[0];
   if(NATIVE.indexOf(bl)>=0){ if(applyCode(bl))return; }
   lookupCountry().then(function(code){
     if(!code||!stillFree())return;
+    /* never hijack deep links to pages with no localized copy (admin.html,
+       ops-portal.html, tickets, blog posts, tools...): the geo-swap only
+       applies where a native edition of THIS page actually exists. */
+    var curAuto=(location.pathname.split('/').pop()||'index.html');
+    if(LOCALIZED_PAGES.indexOf(curAuto)<0)return;
     applyCode(code);
   });
 }
