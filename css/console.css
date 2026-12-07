@@ -62,7 +62,7 @@ main.wrap { padding-top:30px; padding-bottom:90px; }
   padding:11px 22px; border-radius:980px; font:inherit; font-size:15px; font-weight:500;
   text-decoration:none; cursor:pointer; border:1px solid transparent; }
 .cta.blue { background:var(--blue); color:#fff; }
-.cta.blue:hover { background:#0077ed; }
+.cta.blue:hover { background:#0B7A70; }
 .cta.outline { background:transparent; color:#0D9488; border-color:#0D9488; }
 .cta.outline:hover { background:rgba(13, 148, 136,.07); }
 .cta:disabled { opacity:.55; cursor:wait; }

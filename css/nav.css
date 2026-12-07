@@ -17,7 +17,7 @@
 /* utilities: search (subdued, hairline-divided) + EN + primary CTA */
 .tpm-nav .nav-find{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid #0D9488;border-radius:980px;background:#0D9488;color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer;opacity:1;box-shadow:0 1px 6px rgba(13, 148, 136,.3);transition:background .18s ease,border-color .18s ease,transform .18s ease}
 .tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid #0D9488;border-radius:980px;background:#0D9488;color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer;opacity:1;box-shadow:0 1px 6px rgba(13, 148, 136,.3);transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.tpm-nav .nav-find:hover,.tpm-nav button.wps-open-finder:hover{background:#0077ed;border-color:#0077ed;opacity:1}
+.tpm-nav .nav-find:hover,.tpm-nav button.wps-open-finder:hover{background:#0B7A70;border-color:#0B7A70;opacity:1}
 .tpm-nav .nav-find:active,.tpm-nav button.wps-open-finder:active{transform:scale(.97)}
 .tpm-nav .nav-find::before{content:'';width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;
   margin-right:-1px;box-shadow:14px 8px 0 -3px currentColor;transform:translate(-3px,-3px) rotate(45deg)}
@@ -103,7 +103,7 @@ html,body{overflow-x:hidden}
 .lang-banner-inner{max-width:1200px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center}
 .lang-banner-msg{flex:1 1 auto;min-width:220px}
 .lang-banner a.lang-banner-go,.lang-banner button.lang-banner-go{background:#0D9488;color:#fff !important;border:0;border-radius:980px;padding:6px 14px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;opacity:1 !important}
-.lang-banner a.lang-banner-go:hover,.lang-banner button.lang-banner-go:hover{background:#0077ed}
+.lang-banner a.lang-banner-go:hover,.lang-banner button.lang-banner-go:hover{background:#0B7A70}
 .lang-banner button.lang-banner-x{background:none;border:0;color:#6e6e73;font:inherit;font-size:12px;cursor:pointer;padding:6px 10px;border-radius:980px;white-space:nowrap}
 .lang-banner button.lang-banner-x:hover{color:#1d1d1f;background:rgba(0,0,0,.05)}
 @media (max-width:700px){.tpm-nav .lang-drop{right:14px}.tpm-nav .lang-pill{padding:5px 10px;font-size:11px}}

@@ -115,7 +115,7 @@ html[data-theme="light"]{
 .tp-cta p{margin:0;font-size:.9rem;color:var(--t-dim);}
 .tp-cta .go{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:var(--t-accent);color:#fff;
   border-radius:980px;padding:9px 18px;font-size:.84rem;font-weight:650;}
-.tp-cta .go:hover{background:#0077ed;color:#fff;}
+.tp-cta .go:hover{background:#0B7A70;color:#fff;}
 
 /* ── Catalog grid ── */
 .tp-cat{padding:38px 0;}

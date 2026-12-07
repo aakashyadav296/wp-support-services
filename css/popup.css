@@ -20,7 +20,7 @@
 .wps-pop-btn{display:inline-flex;align-items:center;min-height:46px;padding:12px 24px;border-radius:980px;
   background:#0B7A70;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;
   transition:transform .16s ease,background-color .16s ease}
-.wps-pop-btn:hover{background:#0077ed;transform:translateY(-1px)}
+.wps-pop-btn:hover{background:#08655C;transform:translateY(-1px)}
 .wps-pop-skip{background:none;border:0;color:var(--muted,#9aa3b2);font-size:14px;cursor:pointer;padding:8px 4px;text-decoration:underline}
 .wps-pop-skip:hover{color:var(--text,#eef1f6)}
 .wps-pop-note{opacity:1;margin-top:16px;font-size:12px;color:var(--muted,#9aa3b2);opacity:.8}

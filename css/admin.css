@@ -28,7 +28,7 @@
 .adm-gate-err { color: var(--bad); font-size: 13px; min-height: 18px; margin: 8px 0 0; }
 .adm-gate-btn { width: 100%; margin-top: 10px; background: var(--accent-2); color: #fff; border: 0;
   border-radius: 10px; padding: 11px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-gate-btn:hover { background: #0077ed; }
+.adm-gate-btn:hover { background: #0B7A70; }
 .adm-gate-note { color: var(--muted); font-size: 11.5px; margin: 16px 0 0; text-align: center; }
 .adm-gate-note code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: 11px; }
 
@@ -93,7 +93,7 @@
 .adm-reply textarea:disabled { opacity: .5; }
 .adm-reply button { background: var(--accent-2); color: #fff; border: 0; border-radius: 10px;
   padding: 0 20px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-reply button:hover:not(:disabled) { background: #0077ed; }
+.adm-reply button:hover:not(:disabled) { background: #0B7A70; }
 .adm-reply button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ── tickets table ── */
@@ -138,7 +138,7 @@
 .adm-lead-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .adm-lead-btn { background: var(--accent-2); color: #fff; border: 0; border-radius: 9px;
   padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-lead-btn:hover:not(:disabled) { background: #0077ed; }
+.adm-lead-btn:hover:not(:disabled) { background: #0B7A70; }
 .adm-lead-btn:disabled { opacity: .5; cursor: progress; }
 .adm-lead-msg { font-size: 13px; min-height: 16px; }
 .adm-lead-msg.ok { color: var(--ok); }
