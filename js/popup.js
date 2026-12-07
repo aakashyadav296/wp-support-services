@@ -7,7 +7,7 @@
   /* Never on the destination page itself, never twice inside the cooldown. */
   var KEY = 'wps-sitecheck-popup-v1';
   var COOLDOWN_DAYS = 7;
-  var DELAY_MS = 180000;          /* first-impression trigger: 3 minutes on page */
+  var DELAY_MS = 30000;           /* first-impression trigger: 30 seconds on page */
   var SCROLL_TRIGGER = 0.55;      /* or 55% scroll, whichever comes first */
   var here = (location.pathname.split('/').pop() || 'index.html');
   if (here === 'site-check.html') return;
