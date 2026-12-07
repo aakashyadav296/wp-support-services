@@ -8,18 +8,31 @@
   var TOKEN_KEY = 'relystack_advanced_token';
 
   function apiBase() {
-    var BASE = (function () {
-      var s = document.currentScript;
-      if (!s) {
-        var a = document.getElementsByTagName('script');
-        for (var i = a.length - 1; i >= 0; i--) { if (/gate\.js/.test(a[i].src)) { s = a[i]; break; } }
-      }
-      return s ? s.src.replace(/\/js\/gate\.js.*$/, '') : '';
-    })();
-    return fetch(BASE + 'api-base.json', { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { return (j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : BASE) + '/api'; })
-      .catch(function () { return BASE + '/api'; });
+    /* Resolve from the SITE ROOT, never from this script's directory. The gate
+       sits two levels deep (ai-directory/advanced/), so a script-relative base
+       requested /ai-directory/advanced/api-base.json, got a 404 page from the
+       static host, failed to parse it, and fell back to a relative /api that
+       404s on every verification — the public hub could never unlock, even with
+       a paid token. Candidates: first path segment (GitHub Pages /wp-support-services/,
+       Docker /wp-support/), then two levels above the script, then the script dir. */
+    var seg = location.pathname.split('/').filter(Boolean);
+    var root = seg.length ? '/' + seg[0] + '/' : '/';
+    var s = document.currentScript;
+    if (!s) {
+      var a = document.getElementsByTagName('script');
+      for (var i = a.length - 1; i >= 0; i--) { if (/gate\.js/.test(a[i].src)) { s = a[i]; break; } }
+    }
+    var scriptDir = s ? s.src.replace(/\/js\/gate\.js.*$/, '') : '';
+    var candidates = [root, scriptDir + '/../../', scriptDir + '/'];
+    function tryAt(i) {
+      if (i >= candidates.length) return Promise.resolve(root + 'api');
+      return fetch(candidates[i] + 'api-base.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return j && j.api_base ? String(j.api_base).replace(/\/+$/, '') + '/api' : null; })
+        .then(function (base) { return base || tryAt(i + 1); })
+        .catch(function () { return tryAt(i + 1); });
+    }
+    return tryAt(0);
   }
 
   function getToken() {
