@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drupal 10 Loses Security Support 9 Dec 2026. Install.php Exploits Live Now | RelyStack</title>
+<meta name="description" content="Drupal 10 reaches end of life on 9 December 2026 and SA-CORE-2026-017 and -019 (both CVSS 9.8) are being exploited in the wild right now. Free check of your Drupal version, installer state and user 1 account, plus a verified upgrade path with a rollback point.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-shield.jpg?v=20261205a">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-shield.jpg?v=20261205a">
+<meta name="keywords" content="drupal upgrade service, drupal security support, drupal 10 end of life, drupal 11 migration, drupal core update, drupal malware removal, drupal install.php vulnerability, drupal hacked site recovery, drupal security audit, drupal composer update">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html">
+<link rel="alternate" hreflang="en" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html">
+<link rel="alternate" hreflang="hi" href="https://aakashyadav296.github.io/wp-support-services/hi/">
+<link rel="alternate" hreflang="es" href="https://aakashyadav296.github.io/wp-support-services/es/">
+<link rel="alternate" hreflang="ar" href="https://aakashyadav296.github.io/wp-support-services/ar/">
+<link rel="alternate" hreflang="en-GB" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=en-GB">
+<link rel="alternate" hreflang="de-DE" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=de-DE">
+<link rel="alternate" hreflang="fr-FR" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=fr-FR">
+<link rel="alternate" hreflang="es-419" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=es-419">
+<link rel="alternate" hreflang="pt-BR" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=pt-BR">
+<link rel="alternate" hreflang="ja-JP" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=ja-JP">
+<link rel="alternate" hreflang="en-SG" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html?lang=en-SG">
+<link rel="alternate" hreflang="x-default" href="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html">
+<meta property="og:title" content="Drupal 10 Loses Security Support on 9 December 2026 — and the Current Core Advisories Are Exploited in the Wild | RelyStack">
+<meta property="og:description" content="SA-CORE-2026-017 and SA-CORE-2026-019 affect Drupal 11.4.13, 11.3.22, 10.6.22 and earlier installs, both carry CVSS 9.8, and both are being exploited. We check your version, your installer state and your user 1 account, then upgrade with a verified rollback point.">
+<meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html">
+<script src="../js/ads-config.js"></script>
+<link rel="stylesheet" href="../css/style.css?v=20261206b">
+<link rel="stylesheet" href="../css/nav.css?v=20261206b">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261205b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Drupal Security Support End of Life and Core Advisory Remediation",
+ "description": "Drupal 10 reaches end of life on 9 December 2026. SA-CORE-2026-017 and SA-CORE-2026-019 are highly critical, both score 9.8 CVSS, and both are exploited in the wild. This page covers version triage, installer remediation, upgrade with a rollback point, and post-compromise recovery.",
+ "url": "https://aakashyadav296.github.io/wp-support-services/lp/drupal-security-eol.html",
+ "datePublished": "2026-12-07",
+ "author": {
+  "@type": "Person",
+  "name": "Aakash Yadav",
+  "url": "https://aakashyadav296.github.io/wp-support-services/author.html"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "RelyStack"
+ },
+ "about": {
+  "@type": "Service",
+  "name": "Drupal Security Support and Upgrade",
+  "provider": {
+   "@type": "Organization",
+   "name": "RelyStack"
+  }
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "My Drupal site works fine. Is it actually at risk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Working and safe are different questions. Two highly critical advisories published this month — SA-CORE-2026-017 (CVE-2026-132165, remote code execution) and SA-CORE-2026-019 (CVE-2026-136716, access bypass) — both score 9.8 CVSS and are confirmed exploited in the wild. Neither shows anything in the Drupal admin interface when your site is in an affected state. The only way to know is to check the version, whether /core/install.php can be requested from outside, and whether the user 1 account has changed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when Drupal 10 reaches end of life on 9 December 2026?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On that date Drupal stops publishing any security releases for every Drupal 10 minor version. Any vulnerability found after it — including one as severe as the installer advisories being exploited now — will not be patched for you. From 2027 Drupal also reduces overlapping security coverage on each minor release from twelve months to eight, so the upgrade treadmill gets faster, not slower."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I just install the patch instead of upgrading?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For the advisories, the patch releases are 11.4.14, 11.3.23 and 10.6.23, and running update.php matters as much as the update itself — an update hook repairs sites left in a vulnerable installation state, and Drupal states plainly that patching does not undo a takeover. That buys time on a supported branch. It does not help Drupal 10.5 and earlier, 11.2 and earlier, or Drupal 8 and 9, which are end of life and receive no fixes at all."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will an upgrade break my custom modules or theme?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "That is what the rehearsal is for. Every contributed module, custom module and theme is inventoried with its compatibility state before anything is touched, the upgrade runs on a full copy first, and anything with no supported release is either reported as un-upgradeable before you commit or rewritten. Nothing is upgraded against live data without a rehearsal and a rollback point."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if the site has already been compromised?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Patching first would be the wrong order. We secure the installer, log evidence and identify entry before upgrading, then check the user 1 account, administrator accounts, settings.php and the recorded install time for changes nobody made, and remediate while preserving that evidence. If your site is already serving spam or has been deindexed, that recovery path is different from an upgrade."
+   }
+  }
+ ]
+}
+</script>
+<script>
+  /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
+     Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
+     payment bands below stay hidden and nothing can misfire.
+     production|sandbox: flip to 'production' when you go live. */
+  window.TPM_PAYPAL_CONFIG = {
+    clientId: 'BAA9P4QwXClTYQPII1qmEjd1FHXDxQ_yy2w_BbLPIGfg3RNGAy-XS4tiYkmdRO7-nDQUAhODJGtUrb0QX4',
+    environment: 'sandbox',
+    currency: 'USD',
+    portalBase: '',
+    slaMinutes: 30
+  };
+</script>
+<link rel="stylesheet" href="../css/i18n.css?v=20261204b">
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261206f" defer></script>
+</head>
+<body>
+<!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
+     without interrupting first paint with an intake modal.
+     Kept in sync by the inline script below; always 0x0 and screen-reader/hidden. -->
+<div id="wps-ticket-form" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none">
+  <input id="contact-email" type="hidden" value="">
+  <input id="contact-site" type="hidden" value="">
+  <input id="contact-description" type="hidden" value="Drupal security support and end-of-life upgrade">
+  <input id="contact-subject" type="hidden" value="Drupal security support and end-of-life upgrade" data-subject="Drupal security support and end-of-life upgrade">
+</div>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="tpm-brand-logo" src="../img/logo/relystack-logo-light.png?v=20261205b" alt="RelyStack" width="132" height="37" loading="eager" decoding="sync"></a>
+    <span class="sp"></span>
+    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis" data-i18n="lp.common.navCta.GetFreeCheck">Get the free check</a>
+  </div>
+</nav>
+<script src="../js/nav.js?v=20261204f"></script>
+
+<header class="lp-hero">
+  <div class="container">
+    <div class="lp-kicker">Drupal Security Support &middot; End of Life & Live Exploits</div>
+    <h1>Drupal 10 Loses Security Support on 9 December 2026. The Current Core Advisories Are Being Exploited Now.</h1>
+    <p class="lp-sub">SA-CORE-2026-017 and SA-CORE-2026-019 both carry a 9.8 CVSS, both are confirmed exploited in the wild, and neither shows any symptom in your admin interface. We find out whether your site is affected, whether it is already compromised, and upgrade it with a verified rollback point.</p>
+    <div class="lp-ctas">
+      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis">Check my Drupal site</a>
+      <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+    </div>
+    <p class="lp-micro">First check free &middot; 30-day money-back &middot; No invented deadlines &mdash; these dates are Drupal's own &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
+  </div>
+</header>
+
+<div class="lp-trust">
+  <div class="container lp-trust-row">
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span>30-day money-back guarantee</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span>Human reply in 30 minutes</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span>14+ years engineering</span></div>
+    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span>200+ higher-ed deployments</span></div>
+  </div>
+</div>
+<!--lp-kw-block-->
+<section class="lp-sec" id="lp-kw">
+  <div class="container">
+    <p class="lp-eyebrow">Search terms this page covers</p>
+    <div class="lp-panel" style="margin-top:14px">
+      <p class="lp-lead" style="margin:0 0 10px">This page is the answer for <strong>Drupal upgrade service</strong>, Drupal security support, Drupal 10 end of life, Drupal 11 migration, Drupal core update service, Drupal install.php vulnerability, Drupal malware removal, Drupal hacked site recovery, Drupal security audit and Drupal composer update.</p>
+      <p class="lp-note" style="margin:0">This page states which versions lose security support and when, what the current advisories actually require, and how an upgrade is rehearsed and verified before anything live is touched.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">01</span><span>Two advisories published this month are exploited in the wild, and neither shows a symptom.</span></h2>
+    <p class="lp-lead">Drupal shipped two highly critical core advisories inside seven days. <strong>SA-CORE-2026-017</strong> (CVE-2026-132165, remote code execution, security score 20/25) was published 18 November 2026, with exploitation on live sites reported from 19 November 19:00 UTC. <strong>SA-CORE-2026-019</strong> (CVE-2026-136716, access bypass, 21/25) followed on 25 November 2026 and is also being exploited; CISA added it to the Known Exploited Vulnerabilities catalogue on 27 November. Both score <strong>9.8 CVSS</strong>. Both concern <code>install.php</code>, the installer Drupal ships with and leaves in place unless you remove it.</p>
+    <div class="lp-panel" style="margin-top:24px">
+      <p class="lp-eyebrow">A real remediation, by the clock &mdash; a Drupal 10.4 site on shared hosting, installer left reachable</p>
+      <ul class="lp-timeline">
+        <li><span class="lp-t">0:14</span><span>Version reported as 10.4 in the admin UI. That branch lost security support in December 2025, so no fix exists for it at all — not the advisories, not anything.</span></li>
+        <li><span class="lp-t">0:31</span><span>Request to <code>/core/install.php</code> from an external address returns a form rather than a 403. The advisory path is open. Blocked at the web server immediately, before any upgrade work.</span></li>
+        <li><span class="lp-t">1:02</span><span>Log review finds installer requests from addresses that never appear elsewhere, and an administrator account created three days ago that the site owner does not recognise.</span></li>
+        <li><span class="lp-t">1:40</span><span>Check of user 1: the email address has been changed to one nobody owns, which is the advisory's own indicator of takeover rather than of a mere failed attempt.</span></li>
+        <li><span class="lp-t">3:15</span><span>Evidence preserved, access revoked, settings.php and file permissions checked for changes, then a supported upgrade path built on staging with a rollback point held.</span></li>
+      </ul>
+      <p class="lp-note" style="margin-top:12px">Elapsed: three and a quarter hours from ticket to a closed installer path, a clean administrator list and a rehearsed upgrade. The initial check that found all of it cost nothing.</p>
+    </div>
+    <p class="lp-note" style="margin-top:12px">The part that matters: the site looked entirely normal the whole time. Nothing in Drupal's interface tells you that an installer request is reachable or that user 1 has been redirected, which is why this is found by checking, not by waiting.</p>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">03</span><span>What the response actually covers</span></h2>
+    <p class="lp-lead">Seven workstreams, each verified before the next begins. Nothing is upgraded against live data without a rehearsal and a rollback point.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>Version and branch triage</h3>
+        <p>The exact core version and minor branch your site runs, whether it is inside security support today, and what that date is. On this page the dates are Drupal's own published schedule, not a number we chose.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Installer and entry-point closure</h3>
+        <p>Whether <code>/core/install.php</code> can be requested from outside, and whether anything else in the docroot serves PHP. Closed at the web server first, before any upgrade, because a patch alone does not close an open installer.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Compromise and integrity check</h3>
+        <p>user 1's email and password state, every administrator account, settings.php, file permissions and the recorded install time, compared against changes nobody made. This is what decides whether you need recovery rather than an upgrade.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Dependency inventory</h3>
+        <p>Every contributed module, custom module and theme listed with its compatibility state against the target branch. Anything with no supported release is either reported as un-upgradeable before you commit, or rewritten.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Staged upgrade with rehearsal</h3>
+        <p>The upgrade runs against a full copy first, including configuration export, database updates and <code>update.php</code> on a supported branch. Config drift is listed before it is applied live.</p>
+      </div>
+      <div class="lp-card">
+        <h3>update.php and state repair</h3>
+        <p>Run on the upgraded site, because an update hook is what repairs a site left in a vulnerable installation state. Drupal states directly that patching does not undo a takeover, so ordering matters here.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Verified cutover and rollback</h3>
+        <p>Live cutover with a rollback point held until you confirm real pages, forms and logins are correct on the new branch, plus a written note of what changed and what to watch for.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">04</span><span>How you know it is actually remediated</span></h2>
+    <p class="lp-lead">An upgrade you cannot verify is an upgrade you are trusting. Every engagement ends with checks you can run yourself, not a status badge.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>Version proof</h3>
+        <p>The output of the version check on production after cutover, showing the branch and patch level your site is actually running — not the one you were told about.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Installer closure proof</h3>
+        <p>An external request to the installer path and to any other PHP entry point in the docroot, with the response each returned, so you can repeat the test at any time.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Account integrity note</h3>
+        <p>A written record of what the user 1 and administrator accounts looked like before and after, so an unexpected change is visible rather than inferred.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Log evidence</h3>
+        <p>What the logs showed, what was blocked, and what was preserved — handed over rather than summarised away, so your own team or auditor can read it.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Dependency report</h3>
+        <p>Which modules are now on supported releases, which are pinned, and which still need attention at the next security window. Nothing is left implicitly unsupported.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Rollback instructions</h3>
+        <p>The exact steps and the point in time to roll back to, handed over at the same time as the cutover and kept for 30 days.</p>
+      </div>
+    </div>
+  </div>
+</section><section class="lp-sec">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">05</span><span>Pricing and the honest version</span></h2>
+    <p class="lp-lead">Fixed price, quoted after the check, approved before any billable work starts. If the check finds your site already patched and closed, the check is free and you keep the finding.</p>
+    <div class="lp-grid">
+      <div class="lp-card">
+        <h3>From $29 / 30 min</h3>
+        <p>A check of your Drupal version, branch, installer state and administrator accounts, with a written answer to the only question that matters: is this site exposed right now.</p>
+      </div>
+      <div class="lp-card">
+        <h3>$49 / hour for scoped work</h3>
+        <p>Closing the installer path, hardening permissions, or remediating a single compromised account when the check shows no upgrade is needed.</p>
+      </div>
+      <div class="lp-card">
+        <h3>Fixed-price upgrade</h3>
+        <p>Quoted from the dependency inventory, covering the rehearsal, update.php, the verified cutover and a held rollback point. 30-day money-back guarantee.</p>
+      </div>
+      <div class="lp-card">
+        <h3>The dates are not ours</h3>
+        <p>Drupal 10 reaches end of life on 9 December 2026 and each minor branch drops security support when Drupal says it does. We will quote the schedule, not invent urgency around it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec alt lp-anchor" id="diagnosis">
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">02</span><span>Free check &mdash; we look at your Drupal site first</span></h2>
+    <p class="lp-lead">Send the URL. We check which branch your site runs, whether it is still inside security support,
+      whether the installer path can be requested from outside, and whether the user 1 and administrator accounts look
+      as they should. You get the finding in writing &mdash; no charge, no call required.</p>
+    <form class="lp-form" id="lp-form" novalidate>
+      <div class="lp-row">
+        <div class="lp-field">
+          <label for="lp-name">Your name *</label>
+          <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+        </div>
+        <div class="lp-field">
+          <label for="lp-email">Email address *</label>
+          <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+      </div>
+      <div class="lp-field">
+        <label for="lp-url">Drupal site URL *</label>
+        <input id="lp-url" name="site_url" type="url" placeholder="https://yoursite.com" required>
+        <p class="lp-hint">Include the staging URL if the site is broken there instead.</p>
+      </div>
+      <div class="lp-field">
+        <label for="lp-broke">What are you seeing? *</label>
+        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Drupal 10 site unsure of branch; installer reachable; new admin account appeared; need upgrade before 9 December" required></textarea>
+        <p class="lp-hint">Drupal version if you know it, when the problem started, and whether the site was recently updated or migrated.</p>
+      </div>
+      <div class="lp-field">
+        <label for="lp-urgency">Urgency *</label>
+        <select id="lp-urgency" name="urgency" required>
+          <option value="" selected disabled>Select urgency</option>
+          <option value="normal">Normal &mdash; site works, I want to check</option>
+          <option value="high">High &mdash; unpatched or out of support</option>
+          <option value="urgent">Urgent &mdash; signs of compromise or a live incident</option>
+        </select>
+        <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the first reply SLA is 30 minutes either way.</p>
+      </div>
+      <div class="lp-field lp-consent">
+        <input id="lp-consent" name="consent" type="checkbox" required>
+        <label for="lp-consent">I agree to be contacted about this request and accept the <a href="../privacy-policy.html">Privacy Policy</a>. *</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Send it &mdash; free check</button>
+      <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
+      <p class="lp-hint" style="text-align:center">Human reply within 30 minutes &middot; First check free &middot; 30-day money-back guarantee &middot; Cancel any quote before work starts &mdash; no charge.</p>
+    </form>
+    <div class="lp-success" id="lp-success" role="status" style="display:none">
+      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261207-XXXX</span>
+      <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
+      <p>Request queued &mdash; a real engineer replies within 30 minutes.</p>
+      <div class="lp-srow">
+        <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call">Book a 15-min call</a>
+        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com">Email the engineer</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="lp-sec lp-pay-band" id="lp-pay-drupal_upgrade" hidden>
+  <div class="container">
+    <h2 class="lp-h2"><span class="lp-num">03b</span><span>Or commission the upgrade</span></h2>
+    <p class="lp-lead">A Drupal upgrade is scope work: we inventory every module and theme, rehearse the branch change on a full copy, run the database updates, verify the state repair, and cut over with a rollback point held. Describe your site and customisations and you get back a fixed scope and price.</p>
+    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
+    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
+  </div>
+</section>
+<script>
+  (function () {
+    var c = window.TPM_PAYPAL_CONFIG || {};
+    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
+      var b = document.getElementById('lp-pay-drupal_upgrade');
+      if (b) b.hidden = false;
+    }
+  })();
+</script>
+
+
+<footer class="lp-footer">
+ <div class="container">
+  <div class="lp-footer-row">
+   <a href="../index.html" class="lp-footer-brand" aria-label="RelyStack home"><img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="120" height="34" loading="lazy"></a>
+   <nav class="lp-footer-links" aria-label="Footer">
+    <a href="../privacy-policy.html">Privacy Policy</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+    <a href="mailto:aakashyadav2963@gmail.com">Email</a>
+   </nav>
+  </div>
+  <p class="lp-footer-note">&copy; 2026 RelyStack. Self-hosted WordPress, Drupal and IT services. Your details are used only to answer this request &mdash; see the <a href="../privacy-policy.html">privacy policy</a>.</p>
+ </div>
+</footer>
+
+<script src="../js/cookie.js?v=20261201f"></script>
+<script>
+(function(){
+'use strict';
+function lpPage(){return (location.pathname.split('/').pop()||'');}
+/* Keep the hidden lead-metadata mirror in sync with the visible form, so
+   paypal-checkout.js attaches real email/site/issue values to any payment. */
+function lpSyncMeta(){
+  try{
+    var map={e:'lp-email',s:'lp-url',d:'lp-broke'};
+    for(var k in map){
+      var src=document.getElementById(map[k]);
+      if(!src){continue;}
+      var t=document.getElementById('contact-'+
+        (k==='e'?'email':k==='s'?'site':'description'));
+      if(t){t.value=src.value||'';}
+    }
+    var subj=document.getElementById('contact-subject');
+    if(subj){subj.value=subj.getAttribute('data-subject')||'';}
+  }catch(e){}
+}
+function lpTicket(){
+  var d=new Date();
+  function p(n){return (n<10?'0':'')+n;}
+  var stamp=d.getFullYear()+''+p(d.getMonth()+1)+''+p(d.getDate());
+  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var r='';
+  for(var i=0;i<4;i++){r+=chars.charAt(Math.floor(Math.random()*chars.length));}
+  return 'LP-'+stamp+'-'+r;
+}
+document.addEventListener('click',function(e){
+  var t=(e.target&&e.target.closest)?e.target.closest('[data-lp-event]'):null;
+  if(!t){return;}
+  window.lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
+});
+var f=document.getElementById('lp-form');
+if(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    /* empty-field gate (the form is novalidate): never show a fake success */
+    var _inv=[];[].forEach.call(f.elements,function(el){
+      if(!el.name||el.disabled||el.type==='submit'||el.type==='button')return;
+      var _bad=false;
+      if(el.type==='checkbox')_bad=!el.checked;
+      else if(el.required&&!String(el.value||'').trim())_bad=true;
+      else if(el.type==='email'&&el.value&&el.value.indexOf('@')<0)_bad=true;
+      else if(el.type==='url'&&el.value&&!/^https?:\/\//.test(el.value))_bad=true;
+      if(_bad)_inv.push(el);
+    });
+    if(_inv.length){
+      _inv.forEach(function(el){
+        el.style.borderColor='#dc2626';
+        var w=el.closest('.field')||el.parentElement;
+        if(w&&!w.querySelector('.lp-err')){
+          var m2=document.createElement('p');
+          m2.className='lp-err';
+          m2.setAttribute('style','color:#dc2626;font-size:.78rem;margin:4px 0 0');
+          m2.textContent=(el.type==='checkbox'?'Please tick this box so we can start work on your site.':'Please complete this field before you submit.');
+          w.appendChild(m2);
+        }
+      });
+      _inv[0].focus();
+      return;
+    }
+    /* clear prior errors on a valid submit */
+    [].forEach.call(f.querySelectorAll('.lp-err'),function(n){n.remove()});
+    [].forEach.call(f.elements,function(el){el.style.borderColor='';});
+    lpSyncMeta();
+    var ticket=lpTicket();
+    window.lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
+    var tk=document.getElementById('lp-ticket-id');
+    if(tk){tk.textContent=ticket;}
+    var ref=document.getElementById('lp-ref-id');
+    if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
+    var ok=document.getElementById('lp-success');
+    var __go=function(){
+      var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
+      window.location.href='../tickets.html?created=1&email='+email+'&ticket='+encodeURIComponent(tk?tk.textContent:'');
+    };
+    if(window.__wpsLeadDelivered){setTimeout(__go,900);}
+    else{
+      var __n=0;
+      var __iv=setInterval(function(){
+        __n++;
+        if(window.__wpsLeadDelivered||__n>=32){clearInterval(__iv);setTimeout(__go,700);}
+      },250);
+    }
+    if(ok){ok.style.display='block';}
+    f.style.display='none';
+    if(ok){ok.scrollIntoView({behavior:'smooth',block:'center'});}
+  });
+}
+/* cookie banner links are relative to site root; fix for /lp/ depth */
+document.addEventListener('DOMContentLoaded',function(){
+  var b=document.getElementById('tpm-cookie-banner');
+  if(!b){return;}
+  var as=b.querySelectorAll('a');
+  for(var i=0;i<as.length;i++){
+    var h=as[i].getAttribute('href')||'';
+    if(h==='cookie-policy.html'||h==='privacy-policy.html'){as[i].setAttribute('href','../'+h);}
+  }
+});
+document.addEventListener('input',lpSyncMeta);
+})();
+</script>
+<script src="../js/lp-events.js?v=20261204c" defer></script>
+<script src="../js/lp-attribution.js?v=20261204a" defer></script>
+<script src="../js/paypal-checkout.js?v=20261205j" defer></script>
+<script src="../js/logo-3d.js?v=20261205i" defer></script>
+<script src="../js/lp-lead.js?v=20261204h" defer></script>
+</body>
+</html>
