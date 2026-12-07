@@ -30,6 +30,7 @@
 <script src="../js/ads-config.js"></script>
 <link rel="stylesheet" href="../css/style.css?v=20261206b">
 <link rel="stylesheet" href="../css/nav.css?v=20261206b">
+<link rel="stylesheet" href="../css/lp.css?v=20261207a">
 <link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261205b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -487,5 +488,25 @@ document.addEventListener('input',lpSyncMeta);
 <script src="../js/paypal-checkout.js?v=20261205j" defer></script>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
 <script src="../js/lp-lead.js?v=20261204h" defer></script>
+
+<script>
+/* The quote card is rendered by paypal-checkout.js from a shared tier whose label
+   is written for the MCP page. Re-label it for Drupal after it mounts. */
+(function(){
+  function relabel(){
+    var m=document.querySelector('#lp-pay-drupal_upgrade .tpm-pp-mount');
+    if(!m){ setTimeout(relabel,300); return; }
+    var s=m.querySelector('.tpm-pp-cap strong');
+    if(s){ s.textContent='Drupal upgrade / security scope'; }
+    var g=m.querySelector('.tpm-pp-guard');
+    if(g){ g.textContent='PayPal checkout \u00b7 30-day money-back guarantee'; }
+    var f=m.querySelector('.tpm-pp-fineprint');
+    if(f){ f.textContent='Scope-based: branch triage, module inventory, update.php, verified cutover. Quote confirmed in writing first.'; }
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',relabel);}
+  else{relabel();}
+})();
+</script>
+
 </body>
 </html>

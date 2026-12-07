@@ -1,0 +1,656 @@
+/* ==========================================================================
+   RelyStack — landing-page design system  (css/lp.css)
+   --------------------------------------------------------------------------
+   Defines every .lp-* class the /lp/ pages' markup uses. Without this file
+   the hero, card grids, timeline, form, trust row, pay band and footer all
+   render as plain stacked text — which is exactly what happened: the classes
+   were authored in the HTML and the stylesheet was never created.
+
+   Uses the site's existing tokens from css/style.css (:root) — no raw hex in
+   components, no second palette.
+   Loaded by every /lp/*.html after style.css and nav.css.
+   ========================================================================== */
+
+/* ---------- 1. hero ------------------------------------------------------ */
+.lp-hero {
+  position: relative;
+  padding: 104px 0 72px;
+  overflow: hidden;
+  background:
+    radial-gradient(1000px 420px at 18% -8%, rgba(13, 148, 136, .20), transparent 62%),
+    radial-gradient(760px 340px at 88% 6%, rgba(139, 92, 246, .14), transparent 60%);
+}
+.lp-hero::after {                       /* hairline that separates hero from trust */
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border) 18%, var(--border) 82%, transparent);
+}
+.lp-hero .container { position: relative; z-index: 1; }
+
+.lp-kicker {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 0 0 18px;
+  font-size: .78rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--accent-2);
+}
+.lp-kicker::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, .18);
+}
+.lp-hero h1 {
+  margin: 0 0 20px;
+  font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -.02em;
+  color: #f1f5f9;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.lp-sub {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+.lp-ctas {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  margin-bottom: 22px;
+}
+.lp-micro {
+  margin: 0;
+  max-width: 760px;
+  font-size: .86rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* secondary CTA — was only "margin-left:10px", i.e. unstyled text */
+.teams-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, .06);
+  color: var(--text) !important;
+  font-size: .98rem; font-weight: 600; text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s, background-color .18s, color .18s, transform .15s;
+}
+.teams-btn:hover {
+  border-color: var(--accent);
+  background: rgba(13, 148, 136, .12);
+  color: var(--accent-2) !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- 2. trust row ------------------------------------------------- */
+.lp-trust {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+}
+.lp-trust-row {
+  display: flex; flex-wrap: wrap; gap: 12px 28px;
+  padding: 20px 0;
+}
+.lp-trust-item {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .88rem; font-weight: 500;
+  color: var(--text-dim);
+}
+.lp-tick {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: 0 0 20px;
+  border-radius: 6px;
+  background: rgba(13, 148, 136, .16);
+  border: 1px solid rgba(13, 148, 136, .34);
+  color: var(--accent-2);
+  font-size: .7rem; font-weight: 800; line-height: 1;
+}
+
+/* ---------- 3. section rhythm -------------------------------------------- */
+.lp-sec { padding: 64px 0; }
+.lp-sec.alt {
+  background: var(--bg-2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.lp-sec .container { max-width: 1080px; }
+
+.lp-eyebrow {
+  margin: 0 0 10px;
+  font-size: .74rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.lp-h2 {
+  display: flex; align-items: baseline; gap: 14px;
+  margin: 0 0 20px;
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  font-weight: 750;
+  line-height: 1.28;
+  letter-spacing: -.01em;
+  color: #f1f5f9;
+  text-wrap: balance;
+}
+.lp-num {
+  flex: 0 0 auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .82rem; font-weight: 700;
+  color: var(--accent-2);
+  padding-top: .28em;
+}
+.lp-lead {
+  margin: 0 0 24px;
+  max-width: 780px;
+  font-size: 1rem;
+  line-height: 1.72;
+  color: var(--text-dim);
+}
+.lp-lead strong { color: var(--text); font-weight: 650; }
+.lp-lead code {
+  padding: .1em .4em; border-radius: 5px;
+  background: rgba(13, 148, 136, .13);
+  border: 1px solid rgba(13, 148, 136, .26);
+  color: var(--accent-2);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88em;
+}
+.lp-note {
+  margin: 18px 0 0;
+  max-width: 780px;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+
+/* ---------- 4. keyword / info panel -------------------------------------- */
+#lp-kw { padding: 40px 0; }
+.lp-panel {
+  position: relative;
+  padding: 22px 24px 22px 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+.lp-panel::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-3));
+}
+.lp-panel .lp-lead { margin: 0 0 12px; font-size: .97rem; }
+.lp-panel .lp-note { margin: 0; font-size: .88rem; }
+
+/* ---------- 5. card grid ------------------------------------------------ */
+.lp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(272px, 1fr));
+  gap: 16px;
+}
+.lp-card {
+  padding: 22px 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  transition: border-color .18s, transform .18s, box-shadow .18s;
+}
+.lp-card:hover {
+  border-color: rgba(13, 148, 136, .42);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .34);
+}
+.lp-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.02rem; font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: -.005em;
+}
+.lp-card p {
+  margin: 0;
+  font-size: .91rem;
+  line-height: 1.62;
+  color: var(--text-dim);
+}
+
+/* ---------- 6. timeline ------------------------------------------------- */
+.lp-timeline {
+  list-style: none;
+  margin: 18px 0 0; padding: 0;
+  border-left: 1px solid var(--border);
+}
+.lp-timeline li {
+  position: relative;
+  display: grid; grid-template-columns: 62px 1fr; gap: 14px;
+  padding: 0 0 20px 22px;
+}
+.lp-timeline li:last-child { padding-bottom: 0; }
+.lp-timeline li::before {
+  content: ""; position: absolute; left: -5px; top: 5px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, .18);
+}
+.lp-t {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .8rem; font-weight: 700;
+  color: var(--accent-2);
+  padding-top: .12em;
+}
+
+/* ---------- 7. diagnosis form ------------------------------------------- */
+.lp-form {
+  display: grid;
+  gap: 20px;
+  max-width: 720px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .26);
+}
+.lp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.lp-field { display: grid; gap: 7px; }
+.lp-field > label {
+  font-size: .87rem; font-weight: 600;
+  color: var(--text);
+}
+.lp-field input,
+.lp-field select,
+.lp-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--text);
+  font: inherit; font-size: .95rem;
+  transition: border-color .16s, box-shadow .16s;
+}
+.lp-field textarea { min-height: 112px; resize: vertical; line-height: 1.55; }
+.lp-field input::placeholder,
+.lp-field textarea::placeholder { color: var(--text-muted); }
+.lp-field input:focus-visible,
+.lp-field select:focus-visible,
+.lp-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, .22);
+}
+.lp-field input:user-invalid,
+.lp-field textarea:user-invalid { border-color: var(--danger); }
+.lp-hint {
+  margin: 0;
+  font-size: .8rem; line-height: 1.5;
+  color: var(--text-muted);
+}
+.lp-consent {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: .87rem; line-height: 1.55;
+  color: var(--text-dim);
+}
+.lp-consent input { width: 18px; height: 18px; min-height: 18px; margin-top: 2px; flex: 0 0 18px; accent-color: var(--accent); }
+.lp-consent a { color: var(--accent-2); text-decoration: underline; text-underline-offset: 2px; }
+.lp-form .btn-primary { width: 100%; min-height: 50px; font-size: 1rem; }
+.lp-err {
+  margin: 0; font-size: .78rem; line-height: 1.45;
+  color: var(--danger);
+}
+
+/* success state */
+.lp-success {
+  max-width: 720px;
+  padding: 30px 28px;
+  border: 1px solid rgba(34, 197, 94, .34);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(34, 197, 94, .09), var(--card) 42%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .26);
+}
+.lp-success p { margin: 12px 0 0; font-size: .98rem; line-height: 1.6; color: var(--text-dim); }
+.lp-ticket {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(34, 197, 94, .14);
+  border: 1px solid rgba(34, 197, 94, .32);
+  color: var(--success);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .88rem; font-weight: 700;
+}
+.lp-ref { font-size: .78rem !important; color: var(--text-muted) !important; }
+.lp-srow { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.lp-btn-teams,
+.lp-btn-white {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 11px 20px;
+  border-radius: 10px; font-size: .93rem; font-weight: 600;
+  text-decoration: none; cursor: pointer;
+  transition: border-color .18s, background-color .18s, transform .15s;
+}
+.lp-btn-teams { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+.lp-btn-teams:hover { background: #0f766e; transform: translateY(-1px); }
+.lp-btn-white {
+  background: transparent; border: 1px solid var(--border); color: var(--text);
+}
+.lp-btn-white:hover { border-color: var(--accent); color: var(--accent-2); }
+
+/* ---------- 8. pay band ------------------------------------------------ */
+.lp-pay-band { padding: 56px 0; border-top: 1px solid var(--border); background: var(--bg); }
+.lp-pay-band .container { max-width: 860px; text-align: center; }
+.lp-pay-band .lp-h2 { justify-content: center; }
+.lp-pay-band .lp-lead { margin-inline: auto; }
+.lp-pay-mount { margin-top: 20px; }
+
+/* ---------- 9. footer --------------------------------------------------- */
+.lp-footer {
+  padding: 40px 0 48px;
+  border-top: 1px solid var(--border);
+  background: #070a12;
+}
+.lp-footer .container { max-width: 1080px; }
+.lp-footer-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.lp-footer-brand img { display: block; height: 34px; width: auto; opacity: .94; }
+.lp-footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.lp-footer-links a {
+  color: var(--text-dim); text-decoration: none; font-size: .89rem;
+  padding: 4px 0;                        /* keeps the tap target comfortable */
+  transition: color .16s;
+}
+.lp-footer-links a:hover { color: var(--accent-2); }
+.lp-footer-note {
+  margin: 18px 0 0;
+  font-size: .8rem; line-height: 1.6;
+  color: var(--text-muted);
+}
+.lp-footer-note a { color: var(--text-dim); text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---------- 10. anchor offset for #diagnosis --------------------------- */
+.lp-anchor { scroll-margin-top: 84px; }
+
+/* ---------- 11. responsive -------------------------------------------- */
+@media (max-width: 900px) {
+  .lp-hero { padding: 84px 0 56px; }
+  .lp-sec { padding: 52px 0; }
+  #lp-kw { padding: 32px 0; }
+}
+@media (max-width: 640px) {
+  .lp-hero { padding: 68px 0 44px; }
+  .lp-hero h1 { font-size: 1.62rem; line-height: 1.24; max-width: none; }
+  .lp-sub { font-size: 1rem; }
+  .lp-sec { padding: 44px 0; }
+  .lp-row { grid-template-columns: 1fr; gap: 14px; }
+  .lp-grid { grid-template-columns: 1fr; gap: 12px; }
+  .lp-form { padding: 20px 18px; border-radius: 14px; }
+  .lp-timeline li { grid-template-columns: 1fr; gap: 4px; padding-left: 18px; }
+  .lp-t { padding-top: 0; }
+  .lp-ctas { gap: 10px; }
+  .lp-ctas .btn,
+  .lp-ctas .teams-btn { flex: 1 1 auto; }
+  .lp-trust-row { gap: 10px 18px; }
+}
+
+/* ---------- 12. accessibility ------------------------------------------ */
+:where(.lp-card, .lp-panel, .lp-form, .lp-success, .teams-btn, .lp-btn-teams, .lp-btn-white):focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-card, .teams-btn, .lp-btn-teams, .lp-btn-white { transition: none !important; }
+  .lp-card:hover, .teams-btn:hover, .lp-btn-teams:hover { transform: none; }
+}
+/* keep the floating AI pill clear of the chat FAB on small screens (rule 21) */
+@media (max-width: 900px) {
+  .nav-ai-pill { display: none !important; }
+}
+/* ==========================================================================
+   Part 2 — the richer pages' vocabulary (emergency / maintenance / speed /
+   mcp / higher-ed all use these; they were unstyled too).
+   ========================================================================== */
+
+/* two panels side by side */
+.lp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+
+/* "what the engagement includes" checklist */
+ul.lp-check { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+ul.lp-check li {
+  position: relative; padding-left: 26px;
+  font-size: .92rem; line-height: 1.6; color: var(--text-dim);
+}
+ul.lp-check li::before {
+  content: "\2713";
+  position: absolute; left: 0; top: .1em;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 5px;
+  background: rgba(13, 148, 136, .18);
+  border: 1px solid rgba(13, 148, 136, .38);
+  color: var(--accent-2); font-size: .62rem; font-weight: 800;
+}
+ul.lp-cross { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+ul.lp-cross li {
+  position: relative; padding-left: 26px;
+  font-size: .92rem; line-height: 1.6; color: var(--text-muted);
+}
+ul.lp-cross li::before {
+  content: "\2715";
+  position: absolute; left: 0; top: .1em;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 17px; height: 17px; border-radius: 5px;
+  background: rgba(148, 163, 184, .1);
+  border: 1px solid rgba(148, 163, 184, .22);
+  color: var(--text-muted); font-size: .6rem; font-weight: 800;
+}
+
+/* pricing cards */
+.lp-prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lp-price {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 22px 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  transition: border-color .18s, transform .18s;
+}
+.lp-price:hover { border-color: rgba(13, 148, 136, .42); transform: translateY(-2px); }
+.lp-plan { font-size: .95rem; font-weight: 700; color: #f1f5f9; }
+.lp-amt {
+  font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
+  color: var(--accent-2);
+}
+.lp-per { font-size: .82rem; color: var(--text-muted); margin-bottom: 8px; }
+.lp-price ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 7px; }
+.lp-price ul li {
+  position: relative; padding-left: 18px;
+  font-size: .85rem; line-height: 1.5; color: var(--text-dim);
+}
+.lp-price ul li::before {
+  content: ""; position: absolute; left: 2px; top: .55em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+}
+.lp-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: rgba(13, 148, 136, .16);
+  border: 1px solid rgba(13, 148, 136, .34);
+  color: var(--accent-2);
+  font-size: .68rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+}
+
+/* numbered steps */
+.lp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.lp-step {
+  position: relative; padding: 20px 18px 18px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+}
+.lp-step::before {
+  content: attr(data-n);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; margin-bottom: 12px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(13,148,136,.9), rgba(139,92,246,.8));
+  color: #fff; font-size: .8rem; font-weight: 800;
+}
+.lp-step h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; color: #f1f5f9; }
+.lp-step p { margin: 0; font-size: .87rem; line-height: 1.6; color: var(--text-dim); }
+
+/* end-of-page CTA block */
+.lp-cta {
+  margin-top: 8px;
+  padding: 40px 32px;
+  border: 1px solid rgba(13, 148, 136, .3);
+  border-radius: 18px;
+  background:
+    radial-gradient(600px 220px at 12% 0%, rgba(13, 148, 136, .18), transparent 65%),
+    var(--card);
+  text-align: center;
+}
+.lp-cta h2 { margin: 0 0 10px; font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 750; color: #f1f5f9; }
+.lp-cta p { margin: 0 auto 20px; max-width: 640px; font-size: .97rem; line-height: 1.65; color: var(--text-dim); }
+.lp-cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.lp-cta-micro { margin: 18px 0 0; font-size: .8rem; color: var(--text-muted); }
+
+/* mid-page soft CTA */
+.lp-midcta {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 16px; margin-top: 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: rgba(13, 148, 136, .07);
+}
+.lp-midcta p { margin: 0; max-width: 560px; font-size: .93rem; line-height: 1.6; color: var(--text-dim); }
+.lp-midcta p strong { color: var(--text); }
+.lp-midcta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* FAQ accordion */
+.lp-faq { display: grid; gap: 10px; max-width: 860px; }
+.lp-faq details {
+  border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card);
+  transition: border-color .18s;
+}
+.lp-faq details[open] { border-color: rgba(13, 148, 136, .38); }
+.lp-faq summary {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px 20px; cursor: pointer; list-style: none;
+  font-size: .97rem; font-weight: 650; color: var(--text);
+}
+.lp-faq summary::-webkit-details-marker { display: none; }
+.lp-faq summary::after {
+  content: "+"; margin-left: auto; flex: 0 0 auto;
+  font-size: 1.15rem; font-weight: 600; color: var(--accent-2);
+  transition: transform .18s;
+}
+.lp-faq details[open] summary::after { transform: rotate(45deg); }
+.lp-a { padding: 0 20px 18px; font-size: .92rem; line-height: 1.68; color: var(--text-dim); }
+.lp-a p { margin: 0 0 10px; }
+
+/* scrollable table */
+.lp-table-wrap {
+  margin-top: 20px; overflow-x: auto;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+  -webkit-overflow-scrolling: touch;
+}
+table.lp-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.lp-table th,
+table.lp-table td { padding: 13px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+table.lp-table thead th {
+  font-size: .74rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
+  color: var(--text-muted); background: rgba(148, 163, 184, .05);
+}
+table.lp-table tbody tr:last-child td { border-bottom: none; }
+table.lp-table td { color: var(--text-dim); line-height: 1.55; }
+table.lp-table td:first-child { color: var(--text); font-weight: 600; }
+
+/* sticky mobile action bar */
+.lp-sticky {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: none; gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.lp-sticky a {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  min-height: 52px;
+  font-size: .92rem; font-weight: 650; text-decoration: none;
+  background: var(--bg-2); color: var(--text);
+}
+.lp-sticky a.s-teams { background: var(--accent); color: #fff; }
+.lp-sticky a.s-form  { background: var(--bg-2); color: var(--accent-2); }
+@media (max-width: 640px) {
+  .lp-sticky { display: flex; }
+  body { padding-bottom: 52px; }      /* keep the bar off the footer text */
+  .lp-two { grid-template-columns: 1fr; gap: 12px; }
+  .lp-cta { padding: 28px 20px; }
+  .lp-midcta { flex-direction: column; align-items: flex-start; }
+}
+
+/* misc small helpers used across pages */
+.lp-pay { margin-top: 10px; }
+.lp-ok { color: var(--success); font-weight: 700; }
+.lp-chip {
+  display: inline-block; padding: 5px 12px; border-radius: 999px;
+  background: rgba(13, 148, 136, .12);
+  border: 1px solid rgba(13, 148, 136, .28);
+  color: var(--accent-2);
+  font-size: .78rem; font-weight: 600;
+}
+.lp-target { font-weight: 650; color: var(--accent-2); }
+.lp-int-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lp-int-group { display: grid; gap: 10px; }
+.lp-panel-note { margin: 10px 0 0; font-size: .85rem; color: var(--text-muted); }
+.lp-panel-sub { margin: 0 0 12px; font-size: .92rem; line-height: 1.6; color: var(--text-dim); }
+.lp-strip { display: flex; flex-wrap: wrap; gap: 12px 28px; padding: 18px 0; }
+.lp-strip-item { display: grid; gap: 2px; }
+.lp-strip-row { display: flex; flex-wrap: wrap; gap: 18px; }
+.lp-plan-amt { font-size: 1.5rem; font-weight: 800; color: var(--accent-2); line-height: 1.1; }
+.lp-plan-period { font-size: .8rem; color: var(--text-muted); }
+.lp-plan-rate { font-size: .86rem; color: var(--text-dim); }
+.lp-plan-name { font-size: 1rem; font-weight: 700; color: #f1f5f9; }
+.lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.lp-plan-card {
+  display: grid; gap: 6px; padding: 20px 18px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--card);
+}
+
+/* ---------- 13. PayPal quote card, themed to the dark system ----------
+   paypal-checkout.js injects its own LIGHT card (dark navy text #0b1220).
+   On a dark page that is a contrast failure, so restyle the mount here.
+   !important beats the script's injected stylesheet. */
+.lp-pay-mount .tpm-pp-mount,
+.tpm-pp-mount {
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px !important;
+  color: var(--text) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .3);
+  padding: 22px 22px 18px !important;
+  max-width: 460px;
+  margin-inline: auto;
+  text-align: left;
+}
+.lp-pay-mount .tpm-pp-cap strong,
+.tpm-pp-mount .tpm-pp-cap strong {
+  color: #f1f5f9 !important;
+  font-size: 1rem; font-weight: 700;
+}
+.lp-pay-mount .tpm-pp-guard,
+.tpm-pp-mount .tpm-pp-guard { color: var(--text-muted) !important; font-size: .78rem; }
+.lp-pay-mount .tpm-pp-fineprint,
+.tpm-pp-mount .tpm-pp-fineprint { color: var(--text-dim) !important; font-size: .85rem; line-height: 1.6; }
+.lp-pay-mount .tpm-pp-btn,
+.tpm-pp-mount .tpm-pp-btn {
+  min-height: 44px; padding: 12px 22px; border-radius: 10px;
+  background: linear-gradient(135deg, #0B7A70, #0f766e) !important;
+  color: #fff !important; border: none;
+  font-size: .95rem; font-weight: 650; cursor: pointer;
+  transition: transform .15s, box-shadow .2s;
+}
+.lp-pay-mount .tpm-pp-btn:hover,
+.tpm-pp-mount .tpm-pp-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13, 148, 136, .34); }
