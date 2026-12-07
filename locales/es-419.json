@@ -272,5 +272,61 @@
   "timezones": {
     "sla": "Su hora local: {{time}}",
     "teamsCall": "Agende una llamada de Teams en su zona horaria"
+  },
+  "tool": {
+    "crumb": {
+      "directory": "Directorio de herramientas de IA"
+    },
+    "kv": {
+      "freeTier": "Nivel gratuito",
+      "tags": "Etiquetas",
+      "officialSite": "Sitio oficial",
+      "sourceCode": "Código fuente"
+    },
+    "badge": {
+      "added": "Añadido"
+    },
+    "alternatives": {
+      "heading": "Alternativas para comparar"
+    },
+    "actions": {
+      "back": "Volver al directorio"
+    },
+    "faq": {
+      "whatToKnow": ": lo que hay que saber",
+      "whatDoesItDo": "¿Qué hace?",
+      "alternatives": "¿Cuáles son las alternativas?",
+      "whoReviews": "¿Quién revisa estas fichas?"
+    },
+    "bridge": {
+      "title": "¿Quiere integrarlo en su sitio WordPress o su CRM?",
+      "body": "Nuestros ingenieros instalan, configuran y supervisan estas herramientas por usted: respuesta en 30 minutos, 24/7, con un alcance por escrito antes de iniciar cualquier trabajo facturable.",
+      "relatedService": "Servicio relacionado →",
+      "freeDiagnosis": "Diagnóstico gratuito"
+    },
+    "search": {
+      "placeholder": "Quiero… automatizar el SEO de WordPress",
+      "aria": "Describa la tarea con sus propias palabras",
+      "askAi": "✨ Consultar al matcher de IA",
+      "askAiTitle": "Se ejecuta localmente con la IA integrada de Chrome",
+      "submit": "+ Enviar una herramienta"
+    },
+    "filter": {
+      "pricing": "Precio:",
+      "category": "Categoría:"
+    },
+    "sort": {
+      "label": "Orden de clasificación",
+      "trending": "Tendencia (guardados)",
+      "newest": "Lanzamientos más recientes",
+      "az": "A–Z"
+    },
+    "grid": {
+      "loading": "Cargando…",
+      "loadingCatalog": "Cargando el catálogo…"
+    },
+    "savedBar": {
+      "ask": "Pídanos que configuremos uno en Teams →"
+    }
   }
-}
+}

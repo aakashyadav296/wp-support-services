@@ -272,5 +272,61 @@
   "timezones": {
     "sla": "Your local time: {{time}}",
     "teamsCall": "Book a Teams call in your timezone"
+  },
+  "tool": {
+    "crumb": {
+      "directory": "AI Tools Directory"
+    },
+    "kv": {
+      "freeTier": "Free tier",
+      "tags": "Tags",
+      "officialSite": "Official site",
+      "sourceCode": "Source code"
+    },
+    "badge": {
+      "added": "Added"
+    },
+    "alternatives": {
+      "heading": "Alternatives to compare"
+    },
+    "actions": {
+      "back": "Back to directory"
+    },
+    "faq": {
+      "whatToKnow": ": what to know",
+      "whatDoesItDo": "What does it do?",
+      "alternatives": "What are the alternatives?",
+      "whoReviews": "Who reviews these listings?"
+    },
+    "bridge": {
+      "title": "Want this wired into your WordPress site or CRM?",
+      "body": "Our engineers install, configure and monitor these tools for you - 30-minute response, 24/7, with a written scope before any billable work starts.",
+      "relatedService": "Related service →",
+      "freeDiagnosis": "Free diagnosis"
+    },
+    "search": {
+      "placeholder": "I want to… automate WordPress SEO",
+      "aria": "Describe the task in your own words",
+      "askAi": "✨ Ask AI Matcher",
+      "askAiTitle": "Runs locally with Chrome Built-in AI",
+      "submit": "+ Submit a tool"
+    },
+    "filter": {
+      "pricing": "Pricing:",
+      "category": "Category:"
+    },
+    "sort": {
+      "label": "Sort order",
+      "trending": "Trending (saves)",
+      "newest": "Newest releases",
+      "az": "A–Z"
+    },
+    "grid": {
+      "loading": "Loading…",
+      "loadingCatalog": "Loading the catalog…"
+    },
+    "savedBar": {
+      "ask": "Ask us to wire one up on Teams →"
+    }
   }
-}
+}

@@ -34,7 +34,7 @@
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
-  <h1 class="sr-only">RelyStack link submission console</h1>
+  <h1 class="sr-only" data-i18n="page.linkSubmit.srTitle">RelyStack link submission console</h1>
 
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
@@ -50,9 +50,9 @@
           <div>
             <div class="flex items-center gap-2">
               <span class="font-extrabold text-lg tracking-tight text-slate-900">Rely<span class="text-brand-forest">Stack</span></span>
-              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-brand-forest border border-emerald-200">Link Submission</span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-brand-forest border border-emerald-200" data-i18n="page.linkSubmit.badge">Link Submission</span>
             </div>
-            <p class="text-xs text-slate-500 hidden sm:block">Index your pages on Bing, Yandex, IndexNow, Pingomatic, Wayback</p>
+            <p class="text-xs text-slate-500 hidden sm:block" data-i18n="page.linkSubmit.tagline">Index your pages on Bing, Yandex, IndexNow, Pingomatic, Wayback</p>
           </div>
         </div>
       </div>
@@ -65,39 +65,39 @@
       <!-- Left: KPIs + Targets -->
       <aside class="lg:col-span-4 space-y-4">
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Index Engines</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="page.linkSubmit.engines">Index Engines</h2>
           <div class="space-y-2.5" id="engine-list"></div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between mb-3">
-            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Submission Stats</h2>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="page.linkSubmit.stats">Submission Stats</h2>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-              <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Queued</p>
+              <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold" data-i18n="page.linkSubmit.queued">Queued</p>
               <p id="stat-queued" class="text-xl font-extrabold text-slate-900 mt-1">0</p>
             </div>
             <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
-              <p class="text-[10px] uppercase tracking-wider text-brand-forest font-semibold">Submitted</p>
+              <p class="text-[10px] uppercase tracking-wider text-brand-forest font-semibold" data-i18n="page.linkSubmit.submitted">Submitted</p>
               <p id="stat-submitted" class="text-xl font-extrabold text-brand-forest mt-1">0</p>
             </div>
             <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
-              <p class="text-[10px] uppercase tracking-wider text-amber-700 font-semibold">Pending</p>
+              <p class="text-[10px] uppercase tracking-wider text-amber-700 font-semibold" data-i18n="page.linkSubmit.pending">Pending</p>
               <p id="stat-pending" class="text-xl font-extrabold text-amber-600 mt-1">0</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-100 border border-slate-300">
-              <p class="text-[10px] uppercase tracking-wider text-slate-600 font-semibold">Failed</p>
+              <p class="text-[10px] uppercase tracking-wider text-slate-600 font-semibold" data-i18n="page.linkSubmit.failed">Failed</p>
               <p id="stat-failed" class="text-xl font-extrabold text-slate-700 mt-1">0</p>
             </div>
           </div>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">IndexNow Key</h2>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="page.linkSubmit.indexnowKey">IndexNow Key</h2>
           <code id="indexnow-key" class="block text-[11px] font-mono text-brand-forest bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 break-all"></code>
-          <button onclick="copyTextById('indexnow-key', 'IndexNow key copied!')" class="w-full px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">Copy key file name</button>
-          <p class="text-[11px] text-slate-500">Hosted at site root. Bing + Yandex read it from <code class="font-mono">/{key}.txt</code>.</p>
+          <button onclick="copyTextById('indexnow-key', 'IndexNow key copied!')" class="w-full px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"><span data-i18n="page.linkSubmit.copyKey">Copy key file name</span></button>
+          <p class="text-[11px] text-slate-500"><span data-i18n="page.linkSubmit.keyHostedPre">Hosted at site root. Bing + Yandex read it from </span><code class="font-mono" data-i18n="page.linkSubmit.keyHostedCode">/{key}.txt</code><span data-i18n="page.linkSubmit.keyHostedPost">.</span></p>
         </div>
       </aside>
 
@@ -106,37 +106,37 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
           <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
             <div>
-              <h2 class="text-lg font-bold text-slate-900">Submit URLs for Indexing</h2>
-              <p class="text-xs text-slate-500">One URL per line — batch up to 500. Sitemap URLs auto-fill on load.</p>
+              <h2 class="text-lg font-bold text-slate-900" data-i18n="page.linkSubmit.submitTitle">Submit URLs for Indexing</h2>
+              <p class="text-xs text-slate-500" data-i18n="page.linkSubmit.submitDesc">One URL per line — batch up to 500. Sitemap URLs auto-fill on load.</p>
             </div>
-            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">Step 1 of 2</span>
+            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md" data-i18n="page.linkSubmit.step">Step 1 of 2</span>
           </div>
 
           <form id="submit-form" class="space-y-5" onsubmit="handleSubmit(event)">
             <div>
-              <label for="urls" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">URLs to submit</label>
-              <textarea id="urls" rows="7" required placeholder="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html&#10;https://aakashyadav296.github.io/wp-support-services/blog/index.html&#10;https://aakashyadav296.github.io/wp-support-services/ai-directory/index.html" class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent"></textarea>
-              <p class="text-[11px] text-slate-500 mt-1.5">Loaded: <span id="url-count" class="font-semibold">0</span> URLs · Filtered to <code class="font-mono">aakashyadav296.github.io/wp-support-services</code> only.</p>
+              <label for="urls" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="page.linkSubmit.urlsLabel">URLs to submit</label>
+              <textarea id="urls" rows="7" required placeholder="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html&#10;https://aakashyadav296.github.io/wp-support-services/blog/index.html&#10;https://aakashyadav296.github.io/wp-support-services/ai-directory/index.html" data-i18n-attr="placeholder:page.linkSubmit.urlsPh" class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent"></textarea>
+              <p class="text-[11px] text-slate-500 mt-1.5"><span data-i18n="page.linkSubmit.loadedPre">Loaded: </span><span id="url-count" class="font-semibold">0</span><span data-i18n="page.linkSubmit.loadedPost"> URLs · Filtered to </span><code class="font-mono" data-i18n="page.linkSubmit.filteredCode">aakashyadav296.github.io/wp-support-services</code><span data-i18n="page.linkSubmit.filteredPost"> only.</span></p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="engine-preset" class="block text-xs font-semibold text-slate-700 mb-1">Engine preset</label>
+                <label for="engine-preset" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.linkSubmit.enginePreset">Engine preset</label>
                 <select id="engine-preset" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
-                  <option value="all">All engines (IndexNow + sitemap pings + Wayback + Pingomatic)</option>
-                  <option value="indexnow">IndexNow only (Bing + Yandex + Seznam)</option>
-                  <option value="pings">Sitemap pings only (Google, Bing, Yandex)</option>
-                  <option value="wayback">Wayback + Pingomatic</option>
+                  <option value="all" data-i18n="page.linkSubmit.presetAll">All engines (IndexNow + sitemap pings + Wayback + Pingomatic)</option>
+                  <option value="indexnow" data-i18n="page.linkSubmit.presetIndexnow">IndexNow only (Bing + Yandex + Seznam)</option>
+                  <option value="pings" data-i18n="page.linkSubmit.presetPings">Sitemap pings only (Google, Bing, Yandex)</option>
+                  <option value="wayback" data-i18n="page.linkSubmit.presetWayback">Wayback + Pingomatic</option>
                 </select>
               </div>
               <div>
-                <label for="tag-label" class="block text-xs font-semibold text-slate-700 mb-1">Campaign label</label>
-                <input id="tag-label" type="text" placeholder="e.g. December LP batch" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+                <label for="tag-label" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.linkSubmit.campaignLabel">Campaign label</label>
+                <input id="tag-label" type="text" placeholder="e.g. December LP batch" data-i18n-attr="placeholder:page.linkSubmit.campaignPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
               </div>
             </div>
 
             <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <span>Submit to Selected Engines</span>
+              <span data-i18n="page.linkSubmit.submitBtn">Submit to Selected Engines</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </form>
@@ -145,25 +145,25 @@
         <!-- Submission result table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 class="text-sm font-bold text-slate-900">Submission Results</h2>
-            <button onclick="exportCSV()" class="text-xs font-semibold text-brand-forest hover:text-brand-forestDark">Export CSV</button>
+            <h2 class="text-sm font-bold text-slate-900" data-i18n="page.linkSubmit.resultsTitle">Submission Results</h2>
+            <button onclick="exportCSV()" class="text-xs font-semibold text-brand-forest hover:text-brand-forestDark" data-i18n="page.linkSubmit.exportCsv">Export CSV</button>
           </div>
           <div class="overflow-x-auto max-h-[420px]">
             <table class="w-full text-left border-collapse">
               <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 sticky top-0">
                 <tr>
-                  <th class="py-3 px-4">URL</th>
-                  <th class="py-3 px-4">Engine</th>
-                  <th class="py-3 px-4">Status</th>
-                  <th class="py-3 px-4">Response</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thUrl">URL</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thEngine">Engine</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thStatus">Status</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thResponse">Response</th>
                 </tr>
               </thead>
               <tbody id="result-body" class="divide-y divide-slate-100 text-xs"></tbody>
             </table>
           </div>
           <div id="result-empty" class="py-12 px-4 text-center">
-            <p class="text-sm font-semibold text-slate-700">No submissions yet.</p>
-            <p class="text-xs text-slate-500 mt-1">Paste URLs above and hit Submit to see engine-by-engine results.</p>
+            <p class="text-sm font-semibold text-slate-700" data-i18n="page.linkSubmit.emptyTitle">No submissions yet.</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="page.linkSubmit.emptyDesc">Paste URLs above and hit Submit to see engine-by-engine results.</p>
           </div>
         </div>
       </section>

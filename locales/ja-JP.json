@@ -272,5 +272,61 @@
   "timezones": {
     "sla": "現地時間: {{time}}",
     "teamsCall": "お住まいのタイムゾーンでTeams通話を予約"
+  },
+  "tool": {
+    "crumb": {
+      "directory": "AIツールディレクトリ"
+    },
+    "kv": {
+      "freeTier": "無料枠",
+      "tags": "タグ",
+      "officialSite": "公式サイト",
+      "sourceCode": "ソースコード"
+    },
+    "badge": {
+      "added": "追加"
+    },
+    "alternatives": {
+      "heading": "比較対象の代替ツール"
+    },
+    "actions": {
+      "back": "ディレクトリに戻る"
+    },
+    "faq": {
+      "whatToKnow": "：押さえておきたいこと",
+      "whatDoesItDo": "何ができますか？",
+      "alternatives": "代替ツールは？",
+      "whoReviews": "これらのリストは誰が審査していますか？"
+    },
+    "bridge": {
+      "title": "WordPressサイトやCRMへの組み込みをご希望ですか？",
+      "body": "当社のエンジニアがこれらのツールの導入・設定・監視を代行します。30分以内の一次対応、24時間365日、請求対象の作業開始前に必ず範囲を書面で提示します。",
+      "relatedService": "関連サービス →",
+      "freeDiagnosis": "無料診断"
+    },
+    "search": {
+      "placeholder": "WordPressのSEOを自動化したい…",
+      "aria": "やりたいことを自分の言葉で書いてください",
+      "askAi": "✨ AIマッチャーに聞く",
+      "askAiTitle": "Chrome内蔵AIでローカルに実行",
+      "submit": "+ ツールを投稿"
+    },
+    "filter": {
+      "pricing": "料金:",
+      "category": "カテゴリ:"
+    },
+    "sort": {
+      "label": "並び順",
+      "trending": "人気（保存数）",
+      "newest": "最新リリース",
+      "az": "A〜Z"
+    },
+    "grid": {
+      "loading": "読み込み中…",
+      "loadingCatalog": "カタログを読み込み中…"
+    },
+    "savedBar": {
+      "ask": "Teamsでセットアップのご相談を →"
+    }
   }
-}
+}

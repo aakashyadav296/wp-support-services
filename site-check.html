@@ -16,20 +16,20 @@
 <meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/site-check.html">
 <meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
 <link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/site-check.html">
-<link rel="stylesheet" href="css/style.css?v=20261205j">
+<link rel="stylesheet" href="css/style.css?v=20261206b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/icons.css?v=20261201f">
-<link rel="stylesheet" href="css/animations.css?v=20261201f">
-<link rel="stylesheet" href="css/support.css?v=20261204h">
+<link rel="stylesheet" href="css/animations.css?v=20261206b">
+<link rel="stylesheet" href="css/support.css?v=20261206b">
 <link rel="stylesheet" href="css/apple.css?v=20261201f">
-<link rel="stylesheet" href="css/art.css?v=20261205a">
+<link rel="stylesheet" href="css/art.css?v=20261206b">
 <link rel="stylesheet" href="css/tech3d.css?v=20261201f">
 <link rel="stylesheet" href="css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="css/popup.css?v=20261206a">
-<link rel="stylesheet" href="css/nav.css?v=20261206a">
+<link rel="stylesheet" href="css/nav.css?v=20261206b">
 <style>
 /* 48-page UI audit: .wrap lives in home.css (not linked here) and the
    .sc-signals cards had no radius rule while .grid2 cards had 12px. */
@@ -47,7 +47,7 @@
 .sc-sub{margin:0 0 24px;color:#4b5563;font-size:1.02rem}
 .sc-form{display:flex;gap:10px;max-width:560px;margin:0 auto}
 .sc-form input{flex:1;min-width:0;padding:13px 16px;border-radius:12px;border:1px solid var(--border,#242733);background:var(--card-2,#161923);color:var(--text,#eef1f6);font-size:1rem}
-.sc-form input:focus{outline:2px solid var(--accent,#3b9eff);outline-offset:1px}
+.sc-form input:focus{outline:2px solid var(--accent,#0D9488);outline-offset:1px}
 .sc-status{min-height:1.4em;margin:14px 0 0;color:#4b5563;font-size:.92rem}
 .sc-banner{margin:20px 0 0;padding:12px 16px;border-radius:12px;border:1px solid rgba(255,176,32,.45);background:rgba(255,176,32,.08);color:#ffd88a;font-size:.95rem;text-align:left;display:none}
 .sc-results{margin:20px 0 0;text-align:left;display:none}
@@ -89,85 +89,85 @@
 </defs></svg>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
 <script src="js/nav.js?v=20261204f"></script>
-<div class="page-header"><div class="container"><h1>Free 30-second site check</h1><p>WordPress + AI search readiness — GPTBot, llms.txt, sitemap.xml, HTTPS</p></div></div>
+<div class="page-header"><div class="container"><h1 data-i18n="page.siteCheck.headerTitle">Free 30-second site check</h1><p data-i18n="page.siteCheck.headerSub">WordPress + AI search readiness — GPTBot, llms.txt, sitemap.xml, HTTPS</p></div></div>
 <section class="section"><div class="container">
 <div class="sc-wrap">
   <div class="sc-panel" id="sc-panel">
-      <h2 style="margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15;">Is your site AI-ready?</h2>
-    <p class="sc-sub">Paste a URL — free, 30 seconds, no signup.</p>
+      <h2 style="margin:0 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.15;" data-i18n="page.siteCheck.panelTitle">Is your site AI-ready?</h2>
+    <p class="sc-sub" data-i18n="page.siteCheck.panelSub">Paste a URL — free, 30 seconds, no signup.</p>
     <form class="sc-form" id="sc-form">
-      <input type="url" id="sc-url" inputmode="url" placeholder="https://yoursite.com" autocomplete="url" spellcheck="false" aria-label="Site URL to check">
-      <button type="submit" class="btn btn-primary" id="sc-run">Run</button>
+      <input type="url" id="sc-url" inputmode="url" placeholder="https://yoursite.com" autocomplete="url" spellcheck="false" aria-label="Site URL to check" data-i18n-attr="placeholder:page.siteCheck.urlPh">
+      <button type="submit" class="btn btn-primary" id="sc-run" data-i18n="page.siteCheck.run">Run</button>
     </form>
     <p class="sc-status" id="sc-status"></p>
     <div class="sc-banner" id="sc-banner" role="status"></div>
     <div class="sc-results" id="sc-results" aria-live="polite"></div>
     <div class="sc-prompt" id="sc-prompt">
-      <p id="sc-prompt-why">The live checker runs on the self-hosted engine. Static-hosting visitors: copy this prompt into ChatGPT or Perplexity — it asks exactly what matters.</p>
-      <textarea id="sc-prompt-text" readonly aria-label="Copy-paste prompt"></textarea>
+      <p id="sc-prompt-why" data-i18n="page.siteCheck.promptWhy">The live checker runs on the self-hosted engine. Static-hosting visitors: copy this prompt into ChatGPT or Perplexity — it asks exactly what matters.</p>
+      <textarea id="sc-prompt-text" readonly aria-label="Copy-paste prompt" data-i18n-attr="aria-label:page.siteCheck.promptAria"></textarea>
       <div class="sc-actions">
-        <button type="button" class="btn btn-secondary" id="sc-copy">Copy prompt</button>
+        <button type="button" class="btn btn-secondary" id="sc-copy" data-i18n="page.siteCheck.copyPrompt">Copy prompt</button>
       </div>
     </div>
     <div class="sc-cta">
-      <a class="btn btn-primary" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams</a>
-      <a class="btn btn-secondary" href="contact.html">Get a free diagnosis</a>
+      <a class="btn btn-primary" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-i18n="nav.chatOnTeams">Chat on Teams</a>
+      <a class="btn btn-secondary" href="contact.html" data-i18n="page.siteCheck.freeDiagnosis">Get a free diagnosis</a>
     </div>
   </div>
-  <div class="sc-card2">Nothing is stored. The check runs, you get the answer.</div>
+  <div class="sc-card2" data-i18n="page.siteCheck.noStorage">Nothing is stored. The check runs, you get the answer.</div>
 </div>
 </div></section>
 
 <section class="sec white" id="what-we-check"><div class="wrap">
-  <h2>What the 30-second check looks at.</h2>
-  <p class="lead" style="color:var(--muted);">Five signals that decide whether search engines and AI crawlers can reach and read your content.</p>
+  <h2 data-i18n="page.siteCheck.checksTitle">What the 30-second check looks at.</h2>
+  <p class="lead" style="color:var(--muted);" data-i18n="page.siteCheck.checksLead">Five signals that decide whether search engines and AI crawlers can reach and read your content.</p>
   <div class="sc-signals">
       <div class="card">
         <svg class="ic" aria-hidden="true" focusable="false" style="width:32px;height:32px;color:var(--accent);"><use href="#i-shield"/></svg>
-        <h3>robots.txt & AI crawlers</h3>
-        <p style="color:var(--muted);">We verify GPTBot, OAI-SearchBot, and ClaudeBot are not accidentally blocked. A single stray <code>Disallow</code> can remove you from AI search forever.</p>
+        <h3 data-i18n="page.siteCheck.sig1Title">robots.txt & AI crawlers</h3>
+        <p style="color:var(--muted);"><span data-i18n="page.siteCheck.sig1Pre">We verify GPTBot, OAI-SearchBot, and ClaudeBot are not accidentally blocked. A single stray </span><code data-i18n="page.siteCheck.sig1Code">Disallow</code><span data-i18n="page.siteCheck.sig1Post"> can remove you from AI search forever.</span></p>
       </div>
       <div class="card">
         <svg class="ic" aria-hidden="true" focusable="false" style="width:32px;height:32px;color:var(--accent);"><use href="#i-chart"/></svg>
-        <h3>llms.txt readiness</h3>
-        <p style="color:var(--muted);">The new machine-readable file that tells language models what your site is about. We check presence, structure, and whether it resolves at the root.</p>
+        <h3 data-i18n="page.siteCheck.sig2Title">llms.txt readiness</h3>
+        <p style="color:var(--muted);" data-i18n="page.siteCheck.sig2Desc">The new machine-readable file that tells language models what your site is about. We check presence, structure, and whether it resolves at the root.</p>
       </div>
       <div class="card">
         <svg class="ic" aria-hidden="true" focusable="false" style="width:32px;height:32px;color:var(--accent);"><use href="#i-check"/></svg>
-        <h3>Title & meta quality</h3>
-        <p style="color:var(--muted);">Duplicate or missing titles and weak descriptions are the fastest way to lose rankings. We flag what search engines and answer engines would actually display.</p>
+        <h3 data-i18n="page.siteCheck.sig3Title">Title & meta quality</h3>
+        <p style="color:var(--muted);" data-i18n="page.siteCheck.sig3Desc">Duplicate or missing titles and weak descriptions are the fastest way to lose rankings. We flag what search engines and answer engines would actually display.</p>
       </div>
       <div class="card">
         <svg class="ic" aria-hidden="true" focusable="false" style="width:32px;height:32px;color:var(--accent);"><use href="#i-cloud"/></svg>
-        <h3>sitemap.xml</h3>
-        <p style="color:var(--muted);">We check the sitemap resolves, is well-formed XML, and lists the pages you expect — an empty or unreachable sitemap quietly costs you the whole index.</p>
+        <h3 data-i18n="page.siteCheck.sig4Title">sitemap.xml</h3>
+        <p style="color:var(--muted);" data-i18n="page.siteCheck.sig4Desc">We check the sitemap resolves, is well-formed XML, and lists the pages you expect — an empty or unreachable sitemap quietly costs you the whole index.</p>
       </div>
       <div class="card">
         <svg class="ic" aria-hidden="true" focusable="false" style="width:32px;height:32px;color:var(--accent);"><use href="#i-wrench"/></svg>
-        <h3>HTTPS</h3>
-        <p style="color:var(--muted);">Insecure transport costs rankings, breaks AI-crawler trust, and shows browser warnings to every visitor. We confirm the certificate, the redirect, and mixed-content risk.</p>
+        <h3 data-i18n="page.siteCheck.sig5Title">HTTPS</h3>
+        <p style="color:var(--muted);" data-i18n="page.siteCheck.sig5Desc">Insecure transport costs rankings, breaks AI-crawler trust, and shows browser warnings to every visitor. We confirm the certificate, the redirect, and mixed-content risk.</p>
       </div>
     </div>
 </div></section>
 
 <section class="sec" id="faq"><div class="wrap">
-  <h2>Frequently asked.</h2>
+  <h2 data-i18n="page.siteCheck.faqTitle">Frequently asked.</h2>
   <div class="grid2" style="margin-top:24px;">
     <div class="card">
-      <h3 style="margin-bottom:8px;">Is the site check really free?</h3>
-      <p style="color:var(--muted);">Yes. No signup, no card, no trial. It runs the same checks we run on paid engagements, minus the deep audit.</p>
+      <h3 style="margin-bottom:8px;" data-i18n="page.siteCheck.faq1Q">Is the site check really free?</h3>
+      <p style="color:var(--muted);" data-i18n="page.siteCheck.faq1A">Yes. No signup, no card, no trial. It runs the same checks we run on paid engagements, minus the deep audit.</p>
     </div>
     <div class="card">
-      <h3 style="margin-bottom:8px;">What happens after the check?</h3>
-      <p style="color:var(--muted);">You get a copy-ready AI prompt to review the findings yourself. If you want us to fix what it finds, the next step is a 15-minute call - no deck.</p>
+      <h3 style="margin-bottom:8px;" data-i18n="page.siteCheck.faq2Q">What happens after the check?</h3>
+      <p style="color:var(--muted);" data-i18n="page.siteCheck.faq2A">You get a copy-ready AI prompt to review the findings yourself. If you want us to fix what it finds, the next step is a 15-minute call - no deck.</p>
     </div>
     <div class="card">
-      <h3 style="margin-bottom:8px;">Do you store my URL?</h3>
-      <p style="color:var(--muted);">No. The check runs, the result renders in your browser, and nothing is persisted. That is why there is no account system.</p>
+      <h3 style="margin-bottom:8px;" data-i18n="page.siteCheck.faq3Q">Do you store my URL?</h3>
+      <p style="color:var(--muted);" data-i18n="page.siteCheck.faq3A">No. The check runs, the result renders in your browser, and nothing is persisted. That is why there is no account system.</p>
     </div>
     <div class="card">
-      <h3 style="margin-bottom:8px;">Can you fix what the check finds?</h3>
-      <p style="color:var(--muted);">Usually the same day. Emergency WordPress issues get a real engineer within minutes, not a ticket queue rotation.</p>
+      <h3 style="margin-bottom:8px;" data-i18n="page.siteCheck.faq4Q">Can you fix what the check finds?</h3>
+      <p style="color:var(--muted);" data-i18n="page.siteCheck.faq4A">Usually the same day. Emergency WordPress issues get a real engineer within minutes, not a ticket queue rotation.</p>
     </div>
   </div>
   <div style="margin-top:32px;text-align:center;">
@@ -176,13 +176,13 @@
 </div></section>
 
 
-<section class="sec" style="background:linear-gradient(135deg,#0069d9,#0071e3);padding:64px 0;">
+<section class="sec" style="background:linear-gradient(135deg,#0B7A70,#0B7A70);padding:64px 0;">
   <div class="wrap" style="text-align:center;">
-    <h2 style="color:#fff;margin-bottom:12px;">Found something the check flagged?</h2>
-    <p style="color:#fff;max-width:640px;margin:0 auto 24px;">Bring the results to a 15-minute call. No deck, no slide theatre — just the failing component, the fix, and the evidence.</p>
+    <h2 style="color:#fff;margin-bottom:12px;" data-i18n="page.siteCheck.flaggedTitle">Found something the check flagged?</h2>
+    <p style="color:#fff;max-width:640px;margin:0 auto 24px;" data-i18n="page.siteCheck.flaggedDesc">Bring the results to a 15-minute call. No deck, no slide theatre — just the failing component, the fix, and the evidence.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-      <a class="btn" style="background:#fff;color:#0071e3;" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Microsoft Teams</a>
-      <a class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.65);" href="contact.html">Get a free diagnosis</a>
+      <a class="btn" style="background:#fff;color:#0B7A70;" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-i18n="page.siteCheck.chatTeams">Chat on Microsoft Teams</a>
+      <a class="btn" style="background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.65);" href="contact.html" data-i18n="page.siteCheck.freeDiagnosis">Get a free diagnosis</a>
     </div>
   </div>
 </section>

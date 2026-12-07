@@ -15,10 +15,10 @@
 .wps-art .ring { fill: none; stroke-width: 1.1; stroke-dasharray: 2 10; animation: artDash 9s linear infinite; }
 .wps-art .p { animation: artFloat 6.5s ease-in-out infinite alternate; transform-box: fill-box; }
 .wps-art-dark .ab1 { fill: rgba(13,148,136,.5); }
-.wps-art-dark .ab2 { fill: rgba(41,151,255,.34); }
-.wps-art-dark .ab3 { fill: rgba(0,80,200,.34); }
-.wps-art-dark .ring { stroke: rgba(41,151,255,.36); }
-.wps-art-dark .p { fill: rgba(140,190,255,.75); }
+.wps-art-dark .ab2 { fill: rgba(13,148,136,.34); }
+.wps-art-dark .ab3 { fill: rgba(11,122,112,.34); }
+.wps-art-dark .ring { stroke: rgba(13,148,136,.36); }
+.wps-art-dark .p { fill: rgba(153,226,208,.75); }
 .wps-art-light .ab { opacity: .30; filter: blur(48px); }
 .wps-art-light .ab1 { fill: rgba(13,148,136,.30); }
 .wps-art-light .ab2 { fill: rgba(13,148,136,.16); }
@@ -99,7 +99,7 @@
 .art-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
   animation: artCubeSpin 18s linear infinite; }
 .art-cube .f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(41,151,255,.55); background: rgba(13,148,136,.08); color: #14B8A6;
+  border: 1px solid rgba(13,148,136,.55); background: rgba(13,148,136,.08); color: #14B8A6;
   font-size: 13px; font-weight: 600; letter-spacing: .07em; border-radius: 12px;
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 .art-cube .front  { transform: rotateY(  0deg) translateZ(95px); }

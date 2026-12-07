@@ -16,7 +16,7 @@
 <meta property="og:description" content="Convert a classic theme to a block theme without breaking traffic: audit, hybrid phase, templates and patterns, SEO parity checks, client training, rollback.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
-<link rel="stylesheet" href="../css/style.css?v=20261205j">
+<link rel="stylesheet" href="../css/style.css?v=20261206b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,15 +47,15 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../css/animations.css?v=20261201f">
-<link rel="stylesheet" href="../css/support.css?v=20261204h">
+<link rel="stylesheet" href="../css/animations.css?v=20261206b">
+<link rel="stylesheet" href="../css/support.css?v=20261206b">
 <link rel="icon" href="../img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/img/logo/relystack-mark-180.png?v=20261205b">
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
-<link rel="stylesheet" href="../css/art.css?v=20261205a">
+<link rel="stylesheet" href="../css/art.css?v=20261206b">
 <link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
 <link rel="stylesheet" href="../css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="../css/popup.css?v=20261206a">
-<link rel="stylesheet" href="../css/nav.css?v=20261206a">
+<link rel="stylesheet" href="../css/nav.css?v=20261206b">
 <link rel="stylesheet" href="../css/footer.css?v=20261205i">
 </head>
 <body>
@@ -132,7 +132,7 @@
       "palette": [
         { "slug": "base", "color": "#ffffff", "name": "Base" },
         { "slug": "ink",  "color": "#1d1d1f", "name": "Ink" },
-        { "slug": "brand","color": "#0071e3", "name": "Brand" },
+        { "slug": "brand","color": "#0B7A70", "name": "Brand" },
         { "slug": "brand-accent", "color": "#00c853", "name": "Accent" }
       ],
       "custom": true
@@ -198,7 +198,7 @@ register_block_pattern( 'mytheme/hero', [
 ] );</code></pre>
 <p>Patterns carry the design language the audit catalogued: hero bands, CTA strips, FAQ accordions, footer columns, card grids. They are also the client's editing vocabulary, which is why they are built with locked regions (below) and named per the client's content vocabulary, not per the developer's block names.</p>
 
-<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#f0f7ff;border:1px solid #c8dfff;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#003d82;"><strong>Need this at scale?</strong> <a href="../services/catalog/block-theme-migration.html">Classic to Block Theme Migration</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Phase 3: the hybrid phase</h2>
+<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#F0FAF7;border:1px solid #C7E5DE;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#134E4A;"><strong>Need this at scale?</strong> <a href="../services/catalog/block-theme-migration.html">Classic to Block Theme Migration</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Phase 3: the hybrid phase</h2>
 <p>The hybrid theme is the phase that makes the migration safe. The site keeps the classic theme's PHP available, while block templates and parts are introduced for the areas that are ready:</p>
 <ul>
 <li><strong>Ship the hybrid first.</strong> A hybrid theme has theme.json and block parts but also falls back to PHP templates for anything not yet converted. The Site Editor works; the site never had to stop.</li>

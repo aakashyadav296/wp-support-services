@@ -23,29 +23,29 @@
 <link rel="alternate" hreflang="ja-JP" href="https://aakashyadav296.github.io/wp-support-services/tickets.html?lang=ja-JP">
 <link rel="alternate" hreflang="en-SG" href="https://aakashyadav296.github.io/wp-support-services/tickets.html?lang=en-SG">
 <link rel="alternate" hreflang="x-default" href="https://aakashyadav296.github.io/wp-support-services/tickets.html">
-<link rel="stylesheet" href="css/support.css?v=20261204h">
+<link rel="stylesheet" href="css/support.css?v=20261206b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/animations.css?v=20261201f">
+<link rel="stylesheet" href="css/animations.css?v=20261206b">
 <link rel="stylesheet" href="css/apple.css?v=20261201f">
 <link rel="stylesheet" href="css/console.css?v=20261206a">
 <link rel="icon" href="img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="img/logo/relystack-mark-180.png?v=20261203n">
-<link rel="stylesheet" href="css/art.css?v=20261205a">
+<link rel="stylesheet" href="css/art.css?v=20261206b">
 <link rel="stylesheet" href="css/tech3d.css?v=20261201f">
 <link rel="stylesheet" href="css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="css/popup.css?v=20261206a">
-<link rel="stylesheet" href="css/nav.css?v=20261206a">
+<link rel="stylesheet" href="css/nav.css?v=20261206b">
 <link rel="stylesheet" href="css/footer.css?v=20261205i">
 <link rel="stylesheet" href="css/i18n.css?v=20261204b">
 <script src="js/i18n-engine.js?v=20261204b" defer></script>
 </head>
 <body>
 <div id="psypsl-success" class="hidden" style="background:linear-gradient(135deg,#0D9488,#0B7A70);color:#fff;border-radius:16px;padding:24px;text-align:center;margin:24px auto;max-width:640px;">
-  <h2 style="font-size:1.4rem;margin-bottom:8px;color:#fff;">Ticket created in our CRM ✓</h2>
-  <p style="color:rgba(255,255,255,.9);margin-bottom:16px;">Your request has been synced to the RelyStack CRM. An engineer has been notified and will respond within 30 minutes.</p>
-  <a href="track-ticket.html" style="display:inline-block;background:#fff;color:#0D9488;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;">Track your ticket →</a>
+  <h2 style="font-size:1.4rem;margin-bottom:8px;color:#fff;" data-i18n="page.tickets.successTitle">Ticket created in our CRM ✓</h2>
+  <p style="color:rgba(255,255,255,.9);margin-bottom:16px;" data-i18n="page.tickets.successBody">Your request has been synced to the RelyStack CRM. An engineer has been notified and will respond within 30 minutes.</p>
+  <a href="track-ticket.html" style="display:inline-block;background:#fff;color:#0D9488;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;" data-i18n="page.tickets.successCta">Track your ticket →</a>
 </div>
 <script>
   // Show the success banner if ?created=1 is in the URL
@@ -68,9 +68,9 @@
 <script src="js/nav.js?v=20261204f"></script>
 
 <header class="desk-hero"><div class="wrap">
- <h1>My requests</h1>
- <p class="lead">Ask for help, then come back any time to see your own requests, their status, and every reply. Enter the email you used and only your tickets are shown.</p>
- <div class="desk-status" id="desk-status"><span class="dot"></span>Checking connection…</div>
+ <h1 data-i18n="page.tickets.heroTitle">My requests</h1>
+ <p class="lead" data-i18n="page.tickets.heroLead">Ask for help, then come back any time to see your own requests, their status, and every reply. Enter the email you used and only your tickets are shown.</p>
+ <div class="desk-status" id="desk-status"><span class="dot"></span><span data-i18n="page.tickets.connecting">Checking connection…</span></div>
  
 
 </div></header>
@@ -79,48 +79,48 @@
  <div id="mode-banner" class="banner hidden"></div>
  
  <section class="panel" id="new-ticket">
-  <div class="panel-head"><h2>Ask for help</h2><p>Fill in the three required boxes and press the blue button. We will email you back.</p></div>
+  <div class="panel-head"><h2 data-i18n="page.tickets.newPanelTitle">Ask for help</h2><p data-i18n="page.tickets.newPanelDesc">Fill in the three required boxes and press the blue button. We will email you back.</p></div>
   <form id="console-ticket-form" novalidate>
    <div class="field-row">
-    <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita"><div class="err">Please add your name.</div></div>
-    <div class="field"><label for="f-email">Email address <span class="req">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="err">Please add a valid email address so we can reply.</div></div>
+    <div class="field"><label for="f-name" data-i18n="page.ticketForm.nameLabel">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita" data-i18n-attr="placeholder:page.ticketForm.namePh"><div class="err" data-i18n="page.ticketForm.nameErr">Please add your name.</div></div>
+    <div class="field"><label for="f-email"><span data-i18n="page.ticketForm.emailLabel">Email address</span> <span class="req" data-i18n="page.ticketForm.required">required</span></label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" data-i18n-attr="placeholder:page.ticketForm.emailPh"><div class="err" data-i18n="page.ticketForm.emailErr">Please add a valid email address so we can reply.</div></div>
    </div>
-   <div class="field"><label for="f-subject">What is wrong? <span class="req">required</span></label><input id="f-subject" name="subject" type="text" placeholder="e.g. White screen after an update"><div class="err">Please tell us what is wrong in a few words.</div></div>
-   <div class="field"><label for="f-desc">Tell us a bit more <span class="req">required</span></label><textarea id="f-desc" name="description" rows="3" placeholder="What did you see? When did it start?"></textarea><div class="err">Please add a short description so we can help.</div></div>
+   <div class="field"><label for="f-subject"><span data-i18n="page.ticketForm.subjectLabel">What is wrong?</span> <span class="req" data-i18n="page.ticketForm.required">required</span></label><input id="f-subject" name="subject" type="text" placeholder="e.g. White screen after an update" data-i18n-attr="placeholder:page.ticketForm.subjectPh"><div class="err" data-i18n="page.ticketForm.subjectErr">Please tell us what is wrong in a few words.</div></div>
+   <div class="field"><label for="f-desc"><span data-i18n="page.ticketForm.descLabel">Tell us a bit more</span> <span class="req" data-i18n="page.ticketForm.required">required</span></label><textarea id="f-desc" name="description" rows="3" placeholder="What did you see? When did it start?" data-i18n-attr="placeholder:page.ticketForm.descPh"></textarea><div class="err" data-i18n="page.ticketForm.descErr">Please add a short description so we can help.</div></div>
    <div class="field-row">
-    <div class="field"><label for="f-priority">How urgent is it?</label><select id="f-priority" name="priority"><option value="normal">Normal</option><option value="low">Low - no rush</option><option value="high">High - the site is broken</option><option value="urgent">Urgent - losing orders</option></select></div>
-    <div class="field"><label for="f-site">Website address <span class="opt">optional</span></label><input id="f-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
+    <div class="field"><label for="f-priority" data-i18n="page.ticketForm.urgencyLabel">How urgent is it?</label><select id="f-priority" name="priority"><option value="normal" data-i18n="page.ticketForm.prioNormal">Normal</option><option value="low" data-i18n="page.ticketForm.prioLow">Low - no rush</option><option value="high" data-i18n="page.ticketForm.prioHigh">High - the site is broken</option><option value="urgent" data-i18n="page.ticketForm.prioUrgent">Urgent - losing orders</option></select></div>
+    <div class="field"><label for="f-site"><span data-i18n="page.ticketForm.siteLabel">Website address</span> <span class="opt" data-i18n="page.ticketForm.optional">optional</span></label><input id="f-site" name="site_url" type="text" placeholder="https://yoursite.com" data-i18n-attr="placeholder:page.ticketForm.sitePh"></div>
    </div>
    <div id="form-msg" class="form-msg"></div>
       <div class="form-actions">
-       <button type="submit" class="cta blue" id="submit-ticket">Send my request</button>
+       <button type="submit" class="cta blue" id="submit-ticket" data-i18n="page.ticketForm.submit">Send my request</button>
     <a class="cta outline" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a>
     <a class="cta outline" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a>
-    <button type="button" class="cta outline" id="open-visitor-chat">Open live chat</button>
+    <button type="button" class="cta outline" id="open-visitor-chat" data-i18n="page.ticketForm.liveChat">Open live chat</button>
    </div>
   </form>
  </section>
 
  <section class="panel" id="my-requests">
-  <div class="panel-head"><h2>Your requests</h2><p>Enter the email address you used when you asked for help. We show you only the requests filed under that address.</p></div>
+  <div class="panel-head"><h2 data-i18n="page.tickets.myPanelTitle">Your requests</h2><p data-i18n="page.tickets.myPanelDesc">Enter the email address you used when you asked for help. We show you only the requests filed under that address.</p></div>
   <form id="claim-form" class="claim-form">
-   <div class="field"><label for="claim-email">Your email address</label><input id="claim-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><div class="err">Please add the email address you used.</div></div>
-   <button type="submit" class="cta blue" id="claim-btn">Show my requests</button>
+   <div class="field"><label for="claim-email" data-i18n="page.ticketForm.claimEmailLabel">Your email address</label><input id="claim-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required data-i18n-attr="placeholder:page.ticketForm.emailPh"><div class="err" data-i18n="page.ticketForm.claimEmailErr">Please add the email address you used.</div></div>
+   <button type="submit" class="cta blue" id="claim-btn" data-i18n="page.ticketForm.showRequests">Show my requests</button>
   </form>
   <div class="panel-head with-controls hidden" id="queue-head">
-   <div><p id="queue-sub">Loading…</p></div>
+   <div><p id="queue-sub" data-i18n="page.ticketForm.loading">Loading…</p></div>
    <div class="controls">
-    <input id="ticket-search" type="search" placeholder="Search your requests" aria-label="Search your requests">
-    <select id="ticket-filter" aria-label="Filter your requests by status"><option value="all">All</option><option value="open">New</option><option value="in_progress">Working on it</option><option value="resolved">Fixed</option><option value="closed">Closed</option></select>
-    <button type="button" class="icon-btn" id="refresh-btn">Refresh</button>
+    <input id="ticket-search" type="search" placeholder="Search your requests" aria-label="Search your requests" data-i18n-attr="placeholder:page.ticketForm.searchPh;aria-label:page.ticketForm.searchPh">
+    <select id="ticket-filter" aria-label="Filter your requests by status" data-i18n-attr="aria-label:page.ticketForm.filterAria"><option value="all" data-i18n="page.ticketForm.filterAll">All</option><option value="open" data-i18n="page.ticketForm.filterNew">New</option><option value="in_progress" data-i18n="page.ticketForm.filterWorking">Working on it</option><option value="resolved" data-i18n="page.ticketForm.filterFixed">Fixed</option><option value="closed" data-i18n="page.ticketForm.filterClosed">Closed</option></select>
+    <button type="button" class="icon-btn" id="refresh-btn" data-i18n="page.ticketForm.refresh">Refresh</button>
    </div>
   </div>
-  <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong>Enter your email above</strong>Your requests appear here once we match the address you used.</div></div>
+  <div id="console-tickets" class="ticket-grid" aria-live="polite"><div class="empty"><strong data-i18n="page.ticketForm.emptyStrong">Enter your email above</strong><span data-i18n="page.ticketForm.emptyHint">Your requests appear here once we match the address you used.</span></div></div>
  </section>
 
  
 
- <p class="footnote">This page shows only the requests filed under the email you enter — no one else's. The "Open live chat" button opens the visitor chat. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
+ <p class="footnote" data-i18n="page.tickets.footnote">This page shows only the requests filed under the email you enter — no one else's. The "Open live chat" button opens the visitor chat. If anything here stops working, your message is never lost: use the Teams or email links and an engineer will pick it up.</p>
 </main>
 
 <script src="js/support.js?v=20261201f"></script>

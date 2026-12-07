@@ -16,7 +16,7 @@
 <meta property="og:description" content="Scope, audit protocol and remediation for EAA-compliant WordPress sites: EN 301 549 / WCAG 2.2 AA, the failures that matter, and the procurement paperwork.">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
-<link rel="stylesheet" href="../css/style.css?v=20261205j">
+<link rel="stylesheet" href="../css/style.css?v=20261206b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,15 +47,15 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../css/animations.css?v=20261201f">
-<link rel="stylesheet" href="../css/support.css?v=20261204h">
+<link rel="stylesheet" href="../css/animations.css?v=20261206b">
+<link rel="stylesheet" href="../css/support.css?v=20261206b">
 <link rel="icon" href="../img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/img/logo/relystack-mark-180.png?v=20261205b">
 <link rel="stylesheet" href="../css/apple.css?v=20261201f">
-<link rel="stylesheet" href="../css/art.css?v=20261205a">
+<link rel="stylesheet" href="../css/art.css?v=20261206b">
 <link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
 <link rel="stylesheet" href="../css/cookie.css?v=20261205i">
 <link rel="stylesheet" href="../css/popup.css?v=20261206a">
-<link rel="stylesheet" href="../css/nav.css?v=20261206a">
+<link rel="stylesheet" href="../css/nav.css?v=20261206b">
 <link rel="stylesheet" href="../css/footer.css?v=20261205i">
 </head>
 <body>
@@ -128,7 +128,7 @@ wp post list --post_type=attachment --posts_per_page=-1 --format=ids \
 </table>
 <p>Two notes on the 2.2 additions. The new criteria — 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7 — are where sites that passed a 2.1 audit now fail, and they are disproportionately about <em>chrome</em> (sticky headers, cookie bars, chat overlays, sliders) rather than content. And the most common <em>root</em> causes across the fifteen are three: a plugin injecting markup, a theme suppressing focus outlines, and placeholder-only labels from a page builder — all of which our <a href="../services/catalog/custom-wordpress-theme-development.html">theme development</a> standards and the <a href="../services/catalog/third-party-plugin-configuration.html">plugin configuration programme</a> address at source, before an audit ever runs.</p>
 
-<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#f0f7ff;border:1px solid #c8dfff;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#003d82;"><strong>Need this at scale?</strong> <a href="../services/catalog/web-accessibility-eaa-wcag.html">Web Accessibility Audit (EAA / WCAG 2.2)</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Remediation order</h2>
+<div class="conversion-bridge" style="margin:24px 0;padding:16px;background:#F0FAF7;border:1px solid #C7E5DE;border-radius:8px;"><p style="margin:0 0 8px;font-size:14px;color:#134E4A;"><strong>Need this at scale?</strong> <a href="../services/catalog/web-accessibility-eaa-wcag.html">Web Accessibility Audit (EAA / WCAG 2.2)</a> handles it — or <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise & Higher-Ed Managed Services</a> for dedicated engineering with a 30-minute SLA.</p></div><h2>Remediation order</h2>
 <p>Remediation is sequenced, not alphabetical:</p>
 <ol>
 <li><strong>Critical first:</strong> anything blocking checkout, payment, registration or contact submission — keyboard traps, contrast failures on primary CTAs, unlabelled form fields. These are blocker findings; they block revenue and the audit in the same stroke.</li>

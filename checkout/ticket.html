@@ -39,7 +39,7 @@
       </a>
       <div class="flex items-center gap-2 text-xs font-semibold text-slate-500">
         <svg class="w-4 h-4 text-brand-forest" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        Secure checkout · 30-day money-back guarantee
+        <span data-i18n="page.checkoutTicket.badge">Secure checkout · 30-day money-back guarantee</span>
       </div>
     </div>
   </header>
@@ -51,35 +51,35 @@
       <div class="lg:col-span-5 space-y-5">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-brand-forest text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          Ticket created · 30-Min Priority SLA armed
+          <span data-i18n="page.checkoutTicket.slaBadge">Ticket created · 30-Min Priority SLA armed</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Your request is in the queue. Pay to start work now.</h1>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight" data-i18n="page.checkoutTicket.title">Your request is in the queue. Pay to start work now.</h1>
         <p class="text-slate-600 text-sm leading-relaxed">
-          A real engineer has been notified. Payment starts the clock immediately — the 30-minute first-response SLA applies from the moment the capture clears, and you get the ticket ID and engineer name before anything else is charged.
+          <span data-i18n="page.checkoutTicket.intro">A real engineer has been notified. Payment starts the clock immediately — the 30-minute first-response SLA applies from the moment the capture clears, and you get the ticket ID and engineer name before anything else is charged.
         </p>
 
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ticket ID</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="page.track.idLabel">Ticket ID</span>
             <span id="ticket-id" class="font-mono text-sm font-extrabold text-brand-forest bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">—</span>
           </div>
           <div id="ticket-desc-row" class="hidden">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Requested scope</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="page.checkoutTicket.requestedScope">Requested scope</span>
             <p id="ticket-desc" class="text-sm font-bold text-slate-900 mt-0.5"></p>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Status</span>
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Awaiting payment</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="page.checkoutTicket.status">Status</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200" data-i18n="page.checkoutTicket.awaitingPayment">Awaiting payment</span>
           </div>
           <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Ad click reference</span>
-            <span id="gclid-ref" class="font-mono text-[11px] text-slate-500">detected automatically</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500" data-i18n="page.checkoutTicket.adRef">Ad click reference</span>
+            <span id="gclid-ref" class="font-mono text-[11px] text-slate-500" data-i18n="page.checkoutTicket.detectedAuto">detected automatically</span>
           </div>
           <div class="pt-3 border-t border-slate-100">
-            <p class="text-[11px] text-slate-500 leading-relaxed">Questions before paying? Teams chatAnswers are free — the engineer replies before you spend anything.</p>
+            <p class="text-[11px] text-slate-500 leading-relaxed" data-i18n="page.checkoutTicket.questions">Questions before paying? Teams chatAnswers are free — the engineer replies before you spend anything.</p>
             <div class="flex flex-wrap gap-2 mt-2.5">
               <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Teams chat</a>
-              <a href="../track-ticket.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Track this ticket</a>
+              <a href="../track-ticket.html" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition" data-i18n="page.checkoutTicket.trackThis">Track this ticket</a>
             </div>
           </div>
         </div>
@@ -90,36 +90,36 @@
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
           <div class="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
-              <h2 class="text-lg font-bold">Payment</h2>
-              <p class="text-xs text-slate-500">Server-verified price · PayPal settlement in USD</p>
+              <h2 class="text-lg font-bold" data-i18n="page.checkoutTicket.payment">Payment</h2>
+              <p class="text-xs text-slate-500" data-i18n="page.checkoutTicket.serverVerified">Server-verified price · PayPal settlement in USD</p>
             </div>
-            <span id="mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Demo mode · no live payments</span>
+            <span id="mode-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200" data-i18n="page.checkoutTicket.demoMode">Demo mode · no live payments</span>
           </div>
 
           <!-- tier picker -->
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">Service tier</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="page.checkoutTicket.serviceTier">Service tier</label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="tier-cards">
               <button type="button" data-tier="29" data-label="30-Min Emergency Fix" onclick="pickTier(this)" class="tier-card text-left border rounded-xl p-3.5 transition hover:border-brand-teal">
-                <div class="flex items-center justify-between"><span class="text-sm font-bold">Emergency Fix</span><span class="text-sm font-extrabold text-brand-forest">$29</span></div>
-                <p class="text-xs text-slate-500 mt-0.5">30-minute triage, one focused fix.</p>
+                <div class="flex items-center justify-between"><span class="text-sm font-bold" data-i18n="page.checkoutTicket.tierEmergency">Emergency Fix</span><span class="text-sm font-extrabold text-brand-forest">$29</span></div>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="page.checkoutTicket.tierEmergencyDesc">30-minute triage, one focused fix.</p>
               </button>
               <button type="button" data-tier="50" data-label="Speed & Security Audit" onclick="pickTier(this)" class="tier-card text-left border rounded-xl p-3.5 transition hover:border-brand-teal">
-                <div class="flex items-center justify-between"><span class="text-sm font-bold">Speed & Security Audit</span><span class="text-sm font-extrabold text-brand-forest">$50</span></div>
-                <p class="text-xs text-slate-500 mt-0.5">Core Web Vitals + hardening report.</p>
+                <div class="flex items-center justify-between"><span class="text-sm font-bold" data-i18n="page.checkoutTicket.tierAudit">Speed & Security Audit</span><span class="text-sm font-extrabold text-brand-forest">$50</span></div>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="page.checkoutTicket.tierAuditDesc">Core Web Vitals + hardening report.</p>
               </button>
               <button type="button" data-tier="100" data-label="Priority Rescue / Care Setup" onclick="pickTier(this)" class="tier-card text-left border rounded-xl p-3.5 transition hover:border-brand-teal">
-                <div class="flex items-center justify-between"><span class="text-sm font-bold">Priority Rescue</span><span class="text-sm font-extrabold text-brand-forest">$100</span></div>
-                <p class="text-xs text-slate-500 mt-0.5">Full recovery + care plan setup.</p>
+                <div class="flex items-center justify-between"><span class="text-sm font-bold" data-i18n="page.checkoutTicket.tierRescue">Priority Rescue</span><span class="text-sm font-extrabold text-brand-forest">$100</span></div>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="page.checkoutTicket.tierRescueDesc">Full recovery + care plan setup.</p>
               </button>
             </div>
-            <p class="text-xs text-slate-500 mt-2">Enterprise, WooCommerce, SFMC/HubSpot or custom scope? <a href="../lp/higher-ed-enterprise-it.html" class="text-brand-teal font-semibold hover:underline">Request a custom quote</a> — the price is confirmed in writing before any payment.</p>
+            <p class="text-xs text-slate-500 mt-2"><span data-i18n="page.checkoutTicket.customQuotePre">Enterprise, WooCommerce, SFMC/HubSpot or custom scope?</span> <a href="../lp/higher-ed-enterprise-it.html" class="text-brand-teal font-semibold hover:underline" data-i18n="page.checkoutTicket.customQuoteLink">Request a custom quote</a><span data-i18n="page.checkoutTicket.customQuotePost"> — the price is confirmed in writing before any payment.</span></p>
           </div>
 
           <!-- summary -->
           <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex items-center justify-between">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Amount due</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block" data-i18n="page.checkoutTicket.amountDue">Amount due</span>
               <span id="amount-label" class="text-xs text-slate-600">Emergency Fix · $29.00</span>
             </div>
             <span id="amount-due" class="text-2xl font-extrabold text-brand-slate">$29.00</span>
@@ -129,17 +129,17 @@
           <div class="space-y-3">
             <details class="group">
               <summary class="list-none cursor-pointer w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-300 text-slate-600 text-xs font-semibold text-center transition hover:bg-slate-50">
-                Testing only — run a demo capture with no money
+                <span data-i18n="page.checkoutTicket.testingOnly">Testing only — run a demo capture with no money</span>
               </summary>
               <button type="button" onclick="simulatePayment()" class="mt-2 w-full py-3 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center gap-2">
-                Demo capture — nothing is charged, ticket is NOT marked paid
+                <span data-i18n="page.checkoutTicket.demoCaptureBtn">Demo capture — nothing is charged, ticket is NOT marked paid</span>
               </button>
             </details>
             <a id="paypal-link" href="https://www.paypal.com/paypalme/RelyStackSupport/29.00USD" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z" opacity=".0"/><path d="M18. Documentary 337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553H7.076z" opacity=".0"/></svg>
-              Pay with PayPal
+              <span data-i18n="checkout.payWithPaypal">Pay with PayPal</span>
             </a>
-            <p class="text-[11px] text-slate-500 text-center leading-relaxed">Live PayPal Smart Buttons replace the direct link the moment the PayPal app credentials are connected. The price on this page is locked to the tier you selected — a server-verified order is created before the button opens.</p>
+            <p class="text-[11px] text-slate-500 text-center leading-relaxed" data-i18n="page.checkoutTicket.smartButtonsNote">Live PayPal Smart Buttons replace the direct link the moment the PayPal app credentials are connected. The price on this page is locked to the tier you selected — a server-verified order is created before the button opens.</p>
           </div>
 
           <!-- receipt (after simulate) -->
@@ -149,11 +149,11 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
               </div>
               <div class="flex-1">
-                <h3 class="text-sm font-extrabold text-slate-800">Demo capture — no money was charged</h3>
-                <p class="text-xs text-slate-600 mt-1">Reference <span id="receipt-txn" class="font-mono font-bold"></span>. This did <b>not</b> take a payment and your ticket has <b>not</b> been marked paid. Use the PayPal button above to actually pay. Reference for tracking:</p>
+                <h3 class="text-sm font-extrabold text-slate-800" data-i18n="page.checkoutTicket.receiptTitle">Demo capture — no money was charged</h3>
+                <p class="text-xs text-slate-600 mt-1"><span data-i18n="page.checkoutTicket.receiptRef">Reference </span><span id="receipt-txn" class="font-mono font-bold"></span><span data-i18n="page.checkoutTicket.receiptA">. This did </span><b>not</b><span data-i18n="page.checkoutTicket.receiptB"> take a payment and your ticket has </span><b>not</b><span data-i18n="page.checkoutTicket.receiptC"> been marked paid. Use the PayPal button above to actually pay. Reference for tracking:</span></p>
                 <div class="flex flex-wrap gap-2 mt-3">
-                  <a href="../track-ticket.html" class="px-3.5 py-2 rounded-xl bg-brand-forest text-white text-xs font-bold transition hover:bg-brand-forestDark">Track this ticket</a>
-                  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold transition hover:bg-slate-50">Message the engineer</a>
+                  <a href="../track-ticket.html" class="px-3.5 py-2 rounded-xl bg-brand-forest text-white text-xs font-bold transition hover:bg-brand-forestDark" data-i18n="page.checkoutTicket.trackThis">Track this ticket</a>
+                  <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold transition hover:bg-slate-50" data-i18n="page.checkoutTicket.messageEngineer">Message the engineer</a>
                 </div>
               </div>
             </div>
@@ -165,8 +165,8 @@
 
   <footer class="bg-white border-t border-slate-200 py-5">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-      <span>© 2026 RelyStack. Self-hosted WordPress, IT services & agentic AI.</span>
-      <span class="flex gap-4"><a href="../privacy-policy.html" class="hover:text-brand-forest">Privacy Policy</a><a href="../terms.html" class="hover:text-brand-forest">Terms</a></span>
+      <span data-i18n="footer.copyright">© 2026 RelyStack. Self-hosted WordPress, IT services & agentic AI.</span>
+      <span class="flex gap-4"><a href="../privacy-policy.html" class="hover:text-brand-forest" data-i18n="footer.privacyPolicy">Privacy Policy</a><a href="../terms.html" class="hover:text-brand-forest" data-i18n="footer.terms">Terms</a></span>
     </div>
   </footer>
 

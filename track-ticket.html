@@ -39,27 +39,27 @@
         </svg>
         <span class="font-extrabold text-lg tracking-tight">Rely<span class="text-brand-forest">Stack</span></span>
       </a>
-      <span class="text-xs font-semibold text-slate-500">Ticket tracker</span>
+      <span class="text-xs font-semibold text-slate-500" data-i18n="page.track.badge">Ticket tracker</span>
     </div>
   </header>
 
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-    <h1 class="text-2xl font-extrabold tracking-tight">Track your request</h1>
+    <h1 class="text-2xl font-extrabold tracking-tight" data-i18n="page.track.title">Track your request</h1>
     <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
-      Enter the ticket ID and the email you used. You see only your own request — no other client's data is ever shown. No password needed.
+      <span data-i18n="page.track.intro">Enter the ticket ID and the email you used. You see only your own request — no other client's data is ever shown. No password needed.</span>
     </p>
 
     <form id="track-form" class="mt-6 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return lookup(event)">
       <div>
-        <label for="t-id" class="block text-xs font-semibold text-slate-700 mb-1">Ticket ID</label>
-        <input id="t-id" type="text" required placeholder="WPS-20261204-0001" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        <label for="t-id" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.track.idLabel">Ticket ID</label>
+        <input id="t-id" type="text" required placeholder="WPS-20261204-0001" data-i18n-attr="placeholder:page.track.idPh" class="w-full px-3.5 py-2.5 text-sm font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
       </div>
       <div>
-        <label for="t-email" class="block text-xs font-semibold text-slate-700 mb-1">Email you used</label>
-        <input id="t-email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+        <label for="t-email" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.track.emailLabel">Email you used</label>
+        <input id="t-email" type="email" required placeholder="you@company.com" data-i18n-attr="placeholder:page.track.emailPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
       </div>
       <div class="sm:col-span-2 flex justify-end">
-        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition">Track ticket</button>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition"><span data-i18n="page.track.lookup">Track ticket</span></button>
       </div>
     </form>
 
@@ -76,48 +76,48 @@
           <span id="r-badge"></span>
         </div>
         <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 text-xs">
-          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Created</dt><dd id="r-created" class="font-bold mt-0.5"></dd></div>
-          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Priority</dt><dd id="r-priority" class="font-bold mt-0.5"></dd></div>
-          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Attribution</dt><dd id="r-gclid" class="font-mono mt-0.5 text-[11px]"></dd></div>
-          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]">Payment</dt><dd id="r-pay" class="font-bold mt-0.5 text-brand-forest">Verified at capture</dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]" data-i18n="page.track.created">Created</dt><dd id="r-created" class="font-bold mt-0.5"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]" data-i18n="page.track.priority">Priority</dt><dd id="r-priority" class="font-bold mt-0.5"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]" data-i18n="page.track.attribution">Attribution</dt><dd id="r-gclid" class="font-mono mt-0.5 text-[11px]"></dd></div>
+          <div><dt class="text-slate-500 font-semibold uppercase tracking-wider text-[11px]" data-i18n="page.track.payment">Payment</dt><dd id="r-pay" class="font-bold mt-0.5 text-brand-forest" data-i18n="page.track.payVerified">Verified at capture</dd></div>
         </dl>
         <div id="r-pay-action" class="hidden mt-5"></div>
         <div class="mt-5">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Description</h3>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2" data-i18n="page.track.description">Description</h3>
           <p id="r-desc" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line"></p>
         </div>
       </div>
 
       <!-- status timeline -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Progress</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4" data-i18n="page.track.progress">Progress</h3>
         <ol id="r-steps" class="space-y-3"></ol>
       </div>
 
       <!-- secure message box -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Share staging or WP credentials securely</h3>
-        <p class="text-xs text-slate-500 mb-3">Stored on our ticket server and visible only to the assigned engineer. Never send passwords by email or Teams.</p>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="page.track.credsTitle">Share staging or WP credentials securely</h3>
+        <p class="text-xs text-slate-500 mb-3" data-i18n="page.track.credsBody">Stored on our ticket server and visible only to the assigned engineer. Never send passwords by email or Teams.</p>
         <form onsubmit="return sendNote(event)" class="flex gap-2">
-          <input id="note-input" type="text" required placeholder="Staging URL + user, or the error text you just saw…" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap">Send securely</button>
+          <input id="note-input" type="text" required placeholder="Staging URL + user, or the error text you just saw…" data-i18n-attr="placeholder:page.track.credsPh" class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition whitespace-nowrap" data-i18n="page.track.credsSend">Send securely</button>
         </form>
-        <p class="text-[11px] text-slate-400 mt-2">Delivery is recorded against this ticket in the ops console.</p>
+        <p class="text-[11px] text-slate-400 mt-2" data-i18n="page.track.credsNote">Delivery is recorded against this ticket in the ops console.</p>
       </div>
     </section>
   
   <!-- ── your previous requests (own tickets only) ── -->
   <section id="my-requests" class="mt-10">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 class="text-lg font-extrabold tracking-tight">Your previous requests</h2>
-      <p class="mt-1 text-sm text-slate-500">Enter the email you used. You see only the requests filed under that address &mdash; no one else&rsquo;s data is shown.</p>
+      <h2 class="text-lg font-extrabold tracking-tight" data-i18n="page.track.prevTitle">Your previous requests</h2>
+      <p class="mt-1 text-sm text-slate-500" data-i18n="page.track.prevDesc">Enter the email you used. You see only the requests filed under that address &mdash; no one else&rsquo;s data is shown.</p>
       <form id="claim-form" class="mt-4 flex flex-col sm:flex-row gap-3" onsubmit="return claimMyTickets(event)">
-        <input id="claim-email" type="email" required autocomplete="email" placeholder="you@company.com"
+        <input id="claim-email" type="email" required autocomplete="email" placeholder="you@company.com" data-i18n-attr="placeholder:page.track.emailPh"
                class="flex-1 px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
-        <button type="submit" class="shrink-0 px-5 py-2.5 rounded-xl bg-brand-slate hover:bg-black text-white text-sm font-bold transition">Show my requests</button>
+        <button type="submit" class="shrink-0 px-5 py-2.5 rounded-xl bg-brand-slate hover:bg-black text-white text-sm font-bold transition" data-i18n="page.ticketForm.showRequests">Show my requests</button>
       </form>
       <div id="my-tickets" class="mt-5 space-y-3" aria-live="polite">
-        <p class="text-xs text-slate-600">Your requests appear here once we match the address you used.</p>
+        <p class="text-xs text-slate-600" data-i18n="page.ticketForm.emptyHint">Your requests appear here once we match the address you used.</p>
       </div>
     </div>
   </section>
@@ -125,38 +125,38 @@
   <!-- ── create a new request ── -->
   <section id="new-ticket" class="mt-6">
     <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
-      <h2 class="text-lg font-extrabold tracking-tight">Create a new request</h2>
-      <p class="mt-1 text-sm text-slate-500">Need something new? Send it here and an engineer replies within 30 minutes, 24/7.</p>
+      <h2 class="text-lg font-extrabold tracking-tight" data-i18n="page.track.newTitle">Create a new request</h2>
+      <p class="mt-1 text-sm text-slate-500" data-i18n="page.track.newDesc">Need something new? Send it here and an engineer replies within 30 minutes, 24/7.</p>
       <form id="new-ticket-form" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4" onsubmit="return createTicket(event)" novalidate>
         <div>
-          <label for="n-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Your name</label>
-          <input id="n-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <label for="n-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="page.ticketForm.nameLabel">Your name</label>
+          <input id="n-name" name="name" type="text" autocomplete="name" placeholder="e.g. Sunita" data-i18n-attr="placeholder:page.ticketForm.namePh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
         </div>
         <div>
-          <label for="n-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Email address</label>
-          <input id="n-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <label for="n-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="page.ticketForm.emailLabel">Email address</label>
+          <input id="n-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" data-i18n-attr="placeholder:page.track.emailPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
         </div>
         <div class="sm:col-span-2">
-          <label for="n-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">What is wrong?</label>
-          <input id="n-subject" name="subject" type="text" required placeholder="e.g. White screen after an update" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <label for="n-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="page.ticketForm.subjectLabel">What is wrong?</label>
+          <input id="n-subject" name="subject" type="text" required placeholder="e.g. White screen after an update" data-i18n-attr="placeholder:page.ticketForm.subjectPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
         </div>
         <div class="sm:col-span-2">
-          <label for="n-desc" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Tell us a bit more</label>
-          <textarea id="n-desc" name="description" rows="3" required placeholder="What did you see? When did it start?" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea>
+          <label for="n-desc" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="page.ticketForm.descLabel">Tell us a bit more</label>
+          <textarea id="n-desc" name="description" rows="3" required placeholder="What did you see? When did it start?" data-i18n-attr="placeholder:page.ticketForm.descPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal"></textarea>
         </div>
         <div>
-          <label for="n-priority" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">How urgent is it?</label>
+          <label for="n-priority" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="page.ticketForm.urgencyLabel">How urgent is it?</label>
           <select id="n-priority" name="priority" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-teal">
-            <option value="normal">Normal</option><option value="low">Low &mdash; no rush</option>
-            <option value="high">High &mdash; the site is broken</option><option value="urgent">Urgent &mdash; losing orders</option>
+            <option value="normal" data-i18n="page.ticketForm.prioNormal">Normal</option><option value="low" data-i18n="page.track.prioLowEm">Low &mdash; no rush</option>
+            <option value="high" data-i18n="page.track.prioHighEm">High &mdash; the site is broken</option><option value="urgent" data-i18n="page.track.prioUrgentEm">Urgent &mdash; losing orders</option>
           </select>
         </div>
         <div>
-          <label for="n-site" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Website address <span class="font-medium normal-case tracking-normal text-slate-400">(optional)</span></label>
-          <input id="n-site" name="site_url" type="text" placeholder="https://yoursite.com" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+          <label for="n-site" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5"><span data-i18n="page.ticketForm.siteLabel">Website address</span> <span class="font-medium normal-case tracking-normal text-slate-400" data-i18n="page.track.siteOpt">(optional)</span></label>
+          <input id="n-site" name="site_url" type="text" placeholder="https://yoursite.com" data-i18n-attr="placeholder:page.ticketForm.sitePh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
         </div>
         <div class="sm:col-span-2 flex flex-wrap items-center gap-3 pt-1">
-          <button type="submit" id="new-ticket-btn" class="px-6 py-3 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition">Send my request</button>
+          <button type="submit" id="new-ticket-btn" class="px-6 py-3 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white text-sm font-bold shadow-sm transition" data-i18n="page.ticketForm.submit">Send my request</button>
           <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl border border-slate-300 text-brand-slate text-sm font-semibold hover:bg-slate-50 transition">Chat on Teams instead</a>
         </div>
       </form>

@@ -67,7 +67,7 @@ p,li { text-wrap: pretty; }
 .mega-search { width:min(340px,55vw); padding:9px 14px; border-radius:11px; border:1px solid rgba(255,255,255,.18);
   background:rgba(255,255,255,.06); color:#fff; font:inherit; font-size:13px; outline:none;
   transition:border .2s ease, box-shadow .2s ease; }
-.mega-search:focus { border-color:rgba(41,151,255,.6); box-shadow:0 0 0 3px rgba(41,151,255,.15); }
+.mega-search:focus { border-color:rgba(13,148,136,.6); box-shadow:0 0 0 3px rgba(13,148,136,.15); }
 .mega-search::placeholder { color:rgba(255,255,255,.45); }
 .mega-collapse { border:1px solid rgba(255,255,255,.2); background:transparent; color:rgba(255,255,255,.8);
   border-radius:980px; padding:7px 14px; cursor:pointer; font:inherit; font-size:11px; font-weight:500;
@@ -84,15 +84,15 @@ p,li { text-wrap: pretty; }
 .mega-tab { border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:rgba(255,255,255,.72);
   border-radius:980px; padding:5px 13px; cursor:pointer; font:inherit; font-size:11.5px; font-weight:500;
   white-space:nowrap; transition:all .16s ease; }
-.mega-tab:hover { border-color:rgba(41,151,255,.5); color:#fff; background:rgba(41,151,255,.12); }
+.mega-tab:hover { border-color:rgba(13,148,136,.5); color:#fff; background:rgba(13,148,136,.12); }
 .mega-tab.on { background:linear-gradient(135deg,#14B8A6,#0D9488); border-color:transparent; color:#fff; font-weight:600; }
 
 .mega-actions { display:flex; gap:6px; margin:8px 0 12px; flex-wrap:wrap; }
 .mega-actions a { color:#fff; text-decoration:none; font-size:11.5px; font-weight:500;
-  border:1px solid rgba(41,151,255,.35); padding:5px 13px; border-radius:980px;
-  background:linear-gradient(135deg,rgba(41,151,255,.12),rgba(139,92,246,.12)); transition:all .16s ease; }
-.mega-actions a:hover { background:linear-gradient(135deg,rgba(41,151,255,.25),rgba(139,92,246,.25));
-  border-color:rgba(41,151,255,.6); transform:translateY(-1px); }
+  border:1px solid rgba(13,148,136,.35); padding:5px 13px; border-radius:980px;
+  background:linear-gradient(135deg,rgba(13,148,136,.12),rgba(139,92,246,.12)); transition:all .16s ease; }
+.mega-actions a:hover { background:linear-gradient(135deg,rgba(13,148,136,.25),rgba(139,92,246,.25));
+  border-color:rgba(13,148,136,.6); transform:translateY(-1px); }
 
 /* ── category panels ── */
 .mega-cats { display:flex; flex-direction:column; gap:16px; }
@@ -108,7 +108,7 @@ p,li { text-wrap: pretty; }
   font-size:12.5px; line-height:1.35; border-radius:8px; border:1px solid transparent;
   background:rgba(255,255,255,.03); transition:all .14s ease;
   overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.mega-cat a:hover { color:#fff; background:rgba(41,151,255,.16); border-color:rgba(41,151,255,.4); }
+.mega-cat a:hover { color:#fff; background:rgba(13,148,136,.16); border-color:rgba(13,148,136,.4); }
 .mega-empty { color:rgba(255,255,255,.55); padding:36px 0; text-align:center; font-size:13px; }
 .mega-empty a { color:#14B8A6; }
 
@@ -129,7 +129,7 @@ p,li { text-wrap: pretty; }
 }
 
 /* ── CHAT handoff states (no dead-end errors) ── */
-.wps-mode { padding:10px 12px; font-size:.78rem; line-height:1.45; color:#0b3d75;
+.wps-mode { padding:10px 12px; font-size:.78rem; line-height:1.45; color:#134E4A;
   background:rgba(13,148,136,.09); border-bottom:1px solid rgba(13,148,136,.16); }
 .wps-mode-hidden { display:none; }
 .wps-handoff { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }

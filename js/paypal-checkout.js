@@ -692,7 +692,7 @@
       '.tpm-pp-fineprint{margin:0;font-size:12.5px;color:#475569}' +
       '.tpm-pp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;' +
       'border:0;background:linear-gradient(135deg,#0D9488,#0059b8);color:#fff;font-size:14px;font-weight:600;font-variation-settings:"wght" 600;' +
-      'text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(0,113,227,.32);transition:transform .16s cubic-bezier(.22,1.2,.36,1),box-shadow .2s}' +
+      'text-decoration:none;cursor:pointer;box-shadow:0 8px 24px rgba(13,148,136,.32);transition:transform .16s cubic-bezier(.22,1.2,.36,1),box-shadow .2s}' +
       '.tpm-pp-btn:hover{transform:translateY(-1px)}' +
       '.tpm-pp-btn.ghost{background:transparent;color:#0b1220;border:1px solid rgba(11,18,32,.22);box-shadow:none}' +
       '.tpm-pp-btn.quote{margin:4px 0}' +

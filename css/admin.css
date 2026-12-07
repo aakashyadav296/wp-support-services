@@ -15,7 +15,7 @@
 
 /* ── passcode gate ── */
 .adm-gate { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(1200px 600px at 50% -10%, rgba(41,151,255,.16), transparent), var(--bg); padding: 24px; }
+  background: radial-gradient(1200px 600px at 50% -10%, rgba(13,148,136,.16), transparent), var(--bg); padding: 24px; }
 .adm-gate-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);
   border-radius: 20px; padding: 34px 30px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .adm-gate-logo { margin-bottom: 14px; }
@@ -70,7 +70,7 @@
 .adm-session { text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
   padding: 11px 12px; cursor: pointer; color: var(--text); font: inherit; transition: border-color .15s ease; }
 .adm-session:hover { border-color: #33405a; }
-.adm-session.active { border-color: var(--accent); background: rgba(41,151,255,.09); }
+.adm-session.active { border-color: var(--accent); background: rgba(13,148,136,.09); }
 .adm-session b { display: block; font-size: 13px; }
 .adm-session-last { display: block; color: var(--muted); font-size: 12px; margin-top: 3px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -84,7 +84,7 @@
 .adm-msg p { margin: 0; font-size: 14px; }
 .adm-msg small { display: block; font-size: 10.5px; opacity: .55; margin-top: 4px; }
 .adm-msg-visitor { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
-.adm-msg-agent { align-self: flex-end; background: rgba(41,151,255,.16); border: 1px solid rgba(41,151,255,.4); }
+.adm-msg-agent { align-self: flex-end; background: rgba(13,148,136,.16); border: 1px solid rgba(13,148,136,.4); }
 
 .adm-reply { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .adm-reply textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
@@ -108,7 +108,7 @@
 .adm-table td small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 .adm-chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 980px; }
 .adm-chip-open { background: rgba(255,159,10,.16); color: var(--warn); }
-.adm-chip-in_progress { background: rgba(41,151,255,.16); color: var(--accent); }
+.adm-chip-in_progress { background: rgba(13,148,136,.16); color: var(--accent); }
 .adm-chip-resolved, .adm-chip-closed { background: rgba(48,209,88,.16); color: var(--ok); }
 
 .adm-foot { color: var(--muted); font-size: 12.5px; margin-top: 22px; text-align: center; }
@@ -147,7 +147,7 @@
 .adm-lead-status { background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
   border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 12px; cursor: pointer; }
 .adm-lead-status:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.adm-chip-new { background: rgba(41,151,255,.16); color: var(--accent); }
+.adm-chip-new { background: rgba(13,148,136,.16); color: var(--accent); }
 .adm-chip-contacted { background: rgba(255,159,10,.16); color: var(--warn); }
 .adm-chip-replied { background: rgba(48,209,88,.16); color: var(--ok); }
 .adm-chip-qualified { background: rgba(48,209,88,.28); color: var(--ok); font-weight: 700; }

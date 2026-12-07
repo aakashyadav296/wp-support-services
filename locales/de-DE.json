@@ -272,5 +272,61 @@
   "timezones": {
     "sla": "Ihre Ortszeit: {{time}}",
     "teamsCall": "Vereinbaren Sie ein Teams-Gespräch in Ihrer Zeitzone"
+  },
+  "tool": {
+    "crumb": {
+      "directory": "KI-Tools-Verzeichnis"
+    },
+    "kv": {
+      "freeTier": "Kostenloser Tarif",
+      "tags": "Tags",
+      "officialSite": "Offizielle Website",
+      "sourceCode": "Quellcode"
+    },
+    "badge": {
+      "added": "Hinzugefügt"
+    },
+    "alternatives": {
+      "heading": "Alternativen zum Vergleichen"
+    },
+    "actions": {
+      "back": "Zurück zum Verzeichnis"
+    },
+    "faq": {
+      "whatToKnow": ": Das Wichtigste",
+      "whatDoesItDo": "Was macht es?",
+      "alternatives": "Welche Alternativen gibt es?",
+      "whoReviews": "Wer prüft diese Einträge?"
+    },
+    "bridge": {
+      "title": "Soll das in Ihre WordPress-Website oder Ihr CRM integriert werden?",
+      "body": "Unsere Ingenieure installieren, konfigurieren und überwachen diese Tools für Sie – 30 Minuten Reaktionszeit, rund um die Uhr, mit schriftlichem Scope vor Beginn abrechnungsfähiger Arbeiten.",
+      "relatedService": "Zugehöriger Service →",
+      "freeDiagnosis": "Kostenlose Diagnose"
+    },
+    "search": {
+      "placeholder": "Ich möchte… WordPress-SEO automatisieren",
+      "aria": "Beschreiben Sie die Aufgabe in Ihren eigenen Worten",
+      "askAi": "✨ KI-Matcher fragen",
+      "askAiTitle": "Läuft lokal mit der in Chrome integrierten KI",
+      "submit": "+ Tool einreichen"
+    },
+    "filter": {
+      "pricing": "Preis:",
+      "category": "Kategorie:"
+    },
+    "sort": {
+      "label": "Sortierreihenfolge",
+      "trending": "Beliebt (Speicherungen)",
+      "newest": "Neueste Veröffentlichungen",
+      "az": "A–Z"
+    },
+    "grid": {
+      "loading": "Wird geladen…",
+      "loadingCatalog": "Katalog wird geladen…"
+    },
+    "savedBar": {
+      "ask": "Fragen Sie uns auf Teams nach der Einrichtung →"
+    }
   }
-}
+}
