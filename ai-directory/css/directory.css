@@ -102,10 +102,18 @@
 .dir-card .badge,.dir-card .cat{font-size:12px}
 .featured-flag{font-size:11px}
 
-/* prompt runner (tool modal) */
+/* prompt runner (tool modal) — self-contained colours: the modal is DARK, so
+   these controls hard-code their own palette instead of inheriting host vars
+   (dark-on-dark made the textarea and buttons unreadable). */
 .prompt-box{margin:0 0 4px}
-.prompt-text{width:100%;box-sizing:border-box;resize:vertical;min-height:74px;padding:10px 12px;border:1px solid var(--border,#d2d2d7);border-radius:10px;background:var(--card,#fff);color:var(--foreground,#0f172a);font:inherit;font-size:.85rem;line-height:1.45}
+.prompt-text{width:100%;box-sizing:border-box;resize:vertical;min-height:74px;padding:10px 12px;border:1px solid #2a3744;border-radius:10px;background:#f4f6fa;color:#0b1220;caret-color:#0b1220;font:inherit;font-size:.85rem;line-height:1.45}
+.prompt-text::selection{background:#0B7A70;color:#fff}
 .prompt-actions{display:flex;gap:8px;margin:8px 0 0;flex-wrap:wrap}
-.prompt-run,.prompt-copy{cursor:pointer}
-.prompt-result{margin:10px 0 0;padding:10px 12px;border:1px solid var(--border,#d2d2d7);border-radius:10px;background:var(--card,#fff);font-size:.85rem;line-height:1.5}
+.prompt-run,.prompt-copy{cursor:pointer;border-radius:980px;padding:8px 16px;font:inherit;font-size:.8rem;font-weight:600;border:1px solid transparent;transition:background .16s ease,border-color .16s ease}
+.prompt-run{background:#0B7A70;color:#fff;border-color:#0B7A70}
+.prompt-run:hover{background:#08655C;border-color:#08655C}
+.prompt-copy{background:transparent;color:#5EEAD4;border-color:#2dd4bf}
+.prompt-copy:hover{background:rgba(45,212,191,.12)}
+.prompt-result{margin:10px 0 0;padding:10px 12px;border:1px solid #2a3744;border-radius:10px;background:#0d141b;color:#e6edf3;font-size:.85rem;line-height:1.5}
 .prompt-result .prompt-answer{margin-top:8px;white-space:pre-wrap}
+.prompt-result a{color:#5EEAD4}
