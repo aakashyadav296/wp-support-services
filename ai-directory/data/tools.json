@@ -18,7 +18,8 @@
   "github_repo": "https://github.com/wp-cli/wp-cli",
   "release_date": "2011-06-01",
   "saves_count": 1841,
-  "featured": true
+  "featured": true,
+  "prompt": "Using WP-CLI (Command-line interface for WordPress: update plugins, manage users, run db queries, automate anything via SSH) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t002",
@@ -39,7 +40,8 @@
   "github_repo": "",
   "release_date": "2026-11-28",
   "saves_count": 612,
-  "featured": false
+  "featured": false,
+  "prompt": "Using wp-config Security Generator (Generate wp-config.php constants with unique salts, DISALLOW_FILE_EDIT and FORCE_SSL_ADMIN defaults) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t003",
@@ -60,7 +62,8 @@
   "github_repo": "",
   "release_date": "2026-12-02",
   "saves_count": 498,
-  "featured": true
+  "featured": true,
+  "prompt": "Using .htaccess Rule Generator (Build Apache rewrite rules for HTTPS redirect, gzip/brotli, WordPress permalinks and security headers) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t004",
@@ -81,7 +84,8 @@
   "github_repo": "",
   "release_date": "2026-12-01",
   "saves_count": 371,
-  "featured": false
+  "featured": false,
+  "prompt": "Using robots.txt Builder (Point-by-point robots.txt builder with search-engine presets and an AI-crawler block list) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t005",
@@ -101,7 +105,8 @@
   "github_repo": "",
   "release_date": "2025-04-11",
   "saves_count": 288,
-  "featured": false
+  "featured": false,
+  "prompt": "Using XML Sitemap Checker (Validate sitemap.xml structure, URL count, and lastmod freshness against the sitemaps protocol) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t006",
@@ -122,7 +127,8 @@
   "github_repo": "",
   "release_date": "2025-09-03",
   "saves_count": 356,
-  "featured": false
+  "featured": false,
+  "prompt": "Using WooCommerce Schema JSON-LD Generator (Generate Product, Offer, AggregateRating and Review schema for WooCommerce product pages) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t007",
@@ -142,7 +148,8 @@
   "github_repo": "",
   "release_date": "2025-01-27",
   "saves_count": 147,
-  "featured": false
+  "featured": false,
+  "prompt": "Using PHP Snippet Syntax Validator (Paste a PHP snippet and catch syntax errors and common wpdb misuse before it reaches functions.php) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t008",
@@ -163,7 +170,8 @@
   "github_repo": "https://github.com/WordPress/gutenberg-examples",
   "release_date": "2020-09-15",
   "saves_count": 276,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Gutenberg Block Boilerplate (Scaffold a custom block with block.json, edit/save components and registration in one command) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t009",
@@ -183,7 +191,8 @@
   "github_repo": "",
   "release_date": "2024-05-19",
   "saves_count": 203,
-  "featured": false
+  "featured": false,
+  "prompt": "Using theme.json Validator (Check theme.json against the WordPress schema and preview the generated presets and custom properties) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t010",
@@ -203,7 +212,8 @@
   "github_repo": "",
   "release_date": "2023-08-08",
   "saves_count": 134,
-  "featured": false
+  "featured": false,
+  "prompt": "Using WordPress Multisite Network Tools (Scripts to audit subsites, list plugin activation across a network and enforce governance defaults) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t011",
@@ -224,7 +234,8 @@
   "github_repo": "",
   "release_date": "2024-11-02",
   "saves_count": 112,
-  "featured": false
+  "featured": false,
+  "prompt": "Using WordPress Nonce Generator (Create and verify nonces for forms and AJAX with configurable action strings and lifetimes) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t012",
@@ -244,7 +255,8 @@
   "github_repo": "",
   "release_date": "2024-03-22",
   "saves_count": 173,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Database Prefix Randomizer (Generate a non-default wp_ table prefix and produce the migration SQL with a rollback path) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t013",
@@ -265,7 +277,8 @@
   "github_repo": "",
   "release_date": "2011-05-21",
   "saves_count": 459,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Security Key Salt Generator (Fetch fresh cryptographic salts from the official WordPress secret-key service, 64 characters each) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t014",
@@ -285,7 +298,8 @@
   "github_repo": "",
   "release_date": "2023-06-30",
   "saves_count": 96,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Permalink Regex Tester (Test rewrite structure patterns against sample slugs before they go live on a production site) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t015",
@@ -305,7 +319,8 @@
   "github_repo": "https://github.com/wpscanteam/wpscan",
   "release_date": "2013-12-06",
   "saves_count": 421,
-  "featured": false
+  "featured": false,
+  "prompt": "Using wp-content Path Scanner (Static scan of a codebase for writable paths, eval() usage and direct file access patterns) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t016",
@@ -325,7 +340,8 @@
   "github_repo": "",
   "release_date": "2025-02-17",
   "saves_count": 189,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Plugin Conflict Checker (Isolate which plugin causes a failure by bisecting the active set on a staging clone) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t017",
@@ -345,7 +361,8 @@
   "github_repo": "",
   "release_date": "2014-01-11",
   "saves_count": 534,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Custom Post Type Generator (Generate register_post_type() code with proper labels, capabilities and rewrite rules) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t018",
@@ -365,7 +382,8 @@
   "github_repo": "",
   "release_date": "2014-02-09",
   "saves_count": 311,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Taxonomy Generator (Register custom taxonomies with correct capabilities, rewrite slugs and show_in_rest flags) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t019",
@@ -386,7 +404,8 @@
   "github_repo": "",
   "release_date": "2021-07-14",
   "saves_count": 222,
-  "featured": false
+  "featured": false,
+  "prompt": "Using WordPress REST API Endpoint Tester (Send GET/POST to any REST route with auth headers and inspect the JSON response shape) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t020",
@@ -406,7 +425,8 @@
   "github_repo": "",
   "release_date": "2022-04-05",
   "saves_count": 163,
-  "featured": false
+  "featured": false,
+  "prompt": "Using WP-Cron Schedule Builder (Build custom cron intervals, spring scheduled events and validate the server cron setup) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t021",
@@ -426,7 +446,8 @@
   "github_repo": "",
   "release_date": "2023-10-26",
   "saves_count": 128,
-  "featured": false
+  "featured": false,
+  "prompt": "Using User Role Capability Matrix (Map roles to capabilities and spot which roles hold manage_options or edit_plugins) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t022",
@@ -446,7 +467,8 @@
   "github_repo": "",
   "release_date": "2024-08-13",
   "saves_count": 97,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Media Library Size Estimator (Estimate uploads folder size, find the heaviest images and calculate WebP savings) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t023",
@@ -467,7 +489,8 @@
   "github_repo": "",
   "release_date": "2024-06-21",
   "saves_count": 204,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Image Alt Text Scanner (Crawl a page and list every image missing an alt attribute with suggested text from context) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t024",
@@ -487,7 +510,8 @@
   "github_repo": "",
   "release_date": "2023-01-19",
   "saves_count": 376,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Meta Description Length Checker (Pixel-perfect meta description length with SERP preview and truncation warnings) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t025",
@@ -507,7 +531,8 @@
   "github_repo": "",
   "release_date": "2024-12-01",
   "saves_count": 221,
-  "featured": false
+  "featured": false,
+  "prompt": "Using functions.php Snippet Pack (Bundled safe functions.php snippets: disable XML-RPC, hide version, limit revisions, disable file edit) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t026",
@@ -528,7 +553,8 @@
   "github_repo": "https://github.com/openclaw",
   "release_date": "2025-02-11",
   "saves_count": 264,
-  "featured": true
+  "featured": true,
+  "prompt": "Using OpenClaw (Open-source agent framework for building multi-agent automations with tool use and human review gates) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t027",
@@ -549,7 +575,8 @@
   "github_repo": "https://github.com/Mintplex-Labs/AnythingLLM",
   "release_date": "2023-09-22",
   "saves_count": 892,
-  "featured": true
+  "featured": true,
+  "prompt": "Using AnythingLLM (All-in-one local AI app: chat with documents, build agents, embed, no cloud account required) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t028",
@@ -570,7 +597,8 @@
   "github_repo": "https://github.com/n8n-io/n8n",
   "release_date": "2019-10-01",
   "saves_count": 1204,
-  "featured": true
+  "featured": true,
+  "prompt": "Using n8n (Workflow automation with 400+ nodes, webhooks and AI nodes, self-hosted or fair-code cloud) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t029",
@@ -591,7 +619,8 @@
   "github_repo": "https://github.com/langchain-ai/langchain",
   "release_date": "2022-10-17",
   "saves_count": 987,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LangChain (Framework for LLM applications: chains, agents, retrieval and tool calling in Python/TS) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t030",
@@ -611,7 +640,8 @@
   "github_repo": "https://github.com/crewAIInc/crewAI",
   "release_date": "2023-11-08",
   "saves_count": 706,
-  "featured": false
+  "featured": false,
+  "prompt": "Using CrewAI (Role-playing autonomous agent framework where crews of agents collaborate on tasks) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t031",
@@ -631,7 +661,8 @@
   "github_repo": "https://github.com/microsoft/autogen",
   "release_date": "2023-09-25",
   "saves_count": 658,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Microsoft AutoGen (Multi-agent conversation framework for building LLM workflows that talk to each other) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t032",
@@ -651,7 +682,8 @@
   "github_repo": "https://github.com/openai/openai-agents-python",
   "release_date": "2025-03-11",
   "saves_count": 412,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OpenAI Agents SDK (Minimal SDK for agent loops, handoffs, guardrails and tool use, model-agnostic) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t033",
@@ -672,7 +704,8 @@
   "github_repo": "https://github.com/modelcontextprotocol/servers",
   "release_date": "2024-12-05",
   "saves_count": 318,
-  "featured": false
+  "featured": false,
+  "prompt": "Using MCP Filesystem Server (Reference MCP server giving agents scoped file read/write within allowed directories) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t034",
@@ -692,7 +725,8 @@
   "github_repo": "https://github.com/modelcontextprotocol/servers",
   "release_date": "2025-01-22",
   "saves_count": 268,
-  "featured": false
+  "featured": false,
+  "prompt": "Using MCP GitHub Server (Let agents read repos, issues, PRs and file trees through MCP with a scoped token) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t035",
@@ -713,7 +747,8 @@
   "github_repo": "https://github.com/modelcontextprotocol/servers",
   "release_date": "2025-01-15",
   "saves_count": 221,
-  "featured": false
+  "featured": false,
+  "prompt": "Using MCP PostgreSQL Server (Read-only schema inspection and parameterized query execution for agents over Postgres) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t036",
@@ -734,7 +769,8 @@
   "github_repo": "https://github.com/modelcontextprotocol/servers",
   "release_date": "2025-02-02",
   "saves_count": 197,
-  "featured": false
+  "featured": false,
+  "prompt": "Using MCP Brave Search Server (Web and local search for agents through the Brave Search API with a free-tier key) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t037",
@@ -755,7 +791,8 @@
   "github_repo": "https://github.com/langfuse/langfuse",
   "release_date": "2023-05-30",
   "saves_count": 463,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Langfuse (Open-source LLM observability: traces, evals, prompt versioning and cost tracking) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t038",
@@ -775,7 +812,8 @@
   "github_repo": "",
   "release_date": "2023-06-01",
   "saves_count": 381,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LangSmith (Debugging and monitoring platform for LLM chains with datasets and evaluation runs) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t039",
@@ -796,7 +834,8 @@
   "github_repo": "https://github.com/ollama/ollama",
   "release_date": "2023-07-18",
   "saves_count": 2103,
-  "featured": true
+  "featured": true,
+  "prompt": "Using Ollama (Run open models locally with one command: Llama, Qwen, Gemma, Mistral and friends) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t040",
@@ -817,7 +856,8 @@
   "github_repo": "",
   "release_date": "2023-06-14",
   "saves_count": 1673,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LM Studio (Desktop app to discover, download and run local models with an OpenAI-compatible server) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t041",
@@ -838,7 +878,8 @@
   "github_repo": "https://github.com/nomic-ai/gpt4all",
   "release_date": "2023-03-21",
   "saves_count": 921,
-  "featured": false
+  "featured": false,
+  "prompt": "Using GPT4All (Privacy-first local chatbot that runs on consumer hardware and indexes private documents) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t042",
@@ -859,7 +900,8 @@
   "github_repo": "https://github.com/janhq/jan",
   "release_date": "2023-08-27",
   "saves_count": 587,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Jan (Open-source local ChatGPT alternative with a clean desktop UI and model marketplace) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t043",
@@ -881,7 +923,8 @@
   "github_repo": "https://github.com/ggml-org/llama.cpp",
   "release_date": "2023-03-10",
   "saves_count": 1354,
-  "featured": false
+  "featured": false,
+  "prompt": "Using llama.cpp (GGUF inference in plain C/C++: run quantized models on CPU, Apple Silicon or CUDA) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t044",
@@ -902,7 +945,8 @@
   "github_repo": "https://github.com/vllm-project/vllm",
   "release_date": "2023-06-28",
   "saves_count": 722,
-  "featured": false
+  "featured": false,
+  "prompt": "Using vLLM (High-throughput serving engine with PagedAttention and continuous batching for self-hosted models) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t045",
@@ -923,7 +967,8 @@
   "github_repo": "https://github.com/continuedev/continue",
   "release_date": "2023-07-31",
   "saves_count": 836,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Continue (Open-source autopilot for VS Code and JetBrains with local or cloud models) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t046",
@@ -943,7 +988,8 @@
   "github_repo": "",
   "release_date": "2022-12-01",
   "saves_count": 801,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Codeium (Free AI code completion and chat across 70+ editors with unlimited use on the individual plan) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t047",
@@ -964,7 +1010,8 @@
   "github_repo": "",
   "release_date": "2021-02-17",
   "saves_count": 932,
-  "featured": false
+  "featured": false,
+  "prompt": "Using JSON Formatter and Diff (Format, minify, validate and diff JSON with a tree view and JSONPath queries) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t048",
@@ -985,7 +1032,8 @@
   "github_repo": "",
   "release_date": "2015-04-09",
   "saves_count": 1103,
-  "featured": false
+  "featured": false,
+  "prompt": "Using JWT Decoder (Decode header, payload and signature parts, verify expiry and spot weak algorithm choices) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t049",
@@ -1005,7 +1053,8 @@
   "github_repo": "",
   "release_date": "2022-11-05",
   "saves_count": 874,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Regex Tester (Test patterns against sample text with live match highlighting, groups and common pattern library) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t050",
@@ -1026,7 +1075,8 @@
   "github_repo": "",
   "release_date": "2021-09-14",
   "saves_count": 561,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Curl to Fetch Converter (Convert a curl command into fetch() code with the right headers, body and credentials options) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t051",
@@ -1047,7 +1097,8 @@
   "github_repo": "",
   "release_date": "2020-06-23",
   "saves_count": 648,
-  "featured": false
+  "featured": false,
+  "prompt": "Using SQL Formatter (Beautify minified SQL with dialect-aware keywords, identifier casing and indentation) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t052",
@@ -1068,7 +1119,8 @@
   "github_repo": "https://github.com/adnanh/webhook",
   "release_date": "2017-08-11",
   "saves_count": 1024,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Webhook Payload Inspector (Generate a temporary webhook URL, capture requests and inspect headers, body and retries) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t053",
@@ -1089,7 +1141,8 @@
   "github_repo": "https://github.com/GoogleChromeLabs/squoosh",
   "release_date": "2018-11-15",
   "saves_count": 2417,
-  "featured": true
+  "featured": true,
+  "prompt": "Using Squoosh (Compress and compare images in the browser with WebP, AVIF and MozJPEG, fully local) - give me the exact steps to run it on my site's pages and measure the Core Web Vitals before/after."
  },
  {
   "id": "t054",
@@ -1110,7 +1163,8 @@
   "github_repo": "https://github.com/jakearchibald/svgomg",
   "release_date": "2015-03-19",
   "saves_count": 688,
-  "featured": false
+  "featured": false,
+  "prompt": "Using SVGOMG (SVG optimizer with visual diff, precision controls and preset export of production-ready files) - give me the exact steps to run it on my site's pages and measure the Core Web Vitals before/after."
  },
  {
   "id": "t055",
@@ -1131,13 +1185,14 @@
   "github_repo": "",
   "release_date": "2021-01-27",
   "saves_count": 734,
-  "featured": false
+  "featured": false,
+  "prompt": "Using UTM Campaign URL Builder (Build tagged URLs with required/optional params, click-level validation and a QR export) - build one complete worked example for a WordPress services campaign, with every field filled in."
  },
  {
   "id": "t056",
   "slug": "rsa-headline-counter",
   "name": "RSA Headline Character Counter",
-  "tagline": "Enforce Google Ads RSA limits: 15 headlines \u226430 chars, 4 descriptions \u226490 chars with pin warnings.",
+  "tagline": "Enforce Google Ads RSA limits: 15 headlines ≤30 chars, 4 descriptions ≤90 chars with pin warnings.",
   "task_category": "Marketing, UTM & Ad Copy",
   "tags": [
    "google-ads",
@@ -1152,7 +1207,8 @@
   "github_repo": "",
   "release_date": "2022-03-30",
   "saves_count": 299,
-  "featured": false
+  "featured": false,
+  "prompt": "Using RSA Headline Character Counter (Enforce Google Ads RSA limits: 15 headlines ≤30 chars, 4 descriptions ≤90 chars with pin warnings) - build one complete worked example for a WordPress services campaign, with every field filled in."
  },
  {
   "id": "t057",
@@ -1173,7 +1229,8 @@
   "github_repo": "",
   "release_date": "2019-07-22",
   "saves_count": 615,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OpenGraph & Twitter Card Previewer (Paste a URL and preview how it renders on Facebook, X, LinkedIn and Slack with fetched tags) - build one complete worked example for a WordPress services campaign, with every field filled in."
  },
  {
   "id": "t058",
@@ -1194,7 +1251,8 @@
   "github_repo": "",
   "release_date": "2022-08-16",
   "saves_count": 348,
-  "featured": false
+  "featured": false,
+  "prompt": "Using ROI / ROAS Calculator (Compute return on ad spend, break-even CPA and margin after cost for campaign scenarios) - build one complete worked example for a WordPress services campaign, with every field filled in."
  },
  {
   "id": "t059",
@@ -1215,7 +1273,8 @@
   "github_repo": "https://github.com/pocketjoso/penthouse",
   "release_date": "2014-01-27",
   "saves_count": 274,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Critical CSS Extractor (Extract above-the-fold CSS for a page and produce an inline block + deferred stylesheet pattern) - give me the exact steps to run it on my site's pages and measure the Core Web Vitals before/after."
  },
  {
   "id": "t060",
@@ -1236,7 +1295,8 @@
   "github_repo": "https://github.com/fonttools/fonttools",
   "release_date": "2016-05-11",
   "saves_count": 183,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Font Subsetter (Subset fonts to the characters you actually use and generate woff2 with a size report) - give me the exact steps to run it on my site's pages and measure the Core Web Vitals before/after."
  },
  {
   "id": "t061",
@@ -1257,7 +1317,8 @@
   "github_repo": "",
   "release_date": "2023-09-05",
   "saves_count": 258,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Content Security Policy Generator (Assemble a strict CSP with SRI-friendly origins, nonces and report-only mode toggle) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t062",
@@ -1278,7 +1339,8 @@
   "github_repo": "",
   "release_date": "2022-05-24",
   "saves_count": 487,
-  "featured": true
+  "featured": true,
+  "prompt": "Using SPF / DKIM / DMARC Record Builder (Build correct SPF includes, DKIM selectors and DMARC policies with syntax and lookup-limit checks) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t063",
@@ -1298,7 +1360,8 @@
   "github_repo": "",
   "release_date": "2021-12-09",
   "saves_count": 356,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Password Entropy Analyzer (Measure entropy, estimate crack time against offline attacks and score pattern weaknesses) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t064",
@@ -1319,7 +1382,8 @@
   "github_repo": "",
   "release_date": "2012-11-20",
   "saves_count": 641,
-  "featured": false
+  "featured": false,
+  "prompt": "Using SSL / TLS Header Checker (Check certificate chain, expiry, protocol versions and security headers for a live domain) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t065",
@@ -1340,7 +1404,8 @@
   "github_repo": "https://github.com/CorentinTh/it-tools",
   "release_date": "2021-03-15",
   "saves_count": 1129,
-  "featured": true
+  "featured": true,
+  "prompt": "Using IT-Tools (Collection of 80+ handy developer tools: converters, generators, formatters, all client-side) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t066",
@@ -1361,7 +1426,8 @@
   "github_repo": "https://github.com/gchq/CyberChef",
   "release_date": "2017-02-14",
   "saves_count": 1987,
-  "featured": true
+  "featured": true,
+  "prompt": "Using CyberChef (The cyber Swiss army knife: encode/decode, encrypt, hash, analyze data with 300+ operations) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t067",
@@ -1382,7 +1448,8 @@
   "github_repo": "https://github.com/gohugoio/hugo",
   "release_date": "2013-07-05",
   "saves_count": 1523,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Hugo (Fastest static site generator: build 10k pages in seconds with markdown and themes) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t068",
@@ -1403,7 +1470,8 @@
   "github_repo": "https://github.com/TryGhost/Ghost",
   "release_date": "2013-10-14",
   "saves_count": 918,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Ghost (Professional publishing platform with newsletters, memberships and a clean editor) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t069",
@@ -1424,7 +1492,8 @@
   "github_repo": "https://github.com/strapi/strapi",
   "release_date": "2016-01-08",
   "saves_count": 890,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Strapi (Open-source headless CMS with a customizable admin, REST and GraphQL APIs) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t070",
@@ -1445,7 +1514,8 @@
   "github_repo": "https://github.com/sanity-io/sanity",
   "release_date": "2017-06-21",
   "saves_count": 702,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Sanity (Structured content platform with real-time editing, GROQ queries and a generous free tier) - give me the exact commands/steps to do this on a live WordPress site, including a staging-first safety check and a rollback path."
  },
  {
   "id": "t071",
@@ -1466,7 +1536,8 @@
   "github_repo": "https://github.com/umami-software/umami",
   "release_date": "2020-07-09",
   "saves_count": 612,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Umami (Privacy-first Google Analytics alternative: simple, fast, cookie-free website analytics) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t072",
@@ -1487,7 +1558,8 @@
   "github_repo": "https://github.com/plausible/analytics",
   "release_date": "2019-08-27",
   "saves_count": 585,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Plausible Analytics (Lightweight, cookie-free analytics with a public dashboard and simple event goals) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t073",
@@ -1508,7 +1580,8 @@
   "github_repo": "https://github.com/metabase/metabase",
   "release_date": "2015-10-23",
   "saves_count": 964,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Metabase (Open-source business intelligence: dashboards, SQL questions and scheduled reports) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t074",
@@ -1529,7 +1602,8 @@
   "github_repo": "",
   "release_date": "2024-02-08",
   "saves_count": 421,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Open Automation Stack (n8n recipes) (Free-tier automation recipes for CRM sync, lead routing and daily reporting with no vendor lock-in) - build one working example for a higher-ed enrolment funnel, with the field mappings and the send logic."
  },
  {
   "id": "t075",
@@ -1550,7 +1624,8 @@
   "github_repo": "",
   "release_date": "2025-01-16",
   "saves_count": 267,
-  "featured": false
+  "featured": false,
+  "prompt": "Using SFMC AMPscript Helpers (Reference functions and patterns for AMPScript lookups, personalisation and data extensions) - build one working example for a higher-ed enrolment funnel, with the field mappings and the send logic."
  },
  {
   "id": "t076",
@@ -1571,7 +1646,8 @@
   "github_repo": "",
   "release_date": "2025-03-04",
   "saves_count": 234,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Braze Canvas Pattern Library (Reusable lifecycle canvas patterns for onboarding, win-back and dormant-user re-engagement) - build one working example for a higher-ed enrolment funnel, with the field mappings and the send logic."
  },
  {
   "id": "t077",
@@ -1592,7 +1668,8 @@
   "github_repo": "",
   "release_date": "2026-12-03",
   "saves_count": 58,
-  "featured": true
+  "featured": true,
+  "prompt": "Using Ask AI Matcher (In-browser semantic matcher: describe your task, Chrome's LanguageModel ranks and explains the top 3 tools) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t078",
@@ -1613,7 +1690,8 @@
   "github_repo": "",
   "release_date": "2026-12-02",
   "saves_count": 167,
-  "featured": true
+  "featured": true,
+  "prompt": "Using Chrome Built-in AI SEO Title Generator (Generate meta titles and descriptions with the Summarizer API, local and free in Chrome) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t079",
@@ -1634,7 +1712,8 @@
   "github_repo": "",
   "release_date": "2026-11-29",
   "saves_count": 131,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Tone Rewriter (Rewriter API) (Rewrite copy as more formal, shorter or simpler with Chrome's Rewriter API) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t080",
@@ -1655,7 +1734,8 @@
   "github_repo": "",
   "release_date": "2026-11-27",
   "saves_count": 119,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Multi-Language Page Translator (Translator API) (Translate page content between languages entirely in the browser with the Translator API) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t081",
@@ -1676,7 +1756,8 @@
   "github_repo": "",
   "release_date": "2026-11-24",
   "saves_count": 143,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Alt Text & Content Classifier (LanguageModel) (Classify images and generate alt-text candidates with JSON-schema-constrained local inference) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t082",
@@ -1697,7 +1778,8 @@
   "github_repo": "",
   "release_date": "2023-10-04",
   "saves_count": 288,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Readability Scorer (Score text on Flesch-Kincaid and Gunning Fog with per-sentence rewrite suggestions) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t083",
@@ -1718,7 +1800,8 @@
   "github_repo": "",
   "release_date": "2023-04-19",
   "saves_count": 241,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Keyword Density Analyzer (Compute term frequency, bigrams and density against a target keyword with over-optimisation warnings) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t084",
@@ -1739,7 +1822,8 @@
   "github_repo": "",
   "release_date": "2024-05-30",
   "saves_count": 118,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Internal Link Suggester (Analyse a corpus of posts and suggest internal links by topical overlap and anchor inventory) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t085",
@@ -1760,7 +1844,8 @@
   "github_repo": "",
   "release_date": "2024-01-11",
   "saves_count": 294,
-  "featured": false
+  "featured": false,
+  "prompt": "Using FAQ Schema JSON-LD Generator (Turn question/answer pairs into valid FAQPage JSON-LD with escaping and length validation) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t086",
@@ -1781,7 +1866,8 @@
   "github_repo": "",
   "release_date": "2024-09-17",
   "saves_count": 327,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Free Tier Databases for Side Projects (Neon, Supabase, Turso and SQLite options with free-tier limits for prototypes) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t087",
@@ -1802,7 +1888,8 @@
   "github_repo": "",
   "release_date": "2022-06-30",
   "saves_count": 463,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Git Command Builder (Assemble git commands for common flows with flags explained and copy-paste output) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t088",
@@ -1823,7 +1910,8 @@
   "github_repo": "",
   "release_date": "2021-05-14",
   "saves_count": 512,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Base64 Image Encoder (Convert images to base64 data URIs with size warnings and CSS background output) - give me the exact steps to run it on my site's pages and measure the Core Web Vitals before/after."
  },
  {
   "id": "t089",
@@ -1844,7 +1932,8 @@
   "github_repo": "",
   "release_date": "2022-09-08",
   "saves_count": 338,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Hash Generator (SHA-256 / Bcrypt) (Generate SHA-256, SHA-512 and bcrypt hashes locally for verification and test fixtures) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t090",
@@ -1865,7 +1954,8 @@
   "github_repo": "",
   "release_date": "2016-04-12",
   "saves_count": 402,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Security Headers Grader (Grade a site's headers: HSTS, CSP, X-Frame-Options, Referrer-Policy, Permissions-Policy) - run it against a typical WordPress site and tell me exactly how to read the results and fix the top finding."
  },
  {
   "id": "t091",
@@ -1886,7 +1976,8 @@
   "github_repo": "",
   "release_date": "2023-03-15",
   "saves_count": 164,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Read Time Calculator (Estimate reading time by words-per-minute and count images, code blocks and tables) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t092",
@@ -1907,7 +1998,8 @@
   "github_repo": "",
   "release_date": "2022-11-23",
   "saves_count": 197,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Slug Generator (Turn a title into a clean, keyword-first slug with stop-word and length handling) - write the exact browser code to run this in Chrome, with a graceful fallback for when the API is unavailable."
  },
  {
   "id": "t093",
@@ -1928,7 +2020,8 @@
   "github_repo": "https://github.com/langgenius/dify",
   "release_date": "2023-04-12",
   "saves_count": 210,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Dify (Visual platform to build, test and deploy LLM apps and agent workflows with RAG pipelines and built-in prompt tooling) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t094",
@@ -1949,7 +2042,8 @@
   "github_repo": "https://github.com/langchain-ai/langgraph",
   "release_date": "2023-08-09",
   "saves_count": 180,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LangGraph (Framework for building stateful agents as graphs of nodes with cycles, memory and human-in-the-loop checkpoints) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t095",
@@ -1970,7 +2064,8 @@
   "github_repo": "https://github.com/letta-ai/letta",
   "release_date": "2023-10-11",
   "saves_count": 96,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Letta (Server and SDK for stateful agents with persistent memory blocks that agents read and update as they run) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t096",
@@ -1991,7 +2086,8 @@
   "github_repo": "https://github.com/chroma-core/chroma",
   "release_date": "2022-10-05",
   "saves_count": 340,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Chroma (Open-source embedding database with a simple API for storing vectors and running similarity search locally or client-server) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t097",
@@ -2012,7 +2108,8 @@
   "github_repo": "https://github.com/qdrant/qdrant",
   "release_date": "2020-05-30",
   "saves_count": 290,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Qdrant (Rust vector search engine with filtering, quantization and a REST/gRPC API, deployable as a single container) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t098",
@@ -2033,7 +2130,8 @@
   "github_repo": "https://github.com/weaviate/weaviate",
   "release_date": "2016-03-30",
   "saves_count": 240,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Weaviate (Vector database that stores objects and vectors together, with built-in vectorizer modules and hybrid search) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t099",
@@ -2054,7 +2152,8 @@
   "github_repo": "https://github.com/aider-ai/aider",
   "release_date": "2023-05-09",
   "saves_count": 380,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Aider (Terminal pair-programmer that maps your repo and applies AI-generated edits as git commits) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t100",
@@ -2075,7 +2174,8 @@
   "github_repo": "https://github.com/cline/cline",
   "release_date": "2024-07-06",
   "saves_count": 300,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Cline (VS Code coding agent that plans multi-step tasks and asks approval before each file change or command) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t101",
@@ -2096,7 +2196,8 @@
   "github_repo": "https://github.com/anomalyco/opencode",
   "release_date": "2025-05-31",
   "saves_count": 150,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OpenCode (Terminal-based coding agent that works across local files with a client-server architecture and any model provider) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t102",
@@ -2117,7 +2218,8 @@
   "github_repo": "https://github.com/microsoft/playwright",
   "release_date": "2019-11-15",
   "saves_count": 400,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Playwright (Browser automation library that drives Chromium, Firefox and WebKit with one API, plus tracing and codegen tools) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t103",
@@ -2138,7 +2240,8 @@
   "github_repo": "https://github.com/browser-use/browser-use",
   "release_date": "2024-10-31",
   "saves_count": 260,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Browser Use (Python framework where an LLM drives a real browser through its accessibility tree to complete web tasks) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t104",
@@ -2159,7 +2262,8 @@
   "github_repo": "https://github.com/HumanSignal/label-studio",
   "release_date": "2019-06-19",
   "saves_count": 230,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Label Studio (Data labeling tool for text, image, audio and video annotation with standardized export formats) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t105",
@@ -2180,7 +2284,8 @@
   "github_repo": "https://github.com/openvinotoolkit/cvat",
   "release_date": "2018-06-29",
   "saves_count": 175,
-  "featured": false
+  "featured": false,
+  "prompt": "Using CVAT (Web-based annotation platform for images and video with interpolation, tracking and dataset management) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t106",
@@ -2201,7 +2306,8 @@
   "github_repo": "https://github.com/promptfoo/promptfoo",
   "release_date": "2023-04-28",
   "saves_count": 220,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Promptfoo (CLI that evaluates prompts, agents and RAG pipelines with test cases, side-by-side comparisons and red-team scans) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t107",
@@ -2222,7 +2328,8 @@
   "github_repo": "https://github.com/Arize-ai/phoenix",
   "release_date": "2022-11-09",
   "saves_count": 130,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Arize Phoenix (Self-hosted tracing and evaluation UI for LLM apps built on OpenTelemetry spans, evals and RAG retrieval analysis) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t108",
@@ -2243,7 +2350,8 @@
   "github_repo": "https://github.com/Helicone/helicone",
   "release_date": "2023-01-31",
   "saves_count": 110,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Helicone (LLM observability proxy that logs requests, costs and latency with one line of code, with a free hosted tier) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t109",
@@ -2264,7 +2372,8 @@
   "github_repo": "https://github.com/node-red/node-red",
   "release_date": "2013-09-05",
   "saves_count": 310,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Node-RED (Flow-based editor in the browser that wires devices, APIs and online services into event-driven automations) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t110",
@@ -2285,7 +2394,8 @@
   "github_repo": "https://github.com/kestra-io/kestra",
   "release_date": "2019-08-24",
   "saves_count": 140,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Kestra (Declarative YAML orchestration platform that schedules and runs workflows from events, APIs or cron triggers) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t111",
@@ -2306,7 +2416,8 @@
   "github_repo": "https://github.com/mudler/LocalAI",
   "release_date": "2023-03-18",
   "saves_count": 270,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LocalAI (OpenAI-compatible inference server for running LLM, image, audio and embedding models locally without a GPU) - give me the install commands and exact settings for a typical Windows machine, plus one first task to try."
  },
  {
   "id": "t112",
@@ -2327,7 +2438,8 @@
   "github_repo": "https://github.com/openai/whisper",
   "release_date": "2022-09-16",
   "saves_count": 390,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Whisper (Speech-to-text models and inference code that transcribe and translate audio locally with word-level timestamps) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t113",
@@ -2348,7 +2460,8 @@
   "github_repo": "https://github.com/rhasspy/piper",
   "release_date": "2023-06-15",
   "saves_count": 160,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Piper TTS (Fast local neural text-to-speech with pretrained voices in many languages, designed to run offline on small hardware) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t114",
@@ -2369,7 +2482,8 @@
   "github_repo": "https://github.com/comfyanonymous/ComfyUI",
   "release_date": "2023-01-17",
   "saves_count": 330,
-  "featured": false
+  "featured": false,
+  "prompt": "Using ComfyUI (Node-graph interface for diffusion image and video generation that queues workflows and runs on your own GPU) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t115",
@@ -2390,7 +2504,8 @@
   "github_repo": "https://github.com/invoke-ai/InvokeAI",
   "release_date": "2022-08-17",
   "saves_count": 190,
-  "featured": false
+  "featured": false,
+  "prompt": "Using InvokeAI (Self-hosted studio for generating images with diffusion models using a canvas, layers and a workflow editor) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t116",
@@ -2411,7 +2526,8 @@
   "github_repo": "https://github.com/aquasecurity/trivy",
   "release_date": "2019-04-11",
   "saves_count": 280,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Trivy (Scanner that finds vulnerabilities, misconfigurations, secrets and SBOM issues in containers, repos and IaC) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t117",
@@ -2432,7 +2548,8 @@
   "github_repo": "https://github.com/zaproxy/zaproxy",
   "release_date": "2015-06-03",
   "saves_count": 200,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OWASP ZAP (Web application security scanner with spidering, active and passive scanning, fuzzing and an automation framework) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t118",
@@ -2453,7 +2570,8 @@
   "github_repo": "https://github.com/SYSTRAN/faster-whisper",
   "release_date": "2023-02-11",
   "saves_count": 215,
-  "featured": false
+  "featured": false,
+  "prompt": "Using faster-whisper (CTranslate2 reimplementation of OpenAI's Whisper that transcribes audio on CPU or GPU with batched inference) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t119",
@@ -2474,7 +2592,8 @@
   "github_repo": "https://github.com/OHF-Voice/piper1-gpl",
   "release_date": "2025-03-28",
   "saves_count": 185,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Piper (Neural text-to-speech engine that synthesizes speech locally from onnx voice models and installs with a single pip command) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t120",
@@ -2494,7 +2613,8 @@
   "github_repo": "https://github.com/coqui-ai/TTS",
   "release_date": "2020-05-20",
   "saves_count": 165,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Coqui TTS (Deep-learning text-to-speech toolkit with pretrained multilingual models, voice cloning and a trainer for custom voices) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t121",
@@ -2514,7 +2634,8 @@
   "github_repo": "https://github.com/myshell-ai/OpenVoice",
   "release_date": "2023-11-29",
   "saves_count": 140,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OpenVoice (Voice cloning library that reproduces a speaker's tone color from a short reference clip while keeping the original accent and emotion) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t123",
@@ -2535,7 +2656,8 @@
   "github_repo": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
   "release_date": "2022-08-22",
   "saves_count": 355,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Stable Diffusion WebUI (AUTOMATIC1111) (Browser UI for Stable Diffusion covering txt2img, img2img, inpainting and LoRA training from a Gradio interface) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t124",
@@ -2555,7 +2677,8 @@
   "github_repo": "https://github.com/hpcaitech/Open-Sora",
   "release_date": "2024-02-20",
   "saves_count": 265,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Open-Sora (Open-source video generation project with training and inference code for text-to-video diffusion models) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t128",
@@ -2575,7 +2698,8 @@
   "github_repo": "https://github.com/lancedb/lancedb",
   "release_date": "2023-02-28",
   "saves_count": 150,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LanceDB (Embedded vector database built on the Lance columnar format for serverless and in-process similarity search) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t129",
@@ -2595,7 +2719,8 @@
   "github_repo": "https://github.com/confident-ai/deepeval",
   "release_date": "2023-08-10",
   "saves_count": 180,
-  "featured": false
+  "featured": false,
+  "prompt": "Using DeepEval (Unit-testing framework for LLM applications that runs pytest-style evaluations locally or in CI pipelines) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t130",
@@ -2615,7 +2740,8 @@
   "github_repo": "https://github.com/vibrantlabsai/ragas",
   "release_date": "2023-05-08",
   "saves_count": 170,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Ragas (Evaluation toolkit for RAG pipelines with metrics for faithfulness, context precision and answer relevance) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t133",
@@ -2635,7 +2761,8 @@
   "github_repo": "https://github.com/NVIDIA/garak",
   "release_date": "2023-05-10",
   "saves_count": 160,
-  "featured": false
+  "featured": false,
+  "prompt": "Using garak (LLM vulnerability scanner that probes models for hallucination, data leakage, prompt injection and jailbreaks) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t134",
@@ -2655,7 +2782,8 @@
   "github_repo": "https://github.com/NVIDIA-NeMo/Guardrails",
   "release_date": "2023-04-18",
   "saves_count": 145,
-  "featured": false
+  "featured": false,
+  "prompt": "Using NeMo Guardrails (Library for adding programmable input, output and tool-call guardrails to LLM and agent applications) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t135",
@@ -2675,7 +2803,8 @@
   "github_repo": "https://github.com/getzep/zep",
   "release_date": "2023-04-29",
   "saves_count": 125,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Zep (Agent memory server that stores conversation history as a temporal knowledge graph with fact invalidation) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t136",
@@ -2695,7 +2824,8 @@
   "github_repo": "https://github.com/mem0ai/mem0",
   "release_date": "2023-06-20",
   "saves_count": 130,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Mem0 (Memory layer for AI agents that extracts and recalls user facts across sessions behind a drop-in API) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t138",
@@ -2715,7 +2845,8 @@
   "github_repo": "https://github.com/microsoft/playwright-mcp",
   "release_date": "2025-03-21",
   "saves_count": 155,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Playwright MCP (MCP server that exposes a real Chromium browser to agents through Playwright accessibility-tree snapshots) - walk me through setting it up locally and wiring ONE real automation end-to-end, with the actual config files."
  },
  {
   "id": "t140",
@@ -2735,7 +2866,8 @@
   "github_repo": "https://github.com/Skyvern-AI/skyvern",
   "release_date": "2024-02-28",
   "saves_count": 112,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Skyvern (Browser automation agent that uses computer vision and LLMs to navigate sites and complete multi-step workflows) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t141",
@@ -2755,7 +2887,8 @@
   "github_repo": "https://github.com/unclecode/crawl4ai",
   "release_date": "2024-05-09",
   "saves_count": 138,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Crawl4AI (Async web crawler that converts pages into clean markdown and structured data tailored for LLM ingestion) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t143",
@@ -2775,7 +2908,8 @@
   "github_repo": "https://github.com/matomo-org/matomo",
   "release_date": "2011-03-30",
   "saves_count": 184,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Matomo (Self-hosted Google Analytics alternative that keeps all visitor data on your own infrastructure) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t144",
@@ -2795,7 +2929,8 @@
   "github_repo": "https://github.com/PostHog/posthog",
   "release_date": "2020-01-23",
   "saves_count": 212,
-  "featured": false
+  "featured": false,
+  "prompt": "Using PostHog (Open-source product analytics platform with event tracking, session replays and feature flags in one deployable) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t145",
@@ -2815,7 +2950,8 @@
   "github_repo": "https://github.com/Unleash/unleash",
   "release_date": "2014-09-29",
   "saves_count": 96,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Unleash (Open-source feature flag system with gradual rollouts and A/B testing you can self-host) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t146",
@@ -2835,7 +2971,8 @@
   "github_repo": "https://github.com/Flagsmith/flagsmith",
   "release_date": "2018-06-05",
   "saves_count": 88,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Flagsmith (Feature flag and remote configuration service you can self-host fully or use in the cloud) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t147",
@@ -2855,7 +2992,8 @@
   "github_repo": "https://github.com/PrefectHQ/prefect",
   "release_date": "2018-06-29",
   "saves_count": 164,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Prefect (Python workflow orchestration engine for scheduling, retrying and monitoring data pipelines) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t148",
@@ -2875,7 +3013,8 @@
   "github_repo": "https://github.com/dagster-io/dagster",
   "release_date": "2018-04-30",
   "saves_count": 143,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Dagster (Data orchestrator that models pipelines as typed assets and jobs you run on your own infrastructure) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t149",
@@ -2895,7 +3034,8 @@
   "github_repo": "https://github.com/windmill-labs/windmill",
   "release_date": "2022-05-05",
   "saves_count": 77,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Windmill (Scripts and workflow automation engine built for internal tools and scheduled jobs) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t150",
@@ -2915,7 +3055,8 @@
   "github_repo": "https://github.com/twentyhq/twenty",
   "release_date": "2022-12-01",
   "saves_count": 132,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Twenty (Open-source CRM platform for managing companies, contacts and sales pipelines) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t151",
@@ -2935,7 +3076,8 @@
   "github_repo": "https://github.com/formbricks/formbricks",
   "release_date": "2022-06-06",
   "saves_count": 69,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Formbricks (Open-source survey and experience-management platform for embedding forms inside products) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t152",
@@ -2955,7 +3097,8 @@
   "github_repo": "https://github.com/outline/outline",
   "release_date": "2016-05-22",
   "saves_count": 118,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Outline (Team knowledge base and wiki with real-time collaborative markdown editing on your own server) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t153",
@@ -2975,7 +3118,8 @@
   "github_repo": "https://github.com/docmost/docmost",
   "release_date": "2023-08-03",
   "saves_count": 45,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Docmost (Open-source collaborative wiki for documentation with real-time editing and page permissions) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t154",
@@ -2995,7 +3139,8 @@
   "github_repo": "https://github.com/excalidraw/excalidraw",
   "release_date": "2020-01-02",
   "saves_count": 305,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Excalidraw (Virtual whiteboard for hand-drawn style diagrams usable in the browser or self-hosted) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t155",
@@ -3015,7 +3160,8 @@
   "github_repo": "https://github.com/mermaid-js/mermaid",
   "release_date": "2014-11-01",
   "saves_count": 271,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Mermaid (Text-based diagram and chart generation from markdown-like syntax, with a free live editor) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t156",
@@ -3035,7 +3181,8 @@
   "github_repo": "https://github.com/facebook/docusaurus",
   "release_date": "2017-06-20",
   "saves_count": 122,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Docusaurus (Static site generator optimized for building and versioning documentation websites from Markdown) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t158",
@@ -3055,7 +3202,8 @@
   "github_repo": "https://github.com/simonw/llm",
   "release_date": "2023-04-01",
   "saves_count": 58,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LLM CLI (Command-line utility for running prompts against hosted and local language models with plugins and logging) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t159",
@@ -3075,7 +3223,8 @@
   "github_repo": "https://github.com/danielmiessler/Fabric",
   "release_date": "2024-01-03",
   "saves_count": 71,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Fabric (CLI that applies modular prompt patterns to any AI model from your terminal) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t160",
@@ -3095,7 +3244,8 @@
   "github_repo": null,
   "release_date": null,
   "saves_count": 289,
-  "featured": false
+  "featured": false,
+  "prompt": "Using regex101 (Browser-based regex tester with live debugging for PCRE, JavaScript, Python, Go and Rust flavors) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t161",
@@ -3115,7 +3265,8 @@
   "github_repo": "https://github.com/AykutSarac/jsoncrack.com",
   "release_date": "2022-01-30",
   "saves_count": 63,
-  "featured": false
+  "featured": false,
+  "prompt": "Using JSON Crack (Web tool that turns JSON into interactive node graphs for quick structural inspection) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t162",
@@ -3135,7 +3286,8 @@
   "github_repo": "https://github.com/axllent/mailpit",
   "release_date": "2022-07-29",
   "saves_count": 34,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Mailpit (Drop-in SMTP test server that captures messages locally so developers can inspect outgoing email) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t163",
@@ -3155,7 +3307,8 @@
   "github_repo": null,
   "release_date": null,
   "saves_count": 41,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Mailtrap (Email sandbox and API service for inspecting test emails before production delivery) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t164",
@@ -3175,7 +3328,8 @@
   "github_repo": "https://github.com/dequelabs/axe-core",
   "release_date": "2015-06-10",
   "saves_count": 97,
-  "featured": false
+  "featured": false,
+  "prompt": "Using axe-core (Accessibility rules engine that runs WCAG and Section 508 checks in browsers and CI pipelines) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t165",
@@ -3195,7 +3349,8 @@
   "github_repo": "https://github.com/pa11y/pa11y",
   "release_date": "2013-03-05",
   "saves_count": 22,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Pa11y (Command-line accessibility testing tool that reports WCAG issues from URLs for CI use) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t166",
@@ -3215,7 +3370,8 @@
   "github_repo": "https://github.com/GoogleChrome/lighthouse",
   "release_date": "2016-03-08",
   "saves_count": 258,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Lighthouse (Google's open-source audit tool for web performance, SEO, accessibility and best practices) - show me exactly how to use it on a real task, with the input, the commands, and the expected output."
  },
  {
   "id": "t167",
@@ -3235,7 +3391,8 @@
   "github_repo": "https://github.com/restic/restic",
   "release_date": "2014-04-27",
   "saves_count": 149,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Restic (Encrypted, incremental backup program with deduplication for local and remote repositories) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t168",
@@ -3255,7 +3412,8 @@
   "github_repo": "https://github.com/towfiqi/serpbear",
   "release_date": "2022-11-24",
   "saves_count": 62,
-  "featured": false
+  "featured": false,
+  "prompt": "Using SerpBear (Self-hosted keyword rank tracker that monitors your Google positions daily using your own SERP scraping key or proxy) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t170",
@@ -3275,7 +3433,8 @@
   "github_repo": null,
   "release_date": null,
   "saves_count": 176,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Rank Math SEO (Free WordPress SEO plugin covering schema, XML sitemaps and content analysis across unlimited sites) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t171",
@@ -3295,7 +3454,8 @@
   "github_repo": "https://github.com/johngodley/redirection",
   "release_date": "2013-08-03",
   "saves_count": 34,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Redirection (WordPress plugin that manages 301 redirects and logs 404 errors without any subscription) - set it up on a small business site and show me the first useful report and what to action from it."
  },
  {
   "id": "t172",
@@ -3315,7 +3475,8 @@
   "github_repo": "https://github.com/yt-dlp/yt-dlp",
   "release_date": "2020-10-26",
   "saves_count": 198,
-  "featured": false
+  "featured": false,
+  "prompt": "Using yt-dlp (Command-line downloader for video and audio from 1,000+ sites, updated nightly with no account required) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t173",
@@ -3335,7 +3496,8 @@
   "github_repo": "https://github.com/axcore/tartube",
   "release_date": "2019-05-27",
   "saves_count": 41,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Tartube (Desktop GUI for batching YouTube, Twitch and Odysee channel downloads on top of yt-dlp) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t174",
@@ -3355,7 +3517,8 @@
   "github_repo": "https://github.com/medusajs/medusa",
   "release_date": "2020-01-18",
   "saves_count": 87,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Medusa (Node.js commerce stack you can self-host with checkout, orders and products, extendable with plugins) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t175",
@@ -3375,7 +3538,8 @@
   "github_repo": "https://github.com/bagisto/bagisto",
   "release_date": "2018-09-10",
   "saves_count": 66,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Bagisto (Laravel-based e-commerce platform with multi-vendor marketplace support that you host yourself) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t176",
@@ -3395,7 +3559,8 @@
   "github_repo": "https://github.com/payloadcms/payload",
   "release_date": "2021-01-05",
   "saves_count": 92,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Payload (Open-source Next.js CMS/backend framework with auth, database adapters and a local API) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t177",
@@ -3415,7 +3580,8 @@
   "github_repo": "https://github.com/directus/directus",
   "release_date": "2012-12-12",
   "saves_count": 78,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Directus (Self-hosted headless CMS and admin panel that wraps any SQL database with real-time REST and GraphQL APIs) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t178",
@@ -3435,7 +3601,8 @@
   "github_repo": "https://github.com/projectdiscovery/nuclei",
   "release_date": "2020-04-03",
   "saves_count": 119,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Nuclei (Template-driven vulnerability scanner that fires YAML-defined checks at any target) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t179",
@@ -3455,7 +3622,8 @@
   "github_repo": "https://github.com/semgrep/semgrep",
   "release_date": "2019-12-13",
   "saves_count": 96,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Semgrep (Static analysis CLI that scans code for bug and security patterns across dozens of languages) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t181",
@@ -3475,7 +3643,8 @@
   "github_repo": "https://github.com/gitleaks/gitleaks",
   "release_date": "2018-01-27",
   "saves_count": 57,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Gitleaks (CLI that scans git history and files for leaked secrets such as API keys and tokens) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t182",
@@ -3495,7 +3664,8 @@
   "github_repo": "https://github.com/kiprotect/klaro",
   "release_date": "2018-05-26",
   "saves_count": 19,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Klaro (JavaScript consent manager that shows GDPR-compliant cookie banners on your own site for free) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t183",
@@ -3515,7 +3685,8 @@
   "github_repo": "https://github.com/gorhill/uBlock",
   "release_date": "2015-04-01",
   "saves_count": 141,
-  "featured": false
+  "featured": false,
+  "prompt": "Using uBlock Origin (Wide-spectrum content blocker extension for Chrome and Firefox with no acceptable-ads program) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t184",
@@ -3535,7 +3706,8 @@
   "github_repo": "https://github.com/louislam/uptime-kuma",
   "release_date": "2021-07-03",
   "saves_count": 164,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Uptime Kuma (Self-hosted monitoring for HTTP, TCP, ping and DNS checks with a status page and 90+ notification services) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t185",
@@ -3555,7 +3727,8 @@
   "github_repo": "https://github.com/TwiN/gatus",
   "release_date": "2019-09-04",
   "saves_count": 52,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Gatus (Go-based uptime and status monitoring for HTTP and other endpoints with alerting and incident support) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t186",
@@ -3575,7 +3748,8 @@
   "github_repo": "https://github.com/shlinkio/shlink",
   "release_date": "2016-04-08",
   "saves_count": 44,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Shlink (Self-hosted URL shortener with custom domains, tags and per-link click analytics) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t187",
@@ -3595,7 +3769,8 @@
   "github_repo": "https://github.com/nayuki/QR-Code-generator",
   "release_date": "2016-04-15",
   "saves_count": 11,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Nayuki QR Code Generator (MIT QR code generation library in six languages with a live browser demo and no dependencies) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t188",
@@ -3615,7 +3790,8 @@
   "github_repo": "https://github.com/Stirling-Tools/Stirling-PDF",
   "release_date": "2023-01-27",
   "saves_count": 76,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Stirling-PDF (Self-hosted Docker web app that edits, splits, merges, compresses and converts PDF files in the browser) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t189",
@@ -3635,7 +3811,8 @@
   "github_repo": "https://github.com/ocrmypdf/OCRmyPDF",
   "release_date": "2013-12-20",
   "saves_count": 58,
-  "featured": false
+  "featured": false,
+  "prompt": "Using OCRmyPDF (Command-line tool that adds a searchable OCR text layer to scanned PDFs using Tesseract) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t190",
@@ -3655,7 +3832,8 @@
   "github_repo": "https://github.com/LibreTranslate/LibreTranslate",
   "release_date": "2020-12-19",
   "saves_count": 71,
-  "featured": false
+  "featured": false,
+  "prompt": "Using LibreTranslate (Self-hostable machine translation API that runs fully offline with no rate limits) - show me exactly how to use it on a real task, with the input, the steps, and the expected output."
  },
  {
   "id": "t191",
@@ -3675,7 +3853,8 @@
   "github_repo": "https://github.com/gristlabs/grist-core",
   "release_date": "2020-05-22",
   "saves_count": 39,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Grist Core (Self-hosted relational spreadsheet with formulas, dashboards and webhooks running on your own server) - give me the exact steps to use it on a real task, with input, steps and expected output."
  },
  {
   "id": "t192",
@@ -3695,6 +3874,7 @@
   "github_repo": "https://github.com/baserow/baserow",
   "release_date": "2020-07-20",
   "saves_count": 47,
-  "featured": false
+  "featured": false,
+  "prompt": "Using Baserow (Open-source no-code database with grids, forms and views that you can self-host for free) - give me the exact steps to use it on a real task, with input, steps and expected output."
  }
 ]

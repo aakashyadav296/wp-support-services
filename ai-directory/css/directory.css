@@ -101,3 +101,11 @@
 /* RC-11 (directory badges): sub-12px text. */
 .dir-card .badge,.dir-card .cat{font-size:12px}
 .featured-flag{font-size:11px}
+
+/* prompt runner (tool modal) */
+.prompt-box{margin:0 0 4px}
+.prompt-text{width:100%;box-sizing:border-box;resize:vertical;min-height:74px;padding:10px 12px;border:1px solid var(--border,#d2d2d7);border-radius:10px;background:var(--card,#fff);color:var(--foreground,#0f172a);font:inherit;font-size:.85rem;line-height:1.45}
+.prompt-actions{display:flex;gap:8px;margin:8px 0 0;flex-wrap:wrap}
+.prompt-run,.prompt-copy{cursor:pointer}
+.prompt-result{margin:10px 0 0;padding:10px 12px;border:1px solid var(--border,#d2d2d7);border-radius:10px;background:var(--card,#fff);font-size:.85rem;line-height:1.5}
+.prompt-result .prompt-answer{margin-top:8px;white-space:pre-wrap}
