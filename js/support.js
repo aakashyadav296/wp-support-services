@@ -160,7 +160,7 @@
     function setMode() {
       var p = $('#wps-presence');
       if (mode === 'live') {
-        if (p) p.textContent = (cfg && cfg.agent_online) ? 'Online now · typical reply 12 min' : 'Typical reply: 12 min';
+        if (p) p.textContent = (cfg && cfg.agent_online) ? 'Online now · typical reply ' + (cfg && cfg.response_minutes ? cfg.response_minutes : 3) + ' min' : 'Typical reply: ' + (cfg && cfg.response_minutes ? cfg.response_minutes : 3) + ' min';
         dot.classList.add('wps-online'); banner.classList.add('wps-mode-hidden');
       } else {
         if (p) p.textContent = 'Teams handoff · 24/7';
