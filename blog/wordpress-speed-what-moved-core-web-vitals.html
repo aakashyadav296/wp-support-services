@@ -79,6 +79,58 @@
 <h2>A fix order that holds up</h2>
 <p>Put together, the sequence that pays is: page cache and TTFB; LCP image handling; script subtraction for INP; CLS reservations; then database and hosting cleanups that keep the first two stable. Re-measure field data after each block, and stop when the 75th percentile passes on the money pages — perfect Lighthouse is not the deliverable. Then keep it passing: vitals belong in the post-update checklist and a monthly report review.</p>
 
+<h2>Diagnosing TTFB With Commands, Not Guesses</h2>
+<p>The page cache either serves HTML on the second visit or it does not. One command pair settles it:</p>
+<pre><code>curl -so /dev/null -w 'ttfb=%{time_starttransfer}s total=%{time_total}s\n' https://example.com/
+curl -sI https://example.com/ | grep -iE 'cache|age|fastcgi'
+# repeat both a minute later; a hit on the second pass means the cache works</code></pre>
+<h3>Reading the result</h3>
+<ul>
+<li><strong>Second pass fast:</strong> the cache works; the LCP image and the JavaScript budget own whatever remains of the metric.</li>
+<li><strong>Both passes slow, but the header shows a hit:</strong> the cache stores the page while something else still holds the request on it — that points to the object cache, the database, or PHP.</li>
+<li><strong>Both passes show a miss:</strong> the page cache is not enabled for HTML at all. Enable it before touching anything else on this list.</li>
+</ul>
+<p>When repeats stay slow, the origin is doing work it should not. Look at the database next: autoloaded options load on every request whether the page cache hits or not, so one bloated autoload row slows every uncached route. Start with the biggest rows:</p>
+<pre><code>-- biggest autoloaded rows (adjust the table prefix):
+SELECT option_name, ROUND(LENGTH(option_value)/1024, 1) AS kb
+FROM wp_options WHERE autoload = 'yes'
+ORDER BY LENGTH(option_value) DESC LIMIT 20;</code></pre>
+<p>Then read the slow query log rather than assuming which plugin is guilty. In <code>my.cnf</code>:</p>
+<pre><code>slow_query_log = 1
+long_query_time = 0.5</code></pre>
+<p>A week of that log, sorted by frequency, names the actual queries behind slow search pages and admin-ajax calls. Fixing one identified query beats tuning five guesses — and the log keeps earning its keep every time a plugin update ships a regression, because the new query appears on the list with a name attached.</p>
+
+<h2>The JavaScript Budget: Subtraction First, Always</h2>
+<p>Everything on this page so far buys server time. INP is bought back in the browser, and the currency is script work. Put a number on it: open the Performance panel, record the primary conversion path, and list every script that produces a task over 50 milliseconds. That list is the budget. Every entry gets one of three decisions — keep, move, or delete — and "delete" is the only one that guarantees a gain.</p>
+<h3>The subtraction ledger</h3>
+<ul>
+<li><strong>Widgets that load everywhere:</strong> a chat bubble and a popup builder both ship bundles that run sitewide unless you scope them. Scope the widget to the pages that use it, or replace it with a static link.</li>
+<li><strong>Wrappers around small scripts:</strong> an analytics loader that wraps a lightweight official tag in a bundle of its own is a page-weight and main-thread cost paid forever for one line of tracking code.</li>
+<li><strong>Fragments and admin-ajax:</strong> the same cart-fragment request that taxes WooCommerce cache routes also occupies the main thread on low-end phones. Restrict it to pages where the cart is visible.</li>
+<li><strong>Slider and builder bundles:</strong> a carousel library on a page with no carousel is a pure loss; conditional loading by template is the fix.</li>
+</ul>
+<p>Deferral still matters for the scripts that survive the ledger — but deferral preserves order of execution only when the deferred scripts keep their original relative sequence. Reordering "for convenience" turns a passing interaction into a broken checkout. When one tap remains slow after all of this, the trace names the remaining file; the fix is usually one plugin you can now point at in the budget document itself.</p>
+<h2>CLS Reservations in Practice</h2>
+<p>Layout shift is a reservation problem. Ad slots, banner plugins, and third-party embeds arrive whenever they arrive; your job is to have already given them their final geometry:</p>
+<pre><code>/* reserve the box; let the content arrive whenever it arrives */
+.ad-slot     { min-height: 250px; }
+.embed-16-9  { aspect-ratio: 16 / 9; width: 100%; }
+.hero-media  { aspect-ratio: 16 / 7; width: 100%; }</code></pre>
+<p>Media-library images already carry width and height from WordPress; the gaps come from hand-pasted images, iframe embeds dropped in by plugins, and fonts that swap in late. Preload only the font families the first screen actually renders, and the swap stops happening before the shift event window that CLS measures.</p>
+
+<h2>WooCommerce Vitals: The Same Order, Sharper Stakes</h2>
+<p>Shops follow the identical fix order — TTFB, LCP element, JavaScript budget, layout reservations — with three sharpened rules:</p>
+<ul>
+<li><strong>Cache exclusions get verified, not assumed.</strong> Cart, checkout, and my-account pages must report a bypass on every check. An update that quietly restores caching to a checkout page invents conversions for stale visitors and corrupts inventory numbers.</li>
+<li><strong>The product template owns the LCP element.</strong> The main product image is usually the metric. Preload it on product pages, never lazy-load it, and let the gallery thumbnails below the fold behave differently (right-sized, lazy) — same template, two policies.</li>
+<li><strong>Checkout is INP-protected territory.</strong> Every script that runs on checkout competes with the tap that submits payment. The subtraction ledger for that page is audited on its own, and anything that does not serve the transaction loses.</li>
+</ul>
+<h2>The Review Cadence</h2>
+<p>Field data earns its authority in reviews, not in dashboards. Twice a month is enough: read Search Console's Core Web Vitals report over the last month, compare against the previous review, and log one line per money page — passing, improving, failing, or unmeasured. Unmeasured is its own decision: a page with insufficient interaction volume has no INP verdict, and treating an unmeasured page as failing means fixing ghosts instead of regressions. The habit that keeps vitals green on real sites is unglamorous: fix by the order on this page, review on a schedule, and let the field data — not a single lab run — close each decision.</p>
+
+<h2>Reading a Field-Data Report</h2>
+<p>Three habits keep field data honest. Read each page on its own rather than averaging the site — averages hide exactly the money pages that fail separately. Read mobile and desktop separately — the phones carry the worse numbers and the larger share of visitors. And treat each metric at its published percentile as the verdict: a single bad burst of visits is noise, but a page whose percentile sits on the wrong side of a threshold has a systematic problem worth one of the fixes ordered on this page. Unmeasured pages stay unmeasured — no interaction data, no verdict.</p>
+
 <p><strong>Keep reading on the site:</strong> the <a href="../services/catalog/core-web-vitals-speed-optimization.html">Core Web Vitals &amp; speed optimization</a> service page is where this becomes an engagement; the <a href="../services/catalog/caching-cdn-configuration.html">caching &amp; CDN configuration</a> page covers the layer that moves TTFB; and our <a href="../services/performance.html">WordPress performance optimization</a> practice pairs it with <a href="../services/catalog/wordpress-database-optimization.html">database optimization</a> for the autoload and query cleanup.</p>
 
 <p><strong>Want the failing pages named, not guessed?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we audit field data first, then fix in the order that pays, at $49/hr targeted.</p>

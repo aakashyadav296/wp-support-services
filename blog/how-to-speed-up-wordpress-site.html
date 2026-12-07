@@ -134,6 +134,109 @@
  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript
 &lt;/IfModule&gt;</code></pre>
 
+<h2>Measure Before You Fix Anything</h2>
+<p>Speed work fails in a predictable way: a caching plugin gets installed, the lab score barely moves, and nobody can say why. The cure is a baseline. Before touching a single setting, run a lab test on your five most important pages — the home page, the two or three top landing pages, and the cart or lead form — and write down four numbers for each: TTFB, full load time, total page weight, and request count. Note which element the report names as the LCP element and which scripts own the longest tasks. Those names are your target list; without them, every optimization is a guess with a budget attached.</p>
+<p>Re-test after each change and log the result next to the baseline. A change that does not move its own metric gets reverted. The spreadsheet that builds up along the way is the history you will want when something regresses later.</p>
+<h3>The repeat-visit test most sites fail</h3>
+<p>One diagnostic catches more WordPress sites than any plugin audit: request the same URL twice and compare. A page cache that actually works turns the second visit's TTFB from a database round trip into a static file serve, and the response headers say so:</p>
+<pre><code>curl -so /dev/null -w 'ttfb=%{time_starttransfer}s total=%{time_total}s\n' https://example.com/
+curl -sI https://example.com/ | grep -iE 'x-cache|age:|cache-control'
+# run both again a minute later — a HIT on the second pass means the cache works</code></pre>
+<p>If the second visit is exactly as slow as the first, the cache is being bypassed: cookies, query strings, overly broad skip rules, or a cache that only stores static assets while HTML re-renders on every visit. Fix cache correctness before anything else on this page — it is the highest-leverage change here and it costs minutes, not days.</p>
+<h2>Server Stack Settings Sites Forget</h2>
+<p>Caching plugins sit on top of the server stack. When the stack is misconfigured, every plugin inherits the problem.</p>
+<h3>PHP and OPcache</h3>
+<p>Confirm the runtime first: a supported PHP version and OPcache actually enabled — OPcache ships with PHP, but hosting panels sometimes switch it off. Reasonable production values:</p>
+<pre><code>opcache.enable=1
+opcache.memory_consumption=192
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=10000
+opcache.validate_timestamps=1
+opcache.revalidate_freq=60</code></pre>
+<p>Then confirm the effect with numbers, not vibes: load a dynamic page (search results, checkout) before and after the change and compare TTFB on both visits against your baseline spreadsheet. Each PHP version step is effectively free speed for PHP-heavy routes like WooCommerce checkout, but the proof belongs to your measurement, not to the upgrade notes.</p>
+<h3>Database fundamentals</h3>
+<p>Most slow database problems are query-shape problems, not tuning problems — but two fundamentals first: turn the slow query log on, then keep it on. In <code>my.cnf</code>:</p>
+<pre><code>slow_query_log = 1
+long_query_time = 1   # log anything that takes more than one second</code></pre>
+<p>Whatever shows up in that log repeatedly after a few days is a specific query to fix at its source — usually a plugin loop or a missing index. That is precisely why the log stays on between audits: it tells you which query regressed instead of leaving you to guess which plugin did it.</p>
+
+<h2>Object Caching and Database Health</h2>
+<p>Page caching hides PHP from anonymous visitors. Object caching does the same work for every request a page cache legally cannot serve — logged-in users, WooCommerce cart and checkout, admin-ajax calls, search. Two caches, two different problems; most sites past the brochure stage need both.</p>
+<h3>Redis as the object cache</h3>
+<p>When Redis runs on the same host, wire it in through <code>wp-config.php</code>:</p>
+<pre><code>define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);    // default port
+define('WP_REDIS_DATABASE', 0);   // one numeric database per site</code></pre>
+<p>Then install the object-cache drop-in into <code>wp-content/</code> and verify it loads: <code>wp cache flush</code> should complete without errors from the command line, and a second page load should stop re-running identical database queries. Hosting without access to a resident Redis instance skips this step — a page cache still works everywhere; object caching needs a host that allows the service.</p>
+<h3>Database cleanup that does not break anything</h3>
+<p>Order of operations matters: full backup first, then the queries in staging, then production once the staging copy proves they run clean. Adjust the table prefix to your install:</p>
+<pre><code>-- how much is autoloaded (loads on every single request):
+SELECT ROUND(SUM(LENGTH(option_value)) / 1024) AS autoload_kb
+FROM wp_options WHERE autoload = 'yes';
+
+-- expired transients are safe to delete:
+DELETE a, b FROM wp_options a
+  INNER JOIN wp_options b
+    ON b.option_name = CONCAT('_transient_timeout_', SUBSTRING(a.option_name, 12))
+ WHERE a.option_name LIKE '_transient_%'
+   AND b.option_value &lt; UNIX_TIMESTAMP();
+
+-- reclaim the space (briefly locks the table; run off-peak):
+OPTIMIZE TABLE wp_options;</code></pre>
+<p>If the autoload figure comes back in the megabytes, the biggest rows are almost always dead plugin leftovers and expired transients. Delete with intent — one row at a time, after checking what loads it — and re-run the SELECT as the finish line, not the starting point.</p>
+<h3>Constants that stop the refill</h3>
+<p>Three <code>wp-config.php</code> constants keep the database from refilling as fast as you can clean it:</p>
+<pre><code>define('WP_POST_REVISIONS', 5);    // cap stored revisions per post
+define('AUTOSAVE_INTERVAL', 120);  // seconds; WordPress default is 60
+define('EMPTY_TRASH_DAYS', 7);     // days; WordPress default is 30</code></pre>
+<p>On low-traffic sites, wp-cron's hitchhiking model — its work riding on whichever visitor arrives next — also slows real requests. Move it onto a real schedule and disable the visitor-triggered run:</p>
+<pre><code>define('DISABLE_WP_CRON', true);
+# then from the system crontab, every 5 minutes:
+# */5 * * * * curl -fsS 'https://example.com/wp-cron.php?doing_wp_cron' &gt;/dev/null 2&gt;&amp;1</code></pre>
+
+<h2>Speed Rules That Only Apply to WooCommerce</h2>
+<p>Shops break the blog playbook in specific places, and the fixes are specific too:</p>
+<ul>
+<li><strong>Never page-cache the dynamic pages.</strong> Cart, checkout, and my-account change per visitor by design. WooCommerce marks those templates no-cache, and page-cache plugins honor the marker — make sure every skip rule in front of WordPress lists those paths too.</li>
+<li><strong>The cart-fragment tax.</strong> The mini-cart widget fires an <code>admin-ajax</code> request on every pageload of every page it appears on. A sitewide cart widget makes the whole site pay for one corner of the shop. Restrict the widget to shop pages, or remove it and use a plain link to the cart page instead.</li>
+<li><strong>Product imagery is the payload.</strong> Multi-angle galleries turn every product page into a media download. Serve gallery images right-sized through <code>srcset</code>, lazy-load every gallery image except the first product photo, and reserve layout space so late thumbnails do not shift the buy button.</li>
+<li><strong>Checkout scripts stay.</strong> Payment gateway scripts must load on checkout. Everything else on that page is a candidate for removal — audit it separately from the rest of the site, page by page.</li>
+</ul>
+<pre><code># Nginx: bypass the page cache where WooCommerce is dynamic
+map $request_uri $skip_cache {
+    /cart/        1;
+    /checkout/    1;
+    /my-account/  1;
+}</code></pre>
+<h2>A Maintenance Rhythm That Keeps the Speed</h2>
+<p>Performance decays by update, not by announcement. A plugin swap, one new widget, a campaign landing page carrying three analytics tags — each can hand back a month of measured work. The rhythm that holds:</p>
+<ul>
+<li><strong>Weekly:</strong> repeat-visit header check (the cache is still serving), plugin and core updates applied on staging before production.</li>
+<li><strong>Monthly:</strong> lab test of the five key pages against the baseline spreadsheet, expired transients removed, slow query log reviewed, plugin list pruned.</li>
+<li><strong>After every plugin change:</strong> reload the two heaviest pages and compare TTFB against the pre-change numbers.</li>
+</ul>
+<h2>The Speed Audit Checklist</h2>
+<p>Work down the list; a pass on every line is a site that stays fast between audits:</p>
+<ul>
+<li>[ ] Repeat-visit test passes — cache headers show a stored-page hit on popular posts and pages</li>
+<li>[ ] PHP runs a supported version with OPcache enabled and tuned</li>
+<li>[ ] Object cache active wherever the host allows a resident service</li>
+<li>[ ] Autoloaded options checked; expired transients cleared on a schedule</li>
+<li>[ ] Post revisions capped, trash emptied on schedule, wp-cron on a real cron</li>
+<li>[ ] Images right-sized, modern formats where the pipeline supports them, lazy-loaded except the LCP image</li>
+<li>[ ] Render-blocking assets minimized; below-the-fold scripts deferred in order</li>
+<li>[ ] WooCommerce cart, checkout, and account pages excluded from the page cache</li>
+<li>[ ] Baseline spreadsheet current; lab tests re-run monthly against it</li>
+</ul>
+<h2>When To Stop</h2>
+<p>Stop when the money pages pass on their own metrics and stay passing. Chasing a perfect score after the conversions page is healthy means maintaining an optimization process to impress a dashboard. Keep the baseline, keep the rhythm above, and spend the recovered hours running the business the faster site was supposed to help with.</p>
+
+<h2>Two Tests Worth Automating</h2>
+<p>Of everything on this page, two checks are cheap enough to automate and reliable enough to run forever: the repeat-visit header test from the measurement section, and the monthly lab test of the five key pages. The first answers "is the cache still working" in seconds; the second answers "did anything else drift." Both feed the baseline spreadsheet, and both turn speed from a project into a state the site stays in.</p>
+
+<h2>The Triage Order in Five Lines</h2>
+<p>When budget or attention is short, this is the whole page compressed: first, cache correctness — a page cache that provably serves HTML on repeat visits. Second, images — right-sized, modern formats, lazy-loaded except the LCP image. Third, scripts — subtract before deferring, and keep payment scripts on checkout. Fourth, layout reservations — dimensions, aspect-ratio boxes, preloaded fonts. Fifth, database and server hygiene — autoload, revisions, slow query log, OPcache. Each line only matters once the line above it holds; that is the order the field data rewards, and the order that reverting becomes painless, because each step is measured against the baseline spreadsheet on its own.</p>
+
 <div class="cta-box">
 <h3>Want Expert Speed Optimization?</h3>
 <p>Our performance specialists can optimize your WordPress site to load in under 2 seconds. From $49/hour.</p>

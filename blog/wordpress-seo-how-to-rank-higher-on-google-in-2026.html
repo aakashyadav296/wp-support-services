@@ -238,6 +238,62 @@ Sitemap: https://example.com/sitemap_index.xml</code></pre>
 
 <p>After generating your sitemap, submit the root
       
+sitemap to Search Console. Submission is a one-time step; after that, the coverage report tells you whether the sitemap's URLs are actually being indexed — which matters far more than the submission itself.</p>
+
+<h2>Internal Linking: The Cheapest Rankings Available</h2>
+<p>Crawlers navigate by links, and so do readers. A page that no internal link points at is an island: it may be indexed eventually through the sitemap, but it collects almost no link equity and almost no sessions. Fixing that costs nothing except the HTML you already own.</p>
+<ul>
+<li><strong>Hub and spokes:</strong> one comprehensive page on a broad topic links out to focused posts, and every focused post links back up. Readers get a map of the subject; crawlers get a structure they can weight.</li>
+<li><strong>Descriptive anchor text:</strong> a link that says "click here" carries no topical signal and tells the reader nothing. Write anchors that name the target page's subject.</li>
+<li><strong>Related content by topic, not by date:</strong> a post about caching misconfiguration linking to a post about database cleanup beats a block that simply lists whatever went live last week.</li>
+<li><strong>No orphan pages:</strong> export a crawl, list the pages with zero inbound internal links, and link each one from the nearest hub page. Orphans stay rare when every new post is linked from at least one older post within a week of publishing.</li>
+</ul>
+<p>A practical internal-linking pass takes one afternoon: find the ten pages that already earn the most search impressions, and link them toward the pages that convert, so the crawl meets the money path early. Then run it in reverse — every conversion page should receive at least three internal links from topically close pages, so both readers and crawlers treat it as a destination rather than a dead end.</p>
+<p>WordPress defaults fight back here. Tags multiply thin archive pages, categories and tags both get indexed for the same posts, and every paginated archive spreads crawl budget across URLs that rarely rank. Fewer tags, or tag archives kept out of the index, concentrate that budget on URLs that can actually rank.</p>
+
+<h2>Measure Like an Operator</h2>
+<p>WordPress SEO measurement takes two screens and a rhythm, not a dashboard build:</p>
+<ul>
+<li><strong>Search Console, weekly:</strong> coverage errors first — pages newly excluded from the index tell you what changed. Then the queries report: queries with impressions and near-zero clicks are title and description rewrites waiting to happen, and pages that lost clicks after a change tell you what the change did.</li>
+<li><strong>Tracked queries, weekly:</strong> keep a short list of the queries you actually compete for and log positions over time. Position is a lagging indicator; coverage and impressions move first and point at the cause sooner.</li>
+<li><strong>The conversion path, weekly:</strong> impressions mean nothing if organic sessions die inside the archive. Check that search traffic reaches the contact form, the cart, or the booking page — and fix navigation and internal linking where it does not.</li>
+</ul>
+<h2>WordPress SEO Mistakes With Real Costs</h2>
+<p>None of these are dramatic. All of them surface months later as missing traffic:</p>
+<ul>
+<li>[ ] "Discourage search engines from indexing this site" still checked after a migration — the whole build stays out of the index while the staging copy outranks the live one</li>
+<li>[ ] Index-bloated archives: paginated tag and category archives competing with single post URLs for crawl budget</li>
+<li>[ ] Thin tag pages — a tag used once, with a description and zero content — left indexed sitewide</li>
+<li>[ ] Two sitemap generators running at once (an SEO plugin plus a media or security plugin), each telling the crawler a different story</li>
+<li>[ ] Alt text missing on media-library images — lost accessibility credit and lost image context in one line</li>
+<li>[ ] Orphan pages nobody links to, including pages the business shares privately with clients</li>
+<li>[ ] Duplicated meta titles across posts, so the crawler sees near-identical entries and readers skip both</li>
+<li>[ ] Old URLs retired without redirects — every external link pointing at a 404 that the error log can name</li>
+</ul>
+
+<h2>Freshness and Consolidation</h2>
+<p>Ranking content is a garden, not a monument. Two maintenance habits beat publishing twice the volume:</p>
+<ul>
+<li><strong>Refresh what is factually stale.</strong> A post that teaches a settings screen that no longer exists teaches readers to distrust the rest of your content. Update the page, keep the URL, and let the internal-linking structure direct visitors to the current version.</li>
+<li><strong>Merge overlapping posts.</strong> When two posts chase the same query, one cannibalizes the other: consolidate them into the stronger page and redirect the weaker URL to it with a 301, preserving the inbound links the retired page collected.</li>
+<li><strong>Retire thin pages deliberately.</strong> A page earning impressions for its URL but nothing substantial behind the fold either gets its substance or gets its redirect. Leaving it indexed to fill an archive is not a content strategy.</li>
+</ul>
+<p>Titles deserve the same care: the queries report from the measurement section tells you when the ranking query no longer matches the page's title. Rewriting that title to answer what searchers actually type is a five-minute fix with more leverage than a new internal link.</p>
+
+<h2>The Publish Checklist</h2>
+<p>A before-you-hit-publish pass that costs two minutes per post:</p>
+<ul>
+<li>[ ] The slug is short, lowercase, and matches the main query the post targets</li>
+<li>[ ] The title is unique on the site and answers what searchers type</li>
+<li>[ ] The post links up to its hub and the hub links back</li>
+<li>[ ] Every image carries alt text and was compressed before upload</li>
+<li>[ ] One decision was made about category and tags — not both stretched to fill</li>
+<li>[ ] The preview renders correctly on a real phone before scheduling</li>
+</ul>
+
+<h2>The Report That Predicts the Next Fix</h2>
+<p>Coverage is the earliest warning light in Search Console, and most sites never open it: pages newly excluded, pages blocked by directives, pages in the sitemap the crawler never fetches. Errors there surface before traffic charts move, which is the whole point — a coverage review weekly answers "did anything break" in a two-minute look, while the clicks chart only answers it weeks later.</p>
+
     <div class="cta-box">
       <h3 data-i18n="blog.ctaExpertTitle">Need Expert WordPress Help?</h3>
       <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>

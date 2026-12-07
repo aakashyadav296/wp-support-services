@@ -133,6 +133,74 @@
 
 <p>Red flags are consistent: fixed-price quotes for unscoped work, no staging environment in the workflow, no version control, and answers that start with a plugin recommendation before the requirement is understood. Green flags: they ask about data volume, edit flows, and integration owners before quoting, and they can explain when <em>not</em> to build custom at all.</p>
 
+<h2>Plugin-First Architecture: Where the Logic Lives</h2>
+<p>The ordering rule that keeps custom work sane: presentation gets rebuilt at redesign time; behaviour must survive it. So business rules, data structures, integrations, and reporting belong in plugins from the first commit — even while the site still wears an off-the-shelf theme. A later theme rebuild then costs a template migration, never a data migration, and the hybrid path described above stops being a compromise: it becomes the architecture.</p>
+<h3>Custom post types for entities the business names</h3>
+<p>When the organization describes its catalogue in plain words — listings, programs, courses, properties, events — that entity deserves a custom post type, not a folder hierarchy of pages named <code>/listings-2/</code>. Registered from a plugin, the type travels with the data across redesigns, and the REST and block-editor integrations come as standard:</p>
+<pre><code>add_action('init', function () {
+    register_post_type('listing', [
+        'public'       =&gt; true,
+        'has_archive'  =&gt; true,
+        'show_in_rest' =&gt; true,
+        'supports'     =&gt; ['title', 'editor', 'thumbnail', 'revisions'],
+    ]);
+});</code></pre>
+<h3>Custom tables when meta stops fitting</h3>
+<p>Postmeta is excellent storage and a poor index. A listing page that filters and sorts on three meta keys stays quiet at a thousand rows and degrades badly at a hundred thousand, because every filter becomes a join across the meta table. The thresholds for going bespoke are operational, not aesthetic:</p>
+<ul>
+<li>Filtering, sorting, or faceted search runs on the same two or three keys at scale — plan a purpose-built table with real indexes.</li>
+<li>Reporting aggregates over the meta table on every request — move the aggregation into a table refreshed on schedule.</li>
+<li>Queries already avoid the meta table but the page still crawls — profile first; the bottleneck is almost certainly somewhere else.</li>
+</ul>
+<p>Until one of those lines is true, stay on core structures. They inherit every optimization, editing tool, and caching pattern WordPress already knows how to do, and every competent freelancer in the market can work on them. Build the custom table the day the query evidence demands it — not because it sounds senior.</p>
+
+<h2>Integrations: The Work That Justifies Custom Code</h2>
+<p>CRM sync, booking engines, proprietary APIs — this is where bespoke WordPress earns its price, and where its failure modes live. One pattern covers most of them: never call a remote system during page render. Refresh it on a schedule, cache the payload, and let render paths read only the cache:</p>
+<pre><code>// schedule the refresh outside user traffic
+if ( ! wp_next_scheduled('crm_snapshot_refresh') ) {
+    wp_schedule_event(time(), 'hourly', 'crm_snapshot_refresh');
+}
+add_action('crm_snapshot_refresh', function () {
+    $response = wp_remote_get('https://crm.example.com/api/snapshots');
+    if ( ! is_wp_error($response) ) {
+        set_transient('crm_snapshot', wp_remote_retrieve_body($response), 2 * HOUR_IN_SECONDS);
+    }
+});
+// and during rendering, read only:
+$snapshot = get_transient('crm_snapshot') ? get_transient('crm_snapshot') : '';</code></pre>
+<p>Keep the credentials in <code>wp-config.php</code>, not in the database — constants survive database exports without leaving them sitting in <code>wp_options</code>:</p>
+<pre><code>define('CRM_API_KEY', '...');   // read via constant(), never via get_option()</code></pre>
+<p>And decide the downtime story before writing the call: when the remote system is unreachable, the page shows the last good snapshot and a small status note, not an error page. That decision is a scope item with a price, and it belongs in the quote rather than in an argument three weeks later.</p>
+<h2>Quote the Scope Before Arguing the Price</h2>
+<p>Most budget arguments in custom WordPress projects trace back to a quote taken before the scope was known. A scope that can actually be priced answers, in writing:</p>
+<ul>
+<li>[ ] A staging environment exists, and the workflow uses it before production</li>
+<li>[ ] All custom code sits in version control with a documented deploy path</li>
+<li>[ ] Data volumes for every entity in scope, current and one year projected</li>
+<li>[ ] Edit flows named: who updates what, how often, on which screens</li>
+<li>[ ] Integration owners named, with the fallback behaviour when the remote system is down</li>
+<li>[ ] Source-code ownership and handover terms agreed in writing</li>
+<li>[ ] Post-launch maintenance named and budgeted — who patches, on what cadence</li>
+</ul>
+<p>The cheapest custom build is the one that never needed writing. The second cheapest is written once, against requirements that survived this list — and the plugin-first structure above is what lets you stop at either line, because logic in plugins tolerates both an off-the-shelf theme and a bespoke one.</p>
+
+<h2>The Handover That Prevents a Rebuild</h2>
+<p>Custom code outlives the people who wrote it, and the first thing that turns a maintenance contract into a rebuild is missing context. A handover package that keeps the next developer productive — including your own team, six months later — contains:</p>
+<ul>
+<li><strong>Where the code lives:</strong> the repository list, with which plugin owns which feature, and what deliberately remains in a third-party plugin versus your code.</li>
+<li><strong>What the data model means:</strong> every custom post type, custom table, and key meta field described in one page — entity, fields, who edits it.</li>
+<li><strong>How deployments work:</strong> the staging path, the deploy command, and the rollback command, written once and kept current.</li>
+<li><strong>What the integrations assume:</strong> endpoints, schedule of each refresh, the downtime story, and where failures surface.</li>
+<li><strong>Test accounts and fixtures:</strong> the logins and sample records a new developer needs to see the system behave before touching it.</li>
+</ul>
+<p>A rebuild is what happens when the next team cannot answer five questions and therefore replays the whole project. The package above costs a day to maintain and removes the question entirely — and it is the difference between the "maintenance budget" line in the cost section feeling like an obligation and feeling like insurance.</p>
+
+<h2>When Not to Build Custom</h2>
+<p>The reverse test matters as much as the build decision, and it takes fifteen minutes: before any custom work is scoped, search for a maintained plugin that already solves the requirement, test it on staging, and be honest about the result. Build custom when three things are true at once — no maintained plugin is a real proxy for the requirement, the requirement is part of how the business operates, and someone will own the code's maintenance from day one. Miss any of the three and the off-the-shelf answer is usually the correct one, even when a bespoke solution would be pleasant to own.</p>
+
+<h2>The One-Question Test for Scope Creep</h2>
+<p>While requirements are still moving, keep the project honest with one question asked before any new feature is scoped: what breaks if we ship without it? Answers that break checkout, break data integrity, or break an integration contract earn their place in the build. Answers that merely polish earn a spot in versioned backlog the launch can defer — and the quote stays matched to the scope that both sides priced.</p>
+
 <div class="cta-box">
   <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
   <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>

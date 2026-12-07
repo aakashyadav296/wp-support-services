@@ -261,6 +261,69 @@ add_action('wp_enqueue_scripts', function() {
   <li>[ ] Audit plugins — keep < 15, all PHP 8.2+ compatible.</li>
   <li>[ ] Test with WebPageTest, PageSpeed Insights, Chrome DevTools Performance panel.</li>
       
+</ul>
+<h2>Fix in the Right Order, Not Alphabetically</h2>
+<p>The checklist above is a parts list; the assembly order decides whether the work shows up in field data. The sequence that holds up under real traffic: server response first (a page cache that provably serves HTML on repeat visits, a supported PHP runtime, a quiet database), then the LCP asset, then the JavaScript budget, then layout stability. Re-measure after each block and confirm the metric that block targets actually moved. A tidy lab score built on top of a bypassed cache measures nothing.</p>
+<h3>Verify the cache with headers, not hope</h3>
+<p>The most honest test of any caching setup costs one command pair:</p>
+<pre><code>curl -sI https://example.com/ | grep -iE 'cache|age|status'
+curl -sI 'https://example.com/?cache-test=1' | grep -iE 'cache|age|status'
+# run both again a minute later — expect a HIT on the cached request</code></pre>
+<p>Browsers hide this; response headers do not. Two consecutive visits that both show a cache miss on HTML mean nothing below this line matters yet.</p>
+<h3>Name the scripts behind a slow INP</h3>
+<p>INP failures belong to a handful of scripts, not to the theme. Record a Performance trace in the browser while clicking through the primary conversion path — add to cart, open the cart, submit the form — and read the longest tasks. On WordPress they are almost always a specific widget: chat, popup builder, analytics wrapper, a page-builder bundle loaded on pages that never use it.</p>
+<ul>
+<li>Remove a script from the page instead of deferring it when the page has no use for it at all.</li>
+<li>Defer the rest in original order; a deferred script that still owns the main thread on tap is not a fix.</li>
+<li>Skip "delay JavaScript until interaction" as your whole plan — it moves the wait onto the first real visitor, and INP records exactly that wait.</li>
+</ul>
+<h3>The rule worth printing above the checklist</h3>
+<p>Before/after numbers from someone else's site do not transfer. The settings do; the metrics never do. Hold every claim in this guide against your own baseline: if a technique did not move its metric on your site, revert it and keep the baseline row clean. Sites that adopt this discipline optimize faster, precisely because they never spend a week proving a technique was already irrelevant to them.</p>
+
+<h2>wp-config Constants and SQL That Pull Real Weight</h2>
+<p>Beneath every plugin layer, WordPress ships the controls this work depends on. They are documented, dull, and permanently effective:</p>
+<pre><code>define('WP_POST_REVISIONS', 3);    // cap revision rows per post
+define('AUTOSAVE_INTERVAL', 300);  // seconds; WordPress default is 60
+define('EMPTY_TRASH_DAYS', 7);     // days; WordPress default is 30
+define('WP_CACHE', true);          // your page-cache plugin sets this when its page-cache module is enabled
+define('DISABLE_WP_CRON', true);   // then trigger wp-cron.php from a system cron</code></pre>
+<p>The <code>DISABLE_WP_CRON</code> pattern matters most on low-traffic sites: scheduled work rides on whichever visitor happens to arrive, stacking database load onto a request the page cache was protecting. A system cron every five minutes keeps publishing schedules and cache preloads predictable without charging a visitor for it.</p>
+<h3>Database maintenance as a scheduled job</h3>
+<p>Weekly, after a backup, and only after the same commands have run clean in staging:</p>
+<pre><code>wp transient delete --expired
+wp db optimize
+# autoload check (adjust the table prefix):
+wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024) AS autoload_kb
+             FROM wp_options WHERE autoload='yes';"</code></pre>
+<p>Autoloaded options load on every request, cached or not — several megabytes of autoload is the quiet tax behind otherwise inexplicable TTFB numbers. Capped revisions and routinely expired transients are the two habits that stop the figure from climbing back.</p>
+<h3>One layer at a time, its own metric each</h3>
+<p>Cache changes get graded by response headers, image changes by payload totals, database changes by the autoload figure and the slow-query list. Stack five changes before the first re-test and you learn nothing about which one worked — and every future regression investigation inherits the noise. The discipline is dull and it is the only reason the "before/after" numbers in this guide are reproducible on your site rather than merely believable.</p>
+<h2>Speed Optimization Checklist, Extended</h2>
+<ul>
+<li>[ ] Response headers prove the page cache serves repeat visits on HTML, not only on static assets</li>
+<li>[ ] Object cache (Redis or Memcached) active for logged-in and dynamic routes</li>
+<li>[ ] Cart, checkout, and account pages excluded from the page cache by skip rule</li>
+<li>[ ] The LCP element preloaded, right-sized, and never lazy-loaded</li>
+<li>[ ] Longest-task scripts named in a trace, then removed or deferred in order</li>
+<li>[ ] wp-config caps set: revisions, autosave interval, trash retention, WP_CACHE</li>
+<li>[ ] wp-cron on a system schedule rather than visitor-triggered</li>
+<li>[ ] Weekly: expired transients dropped, database optimized, autoload size checked</li>
+<li>[ ] Monthly: field data reviewed per key page type, decisions logged next to the baseline</li>
+</ul>
+
+<h2>Re-Testing After Every Change</h2>
+<p>Every section above assumed you test the way the field-data sections of this guide described: one layer at a time, each judged by its own metric. In practice that reduces to a short loop:</p>
+<ul>
+<li>Record the current numbers for the page you are about to touch — TTFB, load time, weight, requests.</li>
+<li>Make the one change.</li>
+<li>Clear the specific cache entry you are testing (never the whole cache mid-experiment, or the other pages' numbers become noise).</li>
+<li>Re-run the same test the same way, and write both rows down.</li>
+</ul>
+<p>The loop costs minutes and it is the difference between a site that is fast on purpose and a site that is fast by accident. Accidental speed evaporates silently the day one plugin pushes an update; measured speed announces its regression with a row that no longer matches the baseline.</p>
+
+<h2>The Two Numbers That Matter Most</h2>
+<p>If the whole page above had to collapse into two numbers, keeping TTFB and total page weight is the honest answer. TTFB is the server's answer time and everything downstream waits on it; total page weight is what every visitor pays on the wire, repeated on cheap connections and repeat visits alike. Every other metric in this guide — requests, blocking time, render delay — is a mechanism that explains one or both of those numbers. Track the two, understand the mechanisms behind them, and the rest of the work organizes itself.</p>
+
     <div class="cta-box">
       <h3 data-i18n="blog.ctaExpertTitle">Need Expert WordPress Help?</h3>
       <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
