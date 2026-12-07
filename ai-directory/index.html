@@ -42,9 +42,9 @@
 <h1>Find the free AI tool for the job</h1>
 <p>90+ genuinely free and open-source tools for WordPress, MCP servers, local LLMs, coding and SEO — searchable, and matched locally in your browser with Chrome&rsquo;s Built-in AI. No accounts, no paid tiers required.</p>
 <form class="dir-search" id="dir-search" role="search">
-<input id="dir-search-input" type="search" placeholder="I want to… automate WordPress SEO" aria-label="Describe the task in your own words" autocomplete="off">
-<button id="dir-ai-btn" class="btn-ai hidden" type="button" title="Runs locally with Chrome Built-in AI">✨ Ask AI Matcher</button>
-<button id="dir-submit-btn" class="btn-ai" type="button">+ Submit a tool</button>
+<input id="dir-search-input" type="search" placeholder="I want to… automate WordPress SEO" aria-label="Describe the task in your own words" autocomplete="off" data-i18n-attr="placeholder:tool.search.placeholder;aria-label:tool.search.aria">
+<button id="dir-ai-btn" class="btn-ai hidden" type="button" title="Runs locally with Chrome Built-in AI" data-i18n="tool.search.askAi" data-i18n-attr="title:tool.search.askAiTitle">✨ Ask AI Matcher</button>
+<button id="dir-submit-btn" class="btn-ai" type="button" data-i18n="tool.search.submit">+ Submit a tool</button>
 </form>
 <div id="dir-ai-result" aria-live="polite"></div>
 </header>
@@ -52,9 +52,9 @@
 <div class="dir-ticker" id="dir-ticker"></div>
 
 <div class="dir-filters">
-<h2 id="dir-count">Loading…</h2>
+<h2 id="dir-count"><span data-i18n="tool.grid.loading">Loading…</span></h2>
 <div class="pills" data-filter-group="pricing">
-<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;">Pricing:</span>
+<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;" data-i18n="tool.filter.pricing">Pricing:</span>
 <button class="pill active" data-value="all" type="button">All</button>
 <button class="pill" data-value="Free" type="button">Free</button>
 <button class="pill" data-value="Free & Open Source" type="button">Open Source</button>
@@ -62,7 +62,7 @@
 <button class="pill" data-value="Free Tier (No Card)" type="button">Free tier, no card</button>
 </div>
 <div class="pills" data-filter-group="category">
-<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;">Category:</span>
+<span style="font-size:12px;color:var(--muted-foreground,#6b7280);align-self:center;" data-i18n="tool.filter.category">Category:</span>
 <button class="pill active" data-value="all" type="button">All</button>
 <button class="pill" data-value="WordPress & CMS" type="button">WordPress & CMS</button>
 <button class="pill" data-value="AI Agents & MCP" type="button">AI Agents & MCP</button>
@@ -71,16 +71,16 @@
 <button class="pill" data-value="Chrome Built-in AI & SEO" type="button">Chrome AI & SEO</button>
 <button class="pill" data-value="Security & DNS Audit" type="button">Security</button>
 </div>
-<select id="dir-sort" class="pill" aria-label="Sort order" style="padding:6px 10px;">
-<option value="trending">Trending (saves)</option>
-<option value="newest">Newest releases</option>
-<option value="az">A–Z</option>
+<select id="dir-sort" class="pill" aria-label="Sort order" style="padding:6px 10px;" data-i18n-attr="aria-label:tool.sort.label">
+<option value="trending" data-i18n="tool.sort.trending">Trending (saves)</option>
+<option value="newest" data-i18n="tool.sort.newest">Newest releases</option>
+<option value="az" data-i18n="tool.sort.az">A–Z</option>
 </select>
 </div>
 
-<main class="dir-grid" id="dir-grid"><div class="dir-empty">Loading the catalog…</div></main>
+<main class="dir-grid" id="dir-grid"><div class="dir-empty" data-i18n="tool.grid.loadingCatalog">Loading the catalog…</div></main>
 
-<div class="dir-saved-bar" id="dir-saved-bar"><span class="count"></span><a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent,#0071e3);">Ask us to wire one up on Teams →</a></div>
+<div class="dir-saved-bar" id="dir-saved-bar"><span class="count"></span><a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" style="font-weight:600;color:var(--accent,#0071e3);" data-i18n="tool.savedBar.ask">Ask us to wire one up on Teams →</a></div>
 
 <div class="dir-modal" id="dir-modal" role="dialog" aria-modal="true" aria-label="Tool detail"><div class="backdrop"></div><div class="sheet"><div class="sheet-body"></div></div></div>
 
