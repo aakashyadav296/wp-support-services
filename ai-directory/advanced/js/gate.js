@@ -101,14 +101,26 @@
     tokenKey: TOKEN_KEY,
     getToken: getToken,
     verify: verify,
-    /* mount: verify token -> onUnlocked() or renderLocked(). Always fails closed. */
+    /* mount: verify token -> onUnlocked() or renderLocked(). Always fails closed.
+       Priority: 1) localStorage token, 2) URL token (?token=...), 3) locked. */
     mount: function (container, onUnlocked) {
       var token = getToken();
-      if (!token) { renderLocked(container); return; }
-      verify(token).then(function (r) {
-        if (r.ok) { onUnlocked(token); }
-        else { renderLocked(container); }
-      }).catch(function () { renderLocked(container); });
+      if (token) {
+        verify(token).then(function (r) {
+          if (r.ok) { onUnlocked(token); }
+          else { renderLocked(container); }
+        }).catch(function () { renderLocked(container); });
+        return;
+      }
+      /* URL token fallback: PayPal redirects with ?token=...; don't force manual re-entry. */
+      var urlToken = new URLSearchParams(location.search).get('token');
+      if (urlToken) {
+        verify(urlToken).then(function (r) {
+          if (r.ok) { setToken(urlToken); onUnlocked(urlToken); }
+          else { renderLocked(container); }
+        }).catch(function () { renderLocked(container); });
+        return;
+      }
+      renderLocked(container);
     }
-  };
-})();
+  };})();
