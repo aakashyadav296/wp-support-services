@@ -1,0 +1,22 @@
+<h2>What zero downtime actually requires</h2>
+<p>Zero downtime is not a plugin feature; it is a property of the cutover order. The new environment must be fully built and proven before the domain moves, and the old environment must keep serving until the new one has passed the checklist above. In practice that gives this sequence:</p>
+<ol>
+<li><strong>Build the new environment completely</strong> — hosting configured, PHP version chosen, a fresh WordPress core installed.</li>
+<li><strong>Copy files and database</strong>, run search-replace against the new environment only, and test on its staging URL until nothing on the checklist red-flags.</li>
+<li><strong>Lower DNS TTL.</strong></li>
+<li><strong>Freeze writes on the old environment</strong> — maintenance mode for a store, or a simple "no new posts" agreement — so the delta stays small.</li>
+<li><strong>Take the final database and uploads delta</strong>, re-run the search-replace on the new copy, and repeat the critical tests quickly.</li>
+<li><strong>Move the A record.</strong> With a short TTL the switch propagates in minutes, and the old environment stays up as the instant rollback path.</li>
+</ol>
+<p>The database delta is the step most instructions skip: between your first copy and cutover day, real changes land — posts, orders, user accounts, product edits. Re-export and process the database on cutover day itself, and keep the freeze window short and announced. For a store, also note the orders created during the last delta window and enter anything that slipped through.</p>
+
+<h2>Search-replace and cache discipline after the cut</h2>
+<p>Run the search-replace for all four URL variants — HTTP and HTTPS, with and without <code>www</code> — so no asset path survives pointing anywhere but the final scheme and hostname:</p>
+<pre><code>wp search-replace 'https://old-domain.example' 'https://new-domain.example' --all-tables
+wp search-replace 'http://old-domain.example'  'https://new-domain.example' --all-tables
+wp cache flush
+wp transient delete --expired</code></pre>
+<p>Then clear every cache layer in order: flush the object cache, clear transients, purge the page-cache plugin, purge the CDN zone, and re-save permalinks once to regenerate rewrite rules. A migration leaves cached artifacts pointing at the old host — stale asset URLs, stale page cache of "maintenance mode", stale object cache keyed by the old paths — and each one produces a symptom that looks like a different failure. Purging first, testing second is the cheapest hour you will spend on cutover day.</p>
+
+<h2>A short rollback definition, agreed in advance</h2>
+<p>Before moving the record, agree in writing on what triggers a rollback: an error rate you can see in the logs, checkout failures, a broken payment or email path. The rollback itself should be one action — point the A record back to the old environment, which is still frozen but intact — and take less than an hour because the TTL is already low. Migrations fail in public; what separates a minor incident from a bad day is whether the decision to go back was made calmly, before the move, by people who knew exactly where the line was. After the dust settles, keep the old environment paid and frozen until you are confident, then retire it deliberately — decommissioning is a listed step, not a reflex.</p>

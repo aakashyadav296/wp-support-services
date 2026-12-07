@@ -1,0 +1,9 @@
+<h2>After the fix: keep the checkout page lean</h2>
+<p>A checkout that works today stays working only if the page stays light. Every script and redirect you allow onto it is a future conflict candidate, so treat checkout as a protected surface:</p>
+<ul>
+<li><strong>Unload what the checkout never uses.</strong> Marketing pixels, chat widgets, and page-builder animation libraries have no business executing during the order update. Unload them on checkout, cart, and account routes rather than tuning around them.</li>
+<li><strong>Load the minimum the gateway needs.</strong> The gateway's own SDK and its dependencies, nothing else. If an upsell or address-autocomplete tool is worth its weight, it earns its place only after passing the isolation test above.</li>
+<li><strong>Gate updates behind the runbook.</strong> A payment-gateway, checkout-field, or shipping-plugin update re-runs the checkout test — test mode, one order, queues checked — before anyone else reaches the page.</li>
+<li><strong>Keep one error-log reviewer.</strong> New PHP notices on checkout pages grow into fatals; catching them while they are notices is the cheap side of the trade.</li>
+</ul>
+<p>None of this is glamorous, and that is the point: the stores where checkout rarely breaks are the ones with a boring, rehearsed process behind ordinary changes, not the ones with a heroic debugging session every quarter.</p>

@@ -1,0 +1,15 @@
+<h2>Login hardening beyond two-factor</h2>
+<p>Two-factor authentication cuts account-takeover sharply, but the login surface has more doors worth closing, and they rarely get the same attention. Limit login attempts so a misconfigured credential cannot be guessed over weeks. Disable the XML-RPC endpoint when no integration uses it — the endpoint supports pairing many password guesses into a single request, which makes it a favorite for automated attacks long after the interface itself is forgotten:</p>
+<pre><code>&lt;Files xmlrpc.php&gt;
+  Order Allow,Deny
+  Deny from all
+&lt;/Files&gt;</code></pre>
+<p>Use application passwords for anything that authenticates to the REST API from another system, so integrations carry scoped credentials instead of a real account password that must rotate with the person who created it. And audit the account list itself: accounts of former staff or contractors should be removed, not just parked — a dormant admin account is a permanent credential in the wild that nobody is watching.</p>
+
+<h2>Reduce the attack surface you actually control</h2>
+<p>The ecosystem is the part of a WordPress site you can influence most directly. Three habits cover most of it. First, delete what you do not use: a deactivated plugin stops running its hooks, but its files remain present and reachable, so anything installed-but-unused is an API surface you never chose to keep. Second, choose software by its maintenance behavior — how quickly a release answers a security report — rather than by feature count, because the feature count is also the code surface you are exposed with. Third, keep the runtime itself supported: a PHP version no longer receiving security fixes is a server-level liability no plugin can compensate for.</p>
+<p>Two quiet exposures deserve a check as well: the REST user endpoint and author archives can reveal usernames to anyone who asks, and enumeration-fed brute force is a slow attack precisely because it can run for a long time on a good guess. Restrict both when your theme does not depend on public author pages.</p>
+
+<h2>Make detection part of the routine</h2>
+<p>Detection is the layer that catches what prevention missed, and it only works on a schedule. Review the audit trail for new users and role changes on a fixed cadence; watch the error logs for repeated POST floods aimed at the login and XML-RPC routes; and let the security plugin's file-change scanner run often enough that its results stay current rather than accumulated. None of it is automatic in practice — someone has to actually read the alerts.</p>
+<p>Finally, rehearse the recovery. Restore the most recent backup to staging on a schedule you can keep, and time it — how long the restore takes and what breaks at first login are things you want to learn before an incident, not during one. A rehearsal converts the recovery plan from a document into a sequence your team has already walked, which is the difference between a rough morning and a lost week. Security compounds the same way maintenance does: small boring checks on a schedule, forever.</p>

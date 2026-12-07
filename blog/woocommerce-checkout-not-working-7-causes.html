@@ -85,6 +85,62 @@
 
 <p><strong>Need a second pair of eyes today?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we scope checkout repairs on a short call, then fix at $49/hr targeted.</p>
 
+<!-- expand-w3:w3-p1-a -->
+<h2>A checkout triage runbook: work the causes in this order</h2>
+<p>Checkout faults punish random plugin-switching, because several different layers fail in the same way: the customer sees a spinner. Work the list below in order, one variable at a time, and write down the result of every step before you move on:</p>
+<ol>
+<li><strong>Reproduce on a clean session.</strong> Private browsing window, no admin login, one low-priced product, the same device class the customer reported from.</li>
+<li><strong>Capture the failing request.</strong> Network panel filtered to Fetch/XHR. A request that stays pending points at slow PHP or an external API; a 403 at a firewall rule or an expired nonce; a 500 at a PHP fatal; HTML where JSON should be at the cache layer or a redirect.</li>
+<li><strong>Read the server error log at the same timestamp.</strong> Plugin, theme, and gateway fatals land here minutes before customers describe anything.</li>
+<li><strong>Remove cache from the equation.</strong> Bypass the AJAX endpoints at every layer and turn minification off for the checkout page first. This is the cheapest test in the list and it eliminates the noisiest variable.</li>
+<li><strong>Isolate JavaScript on staging.</strong> Default theme, gateway only, then re-enable plugins in small batches until the spinner returns.</li>
+<li><strong>Read the gateway's own logs.</strong> Order notes plus provider logs at maximum verbosity, and confirm the key mode before blaming code.</li>
+<li><strong>Inspect the server last.</strong> PHP version, memory floor, cron backlogs, database state.</li>
+</ol>
+<p>The order matters because causes stack: fixing a cache bypass can reveal a gateway timeout that was hiding behind it, and a gateway timeout can hide a shipping-rule error underneath. Run the remaining steps as a regression check even after an earlier step appears to succeed, and record which exact change resolved the fault. A written cause-and-fix line per incident is what turns the next checkout outage into a short, known procedure instead of a hunt.</p>
+
+
+<!-- expand-w3:w3-p1-b -->
+<h2>Cache and CDN rules to verify line by line</h2>
+<p>The cache misconfiguration that kills checkout is rarely the obvious "cache the checkout page" switch. It is the quiet default: a page-cache layer that treats wc-ajax URLs as cacheable query strings, a combine-and-minify pass that reorders checkout dependencies, or an edge proxy that rewrites response bodies. Walk every layer and confirm each rule explicitly rather than trusting defaults:</p>
+<ul>
+<li><strong>Page-cache exclusions:</strong> the cart, checkout, and account routes, <code>wp-admin/admin-ajax.php</code>, and every <code>?wc-ajax=</code> route. When the block-based checkout is active, the Store API namespace <code>/wp-json/wc/store/v1/</code> needs the same exclusion.</li>
+<li><strong>Never-cache cookies:</strong> a rule that bypasses the cache whenever the cart cookies are present catches more checkout faults than any plugin setting, because it covers every route the cart touches, not just the pages you remembered to list.</li>
+<li><strong>JavaScript handling:</strong> no combine, no defer, no lazy rewrite of scripts on the checkout page. Defer blocks the checkout script's inline bootstrap; if scripts are deferred sitewide, scope the exclusion to checkout instead of abandoning the optimization everywhere.</li>
+<li><strong>Object cache:</strong> a busy store must not evict sessions or orders in flight. Under-provisioned object caches do exactly that during sales, and it presents as "checkout randomly hangs" with no error at all.</li>
+</ul>
+<pre><code># AJAX and dynamic routes that must bypass every cache layer:
+/wp-admin/admin-ajax.php
+/?wc-ajax=
+/wp-json/wc/store/v1/*
+/cart/
+/checkout/
+/my-account/</code></pre>
+<p>After changing any rule, purge every layer — plugin, server, edge — in that order, then retest the identical product on a fresh private session. Changing two rules at once means you will never know which one fixed the fault, and the next fault in the same rule class will still be a mystery.</p>
+
+<h2>Testing the fix without disturbing customers</h2>
+<p>Checkout testing gets dangerous when it touches real customers. Keep every verification reversible and invisible to the storefront:</p>
+<ul>
+<li><strong>Staging first, always.</strong> A staging clone with production data proves a fix against the real catalog, shipping zones, and tax tables; fixtures never reproduce the combination that broke.</li>
+<li><strong>Sandbox mode before money.</strong> Run the gateway in test mode, or gate a low-value order behind a discount code. One attempt, one order — then delete the test order so it does not pollute reports or webhook queues.</li>
+<li><strong>Watch the queues after each test.</strong> Check WooCommerce → Orders for duplicates and the Scheduled Actions list for backlog. A checkout that "works" but leaves webhooks and emails pending is not fixed.</li>
+<li><strong>Verify both checkout experiences.</strong> If different customer flows reach the classic shortcode checkout and the block-based checkout, test both — cache bypasses that cover one route can miss the other.</li>
+</ul>
+<p>Once the fix holds, keep the evidence: the failing request, the log line, and the change that resolved it, filed next to the runbook. That record is what makes the next checkout incident a short, known procedure — the runbook already exists, written by you for your stack.</p>
+
+
+<!-- expand-w3:w3-p1-c -->
+<h2>After the fix: keep the checkout page lean</h2>
+<p>A checkout that works today stays working only if the page stays light. Every script and redirect you allow onto it is a future conflict candidate, so treat checkout as a protected surface:</p>
+<ul>
+<li><strong>Unload what the checkout never uses.</strong> Marketing pixels, chat widgets, and page-builder animation libraries have no business executing during the order update. Unload them on checkout, cart, and account routes rather than tuning around them.</li>
+<li><strong>Load the minimum the gateway needs.</strong> The gateway's own SDK and its dependencies, nothing else. If an upsell or address-autocomplete tool is worth its weight, it earns its place only after passing the isolation test above.</li>
+<li><strong>Gate updates behind the runbook.</strong> A payment-gateway, checkout-field, or shipping-plugin update re-runs the checkout test — test mode, one order, queues checked — before anyone else reaches the page.</li>
+<li><strong>Keep one error-log reviewer.</strong> New PHP notices on checkout pages grow into fatals; catching them while they are notices is the cheap side of the trade.</li>
+</ul>
+<p>None of this is glamorous, and that is the point: the stores where checkout rarely breaks are the ones with a boring, rehearsed process behind ordinary changes, not the ones with a heroic debugging session every quarter.</p>
+
+
 <h2>FAQ</h2>
 <h3>Q1: How do I know whether it is a plugin conflict or a cache problem?</h3>
 <p>HTML where JSON should be means cache or redirect; a console script error means JS conflict. If unsure, exclude wc-ajax from cache first (a two-minute test), then run plugin isolation on staging.</p>

@@ -225,9 +225,38 @@ function dequeue_woocommerce_cart_fragments() {
 
 <p>Professional support can provide:</p>
 <ul>
-  <li><strong>Code
-   
-  <div class="cta-box">
+  <li><strong>Code-level debugging:</strong> an engineer who can read templates, hooks, and the database while the store is live, not a ticket queue that forwards screenshots.</li>
+  <li><strong>Infrastructure work:</strong> PHP version changes, object-cache deployment, and cache or CDN rules applied in an order that cannot make the store worse.</li>
+  <li><strong>A written scope and rollback note:</strong> every change reversible, and nothing experimental touching production data.</li>
+</ul>   
+  <!-- expand-w3:w3-p4-a -->
+<h2>A diagnostic pass that narrows any WooCommerce fault</h2>
+<p>Before trying any fix, spend the evidence budget where it pays: the same four observations separate most store faults into one actionable bucket. Work them in this order — later steps assume clean data from the earlier ones:</p>
+<ol>
+<li><strong>The Status page.</strong> WooCommerce → Status answers version, memory limit, writable session path, active plugin list, and template states in one screen. A memory limit already at its floor, a session directory that is not writable, or a listed template override are red flags worth reading before anything else.</li>
+<li><strong>Both log families.</strong> WooCommerce → Status → Logs shows store-level errors at the failure timestamp; the server's PHP error log shows what actually crashed. The two together explain faults that either alone makes ambiguous.</li>
+<li><strong>Queues.</strong> The Scheduled Actions screen, reached through WooCommerce → Status, lists recurring and pending jobs. A stack of failed or stuck entries explains most "emails stopped" and "sync stopped" complaints with no checkout symptom at all.</li>
+<li><strong>Isolation, on staging only.</strong> Theme swap, then plugin batches, then gateway toggles — the sequence from the conflict isolation tests above. Never deactivate a payment or shipping plugin on a live store during business hours: the cure can break checkout in a new way.</li>
+</ol>
+<p>One rule from experience carries most of the value here: the fault lives in the most recently changed layer until proven otherwise. A plugin update from yesterday, a gateway setting changed last week, a host change last month — sort suspects by change date before sorting them by complexity.</p>
+
+<h2>An update routine that does not cause outages</h2>
+<p>Updates break more store days than hacks do, mainly because they are applied casually. A boring routine prevents almost all of it:</p>
+<ul>
+<li><strong>Back up before each update window</strong>, and verify the backup exists — not just that the job ran.</li>
+<li><strong>Stage first.</strong> Clone, update there, run one test order and one page-load pass, then apply the same set to production the same day.</li>
+<li><strong>One category at a time.</strong> Plugins, then theme, then core — and read the changelog for anything the store depends on: the payment gateway, shipping integrations, checkout field tools.</li>
+<li><strong>Keep a rollback file.</strong> The previous version of whatever you are updating, downloaded before the update, so a regression is two minutes and not a support ticket.</li>
+<li><strong>Never parallel-update.</strong> Updating a theme and its dependent plugins simultaneously turns one fault into an unsolvable-looking tangle.</li>
+</ul>
+<p>Core minor releases are designed to be backward compatible and can run on a faster cadence than plugin upgrades — but still behind a fresh backup, always. The routine's value shows up precisely on the day something breaks: a narrow, recent, reversible change set turns a mystery into a rollback.</p>
+
+<h2>Sessions, carts, and the object cache</h2>
+<p>Cart data lives in a dedicated database table keyed by browser cookies. That design explains the two classic cart failures, and both fix at the layer that owns the symptom. First, cookie identity: if the site is reachable under two hostnames (with and without <code>www</code>), or the two configured site URLs disagree, cookies are set for one host and checked against another, and carts empty on the next page. Align the URLs, enforce one canonical form with redirects, and the fault disappears. Second, server-side eviction: a shared or under-provisioned cache with automatic eviction can silently drop sessions and in-flight orders mid-visit — review the object cache's persistence settings and its eviction policy before blaming cookies, plugins, or the theme.</p>
+<p>Last, hygiene: expired sessions accumulate and slow admin queries, so clear them from the tools screen under WooCommerce → Status on a schedule, and keep the scheduled-actions queue clean. A store whose background jobs run when they should is quietly more reliable on every front — carts, webhooks, and order mail all ride the same queues.</p>
+
+
+<div class="cta-box">
    <h3 data-i18n="blog.ctaExpertTitle">Need Expert WordPress Help?</h3>
    <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaGetFreeDiagnosis">Get Free Diagnosis →</a>

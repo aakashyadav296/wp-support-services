@@ -1,0 +1,13 @@
+<!-- expand-w3:w3-p1-a -->
+<h2>A checkout triage runbook: work the causes in this order</h2>
+<p>Checkout faults punish random plugin-switching, because several different layers fail in the same way: the customer sees a spinner. Work the list below in order, one variable at a time, and write down the result of every step before you move on:</p>
+<ol>
+<li><strong>Reproduce on a clean session.</strong> Private browsing window, no admin login, one low-priced product, the same device class the customer reported from.</li>
+<li><strong>Capture the failing request.</strong> Network panel filtered to Fetch/XHR. A request that stays pending points at slow PHP or an external API; a 403 at a firewall rule or an expired nonce; a 500 at a PHP fatal; HTML where JSON should be at the cache layer or a redirect.</li>
+<li><strong>Read the server error log at the same timestamp.</strong> Plugin, theme, and gateway fatals land here minutes before customers describe anything.</li>
+<li><strong>Remove cache from the equation.</strong> Bypass the AJAX endpoints at every layer and turn minification off for the checkout page first. This is the cheapest test in the list and it eliminates the noisiest variable.</li>
+<li><strong>Isolate JavaScript on staging.</strong> Default theme, gateway only, then re-enable plugins in small batches until the spinner returns.</li>
+<li><strong>Read the gateway's own logs.</strong> Order notes plus provider logs at maximum verbosity, and confirm the key mode before blaming code.</li>
+<li><strong>Inspect the server last.</strong> PHP version, memory floor, cron backlogs, database state.</li>
+</ol>
+<p>The order matters because causes stack: fixing a cache bypass can reveal a gateway timeout that was hiding behind it, and a gateway timeout can hide a shipping-rule error underneath. Run the remaining steps as a regression check even after an earlier step appears to succeed, and record which exact change resolved the fault. A written cause-and-fix line per incident is what turns the next checkout outage into a short, known procedure instead of a hunt.</p>

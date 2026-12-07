@@ -12,7 +12,7 @@
 <meta property="og:description" content="If you run a WordPress site, you already know it powers more than 40% of the web. But popularity comes with risk. Whether you manage a personal blog, an e-comme...">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-07">
-<link rel="stylesheet" href="/wp-support/css/style.css">
+<link rel="stylesheet" href="../css/style.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,14 +43,14 @@
 <body>
 <nav class="nav">
   <div class="container nav-inner">
-    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <a href="../" class="nav-logo">WP<span>Support</span>Pro</a>
     <div class="nav-links" id="navLinks">
-      <a href="/wp-support/">Home</a>
-      <a href="/wp-support/services.html">Services</a>
-      <a href="/wp-support/pricing.html">Pricing</a>
-      <a href="/wp-support/blog/">Blog</a>
-      <a href="/wp-support/contact.html">Contact</a>
-      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+      <a href="../">Home</a>
+      <a href="../services.html">Services</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../blog/">Blog</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../contact.html" class="nav-cta">Get Help Now</a>
     </div>
     <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
   </div>
@@ -58,10 +58,10 @@
 <section class="section">
   <div class="container">
     <div class="article">
-      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
       <h1 style="margin-top:12px;">WordPress Backup Best Practices: Don't Lose Your Website</h1>
       <div class="meta"><span data-i18n="blog.metaBy">By</span> The People Meet &middot; December 07, 2026 &middot; <span class="blog-tag" data-i18n="blog.tag.maintenance">Maintenance</span></div>
-      <h1>The Complete Guide to WordPress Backup: Protect Your Site From Data Loss</h1>
+      <h2>The Complete Guide to WordPress Backup: Protect Your Site From Data Loss</h2>
 
 <p>If you run a WordPress site, you already know it powers more than 40% of the web. But popularity comes with risk. Whether you manage a personal blog, an e-commerce store, or a client portfolio, a single failed update, security breach, or hosting outage can wipe out years of hard work in seconds. That is why a reliable <strong>WordPress backup</strong> strategy is not optional—it is the foundation of every serious site management plan. In this guide, we will walk through everything you need to know to build, test, and maintain a backup system that keeps your data safe.</p>
 
@@ -277,6 +277,31 @@ wp search-replace 'https://live-site.com' 'http://localhost/staging-test'</code>
 <li><strong>Version control:</strong> Use Git for custom theme and plugin code in addition to file backups.</li>
 </ul>
 
+<!-- expand-w3:w3-p2-a -->
+<h2>Set restore objectives before choosing tools</h2>
+<p>Two numbers drive the entire backup design, and both are decisions, not defaults: the recovery point (how much recent data you can afford to lose between saves) and the recovery time (how long a restore may take before the business bleeds). Writing both down ends most tool debates. A store taking orders every hour needs near-continuous database saves regardless of which plugin delivers them; a brochure site with a daily cadence needs almost nothing exotic. Decide first, then pick the mechanism that meets the objective, and record the objective next to the runbook section below so whoever does the next restore knows what success looks like for your site, not for a generic one.</p>
+<p>The same discipline applies to retention. A short retention window is cheap and useless against a slow-acting compromise — malware can sit on a site for weeks before anyone notices, which means restoring yesterday's archive can reinstall the problem. Keep at least one restore point far enough back to predate any known compromise window, and label it as the clean baseline.</p>
+
+<h2>WP-CLI commands that outlive any plugin</h2>
+<p>Plugins rotate; the command line does not. These commands cover the core of file-level and database-level recovery work and are worth knowing even if a plugin normally does the driving:</p>
+<pre><code>wp db export backup.sql --add-drop-table
+wp db import backup.sql
+wp db check
+wp search-replace 'https://old-domain.example' 'https://new-domain.example' --all-tables
+wp cron event list</code></pre>
+<p>Where the CLI outperforms any dashboard is scripting: one shell script that exports the database, syncs uploads to off-site storage, and writes a small manifest — timestamp, checksum, source environment — beside the archive. Stored alongside the backups and versioned with the rest of the recovery materials, that manifest is what makes an archive verifiable and attributable months later, and the script itself becomes the documented restore path.</p>
+
+<h2>Common backup failure modes and their tells</h2>
+<ul>
+<li><strong><em>Job ran, archive incomplete:</em></strong> disk filled mid-archive, or uploads grew faster than retention pruned. The tell is archive size flat or shrinking week over week — check storage quota and old copies before assuming the plugin broke.</li>
+<li><strong><em>Silently failing after an upgrade:</em></strong> a plugin or PHP upgrade changes hook timing and the schedule log still shows "completed." The tell is a last successful log entry that predates the upgrade window. A green check in the dashboard is not a restore; a test restore is.</li>
+<li><strong><em>Backups that never fire:</em></strong> on hosts where WP-Cron is disabled or unreliable, anything waiting on the default trigger waits forever. The tell is a growing last-run gap. Fire <code>wp-cron.php</code> from a server cron as shown above so schedules run on time.</li>
+<li><strong><em>Restore dies at import:</em></strong> upload limits and timeouts, not corruption. The tell is an import that stops at a predictable offset. Raise the limits or import over SSH before suspecting the archive.</li>
+<li><strong><em>Archives no one can reach:</em></strong> credentials that live in the head of whoever set the system up. The tell is a runbook without current access notes. Store access details with the recovery plan, in the same secure place.</li>
+</ul>
+<p>A backup system earns trust the same way it fails: quietly, over months. Schedule the next test restore whenever you change anything about the backup path, and treat any month without a verified restore as a month with an untested recovery plan.</p>
+
+
 <h2>Conclusion</h2>
 
 <p>A robust <strong>WordPress backup</strong> strategy is the difference between a minor inconvenience and a catastrophic business failure. By understanding your backup options, automating off-site storage, testing restores regularly, and documenting a disaster recovery plan, you ensure that your site—and your peace of mind—remain protected. Start today: choose a backup plugin, connect a cloud storage provider, schedule your first job, and calendar a restore test for next week. Your future self will thank you.</p>
@@ -284,7 +309,7 @@ wp search-replace 'https://live-site.com' 'http://localhost/staging-test'</code>
     <div class="cta-box">
       <h3 data-i18n="blog.ctaExpertTitle">Need Expert WordPress Help?</h3>
       <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
-      <a href="/wp-support/contact.html" class="btn btn-primary" data-i18n="blog.ctaGetFreeDiagnosis">Get Free Diagnosis →</a>
+      <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaGetFreeDiagnosis">Get Free Diagnosis →</a>
     </div>
     </div>
   </div>
@@ -293,14 +318,14 @@ wp search-replace 'https://live-site.com' 'http://localhost/staging-test'</code>
   <div class="container">
     <div class="footer-grid">
       <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
-      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
-      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
-      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
     </div>
     <div class="footer-bottom">© 2026 The People Meet · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
   </div>
 </footer>
-<script src="/wp-support/js/main.js"></script>
+<script src="../js/main.js"></script>
 <script src="../js/i18n-engine.js?v=20261206a" defer></script>
 <script src="../js/lang.js?v=20261206g" defer></script>
 </body>
