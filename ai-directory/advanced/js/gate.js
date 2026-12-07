@@ -36,9 +36,6 @@
   }
 
   function getToken() {
-    var p = new URLSearchParams(location.search);
-    var t = p.get('token');
-    if (t) return t;
     try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
   }
   function setToken(t) { try { localStorage.setItem(TOKEN_KEY, t); } catch (e) {} }
