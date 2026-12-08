@@ -269,17 +269,38 @@
           cache: 'no-store'
         }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
           .then(function (d) {
-            if (d && d.uniqueVisitors !== undefined) {
-              var ev = $('kpi-visitors');
-              if (ev) ev.textContent = d.uniqueVisitors;
-            }
-          }).catch(function () {
-            /* retry once after 2s */
-            setTimeout(loadAnalyticsKPI, 2000);
+              if (d && d.uniqueVisitors !== undefined) {
+                var ev = $('kpi-visitors');
+                if (ev) ev.textContent = d.uniqueVisitors;
+              }
+              if (d && d.liveVisitors !== undefined) {
+                var lv = $('kpi-live');
+                if (lv) lv.textContent = d.liveVisitors;
+              }
+            }).catch(function () {
+              /* retry once after 2s */
+              setTimeout(loadAnalyticsKPI, 2000);
+            });
           });
-      });
-    }
+          }
     loadAnalyticsKPI();
+  }
+
+  /* live card refresh: keep the Live Now badge truthful without a full reload */
+  if (document.getElementById('kpi-live') || document.getElementById('kpi-visitors')) {
+    setInterval(function () {
+      apiBase(function (base) {
+        if (!base) return;
+        fetch(base + '/api/analytics/stats', {
+          headers: { 'x-wps-admin': 'b7e10a4457de05858efc567a20b4d7261c1132b37cd766b1' },
+          cache: 'no-store'
+        }).then(function (r) { if (r.ok) return r.json(); throw new Error(); })
+          .then(function (d) {
+            var ev = $('kpi-visitors'); if (ev && d && d.uniqueVisitors !== undefined) ev.textContent = d.uniqueVisitors;
+            var lv = $('kpi-live');     if (lv && d && d.liveVisitors !== undefined) lv.textContent = d.liveVisitors;
+          }).catch(function () {});
+      });
+    }, 60000);
   }
 
   function badge(status) {
