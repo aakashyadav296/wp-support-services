@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RelyStack — Link Submission Console</title>
+<link rel="icon" href="img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="img/img/logo/relystack-mark-180.png?v=20261205b">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+          colors: {
+            brand: {
+              forest: '#0F5132', forestDark: '#0A3622',
+              teal: '#0D9488', slate: '#0F172A', mist: '#F8FAFC'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .fade-in { animation: fadeIn .2s ease-out; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(4px);} to { opacity:1; transform: translateY(0);} }
+  </style>
+<link rel="stylesheet" href="css/support.css?v=20261208m">
+<script src="js/support.js?v=20261206g"></script>
+<script src="../js/analytics.js?v=20261208h" defer></script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased min-h-screen flex flex-col">
+  <h1 class="sr-only" data-i18n="page.linkSubmit.srTitle">RelyStack link submission console</h1>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3.5 gap-3">
+        <div class="flex items-center gap-3">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RelyStack Logo">
+            <rect x="4" y="5" width="20" height="6" rx="2" fill="#0D9488"/>
+            <rect x="8" y="15" width="24" height="6" rx="2" fill="#0F5132"/>
+            <rect x="4" y="25" width="20" height="6" rx="2" fill="#0F172A"/>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-lg tracking-tight text-slate-900">Rely<span class="text-brand-forest">Stack</span></span>
+              <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-brand-forest border border-emerald-200" data-i18n="page.linkSubmit.badge">Link Submission</span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block" data-i18n="page.linkSubmit.tagline">Index your pages on Bing, Yandex, IndexNow, Pingomatic, Wayback</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left: KPIs + Targets -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3" data-i18n="page.linkSubmit.engines">Index Engines</h2>
+          <div class="space-y-2.5" id="engine-list"></div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="page.linkSubmit.stats">Submission Stats</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold" data-i18n="page.linkSubmit.queued">Queued</p>
+              <p id="stat-queued" class="text-xl font-extrabold text-slate-900 mt-1">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <p class="text-[10px] uppercase tracking-wider text-brand-forest font-semibold" data-i18n="page.linkSubmit.submitted">Submitted</p>
+              <p id="stat-submitted" class="text-xl font-extrabold text-brand-forest mt-1">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <p class="text-[10px] uppercase tracking-wider text-amber-700 font-semibold" data-i18n="page.linkSubmit.pending">Pending</p>
+              <p id="stat-pending" class="text-xl font-extrabold text-amber-600 mt-1">0</p>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 border border-slate-300">
+              <p class="text-[10px] uppercase tracking-wider text-slate-600 font-semibold" data-i18n="page.linkSubmit.failed">Failed</p>
+              <p id="stat-failed" class="text-xl font-extrabold text-slate-700 mt-1">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500" data-i18n="page.linkSubmit.indexnowKey">IndexNow Key</h2>
+          <code id="indexnow-key" class="block text-[11px] font-mono text-brand-forest bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 break-all"></code>
+          <button onclick="copyTextById('indexnow-key', 'IndexNow key copied!')" class="w-full px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition"><span data-i18n="page.linkSubmit.copyKey">Copy key file name</span></button>
+          <p class="text-[11px] text-slate-500"><span data-i18n="page.linkSubmit.keyHostedPre">Hosted at site root. Bing + Yandex read it from </span><code class="font-mono" data-i18n="page.linkSubmit.keyHostedCode">/{key}.txt</code><span data-i18n="page.linkSubmit.keyHostedPost">.</span></p>
+        </div>
+      </aside>
+
+      <!-- Right: URL input + results table -->
+      <section class="lg:col-span-8 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900" data-i18n="page.linkSubmit.submitTitle">Submit URLs for Indexing</h2>
+              <p class="text-xs text-slate-500" data-i18n="page.linkSubmit.submitDesc">One URL per line — batch up to 500. Sitemap URLs auto-fill on load.</p>
+            </div>
+            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md" data-i18n="page.linkSubmit.step">Step 1 of 2</span>
+          </div>
+
+          <form id="submit-form" class="space-y-5" onsubmit="handleSubmit(event)">
+            <div>
+              <label for="urls" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2" data-i18n="page.linkSubmit.urlsLabel">URLs to submit</label>
+              <textarea id="urls" rows="7" required placeholder="https://aakashyadav296.github.io/wp-support-services/lp/emergency-wordpress-fix.html&#10;https://aakashyadav296.github.io/wp-support-services/blog/index.html&#10;https://aakashyadav296.github.io/wp-support-services/ai-directory/index.html" data-i18n-attr="placeholder:page.linkSubmit.urlsPh" class="w-full px-3.5 py-2.5 text-xs font-mono rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal focus:border-transparent"></textarea>
+              <p class="text-[11px] text-slate-500 mt-1.5"><span data-i18n="page.linkSubmit.loadedPre">Loaded: </span><span id="url-count" class="font-semibold">0</span><span data-i18n="page.linkSubmit.loadedPost"> URLs · Filtered to </span><code class="font-mono" data-i18n="page.linkSubmit.filteredCode">aakashyadav296.github.io/wp-support-services</code><span data-i18n="page.linkSubmit.filteredPost"> only.</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="engine-preset" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.linkSubmit.enginePreset">Engine preset</label>
+                <select id="engine-preset" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal">
+                  <option value="all" data-i18n="page.linkSubmit.presetAll">All engines (IndexNow + sitemap pings + Wayback + Pingomatic)</option>
+                  <option value="indexnow" data-i18n="page.linkSubmit.presetIndexnow">IndexNow only (Bing + Yandex + Seznam)</option>
+                  <option value="pings" data-i18n="page.linkSubmit.presetPings">Sitemap pings only (Google, Bing, Yandex)</option>
+                  <option value="wayback" data-i18n="page.linkSubmit.presetWayback">Wayback + Pingomatic</option>
+                </select>
+              </div>
+              <div>
+                <label for="tag-label" class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="page.linkSubmit.campaignLabel">Campaign label</label>
+                <input id="tag-label" type="text" placeholder="e.g. December LP batch" data-i18n-attr="placeholder:page.linkSubmit.campaignPh" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brand-teal" />
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-brand-forest hover:bg-brand-forestDark text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span data-i18n="page.linkSubmit.submitBtn">Submit to Selected Engines</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Submission result table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 class="text-sm font-bold text-slate-900" data-i18n="page.linkSubmit.resultsTitle">Submission Results</h2>
+            <button onclick="exportCSV()" class="text-xs font-semibold text-brand-forest hover:text-brand-forestDark" data-i18n="page.linkSubmit.exportCsv">Export CSV</button>
+          </div>
+          <div class="overflow-x-auto max-h-[420px]">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 sticky top-0">
+                <tr>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thUrl">URL</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thEngine">Engine</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thStatus">Status</th>
+                  <th class="py-3 px-4" data-i18n="page.linkSubmit.thResponse">Response</th>
+                </tr>
+              </thead>
+              <tbody id="result-body" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+          <div id="result-empty" class="py-12 px-4 text-center">
+            <p class="text-sm font-semibold text-slate-700" data-i18n="page.linkSubmit.emptyTitle">No submissions yet.</p>
+            <p class="text-xs text-slate-500 mt-1" data-i18n="page.linkSubmit.emptyDesc">Paste URLs above and hit Submit to see engine-by-engine results.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SITE_ROOT = 'https://aakashyadav296.github.io/wp-support-services';
+    const INDEXNOW_KEY = 'd39f1e0b12544804b3cb4f2e5e3b9b37';
+    const STORAGE_KEY = 'relystack_link_submissions_v1';
+
+    const ENGINES = [
+      { id: 'indexnow', name: 'IndexNow (Bing + Yandex + Seznam)', desc: 'POST to api.indexnow.org with key', primary: true },
+      { id: 'bing-direct', name: 'Bing IndexNow direct', desc: 'POST to www.bing.com/indexnow' },
+      { id: 'google-sitemap', name: 'Google Sitemap ping', desc: 'GET /ping?sitemap=' },
+      { id: 'bing-sitemap', name: 'Bing Sitemap ping', desc: 'GET /ping?sitemap=' },
+      { id: 'yandex-sitemap', name: 'Yandex Sitemap ping', desc: 'GET /ping?sitemap=' },
+      { id: 'wayback', name: 'Wayback Machine', desc: 'GET /save/{url}' },
+      { id: 'pingomatic', name: 'Pingomatic', desc: 'Multi-engine ping rpc' }
+    ];
+
+    const SITEMAP = SITE_ROOT + '/sitemap.xml';
+    let submissions = [];
+
+    function initState() {
+      try { submissions = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+      catch (e) { submissions = []; }
+      renderStats(); renderResults();
+    }
+    function persist() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions.slice(-2000))); } catch (e) {} }
+
+    function renderEngines() {
+      const box = document.getElementById('engine-list');
+      box.innerHTML = ENGINES.map(e => `
+        <label class="flex items-start gap-2.5 text-xs cursor-pointer">
+          <input type="checkbox" class="engine-cb mt-0.5 accent-emerald-800" value="${e.id}" checked>
+          <span>
+            <span class="block font-semibold text-slate-800">${e.name}</span>
+            <span class="text-[10px] text-slate-500">${e.desc}</span>
+          </span>
+        </label>
+      `).join('');
+    }
+
+    async function loadSitemapURLs() {
+      try {
+        const r = await fetch(SITEMAP, { cache: 'no-store' });
+        const xml = await r.text();
+        const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g)).map(m => m[1]);
+        document.getElementById('urls').value = urls.join('\n');
+        document.getElementById('url-count').textContent = urls.length;
+      } catch (e) {
+        document.getElementById('urls').value = SITE_ROOT + '/\n';
+        document.getElementById('url-count').textContent = 1;
+        showToast('Could not fetch sitemap — paste URLs manually.', 'info');
+      }
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const raw = document.getElementById('urls').value;
+      const urls = raw.split(/\r?\n/).map(s => s.trim()).filter(s => s.startsWith('http'));
+      const allowed = urls.filter(u => u.includes('aakashyadav296.github.io/wp-support-services') || u.includes('relystack.'));
+      const skipped = urls.length - allowed.length;
+      const preset = document.getElementById('engine-preset').value;
+      const label = document.getElementById('tag-label').value.trim() || 'batch-' + new Date().toISOString().slice(0,10);
+
+      const engines = preset === 'all' ? ENGINES.map(x => x.id) : preset === 'indexnow' ? ['indexnow','bing-direct'] : preset === 'pings' ? ['google-sitemap','bing-sitemap','yandex-sitemap'] : ['wayback','pingomatic'];
+      const checked = Array.from(document.querySelectorAll('.engine-cb:checked')).map(x => x.value);
+      const target = engines.filter(id => checked.includes(id) || preset === 'all' ? checked.includes(id) : engines.includes(id));
+
+      // Only include engines the user has not unchecked AND that match the preset
+      const active = ENGINES.map(e => e.id).filter(id => checked.includes(id) && engines.includes(id));
+      const finalEngines = active.length ? active : engines;
+
+      if (allowed.length === 0) { showToast('No valid URLs to submit.', 'info'); return; }
+
+      allowed.forEach(url => finalEngines.forEach(eng => {
+        submissions.push({ url, engine: eng, status: 'pending', response: '', label, at: new Date().toISOString() });
+      }));
+      persist(); renderStats(); renderResults();
+
+      showToast(`Queued ${allowed.length} URLs × ${finalEngines.length} engines (${skipped} skipped). Running…`, 'success');
+      runBatch(allowed, finalEngines);
+    }
+
+    async function runBatch(urls, engines) {
+      for (const url of urls) {
+        for (const eng of engines) {
+          const row = submissions.find(s => s.url === url && s.engine === eng && s.status === 'pending');
+          if (!row) continue;
+          try {
+            const res = await pingEngine(eng, url);
+            row.status = res.ok ? 'submitted' : 'failed';
+            row.response = (res.status || '') + (res.note ? ' — ' + res.note : '');
+          } catch (err) {
+            row.status = 'failed';
+            row.response = String(err && err.message || err).slice(0, 90);
+          }
+          persist(); renderStats(); renderResults();
+          await new Promise(r => setTimeout(r, 350));  // be polite
+        }
+      }
+      showToast('Batch complete. Check results table.', 'success');
+    }
+
+    async function pingEngine(engine, url) {
+      const enc = encodeURIComponent(url);
+      const encSm = encodeURIComponent(SITEMAP);
+      if (engine === 'indexnow' || engine === 'bing-direct') {
+        const host = engine === 'bing-direct' ? 'https://www.bing.com/indexnow' : 'https://api.indexnow.org/indexnow';
+        const u = `${host}?url=${enc}&key=${INDEXNOW_KEY}&keyLocation=${SITE_ROOT}/${INDEXNOW_KEY}.txt`;
+        const r = await fetch(u, { method: 'GET', mode: 'no-cors' });
+        return { ok: true, status: '202 accepted (no-cors)', note: 'verify in engine console' };
+      }
+      if (engine === 'google-sitemap') {
+        await fetch(`https://www.google.com/ping?sitemap=${encSm}`, { mode: 'no-cors' });
+        return { ok: true, status: 'pinged', note: 'Google Search Console is the source of truth' };
+      }
+      if (engine === 'bing-sitemap') {
+        await fetch(`https://www.bing.com/ping?sitemap=${encSm}`, { mode: 'no-cors' });
+        return { ok: true, status: 'pinged' };
+      }
+      if (engine === 'yandex-sitemap') {
+        await fetch(`https://webmaster.yandex.com/ping?sitemap=${encSm}`, { mode: 'no-cors' });
+        return { ok: true, status: 'pinged' };
+      }
+      if (engine === 'wayback') {
+        const r = await fetch(`https://web.archive.org/save/${url}`, { mode: 'no-cors' });
+        return { ok: true, status: 'save requested' };
+      }
+      if (engine === 'pingomatic') {
+        const u = `https://pingomatic.com/ping/?title=RelyStack&blogurl=${enc}&rssurl=${encSm}&chk_weblogscom=on&chk_bing=on&chk_feedburner=on&chk_syndic8=on&chk_newsgator=on&chk_myyahoo=on&chk_pubsubcom=on&chk_blogdigger=on&chk_blogrolling=on&chk_blogstreet=on&chk_moreover=on&chk_weblogalot=on&chk_icerocket=on&chk_newsisfree=on&chk_topicexchange=on&chk_google=on&chk_tailrank=on&chk_bloglines=on&chk_postrank=on&chk_skygrid=on&chk_collecta=on&chk_a2b=on&chk_blogshares=on`;
+        await fetch(u, { mode: 'no-cors' });
+        return { ok: true, status: 'pinged' };
+      }
+      return { ok: false, status: 'unknown engine' };
+    }
+
+    function renderStats() {
+      const q = submissions.filter(s => s.status === 'pending').length;
+      const ok = submissions.filter(s => s.status === 'submitted').length;
+      const bad = submissions.filter(s => s.status === 'failed').length;
+      document.getElementById('stat-queued').textContent = submissions.length;
+      document.getElementById('stat-submitted').textContent = ok;
+      document.getElementById('stat-pending').textContent = q;
+      document.getElementById('stat-failed').textContent = bad;
+    }
+
+    function renderResults() {
+      const body = document.getElementById('result-body');
+      const empty = document.getElementById('result-empty');
+      const rows = submissions.slice(-100).reverse();
+      if (rows.length === 0) { body.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+      body.innerHTML = rows.map(s => {
+        const cls = s.status === 'submitted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : s.status === 'pending' ? 'bg-amber-50 text-amber-700 border-amber-200'
+                  : 'bg-slate-100 text-slate-700 border-slate-300';
+        return `<tr class="hover:bg-slate-50/60">
+          <td class="py-2.5 px-4 font-mono text-[11px] text-slate-700 max-w-[280px] truncate">${escapeHTML(s.url)}</td>
+          <td class="py-2.5 px-4 text-slate-600">${escapeHTML(s.engine)}</td>
+          <td class="py-2.5 px-4"><span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold border ${cls}">${s.status}</span></td>
+          <td class="py-2.5 px-4 text-slate-500 text-[11px]">${escapeHTML(s.response || '')}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function exportCSV() {
+      const csv = ['url,engine,status,response,label,at'];
+      submissions.forEach(s => csv.push(`"${s.url}","${s.engine}","${s.status}","${(s.response||'').replace(/"/g,'""')}","${s.label}","${s.at}"`));
+      const blob = new Blob([csv.join('\n')], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'relystack_submissions_' + new Date().toISOString().slice(0,10) + '.csv';
+      a.click();
+      showToast('CSV exported.', 'success');
+    }
+
+    function escapeHTML(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toast-container');
+      const t = document.createElement('div');
+      t.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs font-semibold ' + (type === 'success' ? 'bg-slate-900 text-white border-emerald-500' : 'bg-slate-800 text-white border-sky-400');
+      t.textContent = msg;
+      box.appendChild(t);
+      setTimeout(() => { t.style.transition = 'opacity .25s'; t.style.opacity = 0; setTimeout(() => t.remove(), 250); }, 3000);
+    }
+
+    function copyTextById(id, msg) {
+      const el = document.getElementById(id);
+      const txt = el.value !== undefined ? el.value : el.textContent;
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position='fixed'; ta.style.opacity=0;
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast(msg || 'Copied!', 'success'); }
+      catch(e) { showToast('Copy failed — copy manually.', 'info'); }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('urls').addEventListener('input', e => {
+      const n = e.target.value.split(/\r?\n/).filter(s => s.trim().startsWith('http')).length;
+      document.getElementById('url-count').textContent = n;
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('indexnow-key').textContent = INDEXNOW_KEY + '.txt';
+      renderEngines();
+      initState();
+      loadSitemapURLs();
+    });
+  </script>
+<script src="js/i18n-engine.js?v=20261206a" defer></script>
+<script src="js/lang.js?v=20261208f" defer></script>
+</body>
+</html>

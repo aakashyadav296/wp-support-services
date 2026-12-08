@@ -79,6 +79,8 @@ TIX=$(curl -fsS -m 8 "http://127.0.0.1:${HOST_PORT}/api/tickets" | node -e "let 
 echo "      leads=$LEADS tickets=$TIX (volume data intact)"
 PCODE=$(curl -s -o /dev/null -w '%{http_code}' -m 8 -X POST "http://127.0.0.1:${HOST_PORT}/api/paypal/orders" -H 'Content-Type: application/json' -d '{"tier":"emergency_29"}')
 echo "      paypal endpoint: HTTP $PCODE (503 = credentials not set, expected until you add api.env)"
+CBCODE=$(curl -s -o /dev/null -w '%{http_code}' -m 8 -X POST "http://127.0.0.1:${HOST_PORT}/api/coinbase/charges" -H 'Content-Type: application/json' -d '{"tier":"emergency_29"}')
+echo "      coinbase endpoint: HTTP $CBCODE (503 = credentials not set, expected until you add api.env)"
 MCODE=$(curl -s -o /dev/null -w '%{http_code}' -m 8 -X POST "http://127.0.0.1:${HOST_PORT}/api/tickets/magic" -H 'Content-Type: application/json' -d '{"id":"nope"}')
 echo "      magic-link endpoint: HTTP $MCODE (200/404 = live)"
 echo

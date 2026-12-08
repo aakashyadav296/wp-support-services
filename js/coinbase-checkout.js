@@ -460,12 +460,25 @@
       return;
     }
 
-    var pre = collectPageMeta();
-    if (pre.client_email && pre.issue_summary) {
-      startCheckout(mountPoint, tier, amount, currency, pre);
-    } else {
-      openIntake(tier, amount, currency, function (meta) { startCheckout(mountPoint, tier, amount, currency, meta); });
-    }
+    /* Click-driven: metadata is collected when the buyer clicks, never on page
+       load. An auto-opening modal on mount blocked the whole checkout page
+       (found live: #tpm-cb-modal.open covered every control). */
+    var payBtn = el('button', 'tpm-cb-btn primary', 'Pay with Coinbase Commerce');
+    payBtn.type = 'button';
+    payBtn.addEventListener('click', function () {
+      payBtn.disabled = true;
+      payBtn.textContent = 'Preparing...';
+      var pre = collectPageMeta();
+      var go = function (meta) { startCheckout(mountPoint, tier, amount, currency, meta); payBtn.remove(); };
+      if (pre.client_email && pre.issue_summary && !isPlaceholderEmail(pre.client_email)) {
+        go(pre);
+      } else {
+        payBtn.disabled = false;
+        payBtn.textContent = 'Pay with Coinbase Commerce';
+        openIntake(tier, amount, currency, go);
+      }
+    });
+    mountPoint.appendChild(payBtn);
   }
 
   /* ------------------------------------------- self-contained UI styling */
