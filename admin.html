@@ -10,6 +10,7 @@
 <title>Support Console — RelyStack (Admin)</title>
 <link rel="stylesheet" href="css/style.css?v=20261208m">
 <link rel="stylesheet" href="css/admin.css?v=20261208n">
+<link rel="stylesheet" href="css/tw-mini.css?v=20261209a">
 <link rel="stylesheet" href="css/footer.css?v=20261205i">
 <script>
   window.TPM_PAYPAL_CONFIG = { clientId: 'BAA9P4QwXClTYQPII1qmEjd1FHXDxQ_yy2w_BbLPIGfg3RNGAy-XS4tiYkmdRO7-nDQUAhODJGtUrb0QX4', environment: 'sandbox', currency: 'USD', portalBase: '', slaMinutes: 30 };
@@ -175,11 +176,12 @@
                   <p class="text-xs text-slate-500 mt-1">Unique site visitors</p>
                 </div>
                 <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Leads</span>
             <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></span></div>
           <p id="kpi-total" class="text-2xl font-extrabold text-brand-slate mt-2">0</p>
           <p class="text-xs text-slate-500 mt-1">Active inquiries in pipeline</p>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+<div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
           <div class="flex items-center justify-between"><span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pending Payment</span>
             <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span></div>
           <p id="kpi-pending" class="text-2xl font-extrabold text-amber-600 mt-2">$0</p>
@@ -207,7 +209,7 @@
 
       <!-- Toolbar -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-1.5" id="filter-bar">
+        <div class="flex flex-wrap items-center gap-1.5 min-w-0" id="filter-bar">
           <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All Leads</button>
           <button data-filter="Pending Payment" onclick="setFilter('Pending Payment')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pending Payment</button>
           <button data-filter="Paid" onclick="setFilter('Paid')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Paid (SLA Urgent)</button>
@@ -259,7 +261,7 @@
             <h2 class="text-base font-bold text-brand-slate">Support ticket queue</h2>
             <p class="text-xs text-slate-500">Live from the ticket API — every website request, form submission and chat message.</p>
           </div>
-          <div class="flex flex-wrap gap-1.5" id="ticket-filter-bar">
+          <div class="flex flex-wrap gap-1.5 min-w-0" id="ticket-filter-bar">
             <button data-tf="ALL" onclick="setTicketFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
             <button data-tf="open" onclick="setTicketFilter('open')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">New</button>
             <button data-tf="in_progress" onclick="setTicketFilter('in_progress')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Working</button>

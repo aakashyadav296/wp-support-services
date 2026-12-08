@@ -65,16 +65,23 @@
   }
 
   /* ── passcode gate (courtesy; API auth is separate P0-3) ───── */
+  /* bind the gate BEFORE revealing the console: when the session flag is
+     already set, showConsole() removes #adm-gate and a later
+     $('adm-gate-form').addEventListener would be a null-ReferenceError that
+     kills the whole top-level scope (incl. window.admSwitchTab assignment). */
+  var _gateForm = $('adm-gate-form');
+  if (_gateForm) {
+    _gateForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if ($('adm-key').value === ADMIN_KEY) {
+        sessionStorage.setItem('tpm_admin_ok', '1');
+        showConsole();
+      } else {
+        $('adm-gate-err').textContent = 'Wrong passcode.';
+      }
+    });
+  }
   if (sessionStorage.getItem('tpm_admin_ok') === '1') { showConsole(); }
-  $('adm-gate-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    if ($('adm-key').value === ADMIN_KEY) {
-      sessionStorage.setItem('tpm_admin_ok', '1');
-      showConsole();
-    } else {
-      $('adm-gate-err').textContent = 'Wrong passcode.';
-    }
-  });
   function showConsole() {
     /* remove() is bulletproof: a class rule (.adm-gate{display:flex}) beats the
        UA's [hidden]{display:none}, so hidden=true left the gate visible forever */
@@ -292,7 +299,7 @@
     if (_crmLoaded) { if (cb) cb(); return; }
     _crmLoaded = true;
     var s = document.createElement('script');
-    s.src = 'js/ops-portal.js?v=20261208e';
+    s.src = 'js/ops-portal.js?v=20261208n';
     s.onload = function () { if (cb) cb(); };
     document.head.appendChild(s);
   }
