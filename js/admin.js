@@ -297,6 +297,10 @@
     document.head.appendChild(s);
   }
   window.admSwitchTab = function (view, crmTab) {
+    /* one-arg call from the click handler passed only the section id
+       ('crm-tickets') — the active-class loop keyed off crmTab, which was
+       undefined, so no tab ever highlighted. Derive the short key from view. */
+    if (crmTab === undefined) crmTab = (view === 'support') ? '' : String(view).replace('crm-', '');
     var isCrm = view !== 'support';
     $('adm-view-support').hidden = isCrm;
     $('adm-view-crm').hidden = !isCrm;
