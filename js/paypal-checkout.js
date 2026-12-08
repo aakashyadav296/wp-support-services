@@ -633,12 +633,27 @@
       startSubscription(mountPoint, tier, collectPageMeta());
       return;
     }
-    /* One-time: PayPal needs metadata before the order, so we ask once if empty. */
+    /* One-time: PayPal needs metadata before the order. If the page already
+       carries it (LP forms) the native button renders straight away, unchanged.
+       If NOT (e.g. checkout/ticket.html has no intake form) we used to auto-open
+       the intake modal ON PAGE LOAD, which blocked the whole checkout behind a
+       dialog. Now: a click-driven button opens intake only when the buyer
+       actually chooses PayPal. */
     var pre = collectPageMeta();
     if (pre.client_email && pre.issue_summary) {
       startOneTime(mountPoint, tier, amount, pre);
     } else {
-      openIntake(tier, amount, function (meta) { startOneTime(mountPoint, tier, amount, meta); });
+      var askBtn = el('button', 'tpm-pp-btn', 'Pay with PayPal');
+      askBtn.type = 'button';
+      askBtn.addEventListener('click', function () {
+        askBtn.disabled = true;
+        askBtn.textContent = 'Preparing...';
+        openIntake(tier, amount, function (meta) {
+          startOneTime(mountPoint, tier, amount, meta);
+          askBtn.remove();
+        });
+      });
+      mountPoint.appendChild(askBtn);
     }
   }
 
