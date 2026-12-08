@@ -25,6 +25,9 @@
   })();
 
   /* ── passcode gate (shared with admin.html) ────────────────── */
+  /* bind the gate ALWAYS: with a pre-set admin session flag (shared
+     tpm_admin_ok), the old `if (!gateOk()) renderGate()` skipped binding and
+     left the covering gate INERT — typing the right passcode did nothing. */
   var OPS_KEY = 'Spaze@321';
   var GATE_FLAG = 'tpm_admin_ok';
   function gateOk() { try { return sessionStorage.getItem(GATE_FLAG) === '1'; } catch (e) { return false; } }
@@ -46,7 +49,13 @@
     });
     if (input) input.focus();
   }
-  if (!gateOk()) { renderGate(); }
+  if ($('ops-gate-form')) { renderGate(); }
+  /* session already authorised (admin login in this browser): the ops gate
+     still sits fixed over the page in the markup — remove it on boot */
+  if (gateOk()) {
+    var _g = $('ops-gate');
+    if (_g) { _g.style.display = 'none'; if (_g.parentNode) _g.parentNode.removeChild(_g); }
+  }
 
   /* ── API base resolution ─────────────────────────────────── */
   var API_CACHE = null;
