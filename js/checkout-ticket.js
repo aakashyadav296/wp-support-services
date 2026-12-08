@@ -33,13 +33,14 @@
      Server-side price maps (wp_support_api/server.js):
        PayPal TIER_PRICES:  emergency_29=29.00, audit_50=50.00, care_100=100.00
        Coinbase CB_TIERS:   emergency_29=29.00, audit_50=50.00, rescue_100=100.00
+       Crypto-static uses same tier keys as Coinbase for amount display.
      The server IGNORES the client amount and prices by tier key, so a wrong key
      here silently charges the wrong price. (An earlier draft mapped every tier
      to emergency_49 = $49 for every selection — caught in live verification.) */
   var TIER_MAP = {
-    29: { paypal: 'emergency_29', coinbase: 'emergency_29', label: 'Emergency Fix' },
-    50: { paypal: 'audit_50', coinbase: 'audit_50', label: 'Speed & Security Audit' },
-    100: { paypal: 'care_100', coinbase: 'rescue_100', label: 'Priority Rescue' }
+    29: { paypal: 'emergency_29', coinbase: 'emergency_29', crypto: 'emergency_29', label: 'Emergency Fix' },
+    50: { paypal: 'audit_50', coinbase: 'audit_50', crypto: 'audit_50', label: 'Speed & Security Audit' },
+    100: { paypal: 'care_100', coinbase: 'rescue_100', crypto: 'rescue_100', label: 'Priority Rescue' }
   };
 
   function readParams() {
@@ -73,12 +74,8 @@
   }
 
   function updatePaymentMounts(amount, label) {
-    var tierInfo = TIER_MAP[amount] || { paypal: 'emergency_29', coinbase: 'emergency_29', label: label };
+    var tierInfo = TIER_MAP[amount] || { paypal: 'emergency_29', coinbase: 'emergency_29', crypto: 'emergency_29', label: label };
 
-    /* Both provider scripts capture tier/amount in a closure at MOUNT time, so a
-       tier switch needs a fresh mount. Resetting dataset.ready alone stacked a
-       second box under the first (verified live) and left the old, wrong-priced
-       button clickable. Clear the element, then remount exactly one box. */
     var ppMount = document.querySelector('[data-tpm-paypal]');
     if (ppMount) {
       ppMount.dataset.tier = tierInfo.paypal;
@@ -98,6 +95,16 @@
       cbMount.innerHTML = '';
       cbMount.dataset.ready = '';
       if (window.TPMCoinbase && window.TPMCoinbase.mount) window.TPMCoinbase.mount(cbMount);
+    }
+
+    var csMount = document.querySelector('[data-tpm-crypto-static]');
+    if (csMount) {
+      csMount.dataset.tier = tierInfo.crypto;
+      csMount.dataset.amount = String(amount);
+      csMount.dataset.label = tierInfo.label;
+      csMount.innerHTML = '';
+      csMount.dataset.ready = '';
+      if (window.TPMCryptoStatic && window.TPMCryptoStatic.mount) window.TPMCryptoStatic.mount(csMount);
     }
 
     var ppLink = $('paypal-link');
@@ -142,27 +149,28 @@
   window.switchPaymentTab = function (method) {
     var paypalTab = $('tab-paypal');
     var coinbaseTab = $('tab-coinbase');
+    var cryptoTab = $('tab-crypto');
     var paypalPanel = $('panel-paypal');
     var coinbasePanel = $('panel-coinbase');
+    var cryptoPanel = $('panel-crypto');
+
+    // reset all
+    [paypalTab, coinbaseTab, cryptoTab].forEach(function (t) {
+      if (!t) return;
+      t.classList.remove('bg-[#FFC439]', 'bg-slate-100', 'text-slate-700');
+      t.setAttribute('aria-selected', 'false');
+    });
+    [paypalPanel, coinbasePanel, cryptoPanel].forEach(function (p) { if (p) p.classList.add('hidden'); });
 
     if (method === 'paypal') {
-      paypalTab.classList.add('bg-[#FFC439]');
-      paypalTab.classList.remove('bg-slate-100');
-      paypalTab.setAttribute('aria-selected', 'true');
-      coinbaseTab.classList.remove('bg-[#FFC439]');
-      coinbaseTab.classList.add('bg-slate-100');
-      coinbaseTab.setAttribute('aria-selected', 'false');
-      paypalPanel.classList.remove('hidden');
-      coinbasePanel.classList.add('hidden');
-    } else {
-      coinbaseTab.classList.add('bg-[#FFC439]');
-      coinbaseTab.classList.remove('bg-slate-100');
-      coinbaseTab.setAttribute('aria-selected', 'true');
-      paypalTab.classList.remove('bg-[#FFC439]');
-      paypalTab.classList.add('bg-slate-100');
-      paypalTab.setAttribute('aria-selected', 'false');
-      coinbasePanel.classList.remove('hidden');
-      paypalPanel.classList.add('hidden');
+      if (paypalTab) { paypalTab.classList.add('bg-[#FFC439]'); paypalTab.setAttribute('aria-selected', 'true'); }
+      if (paypalPanel) paypalPanel.classList.remove('hidden');
+    } else if (method === 'coinbase') {
+      if (coinbaseTab) { coinbaseTab.classList.add('text-slate-700'); coinbaseTab.setAttribute('aria-selected', 'true'); }
+      if (coinbasePanel) coinbasePanel.classList.remove('hidden');
+    } else { // crypto
+      if (cryptoTab) { cryptoTab.classList.add('bg-slate-100'); cryptoTab.setAttribute('aria-selected', 'true'); }
+      if (cryptoPanel) cryptoPanel.classList.remove('hidden');
     }
   };
 
