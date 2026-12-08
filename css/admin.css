@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────
    ADMIN SUPPORT CONSOLE — dark ops console, one accent (#14B8A6).
    Local Docker origin only (the API is not on GitHub Pages).
-   Version: 20261208e — CSP hardened, no external deps.
+   Version: 20261208n — CSP hardened, no external deps.
    ───────────────────────────────────────────────────────────── */
 .admin-body {
   --bg: #0a0e14; --surface: #11161f; --surface-2: #161c28; --line: #232b3a;
@@ -15,6 +15,7 @@
 .adm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* ── passcode gate ── */
+.adm-gate[hidden] { display: none !important; }
 .adm-gate { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
   background: radial-gradient(1200px 600px at 50% -10%, rgba(13,148,136,.16), transparent), var(--bg); padding: 24px; }
 .adm-gate-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);

@@ -76,8 +76,12 @@
     }
   });
   function showConsole() {
-    $('adm-gate').hidden = true;
+    /* remove() is bulletproof: a class rule (.adm-gate{display:flex}) beats the
+       UA's [hidden]{display:none}, so hidden=true left the gate visible forever */
+    var g = $('adm-gate'); if (g) g.style.display = 'none';
+    if (g && g.parentNode) g.parentNode.removeChild(g);
     $('adm').hidden = false;
+    var m = $('adm'); if (m) m.style.display = 'block';
     boot();
   }
 
