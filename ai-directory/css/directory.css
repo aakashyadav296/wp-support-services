@@ -87,20 +87,180 @@
 @media (max-width:620px){.dir-cat-grid{grid-template-columns:1fr}.dir-static{padding-top:36px}}
 @media (prefers-reduced-motion:reduce){.dir-cat-card{transition:none}.dir-cat-card:hover{transform:none}}
 
-/* ── collision fixes (505-page audit) ─────────────────────────────────────
-   RC-6: long licence strings must wrap inside the value column of .tool-kv. */
-.tool-kv{grid-template-columns:110px minmax(0,1fr)}
-.tool-kv dd{min-width:0;overflow-wrap:anywhere}
-/* RC-9: filter pills were 6px apart and 29px tall. */
-.pills{gap:8px}
-.pill{min-height:40px;padding:8px 14px;display:inline-flex;align-items:center}
-/* RC-10: card save buttons were ~24px tall. */
-.dir-card .save{min-height:40px;min-width:40px;justify-content:center;padding:8px}
-/* RC-12: 'Visit tool' / 'Open' link targets were ~21px tall. */
-.dir-card .visit,.dir-card .open{min-height:40px;display:inline-flex;align-items:center;padding:0 4px}
-/* RC-11 (directory badges): sub-12px text. */
-.dir-card .badge,.dir-card .cat{font-size:12px}
-.featured-flag{font-size:11px}
+/* ───────────────────────────────────────────────────────────────
+   MOBILE RESPONSIVENESS FIXES — AI Tools Directory
+─────────────────────────────────────────────────────────────── */
+
+/* Base mobile text sizing & touch targets */
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.6; }
+  
+  /* Touch targets */
+  .pill, .dir-card .visit, .dir-card .save, .dir-card .open,
+  .btn-ai, .dir-search input, .dir-search .btn-ai,
+  .wps-find-btn, .wps-finder-close, .wps-chip,
+  input, select, textarea, button, a.button {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body, .container { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe { max-width: 100%; height: auto; }
+  
+  /* Grid stacking */
+  .dir-grid { grid-template-columns: 1fr; }
+  .dir-cat-grid { grid-template-columns: 1fr; }
+}
+
+/* Tablet breakpoints */
+@media (max-width: 960px) {
+  .dir-cat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Mobile breakpoints */
+@media (max-width: 640px) {
+  .dir-hero { padding: 36px 14px 28px; }
+  .dir-hero h1 { font-size: 1.75rem; }
+  .dir-hero p { font-size: 1rem; max-width: none; }
+  .dir-search { flex-direction: column; gap: 10px; }
+  .dir-search input { min-width: 100%; min-height: 44px; padding: 14px 16px; font-size: 16px; }
+  .dir-search .btn-ai { width: 100%; min-height: 44px; padding: 14px 18px; font-size: 15px; justify-content: center; }
+  
+  .dir-filters { padding: 10px 14px; gap: 12px; flex-wrap: wrap; }
+  .dir-filters h2 { font-size: 14px; }
+  .pills { gap: 8px; }
+  .pill { min-height: 40px; padding: 8px 14px; font-size: 14px; display: inline-flex; align-items: center; }
+  #dir-sort { min-height: 40px; padding: 8px 12px; font-size: 14px; }
+  
+  .dir-grid { grid-template-columns: 1fr; gap: 14px; padding: 18px 14px; }
+  .dir-card { padding: 16px; }
+  .dir-card h3 { font-size: 16px; }
+  .dir-card .tagline { font-size: 14px; }
+  .dir-card .meta { font-size: 12px; padding-top: 8px; }
+  .dir-card .cat { font-size: 11px; padding: 2px 6px; }
+  .dir-card .save { min-height: 40px; min-width: 40px; padding: 8px; }
+  .dir-card .visit { min-height: 40px; padding: 8px 12px; font-size: 13px; display: inline-flex; align-items: center; }
+  .dir-card .featured-flag { font-size: 10px; padding: 2px 7px; }
+  .dir-section-title { font-size: 12px; padding: 14px 0 4px; }
+  
+  .dir-modal .sheet { 
+    width: 100%; 
+    max-width: calc(100vw - 24px); 
+    margin: 0 12px; 
+    max-height: 90vh; 
+    padding: 20px; 
+    border-radius: 16px;
+  }
+  .dir-modal h2 { font-size: 20px; }
+  .dir-modal .close { font-size: 22px; top: 10px; right: 12px; }
+  .dir-modal .kv { grid-template-columns: 1fr; gap: 4px 0; font-size: 14px; }
+  .dir-modal .kv dt { font-weight: 600; }
+  .dir-modal .alt-pills a { font-size: 12px; padding: 6px 10px; min-height: 36px; }
+  .dir-modal .prompt-box { font-size: 13px; padding: 10px; }
+  .dir-modal .cta-banner { font-size: 13px; padding: 14px; }
+  .dir-ai-result { font-size: 13px; padding: 14px; }
+  .dir-ai-result ol { padding-left: 16px; }
+  .dir-ai-result li { margin: 4px 0; }
+  .prompt-text { min-height: 44px; font-size: 16px; padding: 12px 14px; }
+  .prompt-run, .prompt-copy { min-height: 40px; padding: 10px 16px; font-size: 14px; }
+  .prompt-result { font-size: 13px; padding: 10px 12px; }
+  
+  .dir-empty { padding: 40px 14px; font-size: 15px; }
+  .dir-saved-bar { padding: 10px 14px; font-size: 13px; }
+  .dir-saved-bar a { font-size: 13px; padding: 8px 0; display: inline-block; min-height: 44px; }
+  .dir-legal { padding: 20px 14px 40px; font-size: 13px; }
+}
+
+@media (max-width: 560px) {
+  .dir-grid { grid-template-columns: 1fr; }
+  .dir-filters { gap: 10px; padding: 10px 14px; }
+  .dir-cat-grid { grid-template-columns: 1fr; }
+  .dir-static { padding-top: 36px; }
+}
+
+@media (max-width: 480px) {
+  .dir-hero { padding: 32px 12px 24px; }
+  .dir-hero h1 { font-size: 1.5rem; }
+  .dir-hero p { font-size: 0.95rem; }
+  .dir-search input { padding: 12px 14px; font-size: 15px; }
+  .dir-search .btn-ai { padding: 12px 16px; font-size: 14px; }
+  
+  .dir-filters { padding: 8px 12px; }
+  .pills { gap: 6px; }
+  .pill { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+  #dir-sort { min-height: 38px; padding: 6px 10px; font-size: 13px; }
+  
+  .dir-grid { padding: 16px 12px; gap: 12px; }
+  .dir-card { padding: 14px; }
+  .dir-card h3 { font-size: 15px; }
+  .dir-card .tagline { font-size: 13px; }
+  .dir-card .meta { font-size: 11px; }
+  .dir-card .cat { font-size: 10px; padding: 2px 5px; }
+  .dir-card .save { min-height: 38px; min-width: 38px; padding: 6px; }
+  .dir-card .visit { min-height: 38px; padding: 6px 10px; font-size: 12px; }
+  .dir-card .featured-flag { font-size: 9px; padding: 2px 6px; }
+  .dir-section-title { font-size: 11px; }
+  
+  .dir-modal .sheet { padding: 18px 14px; }
+  .dir-modal h2 { font-size: 18px; }
+  .dir-modal .kv { font-size: 13px; }
+  .dir-modal .alt-pills a { font-size: 11px; padding: 5px 9px; }
+  .dir-modal .prompt-box { font-size: 12px; }
+  .dir-modal .cta-banner { font-size: 12px; padding: 12px; }
+  .dir-ai-result { font-size: 12px; padding: 12px; }
+  
+  .dir-saved-bar { padding: 8px 12px; font-size: 12px; }
+  .dir-legal { padding: 18px 12px 36px; font-size: 12px; }
+}
+
+@media (max-width: 375px) {
+  .dir-hero { padding: 28px 10px 20px; }
+  .dir-hero h1 { font-size: 1.35rem; }
+  .dir-hero p { font-size: 0.9rem; }
+  .dir-search input { padding: 10px 12px; font-size: 14px; }
+  .dir-search .btn-ai { padding: 10px 14px; font-size: 13px; }
+  
+  .dir-filters { padding: 8px 10px; }
+  .pill { min-height: 36px; padding: 5px 10px; font-size: 12px; }
+  #dir-sort { min-height: 36px; padding: 5px 8px; font-size: 12px; }
+  
+  .dir-grid { padding: 14px 10px; gap: 10px; }
+  .dir-card { padding: 12px; }
+  .dir-card h3 { font-size: 14px; }
+  .dir-card .tagline { font-size: 12px; }
+  .dir-card .meta { font-size: 10px; }
+  .dir-card .save { min-height: 36px; min-width: 36px; padding: 5px; }
+  .dir-card .visit { min-height: 36px; padding: 5px 8px; font-size: 11px; }
+  
+  .dir-modal .sheet { padding: 16px 12px; }
+  .dir-modal h2 { font-size: 17px; }
+  .dir-modal .kv { font-size: 12px; }
+  .prompt-text { min-height: 40px; padding: 10px 12px; font-size: 15px; }
+  .prompt-run, .prompt-copy { min-height: 38px; padding: 8px 14px; font-size: 13px; }
+}
+
+/* Table scrolling for .tool-kv and other tables */
+@media (max-width: 768px) {
+  .tool-kv { grid-template-columns: 1fr; gap: 4px 0; }
+  .tool-kv dt { font-weight: 600; margin-bottom: 2px; }
+  .tool-kv dd { min-width: 0; overflow-wrap: anywhere; }
+  table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+}
+
+/* Static category guide mobile */
+@media (max-width: 620px) {
+  .dir-cat-grid { grid-template-columns: 1fr; }
+  .dir-static { padding-top: 36px; }
+  .dir-cat-card { padding: 18px 16px; }
+  .dir-cat-card h3 { font-size: 16px; }
+  .dir-cat-card p { font-size: 14px; }
+  .dir-cat-links { font-size: 13px !important; }
+  .dir-static-links { padding: 18px 16px; }
+  .dir-static-links h3 { font-size: 15px; }
+  .dir-static-links li { font-size: 13px; }
+}
 
 /* prompt runner (tool modal) — self-contained colours: the modal is DARK, so
    these controls hard-code their own palette instead of inheriting host vars

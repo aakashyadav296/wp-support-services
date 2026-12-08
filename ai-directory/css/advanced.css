@@ -77,6 +77,141 @@
   .paywall { padding: 22px 18px; }
 }
 
+/* ───────────────────────────────────────────────────────────────
+   MOBILE RESPONSIVENESS FIXES — Advanced AI Tools
+─────────────────────────────────────────────────────────────── */
+
+/* Base mobile text sizing & touch targets */
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.6; }
+  
+  /* Touch targets */
+  .adv-cta, .adv-submit, .adv-manual-link, .adv-badge,
+  .paywall-list li, .adv-token-form input, .adv-token-form label,
+  input, select, textarea, button, a.button {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body, .container { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe { max-width: 100%; height: auto; }
+  
+  /* Grid stacking */
+  .adv-tool-grid { grid-template-columns: 1fr; }
+  .lp-prices, .lp-steps { grid-template-columns: 1fr; }
+}
+
+/* Tablet breakpoints */
+@media (max-width: 900px) {
+  .adv-tool-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Mobile breakpoints */
+@media (max-width: 640px) {
+  .adv-hero { padding: 36px 14px 28px; }
+  .adv-eyebrow { font-size: 12px; }
+  .adv-hero h1 { font-size: 1.75rem; }
+  .adv-hero p { font-size: 1rem; max-width: none; }
+  .adv-status-bar { gap: 8px; flex-wrap: wrap; }
+  .adv-badge { font-size: 12px; padding: 5px 10px; min-height: 36px; }
+  .adv-status-note { font-size: 12px; }
+  
+  .section { padding: 16px 0; }
+  .adv-tool-grid { grid-template-columns: 1fr; gap: 14px; padding: 0 14px; }
+  .adv-card { padding: 18px; }
+  .adv-card-top { gap: 6px; }
+  .adv-cat { font-size: 10px; padding: 2px 7px; }
+  .adv-tag { font-size: 10px; padding: 2px 7px; }
+  .adv-card h3 { font-size: 16px; }
+  .adv-card p { font-size: 14px; line-height: 1.6; }
+  .adv-cta { min-height: 44px; padding: 12px 16px; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  
+  .paywall { padding: 22px 16px; margin: 0 12px; border-radius: 16px; }
+  .paywall-ico { font-size: 36px; }
+  .paywall h2 { font-size: 20px; }
+  .paywall > p { font-size: 14px; }
+  .paywall-list { font-size: 13px; max-width: none; }
+  .paywall-list li { padding-left: 20px; }
+  .paywall-note { font-size: 12px; }
+  .paywall-already { font-size: 12px; }
+  .adv-token-form { max-width: 100%; }
+  .adv-token-form label { font-size: 13px; }
+  .adv-token-form input { min-height: 44px; padding: 12px 14px; font-size: 16px; }
+  .adv-submit { min-height: 48px; padding: 14px 20px; font-size: 16px; font-weight: 700; }
+  #adv-paypal-mount { max-width: 100%; }
+  
+  .adv-pay-holder { margin-top: 4px; }
+  .adv-manual-route { padding: 12px 14px; }
+  .adv-manual-title { font-size: 12px; }
+  .adv-manual-desc { font-size: 11px; }
+  .adv-manual-row { gap: 8px; }
+  .adv-manual-link { min-height: 44px; padding: 10px 16px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+}
+
+@media (max-width: 480px) {
+  .adv-hero { padding: 32px 12px 24px; }
+  .adv-hero h1 { font-size: 1.5rem; }
+  .adv-hero p { font-size: 0.95rem; }
+  .adv-badge { font-size: 11px; padding: 4px 9px; min-height: 34px; }
+  
+  .adv-tool-grid { padding: 0 12px; gap: 12px; }
+  .adv-card { padding: 16px; }
+  .adv-cat { font-size: 9px; padding: 2px 6px; }
+  .adv-tag { font-size: 9px; padding: 2px 6px; }
+  .adv-card h3 { font-size: 15px; }
+  .adv-card p { font-size: 13px; }
+  .adv-cta { min-height: 40px; padding: 10px 14px; font-size: 13px; }
+  
+  .paywall { padding: 18px 14px; }
+  .paywall h2 { font-size: 18px; }
+  .paywall > p { font-size: 13px; }
+  .paywall-list { font-size: 12px; }
+  .adv-token-form input { padding: 10px 12px; font-size: 15px; }
+  .adv-submit { min-height: 44px; padding: 12px 18px; font-size: 15px; }
+  .adv-manual-link { min-height: 40px; padding: 8px 14px; font-size: 13px; }
+}
+
+@media (max-width: 375px) {
+  .adv-hero { padding: 28px 10px 20px; }
+  .adv-hero h1 { font-size: 1.35rem; }
+  .adv-hero p { font-size: 0.9rem; }
+  .adv-badge { font-size: 10px; padding: 3px 8px; min-height: 32px; }
+  
+  .adv-tool-grid { padding: 0 10px; gap: 10px; }
+  .adv-card { padding: 14px; }
+  .adv-cat { font-size: 8px; padding: 1px 5px; }
+  .adv-tag { font-size: 8px; padding: 1px 5px; }
+  .adv-card h3 { font-size: 14px; }
+  .adv-card p { font-size: 12px; }
+  .adv-cta { min-height: 38px; padding: 8px 12px; font-size: 12px; }
+  
+  .paywall { padding: 16px 12px; }
+  .paywall h2 { font-size: 17px; }
+  .paywall > p { font-size: 12px; }
+  .paywall-list { font-size: 11px; }
+  .adv-token-form input { padding: 8px 10px; font-size: 14px; }
+  .adv-submit { min-height: 40px; padding: 10px 16px; font-size: 14px; }
+  .adv-manual-link { min-height: 38px; padding: 6px 12px; font-size: 12px; }
+}
+
+/* Two column mobile */
+@media (max-width: 640px) {
+  .lp-two { grid-template-columns: 1fr; gap: 12px; }
+  .lp-steps { grid-template-columns: 1fr; }
+  .lp-prices { grid-template-columns: 1fr; }
+  .lp-grid { grid-template-columns: 1fr; }
+  .lp-row { grid-template-columns: 1fr; }
+}
+
+/* Table scrolling */
+@media (max-width: 768px) {
+  .lp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.lp-table { min-width: 600px; }
+  table.lp-table th, table.lp-table td { padding: 12px 14px; font-size: 14px; }
+}
+
 /* Honest fallback when the PayPal SDK cannot mount (CSP or clientId missing):
    a visible, clickable route instead of a dead end. */
 .adv-pay-holder{margin-top:4px}
