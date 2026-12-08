@@ -143,13 +143,13 @@
             
             <!-- Payment method tabs -->
             <div class="flex gap-2 mb-2" role="tablist" aria-label="Payment method">
-              <button type="button" role="tab" aria-selected="true" id="tab-paypal" onclick="switchPaymentTab('paypal')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl bg-[#FFC439] text-slate-900 font-semibold text-sm transition">
+              <button type="button" role="tab" aria-selected="true" id="tab-paypal" onclick="switchPaymentTab('paypal')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl bg-[#FFC439] text-slate-900 font-semibold text-sm transition hover:bg-[#F4B400]">
                 <span class="flex items-center justify-center gap-1.5">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z"/></svg>
                   <span data-i18n="checkout.payWithPaypal">Pay with PayPal</span>
                 </span>
               </button>
-              <button type="button" role="tab" aria-selected="false" id="tab-coinbase" onclick="switchPaymentTab('coinbase')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm transition hover:bg-slate-200" style="background:linear-gradient(135deg,#0052FF,#00C6FF);color:#fff;">
+              <button type="button" role="tab" aria-selected="false" id="tab-coinbase" onclick="switchPaymentTab('coinbase')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl text-slate-700 font-semibold text-sm transition hover:opacity-90" style="background:linear-gradient(135deg,#0052FF,#00C6FF);color:#fff;">
                 <span class="flex items-center justify-center gap-1.5">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
                   <span data-i18n="checkout.payWithCoinbase">Pay with Coinbase Commerce</span>
