@@ -26,6 +26,25 @@
       name: 'Emergency WordPress Fix — 1 hour',
       description: 'One hour of 24/7 emergency engineering: WSOD, checkout failure, malware triage.'
     },
+    /* Checkout-page tiers (checkout/ticket.html): server prices by tier key, so
+       these entries only carry honest display copy. Missing entries fell back to
+       the emergency description — 'One hour of 24/7…' rendered under a
+       'Priority Rescue $100' card. */
+    emergency_29: {
+      amount: '29.00', currency: 'USD', mode: 'one-time',
+      name: 'Emergency Fix — 30 min',
+      description: '30-minute triage, one focused fix: WSOD, checkout failure, malware.'
+    },
+    audit_50: {
+      amount: '50.00', currency: 'USD', mode: 'one-time',
+      name: 'Speed & Security Audit',
+      description: 'Core Web Vitals analysis + hardening report + remediation plan.'
+    },
+    care_100: {
+      amount: '100.00', currency: 'USD', mode: 'one-time',
+      name: 'Priority Rescue / Care Setup',
+      description: 'Full recovery + care plan setup + 30-day follow-up.'
+    },
     care_99: {
       amount: null, currency: 'USD', mode: 'subscription',
       name: 'WordPress Care — $99/year',
