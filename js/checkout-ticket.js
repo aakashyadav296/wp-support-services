@@ -29,11 +29,17 @@
   var LOCKED = false;
   var selected = { tier: 29, label: 'Emergency Fix' };
 
-  /* Tier mapping for both payment providers */
+  /* Tier mapping for both payment providers.
+     Server-side price maps (wp_support_api/server.js):
+       PayPal TIER_PRICES:  emergency_29=29.00, audit_50=50.00, care_100=100.00
+       Coinbase CB_TIERS:   emergency_29=29.00, audit_50=50.00, rescue_100=100.00
+     The server IGNORES the client amount and prices by tier key, so a wrong key
+     here silently charges the wrong price. (An earlier draft mapped every tier
+     to emergency_49 = $49 for every selection — caught in live verification.) */
   var TIER_MAP = {
-    29: { paypal: 'emergency_49', coinbase: 'emergency_29', label: 'Emergency Fix' },
-    50: { paypal: 'emergency_49', coinbase: 'audit_50', label: 'Speed & Security Audit' },
-    100: { paypal: 'emergency_49', coinbase: 'rescue_100', label: 'Priority Rescue' }
+    29: { paypal: 'emergency_29', coinbase: 'emergency_29', label: 'Emergency Fix' },
+    50: { paypal: 'audit_50', coinbase: 'audit_50', label: 'Speed & Security Audit' },
+    100: { paypal: 'care_100', coinbase: 'rescue_100', label: 'Priority Rescue' }
   };
 
   function readParams() {
@@ -67,17 +73,20 @@
   }
 
   function updatePaymentMounts(amount, label) {
-    var tierInfo = TIER_MAP[amount] || { paypal: 'emergency_49', coinbase: 'emergency_29', label: label };
+    var tierInfo = TIER_MAP[amount] || { paypal: 'emergency_29', coinbase: 'emergency_29', label: label };
 
+    /* Both provider scripts capture tier/amount in a closure at MOUNT time, so a
+       tier switch needs a fresh mount. Resetting dataset.ready alone stacked a
+       second box under the first (verified live) and left the old, wrong-priced
+       button clickable. Clear the element, then remount exactly one box. */
     var ppMount = document.querySelector('[data-tpm-paypal]');
     if (ppMount) {
       ppMount.dataset.tier = tierInfo.paypal;
       ppMount.dataset.amount = String(amount);
       ppMount.dataset.label = tierInfo.label;
-      if (window.TPMPayPal && window.TPMPayPal.mount) {
-        ppMount.dataset.ready = '';
-        window.TPMPayPal.mount(ppMount);
-      }
+      ppMount.innerHTML = '';
+      ppMount.dataset.ready = '';
+      if (window.TPMPayPal && window.TPMPayPal.mount) window.TPMPayPal.mount(ppMount);
     }
 
     var cbMount = document.querySelector('[data-tpm-coinbase]');
@@ -86,10 +95,9 @@
       cbMount.dataset.amount = String(amount);
       cbMount.dataset.currency = 'USD';
       cbMount.dataset.label = tierInfo.label;
-      if (window.TPMCoinbase && window.TPMCoinbase.mount) {
-        cbMount.dataset.ready = '';
-        window.TPMCoinbase.mount(cbMount);
-      }
+      cbMount.innerHTML = '';
+      cbMount.dataset.ready = '';
+      if (window.TPMCoinbase && window.TPMCoinbase.mount) window.TPMCoinbase.mount(cbMount);
     }
 
     var ppLink = $('paypal-link');
