@@ -247,6 +247,7 @@ img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:midd
 .filter-pill{border-radius:.5rem;padding:.375rem .75rem;font-size:.75rem;font-weight:600;color:#475569;background:#F1F5F9;border:0;cursor:pointer;transition:background-color .15s,color .15s}
 .filter-pill:hover{background:#E2E8F0}
 .filter-pill.active{background:#0F172A;color:#fff}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .fade-in{animation:fadeIn .2s ease-out}
 .crm-counts{display:flex;gap:1rem;flex-wrap:wrap;font-size:11px;color:#64748B;font-variant-numeric:tabular-nums}

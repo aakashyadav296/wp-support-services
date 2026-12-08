@@ -214,7 +214,12 @@
       </div>
 
       <!-- Toolbar -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm mb-6">
+        <div class="flex items-center justify-between mb-3"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Live visitor activity</h3><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-green-600"><span class="w-2 h-2 rounded-full bg-green-500" style="animation:pulse 2s infinite"></span>live · auto-updates</span></div>
+        <div id="adm-live-activity" class="max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
+      </div>
+
+<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex flex-wrap items-center gap-1.5 min-w-0" id="filter-bar">
           <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">All Leads</button>
           <button data-filter="Pending Payment" onclick="setFilter('Pending Payment')" class="filter-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pending Payment</button>

@@ -163,6 +163,11 @@
         </div>
       </div>
 
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-3"><h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Live visitor activity</h3><span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-green-600"><span class="w-2 h-2 rounded-full bg-green-500" style="animation:pulse 2s infinite"></span>live · auto-updates</span></div>
+        <div id="live-activity" class="max-h-40 overflow-y-auto divide-y divide-slate-100"></div>
+      </div>
+
       <!-- Toolbar -->
       <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div class="flex flex-wrap items-center gap-1.5 min-w-0" id="filter-bar">
@@ -576,7 +581,7 @@ app.post('/api/webhooks/paypal', async (req, res) => {
     </div>
   </div>
 
-  <script src="js/ops-portal.js?v=20261208r" defer></script>
+  <script src="js/ops-portal.js?v=20261212a" defer></script>
   <script src="js/i18n-engine.js?v=20261206a" defer></script>
   <script src="js/lang.js?v=20261208f" defer></script>
 </body>

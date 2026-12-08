@@ -1,7 +1,7 @@
 /* ==========================================================================
    RelyStack Ops Console — secure, self-contained, no third-party deps.
    CSP: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' <tunnel>;
-   Version: 20261208f — analytics KPI fix (apiBase callback + retry)
+   Version: 20261212a — analytics KPI fix (apiBase callback + retry)
    ========================================================================== */
 (function () {
   'use strict';
@@ -220,6 +220,31 @@
   }
 
   /* ── render ───────────────────────────────────────────────── */
+  /* ── live visitor activity panel ──────────────────────────── */
+  function renderLiveActivity(list) {
+    ['live-activity', 'adm-live-activity'].forEach(function (id) {
+      var box = $(id);
+      if (!box) return;
+      if (!list || !list.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 py-2">No one on the site right now.</p>';
+        return;
+      }
+      box.innerHTML = list.map(function (it) {
+        var p = String(it.path || '');
+        var label = p.length > 64 ? p.slice(0, 61) + '…' : p;
+        var href = p.indexOf('http') === 0 ? p
+                 : 'https://aakashyadav296.github.io' + (p.charAt(0) === '/' ? p : '/' + p);
+        return '<div class="flex items-center gap-2 py-1.5">' +
+          '<span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0" style="animation:pulse 2s infinite"></span>' +
+          '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
+             'class="text-xs font-mono text-slate-700 hover:text-brand-teal truncate flex-1" title="' + esc(p) + '">' +
+             esc(label) + '</a>' +
+          '<span class="text-[10px] text-slate-400 whitespace-nowrap">' + esc(String(it.age)) + 's ago</span>' +
+          '</div>';
+      }).join('');
+    });
+  }
+
   function kpis() {
     var pending = leads.filter(function (l) { return l.status === 'New Lead' || l.status === 'Pay Link Sent'; });
     var paid = leads.filter(function (l) { return l.status === 'Paid' || l.status === 'In Progress' || l.status === 'Completed'; });
@@ -277,6 +302,7 @@
                 var lv = $('kpi-live');
                 if (lv) lv.textContent = d.liveVisitors;
               }
+              if (d && d.liveList) { renderLiveActivity(d.liveList); }
             }).catch(function () {
               /* retry once after 2s */
               setTimeout(loadAnalyticsKPI, 2000);
@@ -298,6 +324,7 @@
           .then(function (d) {
             var ev = $('kpi-visitors'); if (ev && d && d.uniqueVisitors !== undefined) ev.textContent = d.uniqueVisitors;
             var lv = $('kpi-live');     if (lv && d && d.liveVisitors !== undefined) lv.textContent = d.liveVisitors;
+            if (d && d.liveList) { renderLiveActivity(d.liveList); }
           }).catch(function () {});
       });
     }, 60000);
