@@ -6,6 +6,24 @@
 (function () {
   'use strict';
 
+  /* ── stale-cache self-heal ─────────────────────────────────────
+     If this console HTML was cached from BEFORE the utility sheet was
+     linked (GitHub Pages caches HTML ~10 min), the page renders raw.
+     Detect the missing utility layer and force ONE busting reload. */
+  (function () {
+    var hasUtility = false;
+    try {
+      hasUtility = getComputedStyle(document.documentElement).fontFamily.indexOf('ui-sans-serif') >= 0;
+    } catch (e) {}
+    var reloaded = false;
+    try { reloaded = sessionStorage.getItem('rs_utility_reload') === '1'; } catch (e) {}
+    if (!hasUtility && !reloaded && document.readyState !== 'loading') {
+      try { sessionStorage.setItem('rs_utility_reload', '1'); } catch (e) {}
+      location.replace(location.pathname + location.search +
+        (location.search.indexOf('?') < 0 ? '?cb=' : '&cb=') + Date.now());
+    }
+  })();
+
   /* ── passcode gate (shared with admin.html) ────────────────── */
   var OPS_KEY = 'Spaze@321';
   var GATE_FLAG = 'tpm_admin_ok';
