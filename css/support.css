@@ -119,6 +119,207 @@
 @keyframes wpsRise { from{opacity:0;transform:translateY(16px) scale(.985)} to{opacity:1;transform:none} }
 @media (max-width:640px){ .wps-find-btn span,.wps-find-btn kbd { display:none; } .wps-finder-cat{display:none;} }
 
+/* ───────────────────────────────────────────────────────────────
+   MOBILE RESPONSIVENESS FIXES — Support Widget & Forms
+─────────────────────────────────────────────────────────────── */
+
+/* Base mobile touch targets & text sizing */
+@media (max-width: 768px) {
+  /* Touch targets */
+  .wps-launch, .wps-close, .wps-teams-btn, .wps-teams-btn-alt,
+  .wps-input, .wps-send, .wps-form button,
+  .ticket-grid input, .ticket-grid select, .ticket-grid textarea,
+  .ticket-submit, .wps-find-btn, .wps-finder-close, .wps-chip,
+  .teams-btn, .btn, .cta, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+  
+  /* Text readability */
+  body, .wps-bubble, .wps-time, .wps-ticket-desc,
+  .wps-ticket-meta, .ticket-grid label, .wps-result {
+    font-size: 16px; line-height: 1.6;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body, .wps-panel { max-width: 100%; overflow-x: hidden; }
+  .wps-panel { width: calc(100vw - 24px); max-width: calc(100vw - 24px); }
+}
+
+/* Chat widget mobile positioning */
+@media (max-width: 640px) {
+  #wps-chat { right: 12px; bottom: 12px; }
+  .wps-launch { width: 52px; height: 52px; }
+  .wps-panel { 
+    width: calc(100vw - 24px); 
+    max-width: calc(100vw - 24px); 
+    height: calc(100vh - 100px);
+    max-height: calc(100vh - 100px);
+    bottom: 72px;
+    right: 12px;
+  }
+  .wps-head { padding: 14px 16px; }
+  .wps-title strong { font-size: 16px; }
+  .wps-title small { font-size: 13px; }
+  .wps-close { font-size: 20px; min-height: 44px; min-width: 44px; }
+  .wps-messages { padding: 12px; gap: 10px; }
+  .wps-bubble { max-width: 90%; padding: 12px 14px; font-size: 15px; }
+  .wps-bubble-me { max-width: 90%; padding: 12px 14px; font-size: 15px; }
+  .wps-time { font-size: 12px; }
+  .wps-teams { gap: 8px; padding: 0 12px 8px; }
+  .wps-teams-btn { 
+    flex: 1; 
+    min-height: 44px; 
+    padding: 12px 8px; 
+    font-size: 14px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .wps-teams-btn-alt { 
+    min-height: 44px; 
+    padding: 12px 8px; 
+    font-size: 14px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .wps-form { gap: 8px; padding: 0 12px 8px; }
+  .wps-input { 
+    flex: 1; 
+    min-width: 0; 
+    min-height: 44px; 
+    padding: 12px 14px; 
+    font-size: 16px; 
+    border-radius: 10px; 
+  }
+  .wps-send { 
+    min-height: 44px; 
+    padding: 12px 18px; 
+    font-size: 15px; 
+    font-weight: 600; 
+  }
+  .wps-foot { font-size: 13px; padding: 8px 0 12px; }
+}
+
+/* Finder mobile */
+@media (max-width: 640px) {
+  .wps-finder-panel { 
+    width: 100%; 
+    max-width: calc(100vw - 24px); 
+    max-height: 85vh;
+    border-radius: 16px; 
+    margin: 0 12px;
+  }
+  .wps-finder-top { padding: 14px 16px; }
+  .wps-finder-input { font-size: 16px; padding: 10px 0; }
+  .wps-finder-chips { padding: 10px 12px 6px; }
+  .wps-chip { 
+    min-height: 40px; 
+    padding: 8px 14px; 
+    font-size: 14px; 
+    display: inline-flex; 
+    align-items: center; 
+  }
+  .wps-finder-item { padding: 14px 12px; gap: 10px; min-height: 44px; }
+  .wps-finder-name { font-size: 16px; }
+  .wps-finder-num { font-size: 12px; }
+  .wps-finder-cat { display: none; }
+  .wps-finder-foot { padding: 10px 16px; font-size: 13px; }
+  .wps-finder-close { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+}
+
+/* Ticket form mobile */
+@media (max-width: 640px) {
+  .ticket-grid { grid-template-columns: 1fr; gap: 14px; }
+  .ticket-grid label { font-size: 15px; margin-bottom: 6px; }
+  .ticket-grid input, .ticket-grid select, .ticket-grid textarea {
+    width: 100%; min-height: 44px; padding: 12px 14px; font-size: 16px; border-radius: 10px;
+  }
+  .ticket-grid textarea { min-height: 120px; }
+  .ticket-submit { min-height: 48px; padding: 14px 24px; font-size: 16px; font-weight: 600; }
+  .wps-result { font-size: 15px; padding: 14px 16px; }
+}
+
+/* Grid helpers mobile */
+@media (max-width: 900px) {
+  .grid2, .grid3, .grid4 { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .grid2, .grid3, .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Teams button mobile */
+@media (max-width: 640px) {
+  .teams-btn { 
+    min-height: 44px; 
+    padding: 12px 20px; 
+    font-size: 16px; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+  .teams-btn.secondary { 
+    min-height: 44px; 
+    padding: 12px 20px; 
+    font-size: 16px; 
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+  }
+}
+
+/* Advanced finder button mobile */
+@media (max-width: 640px) {
+  .wps-find-btn { min-height: 44px; padding: 10px 14px; font-size: 14px; }
+  .wps-find-btn kbd { font-size: 11px; padding: 3px 7px; }
+}
+
+/* Form group mobile */
+@media (max-width: 768px) {
+  .form-group input, .form-group select, .form-group textarea {
+    min-height: 44px; font-size: 16px; padding: 12px 14px;
+  }
+  .form-group label { font-size: 15px; }
+}
+
+/* Support widget specific mobile fixes */
+@media (max-width: 480px) {
+  .wps-panel { 
+    width: calc(100vw - 16px); 
+    max-width: calc(100vw - 16px); 
+    right: 8px; 
+    bottom: 68px;
+    height: calc(100vh - 90px);
+    max-height: calc(100vh - 90px);
+  }
+  .wps-messages { padding: 10px; }
+  .wps-bubble { padding: 10px 12px; font-size: 14px; }
+  .wps-bubble-me { padding: 10px 12px; font-size: 14px; }
+  .wps-teams-btn { padding: 10px 6px; font-size: 13px; }
+  .wps-teams-btn-alt { padding: 10px 6px; font-size: 13px; }
+  .wps-input { padding: 10px 12px; font-size: 15px; }
+  .wps-send { padding: 10px 14px; font-size: 14px; }
+}
+
+@media (max-width: 375px) {
+  .wps-panel { 
+    width: calc(100vw - 12px); 
+    max-width: calc(100vw - 12px); 
+    right: 6px; 
+    bottom: 64px;
+  }
+  .wps-launch { width: 48px; height: 48px; }
+  .wps-title strong { font-size: 15px; }
+  .wps-title small { font-size: 12px; }
+  .wps-close { font-size: 18px; }
+  .wps-teams-btn { padding: 8px 6px; font-size: 12px; }
+  .wps-teams-btn-alt { padding: 8px 6px; font-size: 12px; }
+  .wps-input { padding: 10px 10px; font-size: 14px; }
+  .wps-send { padding: 8px 12px; font-size: 13px; }
+}
+
 /* ---- grid helpers (author.html, site-check.html) ---- */
 .grid2,.grid3,.grid4{display:grid;gap:22px;margin-top:24px}
 .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}

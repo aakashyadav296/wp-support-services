@@ -416,6 +416,232 @@
 /* two panels side by side */
 .lp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 
+/* ───────────────────────────────────────────────────────────────
+   MOBILE RESPONSIVENESS FIXES — Landing Pages
+─────────────────────────────────────────────────────────────── */
+
+/* Base mobile text sizing & touch targets */
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.6; }
+  
+  /* Touch targets */
+  .btn, .teams-btn, .lp-btn-teams, .lp-btn-white, .lp-sticky a,
+  .cta, .cta-row a, .lp-cta-row a, .lp-midcta-row a,
+  .lp-form .btn-primary, .lp-success .lp-srow a,
+  .adv-cta, .adv-submit, .adv-manual-link,
+  .wps-find-btn, .wps-finder-close, .wps-chip,
+  .lp-consent input, .lp-consent label,
+  input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body, .container { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe { max-width: 100%; height: auto; }
+  
+  /* Grid stacking */
+  .lp-grid, .lp-prices, .lp-steps, .lp-two,
+  .lp-check, .lp-cross, .lp-timeline,
+  .lp-int-grid, .lp-plans {
+    grid-template-columns: 1fr;
+  }
+  
+  /* Form grids */
+  .lp-row { grid-template-columns: 1fr; }
+}
+
+/* Tablet breakpoints */
+@media (max-width: 900px) {
+  .lp-hero { padding: 84px 0 56px; }
+  .lp-sec { padding: 52px 0; }
+  #lp-kw { padding: 32px 0; }
+  .lp-grid, .lp-prices, .lp-steps { grid-template-columns: 1fr 1fr; }
+  .lp-two { grid-template-columns: 1fr 1fr; }
+}
+
+/* Mobile breakpoints */
+@media (max-width: 640px) {
+  .lp-hero { padding: 68px 0 44px; }
+  .lp-hero h1 { font-size: 1.62rem; line-height: 1.24; max-width: none; }
+  .lp-sub { font-size: 1rem; }
+  .lp-sec { padding: 44px 0; }
+  .lp-row { grid-template-columns: 1fr; gap: 14px; }
+  .lp-grid { grid-template-columns: 1fr; gap: 12px; }
+  .lp-form { padding: 20px 18px; border-radius: 14px; }
+  .lp-timeline li { grid-template-columns: 1fr; gap: 4px; padding-left: 18px; }
+  .lp-t { padding-top: 0; }
+  .lp-ctas { gap: 10px; }
+  .lp-ctas .btn,
+  .lp-ctas .teams-btn { flex: 1 1 auto; }
+  .lp-trust-row { gap: 10px 18px; }
+  .lp-two { grid-template-columns: 1fr; gap: 12px; }
+  .lp-cta { padding: 28px 20px; }
+  .lp-midcta { flex-direction: column; align-items: flex-start; }
+  .lp-sticky { display: flex; }
+  body { padding-bottom: 52px; }
+}
+
+@media (max-width: 560px) {
+  .lp-hero { padding: 56px 0 36px; }
+  .lp-hero h1 { font-size: 1.5rem; }
+  .lp-sub { font-size: 0.95rem; }
+  .lp-sec { padding: 36px 0; }
+  .lp-form { padding: 18px 16px; }
+  .lp-cta { padding: 24px 16px; }
+  .lp-cta h2 { font-size: 1.2rem; }
+  .lp-cta-row { flex-direction: column; gap: 10px; }
+  .lp-cta-row a { width: 100%; text-align: center; }
+  .lp-midcta-row { flex-direction: column; gap: 10px; }
+  .lp-midcta-row a { width: 100%; }
+  .lp-sticky { gap: 8px; padding: 10px 12px; }
+  .lp-sticky a { flex: 1; min-height: 48px; font-size: 14px; }
+  body { padding-bottom: 56px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 14px; }
+  .lp-hero { padding: 48px 0 32px; }
+  .lp-hero h1 { font-size: 1.4rem; }
+  .lp-sub { font-size: 0.9rem; }
+  .lp-sec { padding: 32px 0; }
+  .lp-h2 { font-size: 1.3rem; }
+  .lp-lead { font-size: 0.95rem; }
+  .lp-panel { padding: 18px 16px; }
+  .lp-card { padding: 18px 16px; }
+  .lp-price { padding: 18px 16px; }
+  .lp-step { padding: 18px 16px; }
+  .lp-form { padding: 16px 14px; }
+  .lp-field input, .lp-field select, .lp-field textarea {
+    padding: 12px 14px; font-size: 16px;
+  }
+  .lp-btn-teams, .lp-btn-white, .lp-form .btn-primary {
+    padding: 12px 18px; font-size: 15px;
+  }
+  .lp-trust-item { font-size: 13px; }
+  .lp-tick { width: 18px; height: 18px; font-size: 11px; }
+}
+
+@media (max-width: 375px) {
+  .container { padding: 0 12px; }
+  .lp-hero { padding: 40px 0 28px; }
+  .lp-hero h1 { font-size: 1.25rem; }
+  .lp-sub { font-size: 0.88rem; }
+  .lp-sec { padding: 28px 0; }
+  .lp-h2 { font-size: 1.15rem; }
+  .lp-lead { font-size: 0.9rem; }
+  .lp-panel { padding: 16px 14px; }
+  .lp-card { padding: 16px 14px; }
+  .lp-price { padding: 16px 14px; }
+  .lp-step { padding: 16px 14px; }
+  .lp-form { padding: 14px 12px; }
+  .lp-btn-teams, .lp-btn-white, .lp-form .btn-primary {
+    padding: 10px 16px; font-size: 14px;
+  }
+}
+
+/* Table scrolling */
+@media (max-width: 768px) {
+  .lp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.lp-table { min-width: 600px; }
+  table.lp-table th, table.lp-table td { padding: 12px 14px; font-size: 14px; }
+}
+
+/* Trust row mobile */
+@media (max-width: 640px) {
+  .lp-trust-row { gap: 10px 18px; justify-content: center; }
+  .lp-trust-item { font-size: 14px; }
+  .lp-tick { width: 20px; height: 20px; font-size: 12px; }
+}
+
+/* CTA block mobile */
+@media (max-width: 640px) {
+  .lp-cta { margin: 32px 12px; }
+  .lp-cta h2 { font-size: 1.3rem; }
+  .lp-cta-row { flex-direction: column; gap: 10px; }
+  .lp-cta-row a { width: 100%; text-align: center; }
+}
+
+/* Mid CTA mobile */
+@media (max-width: 640px) {
+  .lp-midcta { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lp-midcta-row { width: 100%; }
+  .lp-midcta-row a { flex: 1; text-align: center; }
+}
+
+/* Pay band mobile */
+@media (max-width: 640px) {
+  .lp-pay-band { padding: 40px 0; }
+  .lp-pay-mount .tpm-pp-mount { padding: 18px 16px; }
+  .lp-pay-mount .tpm-pp-btn { min-height: 44px; padding: 12px 18px; font-size: 16px; }
+}
+
+/* Footer mobile */
+@media (max-width: 520px) {
+  .lp-footer-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .lp-footer-links { gap: 16px; }
+}
+
+/* Modal/drawer responsive */
+@media (max-width: 640px) {
+  .wps-finder-panel, .dir-modal .sheet, .adv-up-card,
+  .adm-gate-card, .lp-form, .lp-success {
+    width: 100%;
+    max-width: calc(100vw - 24px);
+    margin: 0 12px;
+    border-radius: 16px;
+  }
+}
+
+/* Sticky bar mobile */
+@media (max-width: 640px) {
+  .lp-sticky { display: flex !important; gap: 8px; padding: 10px 12px; }
+  .lp-sticky a { flex: 1; min-height: 48px; font-size: 14px; padding: 12px 8px; }
+  body { padding-bottom: 56px; }
+}
+
+/* FAQ mobile */
+@media (max-width: 640px) {
+  .lp-faq summary { min-height: 44px; padding: 16px 18px; font-size: 16px; }
+  .lp-faq summary::after { font-size: 1.25rem; }
+  .lp-a { padding: 0 18px 16px; font-size: 15px; }
+}
+
+/* Timeline mobile */
+@media (max-width: 640px) {
+  .lp-timeline li { grid-template-columns: 1fr; gap: 4px; padding-left: 18px; }
+  .lp-t { padding-top: 0; }
+}
+
+/* Paywall mobile */
+@media (max-width: 640px) {
+  .paywall { padding: 22px 18px; }
+  .adv-token-form input { min-height: 44px; font-size: 16px; }
+  .adv-submit { min-height: 44px; font-size: 16px; padding: 14px 20px; }
+}
+
+/* Two column mobile */
+@media (max-width: 900px) {
+  .lp-two { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* Check/Cross list mobile */
+@media (max-width: 640px) {
+  ul.lp-check li, ul.lp-cross li { 
+    font-size: 15px; 
+    padding-left: 24px; 
+    line-height: 1.6;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  ul.lp-check li::before, ul.lp-cross li::before {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
 /* "what the engagement includes" checklist */
 ul.lp-check { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
 ul.lp-check li {

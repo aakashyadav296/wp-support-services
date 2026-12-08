@@ -44,3 +44,114 @@
 /* RC-8: pagination buttons were 36px wide, 6px apart. */
 .bnum{min-width:40px;min-height:40px}
 #bpage-nums{display:flex;gap:8px;flex-wrap:wrap}
+
+/* ───────────────────────────────────────────────────────────────
+   MOBILE RESPONSIVENESS FIXES — Blog Pages
+─────────────────────────────────────────────────────────────── */
+
+/* Base mobile text sizing & touch targets */
+@media (max-width: 768px) {
+  body { font-size: 16px; line-height: 1.6; }
+  
+  /* Touch targets */
+  .bpill, .bpage, .bnum, .blog-link, .blog-search,
+  .btn, .teams-btn, .cta, input, select, textarea {
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 16px;
+  }
+  
+  /* Prevent horizontal overflow */
+  html, body, .container, .wrap { max-width: 100%; overflow-x: hidden; }
+  img, video, iframe { max-width: 100%; height: auto; }
+  
+  /* Grid stacking */
+  .blog-grid { grid-template-columns: 1fr; }
+}
+
+/* Tablet breakpoints */
+@media (max-width: 900px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile breakpoints */
+@media (max-width: 600px) {
+  .bpills { gap: 8px; }
+  .bpill { padding: 8px 14px; font-size: 14px; min-height: 40px; }
+  .blog-search { padding: 14px 16px; font-size: 16px; }
+  
+  .blog-grid { grid-template-columns: 1fr; gap: 16px; }
+  .blog-card { border-radius: 14px; }
+  .blog-body { padding: 18px; }
+  .blog-meta-row { gap: 8px; margin-bottom: 10px; }
+  .blog-tag { font-size: 12px; }
+  .blog-read { font-size: 12px; }
+  .blog-card h3 { font-size: 17px; }
+  .blog-card p { font-size: 15px; line-height: 1.6; }
+  .blog-foot { gap: 8px; padding-top: 10px; }
+  .blog-date { font-size: 12px; }
+  .blog-link { font-size: 15px; min-height: 44px; padding: 8px 0; display: inline-flex; align-items: center; }
+  
+  .blog-pager { gap: 8px; }
+  .bpage { min-height: 44px; padding: 10px 16px; font-size: 15px; }
+  .bnum { min-width: 44px; min-height: 44px; padding: 10px 12px; font-size: 15px; }
+  #bpage-nums { gap: 8px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 0 14px; }
+  .breadcrumb { font-size: 13px; margin-bottom: 12px; }
+  .blog-controls { gap: 12px; }
+  .blog-search { padding: 12px 14px; font-size: 15px; }
+  .bpills { gap: 6px; }
+  .bpill { padding: 7px 12px; font-size: 13px; }
+  .bcount { font-size: 11px; }
+  .blog-count { font-size: 12px; margin: 8px 0 14px; }
+  .blog-grid { gap: 14px; }
+  .blog-body { padding: 16px; }
+  .blog-card h3 { font-size: 16px; }
+  .blog-card p { font-size: 14px; }
+  .blog-link { font-size: 14px; }
+  .bpage { padding: 8px 14px; font-size: 14px; }
+  .bnum { min-width: 40px; min-height: 40px; padding: 8px 10px; font-size: 14px; }
+}
+
+@media (max-width: 375px) {
+  .container { padding: 0 12px; }
+  .blog-search { padding: 10px 12px; font-size: 14px; }
+  .bpill { padding: 6px 10px; font-size: 12px; }
+  .blog-body { padding: 14px; }
+  .blog-card h3 { font-size: 15px; }
+  .blog-card p { font-size: 13px; }
+  .blog-link { font-size: 13px; }
+  .bpage { padding: 8px 12px; font-size: 13px; }
+  .bnum { min-width: 38px; min-height: 38px; padding: 6px 8px; font-size: 13px; }
+}
+
+/* Article/blog post mobile */
+@media (max-width: 768px) {
+  .article { padding: 0 16px; }
+  .article h1 { font-size: 1.75rem; }
+  .article h2 { font-size: 1.4rem; }
+  .article h3 { font-size: 1.2rem; }
+  .article p, .article li { font-size: 16px; line-height: 1.7; }
+  .article pre { padding: 16px; font-size: 14px; overflow-x: auto; }
+  .article code { font-size: 14px; }
+  .article ul, .article ol { margin-left: 16px; }
+  .cta-box { padding: 24px 16px; margin: 24px 12px; }
+  .cta-box h3 { font-size: 1.15rem; }
+  .cta-box p { font-size: 15px; }
+  .cta-box p .btn, .cta-box p .teams-btn {
+    display: inline-block;
+    width: 100%;
+    margin: 8px 0 0 0 !important;
+    min-height: 44px;
+  }
+}
+
+/* Pagination mobile */
+@media (max-width: 600px) {
+  .blog-pager { flex-wrap: wrap; justify-content: center; }
+  .bpage { width: auto; }
+  .bpage-nums { order: -1; width: 100%; justify-content: center; margin-bottom: 8px; }
+}
