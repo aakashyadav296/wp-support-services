@@ -5,7 +5,7 @@
    Sessions: per-tab a_sid in sessionStorage. Both are sent with every
    pageview; the SERVER counts uniques by visitor id — never by IP, because
    every real visitor arrives through the same tunnel address.
-   Version: 20261208h */
+   Version: 20261208i */
 (function () {
   'use strict';
   var SENT = false;
@@ -73,18 +73,29 @@
     var path = location.pathname + location.search;
     var referrer = document.referrer || '';
     var ua = navigator.userAgent || '';
-    resolveApi().then(function (base) {
+    var payload = JSON.stringify({
+      path: path, session: SESSION_ID, visitor: VISITOR_ID,
+      referrer: referrer, userAgent: ua
+    });
+    /* success-gated SENT + one re-resolve retry: during a quick-tunnel
+       rotation api-base.json can briefly return a dead URL — re-resolve
+       (no-store) once instead of silently losing the pageview forever */
+    function attempt(base, tries) {
       fetch(base + '/analytics/pageview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'omit',
-        body: JSON.stringify({
-          path: path, session: SESSION_ID, visitor: VISITOR_ID,
-          referrer: referrer, userAgent: ua
-        })
-      }).catch(function () { /* silent */ });
-      SENT = true;
-    });
+        body: payload
+      }).then(function (r) {
+        if (r.ok || r.status === 429) { SENT = true; return; }
+        throw new Error('http ' + r.status);
+      }).catch(function () {
+        if (tries <= 0) return;
+        API = null; apiResolving = null; SENT = false;
+        resolveApi().then(function (b2) { attempt(b2, tries - 1); });
+      });
+    }
+    resolveApi().then(function (base) { attempt(base, 1); });
   }
 
   if (document.readyState === 'loading') {
