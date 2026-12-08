@@ -24,7 +24,9 @@
   </style>
 <link rel="stylesheet" href="../css/support.css?v=20261208m">
 <script src="../js/support.js?v=20261206g"></script>
-<script src="../js/analytics.js?v=20261208h" defer></script>
+<script src="../js/analytics.js?v=20261208i" defer></script>
+<script src="../js/paypal-checkout.js?v=20261208f" defer></script>
+<script src="../js/coinbase-checkout.js?v=20261208f" defer></script>
 </head>
 <body class="bg-brand-mist text-brand-slate font-sans antialiased min-h-screen flex flex-col">
 
@@ -138,11 +140,40 @@
                 <span data-i18n="page.checkoutTicket.demoCaptureBtn">Demo capture — nothing is charged, ticket is NOT marked paid</span>
               </button>
             </details>
-            <a id="paypal-link" href="https://www.paypal.com/paypalme/RelyStackSupport/29.00USD" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z" opacity=".0"/><path d="M18. Documentary 337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553H7.076z" opacity=".0"/></svg>
-              <span data-i18n="checkout.payWithPaypal">Pay with PayPal</span>
-            </a>
-            <p class="text-[11px] text-slate-500 text-center leading-relaxed" data-i18n="page.checkoutTicket.smartButtonsNote">Live PayPal Smart Buttons replace the direct link the moment the PayPal app credentials are connected. The price on this page is locked to the tier you selected — a server-verified order is created before the button opens.</p>
+            
+            <!-- Payment method tabs -->
+            <div class="flex gap-2 mb-2" role="tablist" aria-label="Payment method">
+              <button type="button" role="tab" aria-selected="true" id="tab-paypal" onclick="switchPaymentTab('paypal')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl bg-[#FFC439] text-slate-900 font-semibold text-sm transition">
+                <span class="flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z"/></svg>
+                  <span data-i18n="checkout.payWithPaypal">Pay with PayPal</span>
+                </span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" id="tab-coinbase" onclick="switchPaymentTab('coinbase')" class="payment-tab flex-1 py-2.5 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm transition hover:bg-slate-200" style="background:linear-gradient(135deg,#0052FF,#00C6FF);color:#fff;">
+                <span class="flex items-center justify-center gap-1.5">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                  <span data-i18n="checkout.payWithCoinbase">Pay with Coinbase Commerce</span>
+                </span>
+              </button>
+            </div>
+
+            <!-- PayPal panel -->
+            <div id="panel-paypal" class="payment-panel" role="tabpanel" aria-labelledby="tab-paypal">
+              <a id="paypal-link" href="https://www.paypal.com/paypalme/RelyStackSupport/29.00USD" target="_blank" rel="noopener" class="w-full py-3.5 px-5 rounded-xl bg-[#FFC439] hover:bg-[#F4B400] text-slate-900 font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944.901C5.026.394 5.456 0 5.966 0h7.306c2.638 0 4.535.633 5.638 1.88 1.036 1.169 1.447 2.814 1.22 4.884-.245 2.236-1.203 4.076-2.843 5.465-1.596 1.351-3.72 2.036-6.313 2.036H8.278a.966.966 0 0 0-.952.803l-.86 5.516a.641.641 0 0 1-.633.553z"/></svg>
+                <span data-i18n="checkout.payWithPaypal">Pay with PayPal</span>
+              </a>
+              <p class="text-[11px] text-slate-500 text-center leading-relaxed" data-i18n="page.checkoutTicket.smartButtonsNote">Live PayPal Smart Buttons replace the direct link the moment the PayPal app credentials are connected. The price on this page is locked to the tier you selected — a server-verified order is created before the button opens.</p>
+              
+              <!-- PayPal Smart Buttons mount point -->
+              <div data-tpm-paypal data-tier="emergency_49" data-amount="29.00" data-label="Emergency Fix" style="margin-top: 8px;"></div>
+            </div>
+
+            <!-- Coinbase Commerce panel -->
+            <div id="panel-coinbase" class="payment-panel hidden" role="tabpanel" aria-labelledby="tab-coinbase">
+              <div data-tpm-coinbase data-tier="emergency_29" data-amount="29.00" data-currency="USD" data-label="Emergency Fix"></div>
+              <p class="text-[11px] text-slate-500 text-center leading-relaxed mt-2" data-i18n="page.checkoutTicket.coinbaseNote">You'll be redirected to Coinbase Commerce's secure hosted page. The price is locked to your selected tier — a server-verified charge is created before redirect. Supports USD, USDC, ETH, BTC and more.</p>
+            </div>
           </div>
 
           <!-- receipt (after simulate) -->

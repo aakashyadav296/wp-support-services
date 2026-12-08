@@ -1,7 +1,9 @@
 /* Checkout ticket page — tier picker, price-locked pay card, simulate capture.
    Ticket id + admin amount + description arrive from the client dashboard:
      ?ticket=WPS-20261204-0012&amount=50&desc=Speed+%26+Security+Audit
-   An admin-set amount locks the tier picker (single locked pay row). */
+   An admin-set amount locks the tier picker (single locked pay row).
+
+   Dual payment: PayPal + Coinbase Commerce. Tier selection updates both mount points. */
 (function () {
   'use strict';
 
@@ -26,6 +28,13 @@
   var ADMIN_DESC = '';
   var LOCKED = false;
   var selected = { tier: 29, label: 'Emergency Fix' };
+
+  /* Tier mapping for both payment providers */
+  var TIER_MAP = {
+    29: { paypal: 'emergency_49', coinbase: 'emergency_29', label: 'Emergency Fix' },
+    50: { paypal: 'emergency_49', coinbase: 'audit_50', label: 'Speed & Security Audit' },
+    100: { paypal: 'emergency_49', coinbase: 'rescue_100', label: 'Priority Rescue' }
+  };
 
   function readParams() {
     var q = new URLSearchParams(location.search || '');
@@ -57,12 +66,44 @@
     }
   }
 
+  function updatePaymentMounts(amount, label) {
+    var tierInfo = TIER_MAP[amount] || { paypal: 'emergency_49', coinbase: 'emergency_29', label: label };
+
+    var ppMount = document.querySelector('[data-tpm-paypal]');
+    if (ppMount) {
+      ppMount.dataset.tier = tierInfo.paypal;
+      ppMount.dataset.amount = String(amount);
+      ppMount.dataset.label = tierInfo.label;
+      if (window.TPMPayPal && window.TPMPayPal.mount) {
+        ppMount.dataset.ready = '';
+        window.TPMPayPal.mount(ppMount);
+      }
+    }
+
+    var cbMount = document.querySelector('[data-tpm-coinbase]');
+    if (cbMount) {
+      cbMount.dataset.tier = tierInfo.coinbase;
+      cbMount.dataset.amount = String(amount);
+      cbMount.dataset.currency = 'USD';
+      cbMount.dataset.label = tierInfo.label;
+      if (window.TPMCoinbase && window.TPMCoinbase.mount) {
+        cbMount.dataset.ready = '';
+        window.TPMCoinbase.mount(cbMount);
+      }
+    }
+
+    var ppLink = $('paypal-link');
+    if (ppLink) {
+      ppLink.href = 'https://www.paypal.com/paypalme/RelyStackSupport/' + amount.toFixed(2) + 'USD';
+    }
+  }
+
   function paintAmount() {
     var amount = ADMIN_AMOUNT > 0 ? ADMIN_AMOUNT : Number(selected.tier);
     var label = ADMIN_AMOUNT > 0 ? (ADMIN_DESC || 'Requested by support') : selected.label;
     $('amount-due').textContent = '$' + amount.toFixed(2);
     $('amount-label').textContent = label + ' · $' + amount.toFixed(2);
-    $('paypal-link').href = 'https://www.paypal.com/paypalme/RelyStackSupport/' + amount.toFixed(2) + 'USD';
+    updatePaymentMounts(amount, label);
     if (LOCKED) {
       var tc = document.getElementById('tier-cards');
       if (tc) tc.style.display = 'none';
@@ -90,14 +131,34 @@
     paintAmount();
   };
 
+  window.switchPaymentTab = function (method) {
+    var paypalTab = $('tab-paypal');
+    var coinbaseTab = $('tab-coinbase');
+    var paypalPanel = $('panel-paypal');
+    var coinbasePanel = $('panel-coinbase');
+
+    if (method === 'paypal') {
+      paypalTab.classList.add('bg-[#FFC439]');
+      paypalTab.classList.remove('bg-slate-100');
+      paypalTab.setAttribute('aria-selected', 'true');
+      coinbaseTab.classList.remove('bg-[#FFC439]');
+      coinbaseTab.classList.add('bg-slate-100');
+      coinbaseTab.setAttribute('aria-selected', 'false');
+      paypalPanel.classList.remove('hidden');
+      coinbasePanel.classList.add('hidden');
+    } else {
+      coinbaseTab.classList.add('bg-[#FFC439]');
+      coinbaseTab.classList.remove('bg-slate-100');
+      coinbaseTab.setAttribute('aria-selected', 'true');
+      paypalTab.classList.remove('bg-[#FFC439]');
+      paypalTab.classList.add('bg-slate-100');
+      paypalTab.setAttribute('aria-selected', 'false');
+      coinbasePanel.classList.remove('hidden');
+      paypalPanel.classList.add('hidden');
+    }
+  };
+
   window.simulatePayment = function () {
-    /* DEMO ONLY. This used to write payment_status:'PAID' with a randomly
-       generated transaction id, so a client (or anyone) could mark a ticket
-       fully paid without moving any money - and the admin revenue KPIs count
-       payment_status==='PAID', so the dashboard reported the fake captures as
-       real income. It now records an explicit, obviously-fake demo note and
-       NEVER sets a paid state. The real PayPal path is the only thing that
-       marks a ticket paid. */
     var demoRef = 'DEMO-' + Math.floor(100000 + Math.random() * 900000);
     var amount = ADMIN_AMOUNT > 0 ? ADMIN_AMOUNT : Number(selected.tier);
     $('receipt-txn').textContent = demoRef + ' · ' + TICKET + ' · $' + amount.toFixed(2) +
@@ -155,6 +216,7 @@
       var first = document.querySelector('.tier-card');
       if (first) window.pickTier(first);
     }
+    window.switchPaymentTab('paypal');
     showToast(TICKET ? 'Ticket ' + TICKET + ' loaded' : 'Ticket reference generated');
   }
 
