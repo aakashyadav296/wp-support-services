@@ -61,12 +61,23 @@
     if (text != null) n.textContent = text;
     return n;
   }
+  /* ONE identity across analytics + chat: the durable a_vid (localStorage),
+     falling back to the wps_vid cookie the API sets — the same keys the
+     analytics tracker uses. The server therefore joins the visitor's page
+     trail (every page this cookie has read) to the chat conversation. */
   function session() {
     var s = null;
-    try { s = localStorage.getItem('wps_session'); } catch (e) {}
+    try { s = localStorage.getItem('a_vid') || null; } catch (e) {}
     if (!s) {
-      s = 'site-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
-      try { localStorage.setItem('wps_session', s); } catch (e) {}
+      try {
+        var m = document.cookie.match(/(?:^|; )wps_vid=([^;]*)/);
+        s = m ? decodeURIComponent(m[1]) : null;
+      } catch (e2) {}
+    }
+    if (!s) {
+      s = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem('a_vid', s); } catch (e3) {}
+      try { document.cookie = 'wps_vid=' + s + ';path=/;max-age=31536000;samesite=Lax'; } catch (e4) {}
     }
     return s;
   }
