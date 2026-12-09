@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix "Error Establishing a Database Connection" in WordPress: Causes, Repairs & Prevention | RelyStack</title>
+<meta name="description" content="Complete fix guide for the WordPress 'Error establishing a database connection' screen: 8 causes ranked by frequency, a 5-minute triage flow, table repair steps, shared-hosting resource limits, and a prevention stack that keeps it from recurring.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="wordpress error establishing a database connection, fix database connection error wordpress, wp-config database credentials, repair wordpress database phpmyadmin, wordpress site down database error">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-error-establishing-database-connection.html">
+<meta property="og:title" content="Fix "Error Establishing a Database Connection" in WordPress: Causes, Repairs & Prevention | RelyStack">
+<meta property="og:description" content="Complete fix guide for the WordPress 'Error establishing a database connection' screen: 8 causes ranked by frequency, a 5-minute triage flow, table repair steps, shared-hosting resource limits, and a prevention stack that keeps it from recurring.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09">
+<link rel="stylesheet" href="../css/style.css?v=20261208m">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Fix \"Error Establishing a Database Connection\" in WordPress: Causes, Repairs & Prevention",
+ "description": "Complete fix guide for the WordPress 'Error establishing a database connection' screen: 8 causes ranked by frequency, a 5-minute triage flow, table repair steps, shared-hosting resource limits, and a prevention stack that keeps it from recurring.",
+ "datePublished": "2026-12-09",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://aakashyadav296.github.io/wp-support-services/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-error-establishing-database-connection.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://aakashyadav296.github.io/wp-support-services/"},
+  {"@type":"ListItem","position":2,"name":"Blog","item":"https://aakashyadav296.github.io/wp-support-services/blog/"},
+  {"@type":"ListItem","position":3,"name":"Fix \"Error Establishing a Database Connection\" in WordPress","item":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-error-establishing-database-connection.html"}
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Why does my WordPress site say Error establishing a database connection?","acceptedAnswer":{"@type":"Answer","text":"The message appears when PHP cannot open a MySQL/MariaDB session. The four dominant causes are: wrong credentials in wp-config.php (most common after a host migration or password rotation), a MySQL server that is down or refusing connections, corrupted database tables, and resource exhaustion on shared hosting where the account hits its max_connections or memory ceiling. Less often it is a full disk, a mismatched MySQL 8 authentication plugin, or database corruption introduced by malware."}},
+  {"@type":"Question","name":"How do I fix the error without losing content?","acceptedAnswer":{"@type":"Answer","text":"Work in this order: (1) confirm the site is actually down for everyone and not a local cache issue; (2) check wp-config.php DB_NAME, DB_USER, DB_PASSWORD and DB_HOST against the hosting panel - a wrong DB_HOST (localhost vs 127.0.0.1 vs an external hostname) fails even with correct credentials; (3) test the login in phpMyAdmin; (4) if credentials are right, add define('WP_ALLOW_REPAIR', true); to wp-config.php and run /wp-admin/maint/repair.php; (5) if tables will not repair, restore yesterday's database backup. Take a fresh backup of what is readable before any repair attempt - repairs themselves can be destructive."}},
+  {"@type":"Question","name":"Is this error caused by my hosting provider?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. On shared hosting the database server is shared with hundreds of accounts; when a neighbor runs a runaway query the server can refuse new connections, which WordPress reports as a database connection error. Other hosting-side causes: the MySQL service crashed after a kernel update, max_connections is set too low for your traffic, or your plan throttles concurrent database sessions. If the error returns at peak traffic times and wp-config.php checks out, open a support ticket with the exact timestamps - a pattern that tracks your traffic peaks points at the host."}},
+  {"@type":"Question","name":"What does WP_ALLOW_REPAIR do and is it safe?","acceptedAnswer":{"@type":"Answer","text":"WP_ALLOW_REPAIR enables WordPress's built-in repair script at /wp-admin/maint/repair.php, which runs MySQL REPAIR TABLE and OPTIMIZE TABLE across the installation. It can fix tables marked as crashed (a common cause of the white database error screen). It is safe in the sense that it never deletes rows, but repairing a badly corrupted InnoDB table can occasionally make things worse, so take a fresh backup first. Also remove the WP_ALLOW_REPAIR line afterwards - the repair page is unauthenticated while the flag is present."}},
+  {"@type":"Question","name":"How can I prevent database connection errors from recurring?","acceptedAnswer":{"@type":"Answer","text":"Five layers: (1) daily automated database backups with a tested restore path; (2) uptime monitoring that checks a page which actually queries the database, not a static file, and alerts within minutes; (3) keep 20%+ disk and inode headroom - full disks corrupt writes and look like database failures; (4) on WooCommerce or membership sites with heavy traffic, move off entry shared hosting to a VPS or managed plan with sane max_connections; (5) schedule monthly plugin culls, because the most common soft-corruption source is a plugin writing a malformed wp_options row."}},
+  {"@type":"Question","name":"When should I hand this to a professional service?","acceptedAnswer":{"@type":"Answer","text":"Escalate when: the repair script fails or reports the same crashed tables after a second pass; you do not have hosting-panel or SSH access; the error returns within hours of a fix; the database contains WooCommerce orders or membership data you cannot afford to lose; or the site has been down long enough that revenue is bleeding. RelyStack's $29 Emergency Fix (30-minute response) covers triage and repair on shared hosting, and the $100 Priority Rescue + Care Setup (24-hour fix) adds full hardening, backup automation and 30-day monitoring, both with a 30-day money-back guarantee."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261206b">
+<link rel="stylesheet" href="../css/support.css?v=20261208m">
+<link rel="icon" href="../img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/img/logo/relystack-mark-180.png?v=20261205b">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261206b">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261206a">
+<link rel="stylesheet" href="../css/nav.css?v=20261208m">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
+<script src="../js/analytics.js?v=20261208i" defer></script>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261204f"></script>
+<section class="section">
+ <div class="container">
+<div class="article">
+ <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+ <h1 style="margin-top:12px;">Fix "Error Establishing a Database Connection" in WordPress: Causes, Repairs & Prevention</h1>
+ <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 9, 2026 · <span class="blog-tag">Downtime</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+
+<p>Your WordPress site is fine one minute. The next, every page returns a single white screen with one line: <strong>"Error establishing a database connection."</strong> No theme, no header, no admin panel — just the raw PHP error page. It is one of the most searched WordPress problems in the world because it is one of the few errors that takes the <em>entire</em> site down at once, admin panel included.</p>
+
+<p>This guide is a complete field manual for that screen: what the error actually means, the eight causes ranked by how often they turn out to be the culprit, a five-minute triage flow you can run before touching anything, the repair procedures for each cause, how to tell when the fault is really your hosting provider, and the prevention stack that stops it from coming back. Every step is written for someone with normal hosting-panel access — cPanel, Plesk or a managed dashboard — not a sysadmin.</p>
+
+<hr />
+
+<h2 id="what-the-error-actually-means">What the Error Actually Means</h2>
+
+<p>WordPress is a PHP application whose content lives in a MySQL (or MariaDB) database. Every page load follows the same handshake:</p>
+
+<ol>
+<li><strong>PHP reads wp-config.php</strong> and picks up four constants: <code>DB_NAME</code>, <code>DB_USER</code>, <code>DB_PASSWORD</code>, and <code>DB_HOST</code>.</li>
+<li><strong>PHP opens a socket</strong> to the database server at <code>DB_HOST</code>.</li>
+<li><strong>The server authenticates</strong> the user and password.</li>
+<li><strong>WordPress selects the database</strong> and runs its first queries (loading options from <code>wp_options</code>).</li>
+</ol>
+
+<p>"Error establishing a database connection" is WordPress's catch-all message for a failure at <em>any</em> of those four steps. That is what makes it annoying: the same sentence covers a mistyped password, a crashed MySQL service, a corrupted table, and a host that has hit its connection ceiling. The triage flow below separates them in minutes, because each cause fails at a different layer.</p>
+
+<p>One practical note before anything else: confirm the failure is real. View the site from your phone on mobile data (not the office Wi-Fi), or run it through a checker like downforeveryoneorjustnow. A cached page from Cloudflare or your browser can make a fixed site look broken, and "fixing" a healthy site is how backups get destroyed.</p>
+
+<hr />
+
+<h2 id="the-eight-causes-ranked-by-frequency">The Eight Causes, Ranked by Frequency</h2>
+
+<p>Across maintenance tickets, these are the causes in rough order of how often they are the answer:</p>
+
+<table>
+<thead>
+<tr><th>#</th><th>Cause</th><th>Typical trigger</th><th>Fix time</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Wrong credentials in wp-config.php</td><td>Host migration, password rotation, staging copy</td><td>5–10 min</td></tr>
+<tr><td>2</td><td>MySQL service down / refusing connections</td><td>Server crash, maintenance window, neighbor overload</td><td>Host-side; minutes to hours</td></tr>
+<tr><td>3</td><td>Corrupted database tables</td><td>Hard server reboot mid-write, disk full</td><td>15–40 min</td></tr>
+<tr><td>4</td><td>Resource exhaustion (shared hosting)</td><td>Traffic spike, max_connections reached</td><td>Plan upgrade or traffic fix</td></tr>
+<tr><td>5</td><td>Corrupted wp_options row</td><td>Plugin crash during an options write</td><td>15–30 min</td></tr>
+<tr><td>6</td><td>Disk full / inode exhaustion</td><td>Backups or logs filling the account quota</td><td>10–20 min</td></tr>
+<tr><td>7</td><td>MySQL 8 auth-plugin mismatch</td><td>Server upgraded, old PHP client</td><td>10–15 min</td></tr>
+<tr><td>8</td><td>Database tampering (malware)</td><td>Injection into wp_options/wp_posts</td><td>Full cleanup workflow</td></tr>
+</tbody>
+</table>
+
+<p>Cause 1 deserves special attention because it dominates tickets that start "I just moved hosts" or "I just changed my hosting password." When you rotate the <em>hosting account</em> password, some panels silently rotate the <em>database user's</em> password too — but wp-config.php still holds the old one. Nothing on the site changed; the credentials behind it did.</p>
+
+<hr />
+
+<h2 id="the-5-minute-triage-flow">The 5-Minute Triage Flow</h2>
+
+<p>Before any repair, establish which layer is failing. This flow needs only your hosting panel and two minutes of patience.</p>
+
+<h3 id="step-1-check-the-hosting-panel">Step 1: Is the database server itself up?</h3>
+<p>Open your hosting panel and look at the database section. Many panels (cPanel, Plesk, Cloudways, Kinsta's MyKinsta) show a MySQL/MariaDB status indicator. If the service is shown as down or restarting, stop — this is a hosting-side failure and your fastest path is a support ticket with the exact timestamps when the error started. Do not "repair" a database while its server is flapping; you can turn a soft failure into real corruption.</p>
+
+<h3 id="step-2-test-the-credentials-directly">Step 2: Do the credentials in wp-config.php actually work?</h3>
+<p>Open the hosting panel's file manager, load <code>wp-config.php</code> from the site root, and copy out the four DB_ constants. Then open phpMyAdmin (or the panel's database tool) and try to log in with that exact user and password, selecting that exact database. Three outcomes:</p>
+<ul>
+<li><strong>Login succeeds and the database opens:</strong> credentials are good. Skip to Step 3 — the problem is tables or resources.</li>
+<li><strong>"Access denied for user":</strong> the password in wp-config.php is wrong (or the user lost privileges). Re-set the database user's password in the panel, paste the new password into wp-config.php, save, and reload the site. This alone fixes a large share of cases.</li>
+<li><strong>"Unknown database":</strong> the DB_NAME does not exist on this server — classic after a migration where the database was restored under a different prefix (many hosts prefix names, e.g. <code>user01_wp001</code> vs <code>wordpress</code>).</li>
+</ul>
+
+<h3 id="step-3-check-disk-space">Step 3: Is there disk and inode headroom?</h3>
+<p>In the panel's file or resource manager, check disk usage. If the account is at 100% of its quota — or the inode count is maxed — MySQL can fail to write, and some configurations then refuse connections entirely. The usual suspects: unrotated debug logs, year-old backup archives, and mail storage. Clearing even a few hundred megabytes and restarting MySQL from the panel often brings the site back instantly.</p>
+
+<h3 id="step-4-look-at-the-timing-pattern">Step 4: When does it happen?</h3>
+<p>If the site alternates between working and failing, note the pattern. Errors at predictable peak times (a daily sale, a newsletter send, school-hours traffic on a university portal) point at resource exhaustion on shared hosting. Errors after random gaps of perfect health point at a flapping MySQL service — again, host-side. Continuous failure with no pattern points at configuration or corruption.</p>
+
+<p>Write down what you found before changing anything. The triage result tells you which repair section to read — and it doubles as the summary your support ticket (or rescue engineer) will need.</p>
+
+<hr />
+
+<h2 id="repairs-by-cause">Repairs by Cause</h2>
+
+<h3 id="repair-wrong-credentials">Fix 1: Wrong credentials (causes the famous "it worked yesterday" outage)</h3>
+<p>The fix is exactly what Step 2 tested:</p>
+<ol>
+<li>In the hosting panel, find the database and its user. Reset the user's password to a new strong value.</li>
+<li>Open <code>wp-config.php</code> and update <code>DB_PASSWORD</code> (and <code>DB_NAME</code>/<code>DB_USER</code> if those changed too).</li>
+<li>Check <code>DB_HOST</code>. On most single-server hosts it is <code>localhost</code>; on managed platforms it is often an internal hostname (<code>127.0.0.1</code>, or a container name). If the panel shows a "remote MySQL" hostname, use that exact string. A wrong DB_HOST fails even with perfect credentials.</li>
+<li>Save and reload the site. No restart is needed — wp-config.php is read on every request.</li>
+</ol>
+
+<h3 id="repair-corrupted-tables">Fix 2: Corrupted tables — the built-in repair script</h3>
+<p>If credentials check out but the site still fails, one or more tables may be marked crashed (MyISAM tables crash most easily; InnoDB usually fails more gracefully).</p>
+<ol>
+<li><strong>Back up first.</strong> Export the database via phpMyAdmin (Quick export, SQL format) or grab the host's latest automated backup. Repairs occasionally make bad tables worse; never repair without a readable copy.</li>
+<li>Add this line to <code>wp-config.php</code>, just above the <code>/* That's all, stop editing! */</code> comment:<br><code>define('WP_ALLOW_REPAIR', true);</code></li>
+<li>Visit <code>https://yoursite.com/wp-admin/maint/repair.php</code>. Choose <strong>Repair Database</strong> (the "Repair and Optimize" option is fine on small sites but slower on large ones).</li>
+<li>Let it run to completion — it prints the status of every table. Tables that end "Repair status: OK" are fixed; tables that fail again on a second run have deeper damage.</li>
+<li><strong>Remove the <code>WP_ALLOW_REPAIR</code> line immediately afterwards.</strong> The repair page is unauthenticated while the flag exists, and leaving it is a standing invitation to anyone who finds the URL.</li>
+</ol>
+
+<h3 id="repair-phpmyadmin-sql">Fix 3: Table-level repair via phpMyAdmin (when the script fails)</h3>
+<p>Open phpMyAdmin, select the database, and tick the checkboxes of crashed tables (they usually show <code>in use</code> or a red "crashed" flag in the overhead column). At the bottom of the list, choose <strong>Repair table</strong> from the "With selected" dropdown. For stubborn cases, run SQL directly on the specific table:</p>
+<pre><code>REPAIR TABLE wp_options;
+CHECK TABLE wp_options;
+OPTIMIZE TABLE wp_options;</code></pre>
+<p>Replace <code>wp_options</code> with the failing table's real name (note your installation's prefix — many hosts use something other than <code>wp_</code>). If an InnoDB table will not repair at the SQL level, the engine's own recovery is needed, which means shell access: <code>mysqlcheck --repair dbname</code>, or restoring the table from backup.</p>
+
+<h3 id="repair-wp_options">Fix 4: Corrupted wp_options (site down, admin half-alive)</h3>
+<p>A malformed row in <code>wp_options</code> — usually from a plugin writing a huge or broken serialized value, most infamously an oversized <code>rewrite_rules</code> entry — can take the front end down while admin still loads, or break both. The safe sequence:</p>
+<ol>
+<li>Back up the database.</li>
+<li>In phpMyAdmin, browse <code>wp_options</code>, sort by <code>option_id</code> descending, and look for rows with absurd <code>option_value</code> lengths (megabytes of serialized data) or values that fail to unserialize.</li>
+<li>Identify the owning plugin from the <code>option_name</code> (e.g. <code>someplugin_settings</code>).</li>
+<li>Delete that one option row — plugins rebuild their settings on next load. Deleting <code>rewrite_rules</code> specifically is safe; WordPress regenerates it when you re-save permalinks in Settings → Permalinks.</li>
+</ol>
+
+<h3 id="repair-resources">Fix 5: Shared-hosting resource exhaustion</h3>
+<p>If triage showed a peak-time pattern, the database server is refusing new sessions because the account — or the whole server — ran out. What actually helps:</p>
+<ul>
+<li><strong>Reduce concurrent PHP workers.</strong> Aggressive crawler traffic and bots hammer <code>wp-cron</code> and search endpoints. A caching layer (even a free Cloudflare CDN in front of the site) cuts database sessions dramatically because cached pages never touch PHP or MySQL.</li>
+<li><strong>Disable wp-cron's per-page trigger</strong> and run it via the hosting cron instead: set <code>define('DISABLE_WP_CRON', true);</code> in wp-config.php and schedule <code>wp-cron.php</code> every 5–15 minutes from the panel's cron job screen.</li>
+<li><strong>Upgrade the plan</strong> if the site is a store or membership site. WooCommerce's cart-fragment AJAX generates many small DB sessions per visitor; entry shared plans with low <code>max_connections</code> are simply undersized for it. The monthly difference between plans is usually smaller than the revenue from one lost checkout hour.</li>
+<li><strong>Ask the host for the limits.</strong> A good host will tell you the account's <code>max_connections</code>, memory ceiling and entry processes. "Database connection error at peak" plus those numbers is a support conversation that ends with either a real fix or a justified migration.</li>
+</ul>
+
+<h3 id="repair-host-side">Fix 6: When it is genuinely the host</h3>
+<p>If wp-config.php is verified correct, the database has no crashed tables, disk has headroom, and the error persists — the fault is server-side. Escalate with specifics, not adjectives:</p>
+<ul>
+<li>The exact timestamps of every failure (your uptime monitor's log — see prevention below — is ideal evidence).</li>
+<li>"Credentials verified working in phpMyAdmin during the outage" — this single sentence redirects the ticket from "clear your cache" to the right queue.</li>
+<li>Ask whether the MySQL service restarted and whether <code>max_connections</code> was hit. If the first-line answer is a canned "optimize your plugins," ask for the MySQL error log around the failure window.</li>
+</ul>
+<p>Hosting-side failures are also the case where a <strong>second hosting provider</strong> (or at least a standby copy of the site) pays for itself. A maintenance plan that includes off-host backups turns "host is down" from a business-ending event into a restore-from-last-night event.</p>
+
+<hr />
+
+<h2 id="the-prevention-stack">The Prevention Stack</h2>
+
+<p>The error is survivable once. The goal is to make the second occurrence impossible — or at least a five-minute restore instead of a lost day.</p>
+
+<h3 id="layer-1-backups">Layer 1: Automated backups with a tested restore</h3>
+<p>A backup that has never been restored is a hope, not a backup. The workable standard for most sites: daily database backups kept for 14–30 days, stored <em>off the hosting account</em> (object storage on a different provider), plus a monthly full-file backup. Then, once a quarter, restore one to a staging copy and click through the site. If your host offers automated daily backups, verify they actually contain the database and that you can self-serve a restore — some panels only expose restores to support staff, which doubles recovery time at exactly the wrong moment.</p>
+
+<h3 id="layer-2-uptime-monitoring">Layer 2: Uptime monitoring that queries the database</h3>
+<p>Ping a URL that actually touches MySQL — the homepage of a WordPress site always does (it loads <code>wp_options</code>). Free monitors (UptimeRobot, StatusCake) checking every 5 minutes will email you long before customers finish noticing. Add a keyword check ("Error establishing" should never appear in the page body — a monitor that only checks HTTP 200 can miss a soft-200 error page some hosts serve).</p>
+
+<h3 id="layer-3-headroom">Layer 3: Disk and inode headroom</h3>
+<p>Keep 20%+ free. The two silent fillers are debug logs (<code>debug.log</code> left on after a debugging session) and backup plugins that store archives inside the account. Both are one-time 15-minute cleanups that prevent a whole class of "mystery" database failures — because a full-disk MySQL looks exactly like a broken-database MySQL.</p>
+
+<h3 id="layer-4-plugin-hygiene">Layer 4: Plugin hygiene</h3>
+<p>Corruption classically enters through a plugin writing bad data to <code>wp_options</code> or crashing mid-update. The monthly cull matters more than the update button: delete (not just deactivate) every plugin you are not using, and check whether each survivor is actively maintained. A 30-minute quarterly review of the plugin list — plus staging-testing major updates — removes most soft-corruption paths. If you want a fuller treatment, our guide on <a href="how-to-diagnose-and-fix-wordpress-plugin-conflicts.html">diagnosing WordPress plugin conflicts</a> covers the isolation method step by step.</p>
+
+<h3 id="layer-5-infrastructure-right-sizing">Layer 5: Right-sized infrastructure</h3>
+<p>If the site is a content blog, good shared hosting with caching is fine. If it is a WooCommerce store, a membership site, or anything with logins and carts, entry shared hosting is the wrong tool — not because it is slow, but because its concurrency ceilings produce exactly this error under load. The upgrade decision is arithmetic: (monthly plan difference) vs (hourly revenue while down). Our <a href="how-to-choose-the-best-wordpress-hosting.html">WordPress hosting selection guide</a> walks the sizing questions, and our <a href="wordpress-backup-best-practices-dont-lose-your-website.html">backup best-practices guide</a> covers the restore-testing cadence that backs all of this up.</p>
+
+<hr />
+
+<h2 id="what-professional-help-costs">What Professional Help Costs (and When It Pays for Itself)</h2>
+
+<p>Most of this guide is self-service by design. Hand it to an engineer when:</p>
+
+<ul>
+<li>The repair script fails on the same tables twice — that is InnoDB-level damage needing shell work.</li>
+<li>You have no panel or SSH access (some budget hosts only expose phpMyAdmin, and their file managers hide wp-config.php).</li>
+<li>The error returns within hours of every fix — an underlying host or code problem you will not win by repetition.</li>
+<li>The database holds WooCommerce orders, course progress, or donor records where a wrong restore costs more than the fix.</li>
+</ul>
+
+<table>
+<thead>
+<tr><th>Service</th><th>Response</th><th>Resolution</th><th>Covers</th><th>Guarantee</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>$29 Emergency Fix</strong> (30-min session)</td><td>30 min</td><td>Same session</td><td>Triage, credential fix, table repair, bring the site back up</td><td>30-day money-back</td></tr>
+<tr><td><strong>$100 Priority Rescue + Care Setup</strong></td><td>30 min</td><td>24 hours</td><td>Everything in Emergency Fix + full hardening, backup automation, uptime monitoring, 30-day watch</td><td>30-day money-back</td></tr>
+<tr><td><strong>$195 Basic 6-Month Care</strong></td><td>4 hours</td><td>Ongoing</td><td>Monthly scans, update management, uptime monitoring, priority support</td><td>Cancel anytime</td></tr>
+</tbody>
+</table>
+
+<p>Book a 15-min audit: <a href="https://aakashyadav296.github.io/wp-support-services/contact.html">https://aakashyadav296.github.io/wp-support-services/contact.html</a></p>
+
+<hr />
+
+<h2 id="quick-reference-card">Quick Reference Card</h2>
+
+<h3 id="when-the-screen-appears">When the screen appears</h3>
+<ul>
+<li>☐ Confirm it is down for others (mobile data / status checker)</li>
+<li>☐ Check hosting panel: MySQL service running?</li>
+<li>☐ Check disk usage and inode count</li>
+<li>☐ Verify wp-config.php DB_ constants against the panel</li>
+<li>☐ Note the timing pattern (peak hours vs random)</li>
+</ul>
+
+<h3 id="during-repair">During repair</h3>
+<ul>
+<li>☐ Export a fresh database backup BEFORE repairing</li>
+<li>☐ Add WP_ALLOW_REPAIR, run repair.php, then REMOVE the flag</li>
+<li>☐ phpMyAdmin repair on any table still flagged crashed</li>
+<li>☐ Re-save permalinks if you touched wp_options</li>
+</ul>
+
+<h3 id="after-recovery">After recovery</h3>
+<ul>
+<li>☐ Verify the off-host backup contains a fresh database copy</li>
+<li>☐ Confirm uptime monitor alerts reach a real inbox</li>
+<li>☐ Log what failed and why in your maintenance notes</li>
+<li>☐ If cause was resources: revisit hosting plan sizing before the next peak</li>
+</ul>
+
+<hr />
+<p><em>This guide is part of RelyStack's WordPress reliability series. Companion reads: <a href="wordpress-backup-best-practices-dont-lose-your-website.html">WordPress Backup Best Practices</a> and <a href="how-to-diagnose-and-fix-wordpress-plugin-conflicts.html">How to Diagnose and Fix WordPress Plugin Conflicts</a>.</em></p>
+
+<p><strong>Site still down after reading this?</strong> <a href="https://aakashyadav296.github.io/wp-support-services/contact.html">Book a 15-min audit</a> → $29 Emergency Fix (30-min response) or $100 Priority Rescue (24-hr fix). Both include a 30-day money-back guarantee.</p>
+
+
+</div>
+</div>
+</section>
+<script src="../js/lp-events.js?v=20261208g" defer></script>
+<script src="../js/cookie.js?v=20261205i" defer></script>
+<script src="../js/popup.js?v=20261206a" defer></script>
+<script src="../js/support.js?v=20261208g" defer></script>
+<script src="../js/tech3d.js?v=20261208g" defer></script>
+<script src="../js/analytics.js?v=20261208i" defer></script>
+</body>
+</html>
