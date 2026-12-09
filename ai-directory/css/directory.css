@@ -265,7 +265,8 @@
 /* prompt runner (tool modal) — self-contained colours: the modal is DARK, so
    these controls hard-code their own palette instead of inheriting host vars
    (dark-on-dark made the textarea and buttons unreadable). */
-.prompt-box{margin:0 0 4px}
+.prompt-box{margin:6px 0 4px}
+.dir-modal h3:last-of-type, .dir-modal h3:only-of-type { margin-bottom: 4px; }
 .prompt-text{width:100%;box-sizing:border-box;resize:vertical;min-height:74px;padding:10px 12px;border:1px solid #2a3744;border-radius:10px;background:#f4f6fa;color:#0b1220;caret-color:#0b1220;font:inherit;font-size:.85rem;line-height:1.45}
 .prompt-text::selection{background:#0B7A70;color:#fff}
 .prompt-actions{display:flex;gap:8px;margin:8px 0 0;flex-wrap:wrap}
