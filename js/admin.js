@@ -317,7 +317,7 @@
     if (_crmLoaded) { if (cb) cb(); return; }
     _crmLoaded = true;
     var s = document.createElement('script');
-    s.src = 'js/ops-portal.js?v=20261212a';
+    s.src = 'js/ops-portal.js?v=20261209b';
     s.onload = function () { if (cb) cb(); };
     document.head.appendChild(s);
   }
