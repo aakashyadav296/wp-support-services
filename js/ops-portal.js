@@ -245,6 +245,36 @@
     });
   }
 
+  /* ALL visitors - every session recorded (not just the last 5 min) */
+  function renderVisitors(list) {
+    ['live-activity-all', 'adm-live-activity-all'].forEach(function (id) {
+      var box = $(id);
+      if (!box) return;
+      if (!list || !list.length) {
+        box.innerHTML = '<p class="text-xs text-slate-400 py-2">No visitor history yet.</p>';
+        return;
+      }
+      var rows = list.slice(0, 300).map(function (it) {
+        var p = String(it.path || '');
+        var label = p.length > 56 ? p.slice(0, 53) + '…' : p;
+        var href = p.indexOf('http') === 0 ? p
+                 : 'https://aakashyadav296.github.io' + (p.charAt(0) === '/' ? p : '/' + p);
+        var last = it.last ? new Date(it.last).toLocaleString() : '—';
+        return '<div class="flex items-center gap-2 py-1">' +
+          '<span class="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0"></span>' +
+          '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
+             'class="text-xs font-mono text-slate-600 hover:text-brand-teal truncate flex-1" title="' + esc(p) + '">' +
+             esc(label) + '</a>' +
+          '<span class="text-[10px] text-slate-400 whitespace-nowrap" title="last seen">' + esc(last) + '</span>' +
+          '</div>';
+      }).join('');
+      if (list.length > 300) {
+        rows += '<p class="text-[10px] text-slate-400 px-1 py-1">+' + (list.length - 300) + ' more visitors (full log in store)</p>';
+      }
+      box.innerHTML = rows;
+    });
+  }
+
   function kpis() {
     var pending = leads.filter(function (l) { return l.status === 'New Lead' || l.status === 'Pay Link Sent'; });
     var paid = leads.filter(function (l) { return l.status === 'Paid' || l.status === 'In Progress' || l.status === 'Completed'; });
@@ -303,6 +333,7 @@
                 if (lv) lv.textContent = d.liveVisitors;
               }
               if (d && d.liveList) { renderLiveActivity(d.liveList); }
+              if (d && d.visitors) { renderVisitors(d.visitors); }
             }).catch(function () {
               /* retry once after 2s */
               setTimeout(loadAnalyticsKPI, 2000);
@@ -325,6 +356,7 @@
             var ev = $('kpi-visitors'); if (ev && d && d.uniqueVisitors !== undefined) ev.textContent = d.uniqueVisitors;
             var lv = $('kpi-live');     if (lv && d && d.liveVisitors !== undefined) lv.textContent = d.liveVisitors;
             if (d && d.liveList) { renderLiveActivity(d.liveList); }
+              if (d && d.visitors) { renderVisitors(d.visitors); }
           }).catch(function () {});
       });
     }, 60000);
