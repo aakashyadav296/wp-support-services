@@ -266,7 +266,7 @@
     return parts.join(' · ');
   }
   function renderGeoSummary(d) {
-    ['live-geo', 'adm-live-geo'].forEach(function (id) {
+    ['live-activity-geo', 'adm-live-activity-geo'].forEach(function (id) {
       var box = $(id);
       if (!box) return;
       var chips = [];
