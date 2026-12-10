@@ -68,8 +68,11 @@
                 location.port === '8088' || location.port === '8090';
     var seg = location.pathname.match(/^\/[^/]+\//);
     var prefix = seg ? seg[0].replace(/\/+$/, '') : '';
-    function settle(base) {
-      API_CACHE = base;
+    /* settle ONLY on a probed base. A failed probe leaves API_CACHE null so the
+       next call re-runs the chain — caching '' sent every later fetch to the
+       Pages origin (/api/... 404) and the console silently read empty forever. */
+    function settle(base, ok) {
+      if (ok) API_CACHE = base;
       var w = API_WAITERS.slice(); API_WAITERS = [];
       for (var i = 0; i < w.length; i++) { w[i](base); }
     }
@@ -81,23 +84,29 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
         var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-        if (!base) { settle(''); return; }
+        if (!base) { settle('', false); return; }
         probeChain([base, ''], settle);
       })
-      .catch(function () { settle(''); });
+      .catch(function () { settle('', false); });
   }
+  /* probe with a hard 8s timeout and NO throwing: quick-tunnel edge flakiness
+     can make this request hang ~60s; a hang must fail the candidate, not wedge
+     the resolver (an uncaught rejection here left every KPI/panel empty). */
   function probeBase(base, cb) {
-    fetch(base + '/api/leads', { cache: 'no-store' })
+    var ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var t = ac ? setTimeout(function () { ac.abort(); }, 8000) : null;
+    fetch(base + '/api/leads', { cache: 'no-store', signal: ac ? ac.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) { cb(j && Array.isArray(j.leads) ? base : null); })
-      .catch(function () { cb(null); });
+      .catch(function () { cb(null); })
+      .finally(function () { if (t) clearTimeout(t); });
   }
   function probeChain(cands, cb) {
     var i = 0;
     (function next() {
       if (i >= cands.length) { cb(''); return; }
       var b = cands[i++];
-      probeBase(b, function (hit) { if (hit !== null) { cb(hit); return; } next(); });
+      probeBase(b, function (hit) { if (hit !== null) { cb(hit, true); return; } next(); });
     })();
   }
 
