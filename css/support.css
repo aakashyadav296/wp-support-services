@@ -328,3 +328,18 @@
 .grid2>.card,.grid3>.card,.grid4>.card{width:auto;height:100%;display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line,#d1d5db);border-radius:12px}
 @media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr;gap:16px}}
 @media(min-width:641px) and (max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* proactive Sales God invite bubble (the bot speaks first) */
+.wps-invite { width:300px; max-width:calc(100vw - 32px); margin-bottom:12px;
+  background:var(--card,#fff); color:var(--fg,#1d1d1f); border:1px solid var(--border,#d2d2d7);
+  border-radius:16px; box-shadow:0 14px 44px rgba(0,0,0,.16); padding:14px 16px;
+  font-size:13px; line-height:1.45; animation:wpsInviteIn .35s cubic-bezier(.2,.9,.3,1.2); }
+@keyframes wpsInviteIn { from { opacity:0; transform:translateY(10px) scale(.96); } to { opacity:1; transform:none; } }
+.wps-invite-text { margin:0 0 10px; }
+.wps-invite-actions { display:flex; gap:8px; }
+.wps-invite-yes, .wps-invite-no { flex:1; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+.wps-invite-yes { border:none; background:var(--accent,#0D9488); color:#fff; }
+.wps-invite-yes:hover { filter:brightness(1.07); }
+.wps-invite-no { border:1px solid var(--border,#d2d2d7); background:transparent; color:var(--muted,#6e6e73); }
+.wps-invite-no:hover { background:rgba(0,0,0,.05); }
+@media (max-width:480px) { .wps-invite { width:calc(100vw - 32px); } }

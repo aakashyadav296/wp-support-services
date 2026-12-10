@@ -168,6 +168,72 @@
     root.appendChild(panel); root.appendChild(launch);
     document.body.appendChild(root);
 
+    /* ── proactive Sales God invite (the bot speaks FIRST) ─────────────────
+       A visitor who never opens the widget is still worth engaging: after
+       INVITE_DELAY_MS on the page (or 55% scroll, whichever comes first), we
+       ask the server for an opener built from THIS visitor's page + language
+       persona and show it as a dismissible bubble. "Yes" opens the panel and
+       seeds the first visitor message, so the normal 3-minute ladder takes
+       over from there. Once per visitor (server-side 12h gate + local flag). */
+    var INVITE_DELAY_MS = 45000;
+    var inviteBubble = el('div', 'wps-invite');
+    inviteBubble.style.display = 'none';
+    inviteBubble.setAttribute('role', 'status');
+    root.appendChild(inviteBubble);
+    var inviteDone = false;
+    function dismissInvite() {
+      inviteBubble.style.display = 'none';
+      try { localStorage.setItem('wps_invite_dismissed_' + session(), '1'); } catch (e) {}
+    }
+    function showInvite(opener) {
+      if (inviteDone) return;
+      inviteDone = true;
+      inviteBubble.innerHTML = '';
+      inviteBubble.appendChild(el('p', 'wps-invite-text', opener));
+      var row = el('div', 'wps-invite-actions');
+      var yes = el('button', 'wps-invite-yes', 'Yes, I need help');
+      var no = el('button', 'wps-invite-no', 'No thanks');
+      yes.type = 'button'; no.type = 'button';
+      yes.addEventListener('click', function () {
+        var q = input; /* the panel's message input */
+        inviteBubble.style.display = 'none';
+        open(true);
+        if (q && !q.value) {
+          q.value = 'Yes please — I could use a hand.';
+          q.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        if (form.requestSubmit) form.requestSubmit();
+      });
+      no.addEventListener('click', dismissInvite);
+      row.appendChild(yes); row.appendChild(no);
+      inviteBubble.appendChild(row);
+      inviteBubble.style.display = 'block';
+    }
+    function requestInvite() {
+      if (inviteDone) return;
+      try { if (localStorage.getItem('wps_invite_dismissed_' + session())) { inviteDone = true; return; } } catch (e) {}
+      var t0 = Date.now();
+      api('/chat/invite', { method: 'POST', body: JSON.stringify({
+        session: session(), page: location.href,
+        lang: navigator.language || '', tz: (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : ''
+      }) }, 8000)
+        .then(function (d) { if (d && d.text) showInvite(d.text); })
+        .catch(function () {});
+    }
+    /* only in live mode: an invite the API cannot answer would be a lie */
+    if (mode === 'live') {
+      setTimeout(function () { if (!panel.classList.contains('wps-open') && !inviteDone) requestInvite(); }, INVITE_DELAY_MS);
+      var scrolled = false;
+      window.addEventListener('scroll', function () {
+        if (scrolled || inviteDone || panel.classList.contains('wps-open')) return;
+        var h = document.documentElement;
+        if ((window.scrollY || 0) / Math.max(1, (h.scrollHeight - h.clientHeight)) > 0.55) {
+          scrolled = true;
+          if (!panel.classList.contains('wps-open')) requestInvite();
+        }
+      }, { passive: true });
+    }
+
     function setMode() {
       var p = $('#wps-presence');
       if (mode === 'live') {
