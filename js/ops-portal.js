@@ -234,14 +234,39 @@
         var label = p.length > 64 ? p.slice(0, 61) + '…' : p;
         var href = p.indexOf('http') === 0 ? p
                  : 'https://aakashyadav296.github.io' + (p.charAt(0) === '/' ? p : '/' + p);
-        return '<div class="flex items-center gap-2 py-1.5">' +
+        var geo = geoLine(it);
+        return '<div class="py-1.5"><div class="flex items-center gap-2">' +
           '<span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0" style="animation:pulse 2s infinite"></span>' +
           '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
              'class="text-xs font-mono text-slate-700 hover:text-brand-teal truncate flex-1" title="' + esc(p) + '">' +
              esc(label) + '</a>' +
           '<span class="text-[10px] text-slate-400 whitespace-nowrap">' + esc(String(it.age)) + 's ago</span>' +
-          '</div>';
+          '</div>' + (geo ? '<div class="text-[10px] text-slate-400 pl-4 truncate" title="' + esc(geo) + '">' + esc(geo) + '</div>' : '') + '</div>';
       }).join('');
+    });
+  }
+
+  /* geo line: IP · Country, City · 2-letter language code (the persona the
+     chat bot uses). Missing fields are omitted, never faked. */
+  function geoLine(it) {
+    var parts = [];
+    if (it.ip) parts.push('IP ' + it.ip);
+    var place = [it.city, it.countryName || it.country].filter(Boolean).join(', ');
+    if (place) parts.push(place);
+    if (it.lang2) parts.push(it.lang2);
+    return parts.join(' · ');
+  }
+  function renderGeoSummary(d) {
+    ['live-geo', 'adm-live-geo'].forEach(function (id) {
+      var box = $(id);
+      if (!box) return;
+      var chips = [];
+      (d.byLang || []).forEach(function (r) { if (r[1]) chips.push(r[0].toUpperCase() + ' ×' + r[1]); });
+      (d.byCountry || []).slice(0, 5).forEach(function (r) { if (r[1]) chips.push(r[0] + ' ×' + r[1]); });
+      box.innerHTML = chips.length
+        ? '<span class="text-[10px] text-slate-400 mr-1">Visitors by language / country:</span>' +
+          chips.map(function (c) { return '<span class="inline-block text-[10px] px-1.5 py-0.5 mr-1 rounded bg-slate-100 text-slate-600">' + esc(c) + '</span>'; }).join('')
+        : '';
     });
   }
 
@@ -260,13 +285,14 @@
         var href = p.indexOf('http') === 0 ? p
                  : 'https://aakashyadav296.github.io' + (p.charAt(0) === '/' ? p : '/' + p);
         var last = it.last ? new Date(it.last).toLocaleString() : '—';
-        return '<div class="flex items-center gap-2 py-1">' +
+        var geo = geoLine(it);
+        return '<div class="py-1"><div class="flex items-center gap-2">' +
           '<span class="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0"></span>' +
           '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer" ' +
              'class="text-xs font-mono text-slate-600 hover:text-brand-teal truncate flex-1" title="' + esc(p) + '">' +
              esc(label) + '</a>' +
           '<span class="text-[10px] text-slate-400 whitespace-nowrap" title="last seen">' + esc(last) + '</span>' +
-          '</div>';
+          '</div>' + (geo ? '<div class="text-[10px] text-slate-400 pl-3 truncate" title="' + esc(geo) + '">' + esc(geo) + '</div>' : '') + '</div>';
       }).join('');
       if (list.length > 300) {
         rows += '<p class="text-[10px] text-slate-400 px-1 py-1">+' + (list.length - 300) + ' more visitors (full log in store)</p>';
@@ -334,6 +360,7 @@
               }
               if (d && d.liveList) { renderLiveActivity(d.liveList); }
               if (d && d.visitors) { renderVisitors(d.visitors); }
+              renderGeoSummary(d || {});
             }).catch(function () {
               /* retry once after 2s */
               setTimeout(loadAnalyticsKPI, 2000);
@@ -357,6 +384,7 @@
             var lv = $('kpi-live');     if (lv && d && d.liveVisitors !== undefined) lv.textContent = d.liveVisitors;
             if (d && d.liveList) { renderLiveActivity(d.liveList); }
               if (d && d.visitors) { renderVisitors(d.visitors); }
+              renderGeoSummary(d || {});
           }).catch(function () {});
       });
     }, 60000);

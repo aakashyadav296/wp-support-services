@@ -235,7 +235,7 @@
       input.value = '';
       bubble({ from: 'visitor', text: text, ts: new Date().toISOString() });
       if (mode === 'handoff') { handoff(text); return; }
-      api('/chat', { method: 'POST', body: JSON.stringify({ session: session(), name: 'Website visitor', message: text, page: location.href }) })
+      api('/chat', { method: 'POST', body: JSON.stringify({ session: session(), name: 'Website visitor', message: text, page: location.href, lang: navigator.language || '', tz: (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : '' }) })
         .then(function (d) { if (d.messages && d.messages.length) { body.innerHTML = ''; d.messages.forEach(bubble); } })
         .catch(function () { mode = 'handoff'; setMode(); handoff(text); });
     });

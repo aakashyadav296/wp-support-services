@@ -75,7 +75,8 @@
     var ua = navigator.userAgent || '';
     var payload = JSON.stringify({
       path: path, session: SESSION_ID, visitor: VISITOR_ID,
-      referrer: referrer, userAgent: ua
+      referrer: referrer, userAgent: ua,
+      lang: navigator.language || '', tz: (Intl && Intl.DateTimeFormat) ? Intl.DateTimeFormat().resolvedOptions().timeZone : ''
     });
     /* success-gated SENT + one re-resolve retry: during a quick-tunnel
        rotation api-base.json can briefly return a dead URL — re-resolve
