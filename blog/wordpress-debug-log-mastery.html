@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Debug Log Mastery: Read WP_DEBUG, Fix 3x Faster</title>
+<meta name="description" content="Enable WP_DEBUG, WP_DEBUG_LOG and error_log() the safe way, trace fatal errors to the exact plugin line, and lock down debug.log. Prod-safe values.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="wordpress debug log, WP_DEBUG, WP_DEBUG_LOG, wp-config.php debug constants, error_log wordpress, query monitor, wordpress white screen of death, wordpress fatal error, cPanel error log, debug.log security risk">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-debug-log-mastery.html">
+<meta property="og:title" content="WordPress Debug Log Mastery: Read WP_DEBUG, Fix 3x Faster">
+<meta property="og:description" content="Enable WP_DEBUG, WP_DEBUG_LOG and error_log() the safe way, trace fatal errors to the exact plugin line, and lock down debug.log.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<link rel="stylesheet" href="../css/style.css?v=20261208m">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster",
+ "description": "Enable WP_DEBUG, WP_DEBUG_LOG and error_log() the safe way, trace fatal errors to the exact plugin line, and lock down debug.log. Prod-safe values.",
+ "datePublished": "2026-12-10",
+ "author": {"@type":"Organization","name":"RelyStack","url":"https://aakashyadav296.github.io/wp-support-services/"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-debug-log-mastery.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Is it safe to leave WP_DEBUG enabled in production?","acceptedAnswer":{"@type":"Answer","text":"Yes, with the right values. Keep WP_DEBUG true so real PHP errors are recorded, but set WP_DEBUG_DISPLAY to false and add @ini_set('display_errors', 0) so visitors never see error output. The debug log then fills quietly in wp-content while the public site renders normally. Block public access to the log file and rotate it so it never becomes an information-disclosure risk."}},
+  {"@type":"Question","name":"Where does WordPress write the debug log file?","acceptedAnswer":{"@type":"Answer","text":"With WP_DEBUG_LOG set to true, WordPress writes to wp-content/debug.log inside your install. Since WordPress 5.1 you can also pass a custom path, for example define('WP_DEBUG_LOG', '/var/log/wp-debug.log'), which is the better choice on servers where the webroot is publicly served and you want the log outside it."}},
+  {"@type":"Question","name":"Why is my debug.log empty or not being created?","acceptedAnswer":{"@type":"Answer","text":"Four usual causes: WP_DEBUG_LOG is set below the stop-editing comment in wp-config.php so it never runs; the file exists but is owned by a different user than the web-server PHP process, so writes fail; a server-level error_log ini directive sends output elsewhere; or the page you reload is being served entirely from cache, so PHP never runs and nothing new is logged. Check file ownership first, then reload while bypassing cache."}},
+  {"@type":"Question","name":"Does debug logging slow down my website?","acceptedAnswer":{"@type":"Answer","text":"No, not meaningfully. Writing a line to a local file costs microseconds and happens only when PHP actually raises an error or your own error_log() call runs. A healthy site appends a handful of deprecated notices a day. The real slowdowns people blame on WP_DEBUG are the plugin or theme problem that is generating thousands of errors per minute, and fixing that error makes the site faster."}},
+  {"@type":"Question","name":"How do I find PHP error logs on cPanel shared hosting?","acceptedAnswer":{"@type":"Answer","text":"In cPanel, open the Errors interface under Metrics for the latest server-level errors, and use File Manager to check wp-content/debug.log for WordPress errors. Many shared hosts also drop a plain error_log file in public_html or a per-domain logs folder. Because shared hosts often hide or disable PHP logging, enabling WP_DEBUG and WP_DEBUG_LOG in wp-config.php is the reliable way to get a log you actually own."}}
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://aakashyadav296.github.io/wp-support-services/"},
+  {"@type":"ListItem","position":2,"name":"Blog","item":"https://aakashyadav296.github.io/wp-support-services/blog/"},
+  {"@type":"ListItem","position":3,"name":"WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster","item":"https://aakashyadav296.github.io/wp-support-services/blog/wordpress-debug-log-mastery.html"}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261206b">
+<link rel="stylesheet" href="../css/support.css?v=20261208m">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261201f">
+<link rel="stylesheet" href="../css/art.css?v=20261206b">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261206a">
+<link rel="stylesheet" href="../css/nav.css?v=20261208m">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
+<script src="../js/analytics.js?v=20261208i" defer></script>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261204f"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect · December 10, 2026 · <span class="blog-tag" data-i18n="blog.tag.troubleshooting">Troubleshooting</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+<p><strong>The WordPress debug log is the difference between guessing at a white screen and reading the exact file and line number that broke your site — a ten-minute diagnosis instead of an afternoon of disable-everything trial and error.</strong> Enable three constants in <code>wp-config.php</code>, learn to read four line shapes, and every PHP error on your site hands you its own root cause.</p>
+<p>This is a working walkthrough, not a survey. You will set up <code>WP_DEBUG</code>, <code>WP_DEBUG_LOG</code> and <code>WP_DEBUG_DISPLAY</code> with values that are safe on a production site, find <code>wp-content/debug.log</code>, trace a white screen or 500 error to the exact plugin line, write your own traces with <code>error_log()</code>, and then shut everything off and lock the log down. Everything here is what we run on real client incidents; nothing is theoretical.</p>
+
+<h2>Why the Debug Log Is the Fastest Route to Root Cause</h2>
+<p>Every broken WordPress site forces the same three questions: what failed, where, and why. The debug log answers the first two mechanically — a fatal error line names the file, the line number, and the function that died. That converts the slowest debugging ritual in WordPress ("deactivate plugins one by one until the site comes back") into a targeted repair: open the named file, look at the named line, fix the named call.</p>
+<p>The speed gain is not cosmetic. On incidents we handle, a site with a readable debug log is typically diagnosed in one reload plus one log read — call it ten minutes. The same site without logging goes through the binary-search plugin dance, a theme swap, a reinstall, and only then the log — an hour or more, with real risk of making things worse by deactivating a plugin whose data you still need. That gap is the 3x in the title, and it compounds when the failure is intermittent, because the log keeps recording while you sleep.</p>
+<p>There is a second benefit: a permanent, quiet production log is a history book. When a client reports "the checkout broke sometime last night", the log shows the exact timestamp the first fatal appeared, usually matched to a plugin auto-update or a deploy. Correlating that timestamp with the <a href="../blog/wordpress-update-management.html">update log</a> closes the case without touching the site.</p>
+
+<h2>The Three Constants: WP_DEBUG, WP_DEBUG_LOG, WP_DEBUG_DISPLAY</h2>
+<p>All three live in <code>wp-config.php</code> in your site root, and placement matters. Put them <strong>above</strong> the line that reads <code>/* That's all, stop editing! Happy publishing. */</code>. Defines added below that comment are never reached by WordPress, which is the single most common reason a "correct" debug setup silently does nothing.</p>
+<p>The three constants do three different jobs:</p>
+<ul>
+<li><code>WP_DEBUG</code> — the master switch. It forces PHP's error reporting to <code>E_ALL</code> regardless of what the host set in <code>php.ini</code>, and it enables the other two constants. Without it, both are ignored.</li>
+<li><code>WP_DEBUG_LOG</code> — writes those errors to a file on disk instead of letting them vanish. <code>true</code> means <code>wp-content/debug.log</code>; since WordPress 5.1 you can pass a path string to write anywhere the web server user can reach.</li>
+<li><code>WP_DEBUG_DISPLAY</code> — decides whether errors are <em>printed into the page</em>. Must be <code>false</code> on any site a human can visit. On-screen errors leak paths, leak versions, and get indexed by search engines.</li>
+</ul>
+<h3>Safe values for staging and local development</h3>
+<p>On a staging or local environment, show everything on screen — you want the error in your face while you work:</p>
+<pre><code>// wp-config.php — staging / local: loud and visible
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_DISPLAY', true );
+@ini_set( 'display_errors', 1 );
+define( 'WP_DEBUG_LOG', true );          // wp-content/debug.log
+define( 'SCRIPT_DEBUG', true );          // un-minified core JS/CSS for asset bugs</code></pre>
+<p>A proper staging copy is worth its cost precisely because loud debug output is free there. If you do not have one yet, our <a href="../blog/wordpress-staging-environment.html">staging environment guide</a> walks the full setup; on shared hosting a subdomain clone is enough for this kind of work.</p>
+<h3>Safe values for production</h3>
+<p>Production inverts the display decision but keeps recording:</p>
+<pre><code>// wp-config.php — production: record quietly, never print
+define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_DISPLAY', false );
+@ini_set( 'display_errors', 0 );
+define( 'WP_DEBUG_LOG', WP_CONTENT_DIR . '/debug.log' );</code></pre>
+<p>Leaving <code>WP_DEBUG</code> permanently <code>true</code> in production is deliberate, and it surprises people: the healthy configuration is not "debug off", it is "display off, log on". Fatal errors and warnings get timestamped in the file, visitors see a normal page, and when something breaks at 2 a.m. the log already contains the reason. The <code>@ini_set( 'display_errors', 0 )</code> line is belt-and-braces — some hosts set <code>display_errors</code> to <code>1</code> server-side, and <code>WP_DEBUG_DISPLAY</code> alone does not override that on every PHP configuration.</p>
+<p>One nuance for locked-down hosts: <code>WP_DEBUG</code> overrides the host's <code>error_reporting</code> level. On Indian shared hosting plans where the provider has suppressed PHP logging entirely, enabling the three constants still produces a working log, because WordPress re-registers error handling on every load. You do not need to ask the host for permission to debug your own site.</p>
+
+<h2>Where the Debug Log Lives — and the Permission Gotchas</h2>
+<p>Default location: <code>wp-content/debug.log</code>. In File Manager, SFTP or <code>wp shell</code>, that is the first place to look. Three operational gotchas account for nearly all "the log is broken" reports:</p>
+<ul>
+<li><strong>Ownership mismatch.</strong> If the file was created by a different user than the one PHP runs as — most often because someone ran <code>wp</code> under <code>sudo</code>, or restored a backup as root — the web server cannot write to it and the log stays silently empty. Fix with <code>chown www-data:www-data debug.log</code> (Debian/Ubuntu) or the host's equivalent, and <code>chmod 644 debug.log</code>.</li>
+<li><strong>Permissions theatre.</strong> Never <code>chmod 777</code> a log file to "fix" writing. 644 with correct ownership is enough, and 777 turns your log into a world-writable file inside the webroot — an invitation, not a fix.</li>
+<li><strong>Unbounded growth.</strong> <code>debug.log</code> rotates never. A misbehaving cron job can append gigabytes in a weekend and quietly consume your disk quota — on shared hosting, that can take the whole site down with a disk-full error. Check the file size when you visit, truncate it after each diagnosis (<code>: &gt; debug.log</code> or delete it; WordPress recreates it), and put monthly log rotation on the maintenance schedule. A 500 MB debug log is not a log, it is a second incident.</li>
+</ul>
+<p>If you prefer the log outside the webroot — sensible on servers where <code>wp-content</code> is directly served — pass a path:</p>
+<pre><code>define( 'WP_DEBUG_LOG', '/home/site/logs/wp-debug.log' );</code></pre>
+<p>The directory must exist and be writable by the PHP user. This is also the cleanest answer on hosting stacks that serve <code>wp-content</code> through a CDN and would otherwise expose the file to anything that guesses the URL.</p>
+<h3>The shared-hosting and cPanel reality</h3>
+<p>On managed and shared hosts — where most small-business WordPress sites in India live — the platform frequently hides error output by design: <code>display_errors</code> forced off, PHP errors routed to a server-wide log you cannot read, and support tickets answered with "please enable WP_DEBUG". Work the cPanel path instead: the <strong>Errors</strong> interface under Metrics shows the latest server-level errors, and <strong>File Manager</strong> gives you <code>wp-content/debug.log</code> directly. Many cPanel stacks also drop a plain <code>error_log</code> file into <code>public_html</code> — worth checking when <code>debug.log</code> is quiet but the site misbehaves. If your plan exposes neither, the three constants above are your way of owning the log regardless of host policy. And when the log itself is the mystery — empty, unreadable, or flooding — our <strong>free 15-minute diagnosis</strong> will tell you which of the three you are looking at before you spend anything.</p>
+
+<h2>Reading the Log: Fatals, Warnings, Deprecated Notices</h2>
+<p>A debug log line has a fixed anatomy. Learn to parse it once and every future error self-describes:</p>
+<pre><code>[10-Dec-2026 09:14:37 UTC] PHP Fatal error:  Uncaught Error: Call to undefined
+function wpc_upsell_activate() in /home/site/public_html/wp-content/plugins/woo-pro-upsell/woo-pro-upsell.php:48
+Stack trace:
+#0 /home/site/public_html/wp-content/plugins/woo-pro-upsell/woo-pro-upsell.php(31): wpc_boot()
+#1 /home/site/public_html/wp-includes/class-wp-hook.php(324): {closure}()
+#2 /home/site/public_html/wp-includes/class-wp-hook.php(348): WP_Hook-&gt;apply_filters()
+#3 /home/site/public_html/wp-includes/plugin.php(517): WP_Hook-&gt;do_action()
+#4 /home/site/public_html/wp-settings.php(704): do_action('plugins_loaded')
+  thrown in /home/site/public_html/wp-content/plugins/woo-pro-upsell/woo-pro-upsell.php on line 48</code></pre>
+<p>From left to right: a UTC timestamp, the error severity, the message, and the location — file plus line. The stack trace below it is the call chain that got there. Read it top-down: frame <code>#0</code> is the function that actually threw, the <code>thrown in ... on line N</code> footer repeats the final location, and the <code>plugins_loaded</code> hook in the last frame tells you this died while plugins were booting — which is why the whole site went down rather than one feature.</p>
+<p>Severity tells you how to triage:</p>
+<ul>
+<li><strong>PHP Fatal error / Parse error</strong> — the request died. This is your outage; fix now. Whatever page produced it returned 500 or a white screen.</li>
+<li><strong>PHP Warning</strong> — the request survived but did something undefined: a missing file, an undefined array key, a failed <code>include</code>. Warnings are real bugs wearing comfortable clothes; they become fatals after the next PHP upgrade.</li>
+<li><strong>PHP Deprecated</strong> — code is calling a function scheduled for removal. Not breaking today, guaranteed to break on a future PHP or core upgrade. Log them, batch them, fix them between releases.</li>
+<li><strong>PHP Notice</strong> — usually sloppy code, rarely urgent. Worth noting if one notice repeats thousands of times, which points at a loop gone wrong.</li>
+</ul>
+<p>Two reading habits pay for themselves. First, read the <em>last</em> fatal when diagnosing an outage — the log is chronological, so the bottom of the file is the present. Second, count repeats: one fatal and silence is a broken deploy; the same fatal every sixty seconds is a cron event stuck in a loop, and the fix is in the scheduler, not the code the trace names.</p>
+
+<h2>Tracing a White Screen or 500 to the Exact Plugin Line</h2>
+<p>A white screen of death and an HTTP 500 are the same event with different decoration: PHP raised a fatal before any usable output was sent. The debug log collapses the diagnosis into a repeatable drill:</p>
+<ol>
+<li><strong>Confirm logging is on.</strong> If you are locked out of the admin (a white-screened admin included), edit <code>wp-config.php</code> over SFTP and add the production block from above.</li>
+<li><strong>Reproduce once.</strong> Reload the broken URL with cache bypassed — a cache layer that serves a stored error page will hide the fact that PHP never ran.</li>
+<li><strong>Read the last fatal.</strong> Open <code>wp-content/debug.log</code>, scroll to the bottom. The final <code>thrown in ...</code> line names the file and line.</li>
+<li><strong>Identify the owner.</strong> The path under <code>wp-content/plugins/</code> names the plugin; under <code>wp-content/themes/</code> names the theme. Anything under <code>wp-includes/</code> or <code>wp-admin/</code> means core or a deeply nested plugin call — read the stack trace to find which plugin pulled it in.</li>
+<li><strong>Stop the bleeding.</strong> Rename the plugin folder over SFTP (append <code>.disabled</code>) — WordPress deactivates anything it cannot find. This is faster and safer than database edits. For the full procedure, see the <a href="../blog/wordpress-white-screen-of-death-90-minute-runbook.html">white screen 90-minute runbook</a>.</li>
+<li><strong>Verify and fix the cause.</strong> Reload: site back, log shows no new fatal. Now fix the root cause — a version conflict with another plugin, a PHP incompatibility, or a truncated file from an interrupted update. The <a href="../blog/how-to-fix-the-wordpress-http-500-internal-server-error.html">HTTP 500 walkthrough</a> covers the cases where the fatal is intermittent or load-dependent.</li>
+<li><strong>Correlate with change.</strong> If the first fatal's timestamp matches an overnight auto-update, roll that component back and hold it. A fatal appearing immediately after an update is an update problem first and a code problem second — our <a href="../blog/wordpress-update-management.html">update management guide</a> explains the safe sequencing.</li>
+</ol>
+<p>The whole drill is five to ten minutes once the log is on, versus the blind dance of deactivating plugins through the admin you may not even be able to reach. When the trace points at a conflict between two plugins rather than one broken file, escalate to the structured method in <a href="../blog/how-to-diagnose-and-fix-wordpress-plugin-conflicts.html">plugin conflict diagnosis</a> instead of guessing.</p>
+
+<h2>Custom Tracing with error_log()</h2>
+<p>Sometimes the fatal tells you where the code died, but not why — you need to see the values flowing through it. <code>error_log()</code> is the zero-dependency tracing tool: it writes a line of your choosing into <code>debug.log</code> (once <code>WP_DEBUG_LOG</code> is on, WordPress points PHP's log destination at that file). Three patterns cover most field debugging:</p>
+<pre><code>// 1. Dump a variable with context — print_r's second arg returns the string
+error_log( 'WPC checkout total: ' . print_r( $total, true ) );
+
+// 2. Prove whether a hook fires at all (and with what)
+add_action( 'woocommerce_thankyou', function ( $order_id ) {
+    error_log( "WPC thankyou fired for order {$order_id}" );
+} );
+
+// 3. Capture the fatal that kills a cron/wp-cli job before the process exits
+register_shutdown_function( function () {
+    $last = error_get_last();
+    if ( $last &amp;&amp; in_array( $last['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR ), true ) ) {
+        error_log( 'WPC SHUTDOWN FATAL: ' . $last['message'] . ' in ' . $last['file'] . ':' . $last['line'] );
+    }
+} );</code></pre>
+<p>Prefix every trace with a short marker like <code>WPC</code> — when you grep the log afterwards, your lines separate cleanly from the noise. Log the decision points, not everything: entry to the function, the branch taken, the value that decided it. Three well-placed traces usually beat a debugger session on a production box.</p>
+<p>Two disciplines to keep it safe. Never log secrets — passwords, API keys, card data, full customer addresses; a log file is a plaintext store with weaker access control than your database, and logging card numbers is an instant compliance problem. And remove or gate your traces when done: a forgotten per-request <code>error_log()</code> inside a loop is how a quiet site grows a 2 GB log file in a month.</p>
+
+<h2>Query Monitor and the Alternatives</h2>
+<p>The log records what broke; <a href="https://wordpress.org/plugins/query-monitor/" target="_blank" rel="noopener">Query Monitor</a> shows what is happening right now, in context. It adds an admin-bar panel for administrators listing every PHP error on the current request with its file and line, plus slow queries, duplicate queries, hook timing, and which plugin each query came from. For "why is this admin page slow and leaking warnings" questions, it answers in one screen what the log answers in ten.</p>
+<p>The rough division of labour we use: the log is for <em>history and outages</em> — cron fatals, intermittent errors, what happened at 3 a.m.; Query Monitor is for <em>live inspection</em> — profiling a slow page, tracing a rogue query, watching deprecations accumulate while you click through a flow. Debug Bar and its extensions cover a subset of the same ground with a lighter touch, and hosted APM tools earn their cost on large estates where you need error trends across many sites and deploys. On small stacks, the log plus Query Monitor is genuinely enough.</p>
+<p>One caution: Query Monitor is a development instrument, not production monitoring. It runs on every request for the users it is enabled for and adds measurable overhead. Install it while diagnosing, and remove it — or restrict it to your own account — when the incident closes. For always-on alerting, the right layer is uptime and error monitoring, not a debug plugin.</p>
+
+<h2>Five Fatal Error Patterns and the One-Line Fix</h2>
+<p>Most WordPress fatals in the wild are one of five shapes. Learn the shapes and you read the fix directly off the log line:</p>
+<ul>
+<li><strong><code>Allowed memory size of 134217728 bytes exhausted</code> (memory exhausted)</strong> — a process asked PHP for more memory than the limit allows; often a runaway loop or a plugin processing a huge dataset, not a legitimately "big" site. One-line relief: <code>define( 'WP_MEMORY_LIMIT', '256M' );</code> in <code>wp-config.php</code>. One-line honesty: if the new limit also exhausts, the loop is the bug — find which plugin via the stack trace instead of raising again.</li>
+<li><strong><code>Call to undefined function xyz()</code></strong> — code called a function that does not exist. Almost always a version conflict: plugin A loads a helper only present in plugin B's newer (or older) release, or a plugin assumes a companion is active. Fix: update both plugins to matched versions, or deactivate the orphan; wrap third-party calls in <code>function_exists()</code> if you own the code.</li>
+<li><strong><code>Cannot redeclare xyz()</code> / <code>Cannot use ... as ... because the name is already in use</code></strong> — two plugins or a plugin and the theme declare the same function or class name. Fix: rename the declaration in the code you control, or drop one of the duplicates; there is no config value for this one.</li>
+<li><strong><code>Cannot modify header information - headers already sent by (output started at ...)</code></strong> — something printed output before headers went out: a stray character before <code>&lt;?php</code>, a closing <code>?&gt;</code> followed by a blank line, or a plugin echoing during load. Fix: the <code>output started at</code> path in the message names the exact file and line — open it, remove the whitespace or echo. Skip the closing <code>?&gt;</code> in pure-PHP files to end this class of bug permanently.</li>
+<li><strong><code>Maximum execution time of 30 seconds exceeded</code></strong> — a script overran the server's time cap: an import, a backup, a cron batch against too much data. Short-term: raise <code>max_execution_time</code> for the job. Real fix: batch the work so each run finishes inside the limit, and let wp-cron or a real cron pick up the remainder.</li>
+</ul>
+<p>Every one of these is a log line first, a fix second. If you would rather hand the log to someone who reads these daily, the <strong>$29/30-min Emergency Fix</strong> at the end of this post exists exactly for that trade.</p>
+
+<h2>When Debug Logging Becomes a Security Risk</h2>
+<p>A debug log is a plaintext record of your site's mistakes, and it sits inside the webroot. Anything that records paths, versions, and error context can disclose information an attacker wants: full server paths (telling them it's shared hosting and what the account name is), plugin and theme names with version hints, database table prefixes in query errors, occasionally fragments of user data in dumped variables. Left open, <code>/wp-content/debug.log</code> is routinely probed by scanners — a publicly readable log is a quiet information-disclosure finding, and on misconfigured stacks the file can even be served with the wrong content type for download.</p>
+<p>Defence is one rule: the log must be writable by PHP but unreadable from the web. On Apache, add this to <code>.htaccess</code> in the site root (or in <code>wp-content</code>):</p>
+<pre><code># Apache 2.4 — deny all web access to WordPress debug/error logs
+&lt;FilesMatch "(?i)^debug\.log$"&gt;
+    Require all denied
+&lt;/FilesMatch&gt;
+# Apache 2.2 hosts use instead:
+# &lt;FilesMatch "(?i)^debug\.log$"&gt;
+#     Order allow,deny
+#     Deny from all
+# &lt;/FilesMatch&gt;</code></pre>
+<p>On nginx, drop this into the server block:</p>
+<pre><code>location ~* /wp-content/.*\.log$ {
+    deny all;
+    access_log off;
+    log_not_found off;
+}</code></pre>
+<p>Verify both with one command: <code>curl -I https://yoursite.com/wp-content/debug.log</code> must answer <code>403 Forbidden</code> (or 404 if the server hides it), never <code>200</code>. Three habits complete the hardening: write the log outside the webroot where the stack allows, truncate after every diagnosis so history is not a liability, and treat any log file that shows up in a security scan as a finding to close — the same class of exposure our <a href="../services/security.html">security audit</a> checks for, along with the misconfigurations that usually travel with it.</p>
+
+<h2>Turn Everything Off After Diagnosis</h2>
+<p>Debugging that ends without cleanup just schedules the next incident. When the error is fixed, close the loop deliberately:</p>
+<ol>
+<li><strong>Set display off for good.</strong> <code>WP_DEBUG_DISPLAY</code> to <code>false</code> and the <code>@ini_set</code> line to <code>0</code> on production — visitors and crawlers should never see PHP output.</li>
+<li><strong>Decide on the log.</strong> The quiet production log from this post can stay; what must not stay is any loud staging config on a live box. If you prefer a fully off state, comment the three defines out and remove <code>debug.log</code>.</li>
+<li><strong>Truncate the log.</strong> Delete or empty <code>debug.log</code> so the next incident starts from a clean, small file.</li>
+<li><strong>Remove tracing code.</strong> Strip your <code>error_log()</code> markers and the shutdown handler before shipping the fix.</li>
+<li><strong>Re-verify clean.</strong> Reload the previously broken page, confirm HTTP 200 and no new log lines, and run one <code>curl -I</code> against the log URL to confirm the block rule still holds.</li>
+</ol>
+<p>If this cycle happens more than a few times a year on the same site, it is a maintenance problem, not a debugging one — recurring fatals are what the <a href="../lp/wordpress-maintenance-plans.html">maintenance plans</a> are built to absorb, with the log reviewed on a schedule instead of during emergencies.</p>
+
+<h2>Common Mistakes</h2>
+<ul>
+<li><strong>Adding defines below the stop-editing comment.</strong> The most common "WP_DEBUG doesn't work" cause. The constants must sit above <code>/* That's all, stop editing! */</code>.</li>
+<li><strong>Leaving <code>WP_DEBUG_DISPLAY</code> true on production.</strong> Screen-printed errors leak paths and versions to every visitor and get crawled. Display belongs on staging only.</li>
+<li><strong>Editing <code>wp-config.php</code> live without a backup.</strong> One stray character in that file produces the same white screen you are debugging — keep a copy beside you.</li>
+<li><strong>chmod 777 as a fix for a silent log.</strong> Wrong ownership, wrong permissions, wrong user — 644 with correct ownership is the fix; 777 is a new problem.</li>
+<li><strong>Debugging through a full-page cache.</strong> If the error page itself is cached, PHP never runs and the log stays quiet. Bypass cache while reproducing.</li>
+<li><strong>Treating deprecation notices as noise forever.</strong> They are a countdown: every deprecated call is a fatal waiting for the next PHP upgrade. Batch-fix them instead of ignoring them until an update forces the issue.</li>
+</ul>
+
+<h2>Verification Checklist</h2>
+<ol>
+<li><strong>Config sanity:</strong> the three constants sit above the stop-editing comment, display off, log on.</li>
+<li><strong>Log live:</strong> reload any page, confirm <code>debug.log</code> gains lines (or at least mtime updates); reload with cache bypassed.</li>
+<li><strong>Log locked:</strong> <code>curl -I</code> on the log URL returns 403/404, not 200.</li>
+<li><strong>Size sane:</strong> log file is megabytes, not gigabytes; rotation scheduled.</li>
+<li><strong>Clean close:</strong> after the fix, previously broken URL returns 200, no new fatals appended, tracing code removed.</li>
+</ol>
+
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0B7A70;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;" data-i18n="blog.bridgeTitle">Reading the log is step one. Want the error actually fixed?</p>
+<p style="margin:0 0 6px;">Send us the last 20 lines of <code>debug.log</code>: a <a href="../tickets.html">$29/30-min Emergency Fix</a> usually reaches root cause inside the first half hour, and the <a href="../services/security.html">$49/hr Speed &amp; Security Audit</a> closes the exposure class this post just covered — logs, permissions, and the misconfigurations that travel with them.</p>
+<p style="margin:0;font-size:13px;color:#515154;" data-i18n="blog.bridgeNote">30-minute response, 24/7 · free 15-minute diagnosis on request · plans from $195/6mo.</p>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is it safe to leave WP_DEBUG enabled in production?</h3>
+<p>Yes, with the right values. Keep <code>WP_DEBUG</code> true so real PHP errors are recorded, but set <code>WP_DEBUG_DISPLAY</code> to false and add <code>@ini_set( 'display_errors', 0 )</code> so visitors never see error output. The debug log then fills quietly in <code>wp-content</code> while the public site renders normally. Block public access to the log file and rotate it so it never becomes an information-disclosure risk.</p>
+<h3>Where does WordPress write the debug log file?</h3>
+<p>With <code>WP_DEBUG_LOG</code> set to true, WordPress writes to <code>wp-content/debug.log</code> inside your install. Since WordPress 5.1 you can also pass a custom path — <code>define( 'WP_DEBUG_LOG', '/var/log/wp-debug.log' );</code> — which is the better choice on servers where the webroot is publicly served and you want the log outside it.</p>
+<h3>Why is my debug.log empty or not being created?</h3>
+<p>Four usual causes: <code>WP_DEBUG_LOG</code> is set below the stop-editing comment in <code>wp-config.php</code> so it never runs; the file exists but is owned by a different user than the web-server PHP process, so writes fail; a server-level <code>error_log</code> ini directive sends output elsewhere; or the page you reload is being served entirely from cache, so PHP never runs and nothing new is logged. Check file ownership first, then reload while bypassing cache.</p>
+<h3>Does debug logging slow down my website?</h3>
+<p>No, not meaningfully. Writing a line to a local file costs microseconds and happens only when PHP actually raises an error or your own <code>error_log()</code> call runs. A healthy site appends a handful of deprecated notices a day. The real slowdowns people blame on WP_DEBUG are the plugin or theme problem generating thousands of errors per minute — fix that error and the site gets faster.</p>
+<h3>How do I find PHP error logs on cPanel shared hosting?</h3>
+<p>In cPanel, open the <strong>Errors</strong> interface under Metrics for the latest server-level errors, and use File Manager to check <code>wp-content/debug.log</code> for WordPress errors. Many shared hosts also drop a plain <code>error_log</code> file in <code>public_html</code> or a per-domain logs folder. Because shared hosts often hide or disable PHP logging, enabling <code>WP_DEBUG</code> and <code>WP_DEBUG_LOG</code> in <code>wp-config.php</code> is the reliable way to get a log you actually own.</p>
+
+<div class="cta-box">
+<h3>Need a Debugging Expert on the Case?</h3>
+<p>We read debug logs, stack traces and Query Monitor daily — emergency fixes from $29/30-min, audits from $49/hour.</p>
+<a href="../tickets.html" class="btn btn-primary" data-i18n="blog.ctaSpeedAudit">Get Emergency Fix →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Start with a free 15-minute diagnosis: send your URL and the last lines of your debug.log. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $29/30-minute; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261201f"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212b"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+
+     <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://aakashyadav296.github.io/wp-support-services/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261205i" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+</body>
+</html>

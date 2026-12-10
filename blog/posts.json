@@ -1,5 +1,19 @@
 [
   {
+    "slug": "wordpress-debug-log-mastery",
+    "title": "WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster",
+    "date": "December 10, 2026",
+    "category": "Troubleshooting",
+    "excerpt": "Turn on WP_DEBUG safely, read debug.log like a runbook, trace white screens to the exact plugin line, and keep the log out of public reach."
+  },
+  {
+    "slug": "wordpress-admin-ajax-overload-fix",
+    "title": "WordPress admin-ajax.php Overload: Why Your Cart and Dashboard Are Slow (and the 2026 Fix Guide)",
+    "date": "December 10, 2026",
+    "category": "Performance",
+    "excerpt": "WooCommerce cart fragments and the Heartbeat API can queue every pageview on shared hosting. Diagnose admin-ajax.php overload and apply the ranked fixes."
+  },
+  {
     "slug": "how-to-speed-up-wordpress-site",
     "title": "How to Speed Up Your WordPress Site: Complete Guide",
     "date": "November 15, 2026",
@@ -11,7 +25,7 @@
     "title": "10 Essential WordPress Security Best Practices for 2026",
     "date": "November 16, 2026",
     "category": "Security",
-    "excerpt": "Protect your WordPress site from hackers with these proven security measures — from firewalls to file permissions."
+    "excerpt": "Protect your WordPress site from hackers with these proven security measures \u2014 from firewalls to file permissions."
   },
   {
     "slug": "how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide",
@@ -121,7 +135,7 @@
   {
     "slug": "braze-vs-hubspot-comparison",
     "title": "Braze vs HubSpot: Choosing by Data Volume, Not by Feature List",
-    "excerpt": "Braze vs HubSpot by data volume, identity model and ownership, not feature checklists — with decision thresholds, cost modelling and verification steps.",
+    "excerpt": "Braze vs HubSpot by data volume, identity model and ownership, not feature checklists \u2014 with decision thresholds, cost modelling and verification steps.",
     "category": "Marketing Automation",
     "date": "2026-12-03"
   },
@@ -585,7 +599,7 @@
     "title": "WordPress Speed Optimization: 15 Proven Techniques That Work",
     "date": "December 03, 2026",
     "category": "Performance",
-    "excerpt": "Effective wordpress speed optimization isn’t a one‑click fix — it’s a systematic process that touches hosting, caching, images, database health"
+    "excerpt": "Effective wordpress speed optimization isn\u2019t a one\u2011click fix \u2014 it\u2019s a systematic process that touches hosting, caching, images, database health"
   },
   {
     "slug": "agentic-ai-workflows",
@@ -855,9 +869,16 @@
   },
   {
     "slug": "wordpress-error-establishing-database-connection",
-    "title": "Fix “Error Establishing a Database Connection” in WordPress: Causes, Repairs & Prevention",
+    "title": "Fix \u201cError Establishing a Database Connection\u201d in WordPress: Causes, Repairs & Prevention",
     "date": "December 09, 2026",
     "category": "Troubleshooting",
     "excerpt": "<strong>Your whole site returns one white line and the admin panel is dead too.</strong> The 8 causes ranked by frequency, a 5-minute triage flow, table repair that does not lose content, and the prevention stack."
+  },
+  {
+    "slug": "how-to-fix-the-wordpress-http-500-internal-server-error",
+    "title": "How to Fix the WordPress HTTP 500 Internal Server Error",
+    "date": "December 10, 2026",
+    "category": "Troubleshooting",
+    "excerpt": "Encountering a <strong>WordPress 500 error</strong> is one of the most frustrating experiences for website owners, developers, and visitors alike. Instead of yo..."
   }
 ]
