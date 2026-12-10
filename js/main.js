@@ -31,7 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
         subject: pick('#service') || 'Support request',
         description: (payload.description || '') +
           (pick('#plan') ? '\nPreferred plan: ' + pick('#plan') : '') +
-          (payload.phone ? '\nPhone: ' + payload.phone : ''),
+          (payload.phone ? '\nPhone: ' + payload.phone : '') +
+          (payload.pref ? '\nPreferred contact: ' + payload.pref : ''),
+        pref: payload.pref || '',
         priority: 'normal',
         site_url: payload.website || ''
       };

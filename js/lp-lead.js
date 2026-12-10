@@ -94,19 +94,25 @@
                val(form, '#contact-site') || '';
     var what = val(form, '#lp-broke') || val(form, 'textarea[name="what_broke"]') ||
                val(form, 'textarea[name="description"]') || '';
+    var pref = (function () {
+      var s = form.querySelector('#lp-pref') || form.querySelector('select[name="pref"]');
+      if (s && s.selectedOptions && s.selectedOptions[0]) return s.selectedOptions[0].text.trim();
+      return '';
+    })();
     var urgency = (function () {
       var s = form.querySelector('#lp-urgency') || form.querySelector('select[name="urgency"]');
       return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].text.trim() : '';
     })();
     var notes = attribution(form);
     if (what) notes = 'Issue: ' + what + (urgency ? ' [' + urgency + ']' : '') + ' | ' + notes;
+    if (pref) notes = (notes ? notes + ' | ' : '') + 'Preferred contact: ' + pref;
 
     if (!email || email.indexOf('@') < 0) return; /* nothing to deliver */
 
     resolveApi(function (url) {
       var body = JSON.stringify({
         name: name, email: email, source: 'lp:' + pageSlug(),
-        notes: notes.slice(0, 1900), site_url: site
+        notes: notes.slice(0, 1900), site_url: site, pref: pref
       });
       var ctl = ('AbortController' in window) ? new AbortController() : null;
             /* The page's own success-to-ticket redirect used to fire at 2.5s,

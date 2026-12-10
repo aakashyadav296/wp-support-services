@@ -173,6 +173,8 @@
     var g = /gclid=([A-Za-z0-9_-]+)/.exec(notes);
     var utm = /utm_source=([^|]+)/.exec(notes);
     var issue = /Issue: ([^|]+)/.exec(notes);
+    var prefM = /Preferred contact: ([^|\n]+)/.exec(notes);
+    var pref = l.pref || (prefM ? prefM[1].trim() : '');
     var src = (l.source || '').replace(/^lp:/, '').replace(/-/g, ' ');
     var statusMap = { new: 'New Lead', contacted: 'Pay Link Sent', replied: 'In Progress', qualified: 'Paid', dead: 'Dead' };
     return {
@@ -183,6 +185,7 @@
       status: overrides[l.id] && overrides[l.id].status ? overrides[l.id].status : (statusMap[l.status] || 'New Lead'),
       details: notes, createdAt: (l.ts || '').replace('T', ' ').slice(0, 16) + ' UTC',
       gclid: g ? g[1] : '', utm: utm ? utm[1].trim() : '',
+      pref: pref,
       apiStatus: l.status, timeline: []
     };
   }
@@ -438,7 +441,8 @@
           '<span class="font-mono text-[11px] font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">' + esc(l.id) + '</span>' +
           (sampleMode ? '<span class="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">SAMPLE</span>' : '') +
           '<button onclick="openDetail(\'' + esc(l.id) + '\')" class="font-bold text-brand-slate hover:text-brand-forest text-left">' + esc(l.name) + '</button></div>' +
-          '<p class="text-xs text-slate-500 mt-0.5">' + esc(l.email) + '</p></td>' +
+          '<p class="text-xs text-slate-500 mt-0.5">' + esc(l.email) + '</p>' +
+          (l.pref ? '<p class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5 inline-block mt-1">&#8592; ' + esc(l.pref) + '</p>' : '') + '</td>' +
         '<td class="py-3.5 px-4 align-top"><p class="text-xs font-bold text-slate-800">' + esc(l.service) + '</p>' +
           '<a href="' + esc(l.website) + '" target="_blank" rel="noopener noreferrer" class="text-xs text-brand-teal hover:underline truncate block max-w-[200px] mt-0.5">' + esc(l.website) + '</a></td>' +
         '<td class="py-3.5 px-4 align-top"><span class="font-extrabold text-brand-slate">' + money(l.amount) + '</span>' + (l.amount ? '' : '<p class="text-[10px] text-slate-400">set quote</p>') + '</td>' +
@@ -470,7 +474,8 @@
         '<td class="py-3.5 px-4 align-top font-mono text-[11px] font-bold text-slate-500">' + esc(t.id) + '</td>' +
         '<td class="py-3.5 px-4 align-top"><p class="font-bold text-brand-slate text-xs">' + esc(t.name) + '</p><p class="text-[11px] text-slate-500">' + esc(t.email) + '</p></td>' +
         '<td class="py-3.5 px-4 align-top"><p class="text-xs font-semibold text-slate-800">' + esc(t.subject) + '</p><p class="text-[11px] text-slate-400 truncate max-w-[280px]">' + esc((t.description || '').slice(0, 90)) + '</p></td>' +
-        '<td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-600">' + esc(t.priority) + '</td>' +
+        '<td class="py-3.5 px-4 align-top text-xs font-semibold text-slate-600">' + esc(t.priority) +
+          (t.pref ? '<p class="text-[10px] font-bold text-teal-700 bg-teal-50 border border-teal-200 rounded px-1.5 py-0.5 inline-block mt-1">&#8592; ' + esc(t.pref) + '</p>' : '') + '</td>' +
         '<td class="py-3.5 px-4 align-top"><span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold border ' + (map[t.status] || map.open) + '">' + (label[t.status] || t.status) + '</span></td>' +
         '<td class="py-3.5 px-4 align-top text-right"><select onchange="setTicketStatus(\'' + esc(t.id) + '\', this.value)" class="text-xs font-semibold rounded-lg border border-slate-300 px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-teal">' +
           ['open', 'in_progress', 'resolved', 'closed'].map(function (s) { return '<option value="' + s + '"' + (s === t.status ? ' selected' : '') + '>' + label[s] + '</option>'; }).join('') +
@@ -594,7 +599,7 @@
     $('detail-badge').innerHTML = badge(l.status);
     $('detail-service').textContent = l.service;
     $('detail-desc').textContent = l.details || 'No scope notes.';
-    $('detail-meta').textContent = l.email + ' · created ' + l.createdAt + (l.gclid ? ' · gclid ' + l.gclid : '');
+    $('detail-meta').textContent = l.email + ' · created ' + l.createdAt + (l.pref ? ' · prefers ' + l.pref : '') + (l.gclid ? ' · gclid ' + l.gclid : '');
     $('detail-amount').value = l.amount || '';
     $('detail-status').value = l.status === 'Paid' ? 'Paid' : (l.status === 'In Progress' ? 'In Progress' : l.status);
     $('detail-currency').textContent = settings.currency;

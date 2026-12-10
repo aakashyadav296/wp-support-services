@@ -30,7 +30,7 @@ batch3 (plugin-WSOD/hospitality CWV/Wix-Squarespace), batch4 (HPOS/membership/no
   generation). Each draft cites its evidence URL.
 - Exclusions applied at selection time: already-sent (state/gmail_send_log.jsonl all
   3,867 addresses), bounced (state/bounced_emails.jsonl 87), suppressed
-  (state/suppressed_contacts.json 470), self domains, GUS subsidiaries (excluded
+  (state/suppressed_contacts.json 470), self domains, education-group subsidiaries (excluded
   target), never Marketing Automation Architect.
 - WP-claim rule honored: 0 WP-fingerprint candidates exist in the index
   (scan: agents/marketing/wp_support/scan_wp_recipients.py — "WP-fingerprinted
