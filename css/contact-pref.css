@@ -1,0 +1,229 @@
+/* ==========================================================================
+   RelyStack — Preferred Contact Control
+   Scoped .cp-* namespace so it never collides with site classes.
+   Theme-adaptive: detects the footer luminance and switches .cp-on-dark.
+   ========================================================================== */
+
+.cp-widget {
+  --cp-bg: #ffffff;
+  --cp-fg: #0b1220;
+  --cp-fg-2: #3d4a5c;
+  --cp-line: #d7dce5;
+  --cp-line-2: #c3cad6;
+  --cp-accent: #0b7a70;
+  --cp-accent-soft: #e6f4f1;
+  --cp-focus: #0b5f58;
+  --cp-radius: 12px;
+
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px clamp(16px, 4vw, 28px) 22px;
+  background: var(--cp-bg);
+  color: var(--cp-fg);
+  border-top: 1px solid var(--cp-line);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.cp-widget.cp-on-dark {
+  --cp-bg: #121a2b;
+  --cp-fg: #e8edf5;
+  --cp-fg-2: #b6c0d0;
+  --cp-line: #26304a;
+  --cp-line-2: #33405f;
+  --cp-accent: #2dd4bf;
+  --cp-accent-soft: #123029;
+  --cp-focus: #5eead4;
+}
+
+.cp-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.cp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 4px;
+}
+
+.cp-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cp-fg);
+}
+
+.cp-sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--cp-fg-2);
+}
+
+.cp-fieldset {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.cp-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cp-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--cp-line-2);
+  border-radius: var(--cp-radius);
+  background: transparent;
+  color: var(--cp-fg);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+
+.cp-opt:hover {
+  border-color: var(--cp-accent);
+}
+
+.cp-opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.cp-ico {
+  flex: 0 0 auto;
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  color: var(--cp-accent);
+}
+
+.cp-ico svg { width: 22px; height: 22px; display: block; }
+
+.cp-text { flex: 1 1 auto; min-width: 0; }
+
+.cp-check {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--cp-line-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+
+.cp-check::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: transparent;
+  transition: background-color .16s ease;
+}
+
+.cp-opt input:checked + .cp-ico ~ .cp-check {
+  border-color: var(--cp-accent);
+  background: var(--cp-accent-soft);
+}
+
+.cp-opt input:checked ~ .cp-check::after {
+  background: var(--cp-accent);
+}
+
+.cp-opt:focus-within {
+  border-color: var(--cp-accent);
+  box-shadow: 0 0 0 3px var(--cp-accent-soft);
+}
+
+.cp-opt:has(input:focus-visible) {
+  border-color: var(--cp-accent);
+  box-shadow: 0 0 0 3px var(--cp-accent-soft);
+}
+
+.cp-opt input:focus-visible ~ .cp-ico {
+  outline: none;
+}
+
+.cp-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--cp-fg-2);
+}
+
+.cp-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cp-accent);
+  min-height: 1.2em;
+}
+
+.cp-status:empty { display: none; }
+
+.cp-reset {
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--cp-fg-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.cp-reset:hover { color: var(--cp-fg); }
+
+.cp-reset:focus-visible {
+  outline: 2px solid var(--cp-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (max-width: 560px) {
+  .cp-grid { grid-template-columns: 1fr; }
+  .cp-title { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-opt, .cp-check, .cp-check::after { transition: none; }
+}
