@@ -326,6 +326,10 @@
       if (out) { out.textContent = 'Submitting...'; out.className = 'wps-result pending'; }
       var data = {};
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
+      /* one-field forms: the issue textarea IS the request — derive the
+         subject line from it so the API and Teams handoff keep working */
+      if (!data.subject) data.subject = (data.description || data.message || 'Support request').slice(0, 80);
+      if (!data.description) data.description = data.subject;
       var summary = 'Support request: ' + (data.subject || '') + '\nPriority: ' + (data.priority || 'normal') +
         '\nFrom: ' + (data.name || '') + ' <' + (data.email || '') + '>\nSite: ' + (data.site_url || '-') +
         '\n\n' + (data.description || '');

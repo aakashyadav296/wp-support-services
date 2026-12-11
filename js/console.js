@@ -483,7 +483,7 @@
 
   function validate(d) {
     var bad = false;
-    [['f-email', 'email'], ['f-subject', 'subject'], ['f-desc', 'description']].forEach(function (pair) {
+    [['f-email', 'email'], ['f-desc', 'description']].forEach(function (pair) {
       var f = $(pair[0]); var wrap = f.closest('.field');
       var miss = pair[1] === 'email' ? !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '') : !String(d[pair[1]] || '').trim();
       wrap.classList.toggle('invalid', miss);
@@ -523,7 +523,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
-      if (!validate(d)) { toast('Please fill in the three required boxes.', 'err'); return; }
+      if (!validate(d)) { toast('Please fill in the two required boxes.', 'err'); return; }
+      if (!d.subject) d.subject = (d.description || 'Support request').slice(0, 80);
+      if (!d.description) d.description = d.subject;
       var btn = $('submit-ticket'); btn.disabled = true;
       var msg = $('form-msg');
       api('/tickets', { method: 'POST', body: JSON.stringify(d) })

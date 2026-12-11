@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ticket = {
         name: payload.name || '',
         email: payload.email || '',
-        subject: pick('#service') || 'Support request',
+        subject: (payload.description || '').split('\n')[0].slice(0, 80) || 'Support request',
         description: (payload.description || '') +
           (pick('#plan') ? '\nPreferred plan: ' + pick('#plan') : '') +
           (payload.phone ? '\nPhone: ' + payload.phone : '') +
