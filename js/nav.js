@@ -1,11 +1,52 @@
 (function(){
 'use strict';
+/* Load the sitewide short multi-step lead form (2nd position, 3 steps) - runs BEFORE any early return */
+if (!window.__m2fLoaded) {
+  window.__m2fLoaded = true;
+  (function () {
+    // currentScript is null for deferred scripts -> derive base from nav.js location
+    var _s = document.currentScript;
+    var _base = _s ? _s.src.replace(/\/js\/nav\.js.*$/, '') : (typeof BASE !== 'undefined' && BASE ? BASE : '');
+    if (!_base) {
+      // fallback: derive from the nav.js script tag in the document
+      var _tags = document.querySelectorAll('script[src*="nav.js"]');
+      if (_tags.length) _base = _tags[0].src.replace(/\/js\/nav\.js.*$/, '');
+    }
+    var src = (_base || '') + '/js/multi-step-form.js';
+    if (!document.getElementById('m2f-script')) {
+      var sc = document.createElement('script');
+      sc.id = 'm2f-script';
+      sc.src = src;
+      sc.defer = true;
+      document.head.appendChild(sc);
+    }
+  })();
+}
 var s=document.currentScript;var BASE=s?s.src.replace(/\/js\/nav\.js.*$/,''):'';
 function L(p){return p?(BASE+'/'+p):'#';}
 var links=[['Services','services.html','mega'],['Free AI Tools','ai-directory/index.html','pill'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html'],['My Support','track-ticket.html','support-pill']];
 var mobileOnly=[['n8n','n8n.html'],['Agentic AI','agentic-ai.html'],['Help articles','reference.html']];
 links=links.concat(mobileOnly.map(function(l){l.push('only-m');return l;}));
 var nav=document.getElementById('tpm-nav');if(!nav)return;if(nav.dataset.ready)return;nav.dataset.ready='1';
+/* skip-link: first focusable element for keyboard/screen-reader users */
+if(!document.getElementById('wps-skip')){
+  var _sk=document.createElement('a'); _sk.id='wps-skip'; _sk.className='skip-link';
+  _sk.textContent='Skip to main content';
+  var _st=document.createElement('style'); _st.textContent='.skip-link{position:absolute;left:-9999px;top:0;z-index:99999;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;border-radius:0 0 8px 0}.skip-link:focus{left:0}';
+  document.head.appendChild(_st); document.body.insertBefore(_sk, document.body.firstChild);
+  function initSkipLink(){
+    var _mt=document.getElementById('main')||document.querySelector('main');
+    if(!_mt){var _s=document.querySelector('section[id]'); if(_s){_s.setAttribute('id','main'); _mt=_s;}}
+    if(!_mt&&document.getElementById('architect')){document.getElementById('architect').setAttribute('id','main'); _mt=document.getElementById('main');}
+    if(!_mt){var _art=document.querySelector('article'); if(_art){_art.setAttribute('id','main'); _mt=_art;}}
+    if(!_mt){var _m=document.querySelector('main'); if(_m){_mt=_m; _mt.setAttribute('id','main');}}
+    if(!_mt){var _d=document.querySelector('.wrap'); if(_d){_d.setAttribute('id','main'); _mt=_d;}}
+    if(!_mt){_mt=document.body; _mt.setAttribute('id','main');}
+    _sk.href=_mt?'#main':'#';
+  }
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initSkipLink);}else{initSkipLink();}
+  _sk.addEventListener('focus',initSkipLink); _sk.addEventListener('click',initSkipLink);
+}
 var inner=document.createElement('div');inner.className='nav-inner';
 var brand=document.createElement('a');brand.className='brand';brand.href=L('index.html');
 var bimg=document.createElement('img');bimg.src=BASE+'/img/logo/relystack-logo-light.png?v=20261204c';bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
