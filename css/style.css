@@ -250,7 +250,8 @@ img { max-width: 100%; height: auto; }
 
 /* ── Compact Architect Profile Section ── */
 #architect { padding: 40px 0 32px; }
-#architect .split { gap: 24px; align-items: flex-start; }
+#architect .split{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center}
+.split { gap: 24px; align-items: flex-start; }
 #architect .arch-portrait img { width: 112px; height: 112px; }
 #architect .arch-badge { font-size: 0.68rem; padding: 3px 8px; }
 #architect .arch-copy { max-width: 640px; }

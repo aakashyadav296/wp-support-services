@@ -243,3 +243,18 @@
 @media (max-width: 768px) {
   table { display: block; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
 }
+
+/* Enhanced: pain-cards as 3-column grid on desktop */
+.pain-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.pain-card {
+  margin-bottom: 0 !important;
+  display: flex;
+  flex-direction: column;
+}
+.pain-card h3 { flex: 0 0 auto; }
+.pain-card p { flex: 1 0 auto; }
