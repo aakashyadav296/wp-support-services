@@ -139,6 +139,7 @@ h1,h2{text-wrap:balance}
 <script src="../js/support.js?v=20261212e"></script>
 <script src="../js/popup.js?v=20261208c" defer></script>
 <script src="../js/analytics.js?v=20261212c" defer></script>
+<script>(function(){'use strict';function addSkipLink(){if(document.querySelector('.skip-link'))return;var skip=document.createElement('a');skip.className='skip-link';skip.href='#architect';skip.textContent='Skip to main content';skip.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui;z-index:10000;text-decoration:none;border-radius:0 0 8px 8px;transition:left .2s ease';skip.addEventListener('focus',function(){skip.style.left='0';skip.style.top='0';skip.style.width='auto';skip.style.height='auto';skip.style.overflow='visible';});skip.addEventListener('blur',function(){skip.style.left='-9999px';});document.body.insertBefore(skip,document.body.firstChild);var target=document.querySelector('section[id="architect"],article,main,.wrap,body');if(target&&target.id)skip.href='#'+target.id;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSkipLink);else addSkipLink();})();</script>
 </head>
 <body>
 <!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values

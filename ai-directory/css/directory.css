@@ -13,7 +13,7 @@
 .dir-filters h2{font-size:14px;margin:0;color:var(--muted-foreground,#94a3b8)}
 .dir-filters h2 span{font-weight:600;color:var(--foreground,#e2e8f0)}
 .pills{display:flex;gap:6px;flex-wrap:wrap}
-.pill{padding:6px 13px;border-radius:99px;border:1px solid var(--border,#e5e7eb);background:transparent;color:var(--foreground,#e2e8f0);font-size:13px;cursor:pointer;white-space:nowrap}
+.pill{padding:6px 13px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 .pill.active{background:var(--accent,#0D9488);border-color:var(--accent,#0D9488);color:#fff}
 .dir-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;padding:24px 20px;max-width:1440px;margin:0 auto}
 .dir-card{position:relative;border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:18px;background:var(--card,#fff);transition:box-shadow .18s ease,transform .18s ease;cursor:pointer;display:flex;flex-direction:column;gap:8px}

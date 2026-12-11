@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="../../css/support.css?v=20261212d">
 <script src="../../js/support.js?v=20261212e"></script>
 <script src="../../js/analytics.js?v=20261212c" defer></script>
+<script>(function(){'use strict';function addSkipLink(){if(document.querySelector('.skip-link'))return;var skip=document.createElement('a');skip.className='skip-link';skip.href='#architect';skip.textContent='Skip to main content';skip.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui;z-index:10000;text-decoration:none;border-radius:0 0 8px 8px;transition:left .2s ease';skip.addEventListener('focus',function(){skip.style.left='0';skip.style.top='0';skip.style.width='auto';skip.style.height='auto';skip.style.overflow='visible';});skip.addEventListener('blur',function(){skip.style.left='-9999px';});document.body.insertBefore(skip,document.body.firstChild);var target=document.querySelector('section[id="architect"],article,main,.wrap,body');if(target&&target.id)skip.href='#'+target.id;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSkipLink);else addSkipLink();})();</script>
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
@@ -30,6 +31,72 @@
   <h1>The full advanced toolset</h1>
   <p style="max-width:640px;margin:0 auto;opacity:.92;font-size:15px;line-height:1.5">31 deterministic validators, compliance checkers and generators — verified checksums where a public spec exists, honest format checks where it does not.</p>
 </header>
+<div id="m2f" class="m2f" style="max-width:1100px;margin:8px auto 40px;padding:0 20px">
+  <div class="m2f-card">
+    <div class="m2f-head" style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap">
+      <div>
+        <h2 class="m2f-title" style="font-size:1.25rem;font-weight:700;color:#0f172a;margin:0">Free 15-minute diagnosis</h2>
+        <p class="m2f-sub" style="font-size:.85rem;color:#515154;margin:2px 0 0">Short form — reply within 30 minutes, 24/7.</p>
+      </div>
+      <div class="m2f-steps" aria-hidden="true" style="display:flex;gap:6px;flex:0 0 auto">
+        <span class="m2f-dot on" style="height:6px;width:28px;border-radius:99px;background:#0D9488;transition:background .25s ease"></span>
+        <span class="m2f-dot" style="height:6px;width:28px;border-radius:99px;background:#e2e8f0;transition:background .25s ease"></span>
+        <span class="m2f-dot" style="height:6px;width:28px;border-radius:99px;background:#e2e8f0;transition:background .25s ease"></span>
+      </div>
+    </div>
+    <form class="m2f-form" novalidate style="margin:0">
+      <div class="m2f-pane active" data-step="1" style="display:block">
+        <div class="m2f-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 16px">
+          <div class="m2f-field" style="display:flex;flex-direction:column;gap:6px;min-width:0"><label for="m2f-name" style="font-size:.82rem;font-weight:600;color:#0f172a">Your name</label><input id="m2f-name" name="name" type="text" autocomplete="name" required style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;box-sizing:border-box;min-height:48px"></div>
+          <div class="m2f-field" style="display:flex;flex-direction:column;gap:6px;min-width:0"><label for="m2f-email" style="font-size:.82rem;font-weight:600;color:#0f172a">Email address *</label><input id="m2f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;box-sizing:border-box;min-height:48px"></div>
+        </div>
+        <div class="m2f-actions" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button type="button" class="m2f-btn m2f-primary" data-next style="font:inherit;font-weight:600;padding:14px 22px;border-radius:10px;cursor:pointer;min-height:48px;border:1px solid transparent;background:#0D9488;color:#fff">Continue</button></div>
+      </div>
+      <div class="m2f-pane" data-step="2" style="display:none">
+        <div class="m2f-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px 16px">
+          <div class="m2f-field full" style="display:flex;flex-direction:column;gap:6px;min-width:0;grid-column:1/-1"><label for="m2f-need" style="font-size:.82rem;font-weight:600;color:#0f172a">What do you need help with? *</label>
+            <select id="m2f-need" name="subject" required style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;box-sizing:border-box;min-height:48px">
+              <option value="">Select one…</option>
+              <option value="wordpress-fix">WordPress fix / emergency</option>
+              <option value="wordpress-maintenance">Ongoing maintenance</option>
+              <option value="speed">Speed / Core Web Vitals</option>
+              <option value="security">Security / malware</option>
+              <option value="woocommerce">WooCommerce</option>
+              <option value="migration">Migration / hosting</option>
+              <option value="ai-automation">AI / marketing automation</option>
+              <option value="other">Something else</option>
+            </select></div>
+          <div class="m2f-field" style="display:flex;flex-direction:column;gap:6px;min-width:0"><label for="m2f-pref" style="font-size:.82rem;font-weight:600;color:#0f172a">Preferred contact</label>
+            <select id="m2f-pref" name="pref" style="font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;width:100%;box-sizing:border-box;min-height:48px">
+              <option value="">No preference</option>
+              <option value="telegram">Telegram</option>
+              <option value="email">Email</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="sms">SMS</option>
+              <option value="call">Phone call</option>
+              <option value="chat">Live chat</option>
+              <option value="teams">Microsoft Teams</option>
+            </select></div>
+        </div>
+        <div class="m2f-actions" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap"><button type="button" class="m2f-btn m2f-ghost" data-back style="font:inherit;font-weight:600;padding:14px 22px;border-radius:10px;cursor:pointer;min-height:48px;border:1px solid #cbd5e1;background:transparent;color:#0f172a">Back</button><button type="submit" class="m2f-btn m2f-primary" style="font:inherit;font-weight:600;padding:14px 22px;border-radius:10px;cursor:pointer;min-height:48px;border:1px solid transparent;background:#0D9488;color:#fff">Send my request</button></div>
+      </div>
+      <div class="m2f-pane" data-step="3" style="display:none">
+        <div class="m2f-success" style="text-align:center;padding:16px 0">
+          <h3 style="margin:0 0 6px;color:#0f172a;font-size:1.15rem">Request received</h3>
+          <p id="m2f-done" style="margin:0 0 12px;color:#515154;font-size:.9rem">Thanks — we will reply within 30 minutes.</p>
+          <div class="m2f-alt" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.85rem">
+            <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" style="color:#0D9488">Chat on Teams</a>
+            <a href="mailto:aakashyadav2963@gmail.com" style="color:#0D9488">Email directly</a>
+          </div>
+        </div>
+      </div>
+      <p class="m2f-error" role="alert" hidden style="color:#b91c1c;font-size:.85rem;margin:10px 0 0"></p>
+      <p class="m2f-note" style="margin:14px 0 0;font-size:.78rem;color:#515154;text-align:center">No spam. We use your details only to reply to this request.</p>
+    </form>
+  </div>
+</div>
+<script src="../../js/multi-step-form.js?v=20261212d" defer></script>
+<script src="../../js/hub-form-init.js?v=20261212d"></script>
 
 <main style="max-width:1200px;margin:0 auto;padding:24px 20px 60px;display:flex;gap:24px">
   <aside id="adv-tool-nav" class="adv-tool-nav" style="flex:0 0 320px;max-height:calc(100vh - 160px);overflow:auto;position:sticky;top:100px"></aside>
@@ -91,5 +158,6 @@
 <script src="../../js/lang.js?v=20261208f" defer></script>
 
 <script src="../../js/contact-pref.js" defer></script>
+<script></script>
 </body>
 </html>

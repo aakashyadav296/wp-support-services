@@ -1,0 +1,89 @@
+/* hub-form-init.js — initializes the multi-step form markup on the Advanced Hub page.
+   Loaded as external script (CSP-allowed). Polls for #m2f then attaches handlers. */
+(function () {
+  'use strict';
+
+  function initM2F() {
+    var host = document.getElementById('m2f');
+    if (!host) return false;
+    if (host.dataset.m2fInit) return true;
+    host.dataset.m2fInit = '1';
+
+    var form = host.querySelector('form');
+    var panes = Array.prototype.slice.call(host.querySelectorAll('.m2f-pane'));
+    var dots = Array.prototype.slice.call(host.querySelectorAll('.m2f-dot'));
+    var err = host.querySelector('.m2f-error');
+
+    function show(n) {
+      panes.forEach(function (p, i) { p.style.display = (i === n - 1) ? 'block' : 'none'; });
+      dots.forEach(function (d, i) { d.style.background = (i < n) ? '#0D9488' : '#e2e8f0'; });
+    }
+
+    function validate(n) {
+      err.hidden = true;
+      var pane = panes[n - 1];
+      var bad = pane.querySelector('[required]');
+      if (bad) {
+        if (!bad.value || (bad.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(bad.value))) {
+          err.textContent = 'Please complete this field (' + (bad.tagName === 'SELECT' ? 'choose an option' : 'enter a value') + ').';
+          err.hidden = false; bad.focus(); return false;
+        }
+      }
+      return true;
+    }
+
+    var nextBtn = host.querySelector('[data-next]');
+    if (nextBtn) nextBtn.addEventListener('click', function () { if (validate(1)) show(2); });
+
+    var backBtn = host.querySelector('[data-back]');
+    if (backBtn) backBtn.addEventListener('click', function () { show(1); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate(2)) return;
+      var btn = form.querySelector('[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      var payload = {
+        name: host.querySelector('#m2f-name').value.trim(),
+        email: host.querySelector('#m2f-email').value.trim(),
+        subject: host.querySelector('#m2f-need').value,
+        source: 'm2f',
+        notes: host.querySelector('#m2f-need').value + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : ''),
+        site_url: location.href
+      };
+      function done(base) {
+        return fetch(base, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(function (r) { return r.json().catch(function () { return {}; }); })
+          .catch(function () { return {}; });
+      }
+      var seg = location.pathname.match(/^\/[^/]+\//);
+      fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+          return done(base ? base + '/api/leads' : 'api/leads');
+        })
+        .catch(function () { return done('api/leads'); })
+        .then(function (res) {
+          if (res && (res.ok === false || res.error)) {
+            btn.disabled = false; btn.textContent = 'Send my request';
+            err.textContent = (res && res.error) || 'Could not send. Please email directly or try again.';
+            err.hidden = false; return;
+          }
+          show(3);
+        });
+    });
+    return true;
+  }
+
+  // Poll for the form element (it's in the HTML, but defer may load after)
+  function poll() {
+    if (initM2F()) return;
+    setTimeout(poll, 150);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', poll);
+  } else {
+    poll();
+  }
+})();
