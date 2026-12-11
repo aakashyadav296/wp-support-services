@@ -216,20 +216,34 @@
     // Hide the old single-step form-block so there is exactly one CTA (no duplicate)
     var oldForm = document.querySelector('.form-block') || document.getElementById('wps-ticket-form')?.closest('.form-block');
     if (oldForm) oldForm.style.setProperty('display', 'none', 'important');
-    // 2nd row from top: after the first <section> or .hero, before the 2nd section
+    // 2nd row from top: after the first <section>, <header>, .hero, or nav, before the 2nd content block
     var first = document.querySelector('section');
+    if (!first) first = document.querySelector('header');
+    if (!first) first = document.querySelector('.hero, .ads-hero, .lp-hero');
+    if (!first) first = document.querySelector('nav.tpm-nav, nav');
+    if (!first) first = document.querySelector('main');
+    
     if (first && first.nextElementSibling) {
-      // insert as sibling after first section, but keep it early: place before the next section's wrapper if it's another section
+      // insert as sibling after first block, but keep it early
       var next = first.nextElementSibling;
-      if (next && next.tagName === 'SECTION') {
+      if (next && (next.tagName === 'SECTION' || next.tagName === 'HEADER')) {
         first.parentNode.insertBefore(el, next);
       } else if (next) {
         next.parentNode.insertBefore(el, next);
       } else {
         first.parentNode.appendChild(el);
       }
+    } else if (first) {
+      // no next sibling - append after first block
+      first.parentNode.appendChild(el);
     } else {
-      document.body.insertBefore(el, document.body.firstChild);
+      // Fallback: insert after nav if it exists, or at body start
+      var nav = document.querySelector('nav.tpm-nav, nav');
+      if (nav && nav.nextElementSibling) {
+        nav.parentNode.insertBefore(el, nav.nextElementSibling);
+      } else {
+        document.body.insertBefore(el, document.body.firstChild);
+      }
     }
   }
 
