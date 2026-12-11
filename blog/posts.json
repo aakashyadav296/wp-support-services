@@ -1,884 +1,898 @@
 [
-  {
-    "slug": "wordpress-debug-log-mastery",
-    "title": "WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster",
-    "date": "December 10, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "Turn on WP_DEBUG safely, read debug.log like a runbook, trace white screens to the exact plugin line, and keep the log out of public reach."
-  },
-  {
-    "slug": "wordpress-admin-ajax-overload-fix",
-    "title": "WordPress admin-ajax.php Overload: Why Your Cart and Dashboard Are Slow (and the 2026 Fix Guide)",
-    "date": "December 10, 2026",
-    "category": "Performance",
-    "excerpt": "WooCommerce cart fragments and the Heartbeat API can queue every pageview on shared hosting. Diagnose admin-ajax.php overload and apply the ranked fixes."
-  },
-  {
-    "slug": "how-to-speed-up-wordpress-site",
-    "title": "How to Speed Up Your WordPress Site: Complete Guide",
-    "date": "November 15, 2026",
-    "category": "Performance",
-    "excerpt": "Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast."
-  },
-  {
-    "slug": "wordpress-security-best-practices-2026",
-    "title": "10 Essential WordPress Security Best Practices for 2026",
-    "date": "November 16, 2026",
-    "category": "Security",
-    "excerpt": "Protect your WordPress site from hackers with these proven security measures \u2014 from firewalls to file permissions."
-  },
-  {
-    "slug": "how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide",
-    "title": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide",
-    "date": "November 16, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "WordPress powers over 40% of the web, but even the most reliable platform occasionally throws errors. Whether you're a beginner or a seasoned developer, knowing..."
-  },
-  {
-    "slug": "how-to-fix-wordpress-white-screen-of-death",
-    "title": "How to Fix the WordPress White Screen of Death (WSOD)",
-    "date": "November 17, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "The white screen of death is one of the most frustrating WordPress errors. Learn what causes it and step-by-step methods to fix it."
-  },
-  {
-    "slug": "how-to-migrate-your-wordpress-site-with-zero-downtime",
-    "title": "How to Migrate Your WordPress Site with Zero Downtime",
-    "date": "November 26, 2026",
-    "category": "Migration",
-    "excerpt": "Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a WordPress migration"
-  },
-  {
-    "slug": "woocommerce-not-working-common-issues-and-how-to-fix-them",
-    "title": "WooCommerce Not Working? Common Issues and How to Fix Them",
-    "date": "November 29, 2026",
-    "category": "WooCommerce",
-    "excerpt": "WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th..."
-  },
-  {
-    "slug": "how-to-secure-your-wordpress-site-against-hackers-in-2026",
-    "title": "How to Secure Your WordPress Site Against Hackers in 2026",
-    "date": "November 30, 2026",
-    "category": "Security",
-    "excerpt": "WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and r..."
-  },
-  {
-    "slug": "woocommerce-checkout-not-working-7-causes",
-    "title": "WooCommerce Checkout Not Working: 7 Causes and Fixes",
-    "date": "December 1, 2026",
-    "category": "WooCommerce",
-    "excerpt": "Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr."
-  },
-  {
-    "slug": "wordpress-speed-what-moved-core-web-vitals",
-    "title": "WordPress Speed: What Actually Moves Core Web Vitals",
-    "date": "December 1, 2026",
-    "category": "Performance",
-    "excerpt": "What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds."
-  },
-  {
-    "slug": "hacked-wordpress-site-cleanup-checklist",
-    "title": "Hacked WordPress Site Cleanup: Step-by-Step Checklist",
-    "date": "December 1, 2026",
-    "category": "Security",
-    "excerpt": "WordPress hacked? Isolate, preserve evidence, remove malware files and database injections, rotate credentials, delist and harden. A working checklist."
-  },
-  {
-    "slug": "wordpress-white-screen-of-death-90-minute-runbook",
-    "title": "WordPress White Screen of Death: A 90-Minute Runbook",
-    "date": "December 1, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help."
-  },
-  {
-    "slug": "higher-ed-pardot-shared-instance-governance",
-    "title": "Pardot Shared Instance Governance for Higher Ed",
-    "date": "December 1, 2026",
-    "category": "Marketing Automation",
-    "excerpt": "Run one Pardot org across colleges and schools without asset sprawl: business units, Marketing Data Sharing, naming standards, IP warm-up and audits."
-  },
-  {
-    "slug": "the-ultimate-wordpress-maintenance-checklist-for-website-owners",
-    "title": "The Ultimate WordPress Maintenance Checklist for Website Owners",
-    "date": "December 02, 2026",
-    "category": "Maintenance",
-    "excerpt": "WordPress maintenance is the ongoing process of monitoring, updating, securing, and optimizing a WordPress website to ensure it remains fast, f"
-  },
-  {
-    "slug": "ai-agents-for-marketing-ops",
-    "title": "AI Agents for Marketing Ops: Where They Help and Where They Break",
-    "excerpt": "AI agents for marketing ops: a production framework for classification, routing, enrichment, and content QA, with guardrails, fallbacks, and cost budgets.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "ai-content-workflows-2026",
-    "title": "AI Content Workflows in 2026: Drafting, Review Gates, and Brand Voice Control",
-    "excerpt": "How to build AI content workflows in 2026 with human review gates, brand voice controls, and gates you can prove contain the risk.",
-    "category": "Content Marketing",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "braze-canvas-lifecycle-campaigns",
-    "title": "Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement",
-    "excerpt": "Practitioner guide to Braze Canvas lifecycle campaigns: onboarding, winback and re-engagement with entry rules, branching, conversion tracking.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "braze-cross-channel-messaging",
-    "title": "Braze Cross-Channel Messaging: Push, Email, In-App, and Content Cards Together",
-    "excerpt": "How to coordinate Braze push, email, in-app and Content Cards: subscription states, channel routing, frequency caps and verification checks.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "braze-vs-hubspot-comparison",
-    "title": "Braze vs HubSpot: Choosing by Data Volume, Not by Feature List",
-    "excerpt": "Braze vs HubSpot by data volume, identity model and ownership, not feature checklists \u2014 with decision thresholds, cost modelling and verification steps.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "crm-data-quality-automation",
-    "title": "CRM Data Quality Automation: Dedupe, Enrichment, and Decay Monitoring",
-    "excerpt": "CRM data quality automation done properly: fuzzy match dedupe, enrichment waterfalls, decay monitoring, consent merge rules.",
-    "category": "CRM",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "hubspot-crm-data-hygiene",
-    "title": "HubSpot CRM Data Hygiene: Deduplication, Lifecycle Stages, and Owner Rules",
-    "excerpt": "HubSpot CRM data hygiene in practice: deduplication rules, conservative merges, lifecycle stage governance, owner assignment and verification.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "hubspot-lead-scoring-model",
-    "title": "HubSpot Lead Scoring: A Model That Sales Actually Trusts",
-    "excerpt": "Build a HubSpot lead scoring model sales trusts: fit and engagement rules, negative scoring, decay, MQL thresholds and score-distribution verification.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "hubspot-workflows-automation",
-    "title": "HubSpot Workflows: Branching, Re-enrollment, and Data Hygiene Rules",
-    "excerpt": "Configure HubSpot workflows correctly: if/then branching, delays, re-enrollment controls, suppression lists and data hygiene actions that keep CRM clean.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "lifecycle-email-journey-design",
-    "title": "Lifecycle Email Journey Design: 9 Journeys Every EdTech and E-commerce Brand Needs",
-    "excerpt": "The nine lifecycle email journeys every EdTech and e-commerce brand needs: entry rules, exits, frequency budgets, suppression matrix and verification.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "managed-it-services-checklist",
-    "title": "Managed IT Services Checklist: What a Real SLA Covers",
-    "excerpt": "A managed IT services checklist: what a real SLA covers, response and resolution targets, maintenance windows, reporting, and exit terms.",
-    "category": "Managed IT",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "marketing-automation-audit-guide",
-    "title": "Marketing Automation Audit: A 7-Day Diagnostic Framework",
-    "excerpt": "A marketing automation audit framework: a structured seven-day diagnostic covering deliverability, lifecycle, data quality, attribution and compliance.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "marketing-automation-roi-metrics",
-    "title": "Marketing Automation ROI: The Metrics That Survive a Board Review",
-    "excerpt": "Marketing automation ROI measured by incrementality against a control group: the metrics, formulas and reporting discipline that survive a board.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "marketing-ops-stack-integration",
-    "title": "Marketing Ops Stack Integration: CRM, ESP, and Automation on One Data Model",
-    "excerpt": "How to integrate your marketing ops stack: CRM, ESP, and automation on one data model with idempotent sync, consent, and replay safety.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "n8n-webhook-integration-guide",
-    "title": "n8n Webhook Integrations: Secure Endpoints, HMAC Validation, and Replay Safety",
-    "excerpt": "Build n8n webhook integrations that hold up in production: HMAC validation, idempotency, replay protection, rate limiting and secure endpoint setup.",
-    "category": "Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "n8n-workflow-automation-patterns",
-    "title": "n8n Workflow Patterns: Retries, Idempotency, and Error Workflows",
-    "excerpt": "n8n workflow patterns for production: idempotency keys, retry backoff, error workflows, dead-letter queues and execution retention that hold up under load.",
-    "category": "Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "pardot-engagement-studio",
-    "title": "Pardot Engagement Studio: Nurture Programs That Score and Route Correctly",
-    "excerpt": "Build Pardot Engagement Studio nurture programmes correctly: entry rules, behavioural branches, scoring discipline, completion actions and routing.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "pardot-salesforce-sync-architecture",
-    "title": "Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules",
-    "excerpt": "How the Pardot (Account Engagement) and Salesforce connector works: sync identity, field-level sync direction, conflict rules and verification steps.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-ampscript-guide",
-    "title": "AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling",
-    "excerpt": "Battle-tested AMPScript patterns: single-value lookups, null-safe conditionals, RaiseError guard rails, and the pre-send checks that stop blank personalisation.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-automation-studio-workflows",
-    "title": "SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts",
-    "excerpt": "How to run SFMC Automation Studio operationally: scheduled versus triggered automations, step dependencies, safe SQL ordering and failure alerting.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-data-model-best-practices",
-    "title": "SFMC Data Model Best Practices: Data Extensions, Sendable Relationships, Retention",
-    "excerpt": "Practitioner guide to SFMC data extensions: sendable relationships, 1:1 vs 1:N design, primary keys, nullable fields and retention that keep sends clean.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-einstein-ai-features",
-    "title": "SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice",
-    "excerpt": "How SFMC Einstein send-time optimisation and predictive scoring behave in production: prerequisites, holdout testing, score bands and honest measurement.",
-    "category": "AI & Personalisation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-email-deliverability",
-    "title": "SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules",
-    "excerpt": "How SFMC deliverability actually works: SAP configuration, dedicated vs shared IPs, a week-by-week warm-up schedule, and bounce and complaint thresholds.",
-    "category": "Deliverability",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-journey-builder-patterns",
-    "title": "SFMC Journey Builder Patterns That Scale Beyond 1 Million Contacts",
-    "excerpt": "How to architect SFMC journeys for millions of contacts: entry batching, pre-joined data, decision splits, re-entry rules and monitorable exit criteria.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-migration-from-legacy-esp",
-    "title": "Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation",
-    "excerpt": "How to migrate to SFMC from a legacy ESP safely: data keys, consent remediation, parallel run, IP warm-up and a rollback plan that actually rolls back.",
-    "category": "Migration",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-personalisation-at-scale",
-    "title": "Personalisation at Scale in SFMC: Dynamic Content Without Chaos",
-    "excerpt": "How to run dynamic content in SFMC without variant sprawl: rule inventories, pre-joined attributes, Einstein asset discipline and preview verification.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-sql-query-library",
-    "title": "SFMC SQL Query Library: The 12 Queries Every Admin Needs",
-    "excerpt": "The 12 SFMC SQL queries every admin needs: audience builds, engagement splits, suppression, send logs and retention, with verification steps for each.",
-    "category": "Data & SQL",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "sfmc-subscriber-management",
-    "title": "SFMC Subscriber Management: Status, Publication Lists, and Compliance",
-    "excerpt": "How SFMC subscriber status, publication lists and auto-suppression work together for GDPR and PECR compliance, with audit queries and verification steps.",
-    "category": "Marketing Automation",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "uptime-monitoring-best-practices",
-    "title": "Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages",
-    "excerpt": "Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, false positives, and verification steps you can implement.",
-    "category": "Monitoring",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "woocommerce-checkout-optimization",
-    "title": "WooCommerce Checkout Optimization: Fewer Fields, Fewer Abandoned Carts",
-    "excerpt": "WooCommerce checkout optimization: fewer fields, guest checkout, inline validation, faster payment. Real code, measured abandonment, fixes that convert.",
-    "category": "WooCommerce",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "woocommerce-performance-tuning",
-    "title": "WooCommerce Performance Tuning for 1000+ Order Stores",
-    "excerpt": "WooCommerce performance tuning at 1000+ orders/week: HPOS, Action Scheduler, autoloaded options, postmeta bloat, sessions table, and real SQL diagnostics.",
-    "category": "Performance",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "woocommerce-subscription-management",
-    "title": "WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery",
-    "excerpt": "WooCommerce subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.",
-    "category": "WooCommerce",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-accessibility-wcag",
-    "title": "WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners",
-    "excerpt": "WordPress accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.",
-    "category": "Accessibility",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-backup-strategy",
-    "title": "WordPress Backup Strategy: 3-2-1, Offsite, and Tested Restores",
-    "excerpt": "WordPress backup strategy: 3-2-1 copies, correct file and database scope, retention windows, offsite storage, and quarterly restore drills.",
-    "category": "Maintenance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-brute-force-protection",
-    "title": "WordPress Brute Force Protection: xmlrpc, REST, and Credential Stuffing",
-    "excerpt": "WordPress brute force protection: edge and server rate limits, disabling xmlrpc.php, REST user enumeration fixes, fail2ban, and log monitoring.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-cdn-setup-guide",
-    "title": "WordPress CDN Setup: Cache Rules, Images, Purge Strategy",
-    "excerpt": "Set up a CDN for WordPress correctly: cache rules, image offloading, cache-busting and purge strategy. Includes Cloudflare and BunnyCDN configuration examples.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-core-web-vitals-2026",
-    "title": "Core Web Vitals in 2026: LCP, INP & CLS for WordPress",
-    "excerpt": "A technical guide to Core Web Vitals in 2026: LCP, INP and CLS targets, how Google measures them, and practical WordPress fixes with real numbers.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-custom-plugin-development",
-    "title": "WordPress Custom Plugin Development: Hooks, Settings API, and Testing",
-    "excerpt": "How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.",
-    "category": "Development",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-database-optimization",
-    "title": "WordPress Database Optimization: Revisions & Indexes",
-    "excerpt": "Clean WordPress revisions, expired transients and bloated indexes. SQL commands, wp-cli scripts and safe schedules for trimming a large database.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-file-permissions-hardening",
-    "title": "WordPress File Permissions: The Hardening Guide for wp-content and uploads",
-    "excerpt": "WordPress file permissions: ownership and group strategy, 750/640 vs 755/644, wp-config protection, and blocking PHP in uploads.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-gutenberg-block-development",
-    "title": "Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat",
-    "excerpt": "Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, testing.",
-    "category": "Development",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-headless-nextjs",
-    "title": "Headless WordPress with Next.js: When It Makes Sense (and When It Does Not)",
-    "excerpt": "Headless WordPress with Next.js: the honest trade-offs, when it makes sense, when it does not, and the hidden costs.",
-    "category": "Development",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-hosting-migration-guide",
-    "title": "WordPress Hosting Migration: Complete Step-by-Step Guide",
-    "excerpt": "Migrate WordPress to new hosting step by step: inventory, backups, transfer methods, URL replacement, verification and go-live. Includes wp-cli and rsync commands.",
-    "category": "Migration",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-image-optimization",
-    "title": "WordPress Image Optimization: WebP/AVIF and Lazy Loading",
-    "excerpt": "Optimise WordPress images for Core Web Vitals: WebP and AVIF delivery, responsive srcset sizes, and lazy loading that protects LCP instead of delaying it.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-login-security-2fa",
-    "title": "WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts",
-    "excerpt": "WordPress login security: TOTP 2FA, WebAuthn passkeys, login rate limits at edge and server, and verification steps that prove they work.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-malware-removal-guide",
-    "title": "WordPress Malware Removal: A Complete Recovery Guide",
-    "excerpt": "WordPress malware removal runbook: contain, scan with WP-CLI, clean files and database, rotate credentials, then close the entry point.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-multisite-management",
-    "title": "WordPress Multisite at Scale: 200+ Sites Without Chaos",
-    "excerpt": "How to manage WordPress multisite networks of 200+ sites: infrastructure, staging, user governance, plugin rollout, update strategy, and monitoring.",
-    "category": "Infrastructure",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-php-version-upgrade",
-    "title": "WordPress PHP Version Upgrades: Compatibility and Rollback",
-    "excerpt": "Upgrade WordPress PHP safely: test on staging, audit plugin and theme compatibility, PHP 8.3 performance gains, and a rollback plan that takes minutes.",
-    "category": "Infrastructure",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-redis-object-caching",
-    "title": "Redis Object Caching for WordPress: Setup and Hit-Rate Tuning",
-    "excerpt": "Configure Redis object caching for WordPress and tune the hit rate: installation, persistent connections, eviction policy, key prefixes, groups, and monitoring.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-rest-api-development",
-    "title": "WordPress REST API Development: Authentication, Endpoints, and Rate Limits",
-    "excerpt": "WordPress REST API development: register_rest_route, permission callbacks, application passwords, rate limits, and verification steps.",
-    "category": "Development",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-security-checklist-2026",
-    "title": "WordPress Security Checklist for 2026: 34 Checks That Actually Matter",
-    "excerpt": "The 2026 WordPress security checklist that matters: 34 concrete checks across core, files, server and network, with commands, thresholds and verification.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-security-plugins-compared",
-    "title": "WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security",
-    "excerpt": "WordPress security plugins compared: Wordfence vs Sucuri vs Solid Security on firewall type, virtual patching, 2FA, passkeys and 2026 pricing.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-sql-injection-prevention",
-    "title": "SQL Injection in WordPress: How It Happens and How to Prevent It",
-    "excerpt": "SQL injection in WordPress plugins and themes: the $wpdb->prepare patterns that stop it, capability checks, and least-privilege database grants.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-staging-environment",
-    "title": "WordPress Staging Environments: Push/Pull Workflows That Never Leak to Production",
-    "excerpt": "WordPress staging environments done safely: environment guards, email interception, noindex, anonymised data, and push/pull rules.",
-    "category": "Workflow",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-support-sla-explained",
-    "title": "WordPress Support SLAs Explained: Response vs Resolution vs Restoration",
-    "excerpt": "WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, clock-pause rules, and what the fine print excludes.",
-    "category": "Support",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-theme-development-best-practices",
-    "title": "WordPress Theme Development Best Practices in 2026",
-    "excerpt": "WordPress theme development best practices in 2026: block themes, theme.json, proper enqueuing, escaping, child themes, and theme testing before handover.",
-    "category": "Development",
-    "date": "2026-12-02"
-  },
-  {
-    "slug": "wordpress-ttfb-optimization",
-    "title": "WordPress TTFB Optimization: Fix Slow Server Response",
-    "excerpt": "Fix slow WordPress TTFB: measure it, find the server-side and WordPress-specific causes, then apply nginx, PHP-FPM, Redis and database fixes tier by tier.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-update-management",
-    "title": "WordPress Update Management: Staging, Rollback, and Zero-Downtime Patching",
-    "excerpt": "WordPress update management done properly: staging first, security patching within 24-72 hours, WP-CLI rollback commands, and zero-downtime deploy steps.",
-    "category": "Maintenance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-waf-setup-guide",
-    "title": "WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection",
-    "excerpt": "WordPress WAF setup step by step: Cloudflare custom rules, rate limiting, bot protection, origin lock-down, and the curl checks that prove the rules fire.",
-    "category": "Security",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "wordpress-zero-downtime-migration",
-    "title": "Zero-Downtime WordPress Migration: DNS, Cutover, Rollback",
-    "excerpt": "How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a rollback path that actually works.",
-    "category": "Migration",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "connect-claude-to-wordpress-mcp-guide-2026",
-    "title": "Connect Claude to WordPress with MCP in 2026: The Complete Guide",
-    "date": "December 3, 2026",
-    "category": "AI/Automation",
-    "excerpt": "Step-by-step setup of the WordPress Abilities API MCP Adapter so Claude can search, draft, and stage content through scoped, least-privilege tools."
-  },
-  {
-    "slug": "securing-wordpress-mcp-ai-agents-production",
-    "title": "Securing WordPress MCP for AI Agents in Production",
-    "date": "December 3, 2026",
-    "category": "Security",
-    "excerpt": "Least-privilege users, scoped OAuth, audit logging, and staging-first publishing for WordPress MCP servers connected to Claude."
-  },
-  {
-    "slug": "headless-and-multi-cms-claude-workflows",
-    "title": "Headless and Multi-CMS Content Workflows with Claude",
-    "date": "December 3, 2026",
-    "category": "AI/Automation",
-    "excerpt": "Run one Claude workspace across WordPress, Sanity, Strapi, Webflow and Ghost with unified slugs, metadata, and a single audit trail."
-  },
-  {
-    "slug": "wordpress-claude-hubspot-salesforce-crm-integration",
-    "title": "WordPress, Claude, HubSpot and Salesforce: CRM Integration",
-    "date": "December 3, 2026",
-    "category": "CRM/CMS Sync",
-    "excerpt": "Bi-directional sync between WordPress forms, Claude, HubSpot and Salesforce with consent checks and audit-logged writes."
-  },
-  {
-    "slug": "how-to-get-cited-by-chatgpt-perplexity",
-    "title": "How to Get Cited by ChatGPT and Perplexity: A 2026 GEO Guide",
-    "date": "December 3, 2026",
-    "category": "AI/Automation",
-    "excerpt": "The AI-visibility audit method: citability structure, crawler access, and citation tracking that shows up in LLM answers."
-  },
-  {
-    "slug": "woocommerce-hpos-migration-playbook",
-    "title": "WooCommerce HPOS Migration: A Zero-Downtime Playbook",
-    "date": "December 3, 2026",
-    "category": "WooCommerce",
-    "excerpt": "Migrate a legacy WooCommerce store to HPOS without checkout risk: audit, staged cutover, test suite, rollback."
-  },
-  {
-    "slug": "wordpress-block-theme-migration",
-    "title": "Classic to Block Theme Migration: The Phased Sequence",
-    "date": "December 3, 2026",
-    "category": "WP Eng",
-    "excerpt": "Convert a classic theme to a block theme with SEO parity, page-builder content rebuilds, and a rollback path."
-  },
-  {
-    "slug": "wordpress-care-plans-2026",
-    "title": "WordPress Care Plans in 2026: What to Include and What to Charge",
-    "date": "December 3, 2026",
-    "category": "WP Eng",
-    "excerpt": "Tier design, scope guardrails, the monthly report that drives renewals, and retention playbooks for maintenance plans."
-  },
-  {
-    "slug": "email-deliverability-audit-2026",
-    "title": "Gmail and Yahoo 2026 Sender Rules: The Deliverability Checklist",
-    "date": "December 3, 2026",
-    "category": "CRM/CMS Sync",
-    "excerpt": "SPF, DKIM and DMARC audit steps, RFC 8058 unsubscribe implementation, and reputation recovery under bulk-sender rules."
-  },
-  {
-    "slug": "eaa-wcag-22-wordpress-guide",
-    "title": "The European Accessibility Act for WordPress Sites",
-    "date": "December 3, 2026",
-    "category": "Security",
-    "excerpt": "EAA scope, EN 301 549 v4.1.1, the audit protocol, and the fifteen WCAG 2.2 criteria that fail small-business sites most."
-  },
-  {
-    "slug": "wordpress-speed-optimization-15-proven-techniques-that-work",
-    "title": "WordPress Speed Optimization: 15 Proven Techniques That Work",
-    "date": "December 03, 2026",
-    "category": "Performance",
-    "excerpt": "Effective wordpress speed optimization isn\u2019t a one\u2011click fix \u2014 it\u2019s a systematic process that touches hosting, caching, images, database health"
-  },
-  {
-    "slug": "agentic-ai-workflows",
-    "title": "Agentic AI Workflows That Actually Pay for Themselves",
-    "date": "December 3, 2026",
-    "category": "AI & Automation Ops",
-    "excerpt": "Agentic AI Workflows That Actually Pay for Themselves"
-  },
-  {
-    "slug": "ai-content-workflows-governance",
-    "title": "AI Content Workflows with a Human Review Gate",
-    "date": "December 3, 2026",
-    "category": "WordPress Engineering",
-    "excerpt": "AI Content Workflows with a Human Review Gate"
-  },
-  {
-    "slug": "ai-search-optimization-geo-part2",
-    "title": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics",
-    "date": "December 3, 2026",
-    "category": "AI & Automation Ops",
-    "excerpt": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics"
-  },
-  {
-    "slug": "ai-support-chatbot-for-wordpress",
-    "title": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)",
-    "date": "December 3, 2026",
-    "category": "AI & Automation Ops",
-    "excerpt": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)"
-  },
-  {
-    "slug": "braze-lifecycle-canvas-patterns",
-    "title": "Braze Lifecycle Canvas Patterns for Retention",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Braze Lifecycle Canvas Patterns for Retention"
-  },
-  {
-    "slug": "caching-cdn-configuration",
-    "title": "WordPress Caching and CDN Configuration: Complete Guide",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "WordPress Caching and CDN Configuration: Complete Guide"
-  },
-  {
-    "slug": "cold-email-sequence-automation",
-    "title": "Cold Email Sequence Automation That Stays Compliant",
-    "date": "December 3, 2026",
-    "category": "AI & Automation Ops",
-    "excerpt": "Cold Email Sequence Automation That Stays Compliant"
-  },
-  {
-    "slug": "crm-data-hygiene-audit",
-    "title": "CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe"
-  },
-  {
-    "slug": "custom-gpt-style-assistants",
-    "title": "Building Custom GPT-Style Assistants on Your Own Infrastructure",
-    "date": "December 3, 2026",
-    "category": "AI & Automation Ops",
-    "excerpt": "Building Custom GPT-Style Assistants on Your Own Infrastructure"
-  },
-  {
-    "slug": "database-backup-automation",
-    "title": "Backup Automation for WordPress: Offsite, Tested, Recoverable",
-    "date": "December 3, 2026",
-    "category": "Security & Maintenance",
-    "excerpt": "Backup Automation for WordPress: Offsite, Tested, Recoverable"
-  },
-  {
-    "slug": "email-deliverability-warm-up",
-    "title": "Dedicated IP Warm-Up and Recovery Playbook",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Dedicated IP Warm-Up and Recovery Playbook"
-  },
-  {
-    "slug": "hubspot-workflows-to-crm-sync",
-    "title": "HubSpot Workflows to CRM Sync Without Duplicate Records",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "HubSpot Workflows to CRM Sync Without Duplicate Records"
-  },
-  {
-    "slug": "malware-incident-response",
-    "title": "WordPress Malware Incident Response: The First 60 Minutes",
-    "date": "December 3, 2026",
-    "category": "Security & Maintenance",
-    "excerpt": "WordPress Malware Incident Response: The First 60 Minutes"
-  },
-  {
-    "slug": "marketo-engage-campaign-ops",
-    "title": "Marketo Engage Campaign Operations Checklist",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Marketo Engage Campaign Operations Checklist"
-  },
-  {
-    "slug": "pardot-account-engagement-migration",
-    "title": "Account Engagement (Pardot) Governance at Scale",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Account Engagement (Pardot) Governance at Scale"
-  },
-  {
-    "slug": "salesforce-crm-integration-patterns",
-    "title": "Salesforce CRM Integration Patterns That Do Not Break",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Salesforce CRM Integration Patterns That Do Not Break"
-  },
-  {
-    "slug": "sfmc-data-cloud-identity-resolution",
-    "title": "Salesforce Data Cloud Identity Resolution for Marketers",
-    "date": "December 3, 2026",
-    "category": "CRM & CMS Sync",
-    "excerpt": "Salesforce Data Cloud Identity Resolution for Marketers"
-  },
-  {
-    "slug": "wordpress-backup-strategy-guide",
-    "title": "WordPress Backup Strategy: 3-2-1, Tested Restores",
-    "date": "December 3, 2026",
-    "category": "Security & Maintenance",
-    "excerpt": "WordPress Backup Strategy: 3-2-1, Tested Restores"
-  },
-  {
-    "slug": "wordpress-core-web-vitals-guide",
-    "title": "Core Web Vitals 2026: LCP, INP and CLS in Field Data",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "Core Web Vitals 2026: LCP, INP and CLS in Field Data"
-  },
-  {
-    "slug": "wordpress-database-optimization-guide",
-    "title": "WordPress Database Optimization: Autoload, Revisions, Indexes",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "WordPress Database Optimization: Autoload, Revisions, Indexes"
-  },
-  {
-    "slug": "wordpress-file-permissions-guide",
-    "title": "WordPress File Permissions: The Correct Matrix",
-    "date": "December 3, 2026",
-    "category": "Security & Maintenance",
-    "excerpt": "WordPress File Permissions: The Correct Matrix"
-  },
-  {
-    "slug": "wordpress-hosting-migration-checklist",
-    "title": "WordPress Hosting Migration Checklist with Zero Data Loss",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "WordPress Hosting Migration Checklist with Zero Data Loss"
-  },
-  {
-    "slug": "wordpress-image-optimization-guide",
-    "title": "WordPress Image Optimization: WebP, AVIF and Responsive Sizes",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "WordPress Image Optimization: WebP, AVIF and Responsive Sizes"
-  },
-  {
-    "slug": "wordpress-login-security-2fa-guide",
-    "title": "WordPress Login Security and 2FA for Teams",
-    "date": "December 3, 2026",
-    "category": "Security & Maintenance",
-    "excerpt": "WordPress Login Security and 2FA for Teams"
-  },
-  {
-    "slug": "wordpress-php-version-upgrade-guide",
-    "title": "WordPress PHP Version Upgrade: The Safe Sequence",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "WordPress PHP Version Upgrade: The Safe Sequence"
-  },
-  {
-    "slug": "wordpress-redis-object-caching-guide",
-    "title": "Redis Object Caching for WordPress Multisite",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "Redis Object Caching for WordPress Multisite"
-  },
-  {
-    "slug": "wordpress-staging-environment-guide",
-    "title": "A WordPress Staging Environment That Matches Production",
-    "date": "December 3, 2026",
-    "category": "Performance & Migration",
-    "excerpt": "A WordPress Staging Environment That Matches Production"
-  },
-  {
-    "slug": "wordpress-seo-how-to-rank-higher-on-google-in-2026",
-    "title": "WordPress SEO: How to Rank Higher on Google in 2026",
-    "date": "December 04, 2026",
-    "category": "SEO",
-    "excerpt": "WordPress powers more than 40% of all websites on the internet, but simply installing the platform is not enough to earn traffic. Search engines reward sites th..."
-  },
-  {
-    "slug": "custom-wordpress-development-when-you-need-it-and-what-it-costs",
-    "title": "Custom WordPress Development: When You Need It and What It Costs",
-    "date": "December 4, 2026",
-    "category": "Development",
-    "excerpt": "When custom WordPress development beats an off-the-shelf theme: business logic, integrations, ownership, cost drivers, and the hire-vs-buy decision for 2026."
-  },
-  {
-    "slug": "how-to-choose-the-best-wordpress-hosting-for-your-website",
-    "title": "How to Choose the Best WordPress Hosting for Your Website",
-    "date": "December 05, 2026",
-    "category": "Hosting",
-    "excerpt": "Selecting the right <strong>wordpress hosting</strong> is one of the most consequential decisions you will make for your website. The host you choose directly i..."
-  },
-  {
-    "slug": "performance-audit-methodology",
-    "title": "A Repeatable WordPress Performance Audit Methodology",
-    "excerpt": "A repeatable WordPress performance audit: field and lab measurement, TTFB and waterfall analysis, impact-ranked changes, one at a time, re-measurement.",
-    "category": "Performance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "uptime-monitoring-alerting",
-    "title": "Uptime Monitoring and Alerting That Wakes You Before Clients Do",
-    "excerpt": "Uptime monitoring that catches failures first: multi-region checks, SSL and DNS expiry, transaction checks, escalation rules and status pages.",
-    "category": "Maintenance",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "how-to-diagnose-and-fix-wordpress-plugin-conflicts",
-    "title": "How to Diagnose and Fix WordPress Plugin Conflicts",
-    "date": "December 06, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "Few things are more frustrating for a site owner than watching a perfectly functional WordPress website suddenly break after installing a new plugin. In many ca..."
-  },
-  {
-    "slug": "wordpress-backup-best-practices-dont-lose-your-website",
-    "title": "WordPress Backup Best Practices: Don't Lose Your Website",
-    "date": "December 07, 2026",
-    "category": "Maintenance",
-    "excerpt": "If you run a WordPress site, you already know it powers more than 40% of the web. But popularity comes with risk. Whether you manage a personal blog, an e-comme..."
-  },
-  {
-    "slug": "wordpress-speed-optimization-indian-businesses",
-    "title": "WordPress Speed Optimization for Indian Businesses: Local Hosting, CDN & Core Web Vitals Guide",
-    "excerpt": "** wordpress speed optimization india",
-    "category": "**",
-    "date": "2026-12-03"
-  },
-  {
-    "slug": "setting-up-woocommerce-payment-gateways-complete-guide",
-    "title": "Setting Up WooCommerce Payment Gateways: Complete Guide",
-    "date": "December 08, 2026",
-    "category": "WooCommerce",
-    "excerpt": "Running a successful online store requires more than just great products and a sleek theme. At the heart of every e-commerce transaction sits your <strong>wooco..."
-  },
-  {
-    "slug": "wordpress-malware-removal-india",
-    "title": "WordPress Malware Removal for Indian Businesses: Cleanup, Hardening & India-Specific Threats",
-    "excerpt": "India-specific WordPress malware removal guide: CERT-In advisories, common attack vectors, cleanup workflow on Indian hosting, prevention stack with local tools, and expert rescue options.",
-    "category": "Security",
-    "date": "December 08, 2026"
-  },
-  {
-    "slug": "how-to-remove-malware-from-your-wordpress-site-step-by-step",
-    "title": "How to Remove Malware from Your WordPress Site: Step-by-Step",
-    "date": "December 09, 2026",
-    "category": "Security",
-    "excerpt": "<strong>If your WordPress site has been infected, every minute matters.</strong> Malware can steal customer data, destroy your SEO rankings, get your domain bla..."
-  },
-  {
-    "slug": "wordpress-error-establishing-database-connection",
-    "title": "Fix \u201cError Establishing a Database Connection\u201d in WordPress: Causes, Repairs & Prevention",
-    "date": "December 09, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "<strong>Your whole site returns one white line and the admin panel is dead too.</strong> The 8 causes ranked by frequency, a 5-minute triage flow, table repair that does not lose content, and the prevention stack."
-  },
-  {
-    "slug": "how-to-fix-the-wordpress-http-500-internal-server-error",
-    "title": "How to Fix the WordPress HTTP 500 Internal Server Error",
-    "date": "December 10, 2026",
-    "category": "Troubleshooting",
-    "excerpt": "Encountering a <strong>WordPress 500 error</strong> is one of the most frustrating experiences for website owners, developers, and visitors alike. Instead of yo..."
-  }
+ {
+  "slug": "wordpress-debug-log-mastery",
+  "title": "WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster",
+  "date": "December 10, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "Turn on WP_DEBUG safely, read debug.log like a runbook, trace white screens to the exact plugin line, and keep the log out of public reach."
+ },
+ {
+  "slug": "wordpress-admin-ajax-overload-fix",
+  "title": "WordPress admin-ajax.php Overload: Why Your Cart and Dashboard Are Slow (and the 2026 Fix Guide)",
+  "date": "December 10, 2026",
+  "category": "Performance",
+  "excerpt": "WooCommerce cart fragments and the Heartbeat API can queue every pageview on shared hosting. Diagnose admin-ajax.php overload and apply the ranked fixes."
+ },
+ {
+  "slug": "how-to-speed-up-wordpress-site",
+  "title": "How to Speed Up Your WordPress Site: Complete Guide",
+  "date": "November 15, 2026",
+  "category": "Performance",
+  "excerpt": "Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast."
+ },
+ {
+  "slug": "wordpress-security-best-practices-2026",
+  "title": "10 Essential WordPress Security Best Practices for 2026",
+  "date": "November 16, 2026",
+  "category": "Security",
+  "excerpt": "Protect your WordPress site from hackers with these proven security measures — from firewalls to file permissions."
+ },
+ {
+  "slug": "how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide",
+  "title": "How to Fix Common WordPress Errors: A Complete Troubleshooting Guide",
+  "date": "November 16, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "WordPress powers over 40% of the web, but even the most reliable platform occasionally throws errors. Whether you're a beginner or a seasoned developer, knowing..."
+ },
+ {
+  "slug": "how-to-fix-wordpress-white-screen-of-death",
+  "title": "How to Fix the WordPress White Screen of Death (WSOD)",
+  "date": "November 17, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "The white screen of death is one of the most frustrating WordPress errors. Learn what causes it and step-by-step methods to fix it."
+ },
+ {
+  "slug": "how-to-migrate-your-wordpress-site-with-zero-downtime",
+  "title": "How to Migrate Your WordPress Site with Zero Downtime",
+  "date": "November 26, 2026",
+  "category": "Migration",
+  "excerpt": "Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a WordPress migration"
+ },
+ {
+  "slug": "woocommerce-not-working-common-issues-and-how-to-fix-them",
+  "title": "WooCommerce Not Working? Common Issues and How to Fix Them",
+  "date": "November 29, 2026",
+  "category": "WooCommerce",
+  "excerpt": "WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th..."
+ },
+ {
+  "slug": "how-to-secure-your-wordpress-site-against-hackers-in-2026",
+  "title": "How to Secure Your WordPress Site Against Hackers in 2026",
+  "date": "November 30, 2026",
+  "category": "Security",
+  "excerpt": "WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and r..."
+ },
+ {
+  "slug": "woocommerce-checkout-not-working-7-causes",
+  "title": "WooCommerce Checkout Not Working: 7 Causes and Fixes",
+  "date": "December 1, 2026",
+  "category": "WooCommerce",
+  "excerpt": "Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr."
+ },
+ {
+  "slug": "wordpress-speed-what-moved-core-web-vitals",
+  "title": "WordPress Speed: What Actually Moves Core Web Vitals",
+  "date": "December 1, 2026",
+  "category": "Performance",
+  "excerpt": "What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds."
+ },
+ {
+  "slug": "hacked-wordpress-site-cleanup-checklist",
+  "title": "Hacked WordPress Site Cleanup: Step-by-Step Checklist",
+  "date": "December 1, 2026",
+  "category": "Security",
+  "excerpt": "WordPress hacked? Isolate, preserve evidence, remove malware files and database injections, rotate credentials, delist and harden. A working checklist."
+ },
+ {
+  "slug": "wordpress-white-screen-of-death-90-minute-runbook",
+  "title": "WordPress White Screen of Death: A 90-Minute Runbook",
+  "date": "December 1, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help."
+ },
+ {
+  "slug": "higher-ed-pardot-shared-instance-governance",
+  "title": "Pardot Shared Instance Governance for Higher Ed",
+  "date": "December 1, 2026",
+  "category": "Marketing Automation",
+  "excerpt": "Run one Pardot org across colleges and schools without asset sprawl: business units, Marketing Data Sharing, naming standards, IP warm-up and audits."
+ },
+ {
+  "slug": "the-ultimate-wordpress-maintenance-checklist-for-website-owners",
+  "title": "The Ultimate WordPress Maintenance Checklist for Website Owners",
+  "date": "December 02, 2026",
+  "category": "Maintenance",
+  "excerpt": "WordPress maintenance is the ongoing process of monitoring, updating, securing, and optimizing a WordPress website to ensure it remains fast, f"
+ },
+ {
+  "slug": "ai-agents-for-marketing-ops",
+  "title": "AI Agents for Marketing Ops: Where They Help and Where They Break",
+  "excerpt": "AI agents for marketing ops: a production framework for classification, routing, enrichment, and content QA, with guardrails, fallbacks, and cost budgets.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "ai-content-workflows-2026",
+  "title": "AI Content Workflows in 2026: Drafting, Review Gates, and Brand Voice Control",
+  "excerpt": "How to build AI content workflows in 2026 with human review gates, brand voice controls, and gates you can prove contain the risk.",
+  "category": "Content Marketing",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "braze-canvas-lifecycle-campaigns",
+  "title": "Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement",
+  "excerpt": "Practitioner guide to Braze Canvas lifecycle campaigns: onboarding, winback and re-engagement with entry rules, branching, conversion tracking.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "braze-cross-channel-messaging",
+  "title": "Braze Cross-Channel Messaging: Push, Email, In-App, and Content Cards Together",
+  "excerpt": "How to coordinate Braze push, email, in-app and Content Cards: subscription states, channel routing, frequency caps and verification checks.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "braze-vs-hubspot-comparison",
+  "title": "Braze vs HubSpot: Choosing by Data Volume, Not by Feature List",
+  "excerpt": "Braze vs HubSpot by data volume, identity model and ownership, not feature checklists — with decision thresholds, cost modelling and verification steps.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "crm-data-quality-automation",
+  "title": "CRM Data Quality Automation: Dedupe, Enrichment, and Decay Monitoring",
+  "excerpt": "CRM data quality automation done properly: fuzzy match dedupe, enrichment waterfalls, decay monitoring, consent merge rules.",
+  "category": "CRM",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "hubspot-crm-data-hygiene",
+  "title": "HubSpot CRM Data Hygiene: Deduplication, Lifecycle Stages, and Owner Rules",
+  "excerpt": "HubSpot CRM data hygiene in practice: deduplication rules, conservative merges, lifecycle stage governance, owner assignment and verification.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "hubspot-lead-scoring-model",
+  "title": "HubSpot Lead Scoring: A Model That Sales Actually Trusts",
+  "excerpt": "Build a HubSpot lead scoring model sales trusts: fit and engagement rules, negative scoring, decay, MQL thresholds and score-distribution verification.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "hubspot-workflows-automation",
+  "title": "HubSpot Workflows: Branching, Re-enrollment, and Data Hygiene Rules",
+  "excerpt": "Configure HubSpot workflows correctly: if/then branching, delays, re-enrollment controls, suppression lists and data hygiene actions that keep CRM clean.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "lifecycle-email-journey-design",
+  "title": "Lifecycle Email Journey Design: 9 Journeys Every EdTech and E-commerce Brand Needs",
+  "excerpt": "The nine lifecycle email journeys every EdTech and e-commerce brand needs: entry rules, exits, frequency budgets, suppression matrix and verification.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "managed-it-services-checklist",
+  "title": "Managed IT Services Checklist: What a Real SLA Covers",
+  "excerpt": "A managed IT services checklist: what a real SLA covers, response and resolution targets, maintenance windows, reporting, and exit terms.",
+  "category": "Managed IT",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "marketing-automation-audit-guide",
+  "title": "Marketing Automation Audit: A 7-Day Diagnostic Framework",
+  "excerpt": "A marketing automation audit framework: a structured seven-day diagnostic covering deliverability, lifecycle, data quality, attribution and compliance.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "marketing-automation-roi-metrics",
+  "title": "Marketing Automation ROI: The Metrics That Survive a Board Review",
+  "excerpt": "Marketing automation ROI measured by incrementality against a control group: the metrics, formulas and reporting discipline that survive a board.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "marketing-ops-stack-integration",
+  "title": "Marketing Ops Stack Integration: CRM, ESP, and Automation on One Data Model",
+  "excerpt": "How to integrate your marketing ops stack: CRM, ESP, and automation on one data model with idempotent sync, consent, and replay safety.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "n8n-webhook-integration-guide",
+  "title": "n8n Webhook Integrations: Secure Endpoints, HMAC Validation, and Replay Safety",
+  "excerpt": "Build n8n webhook integrations that hold up in production: HMAC validation, idempotency, replay protection, rate limiting and secure endpoint setup.",
+  "category": "Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "n8n-workflow-automation-patterns",
+  "title": "n8n Workflow Patterns: Retries, Idempotency, and Error Workflows",
+  "excerpt": "n8n workflow patterns for production: idempotency keys, retry backoff, error workflows, dead-letter queues and execution retention that hold up under load.",
+  "category": "Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "pardot-engagement-studio",
+  "title": "Pardot Engagement Studio: Nurture Programs That Score and Route Correctly",
+  "excerpt": "Build Pardot Engagement Studio nurture programmes correctly: entry rules, behavioural branches, scoring discipline, completion actions and routing.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "pardot-salesforce-sync-architecture",
+  "title": "Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules",
+  "excerpt": "How the Pardot (Account Engagement) and Salesforce connector works: sync identity, field-level sync direction, conflict rules and verification steps.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-ampscript-guide",
+  "title": "AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling",
+  "excerpt": "Battle-tested AMPScript patterns: single-value lookups, null-safe conditionals, RaiseError guard rails, and the pre-send checks that stop blank personalisation.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-automation-studio-workflows",
+  "title": "SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts",
+  "excerpt": "How to run SFMC Automation Studio operationally: scheduled versus triggered automations, step dependencies, safe SQL ordering and failure alerting.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-data-model-best-practices",
+  "title": "SFMC Data Model Best Practices: Data Extensions, Sendable Relationships, Retention",
+  "excerpt": "Practitioner guide to SFMC data extensions: sendable relationships, 1:1 vs 1:N design, primary keys, nullable fields and retention that keep sends clean.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-einstein-ai-features",
+  "title": "SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice",
+  "excerpt": "How SFMC Einstein send-time optimisation and predictive scoring behave in production: prerequisites, holdout testing, score bands and honest measurement.",
+  "category": "AI & Personalisation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-email-deliverability",
+  "title": "SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules",
+  "excerpt": "How SFMC deliverability actually works: SAP configuration, dedicated vs shared IPs, a week-by-week warm-up schedule, and bounce and complaint thresholds.",
+  "category": "Deliverability",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-journey-builder-patterns",
+  "title": "SFMC Journey Builder Patterns That Scale Beyond 1 Million Contacts",
+  "excerpt": "How to architect SFMC journeys for millions of contacts: entry batching, pre-joined data, decision splits, re-entry rules and monitorable exit criteria.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-migration-from-legacy-esp",
+  "title": "Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation",
+  "excerpt": "How to migrate to SFMC from a legacy ESP safely: data keys, consent remediation, parallel run, IP warm-up and a rollback plan that actually rolls back.",
+  "category": "Migration",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-personalisation-at-scale",
+  "title": "Personalisation at Scale in SFMC: Dynamic Content Without Chaos",
+  "excerpt": "How to run dynamic content in SFMC without variant sprawl: rule inventories, pre-joined attributes, Einstein asset discipline and preview verification.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-sql-query-library",
+  "title": "SFMC SQL Query Library: The 12 Queries Every Admin Needs",
+  "excerpt": "The 12 SFMC SQL queries every admin needs: audience builds, engagement splits, suppression, send logs and retention, with verification steps for each.",
+  "category": "Data & SQL",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "sfmc-subscriber-management",
+  "title": "SFMC Subscriber Management: Status, Publication Lists, and Compliance",
+  "excerpt": "How SFMC subscriber status, publication lists and auto-suppression work together for GDPR and PECR compliance, with audit queries and verification steps.",
+  "category": "Marketing Automation",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "uptime-monitoring-best-practices",
+  "title": "Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages",
+  "excerpt": "Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, false positives, and verification steps you can implement.",
+  "category": "Monitoring",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "woocommerce-checkout-optimization",
+  "title": "WooCommerce Checkout Optimization: Fewer Fields, Fewer Abandoned Carts",
+  "excerpt": "WooCommerce checkout optimization: fewer fields, guest checkout, inline validation, faster payment. Real code, measured abandonment, fixes that convert.",
+  "category": "WooCommerce",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "woocommerce-performance-tuning",
+  "title": "WooCommerce Performance Tuning for 1000+ Order Stores",
+  "excerpt": "WooCommerce performance tuning at 1000+ orders/week: HPOS, Action Scheduler, autoloaded options, postmeta bloat, sessions table, and real SQL diagnostics.",
+  "category": "Performance",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "woocommerce-subscription-management",
+  "title": "WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery",
+  "excerpt": "WooCommerce subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.",
+  "category": "WooCommerce",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-accessibility-wcag",
+  "title": "WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners",
+  "excerpt": "WordPress accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.",
+  "category": "Accessibility",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-backup-strategy",
+  "title": "WordPress Backup Strategy: 3-2-1, Offsite, and Tested Restores",
+  "excerpt": "WordPress backup strategy: 3-2-1 copies, correct file and database scope, retention windows, offsite storage, and quarterly restore drills.",
+  "category": "Maintenance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-brute-force-protection",
+  "title": "WordPress Brute Force Protection: xmlrpc, REST, and Credential Stuffing",
+  "excerpt": "WordPress brute force protection: edge and server rate limits, disabling xmlrpc.php, REST user enumeration fixes, fail2ban, and log monitoring.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-cdn-setup-guide",
+  "title": "WordPress CDN Setup: Cache Rules, Images, Purge Strategy",
+  "excerpt": "Set up a CDN for WordPress correctly: cache rules, image offloading, cache-busting and purge strategy. Includes Cloudflare and BunnyCDN configuration examples.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-core-web-vitals-2026",
+  "title": "Core Web Vitals in 2026: LCP, INP & CLS for WordPress",
+  "excerpt": "A technical guide to Core Web Vitals in 2026: LCP, INP and CLS targets, how Google measures them, and practical WordPress fixes with real numbers.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-custom-plugin-development",
+  "title": "WordPress Custom Plugin Development: Hooks, Settings API, and Testing",
+  "excerpt": "How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.",
+  "category": "Development",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-database-optimization",
+  "title": "WordPress Database Optimization: Revisions & Indexes",
+  "excerpt": "Clean WordPress revisions, expired transients and bloated indexes. SQL commands, wp-cli scripts and safe schedules for trimming a large database.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-file-permissions-hardening",
+  "title": "WordPress File Permissions: The Hardening Guide for wp-content and uploads",
+  "excerpt": "WordPress file permissions: ownership and group strategy, 750/640 vs 755/644, wp-config protection, and blocking PHP in uploads.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-gutenberg-block-development",
+  "title": "Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat",
+  "excerpt": "Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, testing.",
+  "category": "Development",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-headless-nextjs",
+  "title": "Headless WordPress with Next.js: When It Makes Sense (and When It Does Not)",
+  "excerpt": "Headless WordPress with Next.js: the honest trade-offs, when it makes sense, when it does not, and the hidden costs.",
+  "category": "Development",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-hosting-migration-guide",
+  "title": "WordPress Hosting Migration: Complete Step-by-Step Guide",
+  "excerpt": "Migrate WordPress to new hosting step by step: inventory, backups, transfer methods, URL replacement, verification and go-live. Includes wp-cli and rsync commands.",
+  "category": "Migration",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-image-optimization",
+  "title": "WordPress Image Optimization: WebP/AVIF and Lazy Loading",
+  "excerpt": "Optimise WordPress images for Core Web Vitals: WebP and AVIF delivery, responsive srcset sizes, and lazy loading that protects LCP instead of delaying it.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-login-security-2fa",
+  "title": "WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts",
+  "excerpt": "WordPress login security: TOTP 2FA, WebAuthn passkeys, login rate limits at edge and server, and verification steps that prove they work.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-malware-removal-guide",
+  "title": "WordPress Malware Removal: A Complete Recovery Guide",
+  "excerpt": "WordPress malware removal runbook: contain, scan with WP-CLI, clean files and database, rotate credentials, then close the entry point.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-multisite-management",
+  "title": "WordPress Multisite at Scale: 200+ Sites Without Chaos",
+  "excerpt": "How to manage WordPress multisite networks of 200+ sites: infrastructure, staging, user governance, plugin rollout, update strategy, and monitoring.",
+  "category": "Infrastructure",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-php-version-upgrade",
+  "title": "WordPress PHP Version Upgrades: Compatibility and Rollback",
+  "excerpt": "Upgrade WordPress PHP safely: test on staging, audit plugin and theme compatibility, PHP 8.3 performance gains, and a rollback plan that takes minutes.",
+  "category": "Infrastructure",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-redis-object-caching",
+  "title": "Redis Object Caching for WordPress: Setup and Hit-Rate Tuning",
+  "excerpt": "Configure Redis object caching for WordPress and tune the hit rate: installation, persistent connections, eviction policy, key prefixes, groups, and monitoring.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-rest-api-development",
+  "title": "WordPress REST API Development: Authentication, Endpoints, and Rate Limits",
+  "excerpt": "WordPress REST API development: register_rest_route, permission callbacks, application passwords, rate limits, and verification steps.",
+  "category": "Development",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-security-checklist-2026",
+  "title": "WordPress Security Checklist for 2026: 34 Checks That Actually Matter",
+  "excerpt": "The 2026 WordPress security checklist that matters: 34 concrete checks across core, files, server and network, with commands, thresholds and verification.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-security-plugins-compared",
+  "title": "WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security",
+  "excerpt": "WordPress security plugins compared: Wordfence vs Sucuri vs Solid Security on firewall type, virtual patching, 2FA, passkeys and 2026 pricing.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-sql-injection-prevention",
+  "title": "SQL Injection in WordPress: How It Happens and How to Prevent It",
+  "excerpt": "SQL injection in WordPress plugins and themes: the $wpdb->prepare patterns that stop it, capability checks, and least-privilege database grants.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-staging-environment",
+  "title": "WordPress Staging Environments: Push/Pull Workflows That Never Leak to Production",
+  "excerpt": "WordPress staging environments done safely: environment guards, email interception, noindex, anonymised data, and push/pull rules.",
+  "category": "Workflow",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-support-sla-explained",
+  "title": "WordPress Support SLAs Explained: Response vs Resolution vs Restoration",
+  "excerpt": "WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, clock-pause rules, and what the fine print excludes.",
+  "category": "Support",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-theme-development-best-practices",
+  "title": "WordPress Theme Development Best Practices in 2026",
+  "excerpt": "WordPress theme development best practices in 2026: block themes, theme.json, proper enqueuing, escaping, child themes, and theme testing before handover.",
+  "category": "Development",
+  "date": "2026-12-02"
+ },
+ {
+  "slug": "wordpress-ttfb-optimization",
+  "title": "WordPress TTFB Optimization: Fix Slow Server Response",
+  "excerpt": "Fix slow WordPress TTFB: measure it, find the server-side and WordPress-specific causes, then apply nginx, PHP-FPM, Redis and database fixes tier by tier.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-update-management",
+  "title": "WordPress Update Management: Staging, Rollback, and Zero-Downtime Patching",
+  "excerpt": "WordPress update management done properly: staging first, security patching within 24-72 hours, WP-CLI rollback commands, and zero-downtime deploy steps.",
+  "category": "Maintenance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-waf-setup-guide",
+  "title": "WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection",
+  "excerpt": "WordPress WAF setup step by step: Cloudflare custom rules, rate limiting, bot protection, origin lock-down, and the curl checks that prove the rules fire.",
+  "category": "Security",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "wordpress-zero-downtime-migration",
+  "title": "Zero-Downtime WordPress Migration: DNS, Cutover, Rollback",
+  "excerpt": "How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a rollback path that actually works.",
+  "category": "Migration",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "connect-claude-to-wordpress-mcp-guide-2026",
+  "title": "Connect Claude to WordPress with MCP in 2026: The Complete Guide",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "Step-by-step setup of the WordPress Abilities API MCP Adapter so Claude can search, draft, and stage content through scoped, least-privilege tools."
+ },
+ {
+  "slug": "securing-wordpress-mcp-ai-agents-production",
+  "title": "Securing WordPress MCP for AI Agents in Production",
+  "date": "December 3, 2026",
+  "category": "Security",
+  "excerpt": "Least-privilege users, scoped OAuth, audit logging, and staging-first publishing for WordPress MCP servers connected to Claude."
+ },
+ {
+  "slug": "headless-and-multi-cms-claude-workflows",
+  "title": "Headless and Multi-CMS Content Workflows with Claude",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "Run one Claude workspace across WordPress, Sanity, Strapi, Webflow and Ghost with unified slugs, metadata, and a single audit trail."
+ },
+ {
+  "slug": "wordpress-claude-hubspot-salesforce-crm-integration",
+  "title": "WordPress, Claude, HubSpot and Salesforce: CRM Integration",
+  "date": "December 3, 2026",
+  "category": "CRM/CMS Sync",
+  "excerpt": "Bi-directional sync between WordPress forms, Claude, HubSpot and Salesforce with consent checks and audit-logged writes."
+ },
+ {
+  "slug": "how-to-get-cited-by-chatgpt-perplexity",
+  "title": "How to Get Cited by ChatGPT and Perplexity: A 2026 GEO Guide",
+  "date": "December 3, 2026",
+  "category": "AI/Automation",
+  "excerpt": "The AI-visibility audit method: citability structure, crawler access, and citation tracking that shows up in LLM answers."
+ },
+ {
+  "slug": "woocommerce-hpos-migration-playbook",
+  "title": "WooCommerce HPOS Migration: A Zero-Downtime Playbook",
+  "date": "December 3, 2026",
+  "category": "WooCommerce",
+  "excerpt": "Migrate a legacy WooCommerce store to HPOS without checkout risk: audit, staged cutover, test suite, rollback."
+ },
+ {
+  "slug": "wordpress-block-theme-migration",
+  "title": "Classic to Block Theme Migration: The Phased Sequence",
+  "date": "December 3, 2026",
+  "category": "WP Eng",
+  "excerpt": "Convert a classic theme to a block theme with SEO parity, page-builder content rebuilds, and a rollback path."
+ },
+ {
+  "slug": "wordpress-care-plans-2026",
+  "title": "WordPress Care Plans in 2026: What to Include and What to Charge",
+  "date": "December 3, 2026",
+  "category": "WP Eng",
+  "excerpt": "Tier design, scope guardrails, the monthly report that drives renewals, and retention playbooks for maintenance plans."
+ },
+ {
+  "slug": "email-deliverability-audit-2026",
+  "title": "Gmail and Yahoo 2026 Sender Rules: The Deliverability Checklist",
+  "date": "December 3, 2026",
+  "category": "CRM/CMS Sync",
+  "excerpt": "SPF, DKIM and DMARC audit steps, RFC 8058 unsubscribe implementation, and reputation recovery under bulk-sender rules."
+ },
+ {
+  "slug": "eaa-wcag-22-wordpress-guide",
+  "title": "The European Accessibility Act for WordPress Sites",
+  "date": "December 3, 2026",
+  "category": "Security",
+  "excerpt": "EAA scope, EN 301 549 v4.1.1, the audit protocol, and the fifteen WCAG 2.2 criteria that fail small-business sites most."
+ },
+ {
+  "slug": "wordpress-speed-optimization-15-proven-techniques-that-work",
+  "title": "WordPress Speed Optimization: 15 Proven Techniques That Work",
+  "date": "December 03, 2026",
+  "category": "Performance",
+  "excerpt": "Effective wordpress speed optimization isn’t a one‑click fix — it’s a systematic process that touches hosting, caching, images, database health"
+ },
+ {
+  "slug": "agentic-ai-workflows",
+  "title": "Agentic AI Workflows That Actually Pay for Themselves",
+  "date": "December 3, 2026",
+  "category": "AI & Automation Ops",
+  "excerpt": "Agentic AI Workflows That Actually Pay for Themselves"
+ },
+ {
+  "slug": "ai-content-workflows-governance",
+  "title": "AI Content Workflows with a Human Review Gate",
+  "date": "December 3, 2026",
+  "category": "WordPress Engineering",
+  "excerpt": "AI Content Workflows with a Human Review Gate"
+ },
+ {
+  "slug": "ai-search-optimization-geo-part2",
+  "title": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics",
+  "date": "December 3, 2026",
+  "category": "AI & Automation Ops",
+  "excerpt": "GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics"
+ },
+ {
+  "slug": "ai-support-chatbot-for-wordpress",
+  "title": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)",
+  "date": "December 3, 2026",
+  "category": "AI & Automation Ops",
+  "excerpt": "How to Add an AI Support Chatbot to WordPress (2026 Runbook)"
+ },
+ {
+  "slug": "braze-lifecycle-canvas-patterns",
+  "title": "Braze Lifecycle Canvas Patterns for Retention",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Braze Lifecycle Canvas Patterns for Retention"
+ },
+ {
+  "slug": "caching-cdn-configuration",
+  "title": "WordPress Caching and CDN Configuration: Complete Guide",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "WordPress Caching and CDN Configuration: Complete Guide"
+ },
+ {
+  "slug": "cold-email-sequence-automation",
+  "title": "Cold Email Sequence Automation That Stays Compliant",
+  "date": "December 3, 2026",
+  "category": "AI & Automation Ops",
+  "excerpt": "Cold Email Sequence Automation That Stays Compliant"
+ },
+ {
+  "slug": "crm-data-hygiene-audit",
+  "title": "CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe"
+ },
+ {
+  "slug": "custom-gpt-style-assistants",
+  "title": "Building Custom GPT-Style Assistants on Your Own Infrastructure",
+  "date": "December 3, 2026",
+  "category": "AI & Automation Ops",
+  "excerpt": "Building Custom GPT-Style Assistants on Your Own Infrastructure"
+ },
+ {
+  "slug": "database-backup-automation",
+  "title": "Backup Automation for WordPress: Offsite, Tested, Recoverable",
+  "date": "December 3, 2026",
+  "category": "Security & Maintenance",
+  "excerpt": "Backup Automation for WordPress: Offsite, Tested, Recoverable"
+ },
+ {
+  "slug": "email-deliverability-warm-up",
+  "title": "Dedicated IP Warm-Up and Recovery Playbook",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Dedicated IP Warm-Up and Recovery Playbook"
+ },
+ {
+  "slug": "hubspot-workflows-to-crm-sync",
+  "title": "HubSpot Workflows to CRM Sync Without Duplicate Records",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "HubSpot Workflows to CRM Sync Without Duplicate Records"
+ },
+ {
+  "slug": "malware-incident-response",
+  "title": "WordPress Malware Incident Response: The First 60 Minutes",
+  "date": "December 3, 2026",
+  "category": "Security & Maintenance",
+  "excerpt": "WordPress Malware Incident Response: The First 60 Minutes"
+ },
+ {
+  "slug": "marketo-engage-campaign-ops",
+  "title": "Marketo Engage Campaign Operations Checklist",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Marketo Engage Campaign Operations Checklist"
+ },
+ {
+  "slug": "pardot-account-engagement-migration",
+  "title": "Account Engagement (Pardot) Governance at Scale",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Account Engagement (Pardot) Governance at Scale"
+ },
+ {
+  "slug": "salesforce-crm-integration-patterns",
+  "title": "Salesforce CRM Integration Patterns That Do Not Break",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Salesforce CRM Integration Patterns That Do Not Break"
+ },
+ {
+  "slug": "sfmc-data-cloud-identity-resolution",
+  "title": "Salesforce Data Cloud Identity Resolution for Marketers",
+  "date": "December 3, 2026",
+  "category": "CRM & CMS Sync",
+  "excerpt": "Salesforce Data Cloud Identity Resolution for Marketers"
+ },
+ {
+  "slug": "wordpress-backup-strategy-guide",
+  "title": "WordPress Backup Strategy: 3-2-1, Tested Restores",
+  "date": "December 3, 2026",
+  "category": "Security & Maintenance",
+  "excerpt": "WordPress Backup Strategy: 3-2-1, Tested Restores"
+ },
+ {
+  "slug": "wordpress-core-web-vitals-guide",
+  "title": "Core Web Vitals 2026: LCP, INP and CLS in Field Data",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "Core Web Vitals 2026: LCP, INP and CLS in Field Data"
+ },
+ {
+  "slug": "wordpress-database-optimization-guide",
+  "title": "WordPress Database Optimization: Autoload, Revisions, Indexes",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "WordPress Database Optimization: Autoload, Revisions, Indexes"
+ },
+ {
+  "slug": "wordpress-file-permissions-guide",
+  "title": "WordPress File Permissions: The Correct Matrix",
+  "date": "December 3, 2026",
+  "category": "Security & Maintenance",
+  "excerpt": "WordPress File Permissions: The Correct Matrix"
+ },
+ {
+  "slug": "wordpress-hosting-migration-checklist",
+  "title": "WordPress Hosting Migration Checklist with Zero Data Loss",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "WordPress Hosting Migration Checklist with Zero Data Loss"
+ },
+ {
+  "slug": "wordpress-image-optimization-guide",
+  "title": "WordPress Image Optimization: WebP, AVIF and Responsive Sizes",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "WordPress Image Optimization: WebP, AVIF and Responsive Sizes"
+ },
+ {
+  "slug": "wordpress-login-security-2fa-guide",
+  "title": "WordPress Login Security and 2FA for Teams",
+  "date": "December 3, 2026",
+  "category": "Security & Maintenance",
+  "excerpt": "WordPress Login Security and 2FA for Teams"
+ },
+ {
+  "slug": "wordpress-php-version-upgrade-guide",
+  "title": "WordPress PHP Version Upgrade: The Safe Sequence",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "WordPress PHP Version Upgrade: The Safe Sequence"
+ },
+ {
+  "slug": "wordpress-redis-object-caching-guide",
+  "title": "Redis Object Caching for WordPress Multisite",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "Redis Object Caching for WordPress Multisite"
+ },
+ {
+  "slug": "wordpress-staging-environment-guide",
+  "title": "A WordPress Staging Environment That Matches Production",
+  "date": "December 3, 2026",
+  "category": "Performance & Migration",
+  "excerpt": "A WordPress Staging Environment That Matches Production"
+ },
+ {
+  "slug": "wordpress-seo-how-to-rank-higher-on-google-in-2026",
+  "title": "WordPress SEO: How to Rank Higher on Google in 2026",
+  "date": "December 04, 2026",
+  "category": "SEO",
+  "excerpt": "WordPress powers more than 40% of all websites on the internet, but simply installing the platform is not enough to earn traffic. Search engines reward sites th..."
+ },
+ {
+  "slug": "custom-wordpress-development-when-you-need-it-and-what-it-costs",
+  "title": "Custom WordPress Development: When You Need It and What It Costs",
+  "date": "December 4, 2026",
+  "category": "Development",
+  "excerpt": "When custom WordPress development beats an off-the-shelf theme: business logic, integrations, ownership, cost drivers, and the hire-vs-buy decision for 2026."
+ },
+ {
+  "slug": "how-to-choose-the-best-wordpress-hosting-for-your-website",
+  "title": "How to Choose the Best WordPress Hosting for Your Website",
+  "date": "December 05, 2026",
+  "category": "Hosting",
+  "excerpt": "Selecting the right <strong>wordpress hosting</strong> is one of the most consequential decisions you will make for your website. The host you choose directly i..."
+ },
+ {
+  "slug": "performance-audit-methodology",
+  "title": "A Repeatable WordPress Performance Audit Methodology",
+  "excerpt": "A repeatable WordPress performance audit: field and lab measurement, TTFB and waterfall analysis, impact-ranked changes, one at a time, re-measurement.",
+  "category": "Performance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "uptime-monitoring-alerting",
+  "title": "Uptime Monitoring and Alerting That Wakes You Before Clients Do",
+  "excerpt": "Uptime monitoring that catches failures first: multi-region checks, SSL and DNS expiry, transaction checks, escalation rules and status pages.",
+  "category": "Maintenance",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "how-to-diagnose-and-fix-wordpress-plugin-conflicts",
+  "title": "How to Diagnose and Fix WordPress Plugin Conflicts",
+  "date": "December 06, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "Few things are more frustrating for a site owner than watching a perfectly functional WordPress website suddenly break after installing a new plugin. In many ca..."
+ },
+ {
+  "slug": "wordpress-backup-best-practices-dont-lose-your-website",
+  "title": "WordPress Backup Best Practices: Don't Lose Your Website",
+  "date": "December 07, 2026",
+  "category": "Maintenance",
+  "excerpt": "If you run a WordPress site, you already know it powers more than 40% of the web. But popularity comes with risk. Whether you manage a personal blog, an e-comme..."
+ },
+ {
+  "slug": "wordpress-speed-optimization-indian-businesses",
+  "title": "WordPress Speed Optimization for Indian Businesses: Local Hosting, CDN & Core Web Vitals Guide",
+  "excerpt": "** wordpress speed optimization india",
+  "category": "**",
+  "date": "2026-12-03"
+ },
+ {
+  "slug": "setting-up-woocommerce-payment-gateways-complete-guide",
+  "title": "Setting Up WooCommerce Payment Gateways: Complete Guide",
+  "date": "December 08, 2026",
+  "category": "WooCommerce",
+  "excerpt": "Running a successful online store requires more than just great products and a sleek theme. At the heart of every e-commerce transaction sits your <strong>wooco..."
+ },
+ {
+  "slug": "wordpress-malware-removal-india",
+  "title": "WordPress Malware Removal for Indian Businesses: Cleanup, Hardening & India-Specific Threats",
+  "excerpt": "India-specific WordPress malware removal guide: CERT-In advisories, common attack vectors, cleanup workflow on Indian hosting, prevention stack with local tools, and expert rescue options.",
+  "category": "Security",
+  "date": "December 08, 2026"
+ },
+ {
+  "slug": "how-to-remove-malware-from-your-wordpress-site-step-by-step",
+  "title": "How to Remove Malware from Your WordPress Site: Step-by-Step",
+  "date": "December 09, 2026",
+  "category": "Security",
+  "excerpt": "<strong>If your WordPress site has been infected, every minute matters.</strong> Malware can steal customer data, destroy your SEO rankings, get your domain bla..."
+ },
+ {
+  "slug": "wordpress-error-establishing-database-connection",
+  "title": "Fix “Error Establishing a Database Connection” in WordPress: Causes, Repairs & Prevention",
+  "date": "December 09, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "<strong>Your whole site returns one white line and the admin panel is dead too.</strong> The 8 causes ranked by frequency, a 5-minute triage flow, table repair that does not lose content, and the prevention stack."
+ },
+ {
+  "slug": "how-to-fix-the-wordpress-http-500-internal-server-error",
+  "title": "How to Fix the WordPress HTTP 500 Internal Server Error",
+  "date": "December 10, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "Encountering a <strong>WordPress 500 error</strong> is one of the most frustrating experiences for website owners, developers, and visitors alike. Instead of yo..."
+ },
+ {
+  "slug": "fixing-error-establishing-a-database-connection-in-wordpress",
+  "title": "Fixing 'Error Establishing a Database Connection' in WordPress",
+  "date": "December 11, 2026",
+  "category": "Troubleshooting",
+  "excerpt": "Few issues are as disruptive as the sudden appearance of the <strong>wordpress database error</strong>. One moment your site is loading perfectly; the next, vis..."
+ },
+ {
+  "slug": "google-blacklisted-wordpress-site-recovery",
+  "title": "WordPress Site Blacklisted by Google: Recovery Guide",
+  "date": "December 11, 2026",
+  "category": "Security",
+  "excerpt": "Your WordPress site shows \"This site may be hacked\" in Google. Step-by-step recovery: verify the warning, clean the infection, pass the Search Console review, and prevent re-listing."
+ }
 ]
