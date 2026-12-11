@@ -1,0 +1,80 @@
+/* ==========================================================================
+   RelyStack — 40/60 image+text columns
+   Loaded AFTER the page stylesheet so it wins on specificity/order.
+   Rule: image column 40%, text column 60%, on both patterns used site-wide:
+     .wrap.split  -> art-frame sections (image may be left or right)
+     #architect/#about-section .split -> practice section (image left)
+   ========================================================================== */
+
+/* --- .wrap.split : copy + art-frame --- */
+.wrap.split{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  gap:clamp(24px,4vw,48px);
+  align-items:center;
+  min-width:0;
+}
+/* image-first variant: invert so the image stays 40% */
+.wrap.split:has(> .art-frame:first-child),
+.wrap.split:has(> img:first-child){
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+}
+.wrap.split > *{min-width:0}
+.wrap.split .art-frame{
+  width:100%;
+  max-width:none;
+  margin:0;
+  aspect-ratio:16/9;   /* matches the 1200x675 art assets - no crop */
+}
+.wrap.split .art-frame > img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+/* --- #architect / #about-section .split : image left, copy right --- */
+#architect .split,
+#about-section .split{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  gap:clamp(24px,4vw,48px);
+  align-items:center;
+}
+#architect .split > *,
+#about-section .split > *{min-width:0}
+#architect .split .arch-media,
+#about-section .split > img:first-child{width:100%}
+#architect .split img,
+#about-section .split img{
+  width:100%;
+  height:auto;
+  display:block;
+  object-fit:cover;
+}
+
+/* --- logo marks: never squash a non-square PNG into a square box --- */
+.ms-p-card img,
+.logo-cell img,
+.platform-wall img,
+.logos img{
+  max-width:100%;
+  object-fit:contain;
+}
+
+/* --- mobile: stack, image full width --- */
+@media (max-width:900px){
+  .wrap.split,
+  #architect .split,
+  #about-section .split{
+    grid-template-columns:1fr;
+    gap:32px;
+  }
+  .wrap.split > .art-frame,
+  #architect .split .arch-media,
+  #about-section .split > img:first-child{
+    width:100%;
+    max-width:none;
+    margin:0;
+  }
+}
