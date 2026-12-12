@@ -53,25 +53,25 @@
   }
 
   function apiLead(payload) {
-    // resolve base same way js/lp-lead.js does
-    function done(base) {
-      return fetch(base, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return {}; });
-    }
-    var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
-                location.port === '8088' || location.port === '8090';
-    if (local) return done('api/leads');
-    var seg = location.pathname.match(/^\/[^/]+\//);
-    fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-        return done(base ? base + '/api/leads' : 'api/leads');
-      })
-      .catch(function () { return done('api/leads'); });
+  // resolve base same way js/lp-lead.js does
+  function done(base) {
+    return fetch(base, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).catch(function () { return {}; });
+  }
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ||
+              location.port === '8088' || location.port === '8090';
+  if (local) return done('api/leads');
+  var seg = location.pathname.match(/^\/[^/]+\//);
+  return fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+      return done(base ? base + '/api/leads' : 'api/leads');
+    })
+    .catch(function () { return done('api/leads'); });
   }
 
   function attribution() {
