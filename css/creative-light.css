@@ -5,14 +5,14 @@
 
 :root {
   /* ---- LIGHT GROUND ---- */
-  --ground: #FAFAF9;           /* warm paper white */
-  --ground-alt: #F5F5F0;       /* subtle section band */
+  --ground: #F7F7F4;           /* warm paper white */
+  --ground-alt: #FAFAF7;       /* subtle section band */
   --ground-elevated: #FFFFFF;  /* cards, modals */
 
   /* ---- INK ---- */
-  --ink: #1A1A2E;              /* near-black, warm */
-  --ink-soft: #4A4A6A;         /* secondary text */
-  --ink-muted: #8B8B9E;        /* captions, meta */
+  --ink: #26251E;              /* near-black, warm */
+  --ink-soft: #5A5852;         /* secondary text */
+  --ink-muted: #807D72;        /* captions, meta */
 
   /* ---- BRAND SIGNAL (teal/forest kept, but as accent not background) ---- */
   --signal: #0D9488;           /* primary teal */
@@ -27,8 +27,8 @@
   --accent-sky: #38BDF8;       /* dev/tools sections */
 
   /* ---- LINES & SURFACES ---- */
-  --line: rgba(26, 26, 46, 0.06);      /* hairlines */
-  --line-strong: rgba(26, 26, 46, 0.12); /* cards, inputs */
+  --line: #E6E5E0;      /* hairlines */
+  --line-strong: #CFCDC4; /* cards, inputs */
   --surface: #FFFFFF;                   /* card bg */
   --surface-hover: #FAFAF9;             /* card hover */
 
@@ -42,22 +42,22 @@
   /* ---- SPACING (8px base, awwwards 4 moods) ---- */
   --mood-tight: 28px;
   --mood-normal: 56px;
-  --mood-airy: 96px;
+  --mood-airy: 80px;
   --mood-full: 34svh;
   --gutter: clamp(16px, 3vw, 32px);
 
   /* ---- TYPOGRAPHY (hallmark: two families max, display is active element) ---- */
-  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;  /* distinctive, geometric */
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;  /* distinctive, geometric */
   --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;          /* clean, readable */
   --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
 
   /* ---- SHADOWS (layered, not flat) ---- */
   --shadow-ring: 0 0 0 1px var(--line);
-  --shadow-card: 0 2px 8px rgba(26,26,46,0.04), 0 0 0 1px var(--line);
-  --shadow-elevated: 0 8px 24px rgba(26,26,46,0.07), 0 0 0 1px var(--line);
-  --shadow-deep: 0 16px 40px rgba(26,26,46,0.10), 0 0 0 1px var(--line);
-  --shadow-signal: 0 8px 24px var(--signal-glow), 0 0 0 1px rgba(13,148,136,0.12);
-  --shadow-signal-hover: 0 12px 32px var(--signal-glow), 0 0 0 1px rgba(13,148,136,0.18);
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-elevated: 0 0 0 1px var(--line-strong);
+  --shadow-deep: 0 0 0 1px var(--line-strong);
+  --shadow-signal: 0 0 0 1px rgba(13,148,136,0.25);
+  --shadow-signal-hover: 0 0 0 1px rgba(13,148,136,0.4);
 
   /* ---- RADIUS (one rule per nesting level) ---- */
   --radius-sm: 6px;
@@ -97,15 +97,16 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--ink);
-  font-weight: 700;
-  line-height: 1.05;
+  font-weight: 400;
+  line-height: 1.1;
   letter-spacing: -0.03em;
 }
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 400; }
+h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 500; }
 
-h1 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); }
-h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; }
-h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 600; }
-h4 { font-size: clamp(1.1rem, 1.4vw, 1.25rem); font-weight: 600; }
+
 
 p, li { max-width: 68ch; }
 
@@ -267,13 +268,12 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
 .lp-panel:hover, .lp-price:hover, .lp-step:hover {
   transform: translateY(-4px);
-  box-shadow: var(--shadow-elevated);
-  border-color: rgba(13, 148, 136, 0.2);
+  border-color: var(--signal);
 }
 
 .pain-cards {
@@ -294,7 +294,8 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   text-align: center;
   padding: var(--mood-normal) 0;
 }
-.proof-stat { padding: 16px; }
+.proof-stat { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.proof-stat:hover { transform: translateY(-4px); border-color: var(--signal); }
 .proof-stat .num { font-size: clamp(2.2rem, 3.5vw, 3rem); font-weight: 800; color: var(--signal); line-height: 1.1; margin-bottom: 8px; }
 .proof-stat .lbl { font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0.04em; color: var(--ink-muted); }
 
@@ -432,11 +433,12 @@ section[class*='hero'], header[class*='hero'], header.dir-hero, header.adv-hero 
   color: var(--ink) !important;
 }
 
-/* headings inside heroes: dark ink, display face */
+/* headings inside heroes: dark ink, display face, weight 400 editorial */
 .hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
 section[class*='hero'] h1, header[class*='hero'] h1 {
   color: var(--ink) !important;
   font-family: var(--font-display) !important;
+  font-weight: 400 !important;
   letter-spacing: -0.035em !important;
 }
 
@@ -540,4 +542,57 @@ pre, code, .code-block {
   background: var(--surface) !important;
   color: var(--ink) !important;
   border: 1px solid var(--line-strong) !important;
+}
+
+
+/* ==========================================================================
+   FINAL OVERRIDES — Cursor spec, wins cascade over any earlier stylesheet
+   ========================================================================== */
+.proof-stat, .proof-stat:hover {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: none !important;
+  padding: 16px;
+}
+.proof-stat:hover { border-color: var(--signal) !important; }
+.proof-stat .num { color: var(--signal) !important; }
+.proof-stat .lbl { color: var(--ink-muted) !important; }
+
+/* Cards: hairline-only (Cursor spec — no drop shadows) */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  box-shadow: none !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal) !important;
+  transform: translateY(-4px);
+}
+
+/* Hero bands: warm cream, never dark */
+.hero, .ads-hero, .lp-hero, .page-header,
+section[class*='hero'], header[class*='hero'] {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+
+/* Display headings: weight 400 editorial voice */
+.hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
+section[class*='hero'] h1, header[class*='hero'] h1 {
+  font-weight: 400 !important;
+}
+
+/* Code surfaces: JetBrains Mono, dark block (developer identity) */
+pre, code, .code-block {
+  font-family: var(--font-mono);
+  background: #1E1E2E;
+  color: #CDD6F4;
+}
+
+/* Form controls: 8px radius, 44px min height (touch target) */
+input, select, textarea {
+  border-radius: var(--radius-md) !important;
+  min-height: 44px;
 }
