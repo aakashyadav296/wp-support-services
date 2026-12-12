@@ -101,10 +101,11 @@ h1, h2, h3, h4, h5, h6 {
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
-h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); text-wrap: balance; }
+h2, h3, h4 { text-wrap: balance; }
 h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
 h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 400; }
-h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 500; }
+h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 600; }
 
 
 
@@ -119,7 +120,7 @@ p, li { max-width: 68ch; }
   color: var(--ink-muted);
 }
 
-.stat, .proof-line b, .num, [data-tabular] {
+.stat, .proof-line b, .num, [data-tabular], .proof-stat .num, .fact-row .fact b, table td, .price, .amount {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
@@ -160,7 +161,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   grid-column: 2 / span 10;
   font-size: clamp(1.25rem, 2.2vw, 1.85rem);
   line-height: 1.2;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-soft);
 }
@@ -220,8 +221,8 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   font-weight: 600;
   font-size: 0.95rem;
   line-height: 1.4;
-  border-radius: var(--radius-md);
-  padding: 14px 28px;
+  border-radius: var(--radius-pill);  /* pill CTA = Apple rule 2 */
+  padding: 14px 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -244,6 +245,16 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   transform: translateY(-2px);
 }
 .btn-primary:active { transform: translateY(0); }
+.btn[disabled], .btn[aria-disabled="true"], .btn.is-loading {
+  opacity: 0.6; cursor: not-allowed; transform: none !important;
+}
+.btn.is-loading::after {
+  content: ''; width: 12px; height: 12px;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; display: inline-block;
+  animation: btn-spin 0.6s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
 
 .btn-ghost, .btn-secondary {
   background: transparent;
@@ -471,6 +482,7 @@ section[class*='hero'] h1, header[class*='hero'] h1 {
   letter-spacing: 0.01em !important;
   font-weight: 600 !important;
   font-size: 0.95rem !important;
+  display: inline;
 }
 
 /* nav: light bar on light ground */
@@ -595,4 +607,87 @@ pre, code, .code-block {
 input, select, textarea {
   border-radius: var(--radius-md) !important;
   min-height: 44px;
+}
+
+
+/* ==========================================================================
+   SYNTHESIS — b-end-design-system + Apple + Cursor + hallmark, 2026-12-12
+   ========================================================================== */
+
+/* BADGES: 80% light bg, dark text, never rainbow (b-end EP2 golden rule) */
+.tag, .badge, .pill, [class*="badge"], [class*="pill"] {
+  background: color-mix(in oklab, var(--signal-soft) 80%, white);
+  color: var(--signal-strong) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+.tag--neutral, [class*="badge-neutral"] {
+  background: var(--surface-hover);
+  color: var(--ink-soft) !important;
+}
+
+/* CARDS: flat, 0.5px micro-border, no shadow (b-end EP5) */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  border-width: 0.5px;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal) !important;
+}
+
+/* FORM SEMANTICS (b-end EP25): correct control defaults */
+input[type="radio"] { accent-color: var(--signal); }
+input[type="checkbox"] { accent-color: var(--signal); }
+.switch, [class*="switch"] { position: relative; }
+.switch input, [class*="switch"] input {
+  position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+}
+.switch::after, [class*="switch"]::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: calc(100% - 4px); height: calc(100% - 4px);
+  background: var(--surface-hover); border-radius: var(--radius-pill);
+  transition: background var(--dur) var(--ease);
+  pointer-events: none;
+}
+.switch:has(input:checked)::after, [class*="switch"]:has(input:checked)::after {
+  background: var(--signal);
+}
+
+/* RTL logical arrows (b-end EP51/54) */
+[dir="rtl"] .arrow-link svg { transform: scaleX(-1); }
+[dir="rtl"] .arrow-link:hover svg { transform: translateX(-4px) scaleX(-1); }
+
+/* LOADING / EMPTY / ERROR (b-end EP30/32) */
+[aria-busy="true"] { cursor: progress; }
+.empty-state, [class*="empty-state"] {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ink-muted);
+}
+.empty-state .empty-cta {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--signal);
+  font-weight: 600;
+}
+
+/* NUMERIC INPUTS without spin buttons (b-end EP36) */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[inputmode="numeric"], input[inputmode="tel"] { font-variant-numeric: tabular-nums; }
+
+
+/* ==========================================================================
+   PILL CTA OVERRIDE — all .cta / .nav-cta variants (Apple rule 2)
+   ========================================================================== */
+a.cta, button.cta, .nav-cta, .btn, .btn-primary, .ads-hero-cta, .teams-btn {
+  border-radius: var(--radius-pill) !important;
+}
+.cta.blue, .cta.outline-w, .cta.outline-w.wps-open-chat, .nav-cta {
+  border-radius: var(--radius-pill) !important;
 }
