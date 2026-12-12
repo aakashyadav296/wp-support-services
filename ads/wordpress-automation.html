@@ -33,6 +33,566 @@
 <script src="../js/support.js?v=20261212e"></script>
 <script src="../js/analytics.js?v=20261212c" defer></script>
 <script>(function(){'use strict';function addSkipLink(){if(document.querySelector('.skip-link'))return;var skip=document.createElement('a');skip.className='skip-link';skip.href='#architect';skip.textContent='Skip to main content';skip.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui;z-index:10000;text-decoration:none;border-radius:0 0 8px 8px;transition:left .2s ease';skip.addEventListener('focus',function(){skip.style.left='0';skip.style.top='0';skip.style.width='auto';skip.style.height='auto';skip.style.overflow='visible';});skip.addEventListener('blur',function(){skip.style.left='-9999px';});document.body.insertBefore(skip,document.body.firstChild);var target=document.querySelector('section[id="architect"],article,main,.wrap,body');if(target&&target.id)skip.href='#'+target.id;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSkipLink);else addSkipLink();})();</script>
+<style>
+/* ==========================================================================
+   DESIGN SYSTEM IMPROVEMENTS — Applied from Linear/Stripe/Vercel patterns
+   Adapted to RelyStack teal/forest brand colors
+   ========================================================================== */
+
+:root {
+  /* Brand colors (existing) */
+  --brand-teal: #0D9488;
+  --brand-teal-dark: #0B7A70;
+  --brand-forest: #0F5132;
+  --brand-forest-dark: #0A3622;
+  --brand-slate: #0F172A;
+  --brand-mist: #F8FAFC;
+  
+  /* Design system additions */
+  --ds-text-primary: #0F172A;
+  --ds-text-secondary: #334155;
+  --ds-text-muted: #64748B;
+  --ds-text-inverse: #F8FAFC;
+  
+  --ds-bg-primary: #FFFFFF;
+  --ds-bg-secondary: #F8FAFC;
+  --ds-bg-tertiary: #F1F5F9;
+  --ds-bg-dark: #0F172A;
+  
+  --ds-border-subtle: rgba(15, 23, 42, 0.06);
+  --ds-border-standard: rgba(15, 23, 42, 0.12);
+  --ds-border-strong: rgba(15, 23, 42, 0.20);
+  --ds-border-brand: rgba(13, 148, 136, 0.30);
+  
+  /* Shadow system (adapted from Stripe's blue-tinted + Vercel's layered approach) */
+  --ds-shadow-ring: 0 0 0 1px rgba(15, 23, 42, 0.06);
+  --ds-shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ds-shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --ds-shadow-elevated: 0 12px 28px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  --ds-shadow-deep: 0 20px 40px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.04);
+  
+  /* Brand shadow (teal-tinted, adapted from Stripe's blue-tinted) */
+  --ds-shadow-brand: 0 12px 28px rgba(13, 148, 136, 0.15), 0 0 0 1px rgba(13, 148, 136, 0.10);
+  --ds-shadow-brand-hover: 0 16px 36px rgba(13, 148, 136, 0.20), 0 0 0 1px rgba(13, 148, 136, 0.15);
+  
+  /* Typography (adapted from Linear/Vercel/Stripe) */
+  --ds-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  
+  /* Spacing (8px base from all three systems) */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-space-7: 28px;
+  --ds-space-8: 32px;
+  --ds-space-10: 40px;
+  --ds-space-12: 48px;
+  --ds-space-16: 64px;
+  --ds-space-20: 80px;
+  --ds-space-24: 96px;
+  
+  /* Border radius */
+  --ds-radius-sm: 4px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-xl: 12px;
+  --ds-radius-2xl: 16px;
+  --ds-radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY — Adapted from Linear (510 weight), Stripe (300 weight), Vercel (400/500/600)
+   ========================================================================== */
+
+h1 {
+  font-family: var(--ds-font-sans);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ds-text-primary);
+}
+
+h2 {
+  font-family: var(--ds-font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ds-text-primary);
+}
+
+h3 {
+  font-family: var(--ds-font-sans);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ds-text-primary);
+}
+
+h4, h5, h6 {
+  font-family: var(--ds-font-sans);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ds-text-secondary);
+}
+
+p, li, td, th {
+  font-family: var(--ds-font-sans);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ds-text-secondary);
+  font-size: 16px;
+}
+
+.small, .muted, .caption {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ds-text-muted);
+}
+
+.lead {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ds-text-secondary);
+  font-weight: 400;
+}
+
+/* Display headlines with negative tracking (adapted from Linear/Vercel) */
+.display-hero, .hero h1, .page-header h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.display-large, .section h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* ==========================================================================
+   BUTTON SYSTEM — Adapted from Linear (translucent), Stripe (purple primary), Vercel (shadow-bordered)
+   ========================================================================== */
+
+.btn, .btn-primary, .btn-secondary, .btn-ghost, .teams-btn, .cta, .ads-hero-cta {
+  font-family: var(--ds-font-sans);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4;
+  border-radius: var(--ds-radius-md);
+  padding: 12px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 150ms ease;
+  white-space: nowrap;
+}
+
+/* Primary - Brand teal (adapted from Stripe's purple primary) */
+.btn-primary, .cta, .ads-hero-cta, .teams-btn {
+  background: linear-gradient(135deg, var(--brand-teal), var(--brand-teal-dark));
+  color: var(--ds-text-inverse);
+  border: none;
+  box-shadow: var(--ds-shadow-brand);
+}
+
+.btn-primary:hover, .cta:hover, .ads-hero-cta:hover, .teams-btn:hover {
+  background: linear-gradient(135deg, var(--brand-teal-dark), var(--brand-forest));
+  box-shadow: var(--ds-shadow-brand-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active, .cta:active {
+  transform: translateY(0);
+  box-shadow: var(--ds-shadow-brand);
+}
+
+/* Ghost - Translucent white (adapted from Linear's ghost buttons) */
+.btn-ghost, .teams-btn.secondary {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--ds-text-primary);
+  border: 1px solid var(--ds-border-standard);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover, .teams-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--ds-border-brand);
+  color: var(--brand-teal);
+}
+
+/* Secondary - Outlined brand (adapted from Stripe's ghost) */
+.btn-secondary {
+  background: transparent;
+  color: var(--brand-teal);
+  border: 1px solid var(--ds-border-brand);
+}
+
+.btn-secondary:hover {
+  background: rgba(13, 148, 136, 0.05);
+  border-color: var(--brand-teal);
+}
+
+/* Pill badge (adapted from Vercel/Linear) */
+.pill, .art-chip, .art-chip *, .lp-badge, .cat-tag, .tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--ds-radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  border: 1px solid var(--ds-border-standard);
+  background: var(--ds-bg-primary);
+  color: var(--ds-text-secondary);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   CARD SYSTEM — Adapted from Linear (translucent), Stripe (blue-tinted shadows), Vercel (shadow-as-border)
+   ========================================================================== */
+
+.card, .service-card, .pain-card, .lp-card, .lp-panel, .lp-price, .lp-step, .adv-tool-card, .proof-stat {
+  background: var(--ds-bg-primary);
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid var(--ds-border-standard);
+  box-shadow: var(--ds-shadow-card);
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+}
+
+.card:hover, .service-card:hover, .pain-card:hover, .lp-card:hover, .lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  box-shadow: var(--ds-shadow-elevated);
+  border-color: var(--ds-border-brand);
+  transform: translateY(-2px);
+}
+
+/* Pain cards specific (adapted from catalog pattern) */
+.pain-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ds-space-6);
+  margin-top: var(--ds-space-8);
+}
+
+.pain-card {
+  padding: var(--ds-space-7);
+  display: flex;
+  flex-direction: column;
+}
+
+.pain-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--brand-teal-dark);
+  margin: 0 0 var(--ds-space-3);
+  flex-shrink: 0;
+}
+
+.pain-card p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ds-text-secondary);
+  flex: 1;
+  margin: 0;
+}
+
+/* Proof line (catalog pattern) */
+.proof-line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-6);
+  text-align: center;
+  padding: var(--ds-space-8) 0;
+}
+
+.proof-stat {
+  padding: var(--ds-space-4);
+}
+
+.proof-stat .num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--brand-teal);
+  line-height: 1.1;
+  margin-bottom: var(--ds-space-2);
+}
+
+.proof-stat .lbl {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-text-muted);
+}
+
+/* ==========================================================================
+   FORM SYSTEM — Adapted from Linear (translucent inputs), Stripe (focus states), Vercel (focus rings)
+   ========================================================================== */
+
+input, select, textarea {
+  font-family: var(--ds-font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ds-text-primary);
+  background: var(--ds-bg-primary);
+  border: 1px solid var(--ds-border-standard);
+  border-radius: var(--ds-radius-md);
+  padding: 12px 16px;
+  width: 100%;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand-teal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: var(--ds-text-muted);
+}
+
+label {
+  font-family: var(--ds-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ds-text-primary);
+  margin-bottom: 6px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   LAYOUT & SPACING — 8px base grid from all three systems
+   ========================================================================== */
+
+.section {
+  padding: var(--ds-space-16) 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--ds-space-6);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--ds-space-12);
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: var(--ds-space-8);
+  }
+}
+
+.art-frame {
+  aspect-ratio: 16/10;
+  border-radius: var(--ds-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--ds-shadow-elevated);
+}
+
+.art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.art-chips {
+  display: flex;
+  gap: var(--ds-space-2);
+  margin-top: var(--ds-space-4);
+}
+
+/* ==========================================================================
+   HEADER & NAV — Adapted from Linear (dark sticky), Stripe (clean), Vercel (sticky white)
+   ========================================================================== */
+
+.page-header {
+  padding: var(--ds-space-16) 0 var(--ds-space-10);
+  text-align: center;
+  background: radial-gradient(ellipse at top, rgba(13, 148, 136, 0.08), transparent 60%);
+}
+
+.page-header .container {
+  max-width: 800px;
+}
+
+.page-header h1 {
+  margin-bottom: var(--ds-space-3);
+}
+
+.page-header .lead {
+  max-width: 640px;
+  margin: 0 auto var(--ds-space-7);
+}
+
+.teams-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--ds-space-4);
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   FOOTER — Consistent across all pages
+   ========================================================================== */
+
+.footer {
+  background: var(--ds-bg-dark);
+  border-top: 1px solid var(--ds-border-standard);
+  padding: var(--ds-space-12) 0 var(--ds-space-6);
+  margin-top: var(--ds-space-16);
+}
+
+.footer-brand-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+}
+
+.footer-tagline {
+  color: var(--ds-text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 42ch;
+  margin-top: var(--ds-space-4);
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-nav a {
+  color: var(--ds-text-muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-nav a:hover {
+  color: var(--brand-teal);
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ds-text-muted);
+  border-top: 1px solid var(--ds-border-standard);
+  padding-top: var(--ds-space-5);
+  margin-top: var(--ds-space-8);
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  padding: 12px 18px;
+  background: var(--brand-teal);
+  color: var(--ds-text-inverse);
+  font: 600 14px/1.4 var(--ds-font-sans);
+  z-index: 10000;
+  border-radius: 0 0 8px 8px;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE — Breakpoints from all three systems
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; gap: var(--ds-space-8); }
+  .pain-cards { grid-template-columns: 1fr; gap: var(--ds-space-4); }
+  .proof-line { grid-template-columns: repeat(2, 1fr); gap: var(--ds-space-4); }
+  .lp-grid, .lp-prices, .lp-steps, .lp-two { grid-template-columns: 1fr; }
+  .page-header { padding: var(--ds-space-10) 0 var(--ds-space-6); }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ds-space-16: 48px;
+    --ds-space-12: 32px;
+    --ds-space-8: 24px;
+  }
+  .container { padding: 0 var(--ds-space-4); }
+  .page-header h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  .display-hero { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+  .btn, .btn-primary, .btn-secondary, .btn-ghost { padding: 14px 20px; font-size: 16px; min-height: 48px; }
+  .pain-card { padding: var(--ds-space-5); }
+  .proof-stat .num { font-size: 1.75rem; }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY — Focus states, reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+*:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+
+@media print {
+  .btn, .teams-btn, .cta, .ads-hero-cta, .skip-link, .footer-nav a { display: none !important; }
+  .section { page-break-inside: avoid; }
+}
+
+</style>
 </head>
 <body>
 
@@ -60,7 +620,7 @@
           <ul class="list" style="margin:0 0 22px;padding-left:20px;color:#3a3a3c;font-size:.95rem;line-height:1.6;">
             <li>Core/plugin auto-updates with rollback</li><li>Staging→prod deploy pipelines</li><li>Automated backup verification</li><li>Drift detection & remediation</li>
           </ul>
-          <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn" style="display:inline-block;background:#0D9488;color:#fff;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;font-size:.95rem;">Chat on Teams</a>
+          <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn" style="display:inline-block;background:#0D9488;color:#fff;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;font-size:.95rem;;box-shadow:0 12px 28px rgba(13,148,136,0.15),0 0 0 1px rgba(13,148,136,0.10);background:linear-gradient(135deg,#0D9488,#0B7A70)">Chat on Teams</a>
         </div>
         <div class="art-frame on-light" style="aspect-ratio:16/10;">
           <img src="../img/hero-flow.jpg" alt="WordPress Automation That Runs While You Sleep" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:24px;">
@@ -75,19 +635,19 @@
     <div class="container">
       <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;text-align:center;">Why teams automate with RelyStack</h2>
       <p style="text-align:center;color:#515154;margin:0 auto 32px;max-width:640px;">Manual WordPress ops don't scale. We eliminate the three time sinks.</p>
-      <div class="pain-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;">
+      <div class="pain-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;;box-shadow:0 4px 12px rgba(15,23,42,0.08),0 0 0 1px rgba(15,23,42,0.04);border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#FFFFFF">
         
-        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;;box-shadow:0 4px 12px rgba(15,23,42,0.08),0 0 0 1px rgba(15,23,42,0.04);border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#FFFFFF">
           <h3 style="margin:0 0 12px;color:#0B7A70;">Update Roulette</h3>
           <p style="color:#334155;line-height:1.6;margin:0;">Manual updates break sites. We test in staging, auto-rollback on failure, zero-downtime deploys.</p>
         </div>
         
-        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;;box-shadow:0 4px 12px rgba(15,23,42,0.08),0 0 0 1px rgba(15,23,42,0.04);border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#FFFFFF">
           <h3 style="margin:0 0 12px;color:#0B7A70;">Backup Theater</h3>
           <p style="color:#334155;line-height:1.6;margin:0;">Backups that don't restore are useless. We verify every backup with test restores — automated.</p>
         </div>
         
-        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;;box-shadow:0 4px 12px rgba(15,23,42,0.08),0 0 0 1px rgba(15,23,42,0.04);border:1px solid rgba(15,23,42,0.12);border-radius:12px;background:#FFFFFF">
           <h3 style="margin:0 0 12px;color:#0B7A70;">Config Drift</h3>
           <p style="color:#334155;line-height:1.6;margin:0;">Prod ≠ staging = surprise bugs. We detect drift nightly and auto-remediate or alert.</p>
         </div>
