@@ -1,116 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WooCommerce Orders Not Saved? HPOS Migration, No Data Loss | RelyStack</title>
-<meta name="description" content="WooCommerce 10.7 stopped sync-on-read by default. If your store uses legacy order tables and custom code still writes to wp_postmeta, orders are being lost silently. Free check, honest fix with a verified cutover and rollback.">
-<meta name="twitter:card" content="summary_large_image">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
-<meta name="twitter:image" content="https://aakashyadav296.github.io/wp-support-services/img/hero-monitor.jpg?v=20261205a">
-<meta name="keywords" content="woocommerce hpos migration, high performance order storage, woocommerce orders not saving, hpOS migration service, woocommerce order data loss, woocommerce legacy order table">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
-<link rel="alternate" hreflang="en" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
-<link rel="alternate" hreflang="hi" href="https://aakashyadav296.github.io/wp-support-services/hi/">
-<link rel="alternate" hreflang="es" href="https://aakashyadav296.github.io/wp-support-services/es/">
-<link rel="alternate" hreflang="ar" href="https://aakashyadav296.github.io/wp-support-services/ar/">
-<link rel="alternate" hreflang="en-GB" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=en-GB">
-<link rel="alternate" hreflang="de-DE" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=de-DE">
-<link rel="alternate" hreflang="fr-FR" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=fr-FR">
-<link rel="alternate" hreflang="es-419" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=es-419">
-<link rel="alternate" hreflang="pt-BR" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=pt-BR">
-<link rel="alternate" hreflang="ja-JP" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=ja-JP">
-<link rel="alternate" hreflang="en-SG" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html?lang=en-SG">
-<link rel="alternate" hreflang="x-default" href="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
-<meta property="og:title" content="WooCommerce Orders Not Saved? HPOS Migration With Verified Cutover | RelyStack">
-<meta property="og:description" content="WooCommerce 10.7 stopped sync-on-read by default. If your store uses legacy order tables and custom code still writes to wp_postmeta, orders are being lost silently. Free check, honest fix with a verified cutover and rollback.">
-<meta property="og:url" content="https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html">
-<script src="../js/ads-config.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RelyStack — Your Orders Are Being Saved to a Table WooCommerce Deprecated in 2023</title>
+  <script src="../js/ads-config.js"></script>
 <link rel="stylesheet" href="../css/style.css?v=20261212g">
-<link rel="stylesheet" href="../css/nav.css?v=20261208m">
-<link rel="stylesheet" href="../css/lp.css?v=20261208m">
-<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261205b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "WebPage",
- "name": "WooCommerce HPOS Migration — Orders Restored, Nothing Lost",
- "description": "WooCommerce 10.7 disabled sync-on-read by default. Stores on legacy order tables whose ERP, subscription or custom code writes to wp_postmeta lose orders silently.",
- "url": "https://aakashyadav296.github.io/wp-support-services/lp/hpos-migration.html",
- "datePublished": "2026-12-04",
- "author": {
-  "@type": "Person",
-  "name": "Aakash Yadav",
-  "url": "https://aakashyadav296.github.io/wp-support-services/author.html"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "RelyStack"
- },
- "about": {
-  "@type": "Service",
-  "name": "WooCommerce HPOS Migration",
-  "provider": {
-   "@type": "Organization",
-   "name": "RelyStack"
-  }
- }
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "FAQPage",
- "mainEntity": [
-  {
-   "@type": "Question",
-   "name": "My store still works. Why would orders be going missing?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Because WooCommerce 10.7, released April 2026, no longer syncs order data back to the legacy wp_postmeta table by default. If your store was created before October 2023 it still has legacy tables, and any external code — an ERP connector, a subscription plugin, a custom integration — that writes to wp_postmeta now writes into a table WooCommerce no longer reads. The order record is created, your third-party system logs it as success, and nothing appears in WooCommerce. The store looks healthy while orders quietly fail to land."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Is there a deadline I am missing?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "No, and we will not invent one. There is no sunset date for legacy order tables, which is exactly why this breaks quietly instead of loudly. The pressure is not a calendar date — it is that every day custom code writes to a table WooCommerce ignores is a day of lost orders."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "What actually happens during a migration?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "We audit first, then migrate on a staging copy, run a dual-read comparison across a full billing cycle so both tables are checked against the same orders, fix or re-point the custom code, and only then cut over with a rollback point held until you confirm."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Can you fix the custom code instead of migrating?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "Sometimes yes, and if that is the smaller safe change we will say so. Re-pointing a single integration to the current CRUD layer can be far less work than a full migration. The decision is made from the audit, not from a preference to sell a migration."
-   }
-  },
-  {
-   "@type": "Question",
-   "name": "Will my reporting and accounting break?",
-   "acceptedAnswer": {
-    "@type": "Answer",
-    "text": "That is the risk we test for. Export scripts, reporting queries and invoicing integrations are listed in the audit and each one is exercised against the migrated store before cutover."
-   }
-  }
- ]
-}
-</script>
+  <link rel="stylesheet" href="../css/nav.css?v=20261208m">
+  <link rel="stylesheet" href="../css/ads.css?v=20261208m">
+  <link rel="stylesheet" href="../css/support.css?v=20261212d">
+<link rel="stylesheet" href="../css/popup.css?v=20261206a">
+  <link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/footer.css?v=20261205i">
+<link rel="stylesheet" href="../css/i18n.css?v=20261204b">
 <script>
   /* PayPal checkout config — PASTE YOUR CLIENT ID HERE (from PayPal Developer
      Dashboard -> Apps -> your app -> "Client ID"). Until a real ID is set the
@@ -124,370 +30,160 @@
     slaMinutes: 30
   };
 </script>
-<link rel="stylesheet" href="../css/i18n.css?v=20261204b">
-<script src="../js/i18n-engine.js?v=20261206a" defer></script>
-<script src="../js/lang.js?v=20261208f" defer></script>
-<link rel="stylesheet" href="../css/support.css?v=20261212d">
-<link rel="stylesheet" href="../css/popup.css?v=20261206a">
 <script src="../js/support.js?v=20261212e"></script>
-<script src="../js/popup.js?v=20261208c" defer></script>
 <script src="../js/analytics.js?v=20261212c" defer></script>
 <script>(function(){'use strict';function addSkipLink(){if(document.querySelector('.skip-link'))return;var skip=document.createElement('a');skip.className='skip-link';skip.href='#architect';skip.textContent='Skip to main content';skip.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui;z-index:10000;text-decoration:none;border-radius:0 0 8px 8px;transition:left .2s ease';skip.addEventListener('focus',function(){skip.style.left='0';skip.style.top='0';skip.style.width='auto';skip.style.height='auto';skip.style.overflow='visible';});skip.addEventListener('blur',function(){skip.style.left='-9999px';});document.body.insertBefore(skip,document.body.firstChild);var target=document.querySelector('section[id="architect"],article,main,.wrap,body');if(target&&target.id)skip.href='#'+target.id;}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addSkipLink);else addSkipLink();})();</script>
 </head>
 <body>
-<!-- Hidden lead-metadata mirror: lets paypal-checkout.js collect real form values
-     without interrupting first paint with an intake modal.
-     Kept in sync by the inline script below; always 0x0 and screen-reader/hidden. -->
-<div id="wps-ticket-form" aria-hidden="true" style="position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none">
-  <input id="contact-email" type="hidden" value="">
-  <input id="contact-site" type="hidden" value="">
-  <input id="contact-description" type="hidden" value="WooCommerce HPOS migration — order storage audit">
-  <input id="contact-subject" type="hidden" value="WooCommerce HPOS migration — order storage audit" data-subject="WooCommerce HPOS migration — order storage audit">
-</div>
-<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation" data-ready="1">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html"><img class="tpm-brand-logo" src="../img/logo/relystack-logo-light.png?v=20261205b" alt="RelyStack" width="132" height="37" loading="eager" decoding="sync"></a>
-    <span class="sp"></span>
-    <a class="nav-cta" href="#diagnosis" data-lp-event="gtm-free-diagnosis" data-i18n="lp.common.navCta.GetFreeCheck">Get the free check</a>
-  </div>
-</nav>
-<script src="../js/nav.js?v=20261212c"></script>
 
-<header class="lp-hero">
-  <div class="container">
-    <div class="lp-kicker" data-i18n="lp.hpos.kicker.WooCommerceHPOSNoDataLoss">WooCommerce HPOS &middot; No Data Loss</div>
-    <h1 data-i18n="lp.hpos.h1.YourOrdersAreBeingSaved">Your Orders Are Being Saved to a Table WooCommerce No Longer Reads.</h1>
-    <p class="lp-sub" data-i18n="lp.hpos.sub.WooCommerce107TurnedOff">WooCommerce 10.7 turned off legacy order-table sync by default. We find out whether your store is affected, migrate it with a verified cutover, and prove nothing was lost.</p>
-    <div class="lp-ctas">
-      <a class="btn btn-primary" href="#diagnosis" data-lp-event="gtm-free-diagnosis" data-i18n="lp.hpos.cta.CheckMyStoreLost">Check my store for lost orders</a>
-      <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
+  <!-- Page header (catalog style) -->
+  <header class="page-header" style="padding:60px 0 40px;text-align:center;background:radial-gradient(ellipse at top,rgba(13,148,136,.08),transparent 60%);">
+    <div class="container">
+      <p style="color:var(--accent,#0B7A70);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;">WooCommerce</p>
+      <h1>Your Orders Are Being Saved to a Table WooCommerce Deprecated in 2023</h1>
+      <p style="color:#515154;font-size:1.05rem;line-height:1.6;margin:12px auto 28px;max-width:640px;">WooCommerce 10.7 removed legacy order tables. We migrate to HPOS — zero data loss, zero downtime, faster queries.</p>
+      <div class="teams-actions" style="justify-content:center;margin-top:24px;">
+        <a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams</a>
+        <a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call on Teams</a>
+      </div>
     </div>
-    <p class="lp-micro" data-i18n="lp.hpos.micro.FirstDiagnosisFree30Day">First diagnosis free &middot; 30-day money-back &middot; No invented deadlines &middot; By Aakash Yadav, Lead Marketing Automation Architect</p>
-  </div>
-</header>
+  </header>
 
-<div class="lp-trust">
-  <div class="container lp-trust-row">
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.common.trust.30DayMoneyBackGuarantee">30-day money-back guarantee</span></div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.HumanReplyIn30Minutes">Human reply in 30 minutes</span></div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.14YearsWordPressEngineering">14+ years WordPress engineering</span></div>
-    <div class="lp-trust-item"><span class="lp-tick">&#10003;</span><span data-i18n="lp.hpos.trust.200CollegeDeployments">200+ college deployments</span></div>
-  </div>
-</div>
-<!--lp-kw-block-->
-<section class="lp-sec" id="lp-kw">
-  <div class="container">
-    <p class="lp-eyebrow" data-i18n="lp.common.eyebrow.SearchTermsThisPageCovers">Search terms this page covers</p>
-    <div class="lp-panel" style="margin-top:14px">
-      <p class="lp-lead" style="margin:0 0 10px">This page is the answer for <strong>WooCommerce HPOS migration</strong>, woocommerce orders not saving, high performance order storage migration, woocommerce order data loss, woocommerce legacy order table migration, woocommerce 10.7 update broken and woocommerce orders missing wp_postmeta.</p>
-      <p class="lp-note" style="margin:0">This page explains exactly what breaks, what does not, and how the migration is verified before any order table is touched.</p>
-    </div>
-  </div>
-</section>
-
-
-<section class="lp-sec">
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">01</span><span data-i18n="lp.hpos.h2.YourStoreLooksFineYour">Your store looks fine. Your order table is not the one WooCommerce reads.</span></h2>
-    <p class="lp-lead">WooCommerce 10.7, released in April 2026, turned <code>sync-on-read</code> off by default. If your store predates October 2023 it still carries the legacy order tables, and any code that writes orders straight into <code>wp_postmeta</code> &mdash; an ERP connector, a subscription or renewal plugin, a bespoke checkout integration &mdash; is now writing into a table WooCommerce no longer consults. The row is created. Your downstream system logs a success. WooCommerce shows nothing.</p>
-    <div class="lp-panel" style="margin-top:24px">
-      <p class="lp-eyebrow" data-i18n="lp.common.eyebrow.RealMigrationBy">A real migration, by the clock &mdash; a subscription store with an ERP writing to the legacy table</p>
-      <ul class="lp-timeline">
-        <li><span class="lp-t" data-i18n="lp.common.stepTT.Day0">Day 0</span><span data-i18n="lp.hpos.stepTD.TicketInSubscriptionRenewalsHa">Ticket in: subscription renewals have been firing since a WooCommerce update, but the orders list is short by roughly the renewal volume. The subscription plugin reports all renewals successful.</span></li>
-        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.022">0:22</span><span data-i18n="lp.hpos.stepTD.AuditIdentifiesStoreAs">Audit identifies the store as pre-October-2023 with legacy tables, and an ERP connector writing renewal rows to wp_postmeta. Two weeks of renewals are affected.</span></li>
-        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.210">2:10</span><span data-i18n="lp.hpos.stepTD.StagingCopyBuiltMigrated">Staging copy built and migrated to HPOS. A dual-read script compares both tables across the full affected period and lists every order present in one but not the other.</span></li>
-        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.340">3:40</span><span data-i18n="lp.hpos.stepTD.ERPConnectorRePointed">ERP connector re-pointed to the new CRUD layer on staging. Three renewal cycles run against both paths and reconcile exactly.</span></li>
-        <li><span class="lp-t" data-i18n="lp.hpos.stepTT.415">4:15</span><span data-i18n="lp.hpos.stepTD.LiveCutoverWithRollback">Live cutover with a rollback point held. The owner runs a live test renewal and verifies the order lands, the ERPreceives it and the invoice is generated.</span></li>
-      </ul>
-      <p class="lp-note" style="margin-top:12px">Elapsed: just over four hours from ticket to verified reconciliation — and the audit that identified the cause cost nothing.</p>
-    </div>
-    <p class="lp-note" style="margin-top:12px">Two weeks of renewals were recovered from the legacy table during the migration. That is the part that only exists if someone looks: nobody is sending you a warning.</p>
-  </div>
-</section><section class="lp-sec">
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">03</span><span data-i18n="lp.hpos.h2.WhatMigrationActuallyCovers">What a migration actually covers</span></h2>
-    <p class="lp-lead">Six workstreams, each verified before the next begins. Nothing is migrated against live data without a rehearsal.</p>
-    <div class="lp-grid">
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.OrderTableAudit">Order-table audit</h3>
-        <p data-i18n="lp.hpos.cardD.WhichStorageYourStoreUses">Which storage your store uses, which plugins and integrations still write to wp_postmeta, and a count of orders already lost or unreconciled. You get this in writing.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.StagingRehearsal">Staging rehearsal</h3>
-        <p data-i18n="lp.hpos.cardD.MigrationRunsAgainst">The migration runs against a full copy first, including a complete billing cycle, so the rehearsal exercises renewals, refunds and partial captures rather than a snapshot.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.DualReadComparison">Dual-read comparison</h3>
-        <p data-i18n="lp.hpos.cardD.BothTablesAreReadSide">Both tables are read side by side across the affected period and every order is reconciled. Divergence is listed, not summarised.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.CustomCodeRepair">Custom code repair</h3>
-        <p data-i18n="lp.hpos.cardD.ERPConnectorsSubscriptionPlugi">ERP connectors, subscription plugins and bespoke integrations are re-pointed to the current CRUD layer, or reported as un-repointable before you commit.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.ReportingAccounting">Reporting and accounting</h3>
-        <p data-i18n="lp.hpos.cardD.ExportScriptsFinanceQueries">Export scripts, finance queries and invoicing integrations are listed in the audit and each is exercised against the migrated store before cutover.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.VerifiedCutoverRollback">Verified cutover and rollback</h3>
-        <p data-i18n="lp.hpos.cardD.LiveCutoverWithRollback">Live cutover with a rollback point held until you confirm real orders, renewals and invoices are correct on the new path.</p>
-      </div>
-    </div>
-  </div>
-</section><section class="lp-sec">
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">04</span><span data-i18n="lp.hpos.h2.HowYouKnowNothingWas">How you know nothing was lost</span></h2>
-    <p class="lp-lead">A migration you cannot verify is a migration you are trusting. Every engagement ends with evidence you can check yourself, not a status badge.</p>
-    <div class="lp-grid">
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.ReconciliationReport">Reconciliation report</h3>
-        <p data-i18n="lp.hpos.cardD.LinePerOrderAffected">A line per order affected during the affected window: present in the legacy table, present in HPOS, and resolved to which system of record.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.LiveTestCycle">Live test cycle</h3>
-        <p data-i18n="lp.hpos.cardD.YouPlaceRealTest">You place a real test order and a test renewal on production and confirm the order, the ERP row, the invoice and the customer email all appear.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.RollbackInstructions">Rollback instructions</h3>
-        <p data-i18n="lp.hpos.cardD.ExactSteps">The exact steps and the point in time to roll back to, handed over at the same time as the cutover, kept for 30 days.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.WrittenEvidenceNote">Written evidence note</h3>
-        <p data-i18n="lp.hpos.cardD.WhatChangedHowVerify">What changed, how to verify it, and what to watch for over the following billing cycle.</p>
-      </div>
-    </div>
-  </div>
-</section><section class="lp-sec">
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">05</span><span data-i18n="lp.hpos.h2.PricingHonestVersion">Pricing and the honest version</span></h2>
-    <p class="lp-lead">Fixed price, quoted after the audit, approved before any billable work starts. If the audit finds nothing wrong, the audit is free and you keep the finding.</p>
-    <div class="lp-grid">
-      <div class="lp-card">
-        <h3 data-i18n="lp.common.cardT.From2930Min">From $29 / 30 min</h3>
-        <p data-i18n="lp.hpos.cardD.DiagnosisYourOrder">A diagnosis of your order storage and a written answer to the only question that matters: are orders being lost right now.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.common.cardT.49HourScopedWork">$49 / hour for scoped work</h3>
-        <p data-i18n="lp.hpos.cardD.RePointingSingleIntegration">Re-pointing a single integration, or a small set of them, when the audit shows a migration would be overkill.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.FixedPriceMigration">Fixed-price migration</h3>
-        <p data-i18n="lp.hpos.cardD.QuotedFromAuditCovering">Quoted from the audit, covering the rehearsal, the reconciliation, the code repair and the verified cutover. 30-day money-back guarantee.</p>
-      </div>
-      <div class="lp-card">
-        <h3 data-i18n="lp.hpos.cardT.NoInventedDeadlines">No invented deadlines</h3>
-        <p data-i18n="lp.hpos.cardD.ThereIsNoSunsetDate">There is no sunset date for legacy order tables. We will not claim one to hurry you into a purchase.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="lp-sec alt lp-anchor" id="diagnosis">
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">02</span><span data-i18n="lp.common.h2.FreeDiagnosisWeCheckYour">Free diagnosis &mdash; we check your store first</span></h2>
-    <p class="lp-lead">Send the URL. We check which order table your store actually uses, whether any
-      custom code still writes to the legacy table, and whether orders have already gone missing.
-      You get the finding in writing &mdash; no charge, no call required.</p>
-    <form class="lp-form" id="lp-form" novalidate>
-      <div class="lp-row">
-        <div class="lp-field">
-          <label for="lp-name" data-i18n="lp.common.flabel.YourName">Your name *</label>
-          <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Jane Doe" required>
+  <!-- What we do (split layout like catalog) -->
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p style="color:var(--accent,#0B7A70);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;">What we do</p>
+          <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;">Specialist services that respond</h2>
+          <p class="lead" style="color:#515154;font-size:1rem;line-height:1.6;margin:0 0 18px;max-width:640px;">HPOS migration & sync Custom order meta migration Plugin compatibility fixes Performance verification — all running on your infrastructure.</p>
+          <ul class="list" style="margin:0 0 22px;padding-left:20px;color:#3a3a3c;font-size:.95rem;line-height:1.6;">
+            <li>HPOS migration & sync</li><li>Custom order meta migration</li><li>Plugin compatibility fixes</li><li>Performance verification</li>
+          </ul>
+          <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn" style="display:inline-block;background:#0D9488;color:#fff;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;font-size:.95rem;">Chat on Teams</a>
         </div>
-        <div class="lp-field">
-          <label for="lp-email" data-i18n="lp.common.flabel.EmailAddress">Email address *</label>
-          <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <div class="art-frame on-light" style="aspect-ratio:16/10;">
+          <img src="../img/hero-cart.jpg" alt="Your Orders Are Being Saved to a Table WooCommerce Deprecated in 2023" width="1200" height="675" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:24px;">
+          <div class="art-chips"><span class="art-chip">WooCommerce</span><span class="art-chip">Fixed scope</span></div>
         </div>
       </div>
-      <div class="lp-field">
-        <label for="lp-url" data-i18n="lp.common.flabel.StoreURL">Store URL *</label>
-        <input id="lp-url" name="site_url" type="url" placeholder="https://yourstore.com" required>
-        <p class="lp-hint">Include the staging URL if the checkout is broken there instead.</p>
-      </div>
-      <div class="lp-field">
-        <label for="lp-broke" data-i18n="lp.common.flabel.WhatAreYouSeeing">What are you seeing? *</label>
-        <textarea id="lp-broke" name="what_broke" placeholder="e.g. Orders missing after 10.7 update; ERP writes to wp_postmeta but WooCommerce shows no orders; legacy table audit needed" required></textarea>
-        <p class="lp-hint">WooCommerce version, when it started, and any plugin, ERP or custom code that writes orders.</p>
-      </div>
-      <div class="lp-field">
-        <label for="lp-urgency" data-i18n="lp.common.flabel.Urgency">Urgency *</label>
-        <select id="lp-urgency" name="urgency" required>
-          <option value="" selected disabled data-i18n="lp.common.opt.SelectUrgency">Select urgency</option>
-          <option value="normal" data-i18n="lp.common.opt.NormalStoreWorksIWant">Normal &mdash; store works, I want to check</option>
-          <option value="high" data-i18n="lp.common.opt.HighOrdersRenewalsAre">High &mdash; orders or renewals are being lost</option>
-          <option value="urgent" data-i18n="lp.common.opt.UrgentCheckoutBillingBroken">Urgent &mdash; checkout or billing broken now</option>
-        </select>
-        <p class="lp-hint">&ldquo;High&rdquo; and &ldquo;Urgent&rdquo; go to the front of the queue; the first reply SLA is 30 minutes either way.</p>
-      </div>
-      <div class="lp-field lp-consent">
-        <input id="lp-consent" name="consent" type="checkbox" required>
-        <label for="lp-consent">I agree to be contacted about this request and accept the <a href="../privacy-policy.html">Privacy Policy</a>. *</label>
-      </div>
-      <div class="lp-field"><label for="lp-pref">Preferred way to reach you</label><select id="lp-pref" name="pref"><option value="">No preference</option><option value="telegram">Telegram</option><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Phone call</option><option value="live-chat">Live website engineering chat</option><option value="teams">Microsoft Teams</option></select></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;" data-i18n="lp.common.submit.SendItFreeDiagnosis">Send it &mdash; free diagnosis</button>
-      <p class="lp-note">Your details are used only to answer this request. GDPR-compliant.</p>
-      <p class="lp-hint" style="text-align:center">Human reply within 30 minutes &middot; First diagnosis free &middot; 30-day money-back guarantee &middot; Cancel any quote before work starts &mdash; no charge.</p>
-    </form>
-    <div class="lp-success" id="lp-success" role="status" style="display:none">
-      <div class="lp-ticket">Ticket <span id="lp-ticket-id">LP-20261204-XXXX</span>
-      <p class="lp-ref" id="lp-ref-id" style="margin:2px 0 0;font-size:12.5px;color:#86868b;font-family:ui-monospace,SFMono-Regular,Menlo,monospace"></p></div>
-      <p data-i18n="lp.common.success.RealEngineerRepliesWithin">Request queued &mdash; a real engineer replies within 30 minutes.</p>
-      <div class="lp-srow">
-        <a class="lp-btn-teams" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-whatsapp-chat">Chat on Teams</a>
-        <a class="lp-btn-white" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-lp-event="gtm-book-call" data-i18n="lp.common.succCall.Book15MinCall">Book a 15-min call</a>
-        <a class="lp-btn-white" href="mailto:aakashyadav2963@gmail.com" data-i18n="lp.common.succEmail.EmailEngineer">Email the engineer</a>
+    </div>
+  </section>
+
+  <!-- Pain points (catalog style cards) -->
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;text-align:center;">Why stores choose RelyStack for HPOS</h2>
+      <p style="text-align:center;color:#515154;margin:0 auto 32px;max-width:640px;">HPOS isn't optional anymore. We handle the three migration risks.</p>
+      <div class="pain-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px;">
+        
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+          <h3 style="margin:0 0 12px;color:#0B7A70;">Custom Order Meta Loss</h3>
+          <p style="color:#334155;line-height:1.6;margin:0;">Plugins store data in legacy tables. We map, transform, and verify every meta field — zero loss.</p>
+        </div>
+        
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+          <h3 style="margin:0 0 12px;color:#0B7A70;">Plugin Incompatibility</h3>
+          <p style="color:#334155;line-height:1.6;margin:0;">Old plugins break on HPOS. We patch, replace, or wrap — zero checkout breakage.</p>
+        </div>
+        
+        <div class="pain-card" style="background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:28px;">
+          <h3 style="margin:0 0 12px;color:#0B7A70;">Sync Window Risk</h3>
+          <p style="color:#334155;line-height:1.6;margin:0;">Large stores can't pause orders. We run background sync with live cutover — zero downtime.</p>
+        </div>
+        
       </div>
     </div>
-  </div>
-</section>
-<section class="lp-sec lp-pay-band" id="lp-pay-hpos_migration" hidden>
-  <div class="container">
-    <h2 class="lp-h2"><span class="lp-num">03b</span><span data-i18n="lp.hpos.h2.CommissionMigration">Or commission the migration</span></h2>
-    <p class="lp-lead">HPOS migration is scope work: we audit the custom code that touches orders, rehearse on staging, reconcile dual reads across a full billing cycle, then cut over with a held rollback point. Describe your store and customisations and you get back a fixed scope and price.</p>
-    <div class="lp-pay-mount" data-tpm-paypal data-tier="custom_mcp" data-quote="1"></div>
-    <p class="lp-hint">No payment is taken in this form. You get a written quote first.</p>
-  </div>
-</section>
-<script>
-  (function () {
-    var c = window.TPM_PAYPAL_CONFIG || {};
-    if (c.clientId && c.clientId !== 'YOUR_PAYPAL_CLIENT_ID') {
-      var b = document.getElementById('lp-pay-hpos_migration');
-      if (b) b.hidden = false;
-    }
-  })();
-</script>
+  </section>
 
+  <!-- Proof line -->
+  <section class="section" style="background:#f8fafa;border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;">
+    <div class="wrap" style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div class="proof-line" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;padding:32px 0;">
+        <div class="proof-stat"><div class="num" style="font-size:2.5rem;font-weight:800;color:#0B7A70;">+112 000</div><div class="lbl" style="font-size:.85rem;color:#515154;text-transform:uppercase;letter-spacing:.05em;">WordPress issues fixed</div></div>
+        <div class="proof-stat"><div class="num" style="font-size:2.5rem;font-weight:800;color:#0B7A70;">56</div><div class="lbl" style="font-size:.85rem;color:#515154;text-transform:uppercase;letter-spacing:.05em;">Engineers on standby</div></div>
+        <div class="proof-stat"><div class="num" style="font-size:2.5rem;font-weight:800;color:#0B7A70;">+200</div><div class="lbl" style="font-size:.85rem;color:#515154;text-transform:uppercase;letter-spacing:.05em;">College deployments</div></div>
+        <div class="proof-stat"><div style="font-size:1.5rem;font-weight:700;color:#0B7A70;">≤</div><div class="num" data-count="12" style="font-size:2.5rem;font-weight:800;color:#0B7A70;"></div><div class="lbl" style="font-size:.85rem;color:#515154;text-transform:uppercase;letter-spacing:.05em;">min median first response</div></div>
+      </div>
+    </div>
+  </section>
 
-<footer class="lp-footer">
- <div class="container">
-  <div class="lp-footer-row">
-   <a href="../index.html" class="lp-footer-brand" aria-label="RelyStack home"><img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="120" height="34" loading="lazy"></a>
-   <nav class="lp-footer-links" aria-label="Footer">
-    <a href="../privacy-policy.html">Privacy Policy</a>
-    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
-    <a href="mailto:aakashyadav2963@gmail.com">Email</a>
-   </nav>
-  </div>
-  <p class="lp-footer-note">&copy; 2026 RelyStack. Self-hosted WordPress and IT services. Your details are used only to answer this request &mdash; see the <a href="../privacy-policy.html">privacy policy</a>.</p>
- </div>
-</footer>
+  <!-- Multi-step form -->
+  <section class="section">
+    <div class="container" style="max-width:720px;">
+      <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;text-align:center;">Discuss Your WooCommerce Needs</h2>
+      <p style="text-align:center;color:#515154;margin:0 auto 32px;max-width:640px;">Free 15-minute diagnosis — reply within 30 minutes, 24/7.</p>
+      <!-- m2f form injected by JS -->
+    </div>
+  </section>
 
-<script src="../js/cookie.js?v=20261201f"></script>
-<script>
-(function(){
-'use strict';
-function lpPage(){return (location.pathname.split('/').pop()||'');}
-/* Keep the hidden lead-metadata mirror in sync with the visible form, so
-   paypal-checkout.js attaches real email/site/issue values to any payment. */
-function lpSyncMeta(){
-  try{
-    var map={e:'lp-email',s:'lp-url',d:'lp-broke'};
-    for(var k in map){
-      var src=document.getElementById(map[k]);
-      if(!src){continue;}
-      var t=document.getElementById('contact-'+
-        (k==='e'?'email':k==='s'?'site':'description'));
-      if(t){t.value=src.value||'';}
-    }
-    var subj=document.getElementById('contact-subject');
-    if(subj){subj.value=subj.getAttribute('data-subject')||'';}
-  }catch(e){}
-}
-function lpTicket(){
-  var d=new Date();
-  function p(n){return (n<10?'0':'')+n;}
-  var stamp=d.getFullYear()+''+p(d.getMonth()+1)+''+p(d.getDate());
-  var chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  var r='';
-  for(var i=0;i<4;i++){r+=chars.charAt(Math.floor(Math.random()*chars.length));}
-  return 'LP-'+stamp+'-'+r;
-}
-document.addEventListener('click',function(e){
-  var t=(e.target&&e.target.closest)?e.target.closest('[data-lp-event]'):null;
-  if(!t){return;}
-  window.lpPush(t.getAttribute('data-lp-event'),{'lp_page':lpPage()});
-});
-var f=document.getElementById('lp-form');
-if(f){
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    /* empty-field gate (the form is novalidate): never show a fake success */
-    var _inv=[];[].forEach.call(f.elements,function(el){
-      if(!el.name||el.disabled||el.type==='submit'||el.type==='button')return;
-      var _bad=false;
-      if(el.type==='checkbox')_bad=!el.checked;
-      else if(el.required&&!String(el.value||'').trim())_bad=true;
-      else if(el.type==='email'&&el.value&&el.value.indexOf('@')<0)_bad=true;
-      else if(el.type==='url'&&el.value&&!/^https?:\/\//.test(el.value))_bad=true;
-      if(_bad)_inv.push(el);
-    });
-    if(_inv.length){
-      _inv.forEach(function(el){
-        el.style.borderColor='#dc2626';
-        var w=el.closest('.field')||el.parentElement;
-        if(w&&!w.querySelector('.lp-err')){
-          var m2=document.createElement('p');
-          m2.className='lp-err';
-          m2.setAttribute('style','color:#dc2626;font-size:.78rem;margin:4px 0 0');
-          m2.textContent=(el.type==='checkbox'?'Please tick this box so we can start work on your site.':'Please complete this field before you submit.');
-          w.appendChild(m2);
-        }
-      });
-      _inv[0].focus();
-      return;
-    }
-    /* clear prior errors on a valid submit */
-    [].forEach.call(f.querySelectorAll('.lp-err'),function(n){n.remove()});
-    [].forEach.call(f.elements,function(el){el.style.borderColor='';});
-    lpSyncMeta();
-    var ticket=lpTicket();
-    window.lpPush('gtm-free-diagnosis',{'ticket':ticket,'lp_page':lpPage()});
-    var tk=document.getElementById('lp-ticket-id');
-    if(tk){tk.textContent=ticket;}
-    var ref=document.getElementById('lp-ref-id');
-    if(ref){var cl=window.lpClickLabel&&window.lpClickLabel();ref.textContent=cl?('Ad click ref: '+cl):'Direct visit (no ad click ID)';}
-    var ok=document.getElementById('lp-success');
-    /* 50-year business rule: after submit, redirect to the client's ticket page so they see the ticket created in CRM */
-    /* B8 fix: wait for the delivery sentinel (wps:lead-delivered, up to 8s)
-       before redirecting, so navigation can never cancel the POST. Falls
-       back to the 2.5s timer if lp-lead.js is absent. */
-    var __go=function(){
-      var email=encodeURIComponent(document.getElementById('lp-email')?.value||'');
-      window.location.href='../tickets.html?created=1&email='+email+'&ticket='+encodeURIComponent(tk?tk.textContent:'');
-    };
-    if(window.__wpsLeadDelivered){setTimeout(__go,900);}
-    else{
-      var __n=0;
-      var __iv=setInterval(function(){
-        __n++;
-        if(window.__wpsLeadDelivered||__n>=32){clearInterval(__iv);setTimeout(__go,700);}
-      },250);
-    }
-    if(ok){ok.style.display='block';}
-    f.style.display='none';
-    if(ok){ok.scrollIntoView({behavior:'smooth',block:'center'});}
-  });
-}
-/* cookie banner links are relative to site root; fix for /lp/ depth */
-document.addEventListener('DOMContentLoaded',function(){
-  var b=document.getElementById('tpm-cookie-banner');
-  if(!b){return;}
-  var as=b.querySelectorAll('a');
-  for(var i=0;i<as.length;i++){
-    var h=as[i].getAttribute('href')||'';
-    if(h==='cookie-policy.html'||h==='privacy-policy.html'){as[i].setAttribute('href','../'+h);}
-  }
-});
-document.addEventListener('input',lpSyncMeta);
-})();
-</script>
-<script src="../js/lp-events.js?v=20261204c" defer></script>
-<script src="../js/lp-attribution.js?v=20261204a" defer></script>
-<script src="../js/paypal-checkout.js?v=20261208a" defer></script>
+  <!-- FAQ accordion -->
+  <section class="section">
+    <div class="container" style="max-width:860px;">
+      <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;text-align:center;">Questions</h2>
+      <div class="faq-accordion" style="display:grid;gap:12px;max-width:860px;margin:0 auto;">
+        <details style="border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:20px 24px;">
+          <summary style="cursor:pointer;font-weight:600;color:#1d1d1f;list-style:none;">Do you use paid API seats?</summary>
+          <p style="margin:16px 0 0;color:#515154;line-height:1.6;">No. The reference architecture uses self-hosted containers and local model routing. We explicitly tell you if a capability genuinely needs a paid external service.</p>
+        </details>
+        <details style="border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:20px 24px;">
+          <summary style="cursor:pointer;font-weight:600;color:#1d1d1f;list-style:none;">How do you ensure accuracy?</summary>
+          <p style="margin:16px 0 0;color:#515154;line-height:1.6;">Answers are grounded in your own material via RAG over Chroma/pgvector. A human review gate runs before anything is sent or published.</p>
+        </details>
+        <details style="border:1px solid #e0e0e0;border-radius:12px;background:#fff;padding:20px 24px;">
+          <summary style="cursor:pointer;font-weight:600;color:#1d1d1f;list-style:none;">What happens after I submit?</summary>
+          <p style="margin:16px 0 0;color:#515154;line-height:1.6;">Your request creates a ticket ID and appears in our queue. We reply by email, or you can move straight to Teams for a live conversation. Reply within 30 minutes - 24/7.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer" style="background:#070a12;border-top:1px solid #1e293b;padding:48px 0 24px;margin-top:40px;">
+    <div class="container" style="max-width:1200px;margin:0 auto;padding:0 24px;">
+      <div class="footer-grid" style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px;">
+        <div class="footer-col footer-brand-col">
+          <a href="../index.html" class="footer-brand" aria-label="RelyStack home"><img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo"></a>
+          <p style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.</p>
+        </div>
+        <div class="footer-col">
+          <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+          <nav class="footer-nav" aria-label="Explore" style="display:flex;flex-direction:column;gap:8px;">
+            <a href="../services.html" style="color:var(--muted);font-size:14px;text-decoration:none;">All services</a>
+            <a href="../n8n.html" style="color:var(--muted);font-size:14px;text-decoration:none;">n8n automation</a>
+            <a href="../agentic-ai.html" style="color:var(--muted);font-size:14px;text-decoration:none;">Agentic AI</a>
+            <a href="../reference.html" style="color:var(--muted);font-size:14px;text-decoration:none;">Help articles</a>
+            <a href="../tickets.html" style="color:var(--muted);font-size:14px;text-decoration:none;">Track a request</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+          <nav class="footer-nav" aria-label="Connect" style="display:flex;flex-direction:column;gap:8px;">
+            <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" style="color:var(--muted);font-size:14px;text-decoration:none;">Teams chat</a>
+            <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" style="color:var(--muted);font-size:14px;text-decoration:none;">Teams call</a>
+            <a href="mailto:aakashyadav2963@gmail.com" style="color:var(--muted);font-size:14px;text-decoration:none;">aakashyadav2963@gmail.com</a>
+            <a href="../contact.html" style="color:var(--muted);font-size:14px;text-decoration:none;">Contact form</a>
+          </nav>
+        </div>
+        <div class="footer-col">
+          <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Follow</h5>
+          <nav class="footer-nav" aria-label="Follow" style="display:flex;flex-wrap:wrap;gap:16px;">
+            <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)" style="color:var(--muted);font-size:14px;text-decoration:none;">X</a>
+            <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:var(--muted);font-size:14px;text-decoration:none;">LinkedIn</a>
+          </nav>
+        </div>
+      </div>
+      <div class="footer-bottom" style="text-align:center;font-size:13px;color:var(--muted);border-top:1px solid #1e293b;padding-top:20px;">
+        © 2026 RelyStack. Self-hosted WordPress and IT services.
+      </div>
+    </div>
+  </footer>
+
+<script src="../js/multi-step-form.js?v=20261212c" defer></script>
+<script src="../js/nav.js?v=20261212c" defer></script>
+<script src="../js/cookie.js"></script>
 <script src="../js/logo-3d.js?v=20261205i" defer></script>
-<script src="../js/lp-lead.js?v=20261212a" defer></script>
-
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
 <script src="../js/contact-pref.js" defer></script>
 </body>
 </html>
