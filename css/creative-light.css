@@ -94,15 +94,19 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* EXPLICIT hierarchy (never flatten — destroys reading order + screen reader flow)
+   h1=700, h2/h3=600, h4/h5=500 per ui-ux-design-system reference */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   color: var(--ink);
-  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
-h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); text-wrap: balance; }
-h2, h3, h4 { text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 600 !important; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; text-wrap: balance; }
+h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 500; text-wrap: balance; }
+h5, h6 { font-size: 1rem; font-weight: 500; }
 h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
 h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 400; }
 h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 600; }
@@ -590,10 +594,18 @@ section[class*='hero'], header[class*='hero'] {
   background-image: none !important;
 }
 
-/* Display headings: weight 400 editorial voice */
+/* Display headings: weight 700 for h1, 600 for h2/h3 — explicit hierarchy */
 .hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
 section[class*='hero'] h1, header[class*='hero'] h1 {
-  font-weight: 400 !important;
+  font-weight: 700 !important;
+}
+.hero h2, .ads-hero h2, .lp-hero h2, .page-header h2,
+section[class*='hero'] h2, header[class*='hero'] h2 {
+  font-weight: 600 !important;
+}
+.hero h3, .ads-hero h3, .lp-hero h3,
+section[class*='hero'] h3, header[class*='hero'] h3 {
+  font-weight: 600 !important;
 }
 
 /* Code surfaces: JetBrains Mono, dark block (developer identity) */
@@ -690,4 +702,131 @@ a.cta, button.cta, .nav-cta, .btn, .btn-primary, .ads-hero-cta, .teams-btn {
 }
 .cta.blue, .cta.outline-w, .cta.outline-w.wps-open-chat, .nav-cta {
   border-radius: var(--radius-pill) !important;
+}
+
+
+/* ==========================================================================
+   SECTION RHYTHM — one padding value, 24px margin between stacked sections
+   (ui-ux-design-system: multiple competing paddings read as misalignment)
+   ========================================================================== */
+section.ly-normal, section .lp-sec, section .wrap.split > section {
+  padding-block: 80px;
+}
+section + section, .ly-normal + .ly-normal, .lp-sec + .lp-sec {
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   SPACING SCALE — 4/8/12/16/20/24/32/40/48/64 (8px base grid)
+   ========================================================================== */
+.sp-4 { gap: 4px; }  .sp-8 { gap: 8px; }  .sp-12 { gap: 12px; }
+.sp-16 { gap: 16px; } .sp-20 { gap: 20px; } .sp-24 { gap: 24px; }
+.sp-32 { gap: 32px; } .sp-40 { gap: 40px; } .sp-48 { gap: 48px; } .sp-64 { gap: 64px; }
+
+/* ==========================================================================
+   RADIUS SYSTEM — 12 compact / 16 inputs-small / 20 panels / 24-28 hero
+   ========================================================================== */
+.rad-compact { border-radius: 12px; }
+.rad-input { border-radius: 16px; }
+.rad-panel { border-radius: 20px; }
+.rad-hero { border-radius: 24px; }
+
+/* ==========================================================================
+   BUTTONS — 3 types, never all equally loud (ui-ux-design-system)
+   ========================================================================== */
+.btn-primary, .cta.blue, .cta { background: var(--signal); color: #fff; }   /* primary: the signal */
+.btn-secondary, .cta.outline-w, .btn-ghost {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+}                                                                                 /* secondary: neutral + border */
+.btn-ghost, .btn-tertiary { background: transparent; color: var(--ink); border: none; }
+/* never make all buttons equally loud — secondary is neutral, ghost is quiet */
+
+/* ==========================================================================
+   INPUTS — neutral bg, clear border, focus ring primary
+   ========================================================================== */
+input, select, textarea {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+label { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: block; color: var(--ink-soft); }
+input::placeholder { color: var(--ink-muted); }
+
+/* ==========================================================================
+   CARDS — subtle tonal shift + border + consistent padding (20-24px desktop)
+   ========================================================================== */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  background: linear-gradient(180deg, var(--surface) 0%, #FCFCFB 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: none;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   TABS / CHIPS — pill, active = tinted primary bg, inactive neutral
+   ========================================================================== */
+.tabs, [class*="tab"], .chip, [class*="chip"] {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 9999px;
+  font-size: 14px; font-weight: 600;
+  background: transparent; color: var(--ink-soft);
+  border: 1px solid transparent;
+}
+.tabs [aria-selected="true"], [class*="tab"][aria-selected="true"],
+.chip[aria-selected="true"], [class*="chip"][aria-selected="true"] {
+  background: var(--signal-soft);
+  color: var(--signal-strong);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
+/* ==========================================================================
+   ALERTS — semantic color only (ui-ux-design-system)
+   ========================================================================== */
+.alert, [class*="alert"] {
+  padding: 16px 20px; border-radius: 16px; font-size: 15px; line-height: 1.5;
+  border: 1px solid var(--line-strong); background: var(--surface);
+}
+.alert-success, [class*="alert-success"] { background: #E8F5F3; border-color: rgba(13,148,136,0.25); color: #0B5D55; }
+.alert-warning, [class*="alert-warning"] { background: #FDF3E0; border-color: rgba(212,168,67,0.35); color: #7A5B14; }
+.alert-error, [class*="alert-error"] { background: #FDE8EB; border-color: rgba(220,38,38,0.25); color: #991B1B; }
+.alert-info, [class*="alert-info"] { background: #E8F0FE; border-color: rgba(56,189,248,0.3); color: #0C4A6E; }
+
+/* ==========================================================================
+   ONE PRIMARY ACTION PER PAGE — .page-hero .cta-group should have 1 primary
+   (enforced by convention: .cta.blue is the only primary in the hero)
+   ========================================================================== */
+
+/* ==========================================================================
+   RESPONSIVE — single-column mobile, collapsible nav, primary actions visible
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero .headline, .hero .hero-slot,
+  .wrap.split > :first-child, .wrap.split > :last-child {
+    grid-column: 1 / -1;
+  }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
+  section.ly-normal, section .lp-sec { padding-block: 48px; }
+  .btn-primary, .cta { width: 100%; justify-content: center; }
 }
