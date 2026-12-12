@@ -32,7 +32,7 @@ var nav=document.getElementById('tpm-nav');if(!nav)return;if(nav.dataset.ready)r
 if(!document.getElementById('wps-skip')){
   var _sk=document.createElement('a'); _sk.id='wps-skip'; _sk.className='skip-link';
   _sk.textContent='Skip to main content';
-  var _st=document.createElement('style'); _st.textContent='.skip-link{position:absolute;left:-9999px;top:0;z-index:99999;background:#0D9488;color:#fff;padding:12px 18px;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;border-radius:0 0 8px 0}.skip-link:focus{left:0}';
+  var _st=document.createElement('style'); _st.textContent='.skip-link{position:absolute;left:0;top:0;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0;z-index:99999}.skip-link:focus{left:0;top:0;width:auto;height:auto;padding:12px 18px;margin:0;overflow:visible;clip:auto;clip-path:none;background:#0D9488;color:#fff;font:600 14px/1.4 system-ui,sans-serif;text-decoration:none;border-radius:0 0 8px 0}';
   document.head.appendChild(_st); document.body.insertBefore(_sk, document.body.firstChild);
   function initSkipLink(){
     var _mt=document.getElementById('main')||document.querySelector('main');

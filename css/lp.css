@@ -593,7 +593,7 @@
   .wps-finder-panel, .dir-modal .sheet, .adv-up-card,
   .adm-gate-card, .lp-form, .lp-success {
     width: 100%;
-    max-width: calc(100vw - 24px);
+    max-width: calc(100% - 24px);
     margin: 0 12px;
     border-radius: 16px;
   }

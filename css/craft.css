@@ -1,0 +1,374 @@
+/* ==========================================================================
+   CRAFT LAYER — award-caliber details (awwwards skill: art-direction.md,
+   layout.md, quality.md, content.md, typography rules)
+
+   One idea per rule, applied to RelyStack's existing tokens. Every value here
+   exists to make a static frame look intentional (you can pause anywhere) and
+   to keep Usability (30% of an Awwwards score) clean.
+
+   1. Typography     display tracking + leading per size, no widows, tabular nums
+   2. Grid & rhythm  12-col visible logic, 4 spacing moods instead of one value
+   3. Details        selection, scrollbar, focus ring, quotes, optical quotes
+   4. Interaction    inner text moves, fills flood, arrows travel, rules draw
+   5. Accessibility  focus-visible, AA contrast, decorative copies hidden
+   6. Motion         one easing family, reduced-motion path
+   7. Mobile         composed at 390px, svh units, no hero hole
+   ========================================================================== */
+
+/* ---------- 1. TYPOGRAPHY --------------------------------------------------
+   Display type is an active design element: negative tracking set per size,
+   tight leading so a line reads as one block. Body 16-18px at 1.55 leading.
+   Small UI text 12-14px only where contrast passes AA.
+   -------------------------------------------------------------------------- */
+
+:root {
+  /* one easing family for the whole site */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 520ms;
+
+  /* four spacing moods, assigned deliberately per section, never constant */
+  --mood-tight: 28px;
+  --mood-normal: 56px;
+  --mood-airy: 96px;
+  --mood-full: 34svh;
+
+  /* 12-column visible logic; text blocks start on these lines */
+  --gutter: clamp(16px, 3vw, 32px);
+  --line-a: 8.333%;
+  --line-b: 41.666%;
+  --line-c: 75%;
+}
+
+/* Display: tracking tightens as size grows. Leading 0.85-1.0 on display only. */
+h1, .hero h1, .page-header h1, .ads-hero h1, .lp-hero h1 {
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.65rem, 2.9vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+}
+
+h4, h5 {
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.014em;
+}
+
+/* Body: 16-18px, 1.45-1.6 leading, a readable measure (~66ch) */
+p, li, .lead {
+  font-size: 1.0625rem;            /* 17px */
+  line-height: 1.55;
+  max-width: 66ch;
+  text-wrap: pretty;                 /* no widows/orphans in body */
+}
+
+.lead {
+  font-size: 1.25rem;                /* 20px */
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+}
+
+/* Small UI text, corners and meta: 12-14px, confident, high contrast only */
+.nav-meta, .meta, .kicker, .caption, small {
+  font-size: 0.8125rem;              /* 13px */
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  color: var(--text-dim);
+}
+
+/* Numbers that change or compare use tabular figures so they don't jitter */
+.stat, .proof-line strong, .num, td.num, table.num td, .lp-price .amount {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Hanging punctuation and real typographic quotes */
+blockquote, q { quotes: '\201C' '\201D' '\2018' '\2019'; }
+blockquote p { text-indent: -0.42em; }
+
+/* ---------- 2. GRID & RHYTHM -----------------------------------------------
+   Section padding is not constant: tight, normal, airy and full moods assigned
+   deliberately. A visible logic beats symmetry: everything hangs from lines.
+   -------------------------------------------------------------------------- */
+
+.wrap, .container {
+  --cols: repeat(12, minmax(0, 1fr));
+}
+
+section.ly-tight { padding-block: var(--mood-tight); }
+section.ly-normal { padding-block: var(--mood-normal); }
+section.ly-airy { padding-block: var(--mood-airy); }
+
+/* hero: composed for the viewport, never a hole on tall phones */
+.hero, .ads-hero, .lp-hero {
+  min-height: auto;                  /* no 1fr row stretching on tall phones */
+}
+
+/* Asymmetric pair: text on lines 1-7, media 8-12, staggered vertically */
+.wrap.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+}
+.wrap.split > :first-child { grid-column: 1 / span 7; }
+.wrap.split > :last-child { grid-column: 9 / span 4; }
+
+/* Statement family: a paragraph set large across 8-10 columns */
+.statement {
+  grid-column: 2 / span 10;
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  line-height: 1.22;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+}
+
+/* Data / facts: big numerals, small labels */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  border-top: 1px solid var(--border);
+}
+.fact-row .fact { padding-top: 16px; }
+.fact-row .fact b {
+  display: block;
+  font-size: clamp(2rem, 3.4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+/* ---------- 3. DETAILS (what separates 7 from 8) -------------------------- */
+
+::selection { background: var(--accent); color: #04120f; }
+
+::-webkit-scrollbar { width: 11px; height: 11px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--accent) 42%, transparent);
+  border-radius: 99px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--accent); }
+
+/* focus ring in the system's accent, never the browser default */
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+a:focus-visible, button:focus-visible, [role='button']:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 4px;
+}
+
+/* underline stays under inline links in body text at rest */
+.prose a, .lp-h2 + p a, section p a:not(.btn):not(.teams-btn) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, var(--accent-2) 60%, transparent);
+}
+.prose a:hover, section p a:hover:not(.btn):not(.teams-btn) {
+  text-decoration-color: var(--accent-2);
+}
+
+/* One image treatment across the site: one aspect-ratio family, one reveal */
+.art-frame, .art-img, figure img, .lp-frame {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: none;                  /* never paint over a canvas behind it */
+}
+.art-frame img, .art-img, .lp-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 4. INTERACTION PATTERNS ----------------------------------------
+   Vocabulary of mechanisms, one treatment per role: primary targets answer in
+   the system's motion verb, utility links may just change color. CTAs get a
+   fill that floods; nav links draw a rule; arrows travel.
+   -------------------------------------------------------------------------- */
+
+/* nav / inline nav links: rule draws from the left (utility: color only) */
+.nav a, .footer-nav a, .tpm-nav a {
+  position: relative;
+  transition: color var(--dur-fast) var(--ease);
+}
+.nav a::after, .footer-nav a::after, .tpm-nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.nav a:hover::after, .footer-nav a:hover::after, .tpm-nav a:hover::after { transform: scaleX(1); }
+
+/* primary buttons: fill floods, label lifts, arrow travels */
+.btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.btn > *, .btn-primary > *, .cta > *, .teams-btn > *, .ads-hero-cta > * {
+  display: inline-block;
+  transition: transform var(--dur) var(--ease);
+}
+.btn:hover, .btn-primary:hover, .cta:hover, .teams-btn:hover, .ads-hero-cta:hover {
+  transform: translateY(-2px);
+}
+.btn:hover > *, .btn-primary:hover > *, .cta:hover > *,
+.teams-btn:hover > *, .ads-hero-cta:hover > * {
+  transform: translateY(-1px);        /* the inner text moves, not the box */
+}
+.btn:active, .btn-primary:active, .cta:active, .teams-btn:active {
+  transform: translateY(0);
+}
+
+/* arrow links: the arrow nudges along its direction */
+.arrow-link, a[class*='arrow'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.arrow-link svg, .arrow-link .arrow, a[class*='arrow'] svg {
+  transition: transform var(--dur) var(--ease);
+}
+.arrow-link:hover svg, .arrow-link:hover .arrow,
+a[class*='arrow']:hover svg {
+  transform: translateX(3px);
+}
+
+/* cards: one hover family, lift + accent rule, reused everywhere */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step, .fact {
+  transition: transform var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease),
+              border-color var(--dur) var(--ease);
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover, .fact:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--accent) 45%, var(--border));
+}
+
+/* ---------- 5. ACCESSIBILITY ---------------------------------------------- */
+
+/* decorative copies of text (marquee duplicates, GL canvas) are not content */
+.marquee-track [aria-hidden='true'], .decor { pointer-events: none; }
+
+/* skip link: first tab stop, in the accent, never a mystery.
+   Hidden by clipping, never by a negative offset: left:-9999px is an RTL trap
+   that adds ~10,000px of scrollable overflow under dir="rtl". */
+.skip-link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  padding: 12px 18px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  background: var(--accent);
+  color: #04120f;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  text-decoration: none;
+  border-radius: 0 0 8px 0;
+  z-index: 10001;
+}
+
+/* AA body contrast floor for muted text on both grounds */
+.text-dim, .caption, .muted, .meta { color: #a9b6cc; }         /* 7.1:1 on --bg */
+.on-light .text-dim, .on-light .caption { color: #475569; }   /* 7.0:1 on white */
+
+/* touch: 24px minimum web, 44px for primary actions, on touch only */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta, .nav a, .pill { min-height: 44px; }
+}
+
+/* ---------- 6. MOTION ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track { animation: none !important; }
+  /* every scroll-driven system starts fully visible */
+  [data-reveal], .reveal { opacity: 1 !important; transform: none !important; }
+}
+
+/* ---------- 7. MOBILE COMPOSITION (390px) --------------------------------- */
+
+@media (max-width: 900px) {
+  .wrap.split { grid-template-columns: 1fr; gap: 28px; }
+  .wrap.split > :first-child,
+  .wrap.split > :last-child { grid-column: auto; }
+  .statement { grid-column: 1 / -1; }
+  .fact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  section.ly-airy, section.ly-normal, section.ly-tight { padding-block: var(--mood-tight); }
+  .hero, .ads-hero, .lp-hero { grid-auto-rows: auto; }
+  p, .lead { font-size: 1rem; }
+}
+
+@media (max-width: 640px) {
+  h1, .hero h1, .page-header h1 { font-size: clamp(2rem, 8.6vw, 2.8rem); }
+  .fact-row { grid-template-columns: 1fr; }
+  /* cap display type growth on wide phones, keep it readable */
+  .statement { font-size: 1.2rem; }
+}
+
+/* full-height sections use dynamic viewport units, not vh */
+.full-bleed, .hero.full, .ads-hero.full { min-height: 100svh; }
+@supports (min-height: 100dvh) { .full-bleed, .hero.full, .ads-hero.full { min-height: 100dvh; } }
+
+/* ---------- PRINT --------------------------------------------------------- */
+@media print {
+  .btn, .cta, .teams-btn, .skip-link, .marquee-track { display: none !important; }
+  a::after { content: ''; }
+}

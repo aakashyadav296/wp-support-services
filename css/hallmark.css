@@ -1,0 +1,55 @@
+/* hallmark: reliabilitystack floor pass (skill: hallmark v2.0.0, anti-AI-slop floor)
+   critique: labels were tracked uppercase (54/67), overflow-x:hidden (34), 100vw (34),
+   transition:all (10a) - corrected here; tokens already centralized in :root. */
+
+/* ---- Floor 4: overflow-x clip, never hidden, never 100vw ---- */
+html, body { overflow-x: clip; }
+
+/* ---- Floor 9: no eyebrows, no tracked capitals on labels/captions/tags ----
+   Labels sit in the body face, a step smaller, sentence case, untracked. */
+.arch-eyebrow,
+.wps-pop-kicker,
+.lp-kicker, .lp-eyebrow, .lp-badge, .cat-tag, .tag,
+.stat-label, .hourly-card .lbl, .proof-stat .lbl,
+.lang-drop .lang-sec,
+.page-header .eyebrow, .eyebrow, .kicker {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  font-weight: 600;
+}
+.arch-eyebrow, .wps-pop-kicker, .lp-kicker, .lp-eyebrow, .eyebrow, .kicker {
+  font-size: .95rem !important;      /* a step smaller than the heading, body face */
+  color: var(--text-dim, #94a3b8);
+}
+.stat-label, .hourly-card .lbl, .proof-stat .lbl { font-size: .85rem; }
+
+/* ---- Floor 5: image-bearing grid tracks minmax(0,1fr); heads can't blow out ---- */
+.wrap.split > *, .split > *, .pain-cards > *, .proof-line > *,
+.lp-grid > *, .lp-prices > *, .lp-steps > *, .lp-two > *,
+.fact-row > *, .plat-grid > *, .logo-wall > * {
+  min-width: 0;
+  max-width: 100%;
+}
+h1, h2, h3, .display-hero, .page-header h1 {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* ---- Floor 10: no arrows glued to link text; arrows are separate glyphs ---- */
+a > .arrow, .arrow-link .arrow { margin-left: .35em; }
+
+/* ---- Floor 12: hero fits 1280x800 - cap hero chrome so the CTA stays in view ---- */
+.hero, .ads-hero, .lp-hero { scroll-margin-top: 0; }
+.ads-hero .ads-hero-cta, .lp-hero .cta { margin-top: 18px; }
+
+/* ---- Floor 7: reduced motion, content visible (craft.css already covers) ---- */
+
+/* ---- Floor 14: capped, centered container; gutters grow at 1920, grids don't ---- */
+@media (min-width: 1920px) {
+  .wrap, .container { max-width: 1200px; margin-inline: auto; }
+}
+
+/* ---- F15 invariants: one column gap below hero; one primary button style ---- */
+.wrap.split, .split { gap: clamp(24px, 4vw, 56px); }
+
+/* ---- print/reduced-motion unchanged (see craft.css) ---- */

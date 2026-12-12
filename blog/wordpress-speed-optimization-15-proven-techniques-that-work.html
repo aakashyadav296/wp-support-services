@@ -14,6 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-03">
 <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/nav.css?v=20261208m">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,25 +44,14 @@
 }
 </script>
 <link rel="stylesheet" href="../css/footer.css?v=20261205i">
-<link rel="stylesheet" href="../css/support.css?v=20261212d">
+<link rel="stylesheet" href="../css/support.css?v=20261213a">
+<link rel="stylesheet" href="../css/craft.css?v=20261213a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
 <script src="../js/support.js?v=20261212e"></script>
 <script src="../js/analytics.js?v=20261212c" defer></script>
 </head>
 <body>
-<nav class="nav">
-  <div class="container nav-inner">
-    <a href="../index.html" class="nav-logo"><img class="tpm-brand-logo" src="../img/logo/relystack-logo-light.png?v=20261205b" alt="RelyStack" width="132" height="37" loading="eager" decoding="sync"><span class="tpm-brand-text">RelyStack</span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="../index.html">Home</a>
-      <a href="../services.html">Services</a>
-      <a href="../pricing.html">Pricing</a>
-      <a href="../blog/">Blog</a>
-      <a href="../contact.html">Contact</a>
-      <a href="../contact.html" class="nav-cta">Get Help Now</a>
-    </div>
-    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
-  </div>
-</nav>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
 <section class="section">
   <div class="container">
     <div class="article">
@@ -382,5 +372,6 @@ wp db query "SELECT ROUND(SUM(LENGTH(option_value))/1024) AS autoload_kb
 <script src="../js/lang.js?v=20261208f" defer></script>
 
 <script src="../js/contact-pref.js" defer></script>
+<script src="../js/nav.js?v=20261212e"></script>
 </body>
 </html>

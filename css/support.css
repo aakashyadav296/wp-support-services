@@ -16,7 +16,7 @@
 .wps-dot { position:absolute; bottom:4px; right:4px; width:12px; height:12px; border-radius:50%;
   background:#9ca3af; border:2px solid #fff; }
 .wps-dot.wps-online { background:#22c55e; }
-.wps-panel { width:350px; max-width:calc(100vw - 32px); height:460px; max-height:calc(100vh - 110px);
+.wps-panel { width:350px; max-width:calc(100% - 32px); height:460px; max-height:calc(100vh - 110px);
   background:var(--card,#fff); color:var(--fg,#1d1d1f); border:1px solid var(--border,#d2d2d7);
   border-radius:18px; box-shadow:0 20px 60px rgba(0,0,0,.18); display:none; flex-direction:column;
   overflow:hidden; margin-bottom:12px; }
@@ -76,7 +76,7 @@
 /* ── Advanced service finder (command palette) ── */
 .wps-find-btn { display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:200px;
   border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;cursor:pointer;
-  font-family:inherit;font-size:.82rem;transition:all .2s ease; }
+  font-family:inherit;font-size:.82rem;transition:color .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .2s var(--ease); }
 .wps-find-btn:hover { border-color:var(--accent,#0D9488);color:var(--accent,#0D9488);transform:translateY(-1px); }
 .wps-find-btn kbd { font-size:.68rem;padding:2px 6px;border-radius:5px;background:rgba(127,127,127,.14);font-family:inherit; }
 .wps-finder { position:fixed;inset:0;z-index:10000;display:none;align-items:flex-start;justify-content:center;padding:9vh 16px 16px; }
@@ -98,7 +98,7 @@
 .wps-finder-chips { display:flex;gap:7px;padding:12px 18px 8px;overflow-x:auto;scrollbar-width:none; }
 .wps-finder-chips::-webkit-scrollbar { display:none; }
 .wps-chip { white-space:nowrap;padding:6px 12px;border-radius:200px;border:1px solid var(--border,#d2d2d7);
-  background:transparent;color:inherit;cursor:pointer;font-size:.74rem;font-family:inherit;transition:all .16s ease; }
+  background:transparent;color:inherit;cursor:pointer;font-size:.74rem;font-family:inherit;transition:color .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease),box-shadow .16s var(--ease); }
 .wps-chip:hover { border-color:var(--accent,#0D9488); }
 .wps-chip.on { background:var(--accent,#0D9488);border-color:var(--accent,#0D9488);color:#fff; }
 .wps-finder-meta { padding:4px 18px 8px;font-size:.74rem;color:var(--fg-secondary,#86868b); }
@@ -144,7 +144,7 @@
   
   /* Prevent horizontal overflow */
   html, body, .wps-panel { max-width: 100%; overflow-x: hidden; }
-  .wps-panel { width: calc(100vw - 24px); max-width: calc(100vw - 24px); }
+  .wps-panel { width: calc(100% - 24px); max-width: calc(100% - 24px); }
 }
 
 /* Chat widget mobile positioning */
@@ -152,8 +152,8 @@
   #wps-chat { right: 12px; bottom: 12px; }
   .wps-launch { width: 52px; height: 52px; }
   .wps-panel { 
-    width: calc(100vw - 24px); 
-    max-width: calc(100vw - 24px); 
+    width: calc(100% - 24px); 
+    max-width: calc(100% - 24px); 
     height: calc(100vh - 100px);
     max-height: calc(100vh - 100px);
     bottom: 72px;
@@ -207,7 +207,7 @@
 @media (max-width: 640px) {
   .wps-finder-panel { 
     width: 100%; 
-    max-width: calc(100vw - 24px); 
+    max-width: calc(100% - 24px); 
     max-height: 85vh;
     border-radius: 16px; 
     margin: 0 12px;
@@ -287,8 +287,8 @@
 /* Support widget specific mobile fixes */
 @media (max-width: 480px) {
   .wps-panel { 
-    width: calc(100vw - 16px); 
-    max-width: calc(100vw - 16px); 
+    width: calc(100% - 16px); 
+    max-width: calc(100% - 16px); 
     right: 8px; 
     bottom: 68px;
     height: calc(100vh - 90px);
@@ -305,8 +305,8 @@
 
 @media (max-width: 375px) {
   .wps-panel { 
-    width: calc(100vw - 12px); 
-    max-width: calc(100vw - 12px); 
+    width: calc(100% - 12px); 
+    max-width: calc(100% - 12px); 
     right: 6px; 
     bottom: 64px;
   }
@@ -330,7 +330,7 @@
 @media(min-width:641px) and (max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* proactive Sales God invite bubble (the bot speaks first) */
-.wps-invite { width:300px; max-width:calc(100vw - 32px); margin-bottom:12px;
+.wps-invite { width:300px; max-width:calc(100% - 32px); margin-bottom:12px;
   background:var(--card,#fff); color:var(--fg,#1d1d1f); border:1px solid var(--border,#d2d2d7);
   border-radius:16px; box-shadow:0 14px 44px rgba(0,0,0,.16); padding:14px 16px;
   font-size:13px; line-height:1.45; animation:wpsInviteIn .35s cubic-bezier(.2,.9,.3,1.2); }
@@ -342,4 +342,4 @@
 .wps-invite-yes:hover { filter:brightness(1.07); }
 .wps-invite-no { border:1px solid var(--border,#d2d2d7); background:transparent; color:var(--muted,#6e6e73); }
 .wps-invite-no:hover { background:rgba(0,0,0,.05); }
-@media (max-width:480px) { .wps-invite { width:calc(100vw - 32px); } }
+@media (max-width:480px) { .wps-invite { width:calc(100% - 32px); } }

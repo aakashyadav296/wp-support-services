@@ -216,12 +216,29 @@
     // Hide the old single-step form-block so there is exactly one CTA (no duplicate)
     var oldForm = document.querySelector('.form-block') || document.getElementById('wps-ticket-form')?.closest('.form-block');
     if (oldForm) oldForm.style.setProperty('display', 'none', 'important');
-    // 2nd row from top: after the first <section>, <header>, .hero, or nav, before the 2nd content block
-    var first = document.querySelector('section');
-    if (!first) first = document.querySelector('header');
-    if (!first) first = document.querySelector('.hero, .ads-hero, .lp-hero');
-    if (!first) first = document.querySelector('nav.tpm-nav, nav');
-    if (!first) first = document.querySelector('main');
+    // 2nd row from top: immediately after the hero, before the 2nd content block.
+        // Order matters. A page whose hero is a <header> (ai-directory, hub) must not
+        // fall through to the first <section>, which on those pages sits deep inside
+        // <main> and would bury the form at the bottom of a 12,000px page.
+        // Only accept TOP-LEVEL blocks so a hero nested in a wrapper is ignored.
+        function isTopLevel(node) {
+          var p = node.parentElement;
+          if (!p) return false;
+          if (p === document.body) return true;
+          var g = p.parentElement;
+          return g === document.body && p.tagName !== 'MAIN' && p.tagName !== 'FOOTER';
+        }
+        function firstTopLevel(selector) {
+          var list = document.querySelectorAll(selector);
+          for (var i = 0; i < list.length; i++) {
+            if (isTopLevel(list[i])) return list[i];
+          }
+          return null;
+        }
+        var first = firstTopLevel('header, .hero, .ads-hero, .lp-hero, .dir-hero, .page-header, .hero-band');
+        if (!first) first = firstTopLevel('section');
+        if (!first) first = document.querySelector('nav.tpm-nav, nav');
+        if (!first) first = document.querySelector('main');
     
     if (first && first.nextElementSibling) {
       // insert as sibling after first block, but keep it early

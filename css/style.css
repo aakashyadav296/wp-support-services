@@ -450,7 +450,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 640px) {
   .lp-sticky { display: flex !important; }
   body { padding-bottom: 60px; }
-  .wps-panel { max-width: calc(100vw - 24px); }
+  .wps-panel { max-width: calc(100% - 24px); }
 }
 
 /* Modal/drawer responsive */
@@ -458,7 +458,7 @@ img { max-width: 100%; height: auto; }
   .wps-finder-panel, .dir-modal .sheet, .adv-up-card,
   .adm-gate-card, .lp-form, .lp-success {
     width: 100%;
-    max-width: calc(100vw - 24px);
+    max-width: calc(100% - 24px);
     margin: 0 12px;
     border-radius: 16px;
   }
@@ -608,7 +608,7 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 640px) {
   #wps-chat { right: 12px; bottom: 12px; }
   .wps-launch { width: 52px; height: 52px; }
-  .wps-panel { width: calc(100vw - 24px); max-width: calc(100vw - 24px); }
+  .wps-panel { width: calc(100% - 24px); max-width: calc(100% - 24px); }
   .wps-input { min-height: 44px; font-size: 16px; }
   .wps-send { min-height: 44px; padding: 10px 16px; }
   .wps-teams-btn { min-height: 44px; padding: 12px 8px; font-size: 14px; }
