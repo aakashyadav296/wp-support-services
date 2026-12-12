@@ -113,8 +113,9 @@
 }
 
 /* ---------- 3. section rhythm -------------------------------------------- */
-/* One rhythm site-wide: every /lp/ and /es/lp/ section uses 52px desktop. */
-.lp-sec { padding: 52px 0; }
+/* One rhythm site-wide: every /lp/ and /es/lp/ section uses 52px desktop.
+   24px margin-bottom creates visual separation between stacked sections. */
+.lp-sec { padding: 52px 0; margin-bottom: 24px; }
 .lp-sec.alt {
   background: var(--bg-2);
   border-top: 1px solid var(--border);

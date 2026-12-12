@@ -50,8 +50,8 @@
   padding: 24px; margin-bottom: 24px; transition: box-shadow .2s;
 }
 .pain-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
-.pain-card h3 { margin-top: 0; margin-bottom: 12px; color: var(--primary); }
-.pain-card p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.pain-card h3 { margin-top: 0; margin-bottom: 12px; color: #0B7A70; } /* darker teal for contrast */
+.pain-card p { color: #334155; font-size: .95rem; line-height: 1.5; } /* slate-700 for contrast on white */
 
 /* --- Proof line --- */
 .proof-line {
