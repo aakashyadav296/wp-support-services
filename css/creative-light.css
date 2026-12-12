@@ -1,0 +1,543 @@
+/* ==========================================================================
+   RELYSTACK CREATIVE LIGHT THEME — awwwards / hallmark custom direction
+   Light, expressive, developer personality. Not a dark minimal theme.
+   ========================================================================== */
+
+:root {
+  /* ---- LIGHT GROUND ---- */
+  --ground: #FAFAF9;           /* warm paper white */
+  --ground-alt: #F5F5F0;       /* subtle section band */
+  --ground-elevated: #FFFFFF;  /* cards, modals */
+
+  /* ---- INK ---- */
+  --ink: #1A1A2E;              /* near-black, warm */
+  --ink-soft: #4A4A6A;         /* secondary text */
+  --ink-muted: #8B8B9E;        /* captions, meta */
+
+  /* ---- BRAND SIGNAL (teal/forest kept, but as accent not background) ---- */
+  --signal: #0D9488;           /* primary teal */
+  --signal-strong: #0B7A70;    /* hover/active */
+  --signal-soft: #E8F5F3;      /* 10% tint for chips/badges */
+  --signal-glow: rgba(13, 148, 136, 0.18);
+
+  /* ---- EXPRESSIVE ACCENTS (one per section max, from direction.md palette) ---- */
+  --accent-coral: #E86C5A;     /* energy, CTAs */
+  --accent-amber: #D4A843;     /* warmth, highlights */
+  --accent-violet: #8B5CF6;    /* AI/automation sections */
+  --accent-sky: #38BDF8;       /* dev/tools sections */
+
+  /* ---- LINES & SURFACES ---- */
+  --line: rgba(26, 26, 46, 0.06);      /* hairlines */
+  --line-strong: rgba(26, 26, 46, 0.12); /* cards, inputs */
+  --surface: #FFFFFF;                   /* card bg */
+  --surface-hover: #FAFAF9;             /* card hover */
+
+  /* ---- MOTION ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+
+  /* ---- SPACING (8px base, awwwards 4 moods) ---- */
+  --mood-tight: 28px;
+  --mood-normal: 56px;
+  --mood-airy: 96px;
+  --mood-full: 34svh;
+  --gutter: clamp(16px, 3vw, 32px);
+
+  /* ---- TYPOGRAPHY (hallmark: two families max, display is active element) ---- */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, sans-serif;  /* distinctive, geometric */
+  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;          /* clean, readable */
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ---- SHADOWS (layered, not flat) ---- */
+  --shadow-ring: 0 0 0 1px var(--line);
+  --shadow-card: 0 2px 8px rgba(26,26,46,0.04), 0 0 0 1px var(--line);
+  --shadow-elevated: 0 8px 24px rgba(26,26,46,0.07), 0 0 0 1px var(--line);
+  --shadow-deep: 0 16px 40px rgba(26,26,46,0.10), 0 0 0 1px var(--line);
+  --shadow-signal: 0 8px 24px var(--signal-glow), 0 0 0 1px rgba(13,148,136,0.12);
+  --shadow-signal-hover: 0 12px 32px var(--signal-glow), 0 0 0 1px rgba(13,148,136,0.18);
+
+  /* ---- RADIUS (one rule per nesting level) ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   BASE RESET (hallmark floor)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY — display is an active design element (negative tracking, tight leading)
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+h1 { font-size: clamp(2.8rem, 5.5vw, 4.8rem); }
+h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; }
+h3 { font-size: clamp(1.35rem, 2vw, 1.75rem); font-weight: 600; }
+h4 { font-size: clamp(1.1rem, 1.4vw, 1.25rem); font-weight: 600; }
+
+p, li { max-width: 68ch; }
+
+.kicker, .eyebrow, .label, .meta, .caption, .stat-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.stat, .proof-line b, .num, [data-tabular] {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+code, .code, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+/* ==========================================================================
+   LAYOUT — 12-col visible logic, 4 spacing moods
+   ========================================================================== */
+.wrap, .container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 1920px) {
+  .wrap, .container { max-width: 1200px; }
+}
+
+section.ly-tight { padding-block: var(--mood-tight); }
+section.ly-normal { padding-block: var(--mood-normal); }
+section.ly-airy { padding-block: var(--mood-airy); }
+section.ly-full { min-height: var(--mood-full); display: grid; align-content: center; }
+
+/* Asymmetric pair: text cols 1-7, media cols 9-12 (staggered) */
+.wrap.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.wrap.split > :first-child { grid-column: 1 / span 7; }
+.wrap.split > :last-child { grid-column: 9 / span 4; }
+
+/* Statement: large paragraph across cols 2-11 */
+.statement {
+  grid-column: 2 / span 10;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+/* Data row: 4 cols, big numerals */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding-block: var(--mood-normal);
+  border-top: 1px solid var(--line);
+}
+.fact-row .fact b {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   HERO POSTURES (from awwwards layout.md — choose by concept)
+   ========================================================================== */
+.hero, .ads-hero, .lp-hero {
+  position: relative;
+  padding-block: var(--mood-airy);
+  min-height: auto;           /* no 1fr hole on tall phones */
+}
+
+.hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.hero .headline { grid-column: 1 / span 6; }
+.hero .hero-slot { grid-column: 8 / span 5; }
+
+.hero .kicker { display: block; margin-bottom: 12px; color: var(--signal); }
+.hero .cta-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+
+.hero-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--signal-soft), #F0FDF9);
+  position: relative;
+}
+.hero-slot img, .hero-slot canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ==========================================================================
+   BUTTONS — one primary style, signal teal; ghost for secondary
+   ========================================================================== */
+.btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border-radius: var(--radius-md);
+  padding: 14px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary, .cta, .teams-btn, .ads-hero-cta {
+  background: var(--signal);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-signal);
+}
+.btn-primary:hover, .cta:hover, .teams-btn:hover, .ads-hero-cta:hover {
+  background: var(--signal-strong);
+  box-shadow: var(--shadow-signal-hover);
+  transform: translateY(-2px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost, .btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover, .btn-secondary:hover {
+  background: var(--ground-alt);
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* Coral accent button for energy moments */
+.btn-coral { background: var(--accent-coral); color: #fff; box-shadow: 0 8px 24px rgba(232,108,90,0.25); }
+.btn-coral:hover { background: #D65A4A; transform: translateY(-2px); }
+
+/* ==========================================================================
+   CARDS — layered shadows, subtle borders, hover elevation
+   ========================================================================== */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step, .proof-stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
+.pain-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: var(--mood-normal);
+}
+.pain-card { padding: 32px; display: flex; flex-direction: column; }
+.pain-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--signal); margin: 0 0 12px; }
+.pain-card p { flex: 1; color: var(--ink-soft); margin: 0; }
+
+/* Proof line */
+.proof-line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+  padding: var(--mood-normal) 0;
+}
+.proof-stat { padding: 16px; }
+.proof-stat .num { font-size: clamp(2.2rem, 3.5vw, 3rem); font-weight: 800; color: var(--signal); line-height: 1.1; margin-bottom: 8px; }
+.proof-stat .lbl { font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0.04em; color: var(--ink-muted); }
+
+/* ==========================================================================
+   FORMS — clean, focus rings in signal
+   ========================================================================== */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: block;
+  text-transform: none;
+}
+
+/* ==========================================================================
+   INTERACTION PATTERNS (hallmark imagery + awwwards motion)
+   ========================================================================== */
+
+/* Nav links: underline draws */
+.nav a, .footer-nav a, .tpm-nav a {
+  position: relative;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease);
+}
+.nav a::after, .footer-nav a::after, .tpm-nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.nav a:hover::after, .footer-nav a:hover::after, .tpm-nav a:hover::after { transform: scaleX(1); }
+
+/* Primary buttons: label lifts */
+.btn > *, .btn-primary > *, .cta > *, .teams-btn > *, .ads-hero-cta > * {
+  display: inline-block; transition: transform var(--dur) var(--ease);
+}
+.btn:hover > *, .btn-primary:hover > *, .cta:hover > *, .teams-btn:hover > *, .ads-hero-cta:hover > * {
+  transform: translateY(-1px);
+}
+
+/* Arrow links: arrow travels */
+.arrow-link { display: inline-flex; align-items: center; gap: 0.5em; }
+.arrow-link svg { transition: transform var(--dur) var(--ease); }
+.arrow-link:hover svg { transform: translateX(4px); }
+
+/* Cards: one hover family */
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover, .fact:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+
+/* ==========================================================================
+   DETAILS (what separates 7 from 8)
+   ========================================================================== */
+::selection { background: var(--signal); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--signal) 35%, transparent);
+  border-radius: 99px; border: 3px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--signal); }
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta, .nav a, .pill { min-height: 48px; }
+}
+
+/* ==========================================================================
+   RESPONSIVE — composed at 390px, not shrunk
+   ========================================================================== */
+@media (max-width: 900px) {
+  .wrap.split, .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+    grid-template-columns: 1fr; gap: var(--mood-normal);
+  }
+  .wrap.split > :first-child, .wrap.split > :last-child,
+  .hero .headline, .hero .hero-slot { grid-column: 1 / -1; }
+  .statement { grid-column: 1 / -1; }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
+  section.ly-airy, section.ly-normal { padding-block: var(--mood-tight); }
+  .hero .headline { margin-bottom: 24px; }
+}
+
+@media (max-width: 640px) {
+  .fact-row { grid-template-columns: 1fr; }
+  .btn, .btn-primary, .cta { padding: 16px 22px; font-size: 1rem; min-height: 48px; }
+  .pain-card { padding: 24px; }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+@media print {
+  .btn, .cta, .teams-btn, .ads-hero-cta, .skip-link, .marquee-track { display: none !important; }
+}
+
+/* ==========================================================================
+   HERO / SECTION OVERRIDES — force light ground where old dark styling remains
+   ========================================================================== */
+
+/* hero bands: light ground, dark ink (no dark panels) */
+.hero, .ads-hero, .lp-hero,
+.page-header, .hero-section, .sec.dark, .sec.hero,
+section[class*='hero'], header[class*='hero'], header.dir-hero, header.adv-hero {
+  background: var(--ground) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+
+/* headings inside heroes: dark ink, display face */
+.hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
+section[class*='hero'] h1, header[class*='hero'] h1 {
+  color: var(--ink) !important;
+  font-family: var(--font-display) !important;
+  letter-spacing: -0.035em !important;
+}
+
+.hero h2, .ads-hero h2, .lp-hero h2, .page-header h2,
+.hero h3, .ads-hero h3, .lp-hero h3 {
+  color: var(--ink) !important;
+}
+
+/* hero body copy: soft ink */
+.hero p, .ads-hero p, .lp-hero p, .page-header p,
+.hero .lead, .ads-hero .lead, .lp-hero .lead {
+  color: var(--ink-soft) !important;
+}
+
+/* dark panels inside heroes (cards, slots) -> light surfaces */
+.hero .dark-panel, .ads-hero .dark-panel, .hero .code-panel,
+.hero [style*='background:#0'], .hero [style*='background: #0'],
+.hero [style*='background:#1'], .hero [style*='background: #1'] {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+
+/* eyebrow/kicker in hero: signal color, sentence case, untracked */
+.hero .kicker, .ads-hero .kicker, .lp-hero .kicker,
+.hero .eyebrow, .ads-hero .eyebrow, .lp-hero .eyebrow,
+.hero .arch-eyebrow, .hero .lp-kicker {
+  color: var(--signal) !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+}
+
+/* nav: light bar on light ground */
+.tpm-nav, .tpm-nav.scrolled {
+  background: rgba(250, 250, 249, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.tpm-nav .brand .tpm-brand-text, .tpm-nav .links a {
+  color: var(--ink) !important;
+}
+.tpm-nav .burger { color: var(--ink) !important; }
+
+/* footer: light band, dark ink */
+.footer, footer.footer {
+  background: var(--ground-alt) !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+.footer h4, .footer h3, .footer .footer-brand, .footer a { color: var(--ink) !important; }
+.footer .footer-bottom { color: var(--ink-muted) !important; }
+
+/* cards on light ground: pure white with layered shadow */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+.pain-card h3, .service-card h3 { color: var(--signal) !important; }
+.pain-card p, .service-card p { color: var(--ink-soft) !important; }
+
+/* section bands that were dark: alternate light tints */
+.sec.dark, section.dark, .dark-band {
+  background: var(--ground-alt) !important;
+  color: var(--ink) !important;
+}
+.sec.dark h1, .sec.dark h2, .sec.dark h3,
+section.dark h1, section.dark h2, section.dark h3 { color: var(--ink) !important; }
+.sec.dark p, section.dark p { color: var(--ink-soft) !important; }
+
+/* marquee / logo walls: light */
+.marquee, .marquee-track, .logo-wall {
+  background: var(--ground) !important;
+}
+.logo-wall img { filter: grayscale(0.2) opacity(0.75); }
+
+/* multi-step form: light card */
+#m2f, .m2f {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--ink) !important;
+}
+#m2f input, #m2f select {
+  background: var(--ground) !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* code blocks: keep dark (developer aesthetic), but soften */
+pre, code, .code-block {
+  background: #1E1E2E !important;
+  color: #CDD6F4 !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* chat widget: light panel */
+.wps-panel, .wps-launch {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
