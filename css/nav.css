@@ -168,3 +168,31 @@ html,body{overflow-x:hidden}
   .tpm-nav .links a { min-height: 44px; font-size: 16px; }
   .tpm-nav .lang-pill { min-height: 44px; font-size: 13px; padding: 8px 14px; }
 }
+
+
+/* ===== Aqua buttons: Get Help (nav-cta) + language/translation pill (lang-pill) =====
+   Borders and text use the site aqua #14B8A6 on every page (dark nav bar + light homepage). */
+.tpm-nav .nav-cta,
+.tpm-nav .lang-pill {
+  background: transparent !important;
+  border: 1px solid #14B8A6 !important;
+  color: #14B8A6 !important;
+}
+.tpm-nav .nav-cta:hover,
+.tpm-nav .lang-pill:hover {
+  background: rgba(20, 184, 166, 0.14) !important;
+  border-color: #14B8A6 !important;
+  color: #5EEAD4 !important;
+}
+.tpm-nav .nav-cta:active,
+.tpm-nav .lang-pill:active {
+  background: rgba(20, 184, 166, 0.22) !important;
+  border-color: #14B8A6 !important;
+  color: #ffffff !important;
+}
+/* keep the focus ring aqua */
+.tpm-nav .nav-cta:focus-visible,
+.tpm-nav .lang-pill:focus-visible {
+  outline: 2px solid #14B8A6;
+  outline-offset: 2px;
+}
