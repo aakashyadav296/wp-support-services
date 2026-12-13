@@ -61,12 +61,12 @@ links.forEach(function(l){var a=document.createElement('a');a.href=l[1].indexOf(
  if(l[3]==='only-m'){a.className='only-m';}
  wrap.appendChild(a);});
 /* href-guard: mobile-only trio is enforced by href, not by array position */
- try{
-   wrap.querySelectorAll('a').forEach(function(a){
-     var h=a.getAttribute('href')||'';
-     if(/n8n\.html|agentic-ai\.html|reference\.html/.test(h)){a.classList.add('only-m');a.setAttribute('data-mobile-only','1');}
-   });
- }catch(_e){}
+try{
+  wrap.querySelectorAll('a').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    if(/n8n\.html|agentic-ai\.html|reference\.html/.test(h)){a.classList.add('only-m');a.setAttribute('data-mobile-only','1');}
+  });
+}catch(_e){}
 /* href-guard end */
 var sp=document.createElement('span');sp.className='sp';wrap.appendChild(sp);
 var find=document.createElement('button');find.type='button';find.className='wps-open-finder';
@@ -82,8 +82,7 @@ langPill.dataset.tpmBound='nav'; /* nav.js owns the click; lang.js must not doub
 langPill.addEventListener('click',function(e){
  e.stopPropagation();
  if(window.tpmLang&&typeof window.tpmLang.toggleDrop==='function'){window.tpmLang.toggleDrop();}
- else{fallbackDrop();}
-});
+ else{fallbackDrop();});
 function langLabel(){
  var m=document.cookie.match(/(?:^|; )googtrans=([^;]*)/);
  if(m){var c=decodeURIComponent(m[1]).split('/');var code=c.length?c[c.length-1]:'';if(code&&code!=='en')return code.toUpperCase();}
@@ -129,8 +128,32 @@ try{
  var here=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
  wrap.querySelectorAll('a').forEach(function(a){
    var target=(a.getAttribute('href')||'').split('/').pop()||'index.html';
-   if(target===here){a.setAttribute('aria-current','page');}
- });
+   if(target===here){a.setAttribute('aria-current','page');});
  if(here==='index.html'||here===''){var b=wrap.querySelector('a[href$="index.html"]');if(b)b.setAttribute('aria-current','page');}
 }catch(_e){}
+
+/* Add marquee slider after nav */
+if (!document.querySelector('.marquee')) {
+  var marquee = document.createElement('div');
+  marquee.className = 'marquee';
+  marquee.setAttribute('role', 'region');
+  marquee.setAttribute('aria-label', 'Technologies and platforms the team works with');
+  var track = document.createElement('div');
+  track.className = 'marquee-track';
+  var items = ['WordPress','WooCommerce','Malware cleanup','Core Web Vitals','n8n','WhatsApp API','SFMC','HubSpot','Pardot','Salesforce Data Cloud','Docker','Redis','LibreChat','Chroma RAG'];
+  items.forEach(function(item) {
+    var span = document.createElement('span');
+    span.textContent = item;
+    track.appendChild(span);
+  });
+  // Duplicate for seamless loop
+  items.forEach(function(item) {
+    var span = document.createElement('span');
+    span.textContent = item;
+    track.appendChild(span);
+  });
+  marquee.appendChild(track);
+  // Insert after nav
+  nav.insertAdjacentElement('afterend', marquee);
+}
 })();

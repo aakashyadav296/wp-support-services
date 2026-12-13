@@ -84,10 +84,10 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
 .hbar{background:#e8e8ed;border-radius:8px;height:10px;width:100%;overflow:hidden}
 .hbar span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#0D9488,#14B8A6)}
 .hbar-caption{font-size:13px;color:#515154;margin:10px 0 0}
-/* MARQUEE */
-.marquee{overflow:hidden;background:#0b0b0f;padding:10px 0}
-.marquee-track{display:inline-flex;gap:34px;white-space:nowrap;animation:mq 24s linear infinite}
-.marquee-track span{color:#C9E5DE;font-size:14px;letter-spacing:.04em;flex:none}
+/* MARQUEE — light theme */
+.marquee{overflow:hidden;background:var(--ground-alt, #FAFAF7);padding:10px 0;border-top:1px solid var(--line, #E6E5E0);border-bottom:1px solid var(--line, #E6E5E0)}
+.marquee-track{display:inline-flex;gap:34px;white-space:nowrap;animation:mq 20s linear infinite}
+.marquee-track span{color:var(--ink-soft, #5A5852);font-size:14px;letter-spacing:.04em;flex:none;font-weight:500}
 @keyframes mq{to{transform:translateX(-50%)}}
 .marquee:hover .marquee-track{animation-play-state:paused}
 @media(max-width:834px){.proof-grid{grid-template-columns:repeat(2,1fr)}.proof-cases{grid-template-columns:1fr}.logo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hrow{grid-template-columns:120px 1fr auto;gap:10px}}
