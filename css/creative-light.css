@@ -988,3 +988,58 @@ input::placeholder { color: var(--ink-muted); }
   .rocket.launching { transform: none; }
   .marquee-track { animation: none; transform: none; display: flex !important; }
 }
+
+
+/* ==========================================================================
+   HERO HEADER — dark 3D background, light text, copy at 60% width of row
+   ========================================================================== */
+header.sec.dark.hero,
+header.sec.hero {
+  background: #0a0e1a !important;
+  background-image: none !important;
+  color: #f0f4f8 !important;
+}
+header.sec.dark.hero h1,
+header.sec.hero h1 {
+  color: #ffffff !important;
+}
+header.sec.dark.hero p,
+header.sec.dark.hero .lead,
+header.sec.hero p,
+header.sec.hero .lead {
+  color: #cbd5e1 !important;
+}
+header.sec.dark.hero .kicker,
+header.sec.hero .kicker {
+  color: #38bdf8 !important;
+}
+header.sec.dark.hero .cta.blue,
+header.sec.hero .cta.blue {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+header.sec.dark.hero .cta.outline-w,
+header.sec.hero .cta.outline-w {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+header.sec.dark.hero .sub,
+header.sec.hero .sub {
+  color: #94a3b8 !important;
+}
+
+/* Hero copy at 60% width of row */
+header.sec.dark.hero .copy,
+header.sec.hero .copy {
+  max-width: 60%;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  header.sec.dark.hero .copy,
+  header.sec.hero .copy {
+    max-width: 100%;
+  }
+}
