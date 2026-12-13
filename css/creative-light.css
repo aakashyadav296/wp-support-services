@@ -1043,3 +1043,66 @@ header.sec.hero .copy {
     max-width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   LP / ADS PAGE HEADERS — dark React theme, light text, copy at 60% width
+   Applies to header.page-header (ads + en lp) and header.lp-hero (es lp)
+   ========================================================================== */
+header.page-header,
+header.lp-hero {
+  background: #0a0e1a !important;
+  background-image: none !important;
+  color: #f0f4f8 !important;
+  text-align: center !important;
+}
+header.page-header .container,
+header.lp-hero .container {
+  max-width: 60% !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+header.page-header h1,
+header.lp-hero h1 {
+  color: #ffffff !important;
+}
+header.page-header p,
+header.lp-hero p,
+header.page-header .lp-sub,
+header.lp-hero .lp-sub {
+  color: #cbd5e1 !important;
+}
+header.page-header .lp-kicker,
+header.lp-hero .lp-kicker,
+header.page-header .page-kicker {
+  color: #38bdf8 !important;
+}
+header.page-header .teams-btn,
+header.lp-hero .teams-btn {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+header.page-header .teams-btn.primary,
+header.lp-hero .teams-btn.primary {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+header.page-header .btn.btn-primary,
+header.lp-hero .btn.btn-primary {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+header.page-header .lp-micro,
+header.lp-hero .lp-micro {
+  color: #94a3b8 !important;
+}
+
+@media (max-width: 768px) {
+  header.page-header .container,
+  header.lp-hero .container {
+    max-width: 100% !important;
+  }
+}
