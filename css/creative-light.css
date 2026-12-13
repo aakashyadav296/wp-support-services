@@ -936,3 +936,26 @@ body.nav-light-page .tpm-nav.nav-light a:hover {
 body.nav-light-page .tpm-nav.nav-light .brand .tpm-brand-logo {
   filter: none !important;
 }
+
+
+/* ==========================================================================
+   MARQUEE — sitewide base (logo items) + images scale to their column
+   Loaded last on 557 pages, so these values mirror css/home.css exactly
+   (homepage look unchanged) while LP/ads/blog pages that never loaded
+   home.css now get a proper animated marquee instead of a plain text block.
+   ========================================================================== */
+.marquee{overflow:hidden;background:var(--ground-alt,#FAFAF7);padding:10px 0;border-top:1px solid var(--line,#E6E5E0);border-bottom:1px solid var(--line,#E6E5E0)}
+.marquee-track{display:inline-flex;align-items:center;gap:34px;white-space:nowrap;animation:mq 20s linear infinite}
+.marquee-track span{color:var(--ink-soft,#5A5852);font-size:14px;letter-spacing:.04em;flex:none;font-weight:500}
+.marquee-track .mq-item{display:inline-flex;align-items:center;gap:10px}
+.marquee-track .mq-item img{height:26px;width:auto;max-width:120px;object-fit:contain;display:block;flex:none;background:#fff;border:1px solid #e8e8ed;border-radius:6px;padding:3px 7px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media(max-width:600px){.marquee-track span{font-size:12px}.marquee-track .mq-item img{height:20px;padding:2px 6px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* Images always fill their column and never render at intrinsic width.
+   Direct children only — .art-frame img keeps its 100% + object-fit:cover
+   framing (grandchild, not matched here). */
+.wrap.split > img, .wrap.split .arch-media > img, .wrap.split .proof-case > img,
+.split > img, .arch-media > img, .proof-case > img{width:100%;max-width:100%;height:auto}

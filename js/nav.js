@@ -142,20 +142,47 @@ if (!document.querySelector('.marquee')) {
   marquee.setAttribute('aria-label', 'Technologies and platforms the team works with');
   var track = document.createElement('div');
   track.className = 'marquee-track';
-  var items = ['WordPress','WooCommerce','Malware cleanup','Core Web Vitals','n8n','WhatsApp API','SFMC','HubSpot','Pardot','Salesforce Data Cloud','Docker','Redis','LibreChat','Chroma RAG'];
-  items.forEach(function(item) {
+  var _root = BASE;
+  if (!_root) {
+    var _st = document.querySelector('script[src*="nav.js"]');
+    if (_st) _root = _st.src.replace(/\/js\/nav\.js.*$/, '');
+  }
+  var items = [
+    { t: 'WordPress', logo: 'wordpress.png' },
+    { t: 'WooCommerce', logo: 'woocommerce.png' },
+    { t: 'Malware cleanup' },
+    { t: 'Core Web Vitals' },
+    { t: 'n8n', logo: 'n8n.png' },
+    { t: 'WhatsApp API', logo: 'whatsapp.png' },
+    { t: 'SFMC', logo: 'sfmc.png' },
+    { t: 'HubSpot', logo: 'hubspot.png' },
+    { t: 'Pardot', logo: 'pardot.png' },
+    { t: 'Salesforce Data Cloud', logo: 'salesforce.png' },
+    { t: 'Docker', logo: 'docker.png' },
+    { t: 'Redis', logo: 'redis.png' },
+    { t: 'LibreChat', logo: 'librechat.png' },
+    { t: 'Chroma RAG', logo: 'chroma.png' }
+  ];
+  function _mqItem(it) {
     var span = document.createElement('span');
-    span.textContent = item;
-    track.appendChild(span);
-  });
+    span.className = 'mq-item';
+    if (it.logo) {
+      var im = document.createElement('img');
+      im.src = _root + '/img/logos/original/' + it.logo;
+      im.alt = '';
+      im.width = 24; im.height = 24;
+      im.setAttribute('loading', 'eager');
+      span.appendChild(im);
+    }
+    span.appendChild(document.createTextNode(it.t));
+    return span;
+  }
+  items.forEach(function(it) { track.appendChild(_mqItem(it)); });
   // Duplicate for seamless loop
-  items.forEach(function(item) {
-    var span = document.createElement('span');
-    span.textContent = item;
-    track.appendChild(span);
-  });
+  items.forEach(function(it) { track.appendChild(_mqItem(it)); });
   marquee.appendChild(track);
   // Insert after nav
   nav.insertAdjacentElement('afterend', marquee);
 }
+
 })();
