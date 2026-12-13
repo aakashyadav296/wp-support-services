@@ -196,3 +196,18 @@ html,body{overflow-x:hidden}
   outline: 2px solid #14B8A6;
   outline-offset: 2px;
 }
+
+/* Homepage (light nav) — Get Help + translation pill: aqua border + aqua text.
+   Beats the light-nav dark link rule via higher specificity + !important. */
+body.nav-light-page .tpm-nav.nav-light .nav-cta,
+body.nav-light-page .tpm-nav.nav-light .lang-pill {
+  border: 1px solid #14B8A6 !important;
+  color: #14B8A6 !important;
+  background: transparent !important;
+}
+body.nav-light-page .tpm-nav.nav-light .nav-cta:hover,
+body.nav-light-page .tpm-nav.nav-light .lang-pill:hover {
+  background: rgba(20, 184, 166, 0.14) !important;
+  border-color: #14B8A6 !important;
+  color: #0B7A70 !important;
+}
