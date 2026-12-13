@@ -885,3 +885,7 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 }
 .lp-pay-mount .tpm-pp-btn:hover,
 .tpm-pp-mount .tpm-pp-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(13, 148, 136, .34); }
+
+/* Scroll-to-bottom button in LP header CTA row */
+.lp-scroll-bottom{white-space:nowrap}
+.lp-scroll-bottom::after{content:"↓";margin-left:6px}
