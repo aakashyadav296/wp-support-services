@@ -839,6 +839,8 @@ input::placeholder { color: var(--ink-muted); }
   background: var(--ground-alt);
   overflow: hidden;
   isolation: isolate;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 .rocket-slider::before {
   content: '';
@@ -849,7 +851,7 @@ input::placeholder { color: var(--ink-muted); }
 }
 .rocket-track {
   position: relative; z-index: 2;
-  max-width: 1350px; margin: 0 auto;
+  width: 100%; max-width: none; margin: 0 auto;
   display: flex; gap: 0;
 }
 .rocket-slide {
@@ -857,7 +859,7 @@ input::placeholder { color: var(--ink-muted); }
   flex: 0 0 100%;
   display: flex; align-items: center; justify-content: space-between;
   gap: 56px;
-  padding: 60px 24px;
+  padding: 60px 4vw;
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity 700ms var(--ease), transform 700ms var(--ease);
 }
