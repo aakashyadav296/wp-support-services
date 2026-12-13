@@ -41,16 +41,21 @@
   .m2f .m2f-alt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.85rem}
   .m2f .m2f-alt a{color:var(--accent,#0D9488)}
   @media (max-width:640px){.m2f .m2f-grid{grid-template-columns:1fr}.m2f .m2f-card{padding:20px 18px}.m2f .m2f-title{font-size:1.1rem}}
-  .m2f .m2f-field{display:contents} /* kept for clarity */
+  .m2f .m2f-field{display:flex;flex-direction:column;gap:6px;min-width:0}
   /* LP/ads hero form: full-width, transparent, single row inside the hero */
   .m2f.m2f--hero{max-width:none;width:100%;margin:22px 0 0;padding:0}
   .m2f.m2f--hero .m2f-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0}
   .m2f.m2f--hero .m2f-head{display:none} /* hero already carries the headline */
-  .m2f.m2f--hero .m2f-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
-  .m2f.m2f--hero .m2f-actions{margin-top:14px}
-  .m2f.m2f--hero .m2f-btn{min-height:46px}
+  .m2f.m2f--hero .m2f-grid{gap:14px 16px;align-items:end}
+  .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
+  .m2f.m2f--hero .m2f-grid.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
+  .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
+  .m2f.m2f--hero .m2f-actions{display:none}
   .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
-  @media (max-width:640px){.m2f.m2f--hero .m2f-grid{grid-template-columns:1fr}}
+  @media (max-width:820px){
+    .m2f.m2f--hero .m2f-grid.g1,.m2f.m2f--hero .m2f-grid.g2{grid-template-columns:1fr}
+    .m2f.m2f--hero .m2f-grid>.m2f-btn{width:100%}
+  }
   `;
 
   function css() {
@@ -109,15 +114,16 @@
         '</div>' +
         '<form class="m2f-form" novalidate>' +
           '<div class="m2f-pane active" data-step="1">' +
-            '<div class="m2f-grid">' +
+            '<div class="m2f-grid' + (heroMode ? ' g1' : '') + '">' +
               '<div class="m2f-field"><label for="m2f-name">Your name</label><input id="m2f-name" name="name" type="text" autocomplete="name" required></div>' +
               '<div class="m2f-field"><label for="m2f-email">Email address *</label><input id="m2f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>' +
+              (heroMode ? '<button type="button" class="m2f-btn m2f-primary" data-next>Continue</button>' : '') +
             '</div>' +
-            '<div class="m2f-actions"><button type="button" class="m2f-btn m2f-primary" data-next>Continue</button></div>' +
+            (heroMode ? '' : '<div class="m2f-actions"><button type="button" class="m2f-btn m2f-primary" data-next>Continue</button></div>') +
           '</div>' +
           '<div class="m2f-pane" data-step="2">' +
-            '<div class="m2f-grid">' +
-              '<div class="m2f-field full"><label for="m2f-need">What do you need help with? *</label>' +
+            '<div class="m2f-grid' + (heroMode ? ' g2' : '') + '">' +
+              '<div class="m2f-field' + (heroMode ? '' : ' full') + '"><label for="m2f-need">What do you need help with? *</label>' +
                 '<select id="m2f-need" name="subject" required>' +
                   '<option value="">Select one…</option>' +
                   '<option value="wordpress-fix">WordPress fix / emergency</option>' +
@@ -140,8 +146,15 @@
                   '<option value="chat">Live chat</option>' +
                   '<option value="teams">Microsoft Teams</option>' +
                 '</select></div>' +
+              (heroMode
+                ? '<button type="button" class="m2f-btn m2f-ghost" data-back>Back</button>' +
+                  '<button type="submit" class="m2f-btn m2f-primary">Send my request</button>'
+                : '') +
             '</div>' +
-            '<div class="m2f-actions"><button type="button" class="m2f-btn m2f-ghost" data-back>Back</button><button type="submit" class="m2f-btn m2f-primary">Send my request</button></div>' +
+            '<div class="m2f-actions">' +
+              (heroMode ? '' :
+                          '<button type="button" class="m2f-btn m2f-ghost" data-back>Back</button><button type="submit" class="m2f-btn m2f-primary">Send my request</button>') +
+            '</div>' +
           '</div>' +
           '<div class="m2f-pane" data-step="3">' +
             '<div class="m2f-success">' +
