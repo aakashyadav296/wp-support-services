@@ -222,7 +222,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 </head>
 <body>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Navegación principal"></nav>
-<script src="../../js/nav.js?v=20261214f3"></script>
+<script src="../../js/nav.js?v=20261214f4"></script>
 
 <header class="lp-hero">
   <div class="container">
@@ -298,45 +298,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 <section class="lp-sec alt lp-anchor" id="diagnosis">
   <div class="container">
     <h2 class="lp-h2"><span class="lp-num">02</span>Diagnóstico gratuito &mdash; describe qué falla</h2>
-    <form class="lp-form" id="lp-form" novalidate>
-      <div class="lp-row">
-        <div class="lp-field">
-          <label for="lp-name">Nombre *</label>
-          <input id="lp-name" name="name" type="text" autocomplete="name" placeholder="Ana García" required>
-        </div>
-        <div class="lp-field">
-          <label for="lp-email">Correo electrónico *</label>
-          <input id="lp-email" name="email" type="email" autocomplete="email" placeholder="tu@empresa.com" required>
-        </div>
-      </div>
-      <div class="lp-field">
-        <label for="lp-url">URL del sitio *</label>
-        <input id="lp-url" name="site_url" type="url" placeholder="https://tusitio.com" required>
-        <p class="lp-hint">El sitio exacto que falla &mdash; incluye la URL de staging si el fallo está ahí.</p>
-      </div>
-      <div class="lp-field">
-        <label for="lp-broke">¿Qué falla? *</label>
-        <textarea id="lp-broke" name="what_broke" placeholder="p. ej. Pantalla blanca tras actualizar un plugin a las 21:00; el checkout de WooCommerce también falla al pagar" required></textarea>
-        <p class="lp-hint">Síntoma, cuándo empezó y qué cambió justo antes (una actualización, un plugin nuevo, un cambio de hosting).</p>
-      </div>
-      <div class="lp-field">
-        <label for="lp-urgency">Urgencia *</label>
-        <select id="lp-urgency" name="urgency" required>
-          <option value="" selected disabled>Selecciona la urgencia</option>
-          <option value="normal">Normal — el sitio funciona pero algo está mal</option>
-          <option value="high">Alto — impacto en ingresos</option>
-          <option value="urgent">Urgente — sitio caído o hackeado</option>
-        </select>
-        <p class="lp-hint">&laquo;Urgente&raquo; pasa al frente de la guardia 24/7; el SLA de primera respuesta es de 30 minutos en cualquier caso.</p>
-      </div>
-      <div class="lp-field lp-consent">
-        <input id="lp-consent" name="consent" type="checkbox" required>
-        <label for="lp-consent">Acepto ser contactado por esta solicitud y la <a href="../../privacy-policy.html">Política de Privacidad</a>. *</label>
-      </div>
-      <div class="lp-field"><label for="lp-pref">Forma preferida de contactarte</label><select id="lp-pref" name="pref"><option value="">Sin preferencia</option><option value="telegram">Telegram</option><option value="email">Correo electrónico</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Llamada</option><option value="live-chat">Chat de ingeniería en vivo</option><option value="teams">Microsoft Teams</option></select></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;">Enviar &mdash; diagnóstico gratuito</button>
-      <p class="lp-note">Tus datos se usan solo para responder esta solicitud.</p>
-    </form>
+    <div data-m2f></div>
     <div class="lp-success" id="lp-success" role="status">
       <div class="lp-ticket">Recibido</div>
       <p>Un ingeniero responde en 30 minutos, 24/7. Te llegará un correo con la confirmación.</p>
@@ -464,7 +426,7 @@ table.lp-table{width:100%;border-collapse:collapse;font-size:.9rem}
 </footer>
 <link rel="stylesheet" href="../../css/footer.css?v=20261205i">
 <link rel="stylesheet" href="../../css/hallmark.css?v=20261213a" />
-<link rel="stylesheet" href="../../css/creative-light.css?v=20261214f3" />
+<link rel="stylesheet" href="../../css/creative-light.css?v=20261214f4" />
 <script src="../../js/logo-3d.js?v=20261205i" defer></script>
 <script src="../../js/lp-events.js?v=20261204c" defer></script>
 <script src="../../js/lp-attribution.js?v=20261204a" defer></script>

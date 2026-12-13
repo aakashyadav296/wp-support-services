@@ -107,7 +107,7 @@
 <link rel="stylesheet" href="css/i18n.css?v=20261204b">
 <link rel="stylesheet" href="css/craft.css?v=20261213a" />
 <link rel="stylesheet" href="css/hallmark.css?v=20261213a" />
-<link rel="stylesheet" href="css/creative-light.css?v=20261214f3" />
+<link rel="stylesheet" href="css/creative-light.css?v=20261214f4" />
 <script src="js/i18n-engine.js?v=20261206a" defer></script>
 <script src="js/analytics.js?v=20261212c" defer></script>
 <style>
@@ -686,7 +686,7 @@ label {
 </defs></svg>
 
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
-<script src="js/nav.js?v=20261214f3"></script>
+<script src="js/nav.js?v=20261214f4"></script>
 
 <div class="page-header">
  <div class="container">
@@ -746,64 +746,8 @@ label {
  <h2 class="cx-h2" style="text-align:center;">Tell us what stopped working</h2>
  <p class="cx-p" style="text-align:center;max-width:640px;margin:0 auto 26px;">Three required fields and one clear next step. Prefer to talk? Start the Teams chat instead &mdash; same engineer, faster.</p>
   <div class="form-wrap">
-   <div id="form-msg" class="form-msg"></div>
-   <form id="intake-form">
-    <div class="form-row">
-     <div class="form-group">
-      <label for="name">Your Name *</label>
-      <input type="text" id="name" name="name" required placeholder="John Doe">
-     </div>
-     <div class="form-group">
-      <label for="email">Email Address *</label>
-      <input type="email" id="email" name="email" required placeholder="john@example.com">
-     </div>
-    </div>
-    <div class="form-row">
-         <div class="form-group">
-          <label for="phone">Phone (optional)</label>
-          <input type="tel" id="phone" name="phone" placeholder="+1 555 000 0000">
-         </div>
-         <div class="form-group">
-          <label for="site">Website address (optional)</label>
-          <input type="text" id="site" name="website" placeholder="https://yoursite.com">
-         </div>
-        </div>
-    <div class="form-row">
-    <div class="form-group">
-     <label for="plan">Preferred Plan</label>
-     <select id="plan" name="plan">
-      <option value="">No preference / need advice</option>
-      <option value="30min">30-Minute Fix ($29)</option>
-      <option value="hourly">Hourly Support ($49)</option>
-      <option value="basic">Basic Plan ($195/6mo)</option>
-      <option value="silver">Silver Plan ($499/yr)</option>
-      <option value="gold">Gold Plan ($870/yr)</option>
-      <option value="lifetime">Lifetime Support ($1,399)</option>
-      <option value="platinum">Platinum Plan ($2,849/5yr)</option>
-      <option value="development">Website Development ($249+)</option>
-     </select>
-    </div>
-    <div class="form-group">
-     <label for="urgency">How urgent is this?</label>
-     <select id="urgency" name="urgency">
-      <option value="normal">Normal - within 24 hours</option>
-      <option value="urgent">Urgent - within few hours</option>
-      <option value="critical">Critical - site is down / hacked (30-min reply)</option>
-     </select>
-    </div>
-    </div>
-    <div class="form-group">
-     <label for="description">What do you need help with? *</label>
-     <textarea id="description" name="description" rows="5" required placeholder="Please describe the issue you're experiencing, when it started, and any error messages you've seen. The more detail you provide, the faster we can help."></textarea>
-    </div>
-    <div class="form-group" style="display:flex;gap:8px;align-items:flex-start;">
-     <input type="checkbox" id="consent" name="consent" required style="margin-top:4px;">
-     <label for="consent" style="font-size:13px;">I consent to RelyStack storing and processing my details to respond to this enquiry, as described in the <a href="privacy-policy.html">Privacy Policy</a>. *</label>
-    </div>
-    <div class="form-group"><label for="pref">Preferred way to reach you</label><select id="pref" name="pref"><option value="">No preference</option><option value="telegram">Telegram</option><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Phone call</option><option value="live-chat">Live website engineering chat</option><option value="teams">Microsoft Teams</option></select></div>
-      <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;">Submit & Get Free Diagnosis</button>
-    <p class="cx-fine" style="text-align:center;margin-top:14px;">Or skip the form &mdash; <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">chat on Teams</a> or <a href="mailto:aakashyadav2963@gmail.com">email the engineer</a> directly.</p>
-   </form>
+   
+   <div data-m2f></div>
   </div>
 </div></section>
 

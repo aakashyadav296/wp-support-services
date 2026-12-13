@@ -53,7 +53,7 @@
 <link rel="stylesheet" href="css/split.css">
 <link rel="stylesheet" href="css/craft.css?v=20261213a" />
 <link rel="stylesheet" href="css/hallmark.css?v=20261213a" />
-<link rel="stylesheet" href="css/creative-light.css?v=20261214f3" />
+<link rel="stylesheet" href="css/creative-light.css?v=20261214f4" />
 <style>
 /* ==========================================================================
    DESIGN SYSTEM IMPROVEMENTS — Applied from Linear/Stripe/Vercel patterns
@@ -630,7 +630,7 @@ label {
 <symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
 </defs></svg>
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
-<script src="js/nav.js?v=20261214f3"></script>
+<script src="js/nav.js?v=20261214f4"></script>
 
 <header class="sec dark hero" data-webgl="1">
  <div class="wrap"><div class="copy">
@@ -877,16 +877,8 @@ label {
  <div class="contact-panel">
   <h2>Tell us what stopped working.</h2>
   <p>Three required fields, one clear next step. I will reply by email, or you can move straight to Teams for a live conversation.</p>
-  <form id="wps-ticket-form" class="form-grid" novalidate>
-   <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Your name"></div>
-   <div class="field"><label for="contact-email">Email address *</label><input id="contact-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-   <div class="field full"><label for="contact-description">What do you need help with? *</label><textarea id="contact-description" name="description" required placeholder="e.g. White screen after a plugin update — what did you see? When did it start? What changed recently?"></textarea></div>
-   <div class="field"><label for="contact-priority">Urgency</label><select id="contact-priority" name="priority"><option value="normal">Normal</option><option value="high">High - the site is broken</option><option value="urgent">Urgent - losing orders</option></select></div>
-   <div class="field"><label for="contact-site">Website address (optional)</label><input id="contact-site" name="site_url" type="text" placeholder="https://yoursite.com"></div>
-   <div class="full cta-row" style="margin-top:8px;"><div class="field"><label for="contact-pref">Preferred way to reach you</label><select id="contact-pref" name="pref"><option value="">No preference</option><option value="telegram">Telegram</option><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Phone call</option><option value="live-chat">Live website engineering chat</option><option value="teams">Microsoft Teams</option></select></div>
-      <button class="cta blue" type="submit">Send my request</button><a class="cta outline-w" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Chat on Teams instead</a><a class="cta outline-w" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call us</a></div>
-  </form>
-    <div id="wps-ticket-result" class="wps-result" role="status" aria-live="polite"></div>
+  <div data-m2f></div>
+    
     </div>
   </div></section>
 

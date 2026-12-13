@@ -233,6 +233,9 @@
     if (document.getElementById('m2f')) return;
     if (!document.body) return;
     css();
+    /* Explicit mount point: <div data-m2f></div> renders the same form in place */
+    var slot = document.querySelector('[data-m2f]');
+    if (slot) { var _el = buildForm(false); _el.id = 'm2f'; slot.appendChild(_el); return _el; }
     var lpAds = /\/(lp|ads)\//.test(location.pathname) && !/\/(hi|es|ar)\//.test(location.pathname);
     var el = buildForm(lpAds);
     el.id = 'm2f';
