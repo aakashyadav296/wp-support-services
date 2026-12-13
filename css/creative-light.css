@@ -111,8 +111,6 @@ h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
 h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 400; }
 h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 600; }
 
-
-
 p, li { max-width: 68ch; }
 
 .kicker, .eyebrow, .label, .meta, .caption, .stat-label {
@@ -525,41 +523,6 @@ section[class*='hero'] h1, header[class*='hero'] h1 {
 section.dark h1, section.dark h2, section.dark h3 { color: var(--ink) !important; }
 .sec.dark p, section.dark p { color: var(--ink-soft) !important; }
 
-/* marquee / logo walls: light */
-.marquee, .marquee-track, .logo-wall {
-  background: var(--ground) !important;
-}
-.logo-wall img { filter: grayscale(0.2) opacity(0.75); }
-
-/* multi-step form: light card */
-#m2f, .m2f {
-  background: var(--surface) !important;
-  border: 1px solid var(--line-strong) !important;
-  border-radius: var(--radius-lg) !important;
-  box-shadow: var(--shadow-card) !important;
-  color: var(--ink) !important;
-}
-#m2f input, #m2f select {
-  background: var(--ground) !important;
-  border: 1px solid var(--line-strong) !important;
-  color: var(--ink) !important;
-}
-
-/* code blocks: keep dark (developer aesthetic), but soften */
-pre, code, .code-block {
-  background: #1E1E2E !important;
-  color: #CDD6F4 !important;
-  border-radius: var(--radius-md) !important;
-}
-
-/* chat widget: light panel */
-.wps-panel, .wps-launch {
-  background: var(--surface) !important;
-  color: var(--ink) !important;
-  border: 1px solid var(--line-strong) !important;
-}
-
-
 /* ==========================================================================
    FINAL OVERRIDES — Cursor spec, wins cascade over any earlier stylesheet
    ========================================================================== */
@@ -619,7 +582,6 @@ input, select, textarea {
   border-radius: var(--radius-md) !important;
   min-height: 44px;
 }
-
 
 /* ==========================================================================
    SYNTHESIS — b-end-design-system + Apple + Cursor + hallmark, 2026-12-12
@@ -692,7 +654,6 @@ input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 input[inputmode="numeric"], input[inputmode="tel"] { font-variant-numeric: tabular-nums; }
 
-
 /* ==========================================================================
    PILL CTA OVERRIDE — all .cta / .nav-cta variants (Apple rule 2)
    ========================================================================== */
@@ -702,7 +663,6 @@ a.cta, button.cta, .nav-cta, .btn, .btn-primary, .ads-hero-cta, .teams-btn {
 .cta.blue, .cta.outline-w, .cta.outline-w.wps-open-chat, .nav-cta {
   border-radius: var(--radius-pill) !important;
 }
-
 
 /* ==========================================================================
    SECTION RHYTHM — one padding value, 24px margin between stacked sections
@@ -830,200 +790,3 @@ input::placeholder { color: var(--ink-muted); }
   .btn-primary, .cta { width: 100%; justify-content: center; }
 }
 
-/* ==========================================================================
-   ROCKET LAUNCHER ANIMATION SLIDER (hero slider, zero-dependency)
-   ========================================================================== */
-.rocket-slider {
-  position: relative;
-  padding-block: var(--mood-full);
-  background: var(--ground-alt);
-  overflow: hidden;
-  isolation: isolate;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-}
-.rocket-slider::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(600px 400px at 50% -10%, rgba(13,148,136,0.10), transparent 60%),
-              radial-gradient(400px 300px at 100% 100%, rgba(232,108,90,0.06), transparent 50%);
-  pointer-events: none; z-index: 0;
-}
-.rocket-track {
-  position: relative; z-index: 2;
-  width: 100%; max-width: none; margin: 0 auto;
-  display: flex; gap: 0;
-}
-.rocket-slide {
-  position: relative;
-  flex: 0 0 100%;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 56px;
-  padding: 60px 4vw;
-  opacity: 0; visibility: hidden; pointer-events: none;
-  transition: opacity 700ms var(--ease), transform 700ms var(--ease);
-}
-.rocket-slide.active {
-  opacity: 1; visibility: visible; pointer-events: auto;
-}
-.rocket-slide .copy { flex: 1 1 640px; max-width: 700px; }
-.rocket-slide .kicker {
-  display: inline-block; margin-bottom: 10px; color: var(--signal);
-  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
-}
-.rocket-slide h2 {
-  font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -0.02em;
-  color: var(--ink); margin: 0 0 16px;
-}
-.rocket-slide p {
-  color: var(--ink-soft); font-size: 1.05rem; line-height: 1.6; margin: 0 0 24px;
-}
-.rocket-visual { flex: 0 0 420px; display: flex; align-items: center; justify-content: center; }
-.rocket-stage {
-  position: relative; width: 300px; height: 360px;
-  background: radial-gradient(300px 300px at 50% 50%, rgba(15,81,50,0.10), transparent 70%);
-  border-radius: var(--radius-xl); border: 1px solid var(--line);
-  overflow: visible;
-}
-.rocket {
-  position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%);
-  width: 62px; height: 98px;
-  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15));
-  transition: transform 900ms var(--ease-spring);
-}
-.rocket.launching { transform: translateX(-50%) translateY(-290px) rotate(-4deg); }
-.rocket-body {
-  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
-  width: 46px; height: 62px; border-radius: 23px 23px 10px 10px;
-  background: linear-gradient(180deg, #0B7A70 0%, #0D9488 55%, #14B8A6 100%);
-  border: 2px solid var(--ink); box-shadow: inset 0 -4px 0 rgba(0,0,0,0.1);
-}
-.rocket-body::after {
-  content: ''; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-  width: 26px; height: 10px; border-radius: 13px; background: #F7F7F4;
-}
-.rocket-fin {
-  position: absolute; bottom: 8px; width: 22px; height: 30px; background: #0B5D55;
-}
-.rocket-fin.l { left: 6px; transform: skewX(-12deg); }
-.rocket-fin.r { right: 6px; transform: skewX(12deg); }
-.rocket-window {
-  position: absolute; left: 50%; top: 28px; transform: translateX(-50%);
-  width: 20px; height: 20px; border-radius: 50%;
-  background: #E8F5F3; border: 2px solid var(--ink);
-}
-.rocket-flame {
-  position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
-  width: 38px; height: 40px;
-  background: radial-gradient(circle at 50% 30%, #FBBF24 0%, #F59E0B 45%, transparent 70%);
-  border-radius: 50% 50% 40% 40%;
-  filter: blur(2px) drop-shadow(0 6px 18px rgba(251,191,36,0.55));
-  opacity: 0; transition: opacity 300ms, transform 900ms var(--ease-spring);
-}
-.rocket-flame.firing { opacity: 1; }
-.rocket-flame::before, .rocket-flame::after {
-  content: ''; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%);
-  width: 28px; height: 20px;
-  background: linear-gradient(transparent, rgba(255,255,255,0.35));
-  border-radius: 50% 50% 40% 40%; opacity: 0.6;
-}
-.rocket-flame::after { bottom: -26px; height: 14px; opacity: 0.45; }
-
-.smoke {
-  position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
-  width: 34px; height: 34px; border-radius: 50%;
-  background: rgba(156,163,175,0.35); opacity: 0;
-}
-.smoke.s1 { left: 42%; animation: smokeRise 2.2s ease-out infinite; }
-.smoke.s2 { left: 58%; animation: smokeRise 2.6s ease-out infinite 0.6s; }
-.smoke.s3 { left: 50%; animation: smokeRise 3s ease-out infinite 1.2s; }
-@keyframes smokeRise {
-  0% { transform: translateX(-50%) translateY(0) scale(0.6); opacity: 0; }
-  20% { opacity: 0.8; }
-  100% { transform: translateX(-50%) translateY(-150px) scale(1.6); opacity: 0; }
-}
-
-.star {
-  position: absolute; background: #F7F7F4; border-radius: 50%; opacity: 0;
-}
-.star.s1 { width: 2px; height: 2px; left: 10%; top: 18%; animation: twinkle 2.4s ease-in-out infinite 0s; }
-.star.s2 { width: 3px; height: 3px; left: 70%; top: 34%; animation: twinkle 3.1s ease-in-out infinite 0.9s; }
-.star.s3 { width: 2px; height: 2px; left: 88%; top: 12%; animation: twinkle 2s ease-in-out infinite 1.6s; }
-.star.s4 { width: 4px; height: 4px; left: 30%; top: 48%; animation: twinkle 2.8s ease-in-out infinite 2.3s; }
-.star.s5 { width: 3px; height: 3px; left: 78%; top: 62%; animation: twinkle 2.6s ease-in-out infinite 3s; }
-@keyframes twinkle {
-  0%,100% { opacity: 0; transform: scale(0.5); }
-  50% { opacity: 0.9; transform: scale(1.1); }
-}
-
-.rocket-nav {
-  position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
-  display: flex; gap: 10px; z-index: 4;
-}
-.rocket-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  background: var(--line-strong); border: none; cursor: pointer;
-  padding: 0; transition: background 250ms, transform 250ms;
-}
-.rocket-dot.active { background: var(--signal); transform: scale(1.3); }
-.rocket-dot[aria-current="false"]:hover { background: var(--ink-soft); }
-
-.rocket-prev, .rocket-next {
-  position: absolute; top: 50%; transform: translateY(-50%);
-  width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--surface);
-  color: var(--ink); font-size: 14px; cursor: pointer;
-  z-index: 4; transition: all 250ms;
-  display: flex; align-items: center; justify-content: center;
-}
-.rocket-prev { left: -14px; }
-.rocket-next { right: -14px; }
-.rocket-prev:hover, .rocket-next:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-/* Logo marquee (replaces text names) — small logos, horizontal scroll */
-.marquee {
-  position: relative; overflow: hidden; padding: 16px 0;
-  background: var(--ground); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-}
-.marquee-track {
-  display: flex !important; gap: 52px;
-  animation: marquee 26s linear infinite;
-  will-change: transform;
-}
-.marquee.pause-on-hover:hover .marquee-track { animation-play-state: paused; }
-.marquee img {
-  height: 30px; width: auto; display: block;
-  filter: grayscale(0.35) opacity(0.85);
-  transition: filter 250ms, transform 250ms;
-}
-.marquee img:hover { filter: grayscale(0) opacity(1); transform: scale(1.15); }
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track span { display: none !important; }
-
-@media (max-width: 768px) {
-  .rocket-slider { padding-block: 48px; }
-  .rocket-slide { flex-direction: column; gap: 30px; padding: 40px 16px; }
-  .rocket-visual { flex: 1 1 auto; justify-content: center; }
-  .rocket-stage { width: 240px; height: 290px; }
-  .rocket { width: 56px; height: 88px; bottom: 32px; }
-  .rocket.launching { transform: translateX(-50%) translateY(-270px) rotate(-4deg); }
-  .rocket-nav { bottom: 14px; }
-  .rocket-prev, .rocket-next { display: none; }
-  .marquee-track { gap: 34px; animation-duration: 20s; }
-  .marquee img { height: 24px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rocket-slide { transition: none; opacity: 1; visibility: visible; pointer-events: auto; position: static; flex: 1 1 100%; }
-  .rocket-slide.active { display: flex; }
-  .rocket-slide:not(.active) { display: none; }
-  .rocket, .rocket-flame, .smoke, .star { animation: none !important; transition: none !important; }
-  .rocket.launching { transform: none; }
-  .marquee-track { animation: none; transform: none; display: flex !important; }
-}
-
-/* fix the earlier defensive hide that killed the light-theme slider */
-.marquee-track { display: flex !important; }
-.marquee, .marquee-track, .logo-wall { background: var(--ground) !important; }
