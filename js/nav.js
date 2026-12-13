@@ -49,7 +49,7 @@ if(!document.getElementById('wps-skip')){
 }
 var inner=document.createElement('div');inner.className='nav-inner';
 var brand=document.createElement('a');brand.className='brand';brand.href=L('index.html');
-var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/relystack-logo.png?v=20261214a':BASE+'/img/logo/relystack-logo-light.png?v=20261204c';;bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
+var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/relystack-logo.png?v=20261214a':BASE+'/img/logo/relystack-logo.png?v=20261215a';;bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
 var btxt=document.createElement('span');btxt.className='tpm-brand-text';btxt.textContent='RelyStack';
 brand.appendChild(bimg);brand.appendChild(btxt);inner.appendChild(brand);
 var burger=document.createElement('button');burger.type='button';burger.className='burger';burger.setAttribute('aria-label','Menu');

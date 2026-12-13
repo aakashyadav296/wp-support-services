@@ -762,42 +762,47 @@ img { max-width: 100%; height: auto; }
 
 
 /* ============================================================
-   DARK-MODE TEXT VISIBILITY — enforced with !important (2026-12-14)
-   On every dark-mode section: headings white, all body text light.
-   Buttons/links with their own accent colour are left alone.
+   DARK-MODE TEXT VISIBILITY v2 (2026-12-14) — enforced !important
+   A) Truly-dark sections: white headings, light body text.
+   B) Sections forced light by this sheet (.sec.dark/section.dark/
+      .dark-band get var(--ground-alt)): dark ink headings + text,
+      so nothing renders white-on-light.
    ============================================================ */
-.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
-header.sec.dark h1,header.sec.dark h2,header.sec.dark h3,
+.hero h1,.hero h2,.hero h3,.hero h4,.hero h5,.hero h6,
+header.sec.hero h1,header.sec.dark.hero h1,
 .lp-hero h1,.lp-hero h2,.lp-hero h3,header.lp-hero h1,
 .page-header h1,.page-header h2,.page-header h3,header.page-header h1,
-.ads-hero h1,.ads-hero h2,.ads-hero h3,
-.hero h1,.hero h2,.hero h3,
-section.dark h1,section.dark h2,section.dark h3,
-.dark-section h1,.dark-section h2,.dark-section h3 {
+.ads-hero h1,.ads-hero h2,.ads-hero h3 {
   color: #ffffff !important;
 }
-.sec.dark p,.sec.dark li,.sec.dark span,.sec.dark small,.sec.dark strong,
-.sec.dark em,.sec.dark label,.sec.dark td,.sec.dark th,.sec.dark dd,.sec.dark dt,
+.hero p,.hero li,.hero span,.hero small,.hero strong,.hero em,.hero label,
 .lp-hero p,.lp-hero li,.lp-hero span,.lp-hero small,.lp-hero label,
 .page-header p,.page-header li,.page-header span,.page-header small,.page-header label,
-.ads-hero p,.ads-hero li,.ads-hero span,.ads-hero small,.ads-hero label,
-.hero p,.hero li,.hero span,.hero small,.hero label,
-section.dark p,section.dark li,section.dark span,
-.dark-section p,.dark-section li,.dark-section span {
+.ads-hero p,.ads-hero li,.ads-hero span,.ads-hero small,.ads-hero label {
   color: #f0f4f8 !important;
 }
-.sec.dark .lead,.sec.dark .sub,.lp-hero .lead,.page-header .lead,
-.ads-hero .lead,.hero .lead,.lp-hero p.lead {
-  color: #cbd5e1 !important;
+.hero .lead,.lp-hero .lead,.page-header .lead,.ads-hero .lead { color:#cbd5e1 !important; }
+.hero .kicker,.lp-hero .kicker,.page-header .kicker,.ads-hero .kicker { color:#38bdf8 !important; }
+
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
+section.dark h1,section.dark h2,section.dark h3,
+.dark-band h1,.dark-band h2,.dark-band h3 {
+  color: var(--ink,#26251E) !important;
+}
+.sec.dark p,.sec.dark li,.sec.dark span,.sec.dark small,.sec.dark strong,
+.sec.dark em,.sec.dark label,.sec.dark td,.sec.dark th,
+section.dark p,section.dark li,.dark-band p,.dark-band li {
+  color: var(--ink,#26251E) !important;
 }
 .sec.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta),
-.lp-hero a:not(.btn):not(.teams-btn):not(.nav-cta),
-.page-header a:not(.btn):not(.teams-btn):not(.nav-cta),
-.ads-hero a:not(.btn):not(.teams-btn):not(.nav-cta),
-.hero a:not(.btn):not(.cta):not(.nav-cta) {
-  color: #f0f4f8 !important;
+section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
+  color: #0B7A70 !important;
 }
-.sec.dark .kicker,.sec.dark .eyebrow,.lp-hero .kicker,.page-header .kicker,
-.ads-hero .kicker,.hero .kicker {
-  color: #38bdf8 !important;
+
+/* AI-TOOLS IMAGE: static top-right, 30% smaller (2026-12-14) */
+[data-ai-scroll]{
+  width:70% !important; max-width:70% !important; height:auto !important;
+  object-fit:contain !important; display:block !important;
+  margin-left:auto !important; margin-right:0 !important;
+  transform:none !important; will-change:auto !important;
 }
