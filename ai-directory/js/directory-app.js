@@ -77,8 +77,8 @@
       out.push(t);
     }
     if (state.sort === 'trending') { out.sort(function (a, b) { return b.saves_count - a.saves_count; }); }
-    else if (state.sort === 'newest') { out.sort(function (a, b) { return b.release_date.localeCompare(a.release_date); }); }
-    else { out.sort(function (a, b) { return a.name.localeCompare(b.name); }); }
+    else if (state.sort === 'newest') { out.sort(function (a, b) { return (b.release_date||'').localeCompare(a.release_date||''); }); }
+    else { out.sort(function (a, b) { return (a.name||'').localeCompare(b.name||''); }); }
     return out;
   }
 
