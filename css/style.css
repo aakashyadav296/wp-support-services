@@ -762,27 +762,31 @@ img { max-width: 100%; height: auto; }
 
 
 /* ============================================================
-   DARK-MODE TEXT VISIBILITY v2 (2026-12-14) — enforced !important
-   A) Truly-dark sections: white headings, light body text.
+   DARK-MODE TEXT VISIBILITY v3 (2026-12-14) — enforced !important
+   A) Truly-dark heroes only (element-scoped): homepage 3D slider
+      header.sec.dark.hero, and the dark LP/ads page headers
+      header.lp-hero / header.page-header -> white headings, light text.
+      (Bare .hero/.page-header are NOT scoped — div.page-header is the
+      light SVG art band on blog/services/pricing and must stay dark-ink.)
    B) Sections forced light by this sheet (.sec.dark/section.dark/
-      .dark-band get var(--ground-alt)): dark ink headings + text,
-      so nothing renders white-on-light.
+      .dark-band -> var(--ground-alt)): dark ink headings + text.
    ============================================================ */
-.hero h1,.hero h2,.hero h3,.hero h4,.hero h5,.hero h6,
-header.sec.hero h1,header.sec.dark.hero h1,
-.lp-hero h1,.lp-hero h2,.lp-hero h3,header.lp-hero h1,
-.page-header h1,.page-header h2,.page-header h3,header.page-header h1,
-.ads-hero h1,.ads-hero h2,.ads-hero h3 {
+header.sec.dark.hero h1,header.sec.dark.hero h2,header.sec.dark.hero h3,
+header.sec.dark.hero h4,header.sec.dark.hero h5,header.sec.dark.hero h6,
+header.lp-hero h1,header.lp-hero h2,header.lp-hero h3,
+header.page-header h1,header.page-header h2,header.page-header h3 {
   color: #ffffff !important;
 }
-.hero p,.hero li,.hero span,.hero small,.hero strong,.hero em,.hero label,
-.lp-hero p,.lp-hero li,.lp-hero span,.lp-hero small,.lp-hero label,
-.page-header p,.page-header li,.page-header span,.page-header small,.page-header label,
-.ads-hero p,.ads-hero li,.ads-hero span,.ads-hero small,.ads-hero label {
+header.sec.dark.hero p,header.sec.dark.hero li,header.sec.dark.hero span,
+header.sec.dark.hero small,header.sec.dark.hero strong,header.sec.dark.hero em,
+header.sec.dark.hero label,
+header.lp-hero p,header.lp-hero li,header.lp-hero span,header.lp-hero small,header.lp-hero label,
+header.page-header p,header.page-header li,header.page-header span,
+header.page-header small,header.page-header label {
   color: #f0f4f8 !important;
 }
-.hero .lead,.lp-hero .lead,.page-header .lead,.ads-hero .lead { color:#cbd5e1 !important; }
-.hero .kicker,.lp-hero .kicker,.page-header .kicker,.ads-hero .kicker { color:#38bdf8 !important; }
+header.sec.dark.hero .lead,header.lp-hero .lead,header.page-header .lead { color:#cbd5e1 !important; }
+header.sec.dark.hero .kicker,header.lp-hero .kicker,header.page-header .kicker { color:#38bdf8 !important; }
 
 .sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
 section.dark h1,section.dark h2,section.dark h3,
