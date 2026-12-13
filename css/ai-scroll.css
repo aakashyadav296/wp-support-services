@@ -1,0 +1,8 @@
+/* ai-scroll.css — base reset for scroll-transformed AI imagery */
+[data-ai-scroll] {
+  will-change: transform;
+  transform-origin: center center;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ai-scroll] { transform: none !important; will-change: auto !important; }
+}
