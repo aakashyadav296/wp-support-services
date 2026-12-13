@@ -42,6 +42,15 @@
   .m2f .m2f-alt a{color:var(--accent,#0D9488)}
   @media (max-width:640px){.m2f .m2f-grid{grid-template-columns:1fr}.m2f .m2f-card{padding:20px 18px}.m2f .m2f-title{font-size:1.1rem}}
   .m2f .m2f-field{display:contents} /* kept for clarity */
+  /* LP/ads hero form: full-width, transparent, single row inside the hero */
+  .m2f.m2f--hero{max-width:none;width:100%;margin:22px 0 0;padding:0}
+  .m2f.m2f--hero .m2f-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0}
+  .m2f.m2f--hero .m2f-head{display:none} /* hero already carries the headline */
+  .m2f.m2f--hero .m2f-grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px}
+  .m2f.m2f--hero .m2f-actions{margin-top:14px}
+  .m2f.m2f--hero .m2f-btn{min-height:46px}
+  .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
+  @media (max-width:640px){.m2f.m2f--hero .m2f-grid{grid-template-columns:1fr}}
   `;
 
   function css() {
@@ -85,9 +94,9 @@
     return parts.join(' ');
   }
 
-  function buildForm() {
+  function buildForm(heroMode) {
     var host = document.createElement('section');
-    host.className = 'm2f';
+    host.className = heroMode ? 'm2f m2f--hero' : 'm2f';
     host.setAttribute('aria-label', 'Request a free diagnosis');
     host.innerHTML =
       '<div class="m2f-card">' +
@@ -211,8 +220,15 @@
     if (document.getElementById('m2f')) return;
     if (!document.body) return;
     css();
-    var el = buildForm();
+    var lpAds = /\/(lp|ads)\//.test(location.pathname) && !/\/(hi|es|ar)\//.test(location.pathname);
+    var el = buildForm(lpAds);
     el.id = 'm2f';
+    if (lpAds) {
+      // LP/ads: mount INSIDE the hero as a full-width transparent row.
+      var hero = document.querySelector('header.page-header, header.hero, header.ads-hero, .page-header, .lp-hero, .ads-hero, .hero');
+      if (!hero) { var _h1 = document.querySelector('h1'); if (_h1) { var _c = _h1.closest('header, .container, section'); if (_c) hero = _c; } }
+      if (hero && hero !== document.body) { hero.appendChild(el); return; }
+    }
     // Hide the old single-step form-block so there is exactly one CTA (no duplicate)
     var oldForm = document.querySelector('.form-block') || document.getElementById('wps-ticket-form')?.closest('.form-block');
     if (oldForm) oldForm.style.setProperty('display', 'none', 'important');
