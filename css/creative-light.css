@@ -907,3 +907,24 @@ header.lp-hero .lp-micro {
     max-width: 100% !important;
   }
 }
+
+
+/* ==========================================================================
+   HOMEPAGE NAV — light bar with dark RelyStack logo (relystack-logo.png)
+   ========================================================================== */
+body.nav-light-page .tpm-nav.nav-light {
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 1px 0 rgba(15,23,42,0.10) !important;
+  border-bottom: 1px solid rgba(15,23,42,0.08);
+}
+body.nav-light-page .tpm-nav.nav-light a,
+body.nav-light-page .tpm-nav.nav-light .tpm-brand-text {
+  color: #0f172a !important;
+}
+body.nav-light-page .tpm-nav.nav-light a:hover {
+  color: #0B7A70 !important;
+}
+body.nav-light-page .tpm-nav.nav-light .brand .tpm-brand-logo {
+  filter: none !important;
+}

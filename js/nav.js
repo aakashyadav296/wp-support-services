@@ -27,7 +27,7 @@ function L(p){return p?(BASE+'/'+p):'#';}
 var links=[['Services','services.html','mega'],['Free AI Tools','ai-directory/index.html','pill'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html'],['My Support','track-ticket.html','support-pill']];
 var mobileOnly=[['n8n','n8n.html'],['Agentic AI','agentic-ai.html'],['Help articles','reference.html']];
 links=links.concat(mobileOnly.map(function(l){l.push('only-m');return l;}));
-var nav=document.getElementById('tpm-nav');if(!nav)return;if(nav.dataset.ready)return;nav.dataset.ready='1';
+var nav=document.getElementById('tpm-nav');if(!nav)return;if(nav.dataset.ready)return;nav.dataset.ready='1';if(location.pathname.endsWith('/')||location.pathname.endsWith('index.html')){nav.classList.add('nav-light');document.body.classList.add('nav-light-page');}
 /* skip-link: first focusable element for keyboard/screen-reader users */
 if(!document.getElementById('wps-skip')){
   var _sk=document.createElement('a'); _sk.id='wps-skip'; _sk.className='skip-link';
@@ -49,7 +49,7 @@ if(!document.getElementById('wps-skip')){
 }
 var inner=document.createElement('div');inner.className='nav-inner';
 var brand=document.createElement('a');brand.className='brand';brand.href=L('index.html');
-var bimg=document.createElement('img');bimg.src=BASE+'/img/logo/relystack-logo-light.png?v=20261204c';bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
+var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/relystack-logo.png?v=20261214a':BASE+'/img/logo/relystack-logo-light.png?v=20261204c';;bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
 var btxt=document.createElement('span');btxt.className='tpm-brand-text';btxt.textContent='RelyStack';
 brand.appendChild(bimg);brand.appendChild(btxt);inner.appendChild(brand);
 var burger=document.createElement('button');burger.type='button';burger.className='burger';burger.setAttribute('aria-label','Menu');
