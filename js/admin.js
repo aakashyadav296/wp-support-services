@@ -130,7 +130,7 @@
     refresh();
     if (timer) clearInterval(timer);
     timer = setInterval(refresh, 10000);
-    $('adm-refresh').addEventListener('click', refresh);
+    $('adm-refresh').addEventListener('click', function () { reprobe(); });
     $('adm-reply-form').addEventListener('submit', sendReply);
     $('adm-lead-form').addEventListener('submit', captureLead);
 
@@ -143,12 +143,15 @@
     });
   }
 
-  function refresh() {
-    api('stats').then(renderStats).catch(function () { flagOrigin(true); });
-    api('chats').then(function (d) { renderSessions(d.sessions || []); }).catch(function () {});
-    api('tickets').then(function (d) { renderTickets(d.tickets || []); }).catch(function () {});
+  var apiOk = false;
+  function refresh(manual) {
+    if (manual || !apiOk) API_P = null;   // re-read api-base.json on manual refresh or after a failure
+    api('stats').then(renderStats).catch(function () { flagOrigin(true); apiOk = false; });
+    api('chats').then(function (d) { renderSessions(d.sessions || []); }).catch(function () { apiOk = false; });
+    api('tickets').then(function (d) { renderTickets(d.tickets || []); }).catch(function () { apiOk = false; });
     api('leads').then(function (d) { renderLeads(d.leads || []); }).catch(leadsFallback);
   }
+  function reprobe() { API_P = null; refresh(true); }
 
   function leadsFallback() {
     var tb = $('adm-leads');
@@ -163,6 +166,7 @@
 
   function renderStats(s) {
     flagOrigin(false);
+    apiOk = true;
     $('st-tickets').textContent = s.tickets;
     $('st-open').textContent = (s.by_status || {}).open || 0;
     $('st-messages').textContent = s.messages;
