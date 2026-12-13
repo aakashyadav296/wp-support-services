@@ -343,3 +343,44 @@ footer .foot-bottom{margin-top:28px;padding-top:20px;border-top:1px solid var(--
   .blog-pager { gap: 8px; }
 }
 @media(max-width:900px){.wrap.split .art-frame{max-width:640px;margin:0 auto}}
+
+/* ============================================================
+   DARK-MODE TEXT VISIBILITY — enforced with !important (2026-12-14)
+   On every dark-mode section: headings white, all body text light.
+   Buttons/links with their own accent colour are left alone.
+   ============================================================ */
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
+header.sec.dark h1,header.sec.dark h2,header.sec.dark h3,
+.lp-hero h1,.lp-hero h2,.lp-hero h3,header.lp-hero h1,
+.page-header h1,.page-header h2,.page-header h3,header.page-header h1,
+.ads-hero h1,.ads-hero h2,.ads-hero h3,
+.hero h1,.hero h2,.hero h3,
+section.dark h1,section.dark h2,section.dark h3,
+.dark-section h1,.dark-section h2,.dark-section h3 {
+  color: #ffffff !important;
+}
+.sec.dark p,.sec.dark li,.sec.dark span,.sec.dark small,.sec.dark strong,
+.sec.dark em,.sec.dark label,.sec.dark td,.sec.dark th,.sec.dark dd,.sec.dark dt,
+.lp-hero p,.lp-hero li,.lp-hero span,.lp-hero small,.lp-hero label,
+.page-header p,.page-header li,.page-header span,.page-header small,.page-header label,
+.ads-hero p,.ads-hero li,.ads-hero span,.ads-hero small,.ads-hero label,
+.hero p,.hero li,.hero span,.hero small,.hero label,
+section.dark p,section.dark li,section.dark span,
+.dark-section p,.dark-section li,.dark-section span {
+  color: #f0f4f8 !important;
+}
+.sec.dark .lead,.sec.dark .sub,.lp-hero .lead,.page-header .lead,
+.ads-hero .lead,.hero .lead,.lp-hero p.lead {
+  color: #cbd5e1 !important;
+}
+.sec.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta),
+.lp-hero a:not(.btn):not(.teams-btn):not(.nav-cta),
+.page-header a:not(.btn):not(.teams-btn):not(.nav-cta),
+.ads-hero a:not(.btn):not(.teams-btn):not(.nav-cta),
+.hero a:not(.btn):not(.cta):not(.nav-cta) {
+  color: #f0f4f8 !important;
+}
+.sec.dark .kicker,.sec.dark .eyebrow,.lp-hero .kicker,.page-header .kicker,
+.ads-hero .kicker,.hero .kicker {
+  color: #38bdf8 !important;
+}
