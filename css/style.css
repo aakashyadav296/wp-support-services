@@ -165,15 +165,7 @@ img { max-width: 100%; height: auto; }
 .testimonial::before { content: '"'; position: absolute; top: 8px; left: 20px; font-size: 3rem; color: var(--border); font-family: Georgia, serif; }
 
 /* ── Form ── */
-.form-wrap { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; }
-.form-group { margin-bottom: 20px; }
-.form-group label { display: block; font-size: .9rem; color: var(--text-dim); margin-bottom: 6px; font-weight: 500; }
-.form-group input, .form-group select, .form-group textarea {
-  width: 100%; padding: 12px 16px; background: var(--bg-2); border: 1px solid var(--border);
-  border-radius: 8px; color: var(--text); font-size: .95rem; font-family: inherit; transition: border-color .2s;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+/* (legacy .form-wrap/.form-row/.form-group removed 2026-12-14: all pages use the unified m2f component) */
 .form-msg { padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: .9rem; display: none; }
 .form-msg.success { display: block; background: rgba(34,197,94,.12); border: 1px solid var(--success); color: var(--success); }
 .form-msg.error { display: block; background: rgba(239,68,68,.12); border: 1px solid var(--danger); color: var(--danger); }
