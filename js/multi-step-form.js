@@ -52,7 +52,7 @@
   .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
   .m2f.m2f--hero .m2f-actions{display:none}
   .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
-  @media (max-width:820px){
+  @media (max-width:760px){
     .m2f.m2f--hero .m2f-grid.g1,.m2f.m2f--hero .m2f-grid.g2{grid-template-columns:1fr}
     .m2f.m2f--hero .m2f-grid>.m2f-btn{width:100%}
   }
