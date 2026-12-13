@@ -50,6 +50,8 @@
   .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
   .m2f.m2f--hero .m2f-grid.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
   .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
+  .m2f.m2f--slot{max-width:none;width:100%;margin:0;padding:0}
+  .m2f.m2f--slot .m2f-card{max-width:none}
   .m2f.m2f--hero .m2f-actions{display:none}
   .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
   @media (max-width:760px){
@@ -235,7 +237,7 @@
     css();
     /* Explicit mount point: <div data-m2f></div> renders the same form in place */
     var slot = document.querySelector('[data-m2f]');
-    if (slot) { var _el = buildForm(false); _el.id = 'm2f'; slot.appendChild(_el); return _el; }
+    if (slot) { var _el = buildForm(false); _el.id = 'm2f'; _el.classList.add('m2f--slot'); slot.appendChild(_el); return _el; }
     var lpAds = /\/(lp|ads)\//.test(location.pathname) && !/\/(hi|es|ar)\//.test(location.pathname);
     var el = buildForm(lpAds);
     el.id = 'm2f';
