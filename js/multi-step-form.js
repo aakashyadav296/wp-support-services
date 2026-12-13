@@ -50,7 +50,7 @@
   .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
   .m2f.m2f--hero .m2f-grid.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
   .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
-  .m2f.m2f--slot{max-width:none;width:100%;margin:0;padding:0}
+  .m2f.m2f--slot{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
   .m2f.m2f--slot .m2f-card{max-width:none}
   .m2f.m2f--hero .m2f-actions{display:none}
   .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
