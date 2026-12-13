@@ -315,6 +315,9 @@ img { max-width: 100%; height: auto; }
   .process-steps { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+/* Form row: two fields side by side on desktop (stacks on mobile via media query below) */
+.lp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
 @media (max-width: 640px) {
   .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-2); flex-direction: column; padding: 16px; gap: 12px; border-bottom: 1px solid var(--border); }
   .nav-links.open { display: flex; }
