@@ -1,0 +1,80 @@
+/* ============================================================
+   ink-enforce.css — 2026-12-14
+   Painted-glyph enforcement for the whole site.
+
+   WHY THIS FILE EXISTS
+   The legacy theme sheet (css/apple.css) declares:
+
+       .hero h1, .hero p, .hero h1 .grad,
+       .page-header h1, .page-header p { color:#fff;
+                                        -webkit-text-fill-color:#fff; }
+
+   Later sheets override `color` to a dark ink, but NOTHING overrode
+   `-webkit-text-fill-color`. In WebKit/Blink that property paints the
+   glyphs, so headings and paragraphs rendered WHITE on the light
+   hero/header ground even though their computed `color` was dark.
+   Colour audits that read `color` therefore reported "dark" while the
+   page looked broken — the exact symptom reported on /contact.html.
+
+   THE FIX
+   1) Make every text element paint in its own computed colour
+      (`currentColor`), so painted ink can never diverge from `color`.
+   2) Keep the one intentional gradient-text accent.
+   3) Re-assert dark ink on the legacy contact-page hero copy that was
+      whitened by the old dark-hero rules.
+
+   Loaded LAST on every page (after css/creative-light.css), so it wins
+   the cascade against every legacy rule.
+   ============================================================ */
+
+h1, h2, h3, h4, h5, h6,
+p, span, a, li, ul, ol, dl, dt, dd,
+strong, em, b, i, u, s, small, sub, sup,
+label, legend, fieldset, button, input, textarea, select, option,
+td, th, tbody, thead, tfoot, tr,
+blockquote, figure, figcaption, summary, details,
+pre, code, kbd, samp, var, cite, q, time, mark, address,
+caption, legend, hgroup, output, progress, meter {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* The single intentional gradient accent (legacy .hero h1 .grad). */
+.hero h1 .grad,
+.page-header h1 .grad,
+header.sec.dark.hero h1 .grad,
+header.lp-hero h1 .grad {
+  -webkit-text-fill-color: #14B8A6;
+}
+
+/* ---- Contact-page hero copy: legacy dark-hero rules whitened these ---- */
+.cx-hero-note {
+  color: #5A5852 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cx-hero-note strong {
+  color: #26251E !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+.cx-eyebrow {
+  color: #26251E !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* ---- Generic safety net: headings and body copy on light grounds ---- */
+header.page-header h1,
+header.page-header h2,
+header.page-header h3,
+header.page-header p,
+header.page-header li,
+header.lp-hero h1,
+header.lp-hero h2,
+header.lp-hero h3,
+header.lp-hero p,
+header.lp-hero li,
+div.page-header h1,
+div.page-header h2,
+div.page-header h3,
+div.page-header p,
+div.page-header li {
+  -webkit-text-fill-color: currentColor !important;
+}
