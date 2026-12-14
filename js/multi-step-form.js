@@ -235,6 +235,18 @@
     if (document.getElementById('m2f')) return;
     if (!document.body) return;
     css();
+    /* Explicit HERO mount point: <div data-m2f-hero></div> renders the form in
+       the transparent single-row hero variant (the same design used on the
+       /ads/ and /lp/ pages: no card, no border, no title, inline Continue).
+       Checked BEFORE the plain slot so a page can host the hero form and drop
+       its lower copy in one go. */
+    var heroSlot = document.querySelector('[data-m2f-hero]');
+    if (heroSlot) {
+      var _hero = buildForm(true);
+      _hero.id = 'm2f';
+      heroSlot.appendChild(_hero);
+      return _hero;
+    }
     /* Explicit mount point: <div data-m2f></div> renders the same form in place */
     var slot = document.querySelector('[data-m2f]');
     if (slot) { var _el = buildForm(false); _el.id = 'm2f'; _el.classList.add('m2f--slot'); slot.appendChild(_el); return _el; }
