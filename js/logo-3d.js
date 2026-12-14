@@ -20,8 +20,7 @@
   var AI_LINK = BASE ? BASE + '/ai-directory/index.html' : 'ai-directory/index.html';
   /* opt-out for pages that must not run the hero-header fade */
   var noHeaderFade = false;
-  var PILL_HTML = '<span class="tpm-logo-pill-k">Free AI tools</span>'
-                + '<span class="tpm-logo-pill-v">90+ free tools &#8594;</span>';
+  var PILL_HTML = '<span class="tpm-logo-cta-t">AI Tools &#8594;</span>';
 
   /* ------------------------------------------------------------ capability */
   function lowPower() {
@@ -48,15 +47,15 @@
       'will-change:transform;contain:layout style;opacity:0;transition:opacity .4s ease}' +
       '#tpm-logo-3d.ready{opacity:1}' +
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
-      '.tpm-logo-pill{position:absolute;right:0;top:100%;margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
-      '.tpm-logo-pill:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
-      '.tpm-logo-pill:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}' +
-      '.tpm-logo-pill-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#5EEAD4;text-transform:uppercase;line-height:1.2}' +
-      '.tpm-logo-pill-v{font-size:12.5px;font-weight:600;color:#fff;line-height:1.25}' +
+      '#tpm-logo-3d .tpm-logo-cta,.tpm-logo-fallback .tpm-logo-cta{position:absolute;right:0;top:100%;margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:6px 11px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
+      '#tpm-logo-3d .tpm-logo-cta:hover,.tpm-logo-fallback .tpm-logo-cta:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
+      '#tpm-logo-3d .tpm-logo-cta:focus-visible,.tpm-logo-fallback .tpm-logo-cta:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}' +
+      
+      '#tpm-logo-3d .tpm-logo-cta-t,.tpm-logo-fallback .tpm-logo-cta-t{font-size:10px;font-weight:600;color:#fff;line-height:1.25}' +
       '@media (max-width:900px){#tpm-logo-3d{width:76px;height:76px}}' +
-      '@media (max-width:900px){.tpm-logo-pill{padding:5px 11px;margin-top:2px}}' +
-      '@media (max-width:900px){.tpm-logo-pill-k{font-size:9px;letter-spacing:.1em}}' +
-      '@media (max-width:900px){.tpm-logo-pill-v{font-size:11px}}' +
+      '@media (max-width:900px){#tpm-logo-3d .tpm-logo-cta,.tpm-logo-fallback .tpm-logo-cta{padding:4px 9px;margin-top:2px}}' +
+      
+      '@media (max-width:900px){#tpm-logo-3d .tpm-logo-cta-t,.tpm-logo-fallback .tpm-logo-cta-t{font-size:9px}}' +
       '@media (max-width:900px){.tpm-logo-fallback{width:84px;height:84px}}' +
       '.tpm-logo-fallback{position:fixed;right:16px;top:80px;width:76px;height:76px;z-index:60;pointer-events:auto;cursor:pointer}' +
       '@media (max-width:900px){.tpm-logo-fallback{right:10px;top:72px;width:56px;height:56px}}' +
@@ -94,18 +93,18 @@
   /* The emblem is a permanent click target to the AI tools directory.
      Both the WebGL host and the SVG fallback get the same pill + handlers. */
   function attachPill(hostEl) {
-    if (!hostEl || hostEl.querySelector('.tpm-logo-pill')) return;
+    if (!hostEl || hostEl.querySelector('.tpm-logo-cta')) return;
     var pill = document.createElement('a');
-    pill.className = 'tpm-logo-pill';
+    pill.className = 'tpm-logo-cta';
     pill.href = AI_LINK;
     pill.innerHTML = PILL_HTML;
     hostEl.appendChild(pill);
     /* RC-3: no role=link/tabindex on the host — it WRAPS an <a>, and nested
        interactive controls are an a11y defect (626 measured instances). The
        anchor is the control; the host keeps only its click delegation. */
-    pill.setAttribute('aria-label', 'Free AI tools directory: 90+ free tools');
+    pill.setAttribute('aria-label', 'AI tools directory: 90+ free tools');
     hostEl.addEventListener('click', function (e) {
-      if (e.target.closest && e.target.closest('.tpm-logo-pill')) return; // native anchor
+      if (e.target.closest && e.target.closest('.tpm-logo-cta')) return; // native anchor
       window.location.href = AI_LINK;
     });
     hostEl.addEventListener('keydown', function (e) {

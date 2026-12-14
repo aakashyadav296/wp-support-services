@@ -278,3 +278,12 @@
 .prompt-result{margin:10px 0 0;padding:10px 12px;border:1px solid #2a3744;border-radius:10px;background:#0d141b;color:#e6edf3;font-size:.85rem;line-height:1.5}
 .prompt-result .prompt-answer{margin-top:8px;white-space:pre-wrap}
 .prompt-result a{color:#5EEAD4}
+
+/* Persistent subscription CTA on the AI directory hero.
+   White plate + #0B7A70 text = 5.21:1 on the teal->blue gradient, so it
+   stays AA on the lightest end of the band (the gradient itself only gives
+   3.75:1 for white text). */
+.dir-hero .dir-adv-cta{margin:18px auto 0;max-width:640px;text-align:center;opacity:1;font-size:16px}
+.dir-hero .dir-adv-cta a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;background:#0B7A70;color:#fff;border:1px solid #0B7A70;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none;box-shadow:0 2px 10px rgba(11,122,112,.28);transition:background .15s ease,border-color .15s ease,color .15s ease}
+.dir-hero .dir-adv-cta a:hover{background:#0A6B62;border-color:#0A6B62;color:#fff}
+.dir-hero .dir-adv-cta a:focus-visible{outline:2px solid #0B7A70;outline-offset:3px}

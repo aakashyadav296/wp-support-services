@@ -36,10 +36,10 @@
   var KEY_DISMISS = 'relystack_adv_updismiss';
   var KEY_TOKEN = 'relystack_advanced_token';
   var KEY_VIEWS = 'relystack_adv_views';
-  var COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; /* 7 days between asks */
-  var IDLE_MS = 15000;                       /* idle before the first ask   */
-  var SCROLL_VIEWS = 2.2;                    /* ~2 viewports of scrolling     */
-  var TOOLS_SEEN = 3;                        /* show on the 3rd tool page    */
+  var COOLDOWN_MS = 24 * 60 * 60 * 1000;    /* 24h between asks             */
+  var IDLE_MS = 10000;                       /* idle before the first ask   */
+  var SCROLL_VIEWS = 1.5;                    /* ~1.5 viewports of scrolling   */
+  var TOOLS_SEEN = 2;                        /* show on the 2nd tool page    */
   var TOOL_PAGE = /\/ai-directory\/tool\//;
 
   /* ---------------------------------------------------------- suppression */
@@ -57,22 +57,107 @@
        "dismissed just now" and honour the normal 7-day cooldown instead of
        suppressing permanently. */
     if (v === '1') {
-      try { localStorage.setItem(KEY_DISMISS, String(Date.now())); } catch (e2) {}
-      return true;
+      /* Legacy format: the old script stored the literal '1' for "dismissed
+         forever" and recorded NO timestamp, so the dismissal date is unknown.
+         The previous handling rewrote it to "now", which silenced the visitor
+         for another full cooldown on top of the one they had already served.
+         Treat it as expired instead and let the offer return. */
+      try { localStorage.removeItem(KEY_DISMISS); } catch (e2) {}
+      return false;
     }
     var ts = parseInt(v, 10);
     if (!ts || isNaN(ts)) return false;
     return (Date.now() - ts) < COOLDOWN_MS;
   }
 
+  /* Token state, resolved once at startup:
+       'none'   - no token stored -> visitor is a prospect
+       'active' - server confirms the key is live -> never show the upsell
+       'stale'  - a key was stored but the server rejects it (expired or
+                  wiped) -> the local copy is removed and the offer returns.
+     The old code trusted the mere PRESENCE of the key in localStorage, so a
+     dead key silenced the upsell permanently. */
+  var tokenState = 'none';
+
+  function storedToken() {
+    try { return localStorage.getItem(KEY_TOKEN) || ''; } catch (e) { return ''; }
+  }
+
+  function clearStoredToken() {
+    try { localStorage.removeItem(KEY_TOKEN); } catch (e) {}
+  }
+
+  /* Public API base. Same resolution as ai-directory/advanced/js/gate.js:
+     the API lives behind api-base.json at the site root (Cloudflare tunnel
+     -> local wp-support-api). */
+  function apiBase() {
+    var seg = location.pathname.split('/').filter(Boolean);
+    var root = seg.length ? '/' + seg[0] + '/' : '/';
+    var candidates = [root, SITE, SITE.replace(/\/+$/, '') + '/'];
+    function tryAt(i) {
+      if (i >= candidates.length) return Promise.resolve(null);
+      return fetch(candidates[i] + 'api-base.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          return j && j.api_base ? String(j.api_base).replace(/\/+$/, '') + '/api' : null;
+        })
+        .then(function (base) { return base || tryAt(i + 1); })
+        .catch(function () { return tryAt(i + 1); });
+    }
+    return tryAt(0);
+  }
+
+  function verifyStoredToken() {
+    if (forced()) { tokenState = 'none'; return Promise.resolve('none'); }
+    var tok = storedToken();
+    if (!tok) { tokenState = 'none'; return Promise.resolve('none'); }
+    /* A local origin (Docker :8088 / :8090) has no public tunnel, so there
+       is nothing authoritative to check against. Trust the stored key. */
+    if (isLocalOrigin()) { tokenState = 'active'; return Promise.resolve('active'); }
+    return apiBase()
+      .then(function (base) {
+        if (!base) throw new Error('no-api-base');
+        return fetch(base + '/subscription/' + encodeURIComponent(tok), { cache: 'no-store' })
+          .then(function (r) {
+            /* Only a definitive HTTP answer from a real API base counts. A
+               network failure must NOT clear a key that may be perfectly
+               valid — only an explicit "not found / inactive" does. */
+            if (r.status === 404 || r.status === 410) return { gone: true };
+            if (!r.ok) throw new Error('http-' + r.status);
+            return r.json();
+          });
+      })
+      .then(function (j) {
+        if (j && j.gone) {
+          clearStoredToken();
+          tokenState = 'stale';
+          return 'stale';
+        }
+        if (j && j.active) { tokenState = 'active'; return 'active'; }
+        tokenState = 'active';
+        return 'active';
+      })
+      .catch(function () {
+        /* API unreachable (tunnel down / offline). Assume the key is genuine
+           and stay quiet rather than nagging a paying customer. */
+        tokenState = 'active';
+        return 'active';
+      });
+  }
+
+  function isLocalOrigin() {
+    return /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+           location.port === '8088' || location.port === '8090';
+  }
+
   function unlocked() {
     if (forced()) return false;
-    try { return !!localStorage.getItem(KEY_TOKEN); } catch (e) { return false; }
+    return tokenState === 'active';
   }
 
   /* ------------------------------------------------------------- assets */
   var CSS = [
-    '.adv-up-backdrop{position:fixed;inset:0;background:rgba(8,10,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px}',
+    '.adv-up-backdrop{position:fixed;inset:0;background:rgba(8,10,18,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}',
     '.adv-up-backdrop.open{display:flex}',
     '.adv-up-card{background:#fff;border-radius:20px;max-width:560px;width:100%;padding:30px 28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.4);text-align:center;position:relative;max-height:92vh;overflow:auto}',
     '.adv-up-ico{font-size:40px;margin-bottom:6px}',
@@ -168,7 +253,9 @@
   }
 
   function start() {
-    if (dismissed() || unlocked()) return;
+    if (dismissed()) return;
+    verifyStoredToken().then(function () {
+      if (dismissed() || unlocked()) return;
     var views = bumpToolViews();
     var ui = build();
 
@@ -200,6 +287,7 @@
         ui.open();
       }
     }, 1500);
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
