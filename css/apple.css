@@ -22,7 +22,7 @@ a { color:#0B7A70; } a:hover { color:#0B7A70; }
 .nav-logo, .nav-links a { color:#1d1d1f; }
 .nav-links a { font-size:12px; font-weight:400; }
 .nav-burger { color:#1d1d1f; }
-.nav-logo span { color:#0D9488; }
+.nav-logo span { color:#0B7A70; }
 .nav-cta { background:#0B7A70 !important; background-image:none !important; color:#fff !important;
            border-radius:980px !important; box-shadow:none !important; }
 .hero, .page-header { background:#000 !important; color:#fff; }
@@ -38,7 +38,7 @@ a { color:#0B7A70; } a:hover { color:#0B7A70; }
 }
 .btn-secondary, .teams-btn.secondary {
   background:transparent !important; background-image:none !important;
-  color:#0D9488 !important; border:1px solid #0D9488 !important;
+  color:#0B7A70 !important; border:1px solid #0D9488 !important;
 }
 .nav-links a.teams-btn, .nav-links a.teams-btn:hover { color:#fff !important; }
 .teams-btn:hover { box-shadow:none !important; transform:none; }
@@ -54,12 +54,12 @@ a { color:#0B7A70; } a:hover { color:#0B7A70; }
 .footer { background:#f5f5f7; border-top:1px solid #d2d2d7; }
 .footer-brand, .footer-col h5 { color:#1d1d1f; }
 .footer p, .footer-col a, .footer-bottom { color:#6e6e73; }
-.footer-brand span { color:#0D9488; }
+.footer-brand span { color:#0B7A70; }
 /* chat widget + finder: drop the purple, use the single accent */
 .wps-launch { background:#0B7A70 !important; background-image:none !important; }
 .wps-teams-btn, .wps-send, .wps-handoff-btn { background:#0D9488 !important; background-image:none !important;
   color:#fff !important; border:1px solid #0D9488 !important; }
-.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0D9488 !important;
+.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0B7A70 !important;
   border:1px solid #0D9488 !important; }
 .wps-finder-mark { background:#0D9488 !important; background-image:none !important; }
 .wps-finder-foot a { color:#14B8A6; }

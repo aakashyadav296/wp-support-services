@@ -117,7 +117,8 @@ img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:midd
 .items-stretch{align-items:stretch}
 .gap-2\.5{gap:0.625rem}
 .relative{position:relative}
-.text-slate-400{color:#94A3B8}
+.text-slate-400{color:#5A5852}
+.admin-body .text-slate-400{color:#94A3B8}
 .absolute{position:absolute}
 .left-3{left:.75rem}
 .top-2\.5{top:0.625rem}

@@ -3,7 +3,7 @@
   box-shadow:0 1px 0 rgba(255,255,255,.1)}
 .tpm-nav .nav-inner{max-width:1280px;height:64px;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:14px}
 .tpm-nav a{color:#f5f5f7;text-decoration:none;font-size:13px;letter-spacing:-.1px;opacity:.9;white-space:nowrap}
-.tpm-nav a:hover{opacity:1;color:#14B8A6}
+.tpm-nav a:hover{opacity:1;color:#0B7A70}
 /* brand zone: logo mark + wordmark, with a hairline separating it from the menu */
 .tpm-nav .brand{font-size:15px;font-weight:700;letter-spacing:-.2px;opacity:1;padding-right:22px;margin-right:4px;display:inline-flex;align-items:center;gap:10px;flex:0 0 auto;width:auto;min-width:auto}
 .tpm-nav .brand .tpm-brand-logo{height:30px;width:auto;max-width:180px;max-height:30px;object-fit:contain;display:block}
@@ -12,11 +12,11 @@
 /* primary links: evenly spaced, clearly their own zone */
 .tpm-nav .links{display:flex;align-items:center;gap:26px}
 .tpm-nav .links a{font-size:13.5px;font-weight:550;padding:6px 0}
-.tpm-nav .links a[aria-current="page"]{border-bottom:2px solid #14B8A6}
+.tpm-nav .links a[aria-current="page"]{border-bottom:2px solid #0B7A70}
 .tpm-nav .sp{flex:1}
 /* utilities: search (subdued, hairline-divided) + EN + primary CTA */
 .tpm-nav .nav-find{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid #0D9488;border-radius:980px;background:#0D9488;color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer;opacity:1;box-shadow:0 1px 6px rgba(13, 148, 136,.3);transition:background .18s ease,border-color .18s ease,transform .18s ease}
-.tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid #0D9488;border-radius:980px;background:#0D9488;color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer;opacity:1;box-shadow:0 1px 6px rgba(13, 148, 136,.3);transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.tpm-nav button.wps-open-finder{white-space:nowrap;display:inline-flex;align-items:center;gap:7px;border:1px solid #0B7A70;border-radius:980px;background:#0B7A70;color:#fff;font:inherit;font-size:12.5px;font-weight:600;padding:7px 15px;cursor:pointer;opacity:1;box-shadow:0 1px 6px rgba(13, 148, 136,.3);transition:background .18s ease,border-color .18s ease,transform .18s ease}
 .tpm-nav .nav-find:hover,.tpm-nav button.wps-open-finder:hover{background:#0B7A70;border-color:#0B7A70;opacity:1}
 .tpm-nav .nav-find:active,.tpm-nav button.wps-open-finder:active{transform:scale(.97)}
 .tpm-nav .nav-find::before{content:'';width:11px;height:11px;border:1.6px solid currentColor;border-radius:50%;
@@ -42,7 +42,7 @@
 @media (max-width:1024px){.tpm-nav .nav-find{display:none}}
 
 /* active page + focus states */
-.tpm-nav a[aria-current="page"]{color:#fff !important;opacity:1;border-bottom:2px solid #14B8A6;padding-bottom:2px}
+.tpm-nav a[aria-current="page"]{color:#0A6B62 !important;opacity:1;border-bottom:2px solid #0B7A70;padding-bottom:2px}
 .tpm-nav .links a{transition:color .15s ease}
 .tpm-nav .links a:hover{opacity:1}
 .tpm-nav .mega-trigger:hover{background:rgba(13,148,136,.18);color:#fff !important}
@@ -86,17 +86,17 @@ html,body{overflow-x:hidden}
 .lang-drop .lang-sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6e6e73;margin:2px 0 10px}
 .lang-drop .lang-official{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 14px}
 .lang-drop .lang-official a{display:inline-flex;align-items:center;gap:6px;color:#1d1d1f;background:#f5f5f7;border:1px solid rgba(0,0,0,.07);border-radius:980px;padding:6px 13px;font-size:13px;text-decoration:none}
-.lang-drop .lang-official a:hover{background:#e8e8ed;color:#0D9488 !important}
-.lang-drop .lang-official a[aria-current="page"]{background:#0D9488;border-color:#0D9488;color:#fff !important;opacity:1}
+.lang-drop .lang-official a:hover{background:#e8e8ed;color:#0B7A70 !important}
+.lang-drop .lang-official a[aria-current="page"]{background:#0D9488;border-color:#0B7A70;color:#fff !important;opacity:1}
 .lang-drop .lang-native{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0 0 14px}
 .lang-drop .lang-native a{display:inline-flex;align-items:center;color:#1d1d1f;background:#f0fdfa;border:1px solid rgba(13,148,136,.25);border-radius:980px;padding:6px 12px;font-size:12.5px;text-decoration:none}
-.lang-drop .lang-native a:hover{background:rgba(13,148,136,.12);color:#0F5132 !important;border-color:#0D9488}
+.lang-drop .lang-native a:hover{background:rgba(13,148,136,.12);color:#0F5132 !important;border-color:#0B7A70}
 .lang-drop .lang-native a[aria-current="page"]{background:#0F5132;border-color:#0F5132;color:#fff !important}
 
 .lang-drop .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px}
 .lang-drop .lang-grid button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;color:#1d1d1f;font:inherit;font-size:13px;padding:7px 8px;border-radius:8px;cursor:pointer;text-align:left}
-.lang-drop .lang-grid button:hover{background:rgba(13,148,136,.08);color:#0D9488}
-.lang-drop .lang-grid button.active{color:#0D9488;font-weight:600}
+.lang-drop .lang-grid button:hover{background:rgba(13,148,136,.08);color:#0B7A70}
+.lang-drop .lang-grid button.active{color:#0B7A70;font-weight:600}
 .lang-drop .lng-code{font-size:10px;letter-spacing:.05em;color:#86868b}
 .lang-drop .lang-foot{margin-top:12px;padding-top:10px;border-top:1px solid rgba(0,0,0,.08);font-size:11px;color:#6e6e73}
 .lang-banner{background:#f5f5f7;border-bottom:1px solid rgba(0,0,0,.08);color:#1d1d1f;font-size:13px}
@@ -175,20 +175,20 @@ html,body{overflow-x:hidden}
 .tpm-nav .nav-cta,
 .tpm-nav .lang-pill {
   background: transparent !important;
-  border: 1px solid #14B8A6 !important;
-  color: #14B8A6 !important;
+  border: 1px solid #0E9E90 !important;
+  color: #0B7A70 !important;
 }
 .tpm-nav .nav-cta:hover,
 .tpm-nav .lang-pill:hover {
   background: rgba(20, 184, 166, 0.14) !important;
-  border-color: #14B8A6 !important;
-  color: #5EEAD4 !important;
+  border-color: #0E9E90 !important;
+  color: #0A6B62 !important;
 }
 .tpm-nav .nav-cta:active,
 .tpm-nav .lang-pill:active {
   background: rgba(20, 184, 166, 0.22) !important;
-  border-color: #14B8A6 !important;
-  color: #ffffff !important;
+  border-color: #0E9E90 !important;
+  color: #0A6B62 !important;
 }
 /* keep the focus ring aqua */
 .tpm-nav .nav-cta:focus-visible,
@@ -201,13 +201,13 @@ html,body{overflow-x:hidden}
    Beats the light-nav dark link rule via higher specificity + !important. */
 body.nav-light-page .tpm-nav.nav-light .nav-cta,
 body.nav-light-page .tpm-nav.nav-light .lang-pill {
-  border: 1px solid #14B8A6 !important;
-  color: #14B8A6 !important;
+  border: 1px solid #0E9E90 !important;
+  color: #0B7A70 !important;
   background: transparent !important;
 }
 body.nav-light-page .tpm-nav.nav-light .nav-cta:hover,
 body.nav-light-page .tpm-nav.nav-light .lang-pill:hover {
   background: rgba(20, 184, 166, 0.14) !important;
-  border-color: #14B8A6 !important;
+  border-color: #0E9E90 !important;
   color: #0B7A70 !important;
 }

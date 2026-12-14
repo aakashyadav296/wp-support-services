@@ -1010,3 +1010,53 @@ section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
   margin-left:auto !important; margin-right:0 !important;
   transform:none !important; will-change:auto !important;
 }
+
+
+/* ============================================================
+   CONTRAST REMEDIATION (2026-12-14) — WCAG AA cleanup
+   - remap legacy DARK tokens (style.css) onto the light theme so
+     tool heroes / m2f cards / service cards stop rendering navy
+     with near-black ink (was 1.04-1.11:1)
+   - code blocks keep the dark #1E1E2E identity with #CDD6F4 ink
+   - solid teal buttons use #0B7A70 (white text 5.21:1, was 3.74:1)
+   ============================================================ */
+:root {
+  --card: #FFFFFF;
+  --card-2: #F5F5F7;
+  --bg: #FFFFFF;
+  --bg-2: #F7F7F4;
+  --text: #1D1D1F;
+  --text-dim: #515154;
+  --text-muted: #5A5852;
+  --border: #E6E5E0;
+  --foreground: #111827;
+  --muted-foreground: #4B5563;
+  --muted: #5A5852;
+}
+pre, .code-block { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre, .post pre { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre code, .post pre code, pre code { background: none !important; color: #CDD6F4 !important; }
+.article code, .post code, article code { background: #EDEBE4 !important; color: #334155 !important; }
+.pill.active { color: #FFFFFF !important; }
+.btn-primary, .teams-btn.primary, .m2f-primary, .m2f-btn.m2f-primary,
+.tpm-nav button.wps-open-finder, .pill.primary, .cta.primary {
+  background: #0B7A70 !important;
+  border-color: #0B7A70 !important;
+  color: #FFFFFF !important;
+}
+.legal-bar, .footer-bottom { color: #5A5852 !important; }
+
+/* Dark-shell text that survived on light ground */
+.desk-hero, .desk-hero p, .desk-hero .lead, #desk-status, .desk-hero h1 {
+  color: var(--ink,#26251E) !important;
+}
+.desk-hero .lead, .desk-hero p { color: var(--ink-soft,#5A5852) !important; }
+/* Legacy dark nav on one blog page -> light theme */
+.nav { background: var(--ground,#F7F7F4) !important; border-bottom: 1px solid var(--line,#E6E5E0) !important; }
+.nav-logo, .nav-links a, .nav-burger { color: var(--ink,#26251E) !important; }
+.nav-links a:hover { color: var(--signal,#0A7A72) !important; }
+/* AI-directory action buttons */
+#dir-ai-btn, #dir-submit-btn, .dir-ai-btn, .dir-submit-btn {
+  background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important;
+}
+.tpm-nav button.wps-open-finder { background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important; }

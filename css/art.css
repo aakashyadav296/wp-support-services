@@ -35,7 +35,7 @@
 /* ── category icon badge (service pages) ── */
 .wps-icon-badge { position: absolute; top: 20px; right: 26px; width: 72px; height: 72px;
   color: #14B8A6; opacity: .85; pointer-events: none; z-index: 1; }
-.wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: #0D9488; }
+.wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: #0B7A70; }
 .wps-icon-badge svg { width: 100%; height: 100%; }
 .wps-icon-badge .spin { transform-box: fill-box; transform-origin: center; animation: artSpin 30s linear infinite; }
 .wps-icon-badge .pulse { transform-box: fill-box; transform-origin: center; animation: artPulse 3.4s ease-in-out infinite; }

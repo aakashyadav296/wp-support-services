@@ -135,5 +135,5 @@ p,li { text-wrap: pretty; }
 .wps-handoff { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
 .wps-handoff-btn { display:inline-block; padding:7px 12px; border-radius:980px; font-size:.76rem;
   text-decoration:none; background:#0D9488; color:#fff; }
-.wps-handoff-btn.alt { background:transparent; color:#0D9488; border:1px solid #0D9488; }
-.wps-result a { color:#0D9488; }
+.wps-handoff-btn.alt { background:transparent; color:#0B7A70; border:1px solid #0D9488; }
+.wps-result a { color:#0B7A70; }

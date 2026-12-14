@@ -56,10 +56,10 @@
 .paywall > p { color: #475569; font-size: 15px; line-height: 1.6; max-width: 600px; margin: 0 auto 16px; }
 .paywall-list { list-style: none; padding: 0; margin: 0 auto 22px; text-align: left; max-width: 560px; display: grid; gap: 8px; font-size: 14px; color: #334155; }
 .paywall-list li { padding-left: 22px; position: relative; }
-.paywall-list li::before { content: "✓"; position: absolute; left: 0; color: #0D9488; font-weight: 800; }
+.paywall-list li::before { content: "✓"; position: absolute; left: 0; color: #0B7A70; font-weight: 800; }
 .paywall-note { font-size: 12.5px; color: var(--adv-muted); margin: 14px 0 0; }
 .paywall-already { font-size: 13px; color: var(--adv-muted); margin: 18px 0 0; }
-.paywall-already a { color: #0D9488; font-weight: 600; }
+.paywall-already a { color: #0B7A70; font-weight: 600; }
 .paywall-already a:hover { text-decoration: underline; }
 .adv-token-form { display: flex; flex-direction: column; gap: 10px; max-width: 380px; margin: 0 auto 14px; text-align: left; }
 .adv-token-form label { font-size: 12px; font-weight: 600; color: #334155; display: flex; flex-direction: column; gap: 5px; }

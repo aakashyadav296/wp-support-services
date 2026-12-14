@@ -34,7 +34,7 @@
 .wps-teams { display:flex; gap:8px; padding:0 14px 10px; }
 .wps-teams-btn { flex:1; text-align:center; padding:9px 6px; border-radius:9px; font-size:.8rem;
   font-weight:600; text-decoration:none; background:#0D9488; color:#fff; }
-.wps-teams-btn-alt { background:transparent; color:#0D9488; border:1px solid #0D9488; }
+.wps-teams-btn-alt { background:transparent; color:#0B7A70; border:1px solid #0D9488; }
 .wps-form { display:flex; gap:8px; padding:0 14px 8px; }
 .wps-input { flex:1; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid #263a52;
   background:#f4f6fa; color:#0b1220; caret-color:#0b1220; font-size:.86rem; font-family:inherit; }
