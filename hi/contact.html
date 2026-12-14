@@ -53,7 +53,8 @@
 
 <style>
 /* Hero lead form: transparent single-row, same design as the /ads/ pages */
-.page-header .m2f--hero{max-width:1152px!important;width:100%!important;margin:26px auto 0!important;padding:0!important}
+.page-header .m2f--hero{max-width:1152px!important;width:min(1152px, calc(100vw - 48px))!important;margin:26px auto 0!important;padding:0!important;position:relative;left:50%;transform:translateX(-50%)}
+.page-header{overflow-x:clip}
 .page-header .m2f--hero .m2f-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important}
 .page-header .m2f--hero .m2f-head{display:none}
 .page-header .m2f--hero .m2f-grid{align-items:end}
