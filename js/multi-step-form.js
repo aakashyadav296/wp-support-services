@@ -22,6 +22,7 @@
   @keyframes m2fFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
   .m2f .m2f-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
   .m2f .m2f-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .m2f .m2f-field label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .m2f .m2f-field.full{grid-column:1/-1}
   .m2f label{font-size:.82rem;font-weight:600;color:var(--ink,#0f172a)}
   .m2f input,.m2f select,.m2f textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--border,#cbd5e1);border-radius:10px;background:#fff;color:var(--ink,#0f172a);width:100%;box-sizing:border-box;min-height:48px}
@@ -47,7 +48,7 @@
   .m2f.m2f--hero .m2f-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0}
   .m2f.m2f--hero .m2f-head{display:none} /* hero already carries the headline */
   .m2f.m2f--hero .m2f-grid{gap:14px 16px;align-items:end}
-  .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto}
+  .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr) auto}
   .m2f.m2f--hero .m2f-grid.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
   .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
   .m2f.m2f--slot{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
@@ -119,6 +120,7 @@
             '<div class="m2f-grid' + (heroMode ? ' g1' : '') + '">' +
               '<div class="m2f-field"><label for="m2f-name">Your name</label><input id="m2f-name" name="name" type="text" autocomplete="name" required></div>' +
               '<div class="m2f-field"><label for="m2f-email">Email address *</label><input id="m2f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>' +
+              '<div class="m2f-field"><label for="m2f-phone">Phone number (optional)</label><input id="m2f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></div>' +
               (heroMode ? '<button type="button" class="m2f-btn m2f-primary" data-next>Continue</button>' : '') +
             '</div>' +
             (heroMode ? '' : '<div class="m2f-actions"><button type="button" class="m2f-btn m2f-primary" data-next>Continue</button></div>') +
@@ -210,12 +212,14 @@
       if (!validate(2)) return;
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true; btn.textContent = 'Sending…';
+      var phone = host.querySelector('#m2f-phone');
       var payload = {
         name: host.querySelector('#m2f-name').value.trim(),
         email: host.querySelector('#m2f-email').value.trim(),
+        phone: phone ? phone.value.trim() : '',
         subject: host.querySelector('#m2f-need').value,
         source: 'm2f',
-        notes: (host.querySelector('#m2f-need').value) + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : '') + (attribution() ? ' | ' + attribution() : ''),
+        notes: (host.querySelector('#m2f-need').value) + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : '') + (phone && phone.value.trim() ? ' | phone: ' + phone.value.trim() : '') + (attribution() ? ' | ' + attribution() : ''),
         site_url: location.href
       };
       apiLead(payload).then(function (res) {

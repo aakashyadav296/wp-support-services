@@ -94,6 +94,9 @@
                val(form, '#contact-site') || '';
     var what = val(form, '#lp-broke') || val(form, 'textarea[name="what_broke"]') ||
                val(form, 'textarea[name="description"]') || '';
+    /* Optional phone: this page's form may not carry the field, so an
+       absent input simply sends an empty string. */
+    var phone = val(form, '#lp-phone') || val(form, 'input[name="phone"]');
     var pref = (function () {
       var s = form.querySelector('#lp-pref') || form.querySelector('select[name="pref"]');
       if (s && s.selectedOptions && s.selectedOptions[0]) return s.selectedOptions[0].text.trim();
@@ -111,7 +114,7 @@
 
     resolveApi(function (url) {
       var body = JSON.stringify({
-        name: name, email: email, source: 'lp:' + pageSlug(),
+        name: name, email: email, phone: phone, source: 'lp:' + pageSlug(),
         notes: notes.slice(0, 1900), site_url: site, pref: pref
       });
       var ctl = ('AbortController' in window) ? new AbortController() : null;

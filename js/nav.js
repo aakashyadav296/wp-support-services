@@ -12,7 +12,7 @@ if (!window.__m2fLoaded) {
       var _tags = document.querySelectorAll('script[src*="nav.js"]');
       if (_tags.length) _base = _tags[0].src.replace(/\/js\/nav\.js.*$/, '');
     }
-    var src = (_base || '') + '/js/multi-step-form.js?v=20261214f6';
+    var src = (_base || '') + '/js/multi-step-form.js?v=20261214h6';
     if (!document.getElementById('m2f-script')) {
       var sc = document.createElement('script');
       sc.id = 'm2f-script';

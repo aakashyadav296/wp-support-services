@@ -43,12 +43,14 @@
       if (!validate(2)) return;
       var btn = form.querySelector('[type="submit"]');
       btn.disabled = true; btn.textContent = 'Sending…';
+      var phoneEl = host.querySelector('#m2f-phone');
       var payload = {
         name: host.querySelector('#m2f-name').value.trim(),
         email: host.querySelector('#m2f-email').value.trim(),
+        phone: phoneEl ? phoneEl.value.trim() : '',
         subject: host.querySelector('#m2f-need').value,
         source: 'm2f',
-        notes: host.querySelector('#m2f-need').value + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : ''),
+        notes: host.querySelector('#m2f-need').value + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : '') + (phoneEl && phoneEl.value.trim() ? ' | phone: ' + phoneEl.value.trim() : ''),
         site_url: location.href
       };
       function done(base) {
