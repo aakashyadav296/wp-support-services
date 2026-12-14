@@ -1134,3 +1134,66 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
   -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
   opacity: 1 !important;
 }
+
+/* ============================================================
+   DARK SURFACES — headings and copy that sit on a DARK ground
+   ============================================================
+   The light theme's blanket `h1..h6 { color: var(--ink) }` rule
+   overrode the inherited white on containers that carry their own
+   dark background (e.g. .contact-panel on the homepage), painting
+   dark navy on black — 1.18:1, effectively invisible.
+
+   The same blanket rule also re-coloured .tp-badge (a gradient
+   teal chip) and .lp-btn-white (teal on a teal band) to dark ink.
+
+   Fix: re-assert light ink on these dark surfaces.
+   ============================================================ */
+
+/* .contact-panel: black panel, white text (homepage + hi/es/ar + index_apple) */
+.contact-panel,
+.contact-panel h1,
+.contact-panel h2,
+.contact-panel h3,
+.contact-panel h4 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.contact-panel p {
+  color: rgba(255, 255, 255, .78) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .78) !important;
+}
+.contact-panel a {
+  color: #7FE3D8 !important;
+  -webkit-text-fill-color: #7FE3D8 !important;
+}
+
+/* .tp-badge: gradient teal chip - keep it white, never dark ink */
+.tp-badge,
+.tp-badge.flagship,
+.tp-badge.external,
+.tp-badge.stub,
+.tp-badge.ok,
+.tp-badge.warn,
+.tp-badge.bad {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.tp-badge.ok   { background: #166534 !important; }
+.tp-badge.warn { background: #92400E !important; }
+.tp-badge.bad  { background: #991B1B !important; }
+.tp-badge.stub { background: #475569 !important; }
+.tp-badge.external { background: #6D28D9 !important; }
+
+/* .lp-btn-white: a white/outline button used on the teal .lp-cta band.
+   Must stay light - dark ink on teal was 1:1 (invisible). */
+.lp-btn-white {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .75) !important;
+}
+.lp-btn-white:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: #FFFFFF !important;
+}
