@@ -1082,10 +1082,9 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
 
 /* ============================================================
    PAYMENT SCHEDULE CARDS (pricing.html "How payment works")
-   The three schedule cards sit inside a TEAL cta-banner, so a
-   translucent-white fill left the h3 painting dark navy on teal
-   (unreadable) while the p painted white. Give each card its own
-   dark surface with white ink - a light panel on a dark band.
+   The three schedule cards sit inside a TEAL cta-banner. They now carry
+   their own WHITE surface with DARK ink, so every card reads as a light
+   panel on the teal band and the text is legible everywhere.
    ============================================================ */
 .pay-cards {
   display: grid;
@@ -1094,27 +1093,44 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
   margin-top: 20px;
 }
 .pay-card {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, .18);
+  background: #FFFFFF;
+  border: 1px solid #DAD7CE;
   border-radius: 14px;
   padding: 18px 16px;
+  box-shadow: 0 1px 3px rgba(11, 26, 32, .10);
 }
 .pay-card-title {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
   margin: 0 0 8px;
-  color: #FFFFFF !important;
-  -webkit-text-fill-color: #FFFFFF !important;
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
 }
 .pay-card-body {
   font-size: .9rem;
   line-height: 1.6;
   margin: 0;
-  color: rgba(255, 255, 255, .88) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, .88) !important;
+  color: #5A5852 !important;
+  -webkit-text-fill-color: #5A5852 !important;
 }
 .pay-card-body strong {
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
+}
+
+/* Banner-level copy stays on the teal band, so it keeps white ink - but at
+   full strength it clears AA (the old .85 alpha measured 4.24:1). */
+.pay-banner > p {
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+.pay-note {
+  font-size: .85rem;
+  line-height: 1.6;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+  opacity: 1 !important;
 }
