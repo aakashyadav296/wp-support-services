@@ -81,6 +81,36 @@
     return String(location.pathname).split('/').pop().replace(/\.html?$/, '') || 'index';
   }
 
+  /* Mount a Cloudflare Turnstile widget into each lead form on this page.
+     The widget is loaded from the site root so it works from any depth. */
+  function mountCaptcha(form) {
+    if (!form || form.dataset.captchaMounted) return;
+    form.dataset.captchaMounted = '1';
+    var box = form.querySelector('[data-lp-turnstile]');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'lp-turnstile';
+      box.setAttribute('data-lp-turnstile', '1');
+      var actions = form.querySelector('button[type="submit"], .lp-actions, .lp-submit');
+      if (actions && actions.parentNode) actions.parentNode.insertBefore(box, actions);
+      else form.appendChild(box);
+    }
+    if (window.TurnstileGate && window.TurnstileGate.isEnabled()) {
+      window.TurnstileGate.mount(box);
+    } else {
+      var tags = document.querySelectorAll('script[src*="lp-lead.js"]');
+      var base = (tags && tags.length) ? tags[0].src.replace(/\/js\/lp-lead\.js.*$/, '') : '';
+      if (!base) return;
+      var sc = document.createElement('script');
+      sc.src = base + '/js/turnstile-gate.js';
+      sc.async = true;
+      sc.onload = function () {
+        if (window.TurnstileGate && window.TurnstileGate.isEnabled()) window.TurnstileGate.mount(box);
+      };
+      document.head.appendChild(sc);
+    }
+  }
+
   function deliver(form) {
     var email = val(form, '#lp-email') || val(form, 'input[name="email"]') ||
                 val(form, '#contact-email') ||
@@ -115,7 +145,10 @@
     resolveApi(function (url) {
       var body = JSON.stringify({
         name: name, email: email, phone: phone, source: 'lp:' + pageSlug(),
-        notes: notes.slice(0, 1900), site_url: site, pref: pref
+        notes: notes.slice(0, 1900), site_url: site, pref: pref,
+        /* Cloudflare Turnstile token (empty when the widget did not load). */
+        captchaToken: (window.TurnstileGate && window.TurnstileGate.isEnabled())
+          ? window.TurnstileGate.token() : ''
       });
       var ctl = ('AbortController' in window) ? new AbortController() : null;
             /* The page's own success-to-ticket redirect used to fire at 2.5s,
@@ -177,6 +210,7 @@
     forms.forEach(function (f) {
       if (f.dataset && f.dataset.leadWired) return;
       if (f.dataset) f.dataset.leadWired = '1';
+      mountCaptcha(f);
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         /* after the page's own handler shows the success panel */
@@ -188,6 +222,7 @@
     var mirror = document.querySelector('#wps-ticket-form');
     if (mirror && mirror.tagName === 'FORM' && !mirror.dataset.leadWired) {
       mirror.dataset.leadWired = '1';
+      mountCaptcha(mirror);
       mirror.addEventListener('submit', function (e) {
         e.preventDefault();
         setTimeout(function () { deliver(mirror); }, 50);

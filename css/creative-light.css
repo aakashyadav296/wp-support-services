@@ -858,6 +858,15 @@ header.sec.hero .copy {
    LP / ADS PAGE HEADERS — dark React theme, light text, copy at 60% width
    Applies to header.page-header (ads + en lp) and header.lp-hero (es lp)
    ========================================================================== */
+/* The lead form inside the dark LP/ADS hero band must sit ON the band.
+   `section[class*='hero']` above paints every hero-ish SECTION cream, and
+   that selector also matches `section.m2f.m2f--hero` -- the m2f form is
+   injected as a <section> INSIDE header.page-header. Result: a cream form
+   panel over the dark band with white forced text = invisible.
+   Keep the form transparent so it renders on the band it lives on. */
+header.page-header section.m2f, header.lp-hero section.m2f { background: transparent !important; }
+header.page-header .m2f label, header.lp-hero .m2f label { color: #f0f4f8 !important; }
+header.page-header .m2f .m2f-sub, header.lp-hero .m2f .m2f-sub { color: #cbd5e1 !important; }
 header.page-header,
 header.lp-hero {
   background: #0a0e1a !important;

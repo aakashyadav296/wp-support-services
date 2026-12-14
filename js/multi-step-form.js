@@ -27,7 +27,7 @@
   .m2f label{font-size:.82rem;font-weight:600;color:var(--ink,#0f172a)}
   .m2f input,.m2f select,.m2f textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--border,#cbd5e1);border-radius:10px;background:#fff;color:var(--ink,#0f172a);width:100%;box-sizing:border-box;min-height:48px}
   .m2f input:focus,.m2f select:focus,.m2f textarea:focus{outline:2px solid var(--accent,#0D9488);outline-offset:1px;border-color:var(--accent,#0D9488)}
-  .m2f .m2f-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+  .m2f .m2f-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap} .m2f .m2f-turnstile{margin:16px 0 0;min-height:0;overflow:hidden}.m2f .m2f-turnstile:empty{display:none}
   .m2f .m2f-btn{font:inherit;font-weight:600;padding:14px 22px;border-radius:10px;cursor:pointer;min-height:48px;border:1px solid transparent;transition:background .2s ease,transform .1s ease}
   .m2f .m2f-btn:active{transform:translateY(1px)}
   .m2f .m2f-primary{background:var(--accent,#0D9488);color:#fff}
@@ -38,7 +38,7 @@
   .m2f .m2f-success{text-align:center;padding:16px 0}
   .m2f .m2f-success h3{margin:0 0 6px;color:var(--ink,#0f172a);font-size:1.15rem}
   .m2f .m2f-success p{margin:0 0 12px;color:var(--muted,#515154);font-size:.9rem}
-  .m2f .m2f-note{margin:14px 0 0;font-size:.78rem;color:var(--muted,#515154);text-align:center}
+  .m2f .m2f-note{margin:14px 0 0;font-size:.78rem;color:var(--muted,#515154);text-align:center}.m2f .m2f-form.is-done .m2f-note{text-align:center;margin-left:auto;margin-right:auto;max-width:640px}
   .m2f .m2f-alt{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.85rem}
   .m2f .m2f-alt a{color:var(--accent,#0D9488)}
   @media (max-width:640px){.m2f .m2f-grid{grid-template-columns:1fr}.m2f .m2f-card{padding:20px 18px}.m2f .m2f-title{font-size:1.1rem}}
@@ -54,7 +54,7 @@
   .m2f.m2f--slot{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
   .m2f.m2f--slot .m2f-card{max-width:none}
   .m2f.m2f--hero .m2f-actions{display:none}
-  .m2f.m2f--hero .m2f-note{text-align:left;margin-top:10px}
+  .m2f.m2f--hero .m2f-note{text-align:center;margin-top:12px;margin-left:auto;margin-right:auto;max-width:640px}
   @media (max-width:760px){
     .m2f.m2f--hero .m2f-grid.g1,.m2f.m2f--hero .m2f-grid.g2{grid-template-columns:1fr}
     .m2f.m2f--hero .m2f-grid>.m2f-btn{width:100%}
@@ -67,6 +67,22 @@
     st.id = 'm2f-style';
     st.textContent = STEP_CSS;
     document.head.appendChild(st);
+  }
+
+  /* Load the shared Cloudflare Turnstile module (site root, one file).
+     Derived from this script's own src so it works from any directory depth. */
+  function loadGate(cb) {
+    if (window.TurnstileGate) { cb(window.TurnstileGate); return; }
+    var tags = document.querySelectorAll('script[src*="multi-step-form.js"]');
+    var base = '';
+    if (tags && tags.length) base = tags[0].src.replace(/\/js\/multi-step-form\.js.*$/, '');
+    if (!base) { cb(null); return; }
+    var sc = document.createElement('script');
+    sc.src = base + '/js/turnstile-gate.js';
+    sc.async = true;
+    sc.onload = function () { cb(window.TurnstileGate || null); };
+    sc.onerror = function () { cb(null); };
+    document.head.appendChild(sc);
   }
 
   function apiLead(payload) {
@@ -155,6 +171,7 @@
                   '<button type="submit" class="m2f-btn m2f-primary">Send my request</button>'
                 : '') +
             '</div>' +
+      '<div class="m2f-turnstile" data-m2f-turnstile aria-hidden="true"></div>' +
             '<div class="m2f-actions">' +
               (heroMode ? '' :
                           '<button type="button" class="m2f-btn m2f-ghost" data-back>Back</button><button type="submit" class="m2f-btn m2f-primary">Send my request</button>') +
@@ -181,12 +198,36 @@
     var err = host.querySelector('.m2f-error');
     var step = 1;
 
+    var gateReady = false;
+    var gate = null;
+    function mountTurnstile() {
+      var box = host.querySelector('[data-m2f-turnstile]');
+      if (!box) return;
+      loadGate(function (g) {
+        gate = g; gateReady = true;
+        if (g && g.isEnabled()) g.mount(box);
+      });
+    }
+    function captchaToken() {
+      return (gate && gate.isEnabled()) ? gate.token() : '';
+    }
+    function resetCaptcha() {
+      if (gate && gate.isEnabled()) gate.reset();
+    }
+
     function show(n) {
       step = n;
+      /* The success block is centred, so the privacy note under it must be
+         centred too — otherwise it sits flush against the left edge while
+         everything above it is centred. */
+      form.classList.toggle('is-done', n === 3);
       panes.forEach(function (p, i) { p.classList.toggle('active', i === n - 1); });
       dots.forEach(function (d, i) { d.classList.toggle('on', i < n); });
       var first = host.querySelector('.m2f-pane.active input, .m2f-pane.active select');
       if (first) first.focus();
+      /* Mount the captcha on the submit step. Rendered once and reused;
+         reset() clears the (single-use) token between attempts. */
+      if (n === 2) mountTurnstile();
     }
     function validate(n) {
       err.hidden = true;
@@ -220,13 +261,18 @@
         subject: host.querySelector('#m2f-need').value,
         source: 'm2f',
         notes: (host.querySelector('#m2f-need').value) + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : '') + (phone && phone.value.trim() ? ' | phone: ' + phone.value.trim() : '') + (attribution() ? ' | ' + attribution() : ''),
-        site_url: location.href
+        site_url: location.href,
+        /* Cloudflare Turnstile token. Empty when the widget could not load;
+           the server then rejects the lead, so we surface a clear message. */
+        captchaToken: captchaToken()
       };
       apiLead(payload).then(function (res) {
         if (res && (res.ok === false || res.error)) {
           btn.disabled = false; btn.textContent = 'Send my request';
           err.textContent = (res && res.error) || 'Could not send. Please email directly or try again.';
           err.hidden = false;
+          /* The token is single-use: clear it so the visitor can retry. */
+          if (res && res.captcha_failed) resetCaptcha();
           return;
         }
         show(3);

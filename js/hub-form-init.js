@@ -14,9 +14,37 @@
     var dots = Array.prototype.slice.call(host.querySelectorAll('.m2f-dot'));
     var err = host.querySelector('.m2f-error');
 
+    /* Mount the Cloudflare Turnstile widget in the submit step. */
+    function mountCaptcha() {
+      var box = host.querySelector('[data-m2f-turnstile]');
+      if (!box) {
+        box = document.createElement('div');
+        box.className = 'm2f-turnstile';
+        box.setAttribute('data-m2f-turnstile', '1');
+        var pane = host.querySelector('.m2f-pane[data-step="2"]');
+        if (pane) pane.appendChild(box);
+        else return;
+      }
+      if (window.TurnstileGate && window.TurnstileGate.isEnabled()) {
+        window.TurnstileGate.mount(box);
+      } else {
+        var tags = document.querySelectorAll('script[src*="hub-form-init.js"]');
+        var base = (tags && tags.length) ? tags[0].src.replace(/\/js\/hub-form-init\.js.*$/, '') : '';
+        if (!base) return;
+        var sc = document.createElement('script');
+        sc.src = base + '/js/turnstile-gate.js';
+        sc.async = true;
+        sc.onload = function () {
+          if (window.TurnstileGate && window.TurnstileGate.isEnabled()) window.TurnstileGate.mount(box);
+        };
+        document.head.appendChild(sc);
+      }
+    }
+
     function show(n) {
       panes.forEach(function (p, i) { p.style.display = (i === n - 1) ? 'block' : 'none'; });
       dots.forEach(function (d, i) { d.style.background = (i < n) ? '#0D9488' : '#e2e8f0'; });
+      if (n === 2) mountCaptcha();
     }
 
     function validate(n) {
@@ -51,7 +79,10 @@
         subject: host.querySelector('#m2f-need').value,
         source: 'm2f',
         notes: host.querySelector('#m2f-need').value + (host.querySelector('#m2f-pref').value ? ' | contact: ' + host.querySelector('#m2f-pref').value : '') + (phoneEl && phoneEl.value.trim() ? ' | phone: ' + phoneEl.value.trim() : ''),
-        site_url: location.href
+        site_url: location.href,
+        /* Cloudflare Turnstile token (empty when the widget did not load). */
+        captchaToken: (window.TurnstileGate && window.TurnstileGate.isEnabled())
+          ? window.TurnstileGate.token() : ''
       };
       function done(base) {
         return fetch(base, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
