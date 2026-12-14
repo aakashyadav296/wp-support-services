@@ -1060,3 +1060,22 @@ pre, .code-block { background: #1E1E2E !important; color: #CDD6F4 !important; }
   background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important;
 }
 .tpm-nav button.wps-open-finder { background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important; }
+
+/* ============================================================
+   PLAIN <header> BANDS — legacy pages shipped a black header
+   with near-black headings (invisible). Force the light theme on
+   any header that is not an intentional dark hero band.
+   ============================================================ */
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) {
+  background: var(--ground, #F7F7F4) !important;
+  color: var(--ink, #26251E) !important;
+}
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h1,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h2,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h3 {
+  color: var(--ink, #26251E) !important;
+}
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) .lead,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) p {
+  color: var(--ink-soft, #5A5852) !important;
+}
