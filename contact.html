@@ -107,6 +107,11 @@
    button inline with the fields. The form must break out of the 800px
    hero column so the row has room to breathe. */
 .page-header .m2f--hero{
+  /* The hero is centred; the form row is left-aligned like the /ads/ pages. */
+  text-align:left!important;
+  /* The form host is a <section>, which inherits a solid ground colour. The
+     ads-page hero form sits on the page ground, so keep it transparent. */
+  background:transparent!important;
   max-width:1152px!important;
   width:min(1152px, calc(100vw - 48px))!important;
   margin:26px auto 0!important;padding:0!important;
@@ -716,7 +721,7 @@ label {
 </defs></svg>
 
 <nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
-<script src="js/nav.js?v=20261214g2"></script>
+<script src="js/nav.js?v=20261214g3"></script>
 
 <div class="page-header">
  <div class="container">

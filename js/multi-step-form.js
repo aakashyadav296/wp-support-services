@@ -43,7 +43,7 @@
   @media (max-width:640px){.m2f .m2f-grid{grid-template-columns:1fr}.m2f .m2f-card{padding:20px 18px}.m2f .m2f-title{font-size:1.1rem}}
   .m2f .m2f-field{display:flex;flex-direction:column;gap:6px;min-width:0}
   /* LP/ads hero form: full-width, transparent, single row inside the hero */
-  .m2f.m2f--hero{max-width:none;width:100%;margin:22px 0 0;padding:0}
+  .m2f.m2f--hero{max-width:none;width:100%;margin:22px 0 0;padding:0;background:transparent;text-align:left}
   .m2f.m2f--hero .m2f-card{background:transparent!important;border:none!important;box-shadow:none!important;padding:0}
   .m2f.m2f--hero .m2f-head{display:none} /* hero already carries the headline */
   .m2f.m2f--hero .m2f-grid{gap:14px 16px;align-items:end}
