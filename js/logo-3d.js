@@ -18,6 +18,8 @@
   /* permanent click target: the floating emblem + its headline pill lead to
      the AI tools directory on every page */
   var AI_LINK = BASE ? BASE + '/ai-directory/index.html' : 'ai-directory/index.html';
+  /* opt-out for pages that must not run the hero-header fade */
+  var noHeaderFade = false;
   var PILL_HTML = '<span class="tpm-logo-pill-k">Free AI tools</span>'
                 + '<span class="tpm-logo-pill-v">90+ free tools &#8594;</span>';
 
@@ -42,34 +44,36 @@
     var css = document.createElement('style');
     css.id = 'tpm-logo3d-css';
     css.textContent =
-      '#tpm-logo-3d{position:fixed;left:0;top:0;width:190px;height:190px;z-index:60;pointer-events:auto;cursor:pointer;' +
+      '#tpm-logo-3d{position:fixed;left:0;top:0;width:133px;height:133px;z-index:60;pointer-events:auto;cursor:pointer;' +
       'will-change:transform;contain:layout style;opacity:0;transition:opacity .4s ease}' +
       '#tpm-logo-3d.ready{opacity:1}' +
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
-      '.tpm-logo-pill{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
+      '.tpm-logo-pill{position:absolute;right:0;top:100%;margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
       '.tpm-logo-pill:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
       '.tpm-logo-pill:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}' +
       '.tpm-logo-pill-k{font-size:10.5px;font-weight:700;letter-spacing:.12em;color:#5EEAD4;text-transform:uppercase;line-height:1.2}' +
       '.tpm-logo-pill-v{font-size:12.5px;font-weight:600;color:#fff;line-height:1.25}' +
-      'html.is-logo-docked .tpm-logo-pill{opacity:0;pointer-events:none}' +
-      '@media (max-width:900px){#tpm-logo-3d{width:104px;height:104px}}' +
+      '@media (max-width:900px){#tpm-logo-3d{width:76px;height:76px}}' +
       '@media (max-width:900px){.tpm-logo-pill{padding:5px 11px;margin-top:2px}}' +
       '@media (max-width:900px){.tpm-logo-pill-k{font-size:9px;letter-spacing:.1em}}' +
       '@media (max-width:900px){.tpm-logo-pill-v{font-size:11px}}' +
       '@media (max-width:900px){.tpm-logo-fallback{width:84px;height:84px}}' +
-      /* RC-1: on phones the floating emblem parks bottom-right exactly where the live-chat FAB lives,
-       so both would be unclickable; the nav pill carries the same link there. */
-      '@media (max-width:900px){#tpm-logo-3d,.tpm-logo-fallback{display:none!important}}' +
-      '.tpm-logo-fallback{position:fixed;left:24px;top:96px;width:96px;height:96px;z-index:60;pointer-events:auto;cursor:pointer}' +
-      '@media (max-width:900px){.tpm-logo-fallback{left:12px;top:84px;width:64px;height:64px}}' +
+      '.tpm-logo-fallback{position:fixed;right:16px;top:80px;width:76px;height:76px;z-index:60;pointer-events:auto;cursor:pointer}' +
+      '@media (max-width:900px){.tpm-logo-fallback{right:10px;top:72px;width:56px;height:56px}}' +
       '.tpm-logo-fallback .ring{transform-origin:50% 50%;animation:tpm-spin 26s linear infinite}' +
       '.tpm-logo-fallback .ring2{animation-duration:38s;animation-direction:reverse}' +
       '.tpm-logo-fallback .core{animation:tpm-float 5.5s ease-in-out infinite;transform-origin:50% 50%}' +
       '@keyframes tpm-spin{to{transform:rotate(360deg)}}' +
       '@keyframes tpm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
-      'html.is-logo-docked #tpm-nav .brand{opacity:0!important;transition:opacity .25s ease}' +
       '@media (prefers-reduced-motion: reduce){' +
-      '.tpm-logo-fallback .ring,.tpm-logo-fallback .core{animation:none}}';
+      '.tpm-logo-fallback .ring,.tpm-logo-fallback .core{animation:none}}' +
+      /* the badge floats top-right, so the logo ticker fades out beneath it
+         instead of scrolling its logos through the emblem */
+      '.marquee{position:relative}' +
+      '.marquee::after{content:"";position:absolute;top:0;right:0;bottom:0;width:200px;' +
+      'background:linear-gradient(to right,transparent 0,var(--ground-alt,#FAFAF7) 40px);' +
+      'pointer-events:none;z-index:2}' +
+      '@media (max-width:900px){.marquee::after{width:120px;background:linear-gradient(to right,transparent 0,var(--ground-alt,#FAFAF7) 30px)}}';
     document.head.appendChild(css);
   }
 
@@ -164,7 +168,7 @@
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return null; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(host.clientWidth || 190, host.clientHeight || 190, false);
+    renderer.setSize(host.clientWidth || 133, host.clientHeight || 133, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     host.appendChild(renderer.domElement);
@@ -198,24 +202,30 @@
     });
     var nodeMat = new THREE.MeshPhysicalMaterial({ color: 0x14b8a6, metalness: 0.3, roughness: 0.4, emissive: 0x0d9488, emissiveIntensity: 0.6 });
     var rings = [];
+    var orbiters = [];
     var ringDefs = [
-      { r: 1.55, tilt: [Math.PI / 2.1, 0.2], tube: 0.02 },
-      { r: 1.75, tilt: [Math.PI / 3.2, Math.PI / 5], tube: 0.018 },
-      { r: 1.95, tilt: [Math.PI / 1.8, -Math.PI / 4], tube: 0.016 }
+      { r: 1.55, tilt: [Math.PI / 2.1, 0.2], tube: 0.02, precess: 0.34, ride: 0.62 },
+      { r: 1.75, tilt: [Math.PI / 3.2, Math.PI / 5], tube: 0.018, precess: -0.24, ride: -0.44 },
+      { r: 1.95, tilt: [Math.PI / 1.8, -Math.PI / 4], tube: 0.016, precess: 0.17, ride: 0.31 }
     ];
     ringDefs.forEach(function (d) {
+      /* precess: the orbit plane revolves around the core (the orbit itself) */
+      var precess = new THREE.Group();
+      group.add(precess);
+      /* tilt: fixed inclination of this orbit */
+      var tiltPivot = new THREE.Group();
+      tiltPivot.rotation.set(d.tilt[0], d.tilt[1], 0);
+      precess.add(tiltPivot);
       var ring = new THREE.Mesh(new THREE.TorusGeometry(d.r, d.tube, 10, 96), ringMat);
-      ring.rotation.set(d.tilt[0], d.tilt[1], 0);
-      group.add(ring);
+      tiltPivot.add(ring);
       rings.push(ring);
+      /* rider: the satellite travels ON the ring (same plane, same radius) */
+      var rider = new THREE.Group();
+      tiltPivot.add(rider);
       var node = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), nodeMat);
-      var a = Math.random() * Math.PI * 2;
-      node.position.set(Math.cos(a) * d.r, Math.sin(a) * d.r * Math.cos(d.tilt[0]), Math.sin(a) * d.r * Math.sin(d.tilt[0]));
-      var pivot = new THREE.Group();
-      pivot.rotation.copy(ring.rotation);
-      pivot.add(node);
-      group.add(pivot);
-      rings.push(pivot);
+      node.position.set(d.r, 0, 0);
+      rider.add(node);
+      orbiters.push({ precess: precess, rider: rider, precessSpeed: d.precess, rideSpeed: d.ride, phase: Math.random() * Math.PI * 2 });
     });
 
     /* rim lighting: brand teal back-left, deep teal back-right, light teal top */
@@ -254,12 +264,25 @@
       pmrem.dispose();
     } catch (e) { /* env is a bonus; lights carry the look */ }
 
-    return { renderer: renderer, scene: scene, camera: camera, group: group, core: core, wire: wire, rings: rings, lights: [rim1, rim2, rim3] };
+    /* per-frame orbit choreography */
+    function animate(t) {
+      for (var i = 0; i < orbiters.length; i++) {
+        var o = orbiters[i];
+        o.precess.rotation.y = t * o.precessSpeed;
+        o.rider.rotation.z = o.phase + t * o.rideSpeed;
+      }
+      core.rotation.y = t * 0.17;
+      core.rotation.x = Math.sin(t * 0.21) * 0.06;
+      wire.rotation.y = -t * 0.12;
+      group.rotation.z = Math.sin(t * 0.13) * 0.05;
+    }
+    return { renderer: renderer, scene: scene, camera: camera, group: group, core: core, wire: wire, rings: rings, orbiters: orbiters, animate: animate, lights: [rim1, rim2, rim3] };
   }
 
   /* ------------------------------------------------------------ choreography */
   function startLogo() {
     injectStyle();
+    try { noHeaderFade = !!(document.body && document.body.hasAttribute('data-logo-nofade')); } catch (e) {}
     var reason = lowPower();
     if (!reason && innerWidth < 900) reason = 'narrow-viewport'; /* mobile gets the lightweight SVG emblem */
     if (reason) {
@@ -294,7 +317,7 @@
       var rings = built.rings, core = built.core, wire = built.wire;
 
       function size() {
-        var w = host.clientWidth || 190, h = host.clientHeight || 190;
+        var w = host.clientWidth || 133, h = host.clientHeight || 133;
         renderer.setSize(w, h, false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
@@ -308,30 +331,27 @@
       
       function measure() {
         var hr = hero.getBoundingClientRect();
+        /* BADGE ANCHOR: the emblem is a fixed badge pinned to the TOP-RIGHT of
+           the viewport, just under the sticky nav. It no longer parks in the
+           bottom-right corner (where it used to cover the footer's channel
+           picker and the live-chat FAB) and it no longer docks into the
+           navbar, so the nav logo always stays visible. */
+        var navEl = document.getElementById('tpm-nav');
+        var navH = navEl ? Math.round(navEl.getBoundingClientRect().height) : 0;
+        var bs = host.clientWidth || 133;
+        anchor.heroX = Math.max(12, innerWidth - bs - 16);
+        anchor.heroY = navH + 14;
+        anchor.dockX = anchor.heroX; anchor.dockY = anchor.heroY;
+        anchor.dockScale = 1;
         if (staticMode) {
-          /* permanent bottom-right badge on pages without a hero */
-          anchor.heroX = Math.max(16, innerWidth - (innerWidth < 900 ? 120 : 214));
-          anchor.heroY = Math.max(16, innerHeight - (innerWidth < 900 ? 154 : 286)) - (document.getElementById('tpm-cookie-banner') ? 8 : 0);
-          anchor.dockX = anchor.heroX; anchor.dockY = anchor.heroY;
           heroVisibleTop = 0; heroVisibleH = Math.max(320, document.body.scrollHeight + 120);
           return;
-        }
-        var heroW = Math.max(hr.width, 320);
-        anchor.heroX = Math.min(hr.right - 230, innerWidth - 230);
-        anchor.heroX = Math.max(anchor.heroX, 16);
-        anchor.heroY = Math.max(hr.top + Math.min(150, hr.height * 0.22), 96);
-        if (navBrand) {
-          var br = navBrand.getBoundingClientRect();
-          anchor.dockX = br.left + 6;
-          anchor.dockY = br.top + (br.height - 190 * anchor.dockScale) / 2 - 4;
-        } else {
-          anchor.dockX = 16; anchor.dockY = 14;
         }
         // hero visibility window (used by the rAF gate)
         heroVisibleTop = Math.max(0, hr.top + window.scrollY - 120);
         heroVisibleH = Math.max(320, hr.height + 120);
         // Store initial header position
-        if (heroHeader && anchor.headerY === undefined) {
+        if (heroHeader && !noHeaderFade && anchor.headerY === undefined) {
           var hr2 = heroHeader.getBoundingClientRect();
           anchor.headerY = hr2.top;
           anchor.headerH = hr2.height;
@@ -404,22 +424,18 @@
         cur.mx += (target.mx - cur.mx) * 0.08;
         cur.my += (target.my - cur.my) * 0.08;
 
-        /* hero visible gate */
-        heroVisible = staticMode || scrollY < heroVisibleTop + heroVisibleH * 0.9;
-        if (heroVisible && !host.classList.contains('visible')) host.classList.add('visible');
-        if (!heroVisible && !docked) host.classList.remove('visible');
+        /* BADGE TRANSFORM: pinned to the top-right of the viewport with a
+           touch of pointer parallax. It never scales down, never hides and
+           never moves into the nav, so it cannot cover the chat FAB. */
+        var x = anchor.heroX + cur.mx * 5;
+        var y = anchor.heroY + cur.my * 5;
+        host.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)';
+        if (!host.classList.contains('visible')) host.classList.add('visible');
 
-        /* dock transform */
-        var s = 1 - cur.p * (1 - anchor.dockScale);
-        var x = anchor.heroX + (anchor.dockX - anchor.heroX) * cur.p;
-        var y = anchor.heroY + (anchor.dockY - anchor.heroY) * cur.p;
-
-        host.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
-
-        /* HEADER FLOW: hero header fades out and moves up as logo docks */
+        /* HEADER FLOW: hero header fades out and moves up as the hero scrolls away */
         if (heroHeader && anchor.headerY !== undefined) {
           var headerProgress = Math.min(1, cur.p * 1.2); // header animates slightly faster
-          /* transform is RELATIVE: 0 at rest, moves up by its own height as the logo docks */
+          /* transform is RELATIVE: 0 at rest, moves up by its own height */
           var headerY = -anchor.headerH * headerProgress;
           var headerOpacity = Math.max(0, 1 - headerProgress * 1.5);
           heroHeader.style.transform = 'translate3d(0,' + headerY.toFixed(1) + 'px,0)';
@@ -427,16 +443,11 @@
           heroHeader.style.transition = 'none'; // we control it via rAF
         }
 
-        /* docked state */
-        var wasDocked = docked;
-        docked = cur.p > 0.95;
-        if (docked !== wasDocked) {
-          document.documentElement.classList.toggle('is-logo-docked', docked);
-          if (docked) { host.style.opacity = '0'; host.style.pointerEvents = 'none'; }
-          else { host.style.opacity = ''; host.style.pointerEvents = ''; }
-        }
+        /* 3D ORBIT: each ring precesses around the core while its satellite
+           rides the ring. This is the animation the rings were built for. */
+        if (built.animate) built.animate(performance.now() / 1000);
 
-        if (heroVisible || docked) renderer.render(scene, camera);
+        if (!document.hidden) renderer.render(scene, camera);
         rafId = requestAnimationFrame(tick);
       }      function ringBase(r) {
         if (r.__baseRX == null) r.__baseRX = r.rotation.x;
