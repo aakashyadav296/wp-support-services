@@ -889,3 +889,5 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 /* Scroll-to-bottom button in LP header CTA row */
 .lp-scroll-bottom{white-space:nowrap}
 .lp-scroll-bottom::after{content:"↓";margin-left:6px}
+
+.lp-price-strip{font-weight:600;color:#0B7A70;font-size:1.05rem;margin:0 0 18px;line-height:1.4;}
