@@ -1079,3 +1079,42 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) p {
   color: var(--ink-soft, #5A5852) !important;
 }
+
+/* ============================================================
+   PAYMENT SCHEDULE CARDS (pricing.html "How payment works")
+   The three schedule cards sit inside a TEAL cta-banner, so a
+   translucent-white fill left the h3 painting dark navy on teal
+   (unreadable) while the p painted white. Give each card its own
+   dark surface with white ink - a light panel on a dark band.
+   ============================================================ */
+.pay-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.pay-card {
+  background: #111827;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.pay-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.pay-card-body {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 0;
+  color: rgba(255, 255, 255, .88) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .88) !important;
+}
+.pay-card-body strong {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
