@@ -43,7 +43,7 @@ p{font-size:17px;line-height:1.55;max-width:70ch;text-wrap:pretty}
 details{border-top:1px solid var(--line);padding:14px 0}details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::after{content:'+';color:var(--blue);font-size:24px;font-weight:400}details[open] summary::after{content:'−'}
 details p{color:var(--muted);font-size:16px;margin:12px 0 0}
-.contact-panel{background:#000;color:#fff;border-radius:24px;padding:32px}.contact-panel p{color:rgba(255,255,255,.72)}
+.contact-panel{background:rgba(0,0,0,.5);color:#fff;border-radius:24px;padding:32px;-webkit-backdrop-filter:blur(18px) brightness(.55) saturate(1.15);backdrop-filter:blur(18px) brightness(.55) saturate(1.15)}.contact-panel p{color:rgba(255,255,255,.72)}
 /* legacy .form-grid removed 2026-12-14: unified m2f component sitewide */
 /* legacy .field controls removed 2026-12-14: unified m2f component sitewide */
 
@@ -393,4 +393,12 @@ section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
   object-fit:contain !important; display:block !important;
   margin-left:auto !important; margin-right:0 !important;
   transform:none !important; will-change:auto !important;
+}
+
+/* .contact-panel is 50% transparent black. Where backdrop-filter is
+   unsupported the 50% would composite over the white section to a
+   mid-grey that no ink can carry at 4.5:1 for body copy, so those
+   engines get a denser black with the same dark ground. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .contact-panel{background:rgba(0,0,0,.78)}
 }

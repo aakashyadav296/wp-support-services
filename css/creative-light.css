@@ -1159,8 +1159,8 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
   -webkit-text-fill-color: #FFFFFF !important;
 }
 .contact-panel p {
-  color: rgba(255, 255, 255, .78) !important;
-  -webkit-text-fill-color: rgba(255, 255, 255, .78) !important;
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
 }
 .contact-panel a {
   color: #7FE3D8 !important;
