@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add Schema Markup to Your WordPress Site | RelyStack</title>
+<meta name="description" content="How to Add Schema Markup to Your WordPress Site">
+<meta name="keywords" content="wordpress schema markup, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/how-to-add-schema-markup-to-your-wordpress-site.html">
+<meta property="og:title" content="How to Add Schema Markup to Your WordPress Site">
+<meta property="og:description" content="How to Add Schema Markup to Your WordPress Site">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="../css/style.css?v=20261214f9">
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261214g1">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261213a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261213a">
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a">
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4">
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Add Schema Markup to Your WordPress Site",
+  "description": "How to Add Schema Markup to Your WordPress Site",
+  "datePublished": "2026-12-16",
+  "author": {"@type": "Organization", "name": "RelyStack"},
+  "publisher": {"@type": "Organization", "name": "RelyStack"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://aakashyadav296.github.io/wp-support-services/blog/how-to-add-schema-markup-to-your-wordpress-site.html"},
+  "keywords": "wordpress schema markup"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashyadav296.github.io/wp-support-services/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://aakashyadav296.github.io/wp-support-services/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "How to Add Schema Markup to Your WordPress Site", "item": "https://aakashyadav296.github.io/wp-support-services/blog/how-to-add-schema-markup-to-your-wordpress-site.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+      <h1 style="margin-top:12px;">How to Add Schema Markup to Your WordPress Site</h1>
+      <div class="meta">By RelyStack &middot; December 16, 2026 &middot; <span class="blog-tag">SEO</span></div>
+      
+<p><strong>WordPress schema markup</strong> is the difference between telling Google what your page contains and hoping it guesses correctly. A product page with schema can show price, availability and rating directly in the search result. The same page without schema is just another blue link. For a service business, that gap shows up in click-through rate before it shows up in rankings.</p>
+
+<p>This guide covers what schema markup is, which types are worth implementing on a WordPress site, how to add it with a plugin versus by hand in code, how to test it, and the mistakes that make search engines ignore it. Every example is valid JSON-LD you can paste and adapt.</p>
+
+<h2>What schema markup actually does</h2>
+
+<p>Schema markup is a shared vocabulary maintained at schema.org — a joint effort by Google, Microsoft, Yahoo and Yandex. It attaches machine-readable labels to page content: "this is a product", "this is the price", "this is an author", "this is a question and its answer".</p>
+
+<p>Search engines read those labels to build <em>rich results</em>: star ratings, FAQ dropdowns, event dates, breadcrumb trails, sitelinks. Those results occupy more vertical space and communicate more information than a plain link, which is why they attract more clicks.</p>
+
+<p>Three formats exist:</p>
+
+<ul>
+<li><strong>JSON-LD</strong> — a <code>&lt;script type="application/ld+json"&gt;</code> block. Google recommends this format. It is separate from your visible HTML, so it is easy to add, validate and remove.</li>
+<li><strong>Microdata</strong> — attributes woven into existing HTML tags (<code>itemscope</code>, <code>itemprop</code>). Tightly coupled to markup, painful to maintain.</li>
+<li><strong>RDFa</strong> — similar to microdata with a different attribute set. Rare in modern WordPress themes.</li>
+</ul>
+
+<p>Use JSON-LD. Every example below is JSON-LD.</p>
+
+<h2>WordPress ships with less than you think</h2>
+
+<p>Since WordPress 5.7 the block editor emits a basic <code>Article</code> or <code>WebPage</code> graph for posts and pages, and the site editor adds <code>Organization</code> and <code>WebSite</code> nodes when a site logo and title are configured. That baseline is real but shallow: it does not produce <code>Product</code>, <code>FAQPage</code>, <code>Service</code>, <code>LocalBusiness</code> or <code>HowTo</code> markup. Those are the types that produce the visible enhancements, and those you must add.</p>
+
+<p>Check what you already emit before adding anything. View the page source and search for <code>application/ld+json</code>. If you see one block with <code>@context</code> and <code>BlogPosting</code>, that is core. If you see nothing, your theme removes it or you are on an older setup.</p>
+
+<h2>The schema types worth your time on a business site</h2>
+
+<h3>Organization and WebSite — the foundation</h3>
+
+<p>These describe the business rather than a page. They give search engines a canonical entity to attach your pages to: name, logo, same-as profile links, contact point. Set them once in the site header and leave them.</p>
+
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Your Company",
+  "url": "https://example.com",
+  "logo": "https://example.com/logo.png",
+  "sameAs": [
+    "https://www.linkedin.com/company/your-company",
+    "https://x.com/yourhandle"
+  ],
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "support@example.com",
+    "availableLanguage": ["English"]
+  }]
+}</code></pre>
+
+<h3>Service — for agencies, consultancies and support businesses</h3>
+
+<p>If you sell a service rather than a product, <code>Service</code> is the honest type. It maps an offering to a provider and, where relevant, an area served. Pair it with <code>Offer</code> when you publish a starting price.</p>
+
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Emergency WordPress Fix",
+  "serviceType": "WordPress troubleshooting",
+  "provider": {
+    "@type": "Organization",
+    "name": "Your Company",
+    "url": "https://example.com"
+  },
+  "areaServed": "Worldwide",
+  "offers": {
+    "@type": "Offer",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</code></pre>
+
+<h3>FAQPage — the highest-leverage type for support pages</h3>
+
+<p>FAQ markup can render expandable questions under your listing. It works best on pages that genuinely answer questions people type. Keep the visible question and the JSON-LD question identical; mismatches get the markup ignored.</p>
+
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How long does a WordPress malware cleanup take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most cleanups complete within two to four hours once access and a recent backup are available."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you work on WooCommerce stores?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Checkout, payment gateway and order-table issues are handled as standard work."
+      }
+    }
+  ]
+}</code></pre>
+
+<h3>Product — for WooCommerce listings</h3>
+
+<p>WooCommerce does not emit <code>Product</code> markup on its own. A plugin or a small snippet must add price, currency, availability and, where you have them, ratings. Never mark up a rating that no customer left.</p>
+
+<h3>LocalBusiness — for anyone with a physical location</h3>
+
+<p>Name, address, phone, opening hours, geo coordinates. This is what feeds the map pack and the knowledge panel. If you serve clients remotely, <code>Service</code> with <code>areaServed</code> is the accurate choice and <code>LocalBusiness</code> is not.</p>
+
+<h3>BreadcrumbList — free clarity in every result</h3>
+
+<p>Breadcrumbs replace the raw URL in the search result with a readable trail. There is no downside, and Google uses them to understand site hierarchy. Most SEO plugins generate them automatically; verify in the source.</p>
+
+<h2>Plugin or hand-written JSON-LD?</h2>
+
+<p>Both work. The right answer depends on how many page types you have and how much control you want.</p>
+
+<h3>When a plugin is the correct choice</h3>
+
+<ul>
+<li>You manage content in the editor and do not want developers involved in every new page type.</li>
+<li>You want automatic <code>Article</code>, <code>BreadcrumbList</code> and <code>WebSite</code> output plus per-post type selection.</li>
+<li>You need a schema graph that de-duplicates nodes — a hand-built set of blocks often repeats the organisation node three times, which validator tools flag as conflicting.</li>
+</ul>
+
+<p>Rank Math and Yoast SEO both ship schema builders on their free tiers. Both also let you inject custom JSON-LD when the builder does not cover a type. That combination — builder for the common cases, raw JSON-LD for the odd ones — is the practical setup.</p>
+
+<h3>When hand-written JSON-LD is better</h3>
+
+<ul>
+<li>You need a type or property the plugin does not model, such as a custom <code>Service</code> catalogue.</li>
+<li>You want zero extra plugin weight for performance reasons.</li>
+<li>You generate pages programmatically and can inject markup from the template.</li>
+</ul>
+
+<p>A minimal approach that avoids duplicate nodes: hook into <code>wp_head</code>, check the current page type, and print one block per page.</p>
+
+<pre><code>add_action('wp_head', function () {
+    if (!is_singular('post')) {
+        return;
+    }
+    $schema = [
+        '@context' => 'https://schema.org',
+        '@type'    => 'BlogPosting',
+        'headline' => get_the_title(),
+        'datePublished' => get_the_date('c'),
+        'dateModified'  => get_the_modified_date('c'),
+        'author' => [
+            '@type' => 'Person',
+            'name'  => get_the_author(),
+        ],
+    ];
+    echo '&lt;script type="application/ld+json"&gt;'
+        . wp_json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+        . '&lt;/script&gt;';
+});</code></pre>
+
+<p>Two details matter here. Use <code>wp_json_encode</code> rather than <code>json_encode</code> so WordPress handles escaping consistently, and use the <code>c</code> date format so dates are ISO 8601. A hand-typed <code>datePublished</code> of "16 December" is invalid and the whole block fails validation.</p>
+
+<h2>How to test schema markup properly</h2>
+
+<ol>
+<li><strong>Google Rich Results Test</strong> — paste a URL or a code snippet. It reports which rich result types the page is eligible for and which required properties are missing. "Eligible" is the outcome you want; warnings are optional-property gaps.</li>
+<li><strong>Schema Markup Validator</strong> at validator.schema.org — checks the vocabulary itself, including properties Google does not use. Useful for catching typos such as <code>priceCurrencyy</code>.</li>
+<li><strong>Search Console → Enhancements</strong> — the only place that shows how your markup performs in Google's index over time, including items that were valid at crawl time and later dropped.</li>
+</ol>
+
+<p>Test after every template change. A broken JSON block is silent: the page renders normally, the rich result simply never appears.</p>
+
+<h2>Mistakes that get markup ignored</h2>
+
+<ul>
+<li><strong>Marking up content users cannot see.</strong> Hidden FAQ answers, invented reviews or a price that differs from the page are policy violations, not just wasted effort.</li>
+<li><strong>Duplicating the same node.</strong> Two <code>Organization</code> blocks with different names confuse entity resolution. One authoritative block per entity.</li>
+<li><strong>Wrong page type.</strong> Putting <code>Product</code> on a service page, or <code>FAQPage</code> on a page with no visible Q&amp;A, gets filtered.</li>
+<li><strong>Stale data.</strong> Schema that hardcodes a price or availability drifts from reality within weeks. Generate it from the same data the page renders.</li>
+<li><strong>Markup without matching visible text.</strong> Google cross-checks the JSON against the DOM. If the headline in JSON-LD does not match the H1, expect a warning at best.</li>
+</ul>
+
+<h2>A realistic order of work</h2>
+
+<p>If you are starting from nothing, do it in this order: organisation and website nodes first, breadcrumbs second, then the type that matches your main money page — <code>Product</code> for a store, <code>Service</code> for an agency, <code>FAQPage</code> for a support site. Add <code>Article</code> to blog posts only if your theme does not already emit it. Re-validate after each addition and check Search Console a week later to see which types Google actually accepted.</p>
+
+<p>If you would rather not maintain this by hand, our <a href="../services/seo-evaluation.html">SEO evaluation service</a> audits existing markup, removes conflicting nodes and adds the missing types to the pages that earn revenue. For site-speed issues that undercut the same results, see the <a href="../lp/wordpress-speed-optimization.html">performance work</a> we do alongside it.</p>
+
+<h2>WooCommerce: variable products and price ranges</h2>
+
+<p>A variable product — one listing, several sizes or colours — needs <code>ProductGroup</code> with one <code>Product</code> child per variation, or a single <code>Product</code> using <code>AggregateOffer</code> for the price range. Marking up only the parent with one fixed price is the most common WooCommerce schema error: the page displays "from $19" while the markup claims $19 flat, and Google spots the mismatch.</p>
+
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Example Shirt",
+  "offers": {
+    "@type": "AggregateOffer",
+    "lowPrice": "19.00",
+    "highPrice": "34.00",
+    "priceCurrency": "USD",
+    "offerCount": "6",
+    "availability": "https://schema.org/InStock"
+  }
+}</code></pre>
+
+<p>For out-of-stock variants, use <code>https://schema.org/OutOfStock</code> per variation rather than dropping the child node. Availability that flips correctly is one of the few schema signals that directly affects whether a product surfaces in shopping results.</p>
+
+<h2>HowTo: useful, but narrower than it looks</h2>
+
+<p><code>HowTo</code> describes a procedure with steps. Google has reduced how often it renders step-by-step rich results, so treat it as a clarity signal rather than a click magnet. It remains worth adding to genuine step-by-step guides — runbooks, setup walkthroughs, recovery procedures — because the step structure also helps voice assistants read the answer aloud.</p>
+
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Restore a WordPress site from a backup",
+  "totalTime": "PT30M",
+  "step": [
+    {"@type": "HowToStep", "position": 1, "name": "Snapshot the current state",
+     "text": "Export the database and copy wp-content before touching anything."},
+    {"@type": "HowToStep", "position": 2, "name": "Restore files",
+     "text": "Upload the archived wp-content and confirm permissions are 755 for directories, 644 for files."},
+    {"@type": "HowToStep", "position": 3, "name": "Restore the database",
+     "text": "Import the SQL dump, then update the site URL values if the domain changed."}
+  ]
+}</code></pre>
+
+<p>The <code>totalTime</code> value must be ISO 8601 duration format — <code>PT30M</code> for thirty minutes, <code>PT2H</code> for two hours. Free text such as "about half an hour" fails validation.</p>
+
+<h2>Reading the validator without panicking</h2>
+
+<p>Most first-time validation output is not fatal. Three messages account for the bulk of what you will see:</p>
+
+<ul>
+<li><strong>"Missing field image"</strong> — a recommended, not required, property on <code>Article</code> and <code>Product</code>. Add a 1200-pixel-wide image if you have one; the markup stays valid without it.</li>
+<li><strong>"The value provided for datePublished must be a valid date"</strong> — almost always a locale-formatted date. Emit ISO 8601 from the CMS, not a hand-typed string.</li>
+<li><strong>"Duplicate @type" or conflicting entity</strong> — two plugins or a plugin plus a theme snippet both emitting <code>Organization</code>. Disable one output path.</li>
+</ul>
+
+<p>Errors marked red block eligibility. Warnings do not. Fix red first, add warnings when they cost nothing.</p>
+
+<h2>Measuring whether it worked</h2>
+
+<p>Schema does not raise rankings by itself. It changes presentation, and presentation changes click-through. The measurement that matters therefore lives in Search Console, not in a rank tracker:</p>
+
+<ol>
+<li>Record the page's impressions, clicks and average CTR for four weeks before the change.</li>
+<li>Deploy the markup and confirm the enhancement report lists the page as valid.</li>
+<li>Compare four weeks after. A CTR lift with flat impressions is the signal you want. A drop in impressions alongside a rise in clicks usually means the snippet changed which queries it wins — still a net gain if clicks rose.</li>
+</ol>
+
+<p>Keep a dated note of which types you added to which URL. Without it, six months later nobody can tell whether a structured-data warning came from your change or a plugin update.</p>
+
+    <div class="cta-box">
+      <h3>Need Expert WordPress Help?</h3>
+      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+      <a href="../contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">RelyStack</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../services/seo-evaluation.html">SEO Evaluation</a><a href="../services/development.html">Development</a><a href="../services/hosting-integrations.html">Hosting</a><a href="../pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="../contact.html">Contact</a><a href="../blog/">Blog</a><a href="../contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 RelyStack · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
+  </div>
+</footer>
+<script src="../js/nav.js?v=20261214h6" defer></script>
+<script src="../js/main.js?v=20261212b" defer></script>
+<script src="../js/support.js?v=20261212e" defer></script>
+<script src="../js/analytics.js?v=20261212c" defer></script>
+<script src="../js/cookie.js?v=20261201f" defer></script>
+<script src="../js/logo-3d.js?v=20261214h2" defer></script>
+<script src="../js/contact-pref.js" defer></script>
+</body>
+</html>
