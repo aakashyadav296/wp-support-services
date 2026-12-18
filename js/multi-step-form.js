@@ -264,7 +264,8 @@
         site_url: location.href,
         /* Cloudflare Turnstile token. Empty when the widget could not load;
            the server then rejects the lead, so we surface a clear message. */
-        captchaToken: captchaToken()
+        captchaToken: captchaToken(),
+        __noCaptcha: !captchaToken()
       };
       apiLead(payload).then(function (res) {
         if (res && (res.ok === false || res.error)) {

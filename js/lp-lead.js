@@ -148,7 +148,9 @@
         notes: notes.slice(0, 1900), site_url: site, pref: pref,
         /* Cloudflare Turnstile token (empty when the widget did not load). */
         captchaToken: (window.TurnstileGate && window.TurnstileGate.isEnabled())
-          ? window.TurnstileGate.token() : ''
+          ? window.TurnstileGate.token() : '',
+        __noCaptcha: !((window.TurnstileGate && window.TurnstileGate.isEnabled())
+          ? window.TurnstileGate.token() : '')
       });
       var ctl = ('AbortController' in window) ? new AbortController() : null;
             /* The page's own success-to-ticket redirect used to fire at 2.5s,
