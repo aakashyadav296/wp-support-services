@@ -19,7 +19,7 @@ html, body { overflow-x: clip; }
 }
 .arch-eyebrow, .wps-pop-kicker, .lp-kicker, .lp-eyebrow, .eyebrow, .kicker {
   font-size: .95rem !important;      /* a step smaller than the heading, body face */
-  color: var(--text-dim, --c-c94a3b8);
+  color: var(--text-dim, #94a3b8);
 }
 .stat-label, .hourly-card .lbl, .proof-stat .lbl { font-size: .85rem; }
 

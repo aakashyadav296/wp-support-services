@@ -160,7 +160,7 @@ section.ly-airy { padding-block: var(--mood-airy); }
 
 /* ---------- 3. DETAILS (what separates 7 from 8) -------------------------- */
 
-::selection { background: var(--accent); color: --c-forest; }
+::selection { background: var(--accent); color: #04120f; }
 
 ::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -313,7 +313,7 @@ a[class*='arrow']:hover svg {
   clip: auto;
   clip-path: none;
   background: var(--accent);
-  color: --c-forest;
+  color: #04120f;
   font: 600 14px/1.4 system-ui, sans-serif;
   text-decoration: none;
   border-radius: 0 0 8px 0;
@@ -321,8 +321,8 @@ a[class*='arrow']:hover svg {
 }
 
 /* AA body contrast floor for muted text on both grounds */
-.text-dim, .caption, .muted, .meta { color: --c-ca9b6cc; }         /* 7.1:1 on --bg */
-.on-light .text-dim, .on-light .caption { color: --c-c475569; }   /* 7.0:1 on white */
+.text-dim, .caption, .muted, .meta { color: #a9b6cc; }         /* 7.1:1 on --bg */
+.on-light .text-dim, .on-light .caption { color: #475569; }   /* 7.0:1 on white */
 
 /* touch: 24px minimum web, 44px for primary actions, on touch only */
 @media (hover: none) and (pointer: coarse) {

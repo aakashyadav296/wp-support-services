@@ -1,13 +1,13 @@
 /* Apple normalization layer — loaded LAST on every page.
    Unifies the original navy/purple service pages with the Apple design system:
-   one accent --c-teal, black / --c-grey-paper surfaces, pill buttons, tight type. */
+   one accent #0D9488, black / #f5f5f7 surfaces, pill buttons, tight type. */
 :root {
-  --bg: --c-white-1; --bg-2: --c-grey-paper; --card: --c-white-1; --card-2: --c-grey-paper;
-  --accent: --c-teal-deep; --accent-2: --c-teal-deep; --accent-3: --c-teal-deep;
-  --text: --c-grey-ink; --text-dim: --c-c515154; --text-muted: --c-grey-60;
-  --border: --c-grey-line; --radius: 18px;
+  --bg: #ffffff; --bg-2: #f5f5f7; --card: #ffffff; --card-2: #f5f5f7;
+  --accent: #0B7A70; --accent-2: #0B7A70; --accent-3: #0B7A70;
+  --text: #1d1d1f; --text-dim: #515154; --text-muted: #6e6e73;
+  --border: #d2d2d7; --radius: 18px;
 }
-body { background:--c-white; color:--c-grey-ink; letter-spacing:-.374px; line-height:1.47;
+body { background:#fff; color:#1d1d1f; letter-spacing:-.374px; line-height:1.47;
        -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums; }
 /* Heading hierarchy per design system: h1 = major emphasis (700), h2/h3 = section/card titles (600),
    h4/h5 = labels (500). Never flatten all headings to one weight - that kills page hierarchy. */
@@ -15,70 +15,70 @@ h1{font-weight:700;letter-spacing:-.028em;text-wrap:balance}
 h2,h3{font-weight:600;letter-spacing:-.028em;text-wrap:balance}
 h4,h5{font-weight:500;letter-spacing:-.02em;text-wrap:balance}
 p,li { text-wrap:pretty; }
-a { color:--c-teal-deep; } a:hover { color:--c-teal-deep; }
-.nav { background:--ca-a255255255.82; backdrop-filter:saturate(180%) blur(20px);
-       -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid --c-grey-line; }
+a { color:#0B7A70; } a:hover { color:#0B7A70; }
+.nav { background:rgba(255,255,255,.82); backdrop-filter:saturate(180%) blur(20px);
+       -webkit-backdrop-filter:saturate(180%) blur(20px); border-bottom:1px solid #d2d2d7; }
 .nav-inner { height:48px; }
-.nav-logo, .nav-links a { color:--c-grey-ink; }
+.nav-logo, .nav-links a { color:#1d1d1f; }
 .nav-links a { font-size:12px; font-weight:400; }
-.nav-burger { color:--c-grey-ink; }
-.nav-logo span { color:--c-teal-deep; }
-.nav-cta { background:--c-teal-deep !important; background-image:none !important; color:--c-white !important;
+.nav-burger { color:#1d1d1f; }
+.nav-logo span { color:#0B7A70; }
+.nav-cta { background:#0B7A70 !important; background-image:none !important; color:#fff !important;
            border-radius:980px !important; box-shadow:none !important; }
-.hero, .page-header { background:--c-black !important; color:--c-white; }
-.hero h1, .hero p, .hero h1 .grad, .page-header h1, .page-header p { color:--c-white;
-  -webkit-text-fill-color:--c-white; background-image:none; }
-.hero .section-sub, .page-header .section-sub { color:--ca-a255255255.7; }
+.hero, .page-header { background:#000 !important; color:#fff; }
+.hero h1, .hero p, .hero h1 .grad, .page-header h1, .page-header p { color:#fff;
+  -webkit-text-fill-color:#fff; background-image:none; }
+.hero .section-sub, .page-header .section-sub { color:rgba(255,255,255,.7); }
 .btn, .btn-primary, .btn-secondary, .teams-btn, .wps-launch {
   border-radius:980px !important; box-shadow:none !important;
 }
 .btn-primary, .teams-btn:not(.secondary), .btn:not(.btn-secondary):not(.teams-btn) {
-  background:--c-teal-deep !important; background-image:none !important; color:--c-white !important;
-  border:1px solid --c-teal !important;
+  background:#0B7A70 !important; background-image:none !important; color:#fff !important;
+  border:1px solid #0D9488 !important;
 }
 .btn-secondary, .teams-btn.secondary {
   background:transparent !important; background-image:none !important;
-  color:--c-teal-deep !important; border:1px solid --c-teal !important;
+  color:#0B7A70 !important; border:1px solid #0D9488 !important;
 }
-.nav-links a.teams-btn, .nav-links a.teams-btn:hover { color:--c-white !important; }
+.nav-links a.teams-btn, .nav-links a.teams-btn:hover { color:#fff !important; }
 .teams-btn:hover { box-shadow:none !important; transform:none; }
-.section { background:--c-white; }
-.section-title, .section-sub { color:--c-grey-ink; }
-.section-sub { color:--c-c515154; }
+.section { background:#fff; }
+.section-title, .section-sub { color:#1d1d1f; }
+.section-sub { color:#515154; }
 .card, .service-card, .feature-card, .pricing-card, .flow-note {
-  background:--c-white !important; border:1px solid --c-grey-line !important;
-  box-shadow:0 3px 5px --ca-a000.22, 0 5px 30px --ca-a000.04 !important;
+  background:#fff !important; border:1px solid #d2d2d7 !important;
+  box-shadow:0 3px 5px rgba(0,0,0,.22), 0 5px 30px rgba(0,0,0,.04) !important;
   background-image:none !important;
 }
 .flow-note { border-radius:14px; padding:22px; }
-.footer { background:--c-grey-paper; border-top:1px solid --c-grey-line; }
-.footer-brand, .footer-col h5 { color:--c-grey-ink; }
-.footer p, .footer-col a, .footer-bottom { color:--c-grey-60; }
-.footer-brand span { color:--c-teal-deep; }
+.footer { background:#f5f5f7; border-top:1px solid #d2d2d7; }
+.footer-brand, .footer-col h5 { color:#1d1d1f; }
+.footer p, .footer-col a, .footer-bottom { color:#6e6e73; }
+.footer-brand span { color:#0B7A70; }
 /* chat widget + finder: drop the purple, use the single accent */
-.wps-launch { background:--c-teal-deep !important; background-image:none !important; }
-.wps-teams-btn, .wps-send, .wps-handoff-btn { background:--c-teal !important; background-image:none !important;
-  color:--c-white !important; border:1px solid --c-teal !important; }
-.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:--c-teal-deep !important;
-  border:1px solid --c-teal !important; }
-.wps-finder-mark { background:--c-teal !important; background-image:none !important; }
-.wps-finder-foot a { color:--c-aqua; }
-.wps-find-btn, .wps-open-finder { border-color:--c-grey-line !important; color:--c-grey-ink !important; }
+.wps-launch { background:#0B7A70 !important; background-image:none !important; }
+.wps-teams-btn, .wps-send, .wps-handoff-btn { background:#0D9488 !important; background-image:none !important;
+  color:#fff !important; border:1px solid #0D9488 !important; }
+.wps-teams-btn-alt, .wps-handoff-btn.alt { background:transparent !important; color:#0B7A70 !important;
+  border:1px solid #0D9488 !important; }
+.wps-finder-mark { background:#0D9488 !important; background-image:none !important; }
+.wps-finder-foot a { color:#14B8A6; }
+.wps-find-btn, .wps-open-finder { border-color:#d2d2d7 !important; color:#1d1d1f !important; }
 /* black Apple nav: finder pill must be light */
-nav.ap .wps-find-btn, nav.ap .wps-open-finder { color:--c-grey-paper !important;
-  border-color:--ca-a255255255.4 !important; }
-nav.ap .wps-find-btn kbd { color:--c-grey-paper !important; background:--ca-a255255255.16; }
-nav.ap .wps-find-btn:hover { color:--c-white !important; border-color:--c-aqua !important; }
+nav.ap .wps-find-btn, nav.ap .wps-open-finder { color:#f5f5f7 !important;
+  border-color:rgba(255,255,255,.4) !important; }
+nav.ap .wps-find-btn kbd { color:#f5f5f7 !important; background:rgba(255,255,255,.16); }
+nav.ap .wps-find-btn:hover { color:#fff !important; border-color:#14B8A6 !important; }
 .mega-trigger { font-size:12px; }
 /* no decorative gradient text / glows */
-.hero h1 .grad { -webkit-text-fill-color:--c-aqua; }
-::selection { background:--ca-a13148136.22; }
+.hero h1 .grad { -webkit-text-fill-color:#14B8A6; }
+::selection { background:rgba(13,148,136,.22); }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation-duration:.001ms !important; transition-duration:.001ms !important; }
 }
 
 /* emoji icon slots become a quiet blue rule */
 .service-icon { width:28px !important; height:3px !important; padding:0 !important; margin:0 0 16px !important;
-  background:--c-teal !important; border-radius:2px !important; overflow:hidden !important;
+  background:#0D9488 !important; border-radius:2px !important; overflow:hidden !important;
   font-size:0 !important; color:transparent !important; line-height:0 !important; }
 .service-icon::before, .service-icon::after { content:none !important; }
