@@ -1,5 +1,5 @@
 /* WP Support Pro — art system: animated scenes, image frames, floating chips.
-   One accent #0D9488 (+#14B8A6 on black). All motion is transform/opacity only,
+   One accent --c-teal (+--c-aqua on black). All motion is transform/opacity only,
    GPU-friendly, and fully disabled under prefers-reduced-motion. */
 
 /* ── auto-injected hero scene ── */
@@ -14,17 +14,17 @@
 .wps-art .rings { transform-box: fill-box; transform-origin: center; animation: artSpin 46s linear infinite; }
 .wps-art .ring { fill: none; stroke-width: 1.1; stroke-dasharray: 2 10; animation: artDash 9s linear infinite; }
 .wps-art .p { animation: artFloat 6.5s ease-in-out infinite alternate; transform-box: fill-box; }
-.wps-art-dark .ab1 { fill: rgba(13,148,136,.5); }
-.wps-art-dark .ab2 { fill: rgba(13,148,136,.34); }
-.wps-art-dark .ab3 { fill: rgba(11,122,112,.34); }
-.wps-art-dark .ring { stroke: rgba(13,148,136,.36); }
-.wps-art-dark .p { fill: rgba(153,226,208,.75); }
+.wps-art-dark .ab1 { fill: --ca-a13148136.5; }
+.wps-art-dark .ab2 { fill: --ca-a13148136.34; }
+.wps-art-dark .ab3 { fill: --ca-a11122112.34; }
+.wps-art-dark .ring { stroke: --ca-a13148136.36; }
+.wps-art-dark .p { fill: --ca-a153226208.75; }
 .wps-art-light .ab { opacity: .30; filter: blur(48px); }
-.wps-art-light .ab1 { fill: rgba(13,148,136,.30); }
-.wps-art-light .ab2 { fill: rgba(13,148,136,.16); }
-.wps-art-light .ab3 { fill: rgba(120,120,128,.18); }
-.wps-art-light .ring { stroke: rgba(13,148,136,.28); }
-.wps-art-light .p { fill: rgba(13,148,136,.34); }
+.wps-art-light .ab1 { fill: --ca-a13148136.3-1; }
+.wps-art-light .ab2 { fill: --ca-a13148136.16; }
+.wps-art-light .ab3 { fill: --ca-a120120128.18; }
+.wps-art-light .ring { stroke: --ca-a13148136.28; }
+.wps-art-light .p { fill: --ca-a13148136.34; }
 @keyframes artBlobA { from { transform: translate(0,0) scale(1); } to { transform: translate(9%,14%) scale(1.18); } }
 @keyframes artBlobB { from { transform: translate(0,0) scale(1.1); } to { transform: translate(-12%,-9%) scale(.92); } }
 @keyframes artBlobC { from { transform: translate(0,0); } to { transform: translate(7%,-12%) scale(1.12); } }
@@ -34,8 +34,8 @@
 
 /* ── category icon badge (service pages) ── */
 .wps-icon-badge { position: absolute; top: 20px; right: 26px; width: 72px; height: 72px;
-  color: #14B8A6; opacity: .85; pointer-events: none; z-index: 1; }
-.wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: #0B7A70; }
+  color: --c-aqua; opacity: .85; pointer-events: none; z-index: 1; }
+.wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: --c-teal-deep; }
 .wps-icon-badge svg { width: 100%; height: 100%; }
 .wps-icon-badge .spin { transform-box: fill-box; transform-origin: center; animation: artSpin 30s linear infinite; }
 .wps-icon-badge .pulse { transform-box: fill-box; transform-origin: center; animation: artPulse 3.4s ease-in-out infinite; }
@@ -47,30 +47,30 @@
 
 /* ── image frames ── */
 .art-band { max-width: 980px; margin: 34px auto 0; }
-.art-frame { position: relative; border-radius: 24px; overflow: hidden; background: #000;
-  box-shadow: 0 24px 70px rgba(0,0,0,.45); transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
-.art-frame:hover { transform: translateY(-5px); box-shadow: 0 34px 90px rgba(0,0,0,.55); }
-/* Light-background art in a .sec.dark (background:#000) section: the drop shadow
+.art-frame { position: relative; border-radius: 24px; overflow: hidden; background: --c-black;
+  box-shadow: 0 24px 70px --ca-a000.45; transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
+.art-frame:hover { transform: translateY(-5px); box-shadow: 0 34px 90px --ca-a000.55; }
+/* Light-background art in a .sec.dark (background:--c-black) section: the drop shadow
    is invisible against black, so the frame needs a hairline ring to keep a crisp
    edge instead of reading as a pasted white slab. */
-.sec.dark .art-frame { box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.10); }
-.sec.dark .art-frame:hover { box-shadow: 0 34px 90px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.16); }
+.sec.dark .art-frame { box-shadow: 0 24px 70px --ca-a000.45, inset 0 0 0 1px --ca-a255255255.1-1; }
+.sec.dark .art-frame:hover { box-shadow: 0 34px 90px --ca-a000.55, inset 0 0 0 1px --ca-a255255255.16; }
 .art-frame img { width: 100%; height: 100%; object-fit: cover; display: block;
   animation: artKen 18s ease-in-out infinite alternate; will-change: transform; }
 .art-frame::after { content: ''; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,.5)); }
-.art-frame.on-light::after { background: linear-gradient(180deg, transparent 70%, rgba(0,0,0,.22)); }
+  background: linear-gradient(180deg, transparent 58%, --ca-a000.5); }
+.art-frame.on-light::after { background: linear-gradient(180deg, transparent 70%, --ca-a000.22); }
 @keyframes artKen { from { transform: scale(1) translate(0,0); } to { transform: scale(1.09) translate(-1.2%,-1%); } }
 
 /* ── floating glass chips over art ── */
 .art-chips { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
 .art-chip { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
-  background: rgba(20,24,34,.42); border: 1px solid rgba(255,255,255,.26); color: #fff;
+  background: --ca-a202434.42; border: 1px solid --ca-a255255255.26; color: --c-white;
   font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 980px; letter-spacing: .01em;
   animation: artFloat 6s ease-in-out infinite alternate; }
 .art-chip:nth-child(2) { animation-delay: .8s; }
 .art-chip:nth-child(3) { animation-delay: 1.6s; }
-.art-chip b { color: #14B8A6; font-weight: 600; }
+.art-chip b { color: --c-aqua; font-weight: 600; }
 .art-chips.right { left: auto; right: 20px; }
 
 /* ── gallery grid ── */
@@ -82,7 +82,7 @@
 
 /* ── animated section divider ── */
 .art-divider { height: 1px; border: 0; margin: 0;
-  background: linear-gradient(90deg, transparent, rgba(13,148,136,.55), transparent);
+  background: linear-gradient(90deg, transparent, --ca-a13148136.55, transparent);
   background-size: 40% 100%; background-repeat: no-repeat; animation: artSweep 7s ease-in-out infinite alternate; }
 @keyframes artSweep { from { background-position: -40% 0; } to { background-position: 140% 0; } }
 
@@ -99,7 +99,7 @@
 .art-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
   animation: artCubeSpin 18s linear infinite; }
 .art-cube .f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-  border: 1px solid rgba(13,148,136,.55); background: rgba(13,148,136,.08); color: #14B8A6;
+  border: 1px solid --ca-a13148136.55; background: --ca-a13148136.08-1; color: --c-aqua;
   font-size: 13px; font-weight: 600; letter-spacing: .07em; border-radius: 12px;
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 .art-cube .front  { transform: rotateY(  0deg) translateZ(95px); }

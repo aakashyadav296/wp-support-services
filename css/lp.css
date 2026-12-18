@@ -46,7 +46,7 @@
   font-weight: 800;
   line-height: 1.18;
   letter-spacing: -.02em;
-  color: #f1f5f9;
+  color: --c-cf1f5f9;
   max-width: 15ch;
   text-wrap: balance;
 }
@@ -136,7 +136,7 @@
   font-weight: 750;
   line-height: 1.28;
   letter-spacing: -.01em;
-  color: #f1f5f9;
+  color: --c-cf1f5f9;
   text-wrap: balance;
 }
 .lp-num {
@@ -211,7 +211,7 @@
 .lp-card h3 {
   margin: 0 0 8px;
   font-size: 1.02rem; font-weight: 700;
-  color: #f1f5f9;
+  color: --c-cf1f5f9;
   letter-spacing: -.005em;
 }
 .lp-card p {
@@ -335,7 +335,7 @@
   text-decoration: none; cursor: pointer;
   transition: border-color .18s, background-color .18s, transform .15s;
 }
-.lp-btn-teams { background: var(--accent); border: 1px solid var(--accent); color: #fff; }
+.lp-btn-teams { background: var(--accent); border: 1px solid var(--accent); color: --c-white; }
 .lp-btn-teams:hover { background: #0f766e; transform: translateY(-1px); }
 .lp-btn-white {
   background: transparent; border: 1px solid var(--border); color: var(--text);
@@ -688,7 +688,7 @@ ul.lp-cross li::before {
   transition: border-color .18s, transform .18s;
 }
 .lp-price:hover { border-color: rgba(13, 148, 136, .42); transform: translateY(-2px); }
-.lp-plan { font-size: .95rem; font-weight: 700; color: #f1f5f9; }
+.lp-plan { font-size: .95rem; font-weight: 700; color: --c-cf1f5f9; }
 .lp-amt {
   font-size: 2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1;
   color: var(--accent-2);
@@ -723,9 +723,9 @@ ul.lp-cross li::before {
   width: 26px; height: 26px; margin-bottom: 12px;
   border-radius: 8px;
   background: linear-gradient(135deg, rgba(13,148,136,.9), rgba(139,92,246,.8));
-  color: #fff; font-size: .8rem; font-weight: 800;
+  color: --c-white; font-size: .8rem; font-weight: 800;
 }
-.lp-step h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; color: #f1f5f9; }
+.lp-step h3 { margin: 0 0 6px; font-size: .98rem; font-weight: 700; color: --c-cf1f5f9; }
 .lp-step p { margin: 0; font-size: .87rem; line-height: 1.6; color: var(--text-dim); }
 
 /* end-of-page CTA block */
@@ -739,7 +739,7 @@ ul.lp-cross li::before {
     var(--card);
   text-align: center;
 }
-.lp-cta h2 { margin: 0 0 10px; font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 750; color: #f1f5f9; }
+.lp-cta h2 { margin: 0 0 10px; font-size: clamp(1.2rem, 2.4vw, 1.5rem); font-weight: 750; color: --c-cf1f5f9; }
 .lp-cta p { margin: 0 auto 20px; max-width: 640px; font-size: .97rem; line-height: 1.65; color: var(--text-dim); }
 .lp-cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .lp-cta-micro { margin: 18px 0 0; font-size: .8rem; color: var(--text-muted); }
@@ -812,7 +812,7 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
   font-size: .92rem; font-weight: 650; text-decoration: none;
   background: var(--bg-2); color: var(--text);
 }
-.lp-sticky a.s-teams { background: var(--accent); color: #fff; }
+.lp-sticky a.s-teams { background: var(--accent); color: --c-white; }
 .lp-sticky a.s-form  { background: var(--bg-2); color: var(--accent-2); }
 @media (max-width: 640px) {
   .lp-sticky { display: flex; }
@@ -843,7 +843,7 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 .lp-plan-amt { font-size: 1.5rem; font-weight: 800; color: var(--accent-2); line-height: 1.1; }
 .lp-plan-period { font-size: .8rem; color: var(--text-muted); }
 .lp-plan-rate { font-size: .86rem; color: var(--text-dim); }
-.lp-plan-name { font-size: 1rem; font-weight: 700; color: #f1f5f9; }
+.lp-plan-name { font-size: 1rem; font-weight: 700; color: --c-cf1f5f9; }
 .lp-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .lp-plan-card {
   display: grid; gap: 6px; padding: 20px 18px;
@@ -851,7 +851,7 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 }
 
 /* ---------- 13. PayPal quote card, themed to the dark system ----------
-   paypal-checkout.js injects its own LIGHT card (dark navy text #0b1220).
+   paypal-checkout.js injects its own LIGHT card (dark navy text --c-navy).
    On a dark page that is a contrast failure, so restyle the mount here.
    !important beats the script's injected stylesheet. */
 .lp-pay-mount .tpm-pp-mount,
@@ -868,7 +868,7 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 }
 .lp-pay-mount .tpm-pp-cap strong,
 .tpm-pp-mount .tpm-pp-cap strong {
-  color: #f1f5f9 !important;
+  color: --c-cf1f5f9 !important;
   font-size: 1rem; font-weight: 700;
 }
 .lp-pay-mount .tpm-pp-guard,
@@ -878,8 +878,8 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 .lp-pay-mount .tpm-pp-btn,
 .tpm-pp-mount .tpm-pp-btn {
   min-height: 44px; padding: 12px 22px; border-radius: 10px;
-  background: linear-gradient(135deg, #0B7A70, #0f766e) !important;
-  color: #fff !important; border: none;
+  background: linear-gradient(135deg, --c-teal-deep, #0f766e) !important;
+  color: --c-white !important; border: none;
   font-size: .95rem; font-weight: 650; cursor: pointer;
   transition: transform .15s, box-shadow .2s;
 }
@@ -890,4 +890,4 @@ table.lp-table td:first-child { color: var(--text); font-weight: 600; }
 .lp-scroll-bottom{white-space:nowrap}
 .lp-scroll-bottom::after{content:"↓";margin-left:6px}
 
-.lp-price-strip{font-weight:600;color:#0B7A70;font-size:1.05rem;margin:0 0 18px;line-height:1.4;}
+.lp-price-strip{font-weight:600;color:--c-teal-deep;font-size:1.05rem;margin:0 0 18px;line-height:1.4;}

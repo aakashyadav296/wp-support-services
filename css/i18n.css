@@ -1,7 +1,7 @@
 /* ======================================================================
    RelyStack — language switcher styling
    Loaded once on pages that include js/i18n-engine.js.
-   Uses the site's existing tokens (teal #0D9488, forest #0F5132, slate #0F172A).
+   Uses the site's existing tokens (teal --c-teal, forest --c-c0f5132, slate --c-c0f172a).
    ====================================================================== */
 
 .i18n-switcher {
@@ -14,8 +14,8 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(13, 148, 136, 0.4);
+  background: --ca-a255255255.06;
+  border: 1px solid --ca-a13148136.4;
   border-radius: 999px;
   color: inherit;
   font: inherit;
@@ -26,8 +26,8 @@
 }
 
 .i18n-toggle:hover {
-  background: rgba(13, 148, 136, 0.12);
-  border-color: #0B7A70;
+  background: --ca-a13148136.12-1;
+  border-color: --c-teal-deep;
 }
 
 .i18n-flag {
@@ -52,11 +52,11 @@
   min-width: 210px;
   max-height: 340px;
   overflow-y: auto;
-  background: #fff;
-  color: #0F172A;
-  border: 1px solid #E2E8F0;
+  background: --c-white;
+  color: --c-c0f172a;
+  border: 1px solid --c-mist;
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 12px 32px --ca-a152342.14;
   padding: 6px;
   z-index: 9999;
 }
@@ -66,7 +66,7 @@
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #64748B;
+  color: --c-c64748b;
   padding: 8px 10px 4px;
 }
 
@@ -79,7 +79,7 @@
   background: none;
   border: 0;
   border-radius: 8px;
-  color: #0F172A;
+  color: --c-c0f172a;
   font: inherit;
   font-size: 13px;
   font-weight: 500;
@@ -88,19 +88,19 @@
 }
 
 .i18n-option:hover {
-  background: #F1F5F9;
+  background: --c-cf1f5f9;
 }
 
 .i18n-option.active {
-  background: rgba(13, 148, 136, 0.14);
-  color: #0F5132;
+  background: --ca-a13148136.14-1;
+  color: --c-c0f5132;
   font-weight: 700;
 }
 
 /* Footer variant: stack compactly */
 .i18n-switcher--footer .i18n-toggle {
   background: transparent;
-  border-color: rgba(148, 163, 184, 0.35);
+  border-color: --ca-a148163184.35;
   font-size: 12px;
   padding: 5px 10px;
 }

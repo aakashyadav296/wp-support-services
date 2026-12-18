@@ -6,8 +6,8 @@
    The legacy theme sheet (css/apple.css) declares:
 
        .hero h1, .hero p, .hero h1 .grad,
-       .page-header h1, .page-header p { color:#fff;
-                                        -webkit-text-fill-color:#fff; }
+       .page-header h1, .page-header p { color:--c-white;
+                                        -webkit-text-fill-color:--c-white; }
 
    Later sheets override `color` to a dark ink, but NOTHING overrode
    `-webkit-text-fill-color`. In WebKit/Blink that property paints the
@@ -43,20 +43,20 @@ caption, legend, hgroup, output, progress, meter {
 .page-header h1 .grad,
 header.sec.dark.hero h1 .grad,
 header.lp-hero h1 .grad {
-  -webkit-text-fill-color: #14B8A6;
+  -webkit-text-fill-color: --c-aqua;
 }
 
 /* ---- Contact-page hero copy: legacy dark-hero rules whitened these ---- */
 .cx-hero-note {
-  color: #5A5852 !important;
+  color: --c-ink-soft !important;
   -webkit-text-fill-color: currentColor !important;
 }
 .cx-hero-note strong {
-  color: #26251E !important;
+  color: --c-ink !important;
   -webkit-text-fill-color: currentColor !important;
 }
 .cx-eyebrow {
-  color: #26251E !important;
+  color: --c-ink !important;
   -webkit-text-fill-color: currentColor !important;
 }
 

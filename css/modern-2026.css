@@ -18,25 +18,25 @@
 /* ------------------------------------------------------------ 01 tokens */
 :root {
   /* palette */
-  --m26-ink: #0b1220;
+  --m26-ink: --c-navy;
   --m26-ink-2: #1e293b;
-  --m26-paper: #ffffff;
+  --m26-paper: --c-white-1;
   --m26-paper-2: #f6f7f9;
-  --m26-brand: #0D9488;
-  --m26-brand-deep: #0B7A70;
-  --m26-accent: #38bdf8;
+  --m26-brand: --c-teal;
+  --m26-brand-deep: --c-teal-deep;
+  --m26-accent: --c-c38bdf8;
   --m26-accent-2: #818cf8;
   --m26-accent-3: #e879f9;
   --m26-good: #16a34a;
   --m26-warn: #d97706;
   --m26-bad: #dc2626;
-  --m26-muted: #64748b;
+  --m26-muted: --c-c64748b;
   --m26-hairline: color-mix(in oklab, var(--m26-ink) 12%, transparent);
   --m26-hairline-strong: color-mix(in oklab, var(--m26-ink) 22%, transparent);
 
   /* glass */
   --m26-glass-bg: color-mix(in oklab, white 72%, transparent);
-  --m26-glass-bg-dark: color-mix(in oklab, #0b1220 62%, transparent);
+  --m26-glass-bg-dark: color-mix(in oklab, --c-navy 62%, transparent);
   --m26-glass-blur: 18px;
   --m26-glass-border: color-mix(in oklab, white 65%, transparent);
   --m26-glass-shadow: 0 18px 50px rgba(2, 6, 23, 0.16);
@@ -154,9 +154,9 @@
   border-radius: inherit;
   padding: 1px;
   background: linear-gradient(120deg, color-mix(in oklab, white 80%, transparent), transparent 40%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(--c-black 0 0) content-box, linear-gradient(--c-black 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask: linear-gradient(--c-black 0 0) content-box, linear-gradient(--c-black 0 0);
   mask-composite: exclude;
   pointer-events: none;
   z-index: 2;
@@ -180,11 +180,11 @@
 .m26-card--tall { grid-column: span 2; grid-row: span 2; }
 .m26-card--sm { grid-column: span 2; }
 .m26-card--featured {
-  background: linear-gradient(150deg, #0b1220, #111c33 55%, #0b1220);
-  border-color: rgba(129, 140, 248, 0.35);
-  color: #e2e8f0;
+  background: linear-gradient(150deg, --c-navy, --c-navy-2 55%, --c-navy);
+  border-color: --ca-a129140248.35;
+  color: --c-mist;
 }
-.m26-card--featured .m26-lead { color: #a5b4fc; }
+.m26-card--featured .m26-lead { color: --c-violet-soft; }
 .m26-card--glass {
   background: var(--m26-glass-bg);
   -webkit-backdrop-filter: blur(var(--m26-glass-blur)) saturate(1.4);
@@ -192,7 +192,7 @@
   border-color: var(--m26-glass-border);
   box-shadow: var(--m26-glass-shadow);
 }
-.m26-card--glass::after { background: linear-gradient(120deg, rgba(255, 255, 255, 0.75), transparent 45%); }
+.m26-card--glass::after { background: linear-gradient(120deg, --ca-a255255255.75, transparent 45%); }
 
 @media (max-width: 1080px) {
   .m26-bento { grid-template-columns: repeat(4, 1fr); }
@@ -230,14 +230,14 @@
   background-repeat: no-repeat;
 }
 .m26-mesh--dark {
-  background-color: #060b18;
+  background-color: --c-night;
   background-image:
-    radial-gradient(46% 54% at 14% 20%, rgba(56, 189, 248, 0.22), transparent 60%),
-    radial-gradient(42% 48% at 84% 12%, rgba(129, 140, 248, 0.2), transparent 62%),
-    radial-gradient(50% 46% at 58% 92%, rgba(232, 121, 249, 0.14), transparent 66%);
-  color: #e2e8f0;
+    radial-gradient(46% 54% at 14% 20%, --ca-a56189248.22, transparent 60%),
+    radial-gradient(42% 48% at 84% 12%, --ca-a129140248.2, transparent 62%),
+    radial-gradient(50% 46% at 58% 92%, --ca-a232121249.14, transparent 66%);
+  color: --c-mist;
 }
-.m26-mesh--dark .m26-lead { color: #a5b4fc; }
+.m26-mesh--dark .m26-lead { color: --c-violet-soft; }
 /* fine grain so gradients never band */
 .m26-mesh::after {
   content: "";
@@ -260,8 +260,8 @@
 }
 .m26-glass--dark {
   background: var(--m26-glass-bg-dark);
-  border-color: rgba(148, 163, 184, 0.22);
-  color: #e2e8f0;
+  border-color: --ca-a148163184.22;
+  color: --c-mist;
 }
 
 /* ------------------------------------------------- 05 view transitions */
@@ -389,7 +389,7 @@
 }
 .m26-btn--primary {
   background: linear-gradient(135deg, var(--m26-brand), var(--m26-brand-deep));
-  color: #fff;
+  color: --c-white;
   box-shadow: 0 10px 30px color-mix(in oklab, var(--m26-brand) 38%, transparent);
 }
 .m26-btn--primary:hover { box-shadow: 0 16px 40px color-mix(in oklab, var(--m26-brand) 48%, transparent); }
@@ -420,5 +420,5 @@
 }
 @media print {
   .m26-mesh::after, .m26-card::before, .m26-card::after { display: none; }
-  .m26-card { box-shadow: none; border: 1px solid #ccc; }
+  .m26-card { box-shadow: none; border: 1px solid --c-ccccccc; }
 }

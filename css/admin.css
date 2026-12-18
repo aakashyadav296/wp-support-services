@@ -1,12 +1,12 @@
 /* ─────────────────────────────────────────────────────────────
-   ADMIN SUPPORT CONSOLE — dark ops console, one accent (#14B8A6).
+   ADMIN SUPPORT CONSOLE — dark ops console, one accent (--c-aqua).
    Local Docker origin only (the API is not on GitHub Pages).
    Version: 20261208n — CSP hardened, no external deps.
    ───────────────────────────────────────────────────────────── */
 .admin-body {
-  --bg: #0a0e14; --surface: #11161f; --surface-2: #161c28; --line: #232b3a;
-  --text: #e6ebf4; --muted: #8b96a8; --accent: #14B8A6; --accent-2: #0D9488;
-  --ok: #30d158; --warn: #ff9f0a; --bad: #ff453a;
+  --bg: #0a0e14; --surface: --c-c11111161f; --surface-2: #161c28; --line: #232b3a;
+  --text: #e6ebf4; --muted: #8b96a8; --accent: --c-aqua; --accent-2: --c-teal;
+  --ok: --c-c30d158; --warn: #ff9f0a; --bad: #ff453a;
   background: var(--bg); color: var(--text); min-height: 100dvh;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
   font-size: 15px; line-height: 1.5;
@@ -17,9 +17,9 @@
 /* ── passcode gate ── */
 .adm-gate[hidden] { display: none !important; }
 .adm-gate { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(1200px 600px at 50% -10%, rgba(13,148,136,.16), transparent), var(--bg); padding: 24px; }
+  background: radial-gradient(1200px 600px at 50% -10%, --ca-a13148136.16, transparent), var(--bg); padding: 24px; }
 .adm-gate-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--line);
-  border-radius: 20px; padding: 34px 30px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+  border-radius: 20px; padding: 34px 30px 26px; box-shadow: 0 30px 80px --ca-a000.5; }
 .adm-gate-logo { margin-bottom: 14px; }
 .adm-gate h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -.02em; }
 .adm-gate-sub { color: var(--muted); font-size: 13.5px; margin: 0 0 22px; }
@@ -28,9 +28,9 @@
   padding: 11px 13px; color: var(--text); font: inherit; }
 .adm-gate input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .adm-gate-err { color: var(--bad); font-size: 13px; min-height: 18px; margin: 8px 0 0; }
-.adm-gate-btn { width: 100%; margin-top: 10px; background: var(--accent-2); color: #fff; border: 0;
+.adm-gate-btn { width: 100%; margin-top: 10px; background: var(--accent-2); color: --c-white; border: 0;
   border-radius: 10px; padding: 11px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-gate-btn:hover { background: #0B7A70; }
+.adm-gate-btn:hover { background: --c-teal-deep; }
 .adm-gate-note { color: var(--muted); font-size: 11.5px; margin: 16px 0 0; text-align: center; }
 .adm-gate-note code { background: var(--surface-2); padding: 1px 6px; border-radius: 5px; font-size: 11px; }
 
@@ -51,7 +51,7 @@
 
 .adm-banner { background: rgba(255,159,10,.1); border: 1px solid rgba(255,159,10,.35); color: #ffcf8a;
   border-radius: 12px; padding: 13px 16px; font-size: 13.5px; margin-bottom: 18px; }
-.adm-banner code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+.adm-banner code { background: --ca-a255255255.1; padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
 
 /* ── stats ── */
 .adm-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
@@ -72,7 +72,7 @@
 .adm-session { text-align: left; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px;
   padding: 11px 12px; cursor: pointer; color: var(--text); font: inherit; transition: border-color .15s ease; }
 .adm-session:hover { border-color: #33405a; }
-.adm-session.active { border-color: var(--accent); background: rgba(13,148,136,.09); }
+.adm-session.active { border-color: var(--accent); background: --ca-a13148136.09; }
 .adm-session b { display: block; font-size: 13px; }
 .adm-session-last { display: block; color: var(--muted); font-size: 12px; margin-top: 3px;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -86,16 +86,16 @@
 .adm-msg p { margin: 0; font-size: 14px; }
 .adm-msg small { display: block; font-size: 10.5px; opacity: .55; margin-top: 4px; }
 .adm-msg-visitor { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
-.adm-msg-agent { align-self: flex-end; background: rgba(13,148,136,.16); border: 1px solid rgba(13,148,136,.4); }
+.adm-msg-agent { align-self: flex-end; background: --ca-a13148136.16; border: 1px solid --ca-a13148136.4-1; }
 
 .adm-reply { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
 .adm-reply textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
   padding: 10px 12px; color: var(--text); font: inherit; font-size: 14px; resize: vertical; }
 .adm-reply textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .adm-reply textarea:disabled { opacity: .5; }
-.adm-reply button { background: var(--accent-2); color: #fff; border: 0; border-radius: 10px;
+.adm-reply button { background: var(--accent-2); color: --c-white; border: 0; border-radius: 10px;
   padding: 0 20px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-reply button:hover:not(:disabled) { background: #0B7A70; }
+.adm-reply button:hover:not(:disabled) { background: --c-teal-deep; }
 .adm-reply button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ── tickets table ── */
@@ -110,7 +110,7 @@
 .adm-table td small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
 .adm-chip { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 980px; }
 .adm-chip-open { background: rgba(255,159,10,.16); color: var(--warn); }
-.adm-chip-in_progress { background: rgba(13,148,136,.16); color: var(--accent); }
+.adm-chip-in_progress { background: --ca-a13148136.16; color: var(--accent); }
 .adm-chip-resolved, .adm-chip-closed { background: rgba(48,209,88,.16); color: var(--ok); }
 
 .adm-foot { color: var(--muted); font-size: 12.5px; margin-top: 22px; text-align: center; }
@@ -138,9 +138,9 @@
   outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .adm-field textarea { resize: vertical; }
 .adm-lead-foot { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.adm-lead-btn { background: var(--accent-2); color: #fff; border: 0; border-radius: 9px;
+.adm-lead-btn { background: var(--accent-2); color: --c-white; border: 0; border-radius: 9px;
   padding: 10px 22px; font: inherit; font-weight: 600; cursor: pointer; transition: background .18s ease; }
-.adm-lead-btn:hover:not(:disabled) { background: #0B7A70; }
+.adm-lead-btn:hover:not(:disabled) { background: --c-teal-deep; }
 .adm-lead-btn:disabled { opacity: .5; cursor: progress; }
 .adm-lead-msg { font-size: 13px; min-height: 16px; }
 .adm-lead-msg.ok { color: var(--ok); }
@@ -149,7 +149,7 @@
 .adm-lead-status { background: var(--surface-2); color: var(--text); border: 1px solid var(--line);
   border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 12px; cursor: pointer; }
 .adm-lead-status:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.adm-chip-new { background: rgba(13,148,136,.16); color: var(--accent); }
+.adm-chip-new { background: --ca-a13148136.16; color: var(--accent); }
 .adm-chip-contacted { background: rgba(255,159,10,.16); color: var(--warn); }
 .adm-chip-replied { background: rgba(48,209,88,.16); color: var(--ok); }
 .adm-chip-qualified { background: rgba(48,209,88,.28); color: var(--ok); font-weight: 700; }
@@ -161,20 +161,20 @@
 
 /* ── admin portal tabs (Support Desk | CRM Leads | CRM Tickets | Payments) ── */
 .adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; border-bottom: 1px solid var(--line, #e5e7eb); padding-bottom: 10px; }
-.adm-tab { appearance: none; border: 1px solid transparent; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: #475569; padding: 9px 14px; border-radius: 9px; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
-.adm-tab:hover { background: #f1f5f9; color: #0f172a; }
-.adm-tab.active { background: rgba(13,148,136,.12); border-color: rgba(13,148,136,.35); color: #0D9488; }
+.adm-tab { appearance: none; border: 1px solid transparent; background: transparent; font: inherit; font-size: 13.5px; font-weight: 600; color: --c-c475569; padding: 9px 14px; border-radius: 9px; cursor: pointer; transition: background .15s ease, color .15s ease, border-color .15s ease; }
+.adm-tab:hover { background: --c-cf1f5f9; color: --c-c0f172a; }
+.adm-tab.active { background: --ca-a13148136.12; border-color: --ca-a13148136.35; color: --c-teal; }
 #adm-view-crm .adv-hero { display: none; } /* the CRM sits inside the console; no second hero */
 
 /* CRM status bar inside the admin portal */
-.adm-crm-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; background: #fff; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font-size: 12.5px; color: #475569; }
+.adm-crm-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 16px; padding: 10px 14px; background: --c-white; border: 1px solid var(--line, #e5e7eb); border-radius: 10px; font-size: 12.5px; color: --c-c475569; }
 .api-status { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
 .api-dot { width: 8px; height: 8px; border-radius: 9999px; display: inline-block; }
 .api-live { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.18); }
 .api-off { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245,158,11,.18); }
-.crm-counts b { color: #0f172a; }
-.adm-crm-refresh { appearance: none; border: 1px solid var(--line, #e5e7eb); background: #f8fafc; font: inherit; font-size: 12px; font-weight: 600; color: #334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; margin-left: auto; }
-.adm-crm-refresh:hover { background: #f1f5f9; }
+.crm-counts b { color: --c-c0f172a; }
+.adm-crm-refresh { appearance: none; border: 1px solid var(--line, #e5e7eb); background: #f8fafc; font: inherit; font-size: 12px; font-weight: 600; color: --c-c334155; padding: 6px 12px; border-radius: 8px; cursor: pointer; margin-left: auto; }
+.adm-crm-refresh:hover { background: --c-cf1f5f9; }
 /* CRM view extras (ported from ops-portal) */
 .fade-in { animation: fadeIn .2s ease-out; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }

@@ -5,12 +5,12 @@
    ========================================================================== */
 
 .cp-widget {
-  --cp-bg: #ffffff;
-  --cp-fg: #0b1220;
+  --cp-bg: --c-white-1;
+  --cp-fg: --c-navy;
   --cp-fg-2: #3d4a5c;
   --cp-line: #d7dce5;
   --cp-line-2: #c3cad6;
-  --cp-accent: #0b7a70;
+  --cp-accent: --c-teal-deep;
   --cp-accent-soft: #e6f4f1;
   --cp-focus: #0b5f58;
   --cp-radius: 12px;
@@ -35,7 +35,7 @@
   --cp-line-2: #33405f;
   --cp-accent: #2dd4bf;
   --cp-accent-soft: #123029;
-  --cp-focus: #5eead4;
+  --cp-focus: --c-c5eead4;
 }
 
 .cp-inner {
