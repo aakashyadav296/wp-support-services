@@ -67,7 +67,7 @@
   .wrap.split,
   #architect .split,
   #about-section .split{
-    grid-template-columns:1fr;
+    grid-template-columns:minmax(0, 1fr);
     gap:32px;
   }
   .wrap.split > .art-frame,
