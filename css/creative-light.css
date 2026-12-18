@@ -5,31 +5,31 @@
 
 :root {
   /* ---- LIGHT GROUND ---- */
-  --ground: --c-cf7f7f4;           /* warm paper white */
-  --ground-alt: --c-cfafaf7;       /* subtle section band */
-  --ground-elevated: --c-white-1;  /* cards, modals */
+  --ground: #F7F7F4;           /* warm paper white */
+  --ground-alt: #FAFAF7;       /* subtle section band */
+  --ground-elevated: #FFFFFF;  /* cards, modals */
 
   /* ---- INK ---- */
-  --ink: --c-ink;              /* near-black, warm */
-  --ink-soft: --c-ink-soft;         /* secondary text */
+  --ink: #26251E;              /* near-black, warm */
+  --ink-soft: #5A5852;         /* secondary text */
   --ink-muted: #66645E;        /* captions, meta */
 
   /* ---- BRAND SIGNAL (teal/forest kept, but as accent not background) ---- */
-  --signal: --c-c0a7a72;           /* primary teal */
-  --signal-strong: --c-teal-deep;    /* hover/active */
-  --signal-soft: --c-ce8f5f3;      /* 10% tint for chips/badges */
+  --signal: #0A7A72;           /* primary teal */
+  --signal-strong: #0B7A70;    /* hover/active */
+  --signal-soft: #E8F5F3;      /* 10% tint for chips/badges */
   --signal-glow: rgba(13, 148, 136, 0.18);
 
   /* ---- EXPRESSIVE ACCENTS (one per section max, from direction.md palette) ---- */
   --accent-coral: #B54A3E;     /* energy, CTAs */
   --accent-amber: #D4A843;     /* warmth, highlights */
   --accent-violet: #8B5CF6;    /* AI/automation sections */
-  --accent-sky: --c-c38bdf8;       /* dev/tools sections */
+  --accent-sky: #38BDF8;       /* dev/tools sections */
 
   /* ---- LINES & SURFACES ---- */
-  --line: --c-ce6e5e0;      /* hairlines */
+  --line: #E6E5E0;      /* hairlines */
   --line-strong: #CFCDC4; /* cards, inputs */
-  --surface: --c-white-1;                   /* card bg */
+  --surface: #FFFFFF;                   /* card bg */
   --surface-hover: #FAFAF9;             /* card hover */
 
   /* ---- MOTION ---- */
@@ -56,7 +56,7 @@
   --shadow-card: 0 0 0 1px var(--line);
   --shadow-elevated: 0 0 0 1px var(--line-strong);
   --shadow-deep: 0 0 0 1px var(--line-strong);
-  --shadow-signal: 0 0 0 1px --ca-a13148136.25-2;
+  --shadow-signal: 0 0 0 1px rgba(13,148,136,0.25);
   --shadow-signal-hover: 0 0 0 1px rgba(13,148,136,0.4);
 
   /* ---- RADIUS (one rule per nesting level) ---- */
@@ -117,7 +117,7 @@ p, li { max-width: 68ch; }
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 600;
-  letter-spacing: normal;
+  letter-spacing: 0.01em;
   text-transform: none;
   color: var(--ink-muted);
 }
@@ -174,7 +174,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gutter);
   padding-block: var(--mood-normal);
-  border-top: 4px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 .fact-row .fact b {
   display: block;
@@ -190,7 +190,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 .hero, .ads-hero, .lp-hero {
   position: relative;
   padding-block: var(--mood-airy);
-  min-height: auto;           /* no minmax(0, 1fr) hole on tall phones */
+  min-height: auto;           /* no 1fr hole on tall phones */
 }
 
 .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
@@ -210,7 +210,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   aspect-ratio: 4 / 3;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  background: linear-gradient(145deg, var(--signal-soft), --c-cf0fdf9);
+  background: linear-gradient(145deg, var(--signal-soft), #F0FDF9);
   position: relative;
 }
 .hero-slot img, .hero-slot canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -224,11 +224,11 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   font-size: 0.95rem;
   line-height: 1.4;
   border-radius: var(--radius-pill);  /* pill CTA = Apple rule 2 */
-  padding: 16px 32px;
+  padding: 14px 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   text-decoration: none;
   cursor: pointer;
   border: none;
@@ -238,7 +238,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 
 .btn-primary, .cta, .teams-btn, .ads-hero-cta {
   background: var(--signal);
-  color: --c-white-1;
+  color: #FFFFFF;
   box-shadow: var(--shadow-signal);
 }
 .btn-primary:hover, .cta:hover, .teams-btn:hover, .ads-hero-cta:hover {
@@ -270,8 +270,8 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 }
 
 /* Coral accent button for energy moments */
-.btn-coral { background: var(--accent-coral); color: var(--paper-warm); box-shadow: 0 8px 24px --ca-a23210890.25; }
-.btn-coral:hover { background: --c-cd65a4a; transform: translateY(-2px); }
+.btn-coral { background: var(--accent-coral); color: var(--paper-warm); box-shadow: 0 8px 24px rgba(232,108,90,0.25); }
+.btn-coral:hover { background: #D65A4A; transform: translateY(-2px); }
 
 /* ==========================================================================
    CARDS — layered shadows, subtle borders, hover elevation
@@ -291,7 +291,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 
 .pain-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   margin-top: var(--mood-normal);
 }
@@ -302,7 +302,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 /* Proof line */
 .proof-line {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px;
   text-align: center;
   padding: var(--mood-normal) 0;
@@ -310,7 +310,7 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
 .proof-stat { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .proof-stat:hover { transform: translateY(-4px); border-color: var(--signal); }
 .proof-stat .num { font-size: clamp(2.2rem, 3.5vw, 3rem); font-weight: 800; color: var(--signal); line-height: 1.1; margin-bottom: 8px; }
-.proof-stat .lbl { font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: normal; color: var(--ink-muted); }
+.proof-stat .lbl { font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0.04em; color: var(--ink-muted); }
 
 /* ==========================================================================
    FORMS — clean, focus rings in signal
@@ -323,20 +323,20 @@ input, select, textarea {
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  padding: 16px 16px;
+  padding: 14px 18px;
   width: 100%;
   transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--signal);
-  box-shadow: 0 0 0 3px --ca-a13148136.15;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
 label {
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: normal;
+  letter-spacing: 0.03em;
   color: var(--ink-soft);
   margin-bottom: 8px;
   display: block;
@@ -377,7 +377,7 @@ label {
 .card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
 .lp-panel:hover, .lp-price:hover, .lp-step:hover, .fact:hover {
   transform: translateY(-4px);
-  border-color: --ca-a13148136.25;
+  border-color: rgba(13, 148, 136, 0.25);
 }
 
 /* ==========================================================================
@@ -408,21 +408,21 @@ label {
    ========================================================================== */
 @media (max-width: 900px) {
   .wrap.split, .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
-    grid-template-columns: minmax(0, 1fr); gap: var(--mood-normal);
+    grid-template-columns: 1fr; gap: var(--mood-normal);
   }
   .wrap.split > :first-child, .wrap.split > :last-child,
   .hero .headline, .hero .hero-slot { grid-column: 1 / -1; }
   .statement { grid-column: 1 / -1; }
-  .fact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .pain-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .proof-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
   section.ly-airy, section.ly-normal { padding-block: var(--mood-tight); }
   .hero .headline { margin-bottom: 24px; }
 }
 
 @media (max-width: 640px) {
-  .fact-row { grid-template-columns: minmax(0, 1fr); }
-  .btn, .btn-primary, .cta { padding: 16px 24px; font-size: 1rem; min-height: 48px; }
+  .fact-row { grid-template-columns: 1fr; }
+  .btn, .btn-primary, .cta { padding: 16px 22px; font-size: 1rem; min-height: 48px; }
   .pain-card { padding: 24px; }
 }
 
@@ -480,7 +480,7 @@ section[class*='hero'] h1, header[class*='hero'] h1 {
 .hero .arch-eyebrow, .hero .lp-kicker {
   color: var(--signal) !important;
   text-transform: none !important;
-  letter-spacing: normal !important;
+  letter-spacing: 0.01em !important;
   font-weight: 600 !important;
   font-size: 0.95rem !important;
   display: inline;
@@ -488,9 +488,9 @@ section[class*='hero'] h1, header[class*='hero'] h1 {
 
 /* nav: light bar on light ground */
 .tpm-nav, .tpm-nav.scrolled {
-  background: --ca-a250250249.92 !important;
+  background: rgba(250, 250, 249, 0.92) !important;
   backdrop-filter: blur(12px) !important;
-  border-bottom: 4px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
 }
 .tpm-nav .brand .tpm-brand-text, .tpm-nav .links a {
   color: var(--ink) !important;
@@ -500,7 +500,7 @@ section[class*='hero'] h1, header[class*='hero'] h1 {
 /* footer: light band, dark ink */
 .footer, footer.footer {
   background: var(--ground-alt) !important;
-  border-top: 4px solid var(--line) !important;
+  border-top: 1px solid var(--line) !important;
   color: var(--ink-soft) !important;
 }
 .footer h4, .footer h3, .footer .footer-brand, .footer a { color: var(--ink) !important; }
@@ -573,8 +573,8 @@ section[class*='hero'] h3, header[class*='hero'] h3 {
 /* Code surfaces: JetBrains Mono, dark block (developer identity) */
 pre, code, .code-block {
   font-family: var(--font-mono);
-  background: --c-c1e1e2e;
-  color: --c-ccdd6f4;
+  background: #1E1E2E;
+  color: #CDD6F4;
 }
 
 /* Form controls: 8px radius, 44px min height (touch target) */
@@ -594,7 +594,7 @@ input, select, textarea {
   font-weight: 600;
   font-size: 0.8rem;
   border-radius: var(--radius-pill);
-  padding: 4px 8px;
+  padding: 4px 10px;
 }
 .tag--neutral, [class*="badge-neutral"] {
   background: var(--surface-hover);
@@ -620,7 +620,7 @@ input[type="checkbox"] { accent-color: var(--signal); }
   position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer;
 }
 .switch::after, [class*="switch"]::after {
-  content: ''; position: absolute; top: 4px; left: 4px;
+  content: ''; position: absolute; top: 2px; left: 2px;
   width: calc(100% - 4px); height: calc(100% - 4px);
   background: var(--surface-hover); border-radius: var(--radius-pill);
   transition: background var(--dur) var(--ease);
@@ -716,16 +716,16 @@ input, select, textarea {
 input:focus, select:focus, textarea:focus {
   outline: none;
   border-color: var(--signal);
-  box-shadow: 0 0 0 3px --ca-a13148136.15;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
 }
-label { font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block; color: var(--ink-soft); }
+label { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: block; color: var(--ink-soft); }
 input::placeholder { color: var(--ink-muted); }
 
 /* ==========================================================================
    CARDS — subtle tonal shift + border + consistent padding (20-24px desktop)
    ========================================================================== */
 .card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
-  background: linear-gradient(180deg, var(--surface) 0%, --c-cfcfcfb 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, #FCFCFB 100%);
   border: 1px solid var(--line);
   border-radius: 20px;
   padding: 24px;
@@ -751,7 +751,7 @@ input::placeholder { color: var(--ink-muted); }
 .chip[aria-selected="true"], [class*="chip"][aria-selected="true"] {
   background: var(--signal-soft);
   color: var(--signal-strong);
-  border-color: --ca-a13148136.2;
+  border-color: rgba(13, 148, 136, 0.2);
 }
 
 /* ==========================================================================
@@ -761,10 +761,10 @@ input::placeholder { color: var(--ink-muted); }
   padding: 16px 20px; border-radius: 16px; font-size: 15px; line-height: 1.5;
   border: 1px solid var(--line-strong); background: var(--surface);
 }
-.alert-success, [class*="alert-success"] { background: --c-ce8f5f3; border-color: --ca-a13148136.25-2; color: --c-c0b5d55; }
-.alert-warning, [class*="alert-warning"] { background: --c-cfdf3e0; border-color: --ca-a21216867.35; color: --c-c7a5b14; }
-.alert-error, [class*="alert-error"] { background: --c-cfde8eb; border-color: --ca-a2203838.25; color: --c-c991b1b; }
-.alert-info, [class*="alert-info"] { background: --c-ce8f0fe; border-color: --ca-a56189248.3; color: --c-c0c4a6e; }
+.alert-success, [class*="alert-success"] { background: #E8F5F3; border-color: rgba(13,148,136,0.25); color: #0B5D55; }
+.alert-warning, [class*="alert-warning"] { background: #FDF3E0; border-color: rgba(212,168,67,0.35); color: #7A5B14; }
+.alert-error, [class*="alert-error"] { background: #FDE8EB; border-color: rgba(220,38,38,0.25); color: #991B1B; }
+.alert-info, [class*="alert-info"] { background: #E8F0FE; border-color: rgba(56,189,248,0.3); color: #0C4A6E; }
 
 /* ==========================================================================
    ONE PRIMARY ACTION PER PAGE — .page-hero .cta-group should have 1 primary
@@ -776,16 +776,16 @@ input::placeholder { color: var(--ink-muted); }
    ========================================================================== */
 @media (max-width: 768px) {
   .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
     gap: 24px;
   }
   .hero .headline, .hero .hero-slot,
   .wrap.split > :first-child, .wrap.split > :last-child {
     grid-column: 1 / -1;
   }
-  .pain-cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .fact-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-  .proof-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
   section.ly-normal, section .lp-sec { padding-block: 48px; }
   .btn-primary, .cta { width: 100%; justify-content: center; }
 }
@@ -796,46 +796,46 @@ input::placeholder { color: var(--ink-muted); }
    ========================================================================== */
 header.sec.dark.hero,
 header.sec.hero {
-  background: --c-c0a0e1a !important;
+  background: #0a0e1a !important;
   background-image: none !important;
-  color: --c-cf0f4f8 !important;
+  color: #f0f4f8 !important;
 }
 header.sec.dark.hero h1,
 header.sec.hero h1 {
-  color: --c-white-1 !important;
+  color: #ffffff !important;
 }
 header.sec.dark.hero p,
 header.sec.dark.hero .lead,
 header.sec.hero p,
 header.sec.hero .lead {
-  color: --c-ccbd5e1 !important;
+  color: #cbd5e1 !important;
 }
 header.sec.dark.hero .kicker,
 header.sec.hero .kicker {
-  color: --c-c38bdf8 !important;
+  color: #38bdf8 !important;
 }
 header.sec.dark.hero .cta.blue,
 header.sec.hero .cta.blue {
   background: transparent !important;
-  color: --c-white-1 !important;
-  border: 1px solid --ca-a255255255.85 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.85) !important;
 }
 header.sec.dark.hero .cta.outline-w,
 header.sec.hero .cta.outline-w,
 header.sec.dark.hero .cta.outline-w.wps-open-chat,
 header.sec.hero .cta.outline-w.wps-open-chat {
   background: transparent !important;
-  color: --c-white-1 !important;
-  border-color: --ca-a255255255.85 !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.85) !important;
 }
 header.sec.dark.hero .cta-row .cta:hover,
 header.sec.hero .cta-row .cta:hover {
-  background: --ca-a255255255.12 !important;
-  color: --c-white-1 !important;
+  background: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
 }
 header.sec.dark.hero .sub,
 header.sec.hero .sub {
-  color: --c-c94a3b8 !important;
+  color: #94a3b8 !important;
 }
 
 /* Hero copy at 60% width of row */
@@ -865,13 +865,13 @@ header.sec.hero .copy {
    panel over the dark band with white forced text = invisible.
    Keep the form transparent so it renders on the band it lives on. */
 header.page-header section.m2f, header.lp-hero section.m2f { background: transparent !important; }
-header.page-header .m2f label, header.lp-hero .m2f label { color: --c-cf0f4f8 !important; }
-header.page-header .m2f .m2f-sub, header.lp-hero .m2f .m2f-sub { color: --c-ccbd5e1 !important; }
+header.page-header .m2f label, header.lp-hero .m2f label { color: #f0f4f8 !important; }
+header.page-header .m2f .m2f-sub, header.lp-hero .m2f .m2f-sub { color: #cbd5e1 !important; }
 header.page-header,
 header.lp-hero {
-  background: --c-c0a0e1a !important;
+  background: #0a0e1a !important;
   background-image: none !important;
-  color: --c-cf0f4f8 !important;
+  color: #f0f4f8 !important;
   text-align: center !important;
 }
 header.page-header .container,
@@ -883,39 +883,39 @@ header.lp-hero .container {
 }
 header.page-header h1,
 header.lp-hero h1 {
-  color: --c-white-1 !important;
+  color: #ffffff !important;
 }
 header.page-header p,
 header.lp-hero p,
 header.page-header .lp-sub,
 header.lp-hero .lp-sub {
-  color: --c-ccbd5e1 !important;
+  color: #cbd5e1 !important;
 }
 header.page-header .lp-kicker,
 header.lp-hero .lp-kicker,
 header.page-header .page-kicker {
-  color: --c-c38bdf8 !important;
+  color: #38bdf8 !important;
 }
 header.page-header .teams-btn,
 header.lp-hero .teams-btn {
-  color: --c-white-1 !important;
-  border-color: --c-white-1 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
 }
 header.page-header .teams-btn.primary,
 header.lp-hero .teams-btn.primary {
-  background: --c-teal !important;
-  color: --c-white-1 !important;
+  background: #0d9488 !important;
+  color: #ffffff !important;
   border: none !important;
 }
 header.page-header .btn.btn-primary,
 header.lp-hero .btn.btn-primary {
-  background: --c-teal !important;
-  color: --c-white-1 !important;
+  background: #0d9488 !important;
+  color: #ffffff !important;
   border: none !important;
 }
 header.page-header .lp-micro,
 header.lp-hero .lp-micro {
-  color: --c-c94a3b8 !important;
+  color: #94a3b8 !important;
 }
 
 @media (max-width: 768px) {
@@ -930,17 +930,17 @@ header.lp-hero .lp-micro {
    HOMEPAGE NAV — light bar with dark RelyStack logo (relystack-logo.png)
    ========================================================================== */
 body.nav-light-page .tpm-nav.nav-light {
-  background: --c-white-1 !important;
+  background: #ffffff !important;
   background-image: none !important;
-  box-shadow: 0 1px 0 --ca-a152342.1 !important;
-  border-bottom: 4px solid --ca-a152342.08;
+  box-shadow: 0 1px 0 rgba(15,23,42,0.10) !important;
+  border-bottom: 1px solid rgba(15,23,42,0.08);
 }
 body.nav-light-page .tpm-nav.nav-light a,
 body.nav-light-page .tpm-nav.nav-light .tpm-brand-text {
-  color: --c-c0f172a !important;
+  color: #0f172a !important;
 }
 body.nav-light-page .tpm-nav.nav-light a:hover {
-  color: --c-teal-deep !important;
+  color: #0B7A70 !important;
 }
 body.nav-light-page .tpm-nav.nav-light .brand .tpm-brand-logo {
   filter: none !important;
@@ -953,14 +953,14 @@ body.nav-light-page .tpm-nav.nav-light .brand .tpm-brand-logo {
    (homepage look unchanged) while LP/ads/blog pages that never loaded
    home.css now get a proper animated marquee instead of a plain text block.
    ========================================================================== */
-.marquee{overflow:hidden;background:var(--ground-alt,--c-cfafaf7);padding:8px 0;border-top:4px solid var(--line,--c-ce6e5e0);border-bottom:4px solid var(--line,--c-ce6e5e0)}
-.marquee-track{display:inline-flex;align-items:center;gap:32px;white-space:nowrap;animation:mq 20s linear infinite}
-.marquee-track span{color:var(--ink-soft,--c-ink-soft);font-size:14px;letter-spacing: normal;flex:none;font-weight:500}
-.marquee-track .mq-item{display:inline-flex;align-items:center;gap:8px}
-.marquee-track .mq-item img{height:26px;width:auto;max-width:120px;object-fit:contain;display:block;flex:none;background:var(--paper-warm);border:1px solid --c-ce8e8ed;border-radius:6px;padding:4px 8px}
+.marquee{overflow:hidden;background:var(--ground-alt,#FAFAF7);padding:10px 0;border-top:1px solid var(--line,#E6E5E0);border-bottom:1px solid var(--line,#E6E5E0)}
+.marquee-track{display:inline-flex;align-items:center;gap:34px;white-space:nowrap;animation:mq 20s linear infinite}
+.marquee-track span{color:var(--ink-soft,#5A5852);font-size:14px;letter-spacing:.04em;flex:none;font-weight:500}
+.marquee-track .mq-item{display:inline-flex;align-items:center;gap:10px}
+.marquee-track .mq-item img{height:26px;width:auto;max-width:120px;object-fit:contain;display:block;flex:none;background:var(--paper-warm);border:1px solid #e8e8ed;border-radius:6px;padding:3px 7px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .marquee:hover .marquee-track{animation-play-state:paused}
-@media(max-width:600px){.marquee-track span{font-size:12px}.marquee-track .mq-item img{height:20px;padding:4px 8px}}
+@media(max-width:600px){.marquee-track span{font-size:12px}.marquee-track .mq-item img{height:20px;padding:2px 6px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
 /* Images always fill their column and never render at intrinsic width.
@@ -984,7 +984,7 @@ header.sec.dark.hero h1,header.sec.dark.hero h2,header.sec.dark.hero h3,
 header.sec.dark.hero h4,header.sec.dark.hero h5,header.sec.dark.hero h6,
 header.lp-hero h1,header.lp-hero h2,header.lp-hero h3,
 header.page-header h1,header.page-header h2,header.page-header h3 {
-  color: --c-white-1 !important;
+  color: #ffffff !important;
 }
 header.sec.dark.hero p,header.sec.dark.hero li,header.sec.dark.hero span,
 header.sec.dark.hero small,header.sec.dark.hero strong,header.sec.dark.hero em,
@@ -992,24 +992,24 @@ header.sec.dark.hero label,
 header.lp-hero p,header.lp-hero li,header.lp-hero span,header.lp-hero small,header.lp-hero label,
 header.page-header p,header.page-header li,header.page-header span,
 header.page-header small,header.page-header label {
-  color: --c-cf0f4f8 !important;
+  color: #f0f4f8 !important;
 }
-header.sec.dark.hero .lead,header.lp-hero .lead,header.page-header .lead { color:--c-ccbd5e1 !important; }
-header.sec.dark.hero .kicker,header.lp-hero .kicker,header.page-header .kicker { color:--c-c38bdf8 !important; }
+header.sec.dark.hero .lead,header.lp-hero .lead,header.page-header .lead { color:#cbd5e1 !important; }
+header.sec.dark.hero .kicker,header.lp-hero .kicker,header.page-header .kicker { color:#38bdf8 !important; }
 
 .sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
 section.dark h1,section.dark h2,section.dark h3,
 .dark-band h1,.dark-band h2,.dark-band h3 {
-  color: var(--ink,--c-ink) !important;
+  color: var(--ink,#26251E) !important;
 }
 .sec.dark p,.sec.dark li,.sec.dark span,.sec.dark small,.sec.dark strong,
 .sec.dark em,.sec.dark label,.sec.dark td,.sec.dark th,
 section.dark p,section.dark li,.dark-band p,.dark-band li {
-  color: var(--ink,--c-ink) !important;
+  color: var(--ink,#26251E) !important;
 }
 .sec.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta),
 section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
-  color: --c-teal-deep !important;
+  color: #0B7A70 !important;
 }
 
 /* AI-TOOLS IMAGE: static top-right, 30% smaller (2026-12-14) */
@@ -1026,392 +1026,392 @@ section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
    - remap legacy DARK tokens (style.css) onto the light theme so
      tool heroes / m2f cards / service cards stop rendering navy
      with near-black ink (was 1.04-1.11:1)
-   - code blocks keep the dark --c-c1e1e2e identity with --c-ccdd6f4 ink
-   - solid teal buttons use --c-teal-deep (white text 5.21:1, was 3.74:1)
+   - code blocks keep the dark #1E1E2E identity with #CDD6F4 ink
+   - solid teal buttons use #0B7A70 (white text 5.21:1, was 3.74:1)
    ============================================================ */
 :root {
-  --card: --c-white-1;
-  --card-2: --c-grey-paper;
-  --bg: --c-white-1;
-  --bg-2: --c-cf7f7f4;
-  --text: --c-grey-ink;
-  --text-dim: --c-c515154;
-  --text-muted: --c-ink-soft;
-  --border: --c-ce6e5e0;
-  --foreground: --c-c111111827;
+  --card: #FFFFFF;
+  --card-2: #F5F5F7;
+  --bg: #FFFFFF;
+  --bg-2: #F7F7F4;
+  --text: #1D1D1F;
+  --text-dim: #515154;
+  --text-muted: #5A5852;
+  --border: #E6E5E0;
+  --foreground: #111827;
   --muted-foreground: #4B5563;
-  --muted: --c-ink-soft;
+  --muted: #5A5852;
 
-  --c-black: --c-black;
-  --c-forest: --c-forest;
-  --c-night: --c-night;
-  --c-c08655c: --c-c08655c;
-  --c-navy: --c-navy;
-  --c-teal-deep: --c-teal-deep;
-  --c-teal: --c-teal;
-  --c-navy-deep: --c-navy-deep;
-  --c-navy-2: --c-navy-2;
-  --c-c134e4a: --c-c134e4a;
-  --c-aqua: --c-aqua;
-  --c-c15803d: --c-c15803d;
-  --c-grey-ink: --c-grey-ink;
-  --c-c22c55e: --c-c22c55e;
-  --c-carbon: --c-carbon;
-  --c-ink: --c-ink;
-  --c-c263a52: --c-c263a52;
-  --c-grey-carbon: --c-grey-carbon;
-  --c-c475569: --c-c475569;
-  --c-c515154: --c-c515154;
-  --c-ink-soft: --c-ink-soft;
-  --c-c5b6b7d: --c-c5b6b7d;
-  --c-grey-60: --c-grey-60;
-  --c-grey-muted: --c-grey-muted;
-  --c-c94a3b8: --c-c94a3b8;
-  --c-grey-slate: --c-grey-slate;
-  --c-c9ca3af: --c-c9ca3af;
-  --c-violet-soft: --c-violet-soft;
-  --c-ca9b6cc: --c-ca9b6cc;
-  --c-cb91c1c: --c-cb91c1c;
-  --c-ccccccc: --c-ccccccc;
-  --c-cd1d5db: --c-cd1d5db;
-  --c-grey-line: --c-grey-line;
-  --c-grey-line2: --c-grey-line2;
-  --c-mist: --c-mist;
-  --c-ce5e5eb: --c-ce5e5eb;
-  --c-grey-mist: --c-grey-mist;
-  --c-cf4f6fa: --c-cf4f6fa;
-  --c-grey-paper: --c-grey-paper;
+  --c-black: #000;
+  --c-forest: #04120f;
+  --c-night: #060b18;
+  --c-c08655c: #08655c;
+  --c-navy: #0b1220;
+  --c-teal-deep: #0b7a70;
+  --c-teal: #0d9488;
+  --c-navy-deep: #11131a;
+  --c-navy-2: #111c33;
+  --c-c134e4a: #134e4a;
+  --c-aqua: #14b8a6;
+  --c-c15803d: #15803d;
+  --c-grey-ink: #1d1d1f;
+  --c-c22c55e: #22c55e;
+  --c-carbon: #242733;
+  --c-ink: #26251e;
+  --c-c263a52: #263a52;
+  --c-grey-carbon: #424245;
+  --c-c475569: #475569;
+  --c-c515154: #515154;
+  --c-ink-soft: #5a5852;
+  --c-c5b6b7d: #5b6b7d;
+  --c-grey-60: #6e6e73;
+  --c-grey-muted: #86868b;
+  --c-c94a3b8: #94a3b8;
+  --c-grey-slate: #9aa3b2;
+  --c-c9ca3af: #9ca3af;
+  --c-violet-soft: #a5b4fc;
+  --c-ca9b6cc: #a9b6cc;
+  --c-cb91c1c: #b91c1c;
+  --c-ccccccc: #ccc;
+  --c-cd1d5db: #d1d5db;
+  --c-grey-line: #d2d2d7;
+  --c-grey-line2: #e0e0e5;
+  --c-mist: #e2e8f0;
+  --c-ce5e5eb: #e5e5eb;
+  --c-grey-mist: #eef1f6;
+  --c-cf4f6fa: #f4f6fa;
+  --c-grey-paper: #f5f5f7;
   --c-white: var(--paper-warm);
-  --ca-a000.04: --ca-a000.04;
-  --ca-a000.05: --ca-a000.05;
-  --ca-a000.08: --ca-a000.08;
-  --ca-a000.12: --ca-a000.12;
-  --ca-a000.16: --ca-a000.16;
-  --ca-a000.18: --ca-a000.18;
-  --ca-a000.22: --ca-a000.22;
-  --ca-a000.38: --ca-a000.38;
-  --ca-a000.44: --ca-a000.44;
-  --ca-a000.45: --ca-a000.45;
-  --ca-a000.5: --ca-a000.5;
-  --ca-a000.55: --ca-a000.55;
-  --ca-a000.86: --ca-a000.86;
-  --ca-a11122112.34: --ca-a11122112.34;
-  --ca-a120120128.18: --ca-a120120128.18;
-  --ca-a127127127.12: --ca-a127127127.12;
-  --ca-a127127127.14: --ca-a127127127.14;
-  --ca-a127127127.22: --ca-a127127127.22;
-  --ca-a129140248.2: --ca-a129140248.2;
-  --ca-a129140248.35: --ca-a129140248.35;
-  --ca-a13148136.05: --ca-a13148136.05;
-  --ca-a13148136.08: --ca-a13148136.08;
-  --ca-a13148136.15: --ca-a13148136.15;
-  --ca-a13148136.1: --ca-a13148136.1;
-  --ca-a13148136.18: --ca-a13148136.18;
-  --ca-a13148136.07: --ca-a13148136.07;
-  --ca-a13148136.08: --ca-a13148136.08-1;
-  --ca-a13148136.09: --ca-a13148136.09;
-  --ca-a13148136.12: --ca-a13148136.12;
-  --ca-a13148136.14: --ca-a13148136.14;
-  --ca-a13148136.15: --ca-a13148136.15-1;
-  --ca-a13148136.16: --ca-a13148136.16;
-  --ca-a13148136.2: --ca-a13148136.2-1;
-  --ca-a13148136.22: --ca-a13148136.22;
-  --ca-a13148136.25: --ca-a13148136.25-1;
-  --ca-a13148136.28: --ca-a13148136.28;
-  --ca-a13148136.3: --ca-a13148136.3-1;
-  --ca-a13148136.34: --ca-a13148136.34;
-  --ca-a13148136.35: --ca-a13148136.35;
-  --ca-a13148136.36: --ca-a13148136.36;
-  --ca-a13148136.4: --ca-a13148136.4-1;
-  --ca-a13148136.5: --ca-a13148136.5;
-  --ca-a13148136.55: --ca-a13148136.55;
-  --ca-a13148136.6: --ca-a13148136.6;
-  --ca-a13992246.12: --ca-a13992246.12;
-  --ca-a13992246.25: --ca-a13992246.25;
-  --ca-a148163184.22: --ca-a148163184.22;
-  --ca-a148163184.14: --ca-a148163184.14;
-  --ca-a148163184.2: --ca-a148163184.2;
-  --ca-a153226208.75: --ca-a153226208.75;
-  --ca-a202434.42: --ca-a202434.42;
-  --ca-a232121249.14: --ca-a232121249.14;
-  --ca-a2341798.18: --ca-a2341798.18;
-  --ca-a2396868.12: --ca-a2396868.12;
-  --ca-a255255255.02: --ca-a255255255.02;
-  --ca-a255255255.05: --ca-a255255255.05;
-  --ca-a255255255.75: --ca-a255255255.75;
-  --ca-a255255255.03: --ca-a255255255.03;
-  --ca-a255255255.04: --ca-a255255255.04;
-  --ca-a255255255.06: --ca-a255255255.06-1;
-  --ca-a255255255.08: --ca-a255255255.08;
-  --ca-a255255255.1: --ca-a255255255.1;
-  --ca-a255255255.1: --ca-a255255255.1-1;
-  --ca-a255255255.12: --ca-a255255255.12-1;
-  --ca-a255255255.16: --ca-a255255255.16;
-  --ca-a255255255.18: --ca-a255255255.18;
-  --ca-a255255255.2: --ca-a255255255.2;
-  --ca-a255255255.26: --ca-a255255255.26;
-  --ca-a255255255.4: --ca-a255255255.4;
-  --ca-a255255255.45: --ca-a255255255.45;
-  --ca-a255255255.55: --ca-a255255255.55;
-  --ca-a255255255.7: --ca-a255255255.7;
-  --ca-a255255255.72: --ca-a255255255.72;
-  --ca-a255255255.8: --ca-a255255255.8;
-  --ca-a255255255.82: --ca-a255255255.82;
-  --ca-a3419794.12: --ca-a3419794.12;
-  --ca-a3419794.18: --ca-a3419794.18;
-  --ca-a56189248.22: --ca-a56189248.22;
-  --ca-a61024.62: --ca-a61024.62;
-  --ca-a61024.96: --ca-a61024.96;
-  --ca-a61024.97: --ca-a61024.97;
-  --ca-a61024.99: --ca-a61024.99;
-  --ca-a81018.55: --ca-a81018.55;
+  --ca-a000.04: rgba(0,0,0,.04);
+  --ca-a000.05: rgba(0,0,0,.05);
+  --ca-a000.08: rgba(0,0,0,.08);
+  --ca-a000.12: rgba(0,0,0,.12);
+  --ca-a000.16: rgba(0,0,0,.16);
+  --ca-a000.18: rgba(0,0,0,.18);
+  --ca-a000.22: rgba(0,0,0,.22);
+  --ca-a000.38: rgba(0,0,0,.38);
+  --ca-a000.44: rgba(0,0,0,.44);
+  --ca-a000.45: rgba(0,0,0,.45);
+  --ca-a000.5: rgba(0,0,0,.5);
+  --ca-a000.55: rgba(0,0,0,.55);
+  --ca-a000.86: rgba(0,0,0,.86);
+  --ca-a11122112.34: rgba(11,122,112,.34);
+  --ca-a120120128.18: rgba(120,120,128,.18);
+  --ca-a127127127.12: rgba(127,127,127,.12);
+  --ca-a127127127.14: rgba(127,127,127,.14);
+  --ca-a127127127.22: rgba(127,127,127,.22);
+  --ca-a129140248.2: rgba(129, 140, 248, 0.2);
+  --ca-a129140248.35: rgba(129, 140, 248, 0.35);
+  --ca-a13148136.05: rgba(13, 148, 136, 0.05);
+  --ca-a13148136.08: rgba(13, 148, 136, 0.08);
+  --ca-a13148136.15: rgba(13, 148, 136, 0.15);
+  --ca-a13148136.1: rgba(13, 148, 136,.10);
+  --ca-a13148136.18: rgba(13, 148, 136,.18);
+  --ca-a13148136.07: rgba(13,148,136,.07);
+  --ca-a13148136.08: rgba(13,148,136,.08);
+  --ca-a13148136.09: rgba(13,148,136,.09);
+  --ca-a13148136.12: rgba(13,148,136,.12);
+  --ca-a13148136.14: rgba(13,148,136,.14);
+  --ca-a13148136.15: rgba(13,148,136,.15);
+  --ca-a13148136.16: rgba(13,148,136,.16);
+  --ca-a13148136.2: rgba(13,148,136,.2);
+  --ca-a13148136.22: rgba(13,148,136,.22);
+  --ca-a13148136.25: rgba(13,148,136,.25);
+  --ca-a13148136.28: rgba(13,148,136,.28);
+  --ca-a13148136.3: rgba(13,148,136,.30);
+  --ca-a13148136.34: rgba(13,148,136,.34);
+  --ca-a13148136.35: rgba(13,148,136,.35);
+  --ca-a13148136.36: rgba(13,148,136,.36);
+  --ca-a13148136.4: rgba(13,148,136,.4);
+  --ca-a13148136.5: rgba(13,148,136,.5);
+  --ca-a13148136.55: rgba(13,148,136,.55);
+  --ca-a13148136.6: rgba(13,148,136,.6);
+  --ca-a13992246.12: rgba(139,92,246,.12);
+  --ca-a13992246.25: rgba(139,92,246,.25);
+  --ca-a148163184.22: rgba(148, 163, 184, 0.22);
+  --ca-a148163184.14: rgba(148,163,184,.14);
+  --ca-a148163184.2: rgba(148,163,184,.2);
+  --ca-a153226208.75: rgba(153,226,208,.75);
+  --ca-a202434.42: rgba(20,24,34,.42);
+  --ca-a232121249.14: rgba(232, 121, 249, 0.14);
+  --ca-a2341798.18: rgba(234,179,8,.18);
+  --ca-a2396868.12: rgba(239,68,68,.12);
+  --ca-a255255255.02: rgba(255, 255, 255, 0.02);
+  --ca-a255255255.05: rgba(255, 255, 255, 0.05);
+  --ca-a255255255.75: rgba(255, 255, 255, 0.75);
+  --ca-a255255255.03: rgba(255,255,255,.03);
+  --ca-a255255255.04: rgba(255,255,255,.04);
+  --ca-a255255255.06: rgba(255,255,255,.06);
+  --ca-a255255255.08: rgba(255,255,255,.08);
+  --ca-a255255255.1: rgba(255,255,255,.1);
+  --ca-a255255255.1: rgba(255,255,255,.10);
+  --ca-a255255255.12: rgba(255,255,255,.12);
+  --ca-a255255255.16: rgba(255,255,255,.16);
+  --ca-a255255255.18: rgba(255,255,255,.18);
+  --ca-a255255255.2: rgba(255,255,255,.2);
+  --ca-a255255255.26: rgba(255,255,255,.26);
+  --ca-a255255255.4: rgba(255,255,255,.4);
+  --ca-a255255255.45: rgba(255,255,255,.45);
+  --ca-a255255255.55: rgba(255,255,255,.55);
+  --ca-a255255255.7: rgba(255,255,255,.7);
+  --ca-a255255255.72: rgba(255,255,255,.72);
+  --ca-a255255255.8: rgba(255,255,255,.8);
+  --ca-a255255255.82: rgba(255,255,255,.82);
+  --ca-a3419794.12: rgba(34,197,94,.12);
+  --ca-a3419794.18: rgba(34,197,94,.18);
+  --ca-a56189248.22: rgba(56, 189, 248, 0.22);
+  --ca-a61024.62: rgba(6,10,24,.62);
+  --ca-a61024.96: rgba(6,10,24,.96);
+  --ca-a61024.97: rgba(6,10,24,.97);
+  --ca-a61024.99: rgba(6,10,24,.99);
+  --ca-a81018.55: rgba(8,10,18,.55);
 
-  --c-teal: --c-teal;
-  --c-c515154: --c-c515154;
-  --c-grey-paper: --c-grey-paper;
-  --ca-a000.96: --ca-a000.96;
-  --ca-a255255255.55: --ca-a255255255.55;
-  --c-ce6e5e0: --c-ce6e5e0;
-  --ca-a127127127.22: --ca-a127127127.22;
-  --ca-a255255255.4: --ca-a255255255.4;
-  --ca-a255255255.38: --ca-a255255255.38;
-  --ca-a61024.62: --ca-a61024.62;
-  --c-c1e1e2e: --c-c1e1e2e;
-  --ca-a000.9: --ca-a000.9;
-  --ca-a13148136.7: --ca-a13148136.7;
-  --ca-a255255255.14: --ca-a255255255.14;
-  --ca-a255255255.12: --ca-a255255255.12;
-  --ca-a255255255.12-1: --ca-a255255255.12-1;
-  --c-cf0fdfa: --c-cf0fdfa;
-  --c-c26262b: --c-c26262b;
-  --c-cb91c1c: --c-cb91c1c;
-  --ca-a13148136.28: --ca-a13148136.28;
-  --c-black: --c-black;
-  --c-ccdd6f4: --c-ccdd6f4;
+  #0d9488: --c-teal;
+  #515154: --c-c515154;
+  #f5f5f7: --c-grey-paper;
+  rgba(0,0,0,.96): --ca-a000.96;
+  rgba(255,255,255,.55): --ca-a255255255.55;
+  #e6e5e0: --c-ce6e5e0;
+  rgba(127,127,127,.22): --ca-a127127127.22;
+  rgba(255,255,255,.4): --ca-a255255255.4;
+  rgba(255,255,255,.38): --ca-a255255255.38;
+  rgba(6,10,24,.62): --ca-a61024.62;
+  #1e1e2e: --c-c1e1e2e;
+  rgba(0,0,0,.9): --ca-a000.9;
+  rgba(13,148,136,0.7): --ca-a13148136.7;
+  rgba(255, 255, 255, .14): --ca-a255255255.14;
+  rgba(255,255,255,0.12): --ca-a255255255.12;
+  rgba(255,255,255,.12): --ca-a255255255.12-1;
+  #f0fdfa: --c-cf0fdfa;
+  #26262b: --c-c26262b;
+  #b91c1c: --c-cb91c1c;
+  rgba(13,148,136,.28): --ca-a13148136.28;
+  #000: --c-black;
+  #cdd6f4: --c-ccdd6f4;
   var(--paper-warm): --c-white;
-  --c-ce5e5eb: --c-ce5e5eb;
-  --ca-a255255255.08: --ca-a255255255.08;
-  --c-ce8f0fe: --c-ce8f0fe;
-  --ca-a000.07: --ca-a000.07;
-  --ca-a129140248.2: --ca-a129140248.2;
-  --ca-a81018.55: --ca-a81018.55;
-  --ca-a13148136.07: --ca-a13148136.07;
-  --ca-a13148136.07-1: --ca-a13148136.07-1;
-  --ca-a255255255.06: --ca-a255255255.06;
-  --c-c5eead4: --c-c5eead4;
-  --ca-a000.38: --ca-a000.38;
-  --ca-a13148136.4: --ca-a13148136.4;
-  --c-cfafaf7: --c-cfafaf7;
-  --c-cf1f5f9: --c-cf1f5f9;
-  --c-ccccccc: --c-ccccccc;
-  --ca-a2203838.25: --ca-a2203838.25;
-  --ca-a13148136.4-1: --ca-a13148136.4-1;
-  --ca-a255255255.74: --ca-a255255255.74;
-  --c-grey-carbon: --c-grey-carbon;
-  --ca-a000.08: --ca-a000.08;
-  --c-grey-line: --c-grey-line;
-  --ca-a000.45: --ca-a000.45;
-  --ca-a13148136.2: --ca-a13148136.2;
-  --ca-a61024.97: --ca-a61024.97;
-  --ca-a13992246.25: --ca-a13992246.25;
-  --ca-a255255255.6: --ca-a255255255.6;
-  --c-c0e9e90: --c-c0e9e90;
-  --c-ca7e8df: --c-ca7e8df;
-  --ca-a3419794.12: --ca-a3419794.12;
-  --ca-a255255255.26: --ca-a255255255.26;
-  --ca-a000.35: --ca-a000.35;
-  --c-c9ca3af: --c-c9ca3af;
-  --ca-a255255255.8: --ca-a255255255.8;
-  --ca-a153226208.75: --ca-a153226208.75;
-  --ca-a129140248.35: --ca-a129140248.35;
-  --ca-a000.16: --ca-a000.16;
-  --c-c991b1b: --c-c991b1b;
-  --ca-a000.3: --ca-a000.3;
-  --ca-a13148136.25: --ca-a13148136.25;
-  --ca-a255255255.68: --ca-a255255255.68;
-  --ca-a202434.42: --ca-a202434.42;
-  --ca-a148163184.14: --ca-a148163184.14;
-  --ca-a148163184.22: --ca-a148163184.22;
-  --c-cd1d5db: --c-cd1d5db;
-  --ca-a127127127.12: --ca-a127127127.12;
-  --ca-a127127127.14: --ca-a127127127.14;
-  --c-navy-deep: --c-navy-deep;
-  --ca-a13148136.18: --ca-a13148136.18;
-  --ca-a13148136.15: --ca-a13148136.15;
-  --c-cfcfcfb: --c-cfcfcfb;
-  --c-c64748b: --c-c64748b;
-  --c-ca9b6cc: --c-ca9b6cc;
-  --ca-a000.44: --ca-a000.44;
-  --ca-a13148136.22: --ca-a13148136.22;
-  --ca-a2341798.18: --ca-a2341798.18;
-  --c-c5b6b7d: --c-c5b6b7d;
-  --ca-a000.05: --ca-a000.05;
-  --ca-a000.78: --ca-a000.78;
-  --ca-a255255255.82: --ca-a255255255.82;
-  --ca-a255255255.18: --ca-a255255255.18;
-  --c-c475569: --c-c475569;
-  --ca-a33134130.16: --ca-a33134130.16;
-  --ca-a13148136.5: --ca-a13148136.5;
-  --ca-a255255255.76: --ca-a255255255.76;
-  --ca-a13148136.2-1: --ca-a13148136.2-1;
-  --ca-a152342.14: --ca-a152342.14;
-  --c-mist: --c-mist;
-  --c-ccbd5e1: --c-ccbd5e1;
-  --c-c0a0e1a: --c-c0a0e1a;
-  --ca-a000.86: --ca-a000.86;
-  --ca-a000.12: --ca-a000.12;
-  --c-c22c55e: --c-c22c55e;
-  --ca-a000.18: --ca-a000.18;
-  --c-cd65a4a: --c-cd65a4a;
-  --ca-a112632.1: --ca-a112632.1;
-  --ca-a000.06: --ca-a000.06;
-  --c-c6d28d9: --c-c6d28d9;
-  --ca-a11122112.34: --ca-a11122112.34;
-  --c-c38bdf8: --c-c38bdf8;
-  --c-cedebe4: --c-cedebe4;
-  --ca-a13148136.1: --ca-a13148136.1;
-  --c-white-1: --c-white-1;
-  --c-cf4f6fa: --c-cf4f6fa;
-  --c-grey-ink: --c-grey-ink;
-  --c-cf7f7f4: --c-cf7f7f4;
-  --ca-a13148136.16: --ca-a13148136.16;
-  --c-c166534: --c-c166534;
-  --c-c0a7a72: --c-c0a7a72;
-  --ca-a255255255.14-1: --ca-a255255255.14-1;
-  --ca-a3419794.18: --ca-a3419794.18;
-  --ca-a13148136.18-1: --ca-a13148136.18-1;
-  --c-cdad7ce: --c-cdad7ce;
-  --ca-a152342.1: --ca-a152342.1;
-  --c-c7a5b14: --c-c7a5b14;
-  --ca-a13148136.12: --ca-a13148136.12;
-  --ca-a13148136.05: --ca-a13148136.05;
-  --ca-a000.55: --ca-a000.55;
-  --ca-a13148136.6: --ca-a13148136.6;
-  --ca-a152342.08: --ca-a152342.08;
-  --ca-a255255255.1: --ca-a255255255.1;
-  --c-carbon: --c-carbon;
-  --ca-a20184166.22: --ca-a20184166.22;
-  --c-cf0fdf9: --c-cf0fdf9;
-  --ca-a148163184.35: --ca-a148163184.35;
-  --c-cf0f4f8: --c-cf0f4f8;
-  --ca-a2396868.12: --ca-a2396868.12;
-  --ca-a21216867.35: --ca-a21216867.35;
-  --c-navy-2: --c-navy-2;
-  --ca-a13992246.12: --ca-a13992246.12;
-  --ca-a13148136.25-1: --ca-a13148136.25-1;
-  --c-cfde8eb: --c-cfde8eb;
-  --ca-a13148136.36: --ca-a13148136.36;
-  --c-c334155: --c-c334155;
-  --c-c0a6b62: --c-c0a6b62;
-  --ca-a120120128.18: --ca-a120120128.18;
-  --c-grey-mist: --c-grey-mist;
-  --ca-a255255255.75: --ca-a255255255.75;
-  --ca-a255255255.45: --ca-a255255255.45;
-  --c-c134e4a: --c-c134e4a;
-  --ca-a13148136.55: --ca-a13148136.55;
-  --ca-a13148136.12-1: --ca-a13148136.12-1;
-  --c-c7fe3d8: --c-c7fe3d8;
-  --ca-a56189248.3: --ca-a56189248.3;
-  --ca-a13148136.14: --ca-a13148136.14;
-  --c-ce8e8ed: --c-ce8e8ed;
-  --ca-a255255255.05: --ca-a255255255.05;
-  --c-c0b5d55: --c-c0b5d55;
-  --c-aqua: --c-aqua;
-  --c-navy: --c-navy;
-  --ca-a255255255.1-1: --ca-a255255255.1-1;
-  --ca-a13148136.14-1: --ca-a13148136.14-1;
-  --c-c263a52: --c-c263a52;
-  --c-c0f5132: --c-c0f5132;
-  --ca-a33134130.32: --ca-a33134130.32;
-  --ca-a13148136.34: --ca-a13148136.34;
-  --ca-a255255255.35: --ca-a255255255.35;
-  --c-grey-muted: --c-grey-muted;
-  --c-cfdf3e0: --c-cfdf3e0;
-  --ca-a255255255.92: --ca-a255255255.92;
-  --ca-a13148136.1-1: --ca-a13148136.1-1;
-  --c-c15803d: --c-c15803d;
-  --ca-a000.5: --ca-a000.5;
-  --c-c111111: --c-c111111;
-  --c-violet-soft: --c-violet-soft;
-  --ca-a255255255.16: --ca-a255255255.16;
-  --ca-a255255255.72: --ca-a255255255.72;
-  --c-teal-deep: --c-teal-deep;
-  --c-forest: --c-forest;
-  --ca-a148163184.2: --ca-a148163184.2;
-  --c-grey-60: --c-grey-60;
-  --c-c0c4a6e: --c-c0c4a6e;
-  --ca-a13148136.08: --ca-a13148136.08;
-  --ca-a255255255.03: --ca-a255255255.03;
-  --c-ce5e5ea: --c-ce5e5ea;
-  --ca-a255255255.2: --ca-a255255255.2;
-  --ca-a13148136.09: --ca-a13148136.09;
-  --c-grey-slate: --c-grey-slate;
-  --ca-a232121249.14: --ca-a232121249.14;
-  --c-c0f172a: --c-c0f172a;
-  --c-c92400e: --c-c92400e;
-  --ca-a000.22: --ca-a000.22;
-  --ca-a255255255.7: --ca-a255255255.7;
-  --c-c94a3b8: --c-c94a3b8;
-  --c-ce8f5f3: --c-ce8f5f3;
-  --c-c3a3a3c: --c-c3a3a3c;
-  --ca-a255255255.06-1: --ca-a255255255.06-1;
-  --c-night: --c-night;
-  --ca-a61024.96: --ca-a61024.96;
-  --ca-a255255255.75-1: --ca-a255255255.75-1;
-  --ca-a000.04: --ca-a000.04;
-  --ca-a000.09: --ca-a000.09;
-  --ca-a125211200.35: --ca-a125211200.35;
-  --ca-a23210890.25: --ca-a23210890.25;
-  --ca-a255255255.85: --ca-a255255255.85;
-  --c-ink-soft: --c-ink-soft;
-  --c-ink: --c-ink;
-  --c-c30d158: --c-c30d158;
-  --ca-a13148136.08-1: --ca-a13148136.08-1;
-  --ca-a13148136.3: --ca-a13148136.3;
-  --ca-a250250249.92: --ca-a250250249.92;
-  --ca-a20184166.14: --ca-a20184166.14;
-  --c-grey-line2: --c-grey-line2;
-  --ca-a56189248.22: --ca-a56189248.22;
-  --ca-a13148136.15-1: --ca-a13148136.15-1;
-  --ca-a255255255.04: --ca-a255255255.04;
-  --ca-a13148136.35: --ca-a13148136.35;
-  --ca-a61024.99: --ca-a61024.99;
-  --c-c08655c: --c-c08655c;
-  --ca-a125211200.6: --ca-a125211200.6;
-  --ca-a255255255.58: --ca-a255255255.58;
-  --ca-a13148136.3-1: --ca-a13148136.3-1;
-  --ca-a255255255.02: --ca-a255255255.02;
-  --ca-a13148136.25-2: --ca-a13148136.25-2;
+  #e5e5eb: --c-ce5e5eb;
+  rgba(255,255,255,.08): --ca-a255255255.08;
+  #e8f0fe: --c-ce8f0fe;
+  rgba(0,0,0,.07): --ca-a000.07;
+  rgba(129, 140, 248, 0.2): --ca-a129140248.2;
+  rgba(8,10,18,.55): --ca-a81018.55;
+  rgba(13,148,136,.07): --ca-a13148136.07;
+  rgba(13, 148, 136,.07): --ca-a13148136.07-1;
+  rgba(255, 255, 255, 0.06): --ca-a255255255.06;
+  #5eead4: --c-c5eead4;
+  rgba(0,0,0,.38): --ca-a000.38;
+  rgba(13, 148, 136, 0.4): --ca-a13148136.4;
+  #fafaf7: --c-cfafaf7;
+  #f1f5f9: --c-cf1f5f9;
+  #ccc: --c-ccccccc;
+  rgba(220,38,38,0.25): --ca-a2203838.25;
+  rgba(13,148,136,.4): --ca-a13148136.4-1;
+  rgba(255,255,255,.74): --ca-a255255255.74;
+  #424245: --c-grey-carbon;
+  rgba(0,0,0,.08): --ca-a000.08;
+  #d2d2d7: --c-grey-line;
+  rgba(0,0,0,.45): --ca-a000.45;
+  rgba(13, 148, 136, 0.2): --ca-a13148136.2;
+  rgba(6,10,24,.97): --ca-a61024.97;
+  rgba(139,92,246,.25): --ca-a13992246.25;
+  rgba(255,255,255,.6): --ca-a255255255.6;
+  #0e9e90: --c-c0e9e90;
+  #a7e8df: --c-ca7e8df;
+  rgba(34,197,94,.12): --ca-a3419794.12;
+  rgba(255,255,255,.26): --ca-a255255255.26;
+  rgba(0,0,0,.35): --ca-a000.35;
+  #9ca3af: --c-c9ca3af;
+  rgba(255,255,255,.8): --ca-a255255255.8;
+  rgba(153,226,208,.75): --ca-a153226208.75;
+  rgba(129, 140, 248, 0.35): --ca-a129140248.35;
+  rgba(0,0,0,.16): --ca-a000.16;
+  #991b1b: --c-c991b1b;
+  rgba(0,0,0,.30): --ca-a000.3;
+  rgba(13, 148, 136, 0.25): --ca-a13148136.25;
+  rgba(255,255,255,.68): --ca-a255255255.68;
+  rgba(20,24,34,.42): --ca-a202434.42;
+  rgba(148,163,184,.14): --ca-a148163184.14;
+  rgba(148, 163, 184, 0.22): --ca-a148163184.22;
+  #d1d5db: --c-cd1d5db;
+  rgba(127,127,127,.12): --ca-a127127127.12;
+  rgba(127,127,127,.14): --ca-a127127127.14;
+  #11131a: --c-navy-deep;
+  rgba(13, 148, 136,.18): --ca-a13148136.18;
+  rgba(13, 148, 136, 0.15): --ca-a13148136.15;
+  #fcfcfb: --c-cfcfcfb;
+  #64748b: --c-c64748b;
+  #a9b6cc: --c-ca9b6cc;
+  rgba(0,0,0,.44): --ca-a000.44;
+  rgba(13,148,136,.22): --ca-a13148136.22;
+  rgba(234,179,8,.18): --ca-a2341798.18;
+  #5b6b7d: --c-c5b6b7d;
+  rgba(0,0,0,.05): --ca-a000.05;
+  rgba(0,0,0,.78): --ca-a000.78;
+  rgba(255,255,255,.82): --ca-a255255255.82;
+  rgba(255,255,255,.18): --ca-a255255255.18;
+  #475569: --c-c475569;
+  rgba(33,134,130,.16): --ca-a33134130.16;
+  rgba(13,148,136,.5): --ca-a13148136.5;
+  rgba(255,255,255,.76): --ca-a255255255.76;
+  rgba(13,148,136,.2): --ca-a13148136.2-1;
+  rgba(15, 23, 42, 0.14): --ca-a152342.14;
+  #e2e8f0: --c-mist;
+  #cbd5e1: --c-ccbd5e1;
+  #0a0e1a: --c-c0a0e1a;
+  rgba(0,0,0,.86): --ca-a000.86;
+  rgba(0,0,0,.12): --ca-a000.12;
+  #22c55e: --c-c22c55e;
+  rgba(0,0,0,.18): --ca-a000.18;
+  #d65a4a: --c-cd65a4a;
+  rgba(11, 26, 32, .10): --ca-a112632.1;
+  rgba(0,0,0,.06): --ca-a000.06;
+  #6d28d9: --c-c6d28d9;
+  rgba(11,122,112,.34): --ca-a11122112.34;
+  #38bdf8: --c-c38bdf8;
+  #edebe4: --c-cedebe4;
+  rgba(13, 148, 136,.10): --ca-a13148136.1;
+  #ffffff: --c-white-1;
+  #f4f6fa: --c-cf4f6fa;
+  #1d1d1f: --c-grey-ink;
+  #f7f7f4: --c-cf7f7f4;
+  rgba(13,148,136,.16): --ca-a13148136.16;
+  #166534: --c-c166534;
+  #0a7a72: --c-c0a7a72;
+  rgba(255,255,255,.14): --ca-a255255255.14-1;
+  rgba(34,197,94,.18): --ca-a3419794.18;
+  rgba(13,148,136,.18): --ca-a13148136.18-1;
+  #dad7ce: --c-cdad7ce;
+  rgba(15,23,42,0.10): --ca-a152342.1;
+  #7a5b14: --c-c7a5b14;
+  rgba(13,148,136,.12): --ca-a13148136.12;
+  rgba(13, 148, 136, 0.05): --ca-a13148136.05;
+  rgba(0,0,0,.55): --ca-a000.55;
+  rgba(13,148,136,.6): --ca-a13148136.6;
+  rgba(15,23,42,0.08): --ca-a152342.08;
+  rgba(255,255,255,.1): --ca-a255255255.1;
+  #242733: --c-carbon;
+  rgba(20, 184, 166, 0.22): --ca-a20184166.22;
+  #f0fdf9: --c-cf0fdf9;
+  rgba(148, 163, 184, 0.35): --ca-a148163184.35;
+  #f0f4f8: --c-cf0f4f8;
+  rgba(239,68,68,.12): --ca-a2396868.12;
+  rgba(212,168,67,0.35): --ca-a21216867.35;
+  #111c33: --c-navy-2;
+  rgba(139,92,246,.12): --ca-a13992246.12;
+  rgba(13,148,136,.25): --ca-a13148136.25-1;
+  #fde8eb: --c-cfde8eb;
+  rgba(13,148,136,.36): --ca-a13148136.36;
+  #334155: --c-c334155;
+  #0a6b62: --c-c0a6b62;
+  rgba(120,120,128,.18): --ca-a120120128.18;
+  #eef1f6: --c-grey-mist;
+  rgba(255, 255, 255, 0.75): --ca-a255255255.75;
+  rgba(255,255,255,.45): --ca-a255255255.45;
+  #134e4a: --c-c134e4a;
+  rgba(13,148,136,.55): --ca-a13148136.55;
+  rgba(13, 148, 136, 0.12): --ca-a13148136.12-1;
+  #7fe3d8: --c-c7fe3d8;
+  rgba(56,189,248,0.3): --ca-a56189248.3;
+  rgba(13,148,136,.14): --ca-a13148136.14;
+  #e8e8ed: --c-ce8e8ed;
+  rgba(255, 255, 255, 0.05): --ca-a255255255.05;
+  #0b5d55: --c-c0b5d55;
+  #14b8a6: --c-aqua;
+  #0b1220: --c-navy;
+  rgba(255,255,255,.10): --ca-a255255255.1-1;
+  rgba(13, 148, 136, 0.14): --ca-a13148136.14-1;
+  #263a52: --c-c263a52;
+  #0f5132: --c-c0f5132;
+  rgba(33,134,130,.32): --ca-a33134130.32;
+  rgba(13,148,136,.34): --ca-a13148136.34;
+  rgba(255,255,255,.35): --ca-a255255255.35;
+  #86868b: --c-grey-muted;
+  #fdf3e0: --c-cfdf3e0;
+  rgba(255, 255, 255, .92): --ca-a255255255.92;
+  rgba(13,148,136,.1): --ca-a13148136.1-1;
+  #15803d: --c-c15803d;
+  rgba(0,0,0,.5): --ca-a000.5;
+  #111: --c-c111111;
+  #a5b4fc: --c-violet-soft;
+  rgba(255,255,255,.16): --ca-a255255255.16;
+  rgba(255,255,255,.72): --ca-a255255255.72;
+  #0b7a70: --c-teal-deep;
+  #04120f: --c-forest;
+  rgba(148,163,184,.2): --ca-a148163184.2;
+  #6e6e73: --c-grey-60;
+  #0c4a6e: --c-c0c4a6e;
+  rgba(13, 148, 136, 0.08): --ca-a13148136.08;
+  rgba(255,255,255,.03): --ca-a255255255.03;
+  #e5e5ea: --c-ce5e5ea;
+  rgba(255,255,255,.2): --ca-a255255255.2;
+  rgba(13,148,136,.09): --ca-a13148136.09;
+  #9aa3b2: --c-grey-slate;
+  rgba(232, 121, 249, 0.14): --ca-a232121249.14;
+  #0f172a: --c-c0f172a;
+  #92400e: --c-c92400e;
+  rgba(0,0,0,.22): --ca-a000.22;
+  rgba(255,255,255,.7): --ca-a255255255.7;
+  #94a3b8: --c-c94a3b8;
+  #e8f5f3: --c-ce8f5f3;
+  #3a3a3c: --c-c3a3a3c;
+  rgba(255,255,255,.06): --ca-a255255255.06-1;
+  #060b18: --c-night;
+  rgba(6,10,24,.96): --ca-a61024.96;
+  rgba(255, 255, 255, .75): --ca-a255255255.75-1;
+  rgba(0,0,0,.04): --ca-a000.04;
+  rgba(0,0,0,.09): --ca-a000.09;
+  rgba(125,211,200,.35): --ca-a125211200.35;
+  rgba(232,108,90,0.25): --ca-a23210890.25;
+  rgba(255,255,255,0.85): --ca-a255255255.85;
+  #5a5852: --c-ink-soft;
+  #26251e: --c-ink;
+  #30d158: --c-c30d158;
+  rgba(13,148,136,.08): --ca-a13148136.08-1;
+  rgba(13, 148, 136,.3): --ca-a13148136.3;
+  rgba(250, 250, 249, 0.92): --ca-a250250249.92;
+  rgba(20, 184, 166, 0.14): --ca-a20184166.14;
+  #e0e0e5: --c-grey-line2;
+  rgba(56, 189, 248, 0.22): --ca-a56189248.22;
+  rgba(13,148,136,.15): --ca-a13148136.15-1;
+  rgba(255,255,255,.04): --ca-a255255255.04;
+  rgba(13,148,136,.35): --ca-a13148136.35;
+  rgba(6,10,24,.99): --ca-a61024.99;
+  #08655c: --c-c08655c;
+  rgba(125,211,200,.6): --ca-a125211200.6;
+  rgba(255,255,255,.58): --ca-a255255255.58;
+  rgba(13,148,136,.30): --ca-a13148136.3-1;
+  rgba(255, 255, 255, 0.02): --ca-a255255255.02;
+  rgba(13,148,136,0.25): --ca-a13148136.25-2;
 
-  --paper-warm: --c-whiteDF9;
+  --paper-warm: #FFFDF9;
   --white-soft: #FBFBFA;}
-pre, .code-block { background: --c-c1e1e2e !important; color: --c-ccdd6f4 !important; }
-.article pre, .post pre { background: --c-c1e1e2e !important; color: --c-ccdd6f4 !important; }
-.article pre code, .post pre code, pre code { background: none !important; color: --c-ccdd6f4 !important; }
-.article code, .post code, article code { background: --c-cedebe4 !important; color: --c-c334155 !important; }
-.pill.active { color: --c-white-1 !important; }
+pre, .code-block { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre, .post pre { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre code, .post pre code, pre code { background: none !important; color: #CDD6F4 !important; }
+.article code, .post code, article code { background: #EDEBE4 !important; color: #334155 !important; }
+.pill.active { color: #FFFFFF !important; }
 .btn-primary, .teams-btn.primary, .m2f-primary, .m2f-btn.m2f-primary,
 .tpm-nav button.wps-open-finder, .pill.primary, .cta.primary {
-  background: --c-teal-deep !important;
-  border-color: --c-teal-deep !important;
-  color: --c-white-1 !important;
+  background: #0B7A70 !important;
+  border-color: #0B7A70 !important;
+  color: #FFFFFF !important;
 }
-.legal-bar, .footer-bottom { color: --c-ink-soft !important; }
+.legal-bar, .footer-bottom { color: #5A5852 !important; }
 
 /* Dark-shell text that survived on light ground */
 .desk-hero, .desk-hero p, .desk-hero .lead, #desk-status, .desk-hero h1 {
-  color: var(--ink,--c-ink) !important;
+  color: var(--ink,#26251E) !important;
 }
-.desk-hero .lead, .desk-hero p { color: var(--ink-soft,--c-ink-soft) !important; }
+.desk-hero .lead, .desk-hero p { color: var(--ink-soft,#5A5852) !important; }
 /* Legacy dark nav on one blog page -> light theme */
-.nav { background: var(--ground,--c-cf7f7f4) !important; border-bottom: 4px solid var(--line,--c-ce6e5e0) !important; }
-.nav-logo, .nav-links a, .nav-burger { color: var(--ink,--c-ink) !important; }
-.nav-links a:hover { color: var(--signal,--c-c0a7a72) !important; }
+.nav { background: var(--ground,#F7F7F4) !important; border-bottom: 1px solid var(--line,#E6E5E0) !important; }
+.nav-logo, .nav-links a, .nav-burger { color: var(--ink,#26251E) !important; }
+.nav-links a:hover { color: var(--signal,#0A7A72) !important; }
 /* AI-directory action buttons */
 #dir-ai-btn, #dir-submit-btn, .dir-ai-btn, .dir-submit-btn {
-  background: --c-teal-deep !important; color: --c-white-1 !important; border-color: --c-teal-deep !important;
+  background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important;
 }
-.tpm-nav button.wps-open-finder { background: --c-teal-deep !important; color: --c-white-1 !important; border-color: --c-teal-deep !important; }
+.tpm-nav button.wps-open-finder { background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important; }
 
 /* ============================================================
    PLAIN <header> BANDS — legacy pages shipped a black header
@@ -1419,17 +1419,17 @@ pre, .code-block { background: --c-c1e1e2e !important; color: --c-ccdd6f4 !impor
    any header that is not an intentional dark hero band.
    ============================================================ */
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) {
-  background: var(--ground, --c-cf7f7f4) !important;
-  color: var(--ink, --c-ink) !important;
+  background: var(--ground, #F7F7F4) !important;
+  color: var(--ink, #26251E) !important;
 }
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h1,
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h2,
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h3 {
-  color: var(--ink, --c-ink) !important;
+  color: var(--ink, #26251E) !important;
 }
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) .lead,
 header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) p {
-  color: var(--ink-soft, --c-ink-soft) !important;
+  color: var(--ink-soft, #5A5852) !important;
 }
 
 /* ============================================================
@@ -1440,50 +1440,50 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
    ============================================================ */
 .pay-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, minmax(0, 1fr)));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 16px;
   margin-top: 20px;
 }
 .pay-card {
-  background: --c-white-1;
-  border: 1px solid --c-cdad7ce;
+  background: #FFFFFF;
+  border: 1px solid #DAD7CE;
   border-radius: 14px;
-  padding: 16px 16px;
-  box-shadow: 0 1px 3px --ca-a112632.1;
+  padding: 18px 16px;
+  box-shadow: 0 1px 3px rgba(11, 26, 32, .10);
 }
 .pay-card-title {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.35;
   margin: 0 0 8px;
-  color: --c-ink !important;
-  -webkit-text-fill-color: --c-ink !important;
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
 }
 .pay-card-body {
   font-size: .9rem;
   line-height: 1.6;
   margin: 0;
-  color: --c-ink-soft !important;
-  -webkit-text-fill-color: --c-ink-soft !important;
+  color: #5A5852 !important;
+  -webkit-text-fill-color: #5A5852 !important;
 }
 .pay-card-body strong {
-  color: --c-ink !important;
-  -webkit-text-fill-color: --c-ink !important;
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
 }
 
 /* Banner-level copy stays on the teal band, so it keeps white ink - but at
    full strength it clears AA (the old .85 alpha measured 4.24:1). */
 .pay-banner > p {
-  color: --c-white-1 !important;
-  -webkit-text-fill-color: --c-white-1 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   opacity: 1 !important;
 }
 .pay-note {
   font-size: .85rem;
   line-height: 1.6;
   margin-top: 16px;
-  color: --ca-a255255255.92 !important;
-  -webkit-text-fill-color: --ca-a255255255.92 !important;
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
   opacity: 1 !important;
 }
 
@@ -1507,16 +1507,16 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
 .contact-panel h2,
 .contact-panel h3,
 .contact-panel h4 {
-  color: --c-white-1 !important;
-  -webkit-text-fill-color: --c-white-1 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
 .contact-panel p {
-  color: --ca-a255255255.92 !important;
-  -webkit-text-fill-color: --ca-a255255255.92 !important;
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
 }
 .contact-panel a {
-  color: --c-c7fe3d8 !important;
-  -webkit-text-fill-color: --c-c7fe3d8 !important;
+  color: #7FE3D8 !important;
+  -webkit-text-fill-color: #7FE3D8 !important;
 }
 
 /* .tp-badge: gradient teal chip - keep it white, never dark ink */
@@ -1527,25 +1527,25 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
 .tp-badge.ok,
 .tp-badge.warn,
 .tp-badge.bad {
-  color: --c-white-1 !important;
-  -webkit-text-fill-color: --c-white-1 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
 }
-.tp-badge.ok   { background: --c-c166534 !important; }
-.tp-badge.warn { background: --c-c92400e !important; }
-.tp-badge.bad  { background: --c-c991b1b !important; }
-.tp-badge.stub { background: --c-c475569 !important; }
-.tp-badge.external { background: --c-c6d28d9 !important; }
+.tp-badge.ok   { background: #166534 !important; }
+.tp-badge.warn { background: #92400E !important; }
+.tp-badge.bad  { background: #991B1B !important; }
+.tp-badge.stub { background: #475569 !important; }
+.tp-badge.external { background: #6D28D9 !important; }
 
 /* .lp-btn-white: a white/outline button used on the teal .lp-cta band.
    Must stay light - dark ink on teal was 1:1 (invisible). */
 .lp-btn-white {
-  color: --c-white-1 !important;
-  -webkit-text-fill-color: --c-white-1 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
   background: transparent !important;
-  border: 1px solid --ca-a255255255.75-1 !important;
+  border: 1px solid rgba(255, 255, 255, .75) !important;
 }
 .lp-btn-white:hover {
-  color: --c-white-1 !important;
-  background: --ca-a255255255.14 !important;
-  border-color: --c-white-1 !important;
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: #FFFFFF !important;
 }

@@ -40,7 +40,7 @@ a > .arrow, .arrow-link .arrow { margin-left: .35em; }
 
 /* ---- Floor 12: hero fits 1280x800 - cap hero chrome so the CTA stays in view ---- */
 .hero, .ads-hero, .lp-hero { scroll-margin-top: 0; }
-.ads-hero .ads-hero-cta, .lp-hero .cta { margin-top: 16px; }
+.ads-hero .ads-hero-cta, .lp-hero .cta { margin-top: 18px; }
 
 /* ---- Floor 7: reduced motion, content visible (craft.css already covers) ---- */
 

@@ -12,7 +12,7 @@
 .ads-header {
   background: var(--bg-light);
   padding: 20px 0;
-  border-bottom: 4px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
 }
 .ads-header .wrap {
   max-width: 1200px; margin: 0 auto; padding: 0 20px;
@@ -24,13 +24,13 @@
 }
 .ads-header .cta {
   display: inline-block; background: var(--primary); color: --c-white;
-  padding: 8px 20px; border-radius: 4px; text-decoration: none;
+  padding: 10px 20px; border-radius: 4px; text-decoration: none;
   font-weight: 600; transition: background .2s;
 }
 .ads-header .cta:hover { background: var(--primary-hover); }
 .ads-header .cta-secondary {
   background: transparent; color: var(--primary); border: 1px solid var(--primary);
-  padding: 8px 20px; border-radius: 4px; text-decoration: none;
+  padding: 10px 20px; border-radius: 4px; text-decoration: none;
   font-weight: 600; margin-left: 12px;
 }
 .ads-header .cta-secondary:hover { background: var(--primary); color: --c-white; }
@@ -57,7 +57,7 @@
 .proof-line {
   background: var(--bg-light); padding: 32px 20px; margin: 40px 0;
 }
-.proof-line .wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, minmax(0, 1fr))); gap: 24px; }
+.proof-line .wrap { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
 .proof-stat { text-align: center; }
 .proof-stat .num { font-size: 2.2rem; font-weight: 700; color: var(--primary); display: block; }
 .proof-stat .lbl { color: var(--muted); font-size: .85rem; margin-top: 4px; }
@@ -69,7 +69,7 @@
 .form-block .field { margin-bottom: 20px; }
 .form-block label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--ink); }
 .form-block input, .form-block select, .form-block textarea {
-  width: 100%; padding: 8px 12px; border: 1px solid --c-ccccccc; border-radius: 4px;
+  width: 100%; padding: 10px 12px; border: 1px solid --c-ccccccc; border-radius: 4px;
   font-size: 1rem; box-sizing: border-box;
 }
 .form-block textarea { min-height: 120px; resize: vertical; }
@@ -83,7 +83,7 @@
 }
 .form-block .microcopy {
   margin-top: 16px; font-size: .85rem; color: var(--muted);
-  display: flex; align-items: center; gap: 8px;
+  display: flex; align-items: center; gap: 6px;
 }
 .form-block .microcopy span { color: var(--success); }
 
@@ -107,7 +107,7 @@
 }
 #ads-sticky-cta .sticky-cta-link { color: --c-white; text-decoration: underline; margin-right: 12px; }
 #ads-sticky-cta .sticky-cta-btn { background: --c-white; color: var(--primary); border: none;
-  padding: 8px 12px; border-radius: 4px; font-weight: 600; margin-left: 12px; }
+  padding: 6px 12px; border-radius: 4px; font-weight: 600; margin-left: 12px; }
 
 /* --- Hidden gclid/UTM inputs --- */
 #ads-gclid, #ads-utm-source, #ads-utm-medium, #ads-utm-campaign {
@@ -134,60 +134,60 @@
   img, video, iframe { max-width: 100%; height: auto; }
   
   /* Grid stacking */
-  .proof-line .wrap { grid-template-columns: minmax(0, 1fr); }
+  .proof-line .wrap { grid-template-columns: 1fr; }
 }
 
 /* Mobile breakpoints */
 @media (max-width: 640px) {
   .ads-header { padding: 16px 0; }
-  .ads-header .wrap { padding: 0 16px; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .ads-header .wrap { padding: 0 14px; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .ads-header .brand { font-size: 1.25rem; }
-  .ads-header .cta { width: 100%; text-align: center; padding: 12px 16px; font-size: 14px; }
-  .ads-header .cta-secondary { width: 100%; text-align: center; padding: 12px 16px; font-size: 14px; margin-left: 0; }
+  .ads-header .cta { width: 100%; text-align: center; padding: 12px 18px; font-size: 14px; }
+  .ads-header .cta-secondary { width: 100%; text-align: center; padding: 12px 18px; font-size: 14px; margin-left: 0; }
   
-  .ads-hero { padding: 40px 16px; }
+  .ads-hero { padding: 40px 14px; }
   .ads-hero h1 { font-size: 1.75rem; line-height: 1.3; }
   .ads-hero p { font-size: 1rem; margin-bottom: 24px; }
   
-  .pain-cards { padding: 0 16px; margin: 24px auto 0; }
-  .pain-card { padding: 16px; margin-bottom: 16px; }
+  .pain-cards { padding: 0 14px; margin: 24px auto 0; }
+  .pain-card { padding: 18px; margin-bottom: 16px; }
   .pain-card h3 { font-size: 1.1rem; }
   .pain-card p { font-size: 15px; line-height: 1.6; }
   
-  .proof-line { padding: 24px 16px; margin: 24px 0; }
-  .proof-line .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .proof-line { padding: 24px 14px; margin: 24px 0; }
+  .proof-line .wrap { grid-template-columns: 1fr; gap: 16px; }
   .proof-stat .num { font-size: 1.75rem; }
   .proof-stat .lbl { font-size: 14px; }
   
-  .form-block { padding: 0 16px; margin: 24px auto 0; }
-  .form-block h2 { font-size: 1.3rem; margin-bottom: 16px; }
+  .form-block { padding: 0 14px; margin: 24px auto 0; }
+  .form-block h2 { font-size: 1.3rem; margin-bottom: 18px; }
   .form-block form { padding: 20px 16px; }
   .form-block .field { margin-bottom: 16px; }
   .form-block label { font-size: 15px; margin-bottom: 8px; }
   .form-block input, .form-block select, .form-block textarea {
-    min-height: 44px; padding: 12px 16px; font-size: 16px; border-radius: 8px;
+    min-height: 44px; padding: 12px 14px; font-size: 16px; border-radius: 8px;
   }
   .form-block textarea { min-height: 120px; }
-  .form-block .cta { width: 100%; min-height: 48px; padding: 16px; font-size: 16px; margin-top: 20px; }
+  .form-block .cta { width: 100%; min-height: 48px; padding: 14px; font-size: 16px; margin-top: 20px; }
   .form-block .fallback-links { flex-direction: column; gap: 12px; align-items: center; }
-  .form-block .fallback-links a { font-size: 15px; padding: 8px 0; display: inline-block; min-height: 44px; }
+  .form-block .fallback-links a { font-size: 15px; padding: 10px 0; display: inline-block; min-height: 44px; }
   .form-block .microcopy { font-size: 14px; justify-content: center; }
   
-  .faq-accordion { padding: 0 16px; }
-  .faq-accordion summary { min-height: 44px; padding: 16px 16px; font-size: 15px; }
+  .faq-accordion { padding: 0 14px; }
+  .faq-accordion summary { min-height: 44px; padding: 14px 16px; font-size: 15px; }
   .faq-accordion summary::after { font-size: 14px; }
-  .faq-accordion p { font-size: 15px; padding: 0 16px 16px; }
+  .faq-accordion p { font-size: 15px; padding: 0 16px 14px; }
   
-  #ads-sticky-cta { padding: 16px 16px; font-size: 14px; }
+  #ads-sticky-cta { padding: 14px 16px; font-size: 14px; }
   #ads-sticky-cta .sticky-cta-link { margin-right: 8px; }
-  #ads-sticky-cta .sticky-cta-btn { min-height: 44px; padding: 8px 16px; font-size: 14px; }
+  #ads-sticky-cta .sticky-cta-btn { min-height: 44px; padding: 10px 16px; font-size: 14px; }
 }
 
 @media (max-width: 480px) {
   .wrap { padding: 0 12px; }
   .ads-header .wrap { padding: 0 12px; }
   .ads-header .brand { font-size: 1.1rem; }
-  .ads-header .cta, .ads-header .cta-secondary { padding: 8px 16px; font-size: 13px; }
+  .ads-header .cta, .ads-header .cta-secondary { padding: 10px 16px; font-size: 13px; }
   
   .ads-hero { padding: 32px 12px; }
   .ads-hero h1 { font-size: 1.5rem; }
@@ -203,40 +203,40 @@
   .proof-stat .lbl { font-size: 13px; }
   
   .form-block { padding: 0 12px; }
-  .form-block form { padding: 16px 16px; }
+  .form-block form { padding: 18px 14px; }
   .form-block input, .form-block select, .form-block textarea {
-    padding: 8px 12px; font-size: 15px;
+    padding: 10px 12px; font-size: 15px;
   }
   .form-block .cta { padding: 12px; font-size: 15px; }
   .form-block .fallback-links a { font-size: 14px; }
   .form-block .microcopy { font-size: 13px; }
   
-  .faq-accordion summary { padding: 12px 16px; font-size: 14px; }
-  .faq-accordion p { font-size: 14px; padding: 0 16px 12px; }
+  .faq-accordion summary { padding: 12px 14px; font-size: 14px; }
+  .faq-accordion p { font-size: 14px; padding: 0 14px 12px; }
   
-  #ads-sticky-cta { padding: 12px 16px; font-size: 13px; }
-  #ads-sticky-cta .sticky-cta-btn { padding: 8px 16px; font-size: 13px; }
+  #ads-sticky-cta { padding: 12px 14px; font-size: 13px; }
+  #ads-sticky-cta .sticky-cta-btn { padding: 8px 14px; font-size: 13px; }
 }
 
 @media (max-width: 375px) {
-  .wrap { padding: 0 8px; }
-  .ads-header .wrap { padding: 0 8px; }
+  .wrap { padding: 0 10px; }
+  .ads-header .wrap { padding: 0 10px; }
   .ads-header .brand { font-size: 1rem; }
-  .ads-header .cta, .ads-header .cta-secondary { padding: 8px 16px; font-size: 12px; }
+  .ads-header .cta, .ads-header .cta-secondary { padding: 10px 14px; font-size: 12px; }
   
-  .ads-hero { padding: 28px 8px; }
+  .ads-hero { padding: 28px 10px; }
   .ads-hero h1 { font-size: 1.35rem; }
   .ads-hero p { font-size: 0.9rem; }
   
-  .pain-card { padding: 16px; }
-  .proof-line { padding: 16px 8px; }
+  .pain-card { padding: 14px; }
+  .proof-line { padding: 18px 10px; }
   .proof-stat .num { font-size: 1.4rem; }
   
   .form-block form { padding: 16px 12px; }
   .form-block input, .form-block select, .form-block textarea {
-    padding: 8px 8px; font-size: 14px;
+    padding: 10px 10px; font-size: 14px;
   }
-  .form-block .cta { padding: 8px; font-size: 14px; }
+  .form-block .cta { padding: 10px; font-size: 14px; }
 }
 
 /* Table scrolling for any tables */
@@ -247,7 +247,7 @@
 /* Enhanced: pain-cards as 3-column grid on desktop */
 .pain-cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: stretch;
 }

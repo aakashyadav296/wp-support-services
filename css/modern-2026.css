@@ -112,8 +112,8 @@
 .m26-eyebrow {
   font-size: var(--m26-t-step--1);
   font-weight: 700;
-  letter-spacing: normal;
-  text-transform:none;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   font-variation-settings: "wght" 700;
   color: var(--m26-brand);
 }
@@ -121,9 +121,9 @@
 /* ------------------------------------------------------------ 02 bento */
 .m26-bento {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   grid-auto-rows: minmax(120px, auto);
-  gap: 16px;
+  gap: 14px;
 }
 .m26-card {
   position: relative;
@@ -134,10 +134,10 @@
   background:
     linear-gradient(180deg, color-mix(in oklab, white 92%, transparent), color-mix(in oklab, white 78%, transparent));
   box-shadow: var(--m26-e1);
-  padding: clamp(16px, 2.2vw, 28px);
+  padding: clamp(18px, 2.2vw, 28px);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   transition: transform var(--m26-dur-2) var(--m26-spring), box-shadow var(--m26-dur-2) var(--m26-out),
               border-color var(--m26-dur-2) var(--m26-out);
 }
@@ -152,7 +152,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 4px;
+  padding: 1px;
   background: linear-gradient(120deg, color-mix(in oklab, white 80%, transparent), transparent 40%);
   -webkit-mask: linear-gradient(--c-black 0 0) content-box, linear-gradient(--c-black 0 0);
   -webkit-mask-composite: xor;
@@ -195,12 +195,12 @@
 .m26-card--glass::after { background: linear-gradient(120deg, --ca-a255255255.75, transparent 45%); }
 
 @media (max-width: 1080px) {
-  .m26-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .m26-bento { grid-template-columns: repeat(4, 1fr); }
   .m26-card--hero { grid-column: span 4; grid-row: span 1; }
   .m26-card--tall, .m26-card--wide, .m26-card--sm { grid-column: span 2; grid-row: span 1; }
 }
 @media (max-width: 640px) {
-  .m26-bento { grid-template-columns: minmax(0, 1fr); }
+  .m26-bento { grid-template-columns: 1fr; }
   .m26-card--hero, .m26-card--tall, .m26-card--wide, .m26-card--sm { grid-column: span 1; grid-row: span 1; }
 }
 
@@ -333,8 +333,8 @@
 .m26-chip {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
+  gap: 6px;
+  padding: 5px 11px;
   border-radius: 999px;
   border: 1px solid var(--m26-hairline);
   background: color-mix(in oklab, var(--m26-paper) 80%, transparent);
@@ -352,7 +352,7 @@
 .m26-chip--warn { border-color: color-mix(in oklab, var(--m26-warn) 45%, transparent); background: color-mix(in oklab, var(--m26-warn) 12%, transparent); color: var(--m26-warn); }
 .m26-chip--bad { border-color: color-mix(in oklab, var(--m26-bad) 45%, transparent); background: color-mix(in oklab, var(--m26-bad) 12%, transparent); color: var(--m26-bad); }
 
-.m26-hr { border: 0; border-top: 4px solid var(--m26-hairline); margin: 20px 0; }
+.m26-hr { border: 0; border-top: 1px solid var(--m26-hairline); margin: 20px 0; }
 
 /* ------------------------------------------------- 08 magnetic CTAs */
 /* The JS (logo-3d.js → TPM2026.magnetic) sets an inline transform; this
@@ -375,7 +375,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 13px 24px;
   border-radius: 999px;
   font-size: var(--m26-t-step-0);
   font-weight: 600;

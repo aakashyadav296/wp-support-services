@@ -91,7 +91,7 @@ p, li, .lead {
 .nav-meta, .meta, .kicker, .caption, small {
   font-size: 0.8125rem;              /* 13px */
   line-height: 1.35;
-  letter-spacing: normal;
+  letter-spacing: 0.005em;
   color: var(--text-dim);
 }
 
@@ -120,7 +120,7 @@ section.ly-airy { padding-block: var(--mood-airy); }
 
 /* hero: composed for the viewport, never a hole on tall phones */
 .hero, .ads-hero, .lp-hero {
-  min-height: auto;                  /* no minmax(0, 1fr) row stretching on tall phones */
+  min-height: auto;                  /* no 1fr row stretching on tall phones */
 }
 
 /* Asymmetric pair: text on lines 1-7, media 8-12, staggered vertically */
@@ -147,7 +147,7 @@ section.ly-airy { padding-block: var(--mood-airy); }
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--gutter);
-  border-top: 4px solid var(--border);
+  border-top: 1px solid var(--border);
 }
 .fact-row .fact { padding-top: 16px; }
 .fact-row .fact b {
@@ -287,7 +287,7 @@ a[class*='arrow']:hover svg {
 
 /* skip link: first tab stop, in the accent, never a mystery.
    Hidden by clipping, never by a negative offset: left:-9999px is an RTL trap
-   that adds ~10,0px of scrollable overflow under dir="rtl". */
+   that adds ~10,000px of scrollable overflow under dir="rtl". */
 .skip-link {
   position: absolute;
   left: 0;
@@ -307,7 +307,7 @@ a[class*='arrow']:hover svg {
   top: 0;
   width: auto;
   height: auto;
-  padding: 12px 16px;
+  padding: 12px 18px;
   margin: 0;
   overflow: visible;
   clip: auto;
@@ -346,7 +346,7 @@ a[class*='arrow']:hover svg {
 /* ---------- 7. MOBILE COMPOSITION (390px) --------------------------------- */
 
 @media (max-width: 900px) {
-  .wrap.split { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .wrap.split { grid-template-columns: 1fr; gap: 28px; }
   .wrap.split > :first-child,
   .wrap.split > :last-child { grid-column: auto; }
   .statement { grid-column: 1 / -1; }
@@ -358,7 +358,7 @@ a[class*='arrow']:hover svg {
 
 @media (max-width: 640px) {
   h1, .hero h1, .page-header h1 { font-size: clamp(2rem, 8.6vw, 2.8rem); }
-  .fact-row { grid-template-columns: minmax(0, 1fr); }
+  .fact-row { grid-template-columns: 1fr; }
   /* cap display type growth on wide phones, keep it readable */
   .statement { font-size: 1.2rem; }
 }

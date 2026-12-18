@@ -33,7 +33,7 @@
 @keyframes artFloat { from { transform: translateY(0); } to { transform: translateY(-9px); } }
 
 /* ── category icon badge (service pages) ── */
-.wps-icon-badge { position: absolute; top: 20px; right: 24px; width: 72px; height: 72px;
+.wps-icon-badge { position: absolute; top: 20px; right: 26px; width: 72px; height: 72px;
   color: --c-aqua; opacity: .85; pointer-events: none; z-index: 1; }
 .wps-art-light + .wps-icon-badge, .wps-icon-badge.on-light { color: --c-teal-deep; }
 .wps-icon-badge svg { width: 100%; height: 100%; }
@@ -46,7 +46,7 @@
 @media (max-width:700px){ .wps-icon-badge{ display:none; } }
 
 /* ── image frames ── */
-.art-band { max-width: 980px; margin: 32px auto 0; }
+.art-band { max-width: 980px; margin: 34px auto 0; }
 .art-frame { position: relative; border-radius: 24px; overflow: hidden; background: --c-black;
   box-shadow: 0 24px 70px --ca-a000.45; transition: transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s ease; }
 .art-frame:hover { transform: translateY(-5px); box-shadow: 0 34px 90px --ca-a000.55; }
@@ -63,10 +63,10 @@
 @keyframes artKen { from { transform: scale(1) translate(0,0); } to { transform: scale(1.09) translate(-1.2%,-1%); } }
 
 /* ── floating glass chips over art ── */
-.art-chips { position: absolute; left: 20px; bottom: 16px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
+.art-chips { position: absolute; left: 20px; bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; z-index: 2; }
 .art-chip { backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%);
   background: --ca-a202434.42; border: 1px solid --ca-a255255255.26; color: --c-white;
-  font-size: 12px; font-weight: 500; padding: 8px 12px; border-radius: 980px; letter-spacing: normal;
+  font-size: 12px; font-weight: 500; padding: 7px 13px; border-radius: 980px; letter-spacing: .01em;
   animation: artFloat 6s ease-in-out infinite alternate; }
 .art-chip:nth-child(2) { animation-delay: .8s; }
 .art-chip:nth-child(3) { animation-delay: 1.6s; }
@@ -74,11 +74,11 @@
 .art-chips.right { left: auto; right: 20px; }
 
 /* ── gallery grid ── */
-.art-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.art-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
 .art-gallery .art-frame { aspect-ratio: 16 / 10; }
-.art-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 32px; align-items: center; margin-top: 40px; }
+.art-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; margin-top: 38px; }
 .art-split .art-frame { aspect-ratio: 16 / 10; }
-@media (max-width: 834px) { .art-gallery { grid-template-columns: minmax(0, 1fr); } .art-split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 834px) { .art-gallery { grid-template-columns: 1fr; } .art-split { grid-template-columns: 1fr; } }
 
 /* ── animated section divider ── */
 .art-divider { height: 1px; border: 0; margin: 0;
@@ -95,12 +95,12 @@
 }
 
 /* ── pure-CSS 3D cube (technology sections) ── */
-.art-cube-scene { perspective: 900px; width: 190px; height: 190px; margin: 32px auto 0; }
+.art-cube-scene { perspective: 900px; width: 190px; height: 190px; margin: 30px auto 0; }
 .art-cube { width: 100%; height: 100%; position: relative; transform-style: preserve-3d;
   animation: artCubeSpin 18s linear infinite; }
 .art-cube .f { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   border: 1px solid --ca-a13148136.55; background: --ca-a13148136.08-1; color: --c-aqua;
-  font-size: 13px; font-weight: 600; letter-spacing: normal; border-radius: 12px;
+  font-size: 13px; font-weight: 600; letter-spacing: .07em; border-radius: 12px;
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
 .art-cube .front  { transform: rotateY(  0deg) translateZ(95px); }
 .art-cube .back   { transform: rotateY(180deg) translateZ(95px); }

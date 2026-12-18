@@ -1,45 +1,45 @@
 /* Blog index: controls, pills, cards with read-time + foot row, pager. */
-.breadcrumb{font-size:13px;color:var(--text-muted,--c-grey-60);margin-bottom:16px}
+.breadcrumb{font-size:13px;color:var(--text-muted,--c-grey-60);margin-bottom:14px}
 .breadcrumb a{color:var(--accent,--c-teal);text-decoration:none}
-.blog-controls{display:flex;flex-direction:column;gap:16px;margin-bottom:8px}
+.blog-controls{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
 .blog-search{width:100%;box-sizing:border-box;padding:12px 16px;font-size:1rem;border:1px solid var(--border,--c-grey-line);border-radius:12px;background:--c-white;color:inherit}
 .blog-search:focus{outline:2px solid var(--accent,--c-teal);outline-offset:1px}
 .bpills{display:flex;flex-wrap:wrap;gap:8px}
 .bpill{border:1px solid var(--border,--c-grey-line);background:--c-white;border-radius:980px;padding:8px 16px;font-size:14px;cursor:pointer;color:inherit;transition:border-color .15s ease,background-color .15s ease}
 .bpill:hover{border-color:var(--accent,--c-teal)}
 .bpill.active{background:var(--accent,--c-teal);border-color:var(--accent,--c-teal);color:--c-white}
-.bcount{opacity:.65;font-size:12px;margin-left:4px}
-.blog-count{font-size:13px;color:var(--text-muted,--c-grey-60);margin:8px 4px 16px}
-.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bcount{opacity:.65;font-size:12px;margin-left:2px}
+.blog-count{font-size:13px;color:var(--text-muted,--c-grey-60);margin:10px 2px 16px}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .blog-card{border:1px solid var(--border,--c-grey-line);border-radius:18px;background:--c-white;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease}
 .blog-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px --ca-a000.09}
-.blog-body{padding:24px;display:flex;flex-direction:column;height:100%}
-.blog-meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.blog-body{padding:22px;display:flex;flex-direction:column;height:100%}
+.blog-meta-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .blog-tag{font-size:12px;color:var(--accent,--c-teal);font-weight:600}
 .blog-read{font-size:12px;color:var(--text-muted,--c-grey-60)}
 .blog-card h3{font-size:18px;line-height:1.3;margin:0 0 8px}
 .blog-card h3 a{color:inherit;text-decoration:none}
 .blog-card h3 a:hover{color:var(--accent,--c-teal)}
-.blog-card p{font-size:14px;line-height:1.55;color:var(--text-muted,--c-grey-60);margin:0 0 16px}
-.blog-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:4px solid var(--border,--c-ce8e8ed);padding-top:12px}
+.blog-card p{font-size:14px;line-height:1.55;color:var(--text-muted,--c-grey-60);margin:0 0 14px}
+.blog-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--border,--c-ce8e8ed);padding-top:12px}
 .blog-date{font-size:12px;color:var(--text-muted,--c-grey-60)}
 .blog-link{font-size:14px;color:var(--accent,--c-teal);font-weight:600;text-decoration:none}
-.blog-pager{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:32px;flex-wrap:wrap}
-.bpage{border:1px solid var(--border,--c-grey-line);background:--c-white;border-radius:980px;padding:8px 16px;font-size:14px;cursor:pointer;color:inherit}
+.blog-pager{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:32px;flex-wrap:wrap}
+.bpage{border:1px solid var(--border,--c-grey-line);background:--c-white;border-radius:980px;padding:9px 18px;font-size:14px;cursor:pointer;color:inherit}
 .bpage:hover:not(:disabled){border-color:var(--accent,--c-teal)}
 .bpage:disabled{opacity:.65;cursor:default}
-.bpage-nums{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.bnum{border:1px solid var(--border,--c-grey-line);background:--c-white;border-radius:10px;min-width:36px;padding:8px 8px;font-size:14px;cursor:pointer;color:inherit}
+.bpage-nums{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.bnum{border:1px solid var(--border,--c-grey-line);background:--c-white;border-radius:10px;min-width:36px;padding:8px 10px;font-size:14px;cursor:pointer;color:inherit}
 .bnum.active{background:var(--accent,--c-teal);border-color:var(--accent,--c-teal);color:--c-white}
 .blog-empty{text-align:center;padding:40px 0;color:var(--text-muted,--c-grey-60)}
 @media (max-width:900px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.blog-grid{grid-template-columns:minmax(0, 1fr)}.bpills{gap:8px}.bpill{padding:8px 12px;font-size:13px}}
+@media (max-width:600px){.blog-grid{grid-template-columns:1fr}.bpills{gap:6px}.bpill{padding:7px 13px;font-size:13px}}
 /* ── 505-page audit fixes ─────────────────────────────────────────────────
    RC-5: a wide <table> pushed blog/wordpress-speed-optimization to
    scrollWidth 451 at 390px — tables scroll inside their column instead. */
 .post table,.prose table,.post-body table{display:block;overflow-x:auto;max-width:100%}
 /* RC-7: the two CTA buttons sat 3.9px apart (<8px touch spacing). */
-.cta-box p .btn,.cta-box p .teams-btn{margin-left:8px}
+.cta-box p .btn,.cta-box p .teams-btn{margin-left:10px}
 .cta-box p .btn:first-child,.cta-box p .teams-btn:first-child{margin-left:0}
 /* RC-8: pagination buttons were 36px wide, 6px apart. */
 .bnum{min-width:40px;min-height:40px}
@@ -66,66 +66,66 @@
   img, video, iframe { max-width: 100%; height: auto; }
   
   /* Grid stacking */
-  .blog-grid { grid-template-columns: minmax(0, 1fr); }
+  .blog-grid { grid-template-columns: 1fr; }
 }
 
 /* Tablet breakpoints */
 @media (max-width: 900px) {
-  .blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 /* Mobile breakpoints */
 @media (max-width: 600px) {
   .bpills { gap: 8px; }
-  .bpill { padding: 8px 16px; font-size: 14px; min-height: 40px; }
-  .blog-search { padding: 16px 16px; font-size: 16px; }
+  .bpill { padding: 8px 14px; font-size: 14px; min-height: 40px; }
+  .blog-search { padding: 14px 16px; font-size: 16px; }
   
-  .blog-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .blog-grid { grid-template-columns: 1fr; gap: 16px; }
   .blog-card { border-radius: 14px; }
-  .blog-body { padding: 16px; }
-  .blog-meta-row { gap: 8px; margin-bottom: 8px; }
+  .blog-body { padding: 18px; }
+  .blog-meta-row { gap: 8px; margin-bottom: 10px; }
   .blog-tag { font-size: 12px; }
   .blog-read { font-size: 12px; }
   .blog-card h3 { font-size: 17px; }
   .blog-card p { font-size: 15px; line-height: 1.6; }
-  .blog-foot { gap: 8px; padding-top: 8px; }
+  .blog-foot { gap: 8px; padding-top: 10px; }
   .blog-date { font-size: 12px; }
   .blog-link { font-size: 15px; min-height: 44px; padding: 8px 0; display: inline-flex; align-items: center; }
   
   .blog-pager { gap: 8px; }
-  .bpage { min-height: 44px; padding: 8px 16px; font-size: 15px; }
-  .bnum { min-width: 44px; min-height: 44px; padding: 8px 12px; font-size: 15px; }
+  .bpage { min-height: 44px; padding: 10px 16px; font-size: 15px; }
+  .bnum { min-width: 44px; min-height: 44px; padding: 10px 12px; font-size: 15px; }
   #bpage-nums { gap: 8px; }
 }
 
 @media (max-width: 480px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 14px; }
   .breadcrumb { font-size: 13px; margin-bottom: 12px; }
   .blog-controls { gap: 12px; }
-  .blog-search { padding: 12px 16px; font-size: 15px; }
-  .bpills { gap: 8px; }
-  .bpill { padding: 8px 12px; font-size: 13px; }
+  .blog-search { padding: 12px 14px; font-size: 15px; }
+  .bpills { gap: 6px; }
+  .bpill { padding: 7px 12px; font-size: 13px; }
   .bcount { font-size: 11px; }
-  .blog-count { font-size: 12px; margin: 8px 0 16px; }
-  .blog-grid { gap: 16px; }
+  .blog-count { font-size: 12px; margin: 8px 0 14px; }
+  .blog-grid { gap: 14px; }
   .blog-body { padding: 16px; }
   .blog-card h3 { font-size: 16px; }
   .blog-card p { font-size: 14px; }
   .blog-link { font-size: 14px; }
-  .bpage { padding: 8px 16px; font-size: 14px; }
-  .bnum { min-width: 40px; min-height: 40px; padding: 8px 8px; font-size: 14px; }
+  .bpage { padding: 8px 14px; font-size: 14px; }
+  .bnum { min-width: 40px; min-height: 40px; padding: 8px 10px; font-size: 14px; }
 }
 
 @media (max-width: 375px) {
   .container { padding: 0 12px; }
-  .blog-search { padding: 8px 12px; font-size: 14px; }
-  .bpill { padding: 8px 8px; font-size: 12px; }
-  .blog-body { padding: 16px; }
+  .blog-search { padding: 10px 12px; font-size: 14px; }
+  .bpill { padding: 6px 10px; font-size: 12px; }
+  .blog-body { padding: 14px; }
   .blog-card h3 { font-size: 15px; }
   .blog-card p { font-size: 13px; }
   .blog-link { font-size: 13px; }
   .bpage { padding: 8px 12px; font-size: 13px; }
-  .bnum { min-width: 38px; min-height: 38px; padding: 8px 8px; font-size: 13px; }
+  .bnum { min-width: 38px; min-height: 38px; padding: 6px 8px; font-size: 13px; }
 }
 
 /* Article/blog post mobile */

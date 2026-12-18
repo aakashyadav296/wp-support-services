@@ -10,12 +10,12 @@
 @media (max-width: 700px) { .tpm-webgl { opacity: .46; } }
 
 /* 3D logo: a real CSS-3D monogram, text remains readable with no JS. */
-.tpm-brand { display: inline-flex !important; align-items: center; gap: 8px; white-space: nowrap;
+.tpm-brand { display: inline-flex !important; align-items: center; gap: 10px; white-space: nowrap;
   text-decoration: none; letter-spacing: -.02em; }
 .tpm-brand-text { font-weight: 650; font-size: 14px; line-height: 1; }
 .tpm-brand-mark { position: relative; width: 26px; height: 26px; perspective: 480px;
   display: inline-block; flex: 0 0 auto; }
-.tpm-brand-cube { position: absolute; inset: 4px; transform-style: preserve-3d;
+.tpm-brand-cube { position: absolute; inset: 3px; transform-style: preserve-3d;
   animation: tpmLogoSpin 9s linear infinite; }
 .tpm-brand-cube i { position: absolute; inset: 0; border: 1px solid --c-aqua;
   background: --ca-a13148136.18; box-shadow: inset 0 0 12px --ca-a13148136.2-1; }
@@ -25,7 +25,7 @@
 .tpm-brand-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(10px); }
 .tpm-brand-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(10px); }
 .tpm-brand-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(10px); }
-.tpm-brand-dot { position: absolute; width: 5px; height: 5px; left: 8px; top: 8px;
+.tpm-brand-dot { position: absolute; width: 5px; height: 5px; left: 10px; top: 10px;
   border-radius: 50%; background: --c-aqua; box-shadow: 0 0 10px --c-aqua; z-index: 2;
   animation: tpmLogoPulse 2.6s ease-in-out infinite; }
 @keyframes tpmLogoSpin { from { transform: rotateX(-18deg) rotateY(0deg); }
