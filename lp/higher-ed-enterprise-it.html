@@ -858,5 +858,30 @@ label {
 <link rel="stylesheet" href="../css/ai-scroll.css">
 <script src="../js/ai-scroll.js?v=20261214f9" defer></script>
 <script src="../js/lp-events.js?v=20261214a" defer></script>
+<link rel="stylesheet" href="../css/lp-lead-form.css">
+
+<div class="lp-lead-wrap" id="contact">
+  <form id="lp-form" class="lp-form lp-lead-form" novalidate>
+    <h3>Tell us what stopped working</h3>
+    <p class="lp-lead-sub">Three fields, one clear next step. We reply by email, or you can jump straight to Teams.</p>
+    <div class="lf-row">
+      <label class="lf-field">Your name<input id="lp-name" name="name" type="text" autocomplete="name" required></label>
+      <label class="lf-field">Email<input id="lp-email" name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <label class="lf-field">What stopped working?<textarea id="lp-broke" name="what_broke" rows="3" placeholder="The error, when it started, what your visitors see"></textarea></label>
+    <div class="lf-row">
+      <label class="lf-field">Best way to reach you<select id="lp-pref" name="pref"><option>Email</option><option>Microsoft Teams</option><option>Phone</option></select></label>
+      <label class="lf-field">How urgent?<select id="lp-urgency" name="urgency"><option>This week</option><option>Today</option><option>Right now</option></select></label>
+    </div>
+    <label class="lf-field">Site URL (optional)<input id="lp-url" name="site_url" type="url" placeholder="https://"></label>
+    <button type="submit" class="lf-submit">Send to the team &rarr;</button>
+    <p class="lf-note">We reply within 30 minutes during support hours. No account needed.</p>
+    <p id="lp-ticket-id" hidden></p>
+    <p class="lf-fallback">Prefer direct? <a href="https://teams.microsoft.com/">Message us on Teams</a> &middot; <a href="mailto:aakashyadav2963@gmail.com">Email</a></p>
+  </form>
+</div>
+
+<script src="../js/lp-attribution.js"></script>
+<script src="../js/lp-lead.js"></script>
 </body>
 </html>

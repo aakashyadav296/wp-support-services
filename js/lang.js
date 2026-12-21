@@ -77,14 +77,26 @@ function ensureDrop(){
  drop.className='lang-drop';
  drop.setAttribute('aria-label','Site language options');
  var pre=tpmPrefix(BASE);
- var cur=(location.pathname.split('/').pop()||'index.html');
- function edHref(folder){return pre+folder+'/'+(LOCALIZED_PAGES.indexOf(cur)>=0?cur:'index.html');}
- var h='<div class="lang-sec">Official editions</div><div class="lang-official">';
- var eds=[['en','English',pre+'index.html'],['hi','हिन्दी (Hindi)',edHref('hi')],['es','Español (Spanish)',edHref('es')],['ar','العربية (Arabic)',edHref('ar')]];
- for(var i=0;i<eds.length;i++){
-  h+='<a href="'+eds[i][2]+'"'+(pageLang()===eds[i][0]?' aria-current="page"':'')+'>'+eds[i][1]+'</a>';
- }
- h+='</div>';
+  var cur=(location.pathname.split('/').pop()||'index.html');
+  var here=location.pathname+location.search;
+  var hasNative=function(folder){return LOCALIZED_PAGES.indexOf(cur)>=0;};
+  /* Pages with no hand-written edition must NOT bounce to <lang>/index.html:
+     they translate this page in place (Google) instead. */
+  function officialItem(code,label){
+   if(code==='en'){
+    var en=pageLang().slice(0,2)==='en';
+    return '<a href="'+(en?here:pre+'index.html')+'"'+(en?' aria-current="page"':'')+'>'+label+'</a>';
+   }
+   if(!hasNative(code)){
+    return '<button type="button" class="lang-gt" data-gt="'+code+'" style="background:none;border:0;color:inherit;font:inherit;text-align:left;text-decoration:none;padding:2px 0;cursor:pointer">Translate this page &middot; '+label+'</button>';
+   }
+   return '<a href="'+pre+code+'/'+cur+'"'+(pageLang()===code?' aria-current="page"':'')+'>'+label+'</a>';
+  }
+  var h='<div class="lang-sec">Official editions</div>';
+  if(!hasNative('hi'))h+='<div class="lang-hint">No native edition of this page yet — the options below translate this page instead of sending you to the homepage.</div>';
+  h+='<div class="lang-official">';
+  h+=officialItem('hi','हिन्दी (Hindi)')+officialItem('es','Español (Spanish)')+officialItem('ar','العربية (Arabic)')+officialItem('en','English');
+  h+='</div>';
  /* native-quality JSON translations (powered by js/i18n-engine.js) — same URL with ?lang= */
  var NATIVE_JSON=[['en-GB','English (UK/IE)'],['de-DE','Deutsch (DACH)'],['fr-FR','Français'],['es-ES','Español (España)'],['es-419','Español (LatAm)'],['pt-BR','Português (BR)'],['hi-IN','हिन्दी (India)'],['ar-AE','العربية (GCC)'],['ja-JP','日本語'],['en-SG','English (SG/AU)']];
  /* locale codes contain digits (es-419, pt-BR, en-GB, en-SG): the old [a-zA-Z-]
@@ -109,7 +121,9 @@ var curLangParam=(/[?&]lang=([a-zA-Z0-9-]{2,8})/.exec(location.search)||[])[1]||
  nav.appendChild(drop);
  drop.addEventListener('click',function(e){
   var btn=e.target.closest?e.target.closest('.lang-tr'):null;
-  if(btn){e.preventDefault();performTranslate(btn.getAttribute('data-code'));return;}
+      if(btn){e.preventDefault();performTranslate(btn.getAttribute('data-code'));return;}
+      var gte=e.target.closest?e.target.closest('[data-gt]'):null;
+      if(gte){e.preventDefault();performTranslate(gte.getAttribute('data-gt'));return;}
   var a=e.target.closest?e.target.closest('.lang-official a'):null;
     if(a){clearGoogtrans();} /* native editions are hand-written pages, not machine translations */
     /* persist a native JSON choice so the next page load keeps it (the link alone
