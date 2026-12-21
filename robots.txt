@@ -1,7 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /wp-admin/
-Disallow: /admin.html
+Disallow: /admin.html
+
 Disallow: /ops-portal.html
 Disallow: /tickets.html
 Disallow: /ops-control-9x7a.html
@@ -27,5 +28,5 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://aakashyadav296.github.io/wp-support-services/sitemap.xml
-# LLM-readable index: https://aakashyadav296.github.io/wp-support-services/llms.txt
+Sitemap: https://marketing.relystack.in/sitemap.xml
+# LLM-readable index: https://marketing.relystack.in/llms.txt

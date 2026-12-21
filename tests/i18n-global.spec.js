@@ -8,7 +8,7 @@ const { test, expect } = require('@playwright/test');
 const fs = require('fs');
 const path = require('path');
 
-const SITE = process.env.I18N_SITE || 'https://aakashyadav296.github.io/wp-support-services/';
+const SITE = process.env.I18N_SITE || 'https://marketing.relystack.in/';
 const LOCALES_DIR = path.join(__dirname, '..', 'locales');
 const ALL_LOCALES = ['en-US','en-GB','de-DE','fr-FR','es-ES','es-419','pt-BR','ar-AE','hi-IN','ja-JP','en-SG'];
 const TIMEZONE_MAP = [

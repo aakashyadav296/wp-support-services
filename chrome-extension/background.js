@@ -3,14 +3,14 @@
    and the "audit this page from the toolbar" light action. */
 'use strict';
 
-const AUDIT_HOME = 'https://aakashyadav296.github.io/wp-support-services/security.html';
+const AUDIT_HOME = 'https://marketing.relystack.in/security.html';
 
 chrome.runtime.onInstalled.addListener(function (details) {
   if (chrome.sidePanel && chrome.sidePanel.setPanelBehavior) {
     chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(function () { /* older chrome */ });
   }
   if (details.reason === 'install') {
-    chrome.tabs.create({ url: 'https://aakashyadav296.github.io/wp-support-services/reference.html' });
+    chrome.tabs.create({ url: 'https://marketing.relystack.in/reference.html' });
   }
 });
 
