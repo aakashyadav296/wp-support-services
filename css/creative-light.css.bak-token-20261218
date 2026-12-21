@@ -1,0 +1,1208 @@
+/* ==========================================================================
+   RELYSTACK CREATIVE LIGHT THEME — awwwards / hallmark custom direction
+   Light, expressive, developer personality. Not a dark minimal theme.
+   ========================================================================== */
+
+:root {
+  /* ---- LIGHT GROUND ---- */
+  --ground: #F7F7F4;           /* warm paper white */
+  --ground-alt: #FAFAF7;       /* subtle section band */
+  --ground-elevated: #FFFFFF;  /* cards, modals */
+
+  /* ---- INK ---- */
+  --ink: #26251E;              /* near-black, warm */
+  --ink-soft: #5A5852;         /* secondary text */
+  --ink-muted: #66645E;        /* captions, meta */
+
+  /* ---- BRAND SIGNAL (teal/forest kept, but as accent not background) ---- */
+  --signal: #0A7A72;           /* primary teal */
+  --signal-strong: #0B7A70;    /* hover/active */
+  --signal-soft: #E8F5F3;      /* 10% tint for chips/badges */
+  --signal-glow: rgba(13, 148, 136, 0.18);
+
+  /* ---- EXPRESSIVE ACCENTS (one per section max, from direction.md palette) ---- */
+  --accent-coral: #B54A3E;     /* energy, CTAs */
+  --accent-amber: #D4A843;     /* warmth, highlights */
+  --accent-violet: #8B5CF6;    /* AI/automation sections */
+  --accent-sky: #38BDF8;       /* dev/tools sections */
+
+  /* ---- LINES & SURFACES ---- */
+  --line: #E6E5E0;      /* hairlines */
+  --line-strong: #CFCDC4; /* cards, inputs */
+  --surface: #FFFFFF;                   /* card bg */
+  --surface-hover: #FAFAF9;             /* card hover */
+
+  /* ---- MOTION ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+
+  /* ---- SPACING (8px base, awwwards 4 moods) ---- */
+  --mood-tight: 28px;
+  --mood-normal: 56px;
+  --mood-airy: 80px;
+  --mood-full: 34svh;
+  --gutter: clamp(16px, 3vw, 32px);
+
+  /* ---- TYPOGRAPHY (hallmark: two families max, display is active element) ---- */
+  --font-display: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;  /* distinctive, geometric */
+  --font-body: 'DM Sans', 'Inter', system-ui, sans-serif;          /* clean, readable */
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+
+  /* ---- SHADOWS (layered, not flat) ---- */
+  --shadow-ring: 0 0 0 1px var(--line);
+  --shadow-card: 0 0 0 1px var(--line);
+  --shadow-elevated: 0 0 0 1px var(--line-strong);
+  --shadow-deep: 0 0 0 1px var(--line-strong);
+  --shadow-signal: 0 0 0 1px rgba(13,148,136,0.25);
+  --shadow-signal-hover: 0 0 0 1px rgba(13,148,136,0.4);
+
+  /* ---- RADIUS (one rule per nesting level) ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+}
+
+/* ==========================================================================
+   BASE RESET (hallmark floor)
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY — display is an active design element (negative tracking, tight leading)
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* EXPLICIT hierarchy (never flatten — destroys reading order + screen reader flow)
+   h1=700, h2/h3=600, h4/h5=500 per ui-ux-design-system reference */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 600 !important; text-wrap: balance; }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 600; text-wrap: balance; }
+h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 500; text-wrap: balance; }
+h5, h6 { font-size: 1rem; font-weight: 500; }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); font-weight: 400; }
+h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 400; }
+h4 { font-size: clamp(1.1rem, 1.3vw, 1.2rem); font-weight: 600; }
+
+p, li { max-width: 68ch; }
+
+.kicker, .eyebrow, .label, .meta, .caption, .stat-label {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+.stat, .proof-line b, .num, [data-tabular], .proof-stat .num, .fact-row .fact b, table td, .price, .amount {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+code, .code, pre { font-family: var(--font-mono); font-size: 0.9em; }
+
+/* ==========================================================================
+   LAYOUT — 12-col visible logic, 4 spacing moods
+   ========================================================================== */
+.wrap, .container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@media (min-width: 1920px) {
+  .wrap, .container { max-width: 1200px; }
+}
+
+section.ly-tight { padding-block: var(--mood-tight); }
+section.ly-normal { padding-block: var(--mood-normal); }
+section.ly-airy { padding-block: var(--mood-airy); }
+section.ly-full { min-height: var(--mood-full); display: grid; align-content: center; }
+
+/* Asymmetric pair: text cols 1-7, media cols 9-12 (staggered) */
+.wrap.split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+.wrap.split > :first-child { grid-column: 1 / span 7; }
+.wrap.split > :last-child { grid-column: 9 / span 4; }
+
+/* Statement: large paragraph across cols 2-11 */
+.statement {
+  grid-column: 2 / span 10;
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-soft);
+}
+
+/* Data row: 4 cols, big numerals */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding-block: var(--mood-normal);
+  border-top: 1px solid var(--line);
+}
+.fact-row .fact b {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   HERO POSTURES (from awwwards layout.md — choose by concept)
+   ========================================================================== */
+.hero, .ads-hero, .lp-hero {
+  position: relative;
+  padding-block: var(--mood-airy);
+  min-height: auto;           /* no 1fr hole on tall phones */
+}
+
+.hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.hero .headline { grid-column: 1 / span 6; }
+.hero .hero-slot { grid-column: 8 / span 5; }
+
+.hero .kicker { display: block; margin-bottom: 12px; color: var(--signal); }
+.hero .cta-group { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+
+.hero-slot {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--signal-soft), #F0FDF9);
+  position: relative;
+}
+.hero-slot img, .hero-slot canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ==========================================================================
+   BUTTONS — one primary style, signal teal; ghost for secondary
+   ========================================================================== */
+.btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border-radius: var(--radius-pill);  /* pill CTA = Apple rule 2 */
+  padding: 14px 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), background var(--dur) var(--ease);
+  white-space: nowrap;
+}
+
+.btn-primary, .cta, .teams-btn, .ads-hero-cta {
+  background: var(--signal);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-signal);
+}
+.btn-primary:hover, .cta:hover, .teams-btn:hover, .ads-hero-cta:hover {
+  background: var(--signal-strong);
+  box-shadow: var(--shadow-signal-hover);
+  transform: translateY(-2px);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn[disabled], .btn[aria-disabled="true"], .btn.is-loading {
+  opacity: 0.6; cursor: not-allowed; transform: none !important;
+}
+.btn.is-loading::after {
+  content: ''; width: 12px; height: 12px;
+  border: 2px solid currentColor; border-right-color: transparent;
+  border-radius: 50%; display: inline-block;
+  animation: btn-spin 0.6s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+.btn-ghost, .btn-secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+.btn-ghost:hover, .btn-secondary:hover {
+  background: var(--ground-alt);
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+/* Coral accent button for energy moments */
+.btn-coral { background: var(--accent-coral); color: #fff; box-shadow: 0 8px 24px rgba(232,108,90,0.25); }
+.btn-coral:hover { background: #D65A4A; transform: translateY(-2px); }
+
+/* ==========================================================================
+   CARDS — layered shadows, subtle borders, hover elevation
+   ========================================================================== */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step, .proof-stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  transform: translateY(-4px);
+  border-color: var(--signal);
+}
+
+.pain-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: var(--mood-normal);
+}
+.pain-card { padding: 32px; display: flex; flex-direction: column; }
+.pain-card h3 { font-size: 1.15rem; font-weight: 700; color: var(--signal); margin: 0 0 12px; }
+.pain-card p { flex: 1; color: var(--ink-soft); margin: 0; }
+
+/* Proof line */
+.proof-line {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  text-align: center;
+  padding: var(--mood-normal) 0;
+}
+.proof-stat { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-card); transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.proof-stat:hover { transform: translateY(-4px); border-color: var(--signal); }
+.proof-stat .num { font-size: clamp(2.2rem, 3.5vw, 3rem); font-weight: 800; color: var(--signal); line-height: 1.1; margin-bottom: 8px; }
+.proof-stat .lbl { font-size: 0.8rem; font-weight: 600; text-transform: none; letter-spacing: 0.04em; color: var(--ink-muted); }
+
+/* ==========================================================================
+   FORMS — clean, focus rings in signal
+   ========================================================================== */
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  width: 100%;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+  display: block;
+  text-transform: none;
+}
+
+/* ==========================================================================
+   INTERACTION PATTERNS (hallmark imagery + awwwards motion)
+   ========================================================================== */
+
+/* Nav links: underline draws */
+.nav a, .footer-nav a, .tpm-nav a {
+  position: relative;
+  color: var(--ink);
+  transition: color var(--dur-fast) var(--ease);
+}
+.nav a::after, .footer-nav a::after, .tpm-nav a::after {
+  content: ''; position: absolute; left: 0; bottom: -4px; height: 2px; width: 100%;
+  background: currentColor; transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur) var(--ease);
+}
+.nav a:hover::after, .footer-nav a:hover::after, .tpm-nav a:hover::after { transform: scaleX(1); }
+
+/* Primary buttons: label lifts */
+.btn > *, .btn-primary > *, .cta > *, .teams-btn > *, .ads-hero-cta > * {
+  display: inline-block; transition: transform var(--dur) var(--ease);
+}
+.btn:hover > *, .btn-primary:hover > *, .cta:hover > *, .teams-btn:hover > *, .ads-hero-cta:hover > * {
+  transform: translateY(-1px);
+}
+
+/* Arrow links: arrow travels */
+.arrow-link { display: inline-flex; align-items: center; gap: 0.5em; }
+.arrow-link svg { transition: transform var(--dur) var(--ease); }
+.arrow-link:hover svg { transform: translateX(4px); }
+
+/* Cards: one hover family */
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover, .fact:hover {
+  transform: translateY(-4px);
+  border-color: rgba(13, 148, 136, 0.25);
+}
+
+/* ==========================================================================
+   DETAILS (what separates 7 from 8)
+   ========================================================================== */
+::selection { background: var(--signal); color: #fff; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--signal) 35%, transparent);
+  border-radius: 99px; border: 3px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--signal); }
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn, .btn-primary, .cta, .teams-btn, .ads-hero-cta, .nav a, .pill { min-height: 48px; }
+}
+
+/* ==========================================================================
+   RESPONSIVE — composed at 390px, not shrunk
+   ========================================================================== */
+@media (max-width: 900px) {
+  .wrap.split, .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+    grid-template-columns: 1fr; gap: var(--mood-normal);
+  }
+  .wrap.split > :first-child, .wrap.split > :last-child,
+  .hero .headline, .hero .hero-slot { grid-column: 1 / -1; }
+  .statement { grid-column: 1 / -1; }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
+  section.ly-airy, section.ly-normal { padding-block: var(--mood-tight); }
+  .hero .headline { margin-bottom: 24px; }
+}
+
+@media (max-width: 640px) {
+  .fact-row { grid-template-columns: 1fr; }
+  .btn, .btn-primary, .cta { padding: 16px 22px; font-size: 1rem; min-height: 48px; }
+  .pain-card { padding: 24px; }
+}
+
+/* ==========================================================================
+   PRINT
+   ========================================================================== */
+@media print {
+  .btn, .cta, .teams-btn, .ads-hero-cta, .skip-link, }
+
+/* ==========================================================================
+   HERO / SECTION OVERRIDES — force light ground where old dark styling remains
+   ========================================================================== */
+
+/* hero bands: light ground, dark ink (no dark panels) */
+.hero, .ads-hero, .lp-hero,
+.page-header, .hero-section, .sec.dark, .sec.hero,
+section[class*='hero'], header[class*='hero'], header.dir-hero, header.adv-hero {
+  background: var(--ground) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+}
+
+/* headings inside heroes: dark ink, display face, weight 400 editorial */
+.hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
+section[class*='hero'] h1, header[class*='hero'] h1 {
+  color: var(--ink) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.035em !important;
+}
+
+.hero h2, .ads-hero h2, .lp-hero h2, .page-header h2,
+.hero h3, .ads-hero h3, .lp-hero h3 {
+  color: var(--ink) !important;
+}
+
+/* hero body copy: soft ink */
+.hero p, .ads-hero p, .lp-hero p, .page-header p,
+.hero .lead, .ads-hero .lead, .lp-hero .lead {
+  color: var(--ink-soft) !important;
+}
+
+/* dark panels inside heroes (cards, slots) -> light surfaces */
+.hero .dark-panel, .ads-hero .dark-panel, .hero .code-panel,
+.hero [style*='background:#0'], .hero [style*='background: #0'],
+.hero [style*='background:#1'], .hero [style*='background: #1'] {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line-strong) !important;
+}
+
+/* eyebrow/kicker in hero: signal color, sentence case, untracked */
+.hero .kicker, .ads-hero .kicker, .lp-hero .kicker,
+.hero .eyebrow, .ads-hero .eyebrow, .lp-hero .eyebrow,
+.hero .arch-eyebrow, .hero .lp-kicker {
+  color: var(--signal) !important;
+  text-transform: none !important;
+  letter-spacing: 0.01em !important;
+  font-weight: 600 !important;
+  font-size: 0.95rem !important;
+  display: inline;
+}
+
+/* nav: light bar on light ground */
+.tpm-nav, .tpm-nav.scrolled {
+  background: rgba(250, 250, 249, 0.92) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+.tpm-nav .brand .tpm-brand-text, .tpm-nav .links a {
+  color: var(--ink) !important;
+}
+.tpm-nav .burger { color: var(--ink) !important; }
+
+/* footer: light band, dark ink */
+.footer, footer.footer {
+  background: var(--ground-alt) !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--ink-soft) !important;
+}
+.footer h4, .footer h3, .footer .footer-brand, .footer a { color: var(--ink) !important; }
+.footer .footer-bottom { color: var(--ink-muted) !important; }
+
+/* cards on light ground: pure white with layered shadow */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+.pain-card h3, .service-card h3 { color: var(--signal) !important; }
+.pain-card p, .service-card p { color: var(--ink-soft) !important; }
+
+/* section bands that were dark: alternate light tints */
+.sec.dark, section.dark, .dark-band {
+  background: var(--ground-alt) !important;
+  color: var(--ink) !important;
+}
+.sec.dark h1, .sec.dark h2, .sec.dark h3,
+section.dark h1, section.dark h2, section.dark h3 { color: var(--ink) !important; }
+.sec.dark p, section.dark p { color: var(--ink-soft) !important; }
+
+/* ==========================================================================
+   FINAL OVERRIDES — Cursor spec, wins cascade over any earlier stylesheet
+   ========================================================================== */
+.proof-stat, .proof-stat:hover {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: none !important;
+  padding: 16px;
+}
+.proof-stat:hover { border-color: var(--signal) !important; }
+.proof-stat .num { color: var(--signal) !important; }
+.proof-stat .lbl { color: var(--ink-muted) !important; }
+
+/* Cards: hairline-only (Cursor spec — no drop shadows) */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  box-shadow: none !important;
+  border: 1px solid var(--line) !important;
+  background: var(--surface) !important;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal) !important;
+  transform: translateY(-4px);
+}
+
+/* Hero bands: warm cream, never dark */
+.hero, .ads-hero, .lp-hero, .page-header,
+section[class*='hero'], header[class*='hero'] {
+  background: var(--ground) !important;
+  background-image: none !important;
+}
+
+/* Display headings: weight 700 for h1, 600 for h2/h3 — explicit hierarchy */
+.hero h1, .ads-hero h1, .lp-hero h1, .page-header h1,
+section[class*='hero'] h1, header[class*='hero'] h1 {
+  font-weight: 700 !important;
+}
+.hero h2, .ads-hero h2, .lp-hero h2, .page-header h2,
+section[class*='hero'] h2, header[class*='hero'] h2 {
+  font-weight: 600 !important;
+}
+.hero h3, .ads-hero h3, .lp-hero h3,
+section[class*='hero'] h3, header[class*='hero'] h3 {
+  font-weight: 600 !important;
+}
+
+/* Code surfaces: JetBrains Mono, dark block (developer identity) */
+pre, code, .code-block {
+  font-family: var(--font-mono);
+  background: #1E1E2E;
+  color: #CDD6F4;
+}
+
+/* Form controls: 8px radius, 44px min height (touch target) */
+input, select, textarea {
+  border-radius: var(--radius-md) !important;
+  min-height: 44px;
+}
+
+/* ==========================================================================
+   SYNTHESIS — b-end-design-system + Apple + Cursor + hallmark, 2026-12-12
+   ========================================================================== */
+
+/* BADGES: 80% light bg, dark text, never rainbow (b-end EP2 golden rule) */
+.tag, .badge, .pill, [class*="badge"], [class*="pill"] {
+  background: color-mix(in oklab, var(--signal-soft) 80%, white);
+  color: var(--signal-strong) !important;
+  font-weight: 600;
+  font-size: 0.8rem;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+}
+.tag--neutral, [class*="badge-neutral"] {
+  background: var(--surface-hover);
+  color: var(--ink-soft) !important;
+}
+
+/* CARDS: flat, 0.5px micro-border, no shadow (b-end EP5) */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  border-width: 0.5px;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal) !important;
+}
+
+/* FORM SEMANTICS (b-end EP25): correct control defaults */
+input[type="radio"] { accent-color: var(--signal); }
+input[type="checkbox"] { accent-color: var(--signal); }
+.switch, [class*="switch"] { position: relative; }
+.switch input, [class*="switch"] input {
+  position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+}
+.switch::after, [class*="switch"]::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: calc(100% - 4px); height: calc(100% - 4px);
+  background: var(--surface-hover); border-radius: var(--radius-pill);
+  transition: background var(--dur) var(--ease);
+  pointer-events: none;
+}
+.switch:has(input:checked)::after, [class*="switch"]:has(input:checked)::after {
+  background: var(--signal);
+}
+
+/* RTL logical arrows (b-end EP51/54) */
+[dir="rtl"] .arrow-link svg { transform: scaleX(-1); }
+[dir="rtl"] .arrow-link:hover svg { transform: translateX(-4px) scaleX(-1); }
+
+/* LOADING / EMPTY / ERROR (b-end EP30/32) */
+[aria-busy="true"] { cursor: progress; }
+.empty-state, [class*="empty-state"] {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--ink-muted);
+}
+.empty-state .empty-cta {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--signal);
+  font-weight: 600;
+}
+
+/* NUMERIC INPUTS without spin buttons (b-end EP36) */
+input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+input[inputmode="numeric"], input[inputmode="tel"] { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   PILL CTA OVERRIDE — all .cta / .nav-cta variants (Apple rule 2)
+   ========================================================================== */
+a.cta, button.cta, .nav-cta, .btn, .btn-primary, .ads-hero-cta, .teams-btn {
+  border-radius: var(--radius-pill) !important;
+}
+.cta.blue, .cta.outline-w, .cta.outline-w.wps-open-chat, .nav-cta {
+  border-radius: var(--radius-pill) !important;
+}
+
+/* ==========================================================================
+   SECTION RHYTHM — one padding value, 24px margin between stacked sections
+   (ui-ux-design-system: multiple competing paddings read as misalignment)
+   ========================================================================== */
+section.ly-normal, section .lp-sec, section .wrap.split > section {
+  padding-block: 80px;
+}
+section + section, .ly-normal + .ly-normal, .lp-sec + .lp-sec {
+  margin-top: 24px;
+}
+
+/* ==========================================================================
+   SPACING SCALE — 4/8/12/16/20/24/32/40/48/64 (8px base grid)
+   ========================================================================== */
+.sp-4 { gap: 4px; }  .sp-8 { gap: 8px; }  .sp-12 { gap: 12px; }
+.sp-16 { gap: 16px; } .sp-20 { gap: 20px; } .sp-24 { gap: 24px; }
+.sp-32 { gap: 32px; } .sp-40 { gap: 40px; } .sp-48 { gap: 48px; } .sp-64 { gap: 64px; }
+
+/* ==========================================================================
+   RADIUS SYSTEM — 12 compact / 16 inputs-small / 20 panels / 24-28 hero
+   ========================================================================== */
+.rad-compact { border-radius: 12px; }
+.rad-input { border-radius: 16px; }
+.rad-panel { border-radius: 20px; }
+.rad-hero { border-radius: 24px; }
+
+/* ==========================================================================
+   BUTTONS — 3 types, never all equally loud (ui-ux-design-system)
+   ========================================================================== */
+.btn-primary, .cta.blue, .cta { background: var(--signal); color: #fff; }   /* primary: the signal */
+.btn-secondary, .cta.outline-w, .btn-ghost {
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong);
+}                                                                                 /* secondary: neutral + border */
+.btn-ghost, .btn-tertiary { background: transparent; color: var(--ink); border: none; }
+/* never make all buttons equally loud — secondary is neutral, ghost is quiet */
+
+/* ==========================================================================
+   INPUTS — neutral bg, clear border, focus ring primary
+   ========================================================================== */
+input, select, textarea {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-height: 44px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+}
+label { font-size: 14px; font-weight: 600; margin-bottom: 6px; display: block; color: var(--ink-soft); }
+input::placeholder { color: var(--ink-muted); }
+
+/* ==========================================================================
+   CARDS — subtle tonal shift + border + consistent padding (20-24px desktop)
+   ========================================================================== */
+.card, .pain-card, .service-card, .lp-card, .lp-panel, .lp-price, .lp-step {
+  background: linear-gradient(180deg, var(--surface) 0%, #FCFCFB 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: none;
+}
+.card:hover, .pain-card:hover, .service-card:hover, .lp-card:hover,
+.lp-panel:hover, .lp-price:hover, .lp-step:hover {
+  border-color: var(--signal);
+  transform: translateY(-4px);
+}
+
+/* ==========================================================================
+   TABS / CHIPS — pill, active = tinted primary bg, inactive neutral
+   ========================================================================== */
+.tabs, [class*="tab"], .chip, [class*="chip"] {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 9999px;
+  font-size: 14px; font-weight: 600;
+  background: transparent; color: var(--ink-soft);
+  border: 1px solid transparent;
+}
+.tabs [aria-selected="true"], [class*="tab"][aria-selected="true"],
+.chip[aria-selected="true"], [class*="chip"][aria-selected="true"] {
+  background: var(--signal-soft);
+  color: var(--signal-strong);
+  border-color: rgba(13, 148, 136, 0.2);
+}
+
+/* ==========================================================================
+   ALERTS — semantic color only (ui-ux-design-system)
+   ========================================================================== */
+.alert, [class*="alert"] {
+  padding: 16px 20px; border-radius: 16px; font-size: 15px; line-height: 1.5;
+  border: 1px solid var(--line-strong); background: var(--surface);
+}
+.alert-success, [class*="alert-success"] { background: #E8F5F3; border-color: rgba(13,148,136,0.25); color: #0B5D55; }
+.alert-warning, [class*="alert-warning"] { background: #FDF3E0; border-color: rgba(212,168,67,0.35); color: #7A5B14; }
+.alert-error, [class*="alert-error"] { background: #FDE8EB; border-color: rgba(220,38,38,0.25); color: #991B1B; }
+.alert-info, [class*="alert-info"] { background: #E8F0FE; border-color: rgba(56,189,248,0.3); color: #0C4A6E; }
+
+/* ==========================================================================
+   ONE PRIMARY ACTION PER PAGE — .page-hero .cta-group should have 1 primary
+   (enforced by convention: .cta.blue is the only primary in the hero)
+   ========================================================================== */
+
+/* ==========================================================================
+   RESPONSIVE — single-column mobile, collapsible nav, primary actions visible
+   ========================================================================== */
+@media (max-width: 768px) {
+  .hero .wrap, .ads-hero .wrap, .lp-hero .wrap {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero .headline, .hero .hero-slot,
+  .wrap.split > :first-child, .wrap.split > :last-child {
+    grid-column: 1 / -1;
+  }
+  .pain-cards { grid-template-columns: 1fr; gap: 16px; }
+  .fact-row { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .proof-line { grid-template-columns: repeat(2, 1fr); }
+  section.ly-normal, section .lp-sec { padding-block: 48px; }
+  .btn-primary, .cta { width: 100%; justify-content: center; }
+}
+
+
+/* ==========================================================================
+   HERO HEADER — dark 3D background, light text, copy at 60% width of row
+   ========================================================================== */
+header.sec.dark.hero,
+header.sec.hero {
+  background: #0a0e1a !important;
+  background-image: none !important;
+  color: #f0f4f8 !important;
+}
+header.sec.dark.hero h1,
+header.sec.hero h1 {
+  color: #ffffff !important;
+}
+header.sec.dark.hero p,
+header.sec.dark.hero .lead,
+header.sec.hero p,
+header.sec.hero .lead {
+  color: #cbd5e1 !important;
+}
+header.sec.dark.hero .kicker,
+header.sec.hero .kicker {
+  color: #38bdf8 !important;
+}
+header.sec.dark.hero .cta.blue,
+header.sec.hero .cta.blue {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.85) !important;
+}
+header.sec.dark.hero .cta.outline-w,
+header.sec.hero .cta.outline-w,
+header.sec.dark.hero .cta.outline-w.wps-open-chat,
+header.sec.hero .cta.outline-w.wps-open-chat {
+  background: transparent !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.85) !important;
+}
+header.sec.dark.hero .cta-row .cta:hover,
+header.sec.hero .cta-row .cta:hover {
+  background: rgba(255,255,255,0.12) !important;
+  color: #ffffff !important;
+}
+header.sec.dark.hero .sub,
+header.sec.hero .sub {
+  color: #94a3b8 !important;
+}
+
+/* Hero copy at 60% width of row */
+header.sec.dark.hero .copy,
+header.sec.hero .copy {
+  max-width: 60%;
+  width: 100%;
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  header.sec.dark.hero .copy,
+  header.sec.hero .copy {
+    max-width: 100%;
+  }
+}
+
+
+/* ==========================================================================
+   LP / ADS PAGE HEADERS — dark React theme, light text, copy at 60% width
+   Applies to header.page-header (ads + en lp) and header.lp-hero (es lp)
+   ========================================================================== */
+/* The lead form inside the dark LP/ADS hero band must sit ON the band.
+   `section[class*='hero']` above paints every hero-ish SECTION cream, and
+   that selector also matches `section.m2f.m2f--hero` -- the m2f form is
+   injected as a <section> INSIDE header.page-header. Result: a cream form
+   panel over the dark band with white forced text = invisible.
+   Keep the form transparent so it renders on the band it lives on. */
+header.page-header section.m2f, header.lp-hero section.m2f { background: transparent !important; }
+header.page-header .m2f label, header.lp-hero .m2f label { color: #f0f4f8 !important; }
+header.page-header .m2f .m2f-sub, header.lp-hero .m2f .m2f-sub { color: #cbd5e1 !important; }
+header.page-header,
+header.lp-hero {
+  background: #0a0e1a !important;
+  background-image: none !important;
+  color: #f0f4f8 !important;
+  text-align: center !important;
+}
+header.page-header .container,
+header.lp-hero .container {
+  max-width: 60% !important;
+  width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+header.page-header h1,
+header.lp-hero h1 {
+  color: #ffffff !important;
+}
+header.page-header p,
+header.lp-hero p,
+header.page-header .lp-sub,
+header.lp-hero .lp-sub {
+  color: #cbd5e1 !important;
+}
+header.page-header .lp-kicker,
+header.lp-hero .lp-kicker,
+header.page-header .page-kicker {
+  color: #38bdf8 !important;
+}
+header.page-header .teams-btn,
+header.lp-hero .teams-btn {
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+header.page-header .teams-btn.primary,
+header.lp-hero .teams-btn.primary {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+header.page-header .btn.btn-primary,
+header.lp-hero .btn.btn-primary {
+  background: #0d9488 !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+header.page-header .lp-micro,
+header.lp-hero .lp-micro {
+  color: #94a3b8 !important;
+}
+
+@media (max-width: 768px) {
+  header.page-header .container,
+  header.lp-hero .container {
+    max-width: 100% !important;
+  }
+}
+
+
+/* ==========================================================================
+   HOMEPAGE NAV — light bar with dark RelyStack logo (relystack-logo.png)
+   ========================================================================== */
+body.nav-light-page .tpm-nav.nav-light {
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow: 0 1px 0 rgba(15,23,42,0.10) !important;
+  border-bottom: 1px solid rgba(15,23,42,0.08);
+}
+body.nav-light-page .tpm-nav.nav-light a,
+body.nav-light-page .tpm-nav.nav-light .tpm-brand-text {
+  color: #0f172a !important;
+}
+body.nav-light-page .tpm-nav.nav-light a:hover {
+  color: #0B7A70 !important;
+}
+body.nav-light-page .tpm-nav.nav-light .brand .tpm-brand-logo {
+  filter: none !important;
+}
+
+
+/* ==========================================================================
+   MARQUEE — sitewide base (logo items) + images scale to their column
+   Loaded last on 557 pages, so these values mirror css/home.css exactly
+   (homepage look unchanged) while LP/ads/blog pages that never loaded
+   home.css now get a proper animated marquee instead of a plain text block.
+   ========================================================================== */
+.marquee{overflow:hidden;background:var(--ground-alt,#FAFAF7);padding:10px 0;border-top:1px solid var(--line,#E6E5E0);border-bottom:1px solid var(--line,#E6E5E0)}
+.marquee-track{display:inline-flex;align-items:center;gap:34px;white-space:nowrap;animation:mq 20s linear infinite}
+.marquee-track span{color:var(--ink-soft,#5A5852);font-size:14px;letter-spacing:.04em;flex:none;font-weight:500}
+.marquee-track .mq-item{display:inline-flex;align-items:center;gap:10px}
+.marquee-track .mq-item img{height:26px;width:auto;max-width:120px;object-fit:contain;display:block;flex:none;background:#fff;border:1px solid #e8e8ed;border-radius:6px;padding:3px 7px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media(max-width:600px){.marquee-track span{font-size:12px}.marquee-track .mq-item img{height:20px;padding:2px 6px}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
+
+/* Images always fill their column and never render at intrinsic width.
+   Direct children only — .art-frame img keeps its 100% + object-fit:cover
+   framing (grandchild, not matched here). */
+.wrap.split > img, .wrap.split .arch-media > img, .wrap.split .proof-case > img,
+.split > img, .arch-media > img, .proof-case > img{width:100%;max-width:100%;height:auto}
+
+
+/* ============================================================
+   DARK-MODE TEXT VISIBILITY v3 (2026-12-14) — enforced !important
+   A) Truly-dark heroes only (element-scoped): homepage 3D slider
+      header.sec.dark.hero, and the dark LP/ads page headers
+      header.lp-hero / header.page-header -> white headings, light text.
+      (Bare .hero/.page-header are NOT scoped — div.page-header is the
+      light SVG art band on blog/services/pricing and must stay dark-ink.)
+   B) Sections forced light by this sheet (.sec.dark/section.dark/
+      .dark-band -> var(--ground-alt)): dark ink headings + text.
+   ============================================================ */
+header.sec.dark.hero h1,header.sec.dark.hero h2,header.sec.dark.hero h3,
+header.sec.dark.hero h4,header.sec.dark.hero h5,header.sec.dark.hero h6,
+header.lp-hero h1,header.lp-hero h2,header.lp-hero h3,
+header.page-header h1,header.page-header h2,header.page-header h3 {
+  color: #ffffff !important;
+}
+header.sec.dark.hero p,header.sec.dark.hero li,header.sec.dark.hero span,
+header.sec.dark.hero small,header.sec.dark.hero strong,header.sec.dark.hero em,
+header.sec.dark.hero label,
+header.lp-hero p,header.lp-hero li,header.lp-hero span,header.lp-hero small,header.lp-hero label,
+header.page-header p,header.page-header li,header.page-header span,
+header.page-header small,header.page-header label {
+  color: #f0f4f8 !important;
+}
+header.sec.dark.hero .lead,header.lp-hero .lead,header.page-header .lead { color:#cbd5e1 !important; }
+header.sec.dark.hero .kicker,header.lp-hero .kicker,header.page-header .kicker { color:#38bdf8 !important; }
+
+.sec.dark h1,.sec.dark h2,.sec.dark h3,.sec.dark h4,.sec.dark h5,.sec.dark h6,
+section.dark h1,section.dark h2,section.dark h3,
+.dark-band h1,.dark-band h2,.dark-band h3 {
+  color: var(--ink,#26251E) !important;
+}
+.sec.dark p,.sec.dark li,.sec.dark span,.sec.dark small,.sec.dark strong,
+.sec.dark em,.sec.dark label,.sec.dark td,.sec.dark th,
+section.dark p,section.dark li,.dark-band p,.dark-band li {
+  color: var(--ink,#26251E) !important;
+}
+.sec.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta),
+section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
+  color: #0B7A70 !important;
+}
+
+/* AI-TOOLS IMAGE: static top-right, 30% smaller (2026-12-14) */
+[data-ai-scroll]{
+  width:70% !important; max-width:70% !important; height:auto !important;
+  object-fit:contain !important; display:block !important;
+  margin-left:auto !important; margin-right:0 !important;
+  transform:none !important; will-change:auto !important;
+}
+
+
+/* ============================================================
+   CONTRAST REMEDIATION (2026-12-14) — WCAG AA cleanup
+   - remap legacy DARK tokens (style.css) onto the light theme so
+     tool heroes / m2f cards / service cards stop rendering navy
+     with near-black ink (was 1.04-1.11:1)
+   - code blocks keep the dark #1E1E2E identity with #CDD6F4 ink
+   - solid teal buttons use #0B7A70 (white text 5.21:1, was 3.74:1)
+   ============================================================ */
+:root {
+  --card: #FFFFFF;
+  --card-2: #F5F5F7;
+  --bg: #FFFFFF;
+  --bg-2: #F7F7F4;
+  --text: #1D1D1F;
+  --text-dim: #515154;
+  --text-muted: #5A5852;
+  --border: #E6E5E0;
+  --foreground: #111827;
+  --muted-foreground: #4B5563;
+  --muted: #5A5852;
+}
+pre, .code-block { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre, .post pre { background: #1E1E2E !important; color: #CDD6F4 !important; }
+.article pre code, .post pre code, pre code { background: none !important; color: #CDD6F4 !important; }
+.article code, .post code, article code { background: #EDEBE4 !important; color: #334155 !important; }
+.pill.active { color: #FFFFFF !important; }
+.btn-primary, .teams-btn.primary, .m2f-primary, .m2f-btn.m2f-primary,
+.tpm-nav button.wps-open-finder, .pill.primary, .cta.primary {
+  background: #0B7A70 !important;
+  border-color: #0B7A70 !important;
+  color: #FFFFFF !important;
+}
+.legal-bar, .footer-bottom { color: #5A5852 !important; }
+
+/* Dark-shell text that survived on light ground */
+.desk-hero, .desk-hero p, .desk-hero .lead, #desk-status, .desk-hero h1 {
+  color: var(--ink,#26251E) !important;
+}
+.desk-hero .lead, .desk-hero p { color: var(--ink-soft,#5A5852) !important; }
+/* Legacy dark nav on one blog page -> light theme */
+.nav { background: var(--ground,#F7F7F4) !important; border-bottom: 1px solid var(--line,#E6E5E0) !important; }
+.nav-logo, .nav-links a, .nav-burger { color: var(--ink,#26251E) !important; }
+.nav-links a:hover { color: var(--signal,#0A7A72) !important; }
+/* AI-directory action buttons */
+#dir-ai-btn, #dir-submit-btn, .dir-ai-btn, .dir-submit-btn {
+  background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important;
+}
+.tpm-nav button.wps-open-finder { background: #0B7A70 !important; color: #FFFFFF !important; border-color: #0B7A70 !important; }
+
+/* ============================================================
+   PLAIN <header> BANDS — legacy pages shipped a black header
+   with near-black headings (invisible). Force the light theme on
+   any header that is not an intentional dark hero band.
+   ============================================================ */
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) {
+  background: var(--ground, #F7F7F4) !important;
+  color: var(--ink, #26251E) !important;
+}
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h1,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h2,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) h3 {
+  color: var(--ink, #26251E) !important;
+}
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) .lead,
+header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.sec):not(.dark) p {
+  color: var(--ink-soft, #5A5852) !important;
+}
+
+/* ============================================================
+   PAYMENT SCHEDULE CARDS (pricing.html "How payment works")
+   The three schedule cards sit inside a TEAL cta-banner. They now carry
+   their own WHITE surface with DARK ink, so every card reads as a light
+   panel on the teal band and the text is legible everywhere.
+   ============================================================ */
+.pay-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+.pay-card {
+  background: #FFFFFF;
+  border: 1px solid #DAD7CE;
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 1px 3px rgba(11, 26, 32, .10);
+}
+.pay-card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 8px;
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
+}
+.pay-card-body {
+  font-size: .9rem;
+  line-height: 1.6;
+  margin: 0;
+  color: #5A5852 !important;
+  -webkit-text-fill-color: #5A5852 !important;
+}
+.pay-card-body strong {
+  color: #26251E !important;
+  -webkit-text-fill-color: #26251E !important;
+}
+
+/* Banner-level copy stays on the teal band, so it keeps white ink - but at
+   full strength it clears AA (the old .85 alpha measured 4.24:1). */
+.pay-banner > p {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+.pay-note {
+  font-size: .85rem;
+  line-height: 1.6;
+  margin-top: 16px;
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+  opacity: 1 !important;
+}
+
+/* ============================================================
+   DARK SURFACES — headings and copy that sit on a DARK ground
+   ============================================================
+   The light theme's blanket `h1..h6 { color: var(--ink) }` rule
+   overrode the inherited white on containers that carry their own
+   dark background (e.g. .contact-panel on the homepage), painting
+   dark navy on black — 1.18:1, effectively invisible.
+
+   The same blanket rule also re-coloured .tp-badge (a gradient
+   teal chip) and .lp-btn-white (teal on a teal band) to dark ink.
+
+   Fix: re-assert light ink on these dark surfaces.
+   ============================================================ */
+
+/* .contact-panel: black panel, white text (homepage + hi/es/ar + index_apple) */
+.contact-panel,
+.contact-panel h1,
+.contact-panel h2,
+.contact-panel h3,
+.contact-panel h4 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.contact-panel p {
+  color: rgba(255, 255, 255, .92) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .92) !important;
+}
+.contact-panel a {
+  color: #7FE3D8 !important;
+  -webkit-text-fill-color: #7FE3D8 !important;
+}
+
+/* .tp-badge: gradient teal chip - keep it white, never dark ink */
+.tp-badge,
+.tp-badge.flagship,
+.tp-badge.external,
+.tp-badge.stub,
+.tp-badge.ok,
+.tp-badge.warn,
+.tp-badge.bad {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+.tp-badge.ok   { background: #166534 !important; }
+.tp-badge.warn { background: #92400E !important; }
+.tp-badge.bad  { background: #991B1B !important; }
+.tp-badge.stub { background: #475569 !important; }
+.tp-badge.external { background: #6D28D9 !important; }
+
+/* .lp-btn-white: a white/outline button used on the teal .lp-cta band.
+   Must stay light - dark ink on teal was 1:1 (invisible). */
+.lp-btn-white {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: transparent !important;
+  border: 1px solid rgba(255, 255, 255, .75) !important;
+}
+.lp-btn-white:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: #FFFFFF !important;
+}
