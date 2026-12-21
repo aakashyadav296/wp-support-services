@@ -33,13 +33,25 @@
                 location.port === '8088' || location.port === '8090';
     if (local) { cb('api/leads'); return; }
     var seg = location.pathname.match(/^\/[^/]+\//);
-    fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) {
-        var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
-        cb(base ? base + '/api/leads' : 'api/leads');
-      })
-      .catch(function () { cb('api/leads'); });
+    /* Try the site root first: on a domain-root custom domain '/api-base.json'
+       is correct, and the old first-segment guess produced /lp/api-base.json
+       (404) on /lp/ and /ads/ pages. Fall back to the subpath guess, then the
+       legacy github.io project path, then a relative path. */
+    var cands = ['/api-base.json', (seg ? seg[0] : '/') + 'api-base.json', '/wp-support-services/api-base.json'];
+    var ci = 0;
+    function nextBase() {
+      if (ci >= cands.length) { cb('api/leads'); return; }
+      var u = cands[ci++];
+      fetch(u, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          var base = j && j.api_base ? String(j.api_base).replace(/\/+$/, '') : '';
+          if (base) { cb(base + '/api/leads'); return; }
+          nextBase();
+        })
+        .catch(function () { nextBase(); });
+    }
+    nextBase();
   }
 
   function val(form, sel) {
