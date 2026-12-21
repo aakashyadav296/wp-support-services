@@ -51,13 +51,15 @@
   .m2f.m2f--hero .m2f-grid.g1{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.8fr) auto}
   .m2f.m2f--hero .m2f-grid.g2{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto auto}
   .m2f.m2f--hero .m2f-grid>.m2f-btn{height:52px;min-height:52px;margin:0;align-self:end}
-  .m2f.m2f--slot{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+  .m2f.m2f--slot{max-width:none!important;width:100%!important;margin:0!important;padding:0 20px!important}
   .m2f.m2f--slot .m2f-card{max-width:none}
   .m2f.m2f--hero .m2f-actions{display:none}
   .m2f.m2f--hero .m2f-note{text-align:center;margin-top:12px;margin-left:auto;margin-right:auto;max-width:640px}
   @media (max-width:760px){
     .m2f.m2f--hero .m2f-grid.g1,.m2f.m2f--hero .m2f-grid.g2{grid-template-columns:1fr}
     .m2f.m2f--hero .m2f-grid>.m2f-btn{width:100%}
+    .m2f.m2f--hero{padding:0 20px!important}
+    .m2f .m2f-card{padding:20px 18px}
   }
   `;
 
