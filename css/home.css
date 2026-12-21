@@ -402,3 +402,15 @@ section.dark a:not(.cta):not(.btn):not(.teams-btn):not(.nav-cta) {
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   .contact-panel{background:rgba(0,0,0,.78)}
 }
+
+/* HOMEPAGE-SITE-CHECK-POPUP - homepage popup only (scoped by #wps-popup so other pages keep popup.css) */
+#wps-popup .wps-pop-kicker { color:#7FE0D6; }
+#wps-popup #wps-pop-t,
+#wps-popup .wps-pop-card h2 { color:#ffffff; }
+#wps-popup .wps-pop-card p { color:#CFDCDA; }
+#wps-popup .wps-pop-note { color:#AEBDC0; }
+#wps-popup .wps-pop-skip { color:#B9C8CB; }
+#wps-popup .wps-pop-skip:hover { color:#ffffff; }
+#wps-popup .wps-pop-x { color:#B9C8CB; }
+#wps-popup .wps-pop-x:hover { color:#ffffff; }
+#wps-popup .wps-pop-card code { color:#ffffff; background:rgba(255,255,255,.14); }

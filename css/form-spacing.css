@@ -1,0 +1,19 @@
+/* Form side-spacing — forms that sit directly in a full-bleed section/section
+   get a left/right gutter so they never touch the viewport edge.
+   Forms already inside a padded .wrap are untouched. */
+body > form,
+main > form,
+section > form,
+.section > form,
+.sec > form,
+[class*="section"] > form {
+  margin-left: clamp(16px, 4vw, 48px);
+  margin-right: clamp(16px, 4vw, 48px);
+}
+@media (min-width: 1024px) {
+  body > form, main > form, section > form, .section > form, .sec > form,
+  [class*="section"] > form {
+    margin-left: 48px;
+    margin-right: 48px;
+  }
+}
