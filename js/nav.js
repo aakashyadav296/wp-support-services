@@ -106,19 +106,30 @@ function fallbackDrop(){
  var nav=document.getElementById('tpm-nav');if(!nav)return;
  var drop=nav.querySelector('.lang-drop');
  if(!drop){
-  drop=document.createElement('div');drop.className='lang-drop';drop.dataset.tpmFallback='1';
+  drop=document.createElement('div');drop.className='lang-drop';drop.dataTpmFallback='1';
   var pre=tpmPrefixNav();
   var cur=(location.pathname.split('/').pop()||'index.html');
-  var same=['index.html','contact.html','pricing.html','services.html','site-check.html','author.html'].indexOf(cur)>=0?cur:'index.html';
-  drop.innerHTML='<div class="lang-sec">Official editions</div><div class="lang-official">'
-   +'<a href="'+pre+'index.html">English</a><a href="'+pre+'hi/'+same+'">हिन्दी</a><a href="'+pre+'es/'+same+'">Español</a><a href="'+pre+'ar/'+same+'">العربية</a>'
-   +'</div><div class="lang-foot">Machine translation by Google; quality may vary</div>';
+  var localizedPages=['index.html','contact.html','pricing.html','services.html','site-check.html','author.html'];
+  var hasNative=localizedPages.indexOf(cur)>=0;
+  if(hasNative){
+   var same=cur;
+   drop.innerHTML='<div class="lang-sec">Official editions</div><div class="lang-official">'
+    +'<a href="'+pre+'index.html">English</a><a href="'+pre+'hi/'+same+'">हिन्दी</a><a href="'+pre+'es/'+same+'">Español</a><a href="'+pre+'ar/'+same+'">العربية</a>'
+    +'</div><div class="lang-foot">Machine translation by Google; quality may vary</div>';
+  } else {
+   drop.innerHTML='<div class="lang-sec">Translate this page</div>'
+    +'<div class="lang-hint">No native edition of this page yet — the options below translate this page instead of sending you to the homepage.</div>'
+    +'<div class="lang-official">'
+    +'<button type="button" class="lang-gt" data-gt="hi" style="background:none;border:0;color:inherit;font:inherit;text-align:left;text-decoration:none;padding:2px 0;cursor:pointer">Translate this page &middot; हिन्दी</button>'
+    +'<button type="button" class="lang-gt" data-gt="es" style="background:none;border:0;color:inherit;font:inherit;text-align:left;text-decoration:none;padding:2px 0;cursor:pointer">Translate this page &middot; Español</button>'
+    +'<button type="button" class="lang-gt" data-gt="ar" style="background:none;border:0;color:inherit;font:inherit;text-align:left;text-decoration:none;padding:2px 0;cursor:pointer">Translate this page &middot; العربية</button>'
+    +'<button type="button" class="lang-gt" data-gt="en" style="background:none;border:0;color:inherit;font:inherit;text-align:left;text-decoration:none;padding:2px 0;cursor:pointer">Translate this page &middot; English</button>'
+    +'</div>';
+  }
   nav.appendChild(drop);
  }
  var open=!drop.classList.contains('open');drop.classList.toggle('open',open);
- langPill.setAttribute('aria-expanded',open?'true':'false');
-}
-nav.appendChild(inner);
+ langPill.setAttribute('aria-expanded',open?'true':'false');}nav.appendChild(inner);
 burger.addEventListener('click',function(){var open=wrap.classList.toggle('open');
  burger.setAttribute('aria-expanded',open?'true':'false');});
 wrap.addEventListener('click',function(e){if(e.target.tagName==='A'&&wrap.classList.contains('open')){
