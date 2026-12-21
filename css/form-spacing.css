@@ -1,18 +1,26 @@
-/* Form side-spacing — forms that sit directly in a full-bleed section/section
-   get a left/right gutter so they never touch the viewport edge.
-   Forms already inside a padded .wrap are untouched. */
+/* Form side-spacing — full-width form blocks keep a left/right gutter so they
+   never touch the viewport edge. Centred/max-width components (.lp-form,
+   .wps-form, .claim-form inside a padded card) are left alone by their own rules. */
 body > form,
 main > form,
 section > form,
 .section > form,
 .sec > form,
-[class*="section"] > form {
+[class*="section"] > form,
+.m2f-card,
+.form-wrap,
+.form-block,
+.adm-lead-form,
+.tc-attach-form,
+.tc-comment-form,
+.adv-token-form {
   margin-left: clamp(16px, 4vw, 48px);
   margin-right: clamp(16px, 4vw, 48px);
 }
 @media (min-width: 1024px) {
   body > form, main > form, section > form, .section > form, .sec > form,
-  [class*="section"] > form {
+  [class*="section"] > form, .m2f-card, .form-wrap, .form-block,
+  .adm-lead-form, .tc-attach-form, .tc-comment-form, .adv-token-form {
     margin-left: 48px;
     margin-right: 48px;
   }
