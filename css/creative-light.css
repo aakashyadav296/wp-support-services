@@ -1206,3 +1206,8 @@ header:not([class*="hero"]):not(.page-header):not(.lp-hero):not(.ads-hero):not(.
   background: rgba(255, 255, 255, .14) !important;
   border-color: #FFFFFF !important;
 }
+
+/* dark hero responsive slots (2026-12-21) */
+.art-frame picture{display:block;width:100%;margin:0}
+.art-frame picture img{width:100%;max-width:100%;height:auto;display:block}
+.wrap.split>picture>img,.split>picture>img,.arch-media>picture>img,.proof-case>picture>img{width:100%;max-width:100%;height:auto}
