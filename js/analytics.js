@@ -46,26 +46,23 @@
       API = prefix + '/api';
       return Promise.resolve(API);
     }
-    var seg = location.pathname.match(/^\/[^/]+\//);
-    apiResolving = (function () {
-      var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      var t = ctl ? setTimeout(function () { ctl.abort(); }, 3000) : null;
-      return fetch((seg ? seg[0] : '/') + 'api-base.json', { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
-        .finally(function () { if (t) clearTimeout(t); });
-    })()
-      .then(function (r) { if (!r.ok) throw new Error('no api-base.json'); return r.json(); })
-      .then(function (j) {
-        if (!j || !j.api_base) throw new Error('api_base missing');
-        API = String(j.api_base).replace(/\/+$/, '') + '/api';
-        return API;
-      })
-      .catch(function () {
-        var seg2 = location.pathname.match(/^\/[^/]+\//);
-        var prefix2 = seg2 ? seg2[0].replace(/\/+$/, '') : '';
-        API = prefix2 + '/api';
-        return API;
-      });
-    return apiResolving;
+    var seg = location.pathname.match(/^\/([^/]+)\//);
+        var cands = ['/api-base.json'];
+        if (seg) cands.push('/' + seg[1] + '/api-base.json');
+        cands.push('/wp-support-services/api-base.json');
+        var ci = 0;
+        function nextTry() {
+          if (ci >= cands.length) { API = '/api'; return Promise.resolve(API); }
+          return fetch(cands[ci++], { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (j) {
+              if (j && j.api_base) { API = String(j.api_base).replace(/\/+$/, '') + '/api'; return API; }
+              return nextTry();
+            })
+            .catch(function () { return nextTry(); });
+        }
+        apiResolving = nextTry();
+        return apiResolving;
   }
 
   function sendPageview() {
