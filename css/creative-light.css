@@ -155,8 +155,8 @@ section.ly-full { min-height: var(--mood-full); display: grid; align-content: ce
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
 }
-.wrap.split > :first-child { grid-column: 1 / span 7; }
-.wrap.split > :last-child { grid-column: 9 / span 4; }
+.wrap.split > :first-child { grid-column: 1 / span 6; }
+.wrap.split > :last-child { grid-column: 7 / span 6; }
 
 /* Statement: large paragraph across cols 2-11 */
 .statement {

@@ -78,6 +78,10 @@
 .art-gallery .art-frame { aspect-ratio: 16 / 10; }
 .art-split { display: grid; grid-template-columns: 1.05fr .95fr; gap: 34px; align-items: center; margin-top: 38px; }
 .art-split .art-frame { aspect-ratio: 16 / 10; }
+
+/* Make .split use 50/50 grid for art sections across all pages */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ds-space-12); align-items: center; }
+.split.art-split { grid-template-columns: 1.05fr .95fr; }
 @media (max-width: 834px) { .art-gallery { grid-template-columns: 1fr; } .art-split { grid-template-columns: 1fr; } }
 
 /* ── animated section divider ── */

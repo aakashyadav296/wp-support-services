@@ -20,7 +20,8 @@
   var AI_LINK = BASE ? BASE + '/ai-directory/index.html' : 'ai-directory/index.html';
   /* opt-out for pages that must not run the hero-header fade */
   var noHeaderFade = false;
-  var PILL_HTML = '<span class="tpm-logo-cta-t">AI Tools &#8594;</span>';
+  var AI_PILL_HTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span class="tpm-logo-cta-t">AI Tools &#8594;</span>';
+  var CHAT_PILL_HTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9.7 9.7 0 0 1-4-.8L3 21l1.9-4.5A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5z"/></svg><span class="tpm-logo-cta-t">Live Chat</span>';
 
   /* ------------------------------------------------------------ capability */
   function lowPower() {
@@ -47,7 +48,7 @@
       'will-change:transform;contain:layout style;opacity:0;transition:opacity .4s ease}' +
       '#tpm-logo-3d.ready{opacity:1}' +
       '#tpm-logo-3d canvas{display:block;width:100%;height:100%}' +
-      '#tpm-logo-3d .tpm-logo-cta,.tpm-logo-fallback .tpm-logo-cta{position:absolute;right:0;top:100%;margin-top:4px;display:flex;flex-direction:column;gap:1px;padding:6px 11px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease}' +
+      '.tpm-logo-pills{position:absolute;right:0;top:100%;display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:6px}' + '#tpm-logo-3d .tpm-logo-cta,.tpm-logo-fallback .tpm-logo-cta{display:flex;flex-direction:row;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(11,17,20,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);text-decoration:none;white-space:nowrap;pointer-events:auto;transition:opacity .25s ease;cursor:pointer;font-family:inherit;font-size:inherit;color:inherit;text-align:left}' +
       '#tpm-logo-3d .tpm-logo-cta:hover,.tpm-logo-fallback .tpm-logo-cta:hover{background:rgba(33,134,130,.92);border-color:rgba(125,211,200,.5)}' +
       '#tpm-logo-3d .tpm-logo-cta:focus-visible,.tpm-logo-fallback .tpm-logo-cta:focus-visible{outline:2px solid #5EEAD4;outline-offset:2px}' +
       
@@ -94,15 +95,39 @@
      Both the WebGL host and the SVG fallback get the same pill + handlers. */
   function attachPill(hostEl) {
     if (!hostEl || hostEl.querySelector('.tpm-logo-cta')) return;
+    var pillsWrap = document.createElement('div');
+    pillsWrap.className = 'tpm-logo-pills';
     var pill = document.createElement('a');
     pill.className = 'tpm-logo-cta';
     pill.href = AI_LINK;
-    pill.innerHTML = PILL_HTML;
-    hostEl.appendChild(pill);
-    /* RC-3: no role=link/tabindex on the host — it WRAPS an <a>, and nested
-       interactive controls are an a11y defect (626 measured instances). The
-       anchor is the control; the host keeps only its click delegation. */
+    pill.innerHTML = AI_PILL_HTML;
     pill.setAttribute('aria-label', 'AI tools directory: 90+ free tools');
+    pillsWrap.appendChild(pill);
+    /* Live Chat pill — opens the live chat widget via the shared .wps-open-chat
+       class that support.js wires up. Distinct class so the AI Tools pill keeps
+       its own delegation. */
+    var chatPill = document.createElement('button');
+    chatPill.type = 'button';
+    chatPill.className = 'tpm-logo-cta tpm-logo-cta-chat wps-open-chat';
+    chatPill.innerHTML = CHAT_PILL_HTML;
+    chatPill.setAttribute('aria-label', 'Open live chat');
+    /* The pill is added after support.js wires .wps-open-chat at build time,
+       so we wire the click here. Trigger the real launch button (its listener
+       calls open(true)) — no duplicate panel logic. Falls back to the
+       .wps-open-chat delegation if support.js re-runs on load. */
+    chatPill.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var launch = document.getElementById('wps-launch');
+      if (launch) { launch.click(); return; }
+      var open = document.querySelector('.wps-open-chat:not(.tpm-logo-cta-chat)');
+      if (open) { open.click(); return; }
+    });
+    pillsWrap.appendChild(chatPill);
+    hostEl.appendChild(pillsWrap);
+    /* RC-3: no role=link/tabindex on the host — it WRAPS interactive controls,
+       and nested interactive controls are an a11y defect. The anchors/buttons
+       are the controls; the host keeps only its click delegation. */
     hostEl.addEventListener('click', function (e) {
       if (e.target.closest && e.target.closest('.tpm-logo-cta')) return; // native anchor
       window.location.href = AI_LINK;
