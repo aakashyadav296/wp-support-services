@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Hacked? A Complete Recovery Plan | The People Meet</title>
+<meta name="description" content="Discovering that your site has been compromised is stressful, but a fast, structured response can minimize damage and restore your online presence quickly. This...">
+<meta name="keywords" content="wordpress hacked recovery, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hacked-a-complete-recovery-plan.html">
+<meta property="og:title" content="WordPress Hacked? A Complete Recovery Plan">
+<meta property="og:description" content="Discovering that your site has been compromised is stressful, but a fast, structured response can minimize damage and restore your online presence quickly. This...">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-24">
+<link rel="stylesheet" href="/wp-support/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WordPress Hacked? A Complete Recovery Plan",
+  "description": "Discovering that your site has been compromised is stressful, but a fast, structured response can minimize damage and restore your online presence quickly. This...",
+  "datePublished": "2026-12-24",
+  "author": {"@type": "Organization", "name": "The People Meet"},
+  "publisher": {"@type": "Organization", "name": "The People Meet"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hacked-a-complete-recovery-plan.html"},
+  "keywords": "wordpress hacked recovery"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashyadav296.github.io/wp-support-services/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://aakashyadav296.github.io/wp-support-services/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "WordPress Hacked? A Complete Recovery Plan", "item": "https://aakashyadav296.github.io/wp-support-services/blog/wordpress-hacked-a-complete-recovery-plan.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+    </div>
+    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+      <h1 style="margin-top:12px;">WordPress Hacked? A Complete Recovery Plan</h1>
+      <div class="meta">By The People Meet &middot; December 24, 2026 &middot; <span class="blog-tag">Security</span></div>
+      <h2>WordPress Hacked Recovery: Your Emergency Response Guide</h2>
+
+<p>Discovering that your site has been compromised is stressful, but a fast, structured response can minimize damage and restore your online presence quickly. This guide walks you through every phase of <strong>wordpress hacked recovery</strong>, from immediate isolation to long-term hardening. Follow these steps methodically, and you'll not only clean the infection but also strengthen your site against future attacks.</p>
+
+<h2>Immediate Isolation: Stop the Bleeding</h2>
+
+<p>The first 30 minutes after discovering a hack are critical. Your goal is to prevent further data loss, malware spread, or defacement while you gather evidence.</p>
+
+<h3>Unplug from the Network</h3>
+<ul>
+  <li>Disable all public access by putting the site into maintenance mode or .htaccess IP restrictions.</li>
+  <li>If using a shared host, contact support immediately and request a temporary takedown.</li>
+  <li>Avoid logging in from the affected server until you've changed all credentials.</li>
+</ul>
+
+<h3>Change All Credentials</h3>
+<ul>
+  <li>WordPress admin user password.</li>
+  <li>FTP/SSH credentials.</li>
+  <li>Database username and password.</li>
+  <li>Hosting control panel and SSL/TLS manager passwords.</li>
+</ul>
+<p>Use a password manager to generate unique, 20+ character passwords for each account. Enable two-factor authentication (2FA) on every account that supports it.</p>
+
+<h3>Enable Maintenance Mode</h3>
+<p>Create a simple <code>.maintenance</code> file in the root WordPress directory, or use a plugin like <a href="https://wordpress.org/plugins/maintenance-mode/">Maintenance Mode</a> to display a "Site Under Maintenance" page to visitors while you work. This prevents users from interacting with compromised code.</p>
+
+<h3>Preserve Evidence</h3>
+<ul>
+  <li>Take screenshots of suspicious pages, unexpected admin users, or defaced content.</li>
+  <li>Export your database via phpMyAdmin or <code>wp db export</code> before making changes.</li>
+  <li>Download a copy of your current file structure (excluding the <code>wp-content/uploads</code> directory if it's massive) to your local machine for forensic analysis.</li>
+</ul>
+
+<h2>Identifying the Attack Vector</h2>
+
+<p>Before cleaning, you need to understand how the attacker got in. This prevents reinfection after recovery.</p>
+
+<h3>Check for Unusual User Accounts</h3>
+<p>Log into your WordPress dashboard and navigate to <code>Users &gt; All Users</code>. Look for accounts with roles like <code>administrator</code>, <code>editor</code>, or custom roles you didn't create. Delete any unfamiliar users, but first export their content if they might be legitimate contributors.</p>
+
+<h3>Review File Modification Times</h3>
+<p>Use your hosting file manager or an SSH client to check recently modified files. In cPanel's File Manager, you can sort by "Last Modified." In SSH, run:</p>
+<pre><code>find . -type f -mtime -7 -name "*.php" > recent_changes.txt
+</code></pre>
+<p>This lists all PHP files modified in the last 7 days. Review these carefully—attackers often inject code into themes, plugins, or the <code>wp-config.php</code> file.</p>
+
+<h3>Scan for Malware and Backdoors</h3>
+<p>Use trusted security plugins like <a href="https://wordpress.org/plugins/sucuri-security/">Sucuri Security</a>, <a href="https://wordpress.org/plugins/wordfence/">Wordfence</a>, or <a href="https://wordpress.org/plugins/malcare-wordpress-security/">MalCare</a>. Run a full scan and quarantine detected threats. However, plugins can miss obfuscated code, so manual review is essential.</p>
+
+<h3>Inspect the <code>wp-config.php</code> and .htaccess Files</h3>
+<p>Open <code>wp-config.php</code> and look for unfamiliar <code>define()</code> statements, especially those referencing remote URLs or base64-encoded strings. Check <code>.htaccess</code> for redirect rules pointing to external domains, a common tactic for SEO spam or phishing.</p>
+
+<h2>Cleaning the Compromised Site</h2>
+
+<p>Now that you've identified the entry points, it's time to remove the malware and restore integrity.</p>
+
+<h3>Remove Unnecessary Themes and Plugins</h3>
+<ul>
+  <li>Delete any themes or plugins you aren't actively using. Even inactive plugins can contain vulnerabilities.</li>
+  <li>Keep only trusted, regularly updated products from the official WordPress repository or reputable premium developers.</li>
+</ul>
+
+<h3>Clean Core WordPress Files</h3>
+<p>Replace core WordPress files with a fresh install. Download the latest version from <a href="https://wordpress.org/">wordpress.org</a> and use an FTP client or SSH to overwrite <code>wp-includes/</code> and <code>wp-admin/</code>, leaving <code>wp-content/</code> and <code>wp-config.php</code> untouched unless you suspect them.</p>
+<p>Alternatively, use the <a href="https://wordpress.org/support/article/automatic-updates/">WordPress auto-update</a> or re-upload the <code>wp-includes/</code> and <code>wp-admin/</code> directories via the built-in update mechanism.</p>
+
+<h3>Sanitize the Database</h3>
+<p>Hackers often inject spam links, hidden iframes, or base64-encoded payloads into posts, comments, or options tables. Run these MySQL queries (via phpMyAdmin or SSH) to clean common injection patterns:</p>
+<pre><code>-- Remove spammy links from posts
+UPDATE wp_posts 
+SET post_content = REPLACE(post_content, 'http://example-spam-site.com', ''); 
+
+-- Delete hidden links in comments
+DELETE FROM wp_comments 
+WHERE comment_content LIKE '%<a href="%';
+
+-- Remove suspicious options
+DELETE FROM wp_options 
+WHERE option_name LIKE '%_transient_%' 
+   OR option_name LIKE '%_timeout_%';
+</code></pre>
+<p>Always backup your database before running bulk updates.</p>
+
+<h3>Remove Obfuscated Code</h3>
+<p>Search for <code>base64_decode</code>, <code>eval</code>, or <code>system</code> functions in PHP files outside of core plugins you trust. Use:</p>
+<pre><code>grep -r "base64_decode" . --include="*.php" | grep -v "wp-content/plugins/trusted-plugin"
+</code></pre>
+<p>Replace malicious payloads with empty strings or remove the entire compromised function.</p>
+
+<h2>Restoring from a Clean Backup</h2>
+
+<p>If cleaning feels too risky or extensive, restoring from a known-clean backup is often the fastest path to recovery.</p>
+
+<h3>Verify Backup Integrity</h3>
+<ul>
+  <li>Check the date of your last clean backup—ideally before the first signs of compromise.</li>
+  <li>Restore the backup to a staging or local environment first. Do not overwrite your live site directly.</li>
+  <li>Run a malware scan on the restored files before going live.</li>
+</ul>
+
+<h3>Restore to a Staging Environment</h3>
+<p>Most hosting providers offer one-click staging. If not, use a plugin like <a href="https://wordpress.org/plugins/duplicator/">Duplicator</a> or <a href="https://wordpress.org/plugins/all-in-wp-migration/">All-in-One WP Migration</a> to clone your site locally. Perform all cleanup and security hardening in this safe environment.</p>
+
+<h3>Push Live with Caution</h3>
+<ul>
+  <li>Once the staging site is clean, take a full backup.</li>
+  <li>Migrate the clean site to your live domain using your host's migration tool or a reliable plugin.</li>
+  <li>Double-check file permissions: <code>wp-content/uploads</code> should be 755 for directories and 644 for files. <code>wp-config.php</code> should be 600.</li>
+</ul>
+
+<h2>Submitting to Google for Review</h2>
+
+<p>After cleanup, Google may still flag your site as "This site may be hacked" in search results. You'll need to request a reconsideration request.</p>
+
+<h3>Register Google Search Console</h3>
+<ul>
+  <li>If you haven't already, add your property to <a href="https://search.google.com/search-console">Google Search Console</a>.</li>
+  <li>Verify ownership via HTML file upload, DNS record, or domain provider integration.</li>
+</ul>
+
+<h3>Submit a Reconsideration Request</h3>
+<p>Once Google confirms your site is clean, navigate to <code>Security Issues</code> in Search Console and click <strong>I have fixed these issues</strong>. Provide a clear, honest summary of what was fixed:</p>
+<blockquote>
+  <p>"The site was compromised via a vulnerable plugin. I have removed the plugin, cleaned all injected spam links from the database, updated all themes and plugins to their latest versions, and implemented a Web Application Firewall. No suspicious users or backdoors remain."</p>
+</blockquote>
+<p>Google typically reviews requests within a few days to a few weeks.</p>
+
+<h2>Post-Recovery Hardening: Stay Secure</h2>
+
+<p>Recovery isn't complete until you've closed the doors the attacker used. Implement these hardening measures immediately.</p>
+
+<h3>Keep WordPress, Themes, and Plugins Updated</h3>
+<p>Enable automatic updates for minor WordPress releases and themes/plugins from
+      
+    <div class="cta-box">
+      <h3>Need Expert WordPress Help?</h3>
+      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+      <a href="/wp-support/contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 The People Meet · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
+  </div>
+</footer>
+<script src="/wp-support/js/main.js"></script>
+</body>
+</html>
