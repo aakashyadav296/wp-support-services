@@ -1,10 +1,11 @@
-(function(){
-'use strict';
+(function(){'use strict';
 
 // Initialize nav first
 var s=document.currentScript;
-var BASE=s?s.src.replace(/\js\/nav\.js.*$/,''):'';
-
+var BASE=s?s.src.replace(/\js\/nav\.js.*$/,'/'):'';
+// Normalize BASE to not end with slash for consistent URL construction
+if(BASE.endsWith('/')) BASE=BASE.slice(0,-1);
+var SLASH='/';
 
 
 var links=[['Services','services.html','mega'],['Free AI Tools','ai-directory/index.html','pill'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html'],['My Support','track-ticket.html','support-pill']];
@@ -33,8 +34,8 @@ if(!document.getElementById('wps-skip')){
 }
 
 var inner=document.createElement('div');inner.className='nav-inner';
-var brand=document.createElement('a');brand.className='brand';brand.href=BASE+'index.html';
-var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/relystack-logo.png?v=20261204c':BASE+'/img/logo/relystack-logo.png?v=20261204c';
+var brand=document.createElement('a');brand.className='brand';brand.href=BASE+SLASH+'index.html';
+var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+SLASH+'img/logo/relystack-logo.png?v=20261204c':BASE+SLASH+'img/logo/relystack-logo.png?v=20261204c';
 bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
 var btxt=document.createElement('span');btxt.className='tpm-brand-text';btxt.textContent='RelyStack';
 brand.appendChild(bimg);brand.appendChild(btxt);inner.appendChild(brand);
@@ -45,7 +46,7 @@ var wrap=document.createElement('div');wrap.className='links';inner.appendChild(
 
 links.forEach(function(l){
   var a=document.createElement('a');
-  a.href=l[1].indexOf('http')===0?l[1]:BASE+'/'+l[1];
+  a.href=l[1].indexOf('http')===0?l[1]:BASE+SLASH+l[1];
   a.textContent=l[0];
   if(l[2]==='mega'){a.dataset.mega='1';a.setAttribute('aria-haspopup','true');}
   if(l[2]==='pill'){a.className='nav-ai-pill';a.dataset.aiPill='1';}
@@ -56,7 +57,7 @@ links.forEach(function(l){
 var sp=document.createElement('span');sp.className='sp';wrap.appendChild(sp);
 var find=document.createElement('button');find.type='button';find.className='wps-open-finder';
 find.setAttribute('aria-label','Find a service');find.textContent='Find a service';inner.appendChild(find);
-var cta=document.createElement('a');cta.className='nav-cta';cta.href=BASE+'contact.html';cta.textContent='Get Help Now';inner.appendChild(cta);
+var cta=document.createElement('a');cta.className='nav-cta';cta.href=BASE+SLASH+'contact.html';cta.textContent='Get Help Now';inner.appendChild(cta);
 
 /* language pill */
 var langPill=document.createElement('button');langPill.type='button';langPill.className='lang-pill';
