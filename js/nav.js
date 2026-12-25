@@ -5,11 +5,7 @@
 var s=document.currentScript;
 var BASE=s?s.src.replace(/\js\/nav\.js.*$/,''):'';
 
-// Inject the agentic visual theme injector
-var agenticScript = document.createElement('script');
-agenticScript.src = BASE + '/js/agentic-apply.js?v=20261224a';
-agenticScript.defer = true;
-document.head.appendChild(agenticScript);
+
 
 var links=[['Services','services.html','mega'],['Free AI Tools','ai-directory/index.html','pill'],['Blog','blog/index.html'],['About','author.html'],['Pricing','pricing.html'],['Contact','contact.html'],['My Support','track-ticket.html','support-pill']];
 var mobileOnly=[['n8n','n8n.html'],['Agentic AI','agentic-ai.html'],['Help articles','reference.html']];
@@ -38,7 +34,7 @@ if(!document.getElementById('wps-skip')){
 
 var inner=document.createElement('div');inner.className='nav-inner';
 var brand=document.createElement('a');brand.className='brand';brand.href=BASE+'index.html';
-var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/r relystack-logo.png?v=20261224a':BASE+'/img/logo/relystack-logo.png?v=20261224a';
+var bimg=document.createElement('img');bimg.src=(location.pathname.endsWith('/')||location.pathname.endsWith('index.html'))?BASE+'/img/logo/relystack-logo.png?v=20261204c':BASE+'/img/logo/relystack-logo.png?v=20261204c';
 bimg.alt='RelyStack';bimg.className='tpm-brand-logo';bimg.width=132;bimg.height=37;bimg.loading='eager';
 var btxt=document.createElement('span');btxt.className='tpm-brand-text';btxt.textContent='RelyStack';
 brand.appendChild(bimg);brand.appendChild(btxt);inner.appendChild(brand);
