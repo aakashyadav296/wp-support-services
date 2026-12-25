@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Move WordPress from HTTP to HTTPS (SSL Migration Guide) | The People Meet</title>
+<meta name="description" content="Migrating your website from HTTP to HTTPS is no longer optional—it is a necessity. Whether you run a personal blog, an online store, or a corporate site, implem...">
+<meta name="keywords" content="wordpress ssl https, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/how-to-move-wordpress-from-http-to-https-ssl-migration-guide.html">
+<meta property="og:title" content="How to Move WordPress from HTTP to HTTPS (SSL Migration Guide)">
+<meta property="og:description" content="Migrating your website from HTTP to HTTPS is no longer optional—it is a necessity. Whether you run a personal blog, an online store, or a corporate site, implem...">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18">
+<link rel="stylesheet" href="/wp-support/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Move WordPress from HTTP to HTTPS (SSL Migration Guide)",
+  "description": "Migrating your website from HTTP to HTTPS is no longer optional—it is a necessity. Whether you run a personal blog, an online store, or a corporate site, implem...",
+  "datePublished": "2026-12-18",
+  "author": {"@type": "Organization", "name": "The People Meet"},
+  "publisher": {"@type": "Organization", "name": "The People Meet"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marketing.relystack.in/blog/how-to-move-wordpress-from-http-to-https-ssl-migration-guide.html"},
+  "keywords": "wordpress ssl https"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://marketing.relystack.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://marketing.relystack.in/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "How to Move WordPress from HTTP to HTTPS (SSL Migration Guide)", "item": "https://marketing.relystack.in/blog/how-to-move-wordpress-from-http-to-https-ssl-migration-guide.html"}
+  ]
+}
+</script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+    </div>
+    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+      <h1 style="margin-top:12px;">How to Move WordPress from HTTP to HTTPS (SSL Migration Guide)</h1>
+      <div class="meta">By The People Meet &middot; December 18, 2026 &middot; <span class="blog-tag">Security</span></div>
+      <h1>How to Migrate WordPress to HTTPS: The Complete Step-by-Step Guide</h1>
+
+<p>Migrating your website from HTTP to HTTPS is no longer optional—it is a necessity. Whether you run a personal blog, an online store, or a corporate site, implementing a <strong>WordPress SSL HTTPS</strong> setup protects your visitors, improves your search rankings, and builds trust with your audience. Google has confirmed HTTPS as a ranking signal, and modern browsers actively warn users when a site lacks an SSL certificate.</p>
+
+<p>If you have never handled a migration before, the process can seem intimidating. This guide walks you through every stage of moving WordPress to HTTPS, from obtaining a certificate to troubleshooting stubborn mixed content errors. By the end, your site will be fully encrypted, redirecting properly, and displaying the trusted padlock icon in every browser.</p>
+
+<h2>Why Migrating to HTTPS Matters for WordPress</h2>
+
+<p>Before diving into the technical steps, it helps to understand why a <strong>WordPress SSL HTTPS</strong> configuration is worth the effort:</p>
+
+<ul>
+<li><strong>Data Encryption:</strong> HTTPS encrypts data transmitted between your visitor's browser and your server, preventing hackers from intercepting sensitive information such as login credentials, credit card numbers, and personal details.</li>
+<li><strong>SEO Benefits:</strong> Google uses HTTPS as a lightweight ranking factor. All else being equal, an HTTPS site will outrank an identical HTTP site.</li>
+<li><strong>Trust and Credibility:</strong> Browsers like Chrome and Firefox label HTTP sites as "Not Secure." That warning drives visitors away and damages your brand reputation.</li>
+<li><strong>Performance:</strong> HTTPS is required for HTTP/2, the latest web protocol that delivers significant speed improvements.</li>
+<li><strong>Accurate Referral Data:</strong> HTTPS sites preserve referral data in Google Analytics, whereas HTTP sites often show traffic as "direct."</li>
+</ul>
+
+<h2>Step 1: Obtain an SSL Certificate for WordPress</h2>
+
+<p>An SSL certificate is a data file installed on your web server that activates the padlock and enables secure connections. You have two main paths: free certificates and paid certificates.</p>
+
+<h3>Free vs. Paid SSL Certificates</h3>
+
+<p>For most WordPress sites, a free Domain Validated (DV) certificate from <strong>Let's Encrypt</strong> or <strong>ZeroSSL</strong> is sufficient. These certificates verify domain ownership and provide the same level of encryption as paid options. Paid certificates—such as Organization Validated (OV) or Extended Validation (EV)—offer additional identity verification, which can be valuable for e-commerce stores or enterprise websites.</p>
+
+<p>Many managed WordPress hosts include free Let's Encrypt certificates with automatic renewal. Check your hosting dashboard first; you may already have SSL available without extra cost.</p>
+
+<h3>Generating a Certificate Signing Request (CSR)</h3>
+
+<p>If your host requires you to install the certificate manually, you will need to generate a CSR and a private key. On a server with OpenSSL installed, run the following command:</p>
+
+<pre><code>openssl req -new -newkey rsa:2048 -nodes -keyout yourdomain.key -out yourdomain.csr</code></pre>
+
+<p>You will be prompted to enter your country, state, organization, and—most importantly—your <strong>Common Name</strong>, which should be your exact domain (e.g., <code>www.yourdomain.com</code>). Submit the <code>.csr</code> file to your certificate authority to receive your <code>.crt</code> and intermediate certificate files.</p>
+
+<h2>Step 2: Install the SSL Certificate on Your Hosting Server</h2>
+
+<p>Once your certificate authority issues the certificate, you need to install it on your server. The method varies by hosting environment.</p>
+
+<h3>Installing via cPanel</h3>
+
+<p>If your host uses cPanel, navigate to <strong>SSL/TLS</strong> under the Security section. Click <strong>Manage SSL sites</strong>, select your domain, and paste the contents of your certificate, private key, and CA bundle into the appropriate fields. Click <strong>Install Certificate</strong>. cPanel will automatically configure Apache to use the new certificate.</p>
+
+<h3>Installing on Nginx or Apache Manually</h3>
+
+<p>On a VPS or dedicated server, you must update your web server configuration directly.</p>
+
+<p>For <strong>Apache</strong>, edit your virtual host file (usually located in <code>/etc/apache2/sites-available/</code>):</p>
+
+<pre><code>&lt;VirtualHost *:443&gt;
+    ServerName yourdomain.com
+    ServerAlias www.yourdomain.com
+    DocumentRoot /var/www/html
+
+    SSLEngine on
+    SSLCertificateFile /path/to/yourdomain.crt
+    SSLCertificateKeyFile /path/to/yourdomain.key
+    SSLCertificateChainFile /path/to/intermediate.crt
+&lt;/VirtualHost&gt;</code></pre>
+
+<p>For <strong>Nginx</strong>, update your server block:</p>
+
+<pre><code>server {
+    listen 443 ssl http2;
+    server_name yourdomain.com www.yourdomain.com;
+    root /var/www/html;
+
+    ssl_certificate /path/to/yourdomain.crt;
+    ssl_certificate_key /path/to/yourdomain.key;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+}</code></pre>
+
+<p>After saving the file, restart your web server:</p>
+
+<pre><code>sudo systemctl restart apache2
+# or
+sudo systemctl restart nginx</code></pre>
+
+<p>Verify the installation by visiting <code>https://yourdomain.com</code> in your browser. You should see the padlock icon without any warnings.</p>
+
+<h2>Step 3: Update WordPress URLs to HTTPS</h2>
+
+<p>With the certificate active, you must tell WordPress to use HTTPS instead of HTTP. Always create a full backup—both files and database—before making database changes.</p>
+
+<h3>Method 1: Change URLs in the WordPress Admin Dashboard</h3>
+
+<p>The simplest approach is to log in to <strong>Settings → General</strong> and update both fields:</p>
+
+<ul>
+<li><strong>WordPress Address (URL):</strong> <code>https://yourdomain.com</code></li>
+<li><strong>Site Address (URL):</strong> <code>https://yourdomain.com</code></li>
+</ul>
+
+<p>Save the changes. WordPress will log you out and ask you to sign in again over the secure connection.</p>
+
+<h3>Method 2: Define URLs in wp-config.php</h3>
+
+<p>If you cannot access the admin area, or you prefer a server-level override, add these lines to your <code>wp-config.php</code> file, just above the line that says <code>/* That's all, stop editing! Happy publishing. */</code>:</p>
+
+<pre><code>define( 'WP_HOME', 'https://yourdomain.com' );
+define( 'WP_SITEURL', 'https://yourdomain.com' );</code></pre>
+
+<p>Note that hardcoding URLs in <code>wp-config.php</code> overrides the database settings. If you later move the site or switch domains, you must edit this file.</p>
+
+<h3>Method 3: Update the Database Directly</h3>
+
+<p>For a complete migration, update every stored URL in your database. Run the following SQL queries in phpMyAdmin or via the command line:</p>
+
+<pre><code>UPDATE wp_options SET option_value = replace(option_value, 'http://yourdomain.com', 'https://yourdomain.com') WHERE option_name = 'home' OR option_name = 'siteurl';
+
+UPDATE wp_posts SET post_content = replace(post_content, 'http://yourdomain.com', 'https://yourdomain.com');
+
+UPDATE wp_postmeta SET meta_value = replace(meta_value, 'http://yourdomain.com', 'https://yourdomain.com');</code></pre>
+
+<p>Be cautious with serialized data. If your theme or plugin stores serialized arrays containing URLs, a naive SQL replace can break the data. In that case, use a dedicated tool instead.</p>
+
+<h2>Step 4: Find and Fix Mixed Content Issues</h2>
+
+<p>Mixed content occurs when a page loaded over HTTPS requests resources—such as images, stylesheets, or scripts—over insecure HTTP. Even one insecure asset will cause browsers to display a warning or remove the padlock.</p>
+
+<h3>What Causes Mixed Content?</h3>
+
+<p>Common culprits include:</p>
+
+<ul>
+<li>Hardcoded <code>http://</code> links in theme files or page content</li>
+<li>Old widget URLs pointing to external HTTP resources</li>
+<li>Customizer settings that stored absolute HTTP paths</li>
+<li>Gravity Forms or slider plugins that embed HTTP image URLs</li>
+</ul>
+
+<h3>Using WP-CLI for Safe Search and Replace</h3>
+
+<p>If you have command-line access, WP-CLI is the safest way to update serialized data. Run this command from your WordPress root directory:</p>
+
+<pre><code>wp search-replace 'http://yourdomain.com' 'https://yourdomain.com' --skip-columns=guid</code></pre>
+
+<p>WP-CLI handles serialized arrays correctly, ensuring that plugin settings and theme mods do not break.</p>
+
+<h3>Using a Plugin: Better Search Replace</h3>
+
+<p>If you prefer a graphical interface, install the <strong>Better Search Replace</strong> plugin. Go to <strong>Tools → Better Search Replace</strong>, enter your old and new URLs, select all database tables, and run a dry run first. Once you confirm the results, uncheck the dry run option and execute the live replacement.</p>
+
+<h3>Inspecting Theme and Plugin Files</h3>
+
+<p>Sometimes URLs are hardcoded in PHP, CSS, or JavaScript files. Use SSH and grep to locate them:</p>
+
+<pre><code>grep -r "http://yourdomain.com" /path/to/wp-content/themes/your-theme/</code></pre>
+
+<p>Replace any insecure references with <code>https://</code> or, better yet, protocol-relative URLs (<code>//
+      
+    <div class="cta-box">
+      <h3>Need Expert WordPress Help?</h3>
+      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+      <a href="/wp-support/contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 The People Meet · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
+  </div>
+</footer>
+<script src="/wp-support/js/main.js"></script>
+</body>
+</html>

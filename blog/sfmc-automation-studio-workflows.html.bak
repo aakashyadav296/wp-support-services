@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts | RelyStack</title>
+<meta name="description" content="How to run SFMC Automation Studio operationally: scheduled versus triggered automations, step dependencies, safe SQL ordering and failure alerting.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="sfmc automation studio, automation studio sfmc, sfmc scheduled automation, sfmc triggered automation, sfmc alerts">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/sfmc-automation-studio-workflows.html">
+<meta property="og:title" content="SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts | RelyStack">
+<meta property="og:description" content="Operating SFMC Automation Studio at scale: automation types, step dependencies, idempotent SQL, catch-up runs and alerting the platform does not give you natively.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts",
+ "description": "Operating SFMC Automation Studio at scale: automation types, step dependencies, idempotent SQL, catch-up runs and alerting the platform does not give you natively.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://marketing.relystack.in/blog/sfmc-automation-studio-workflows.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"Does SFMC email me when an automation fails?","acceptedAnswer":{"@type":"Answer","text":"Not by default. Automation Studio logs the failure and shows the status in the history view, but no native alert goes out. Alerts are your responsibility: poll the automation object via the API for status changes, and keep the run log outside the platform for audit."}},
+  {"@type":"Question","name":"Scheduled or triggered automation, which should I use?","acceptedAnswer":{"@type":"Answer","text":"Use scheduled automations for anything time-driven — nightly audience builds, refreshes, send windows. Use triggered automations for file-drop pipelines, where the file's arrival is the only meaningful signal and polling would add hours of latency."}},
+  {"@type":"Question","name":"How do I sequence SQL activities safely?","acceptedAnswer":{"@type":"Answer","text":"Give each order-sensitive activity its own step so execution is explicit, make each query idempotent, and write into staging tables that downstream queries overwrite. If two queries write to the same target, merge them into one query rather than racing them."}},
+  {"@type":"Question","name":"What time zone do scheduled automations run in?","acceptedAnswer":{"@type":"Answer","text":"Automation schedules follow the account's time settings, so campaigns spanning regions must be planned around that single reference, not each marketer's local clock. Confirm the account time before promising a send window to stakeholders."}},
+  {"@type":"Question","name":"How do we catch up after a failed nightly run?","acceptedAnswer":{"@type":"Answer","text":"Run the automation manually with Run Once, then verify the row counts downstream before the send gate. Never re-run a send automation on top of a stale audience without checking whether the send already went out — reconciliation before catch-up is the rule."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/img/logo/relystack-mark-180.png?v=20261205b">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.marketingAutomation">Marketing Automation</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+
+<p><strong>Automation Studio is the batch scheduler of Marketing Cloud, and it fails the same way every time: one SQL activity errors at 02:00, the audience never populates, and nobody finds out until the send fails or — worse — the send succeeds against yesterday's data.</strong> The three disciplines that make it operational are intentional scheduling, explicit step dependencies and alerting you build yourself, because the platform does not email you when an automation fails. This is the operating model we install for clients including the estate-wide SFMC operations run for a higher-ed IT services partner (200+ colleges) and the seasonal campaign operations for university group institutions such as Arden University, LSBF and GISMA.</p>
+
+<h2>What Automation Studio actually is</h2>
+<p>An automation is an ordered set of activities: SQL queries, file imports, file transfers, data extracts, script activities, send email activities and verification steps. There are two families:</p>
+<ul>
+<li><strong>Scheduled automations</strong> — run on a repeat interval (hourly, daily, weekly or custom), the correct choice for anything time-driven.</li>
+<li><strong>Triggered automations</strong> — start when a file drops into the SFMC FTP/Enhanced FTP location, the correct choice for file pipelines where the file's arrival is the only meaningful signal.</li>
+</ul>
+<p>Two properties people misjudge: schedules follow the account's time settings rather than the marketer's local clock, and a scheduled automation fires whether or not its upstream data is ready — readiness is enforced by dependencies, not by the schedule.</p>
+
+<h2>Why most automation failures are silent</h2>
+<p>Marketing Cloud logs every run and shows status in the automation history, but no notification leaves the platform by default. Combine that with three common conditions and you get the classic outage: a query that fails partway leaving the target half-written, a file import whose file arrived late, and a send that reads the target without checking the row count. The send gate is the only component that can save you, which is why every send automation we build starts with a verification activity, not a query.</p>
+
+<h2>How to structure automations</h2>
+<p>The operating pattern is a three-tier ladder: <strong>staging automations</strong> ingest and normalise, <strong>audience automations</strong> build sendable tables, and <strong>send automations</strong> deliver. Each tier reads only from the tier below, which keeps the blast radius of a failure to one tier and makes catch-up mechanical.</p>
+<pre><code>Staging automation     (hourly / on file drop)
+  └─ File Transfer → Import Activity → SQL: normalize
+        ↓
+Audience automation        (nightly, after staging completes)
+  └─ SQL: base audience → SQL: suppression join
+        → SQL: engagement bands → Verification: row counts
+        ↓
+Send automation            (daily send window)
+  └─ Verification: audience non-empty & fresh
+        → User-Initiated Email Send / Journey entry</code></pre>
+<p>Three rules make the ladder hold:</p>
+<ul>
+<li><strong>One writer per target.</strong> If two automations write the same data extension, you have a race with no winner; merge the logic into one query instead.</li>
+<li><strong>Idempotent everything.</strong> Every query must be safe to re-run — overwrite semantics on snapshot tables, add-and-update on accumulators.</li>
+<li><strong>Dependencies are steps, not conventions.</strong> When order matters, give each activity its own step so execution order is explicit in the automation itself rather than in someone's memory of last quarter's run.</li>
+</ul>
+
+<h2>Scheduling: schedules that survive real calendars</h2>
+<p>Schedule against business events, not cron aesthetics. Enrolment campaigns, renewal windows and admissions cycles all have deadlines; the automation calendar is built backwards from them. A pragmatic default set:</p>
+<ul>
+<li><strong>Intraday:</strong> staging and transactional logs hourly, so same-day reactions are possible.</li>
+<li><strong>Nightly:</strong> audience builds with generous windows sized to the heaviest query; measure the longest query's runtime and leave headroom, because a nightly build that runs into the send window is tomorrow's incident.</li>
+<li><strong>Weekly:</strong> reporting extracts, retention archives, duplicate audits.</li>
+<li><strong>Freeze windows:</strong> pauses around peak campaign days when an untested automation change could collide with a send.</li>
+</ul>
+<p>Seasonal volume needs a different schedule shape, not just more time: during admissions peaks we move audience builds earlier and split the heavy engagement query into a parallel-safe pair writing to separate staging tables, joined once at the end.</p>
+
+<h2>Alerting: what you have to build</h2>
+<p>Since native alerting is absent, the minimum viable alerting stack has three pieces. First, <strong>API polling</strong> — the automation object exposes status and last run detail, so a small script (or a cloud scheduler outside SFMC) polls it and alerts on any non-successful status or a missing run. Second, <strong>row-count gates</strong> — the verification activity fails the automation when the audience is empty or stale, which converts a silent data problem into a loud automation error the poller can catch. Third, <strong>an external run log</strong> — persist run outcomes outside the platform so the audit trail survives even the instances where someone cleans history.</p>
+<pre><code>/* Gate query behind a verification step:
+   returns 0 rows when the audience is missing, stale, or empty */
+SELECT COUNT(*) AS AudienceRows,
+       MAX(BuildDate) AS NewestRow
+FROM Send_Audience_DE
+WHERE BuildDate >= DATEADD(DAY, -1, GETDATE())
+</code></pre>
+<p>The alert itself should carry what an on-call engineer needs: automation name, failed activity, error text, and whether the downstream send gate blocked. Alert fatigue is real; page only on gates and missing runs, and let everything else land in a daily digest.</p>
+
+<h2>Automations on multi-brand estates</h2>
+<p>Enterprise 2.0 changes what "the automation runs" means: each business unit can hold its own automations, its own All Subscribers and its own data extensions, while shared data extensions replicate from parent to child. Two operating models follow, and choosing wrong is expensive:</p>
+<ul>
+<li><strong>Centralised model:</strong> all automations live in the parent unit, building audience data extensions that replicate down. Contradictions are impossible by construction, but child units cannot extend the pipeline without parent access, and every brand change queues behind the parent's change process.</li>
+<li><strong>Federated model:</strong> automations live in the unit that owns the brand. Fast, and correct only when shared schemas are frozen and every unit runs identical audit SQL. Schema drift between units is the failure mode, and it shows up as a query silently reading a renamed field's old position.</li>
+</ul>
+<p>The standard we install is a hybrid: parent-owned ingestion and staging (file transfer, normalisation, shared master extensions), unit-owned audience and send automations, and a child-unit audit query reconciling each unit's audience row counts against the parent's nightly build. Three artefacts make it auditable: an automation register (dependency, owner, SLA), a shared naming standard (<code>unit_stage_asset_date</code>), and the row-count reconciliation query run by the parent each morning.</p>
+<p>One estate-specific trap: a parent automation writing to a shared extension replicates to children on the platform's schedule, not instantly. A child automation that fires on the same heartbeat as the parent's write reads yesterday's data. Stagger child automations with deliberate headroom — the synchronisation window is a dependency, not a rounding error.</p>
+
+<h2>The runbook and the on-call model</h2>
+<p>Automation work is operations work, and operations need a runbook before they need optimisation. The runbook for a nightly pipeline has five standing entries: what each automation produces and who consumes it; the check that proves it ran (row count, build date); what to do on failure (the catch-up sequence); the freeze windows and how to override them; and who to wake. The point of a runbook is that a 03:00 failure is handled by a decision tree, not by a phone call to whoever built it.</p>
+<p>The catch-up decision tree, concretely: if a staging automation failed, re-run it and continue — nothing downstream is affected until the reconciliation gate. If an audience automation failed, re-run it, then re-check the gate; the send automation is blocked by design and does not need pausing manually. If a send automation failed midway, stop, check whether the job completed in the send history, and only then decide between completing the run and aborting — the rollback posture differs per programme and belongs in the runbook, not in the moment.</p>
+<p>The on-call rota follows the failure blast radius. Page for gates and missing nightly runs; batch everything else into a morning review. One rule governs the whole model: an alert without a named owner and a documented response is decoration.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Everything in one automation.</strong> A failure anywhere stops everything, and debugging means reading a 20-step history. Split by tier.</li>
+<li><strong>Assuming schedule equals readiness.</strong> A nightly automation that runs before the import finishes builds an audience from partial data.</li>
+<li><strong>No catch-up runbook.</strong> "Run Once and re-check the gate" written down beats improvising under a deadline.</li>
+<li><strong>Alerts that nobody received.</strong> Test the alert path quarterly with a deliberate failure; an untested alert is not an alert.</li>
+<li><strong>Untracked ad-hoc automations.</strong> A one-off automation created during a campaign becomes an undocumented production dependency within a month.</li>
+</ul>
+
+<h2>How to verify an automation before it is production</h2>
+<ul>
+<li><strong>Run Once rehearsal:</strong> execute the full automation manually and confirm every step's status is successful in the history view.</li>
+<li><strong>Row-count reconciliation:</strong> compare each SQL activity's written rows against the source — mismatches mean filters or joins are eating data.</li>
+<li><strong>Staleness check:</strong> confirm the MAX build date on the final audience table is within the intended window.</li>
+<li><strong>Gate test:</strong> temporarily break the audience (empty it) and confirm the verification step fails the automation as designed.</li>
+<li><strong>Alert test:</strong> force a failure and confirm the alert arrives within the polling interval with the failed activity named.</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Does SFMC email me when an automation fails?</h3>
+<p>Not by default. Automation Studio logs the failure and shows the status in the history view, but no native alert goes out. Alerts are your responsibility: poll the automation object via the API for status changes, and keep the run log outside the platform for audit.</p>
+<h3>Scheduled or triggered automation, which should I use?</h3>
+<p>Use scheduled automations for anything time-driven — nightly audience builds, refreshes, send windows. Use triggered automations for file-drop pipelines, where the file's arrival is the only meaningful signal and polling would add hours of latency.</p>
+<p>Triggered automations carry their own operational requirements, and these are what get missed: the file location is a specific SFTP directory on the platform's file transfer infrastructure, the filename and any encryption key or PGP passphrase are configured on the file transfer activity, and the automation's trigger expectation is the file pattern arriving in the expected window. A late file is indistinguishable from a failed pipeline unless you monitor arrival times, so the file-drop telemetry — expected versus actual arrival — belongs in the same alerting stack as the activity statuses. Teams that skip this discover the file never arrived when the audience is stale at send time, which is the same failure the alerts were supposed to prevent, arriving through a different door.</p>
+<h3>How do I sequence SQL activities safely?</h3>
+<p>Give each order-sensitive activity its own step so execution is explicit, make each query idempotent, and write into staging tables that downstream queries overwrite. If two queries write to the same target, merge them into one query rather than racing them.</p>
+<p>The corollary of one-writer-per-target is that the factory pattern generalises: a single overnight automation builds every staging table in sequence, and each downstream consumer — audience builds, reporting extracts, journey entry — reads only from staging. That keeps orchestration in one place with one failure surface, which is exactly what the three-tier ladder in this article is designed around.</p>
+<h3>What time zone do scheduled automations run in?</h3>
+<p>Automation schedules follow the account's time settings, so campaigns spanning regions must be planned around that single reference, not each marketer's local clock. Confirm the account time before promising a send window to stakeholders.</p>
+<h3>How do we catch up after a failed nightly run?</h3>
+<p>Run the automation manually with Run Once, then verify the row counts downstream before the send gate. Never re-run a send automation on top of a stale audience without checking whether the send already went out — reconciliation before catch-up is the rule.</p>
+<p>The reconciliation that precedes catch-up is specific: read the send history for the job in question and compare the recipients delivered against the audience's row count. If the send completed, catch-up is only about the next send's freshness, not a replay. If the send half-completed, the runbook decides — completing the remaining audience is usually safer than a re-send that double-messages everyone already delivered, and that decision belongs in the runbook rather than in the moment, because the person on call at 03:00 is not the person who knows the campaign's tolerance for duplicates.</p>
+
+<p><strong data-i18n="blog.keepReading">Keep reading:</strong> the <a href="../services/catalog/salesforce-marketing-cloud.html">SFMC catalogue page</a> details the automation blocks we deliver; the <a href="../services/catalog/email-marketing-integration.html">email marketing integration</a> catalogue entry covers the data flow; the <a href="../services/migration.html">migration service page</a> shows how legacy automations are carried across. In this series: <a href="sfmc-sql-query-library.html">SFMC SQL Query Library</a> and <a href="sfmc-journey-builder-patterns.html">Journey Builder Patterns That Scale</a>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>help.salesforce.com — Automation Studio: automation types, activities, run history and Run Once</li>
+<li>developer.salesforce.com — Marketing Cloud SOAP/REST API: automation object and status retrieval</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your SFMC instance state and what's drifting. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

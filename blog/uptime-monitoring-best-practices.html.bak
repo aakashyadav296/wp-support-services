@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptime Monitoring Best Practices & Alert Fatigue | RelyStack</title>
+<meta name="description" content="Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, false positives, and verification steps you can implement.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="uptime monitoring best practices, uptime monitoring, alert fatigue, escalation policy, status page, monitoring false positives, SLA uptime">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/uptime-monitoring-best-practices.html">
+<meta property="og:title" content="Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages | RelyStack">
+<meta property="og:description" content="Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, and false positives.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages",
+ "description": "Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, and false positives.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://marketing.relystack.in/blog/uptime-monitoring-best-practices.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {"@type":"Question","name":"How do I reduce uptime alert fatigue?","acceptedAnswer":{"@type":"Answer","text":"Route low-severity signals to a digest instead of paging, group alerts by service rather than firing one alert per symptom, suppress alerts during maintenance windows, and require a minimum failure duration of 60 seconds before paging. Every page should be a validated incident, not a single failed probe."}},
+  {"@type":"Question","name":"How many monitoring locations do I need?","acceptedAnswer":{"@type":"Answer","text":"Use at least three, chosen so no two share a data center or an upstream network path. Two eyes can agree that your site is fine while an entire region is blackholed; three gives you a quorum-based majority rule before an incident is declared."}},
+  {"@type":"Question","name":"What should a status page include?","acceptedAnswer":{"@type":"Answer","text":"Current status per component, active incidents with timestamps in UTC, scheduled maintenance notices, and incident history. Avoid publishing data you do not want public: no server names, internal ticket IDs, customer names, or diagnostic details beyond a plain-language cause."}},
+  {"@type":"Question","name":"What is the difference between a probe and a heartbeat?","acceptedAnswer":{"@type":"Answer","text":"A probe checks your service from outside at regular intervals and fails if the endpoint does not respond correctly. A heartbeat is the opposite: your job calls the monitor on a schedule and the monitor alerts when the expected check-in stops arriving. Use both: probes for serving surfaces, heartbeat for cron jobs and batch processes."}},
+  {"@type":"Question","name":"How often should monitoring probes run?","acceptedAnswer":{"@type":"Answer","text":"Once every 60 seconds is the default balance for HTTP checks on business-critical endpoints. Do not run 10-second probes unless your SLA shapes demand it: the extra precision rarely changes detection speed once you require a minimum failure duration, but it multiplies probe volume and cost."}}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 3, 2026 · <span class="blog-tag" data-i18n="blog.tag.monitoring">Monitoring</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+<p><strong>Uptime monitoring is the practice of checking, from outside your own network, whether the services you run are actually answering requests correctly, and routing the result so that a human is told exactly when it matters. The value is not in the checking; it is in the routing. A monitor that fires on every blip will be muted within a fortnight, and a muted monitor is worse than none because it hides the real outage behind a wall of noise.</strong> This is the monitoring setup I build for clients: probe design, alert hygiene, a defined escalation ladder, and a status page that carries the public half of the story.</p>
+
+<h2>What uptime monitoring actually measures</h2>
+<p>Three distinct checks, often confused with each other:</p>
+<ul>
+<li><strong>Availability (up/down).</strong> Does the endpoint return a successful status code at all. Boundary: a site that returns 500 on every request is arguably "up".</li>
+<li><strong>Correctness (content assertions).</strong> Does the response contain what it should — a specific string, a key in a JSON body, a valid session cookie. This is what catches the failure mode where the site answers but the application behind it is broken.</li>
+<li><strong>Performance thresholds.</strong> Did the response arrive within a bound, measured from multiple locations. TTFB under ~600ms and full load under ~2.5s are the usual working gates for public pages.</li>
+</ul>
+<p>Monitoring only the first checks the easy half. Most real incidents pass check one and fail check two or three: the load balancer answers, the application pool has cycled, and the homepage is an exception trace. Write checks that fail at the correct moment, not the technically true one.</p>
+
+<h2>Probe design</h2>
+<p>Probes are where the noise is born or avoided. Four rules:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Monitor from at least three locations.</strong> No two in the same data center or upstream network. A single location can blackhole while your service is healthy for everyone else; two locations can agree and both be behind the same broken transit provider. Three gives you a genuine majority.</li>
+<li style="list-style:decimal;"><strong>Use content assertions, not just status codes.</strong> GET a page and assert it contains a stable string that only appears when the application renders correctly. For APIs, assert a key in the response body and its type, never merely <code>200 OK</code>.</li>
+<li style="list-style:decimal;"><strong>Check intervals at 60 seconds for business-critical endpoints.</strong> Faster probes rarely change detection speed once you apply a minimum failure duration, but they do multiply the load, the alert volume, and the cost.</li>
+<li style="list-style:decimal;"><strong>Pair probes with heartbeats for batch and cron work.</strong> A probe reaches out to your service; a heartbeat waits for your job to call in. Scheduled jobs — the pattern we cover in the <a href="n8n-workflow-automation-patterns.html">n8n workflow patterns post</a> — report a heartbeat every 15 minutes and the monitor alerts on two consecutive missed check-ins, which is how you learn that a nightly sync has been failing silently for a week.</li>
+</ol>
+
+<h2>Alert fatigue: the failure mode that disarms you</h2>
+<p>Alert fatigue is the tendency of on-call staff to mistrust, then mute, then ignore alerts that keep crying wolf. It is not a discipline problem; it is a configuration problem. The fix is a set of gates applied before a human is disturbed:</p>
+<ul>
+<li><strong>Minimum failure duration.</strong> Only page after a check has failed for 60 seconds continuously. A single failed probe is a blip; it is not news. This one setting eliminates most false positives.</li>
+<li><strong>Severity-based routing.</strong> Page a human only for: total outage, checkout or payment failure, security events, and data pipeline breakage. Everything else — elevated latency, single-region degradation, certificate expiry in 30 days — goes to a digest, a ticket, or a dashboard.</li>
+<li><strong>Grouping.</strong> One incident per service, not one alert per symptom. When the database is down, the web server, the queue depth, and the API are all going to fail in the same minute; that is one page with one root cause, not four separate ones.</li>
+<li><strong>Maintenance suppression.</strong> Scheduled maintenance windows mute the affected components for their duration, with an expiry on the suppression itself so a window cannot silently become permanent.</li>
+<li><strong>Deployment silencing.</strong> Post-deploy windows suppress alerts for 10–15 minutes while the service stabilises, where a blip is expected and a page would be noise.</li>
+<li><strong>Quiet hours for low severity.</strong> Warnings that cannot demand immediate action queue to a first-thing digest rather than waking anyone.</li>
+</ul>
+<p>The target that shows the system is calibrated: <strong>fewer than one false positive per on-call week</strong>, and every page acknowledged within its SLA. If an engineer cannot say why they were paged, the alert is misconfigured, full stop.</p>
+
+<h2>Escalation: what happens when the page is not acknowledged</h2>
+<p>An alert with no escalation path is a hope. The ladder is written down, with times, and it works even if the primary on-call is asleep on a plane:</p>
+<pre><code>Minute 0   page primary on-call #monitoring
+Minute 10  no ack → escalate to secondary on-call
+Minute 20  no ack → escalate to engineering lead + service owner
+Minute 45  no ack → escalate to CTO + account manager (client-facing)
+Minute 60  incident commander auto-assigned; status page updated to "investigating"</code></pre>
+<p>Three details make this real rather than decorative: acknowledgement must be explicit (a human clicking "ack" stops the timer, not the alert channel), escalations must go through at least two channels (push plus SMS, because push notifications on Do Not Disturb are lost), and a Severity 1 for a client-facing service must open a status page incident automatically — a public outage that users discover through Twitter before the company says anything is a trust event, not just an infrastructure one.</p>
+
+<h2>Status pages: the public half of the incident</h2>
+<p>A status page is not a confession; it is load management. During an incident, inbound "is it down?" messages are a secondary load on top of the primary one, and a page that answers the first question releases your support queue to the second. A good page carries:</p>
+<ul>
+<li><strong>Per-component status</strong> — website, API, email sending, payments — because partial degradation needs a different message than an outage, and users need to know which half is broken.</li>
+<li><strong>The incident timeline</strong> — investigating, identified, monitoring, resolved, each with a UTC timestamp. This is also the document your post-incident review is written from.</li>
+<li><strong>Scheduled maintenance notices</strong>, published in advance with the window in UTC and local time.</li>
+<li><strong>History</strong> — past incidents visible, because it settles "is this normal?" questions for both users and sales conversations.</li>
+</ul>
+<p>Two constraints worth stating plainly. First, if the status page is hosted by the same provider as the failing service, keep it on separate infrastructure with its own monitoring — the status page that is down during the incident is a bad look and a worse outage. Second, never publish internal detail: no server names, internal ticket IDs, customer names, or speculative causes. The cause is published when it is known and understood, in the post-incident summary.</p>
+
+<h2>What you actually measure: SLAs and reporting</h2>
+<p>Uptime is a number with a definition, and the definition is where 99.9% quietly means different things to different parties. A real commitment specifies:</p>
+<table style="width:100%;border-collapse:collapse;font-size:14px;">
+<tr style="text-align:left;"><th style="padding:6px;border-bottom:1px solid #d2d2d7;">Measurement</th><th style="padding:6px;border-bottom:1px solid #d2d2d7;">Working standard</th></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Probe interval</td><td style="padding:6px;border-bottom:1px solid #eee;">60 seconds, three or more locations</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Minimum failure duration before page</td><td style="padding:6px;border-bottom:1px solid #eee;">60 seconds from a majority of locations</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Time to page (P1)</td><td style="padding:6px;border-bottom:1px solid #eee;">Under 2 minutes from detection</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Acknowledgement (P1)</td><td style="padding:6px;border-bottom:1px solid #eee;">15 minutes, 24/7</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Restoration (P1)</td><td style="padding:6px;border-bottom:1px solid #eee;">4 hours, documented at 1 hour</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #eee;">Status page update cadence during incident</td><td style="padding:6px;border-bottom:1px solid #eee;">Every 30 minutes even if only to restate "investigating"</td></tr>
+<tr><td style="padding:6px;">Post-incident review delivered within</td><td style="padding:6px;">5 working days, published internally and to affected clients</td></tr>
+</table>
+<p>Monthly reporting against these numbers — uptime percentage, detection time, acknowledgement time, restoration time, count of false positives — is the only way to see drift before it becomes a dispute. Our <a href="wordpress-support-sla-explained.html">WordPress support SLA post</a> covers the response-versus-resolution-versus-restoration split in full, and the <a href="managed-it-services-checklist.html">managed IT checklist</a> sets out what a provider should be reporting to you.</p>
+
+<h2>Certificate, domain, and content-drift checks</h2>
+<p>The failures that quietly produce outages are the ones nobody remembers to check: TLS certificates expiring, domains lapsing, and pages whose content is served from a stale cache or a broken third-party embed. Three cheap additions cover them: a TLS-expiry check at 30, 14 and 7 days (with the renewal owner's on-call path as a fallback, not a comment on a dashboard), a domain-expiry check at 60 and 30 days, and a content assertion on the highest-traffic page that fails when expected dynamic content disappears — which catches the class of failure where the server answers but the database has not reconnected.</p>
+
+<h2>Common mistakes to avoid</h2>
+<ul>
+<li><strong>Paging on every symptom.</strong> Four alerts per incident is four times the noise and one substitute for thinking. Group by service.</li>
+<li><strong>Monitoring only the homepage.</strong> A homepage that renders is not evidence that checkout, login, or the API work. Assert on each critical journey separately.</li>
+<li><strong>Single-location checks.</strong> Your monitoring provider's PoP goes down; you get paged for nothing. Three locations, majority rule.</li>
+<li><strong>No alert delivery fallback.</strong> Push-only notifications fail on Do Not Disturb. Always add SMS or a phone bridge for P1.</li>
+<li><strong>Suppressing during maintenance without expiry.</strong> The temporary window becomes a five-month hole in your coverage.</li>
+<li><strong>Never testing the escalation ladder.</strong> On-call rotas that have not paged anyone in months fail in the specific ways they were never exercised.</li>
+</ul>
+
+<h2>Verification step</h2>
+<p>Monitoring you have not watched fire is decoration. Run these tests on a staging copy, quarterly:</p>
+<ol>
+<li style="list-style:decimal;"><strong>Detection test.</strong> Break a staging endpoint (return 500, or block the port). Expected: detected within 2 minutes, page received with the service name and runbook link, escalation clock visible.</li>
+<li style="list-style:decimal;"><strong>Escalation test.</strong> Ignore the page deliberately. Expected: at minute 10 the secondary is paged, minute 20 the lead is paged. If any step does not fire, the ladder has a hole.</li>
+<li style="list-style:decimal;"><strong>Recovery test.</strong> Restore the endpoint. Expected: recovery page within 2 minutes, incident auto-closed, status page updated to resolved with timestamps.</li>
+<li style="list-style:decimal;"><strong>Noise audit.</strong> Count pages and alerts for the last 30 days. Expected: zero to two false positives; more than five means the minimum-failure-duration is too low or severity routing is leaking.</li>
+</ol>
+
+<h2>Where the stack fits</h2>
+<p>The probe architecture, alerting, and escalation patterns above are the same ones we operate in the <a href="../services/catalog/uptime-monitoring-alerting.html">uptime monitoring and alerting service</a>, with <a href="../services/catalog/grafana-prometheus-monitoring.html">Grafana and Prometheus for metrics and dashboards</a> and <a href="../services/catalog/scheduled-cron-jobs.html">scheduled job monitoring with heartbeats</a> for batch work. Read next: <a href="managed-it-services-checklist.html">the managed IT services checklist</a>, <a href="wordpress-support-sla-explained.html">WordPress support SLAs explained</a>, and <a href="n8n-workflow-automation-patterns.html">n8n workflow patterns for retries and error handling</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: How do I reduce uptime alert fatigue?</h3>
+<p>Route low-severity signals to a digest instead of paging, group alerts by service rather than firing one alert per symptom, suppress alerts during maintenance windows, and require a minimum failure duration of 60 seconds before paging. Every page should be a validated incident, not a single failed probe.</p>
+<h3>Q2: How many monitoring locations do I need?</h3>
+<p>Use at least three, chosen so no two share a data center or an upstream network path. Two eyes can agree that your site is fine while an entire region is blackholed; three gives you a quorum-based majority rule before an incident is declared.</p>
+<h3>Q3: What should a status page include?</h3>
+<p>Current status per component, active incidents with timestamps in UTC, scheduled maintenance notices, and incident history. Avoid publishing data you do not want public: no server names, internal ticket IDs, customer names, or diagnostic details beyond a plain-language cause.</p>
+<h3>Q4: What is the difference between a probe and a heartbeat?</h3>
+<p>A probe checks your service from outside at regular intervals and fails if the endpoint does not respond correctly. A heartbeat is the opposite: your job calls the monitor on a schedule and the monitor alerts when the expected check-in stops arriving. Use both: probes for serving surfaces, heartbeat for cron jobs and batch processes.</p>
+<h3>Q5: How often should monitoring probes run?</h3>
+<p>Once every 60 seconds is the default balance for HTTP checks on business-critical endpoints. Do not run 10-second probes unless your SLA shapes demand it: the extra precision rarely changes detection speed once you require a minimum failure duration, but it multiplies probe volume and cost.</p>
+  </div>
+ </div>
+</section>
+
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

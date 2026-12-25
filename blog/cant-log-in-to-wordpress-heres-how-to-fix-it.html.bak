@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can't Log In to WordPress? Here's How to Fix It | The People Meet</title>
+<meta name="description" content="Encountering <strong>WordPress login issues</strong> is one of the most stressful experiences a site owner can face. Whether you are locked out of your own dash...">
+<meta name="keywords" content="wordpress login issues, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/cant-log-in-to-wordpress-heres-how-to-fix-it.html">
+<meta property="og:title" content="Can't Log In to WordPress? Here's How to Fix It">
+<meta property="og:description" content="Encountering <strong>WordPress login issues</strong> is one of the most stressful experiences a site owner can face. Whether you are locked out of your own dash...">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-17">
+<link rel="stylesheet" href="/wp-support/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Can't Log In to WordPress? Here's How to Fix It",
+  "description": "Encountering <strong>WordPress login issues</strong> is one of the most stressful experiences a site owner can face. Whether you are locked out of your own dash...",
+  "datePublished": "2026-12-17",
+  "author": {"@type": "Organization", "name": "The People Meet"},
+  "publisher": {"@type": "Organization", "name": "The People Meet"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marketing.relystack.in/blog/cant-log-in-to-wordpress-heres-how-to-fix-it.html"},
+  "keywords": "wordpress login issues"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://marketing.relystack.in/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://marketing.relystack.in/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "Can't Log In to WordPress? Here's How to Fix It", "item": "https://marketing.relystack.in/blog/cant-log-in-to-wordpress-heres-how-to-fix-it.html"}
+  ]
+}
+</script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+    </div>
+    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+      <h1 style="margin-top:12px;">Can't Log In to WordPress? Here's How to Fix It</h1>
+      <div class="meta">By The People Meet &middot; December 17, 2026 &middot; <span class="blog-tag">Troubleshooting</span></div>
+      <p>Encountering <strong>WordPress login issues</strong> is one of the most stressful experiences a site owner can face. Whether you are locked out of your own dashboard, staring at a blank white screen, or stuck in an endless redirect loop, these problems can halt content updates, e-commerce operations, and security maintenance. The good news is that nearly every login failure has a clear cause and a practical fix. In this guide, we will walk through the most common WordPress login issues, provide step-by-step solutions, and show you how to regain access using everything from simple password resets to phpMyAdmin database edits.</p>
+
+<h2>Common WordPress Login Issues and Quick Fixes</h2>
+
+<p>Before diving into database-level fixes, it is important to rule out the everyday culprits. Many <strong>WordPress login issues</strong> stem from simple credential mistakes, browser conflicts, or a single misbehaving plugin. Work through the following scenarios in order, testing your login after each step.</p>
+
+<h3>1. Wrong Password or Username</h3>
+
+<p>The most frequent cause of login failure is an incorrect password or username. WordPress can be configured to allow login by either username or email address, which often confuses users who have multiple accounts or who registered months ago.</p>
+
+<ul>
+  <li><strong>Use the built-in reset tool:</strong> Click <em>“Lost your password?”</em> on the login page and enter your username or email. Check your inbox (and spam folder) for the reset link.</li>
+  <li><strong>Verify your username:</strong> If you have multiple users on the site, confirm whether you are logging in with your username or the email address associated with your account.</li>
+  <li><strong>Check for typos:</strong> Ensure Caps Lock is off and that your keyboard layout has not changed.</li>
+  <li><strong>Clear autofill data:</strong> Browsers sometimes store outdated credentials. Clear your browser’s saved passwords for the site and type the password manually.</li>
+</ul>
+
+<p>If you have command-line access, you can verify the exact usernames registered on your site with WP-CLI:</p>
+
+<pre><code>wp user list --field=user_login</code></pre>
+
+<h3>2. White Screen on Login (White Screen of Death)</h3>
+
+<p>A completely blank page when accessing <code>wp-login.php</code> or <code>wp-admin</code> is commonly called the White Screen of Death (WSOD). This <strong>WordPress login issue</strong> usually indicates a PHP fatal error, exhausted memory limit, or a conflict between plugins and themes.</p>
+
+<p>To diagnose and fix the white screen, follow these steps:</p>
+
+<ol>
+  <li><strong>Increase the PHP memory limit.</strong> Edit your <code>wp-config.php</code> file and add or modify the following line:
+    <pre><code>define( 'WP_MEMORY_LIMIT', '256M' );</code></pre>
+  </li>
+  <li><strong>Disable all plugins.</strong> Using FTP or your host’s file manager, rename the <code>wp-content/plugins</code> folder to <code>plugins_old</code>. If this restores access, rename the folder back and deactivate plugins individually to find the culprit.</li>
+  <li><strong>Switch to a default theme.</strong> Rename your active theme folder inside <code>wp-content/themes</code>. WordPress will fall back to a default theme such as Twenty Twenty-Four.</li>
+  <li><strong>Enable debugging.</strong> Add these lines to <code>wp-config.php</code> to log errors to a file instead of displaying them publicly:
+    <pre><code>define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );</code></pre>
+  </li>
+</ol>
+
+<p>After enabling debug mode, check <code>wp-content/debug.log</code> for the specific file or function causing the crash.</p>
+
+<h3>3. Login Redirect Loops</h3>
+
+<p>A redirect loop occurs when you enter valid credentials, but WordPress continuously bounces you back to the login screen instead of loading the dashboard. This is one of the more confusing <strong>WordPress login issues</strong> because your password is usually correct, yet access is denied.</p>
+
+<p>Common causes include mismatched site URLs, invalid cookies, or SSL configuration problems.</p>
+
+<ul>
+  <li><strong>Check your site URLs.</strong> In <em>Settings → General</em>, ensure the WordPress Address (URL) and Site Address (URL) match exactly. If you cannot access the dashboard, define them manually in <code>wp-config.php</code>:
+    <pre><code>define( 'WP_HOME', 'https://www.example.com' );
+define( 'WP_SITEURL', 'https://www.example.com' );</code></pre>
+  </li>
+  <li><strong>Clear browser cookies.</strong> WordPress uses cookies to authenticate login sessions. Delete cookies for your domain and try again.</li>
+  <li><strong>Fix cookie domain mismatches.</strong> If your site is accessible with and without <code>www</code>, add the following to <code>wp-config.php</code>:
+    <pre><code>define( 'COOKIE_DOMAIN', '.example.com' );</code></pre>
+  </li>
+  <li><strong>Inspect the .htaccess file.</strong> A corrupted or overly aggressive rewrite rule can cause loops. Rename <code>.htaccess</code> to <code>.htaccess_old</code> and log in. If successful, regenerate the file by visiting <em>Settings → Permalinks</em>.</li>
+</ul>
+
+<h3>4. Lost Admin Access</h3>
+
+<p>Sometimes you simply cannot recover the account associated with your admin email. Perhaps the email was decommissioned, the site was inherited from a previous developer, or the password reset email never arrives. Losing admin access is a critical <strong>WordPress login issue</strong>, but you can create a new administrator account directly on the server.</p>
+
+<p>Add the following code to your active theme’s <code>functions.php</code> file. It creates a new admin user on the <code>init</code> hook:</p>
+
+<pre><code>&lt;?php
+add_action( 'init', function() {
+    $username = 'recoveryadmin';
+    $email    = 'recovery@example.com';
+    $password = 'ChangeThisPassword123!';
+
+    if ( ! username_exists( $username ) &amp;&amp; ! email_exists( $email ) ) {
+        $user_id = wp_create_user( $username, $password, $email );
+        $user    = new WP_User( $user_id );
+        $user-&gt;set_role( 'administrator' );
+    }
+} );</code></pre>
+
+<p>Load your site once, then log in with the new credentials. <strong>Important:</strong> Remove this code immediately after regaining access to prevent unauthorized account creation.</p>
+
+<h3>5. Security Plugin Lockouts</h3>
+
+<p>Security plugins such as Wordfence, Solid Security, and Loginizer are excellent for blocking brute-force attacks, but they can lock you out after too many failed login attempts or if your IP address changes. If you see a message stating that you have been blocked, you are experiencing a security plugin lockout.</p>
+
+<p>To regain entry:</p>
+
+<ul>
+  <li><strong>Disable the plugin via FTP.</strong> Rename the plugin folder to deactivate it:
+    <pre><code>mv wp-content/plugins/wordfence wp-content/plugins/wordfence_off</code></pre>
+  </li>
+  <li><strong>Whitelist your IP address.</strong> If you can still access the plugin’s configuration file or database, add your current IP to the whitelist. For Apache servers, you can add a rule to <code>.htaccess</code>:
+    <pre><code>&lt;IfModule mod_authz_core.c&gt;
+    Require ip 203.0.113.45
+&lt;/IfModule&gt;</code></pre>
+  </li>
+  <li><strong>Use WP-CLI to deactivate.</strong> If you have terminal access, run:
+    <pre><code>wp plugin deactivate wordfence</code></pre>
+  </li>
+</ul>
+
+<p>Once inside, update the plugin’s lockout settings and whitelist your IP before reactivating it.</p>
+
+<h3>6. Cookie and Browser Issues</h3>
+
+<p>WordPress relies on authentication cookies. If cookies are blocked, corrupted, or tied to an old domain, you may experience <strong>WordPress login issues</strong> even with perfect credentials.</p>
+
+<ul>
+  <li>Clear cookies and cache for your domain.</li>
+  <li>Try an incognito or private browsing window.</li>
+  <
+      
+    <div class="cta-box">
+      <h3>Need Expert WordPress Help?</h3>
+      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+      <a href="/wp-support/contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 The People Meet · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
+  </div>
+</footer>
+<script src="/wp-support/js/main.js"></script>
+</body>
+</html>

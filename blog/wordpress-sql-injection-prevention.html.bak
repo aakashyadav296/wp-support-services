@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Injection in WordPress: How It Happens and How to Prevent It | RelyStack</title>
+<meta name="description" content="SQL injection in WordPress plugins and themes: the $wpdb->prepare patterns that stop it, capability checks, and least-privilege database grants.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="sql injection wordpress, wordpress $wpdb->prepare, wordpress plugin vulnerability, wordpress rest api security, wordpress database privileges, wpscan">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/wordpress-sql-injection-prevention.html">
+<meta property="og:title" content="SQL Injection in WordPress: How It Happens and How to Prevent It | RelyStack">
+<meta property="og:description" content="SQL injection in WordPress comes from unprepared SQL built with user input. Prepared statements, capability checks and least-privilege database users close it.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-03">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "SQL Injection in WordPress: How It Happens and How to Prevent It",
+ "description": "SQL injection in WordPress plugins and themes: the $wpdb->prepare patterns that stop it, capability checks, and least-privilege database grants.",
+ "datePublished": "2026-12-03",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://marketing.relystack.in/blog/wordpress-sql-injection-prevention.html"}
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is modern WordPress core vulnerable to SQL injection?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Core is heavily reviewed and uses $wpdb->prepare consistently, so the realistic injection surface is custom code: bespoke plugins, theme functions, code snippets, and older third-party plugins that build SQL by string concatenation. That is where audits and audits-grep patterns pay off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the correct way to run a custom query in WordPress?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Use $wpdb->prepare with placeholders: $wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE user_id = %d AND status = %s', $table, $user_id, $status ) ). Use %d for integers, %s for strings, and the newer %i placeholder for identifiers. Never concatenate $_GET or $_POST values into the query."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use esc_sql instead of prepare?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "esc_sql escapes for embedding in a string, but you must still wrap the whole thing in quotes yourself, which is easy to get wrong. prepare is the supported answer and handles quoting and type coercion. Treat esc_sql as a legacy fallback, not a substitute."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I audit a site for SQL injection risk?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Grep the codebase for raw query sinks and inspect each: grep -rn '\\$wpdb->(query|get_var|get_row|get_results|get_col)(' wp-content --include='*.php' then check each call for prepare. Add WPScan against staging to enumerate known plugin vulnerabilities, and review every AJAX and REST handler for capability and nonce checks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What database privileges does WordPress actually need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SELECT, INSERT, UPDATE and DELETE on the site database are enough for normal operation; add CREATE and ALTER only if plugins create their own tables. Revoke FILE, PROCESS, SUPER, GRANT OPTION and any wildcard host access, because FILE turns a data breach into a web shell."
+   }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">SQL Injection in WordPress: How It Happens and How to Prevent It</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> Aakash Yadav, Lead Marketing Automation Architect &middot; December 3, 2026 &middot; <span class="blog-tag" data-i18n="blog.tag.security">Security</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav &middot; <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+<p>SQL injection in WordPress is a bug in code — almost always in a plugin, theme or custom snippet — where user input is concatenated into a database query instead of being parameterised, letting an attacker rewrite the query's structure. WordPress core itself is well-audited and uses the escaping API consistently, so in practice the risk lives in custom and third-party code you installed. The fix is mechanical: every dynamic value passes through $wpdb->prepare with the right placeholder, every handler checks capability, and the database user is granted the least privilege that still works.</p>
+
+<h2>What SQL injection is, in WordPress terms</h2>
+<p>A SQL injection is input that reaches the query <em>interpreter</em> rather than its data. Concretely: a query string is built in PHP by gluing text together, and one of those text pieces contains attacker-controlled characters — a quote, a semicolon, a comment marker — that changes what the SQL <em>means</em> instead of merely what it <em>contains</em>.</p>
+<p>In WordPress, the sink is almost always a <code>$wpdb</code> method, and the source is almost always one of the superglobals: <code>$_GET</code>, <code>$_POST</code>, <code>$_REQUEST</code> or <code>$_COOKIE</code> — or a value derived from them (a search term, a sort parameter, an ID passed through an AJAX or REST handler). A query built by string concatenation with any of those is injectable; a query built with <code>prepare</code> and the correct placeholder is not, no matter what the input contains.</p>
+<p>The impact range is wide: reading other users' data (customer records, password hashes), modifying data (raising your own user to admin by changing a role in wp_usermeta), deleting content (a DELETE built from a concatenated id), and — where the database user has the FILE privilege — writing files through <code>INTO OUTFILE</code>, which converts a data bug into a persistent web shell on the server. That last branch is why the database privileges section below is not optional.</p>
+
+<h2>The pattern: how the bug appears</h2>
+<h3>Vulnerable form</h3>
+<pre><code><?php
+global $wpdb;
+$user_id = $_GET['user'];                      // attacker-controlled
+$rows = $wpdb->get_results(
+    "SELECT * FROM {$wpdb->prefix}orders WHERE user_id = $user_id AND deleted = 0"
+);</code></pre>
+<p>With <code>?user=1 OR 1=1</code> the query returns every row; with <code>?user=0 UNION SELECT ... </code> the attacker reads any table; with a stacked statement (where the driver allows it) they do anything the credentials permit. None of this requires skill beyond familiarity with the database — there are public toolkits that automate it against WordPress plugin parameters.</p>
+<h3>Correct form — parameterised</h3>
+<pre><code>global $wpdb;
+$user_id = (int) $_GET['user'];                // for integers, cast as well
+$rows = $wpdb->get_results(
+    $wpdb->prepare(
+        "SELECT * FROM {$wpdb->prefix}orders WHERE user_id = %d AND deleted = %d",
+        $user_id,
+        0
+    )
+);</code></pre>
+<p><code>%d</code> coerces to integer; <code>%s</code> quotes and escapes as a string; the newer <code>%i</code> placeholder (supported in current WordPress) identifier-quotes table names where the value must be a column or table name. A literal percent sign is written <code>%%</code>. The rule that matters operationally: <strong>never interpolate a variable into the query string of a prepare call itself</strong> — <code>$wpdb->prepare( "... WHERE id = " . $id )</code> is still injection, just uglier.</p>
+<h3>Ordering: where placeholders do not apply</h3>
+<p>ORDER BY and LIMIT parameters are common weak points because ORDER BY column names cannot be quoted as data. The correct pattern is a whitelist, not escaping:</p>
+<pre><code>$allowed = array( 'date', 'price', 'title' );
+$order   = in_array( strtolower( $_GET['order'] ), $allowed, true )
+    ? strtolower( $_GET['order'] ) : 'date';
+$sql = $wpdb->prepare(
+    "SELECT * FROM {$wpdb->prefix}products ORDER BY $order %s LIMIT %d",   // %s for direction
+    in_array( strtolower( $_GET['dir'] ), array( 'asc', 'desc' ), true ) ? 'ASC' : 'ASC',
+    absint( $per_page )
+);
+$rows = $wpdb->get_results( $sql );</code></pre>
+<h3>esc_sql is not prepare</h3>
+<p><code>esc_sql()</code> escapes a value for embedding, but the developer must still supply correct surrounding quotes, and forgetting one quotes turns escaped data into syntax. <code>esc_sql</code> is a legacy fallback; <code>prepare</code> is the supported answer and handles quoting and type coercion together. Reviewers should treat raw <code>esc_sql</code> usage as a smell to justify, not a correct pattern.</p>
+
+<h2>Why injection keeps appearing in WordPress code</h2>
+<ul>
+<li><strong>Custom code written "quickly".</strong> The functions.php of a theme, a code-snippets plugin entry, a bespoke plugin for one reporting query: written once, never reviewed, and built with concatenation because it was faster.</li>
+<li><strong>AJAX and REST handlers that trust their caller.</strong> An endpoint whose security model is "nobody knows the URL", with no capability check and no nonce. Enumerating WordPress admin-ajax actions is a five-minute exercise for an attacker.</li>
+<li><strong>Older plugin code.</strong> Plugins abandoned before parameterised queries were standard practice. This is why the plugin inventory in the <a href="wordpress-security-checklist-2026.html">security checklist</a> and the update cadence in the <a href="wordpress-update-management.html">update guide</a> are SQL injection controls, not just housekeeping.</li>
+<li><strong>Table-prefix and identifier interpolation handled carelessly.</strong> <code>{$wpdb->prefix}</code> is core-controlled and safe; a table name built from user input is not — use <code>%i</code> or map to known values.</li>
+</ul>
+
+<h2>Capability checks: the other half of the fix</h2>
+<p>A parameterised query answers "can this input change the query's meaning", not "should this user be running this query at all". Both must hold.</p>
+<ul>
+<li><strong>Every state-changing endpoint</strong> (admin-ajax, admin-post, REST write) checks capability — <code>current_user_can( 'edit_others_posts' )</code> and equivalent — and validates a nonce, <code>check_ajax_referer( 'my_action', 'nonce' )</code>.</li>
+<li><strong>REST handlers</strong> use <code>permission_callback</code>; a missing permission callback is treated by core as "allow" for logged-in users on many routes, which is the classic REST injection/enumeration bug.</li>
+<li><strong>Sanitise on input, escape on output.</strong> <code>absint()</code>, <code>sanitize_text_field()</code>, <code>sanitize_email()</code> and friends at the boundary; escaping happens at display. Neither replaces prepare.</li>
+</ul>
+
+<h2>Database privileges: cap the blast radius</h2>
+<p>Even a well-written site should run on a least-privilege database user, because the bug you have is never the bug you think you have. WordPress needs SELECT, INSERT, UPDATE and DELETE on its own database. CREATE and ALTER are needed only by plugins that create tables at runtime — grant those deliberately rather than by habit.</p>
+<pre><code>-- The working grant, least privilege
+GRANT SELECT, INSERT, UPDATE, DELETE ON wordpress_db.* TO 'wp_user'@'localhost';
+
+-- Revoke the privileges WordPress must never hold
+REVOKE FILE, PROCESS, SUPER, CREATE USER, RELOAD ON *.* FROM 'wp_user'@'localhost';
+
+-- Backup user: read-only, so a leaked backup credential cannot write
+GRANT SELECT, LOCK TABLES ON wordpress_db.* TO 'wp_backup'@'localhost';</code></pre>
+<p>The FILE privilege deserves emphasis: with it, an injected query can run <code>INTO OUTFILE '/var/www/site/wp-content/uploads/x.php'</code> and write an executable file with the database server's permissions — a data exposure converted into a full compromise. A database user without FILE, ALTER on the webroot, and with a host restricted to localhost (not <code>%</code>) makes that branch of an injection dead on arrival. This privilege model also protects the secrets you are defending elsewhere: the <a href="wordpress-file-permissions-hardening.html">file permissions guide</a>'s wp-config.php protection only holds if the database credentials it contains are not usable for file writes.</p>
+
+<h2>Auditing a site for injection risk</h2>
+<p>The audit is a grep, followed by reading each hit. Run it over wp-content (this covers plugins and themes; core is handled by the checksum pass):</p>
+<pre><code># 1. All raw query sinks
+grep -rn '\$wpdb->\(query\|get_var\|get_row\|get_col\|get_results\)(' wp-content --include='*.php'
+
+# 2. Sinks that visibly lack prepare
+grep -rn '\$wpdb->\(query\|get_var\|get_row\|get_col\|get_results\)(' wp-content --include='*.php' \
+  | grep -v 'prepare' | grep -v '\$wpdb->' </code></pre>
+<p>Each hit is read for: is the query string built with concatenation or interpolation of any variable? Where does that variable come from? A hit where every variable is a hard-coded constant or a core-controlled value is clean; a hit touching <code>$_GET</code>/<code>$_POST</code>/<code>$_COOKIE</code> or a request-derived value is a finding until proven otherwise. Also audit the reverse direction — sinks that <em>look</em> prepared but interpolate into the format string.</p>
+<p>Complement the static audit with known-vulnerability enumeration: <code>wpscan --url https://example.com --enumerate vp,vt,cb</code> against staging enumerates vulnerable plugins and exposed configuration backups (wp-config.php.bak, database dumps left in webroot are a standard finding). Pair it with the <code>wp core verify-checksums</code> / <code>wp plugin verify-checksums --all</code> pass from the <a href="wordpress-malware-removal-guide.html">cleanup guide</a> so modified custom code surfaces as a checksum mismatch rather than hiding in a "custom is exempt" review lane.</p>
+<p>For bespoke code, the durable fix is CI: the audit greps run as a pre-commit hook or a nightly job, so new unparameterised queries fail the build instead of shipping. Twenty lines of shell in a hook is the highest-return control on this page.</p>
+
+<h2>If injection has already happened</h2>
+<p>Treat a confirmed injection as a compromise, not a bug:</p>
+<ol>
+<li>Contain — maintenance mode, rotate wp-config salts, revoke sessions.</li>
+<li>Determine dwell time — what did the attacker query? (audit log, database general log if still enabled, web access logs for the injected requests).</li>
+<li>Clean — full sequence in the <a href="wordpress-malware-removal-guide.html">malware removal guide</a>: checksums, reinstall, credential rotation.</li>
+<li>Fix — the vulnerable code path itself, verified by re-running the audit grep.</li>
+<li>Notify — if personal data was exposed, obligations and timelines apply; document the decision.</li>
+</ol>
+
+<h2>Verification</h2>
+<pre><code># 1. Audit greps — count hits, each explained
+grep -rn '\$wpdb->\(query\|get_var\|get_row\|get_col\|get_results\)(' wp-content --include='*.php' | wc -l
+
+# 2. Behavioural test on staging with a deliberately hostile input
+curl -s "https://staging.example.com/?p=1&sort=date%27%20OR%201%3D1--"
+# expect: normal page, no SQL error, no error text in output
+
+# 3. SQL errors do not leak to the visitor
+grep -rn "display_errors\|DB_ERROR" wp-content --include='*.php'   # custom handlers: none
+# + wp-config: WP_DEBUG_DISPLAY false in production
+
+# 4. Privilege check — FILE must be absent
+wp db cli -e "SHOW GRANTS FOR CURRENT_USER();" | grep -c FILE      # expect 0 matches
+
+# 5. REST handlers carry permission_callbacks
+grep -rn "'permission_callback'" wp-content/plugins/*/src wp-content/plugins/*/*.php | wc -l
+# compare against the count of register_rest_route calls found by a paired grep</code></pre>
+<p>Check 5 is the one auditors skip: compare the number of registered routes with the number that define a permission callback; the difference is your exposure.</p>
+
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>intval() treated as universal sanitisation.</strong> Fine for integers; worthless for strings. Strings need prepare with %s (and, ideally, input-type validation as well).</li>
+<li><strong>esc_sql as the one-stop answer.</strong> Escaping plus hand-written quotes is exactly where quoting bugs live. prepare is the supported pattern.</li>
+<li><strong>Trusting a custom REST route with no permission_callback.</strong> Core defaults differ per route type; what matters is what your route does, and unauthenticated read/write routes are enumeration endpoints for attackers.</li>
+<li><strong>Assuming "the plugin is popular, so it's safe".</strong> Popular plugins are the most-fuzzed targets on the internet. Activity and patch recency matter more than install count — see the <a href="wordpress-security-plugins-compared.html">plugin comparison</a> and the <a href="wordpress-update-management.html">update guide</a>.</li>
+<li><strong>Granting ALL PRIVILEGES during setup.</strong> Every installer offers it; every least-privilege control says no. FILE plus wildcard host access is the classic pivot from data breach to server takeover.</li>
+<li><strong>Testing only the happy path.</strong> Injection needs hostile input to reveal itself. Send the hostile parameter on staging and confirm nothing changes shape.</li>
+</ul>
+
+<h2>Where injection sits in the wider picture</h2>
+<p>Injection is a code-layer risk; the rest of the stack controls its cost. Patching closes the plugin vector (the <a href="wordpress-update-management.html">update guide</a>); the firewall absorbs automated probes (the <a href="wordpress-waf-setup-guide.html">WAF guide</a>); least privilege caps the damage (above); and the <a href="wordpress-security-checklist-2026.html">34-check checklist</a> keeps the review cadence that catches custom-code drift. Sites whose custom code matters enough to protect — bespoke plugins integrations, reporting endpoints, membership logic — are exactly where our <a href="../services/catalog/custom-plugin-development.html">custom plugin development service</a> builds with the patterns above and hands them over with the audit greps in CI, and where the <a href="../services/catalog/security-hardening-vulnerability-patching.html">hardening service</a> runs the audit greps as a standing control on top of WordPress core.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is modern WordPress core vulnerable to SQL injection?</h3>
+<p>Core is heavily reviewed and uses $wpdb->prepare consistently, so the realistic injection surface is custom code: bespoke plugins, theme functions, code snippets, and older third-party plugins that build SQL by string concatenation. That is where audits and audits-grep patterns pay off.</p>
+<h3>What is the correct way to run a custom query in WordPress?</h3>
+<p>Use $wpdb->prepare with placeholders: <code>$wpdb->get_results( $wpdb->prepare( 'SELECT * FROM %i WHERE user_id = %d AND status = %s', $table, $user_id, $status ) )</code>. Use %d for integers, %s for strings, and the newer %i placeholder for identifiers. Never concatenate $_GET or $_POST values into the query.</p>
+<h3>Can I use esc_sql instead of prepare?</h3>
+<p>esc_sql escapes for embedding in a string, but you must still wrap the whole thing in quotes yourself, which is easy to get wrong. prepare is the supported answer and handles quoting and type coercion. Treat esc_sql as a legacy fallback, not a substitute.</p>
+<h3>How do I audit a site for SQL injection risk?</h3>
+<p>Grep the codebase for raw query sinks and inspect each: <code>grep -rn '\$wpdb->(query|get_var|get_row|get_results|get_col)(' wp-content --include='*.php'</code> then check each call for prepare. Add WPScan against staging to enumerate known plugin vulnerabilities, and review every AJAX and REST handler for capability and nonce checks.</p>
+<h3>What database privileges does WordPress actually need?</h3>
+<p>SELECT, INSERT, UPDATE and DELETE on the site database are enough for normal operation; add CREATE and ALTER only if plugins create their own tables. Revoke FILE, PROCESS, SUPER, GRANT OPTION and any wildcard host access, because FILE turns a data breach into a web shell.</p>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

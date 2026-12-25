@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce Not Working? Common Issues and How to Fix Them | RelyStack</title>
+<meta name="description" content="WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="woocommerce support, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html">
+<meta property="og:title" content="WooCommerce Not Working? Common Issues and How to Fix Them | RelyStack">
+<meta property="og:description" content="WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-29">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WooCommerce Not Working? Common Issues and How to Fix Them",
+ "description": "WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...",
+ "datePublished": "2026-11-29",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type": "Organization", "name": "RelyStack"},
+ "mainEntityOfPage": {"@type": "WebPage", "@id": "https://marketing.relystack.in/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"},
+ "keywords": "woocommerce support"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://marketing.relystack.in/"},
+  {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://marketing.relystack.in/blog/"},
+  {"@type": "ListItem", "position": 3, "name": "WooCommerce Not Working? Common Issues and How to Fix Them", "item": "https://marketing.relystack.in/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html"}
+ ]
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WooCommerce Not Working? Common Issues and How to Fix Them</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team &middot; November 29, 2026 &middot; <span class="blog-tag" data-i18n="blog.tag.woocommerce">WooCommerce</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+   <h2>Ultimate Guide to Common WooCommerce Problems and How to Fix Them</h2>
+
+<p>WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and themes mean that technical hiccups are inevitable. When your store goes down, every minute of downtime costs you money. That is why having access to reliable <strong>woocommerce support</strong>-whether through official channels, community forums, or your own technical know-how-is critical for maintaining a healthy revenue stream.</p>
+
+<p>In this comprehensive guide, we will walk through the most common WooCommerce problems related to checkout, payment gateways, cart functionality, product displays, and performance. More importantly, we will provide actionable, developer-level solutions to get your store back online quickly.</p>
+
+<h2>1. Troubleshooting WooCommerce Checkout Issues</h2>
+
+<p>The checkout page is the most critical page on your eCommerce site. If customers cannot complete their purchases, your business stops generating revenue. Here are the two most frequent checkout issues and how to resolve them.</p>
+
+<h3>The Infinite Loading Checkout Spinner</h3>
+
+<p>One of the most frustrating experiences for a shopper is clicking "Place Order" only to be met with a spinning loading icon that never resolves. This is almost always caused by a JavaScript conflict or an aggressive caching mechanism interfering with the checkout AJAX requests.</p>
+
+<p><strong>Solutions:</strong></p>
+<ul>
+  <li><strong>Exclude Checkout from Caching:</strong> If you are using caching plugins like WP Rocket or W3 Total Cache, ensure you exclude the checkout page from the cache. Also, disable "Minify JavaScript" temporarily to see if it resolves the issue.</li>
+  <li><strong>Check for Plugin Conflicts:</strong> Deactivate all plugins except WooCommerce. If the checkout works, reactivate them one by one until the issue returns. Checkout field editor plugins are common culprits.</li>
+  <li><strong>Enable Debug Logging:</strong> Turn on debugging in your <code>wp-config.php</code> file to catch silent errors.</li>
+</ul>
+
+<pre><code>define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );
+</code></pre>
+
+<p>After placing a test order, check the <code>/wp-content/debug.log</code> file for fatal errors related to checkout.</p>
+
+<h3>Checkout Page Not Loading or Displaying Blank</h3>
+
+<p>If your checkout page is completely blank, it usually means the WooCommerce shortcode has been accidentally deleted, or a PHP fatal error is occurring. Standard WooCommerce support teams often see this when users switch page builders without migrating shortcodes properly.</p>
+
+<p><strong>Solution:</strong></p>
+<p>Ensure the checkout page contains the correct shortcode. Go to <strong>Pages > Checkout</strong> and verify that the following shortcode is present in the text editor:</p>
+
+<pre><code>[woocommerce_checkout]</code></pre>
+
+<p>If the shortcode is present but the page is still blank, check your PHP error log. A common cause is a theme function overriding the checkout template incorrectly. Revert to a default theme like Twenty Twenty-Three to isolate the issue.</p>
+
+<h2>2. Resolving Common Payment Gateway Errors</h2>
+
+<p>Payment gateway errors can severely damage customer trust. When a customer sees a "Payment Failed" message, they are unlikely to try again. Effective <strong>woocommerce support</strong> requires knowing how to trace these errors back to their source.</p>
+
+<h3>"Payment Processing Failed" Error</h3>
+
+<p>This generic error can stem from several sources: incorrect API credentials, currency mismatches, or server firewall blocks. Payment gateways like Stripe and PayPal require precise configurations.</p>
+
+<p><strong>Solutions:</strong></p>
+<ul>
+  <li><strong>Verify API Keys:</strong> Double-check your Publishable and Secret keys in the payment gateway settings. Ensure you are not using live keys in test mode, or vice versa.</li>
+  <li><strong>Check Currency Compatibility:</strong> Ensure your WooCommerce base currency (<strong>WooCommerce > Settings > General</strong>) is supported by your chosen payment gateway. For example, some local gateways do not support USD.</li>
+  <li><strong>Review WooCommerce Logs:</strong> Go to <strong>WooCommerce > Status > Logs</strong> and select the payment gateway log file (e.g., <code>stripe-2023-10-01-xxxx.log</code>). This file will provide the exact error message returned by the payment processor.</li>
+</ul>
+
+<h3>SSL and HTTPS Configuration Issues</h3>
+
+<p>Most payment gateways require a valid SSL certificate. If your site forces HTTPS incorrectly, the checkout might break due to mixed content warnings, preventing the payment request from firing.</p>
+
+<p><strong>Solution:</strong></p>
+<p>Ensure your WordPress Address and Site Address in <strong>Settings > General</strong> both include <code>https://</code>. You can also force SSL in your <code>wp-config.php</code> file if your .htaccess rules are failing:</p>
+
+<pre><code>define('FORCE_SSL_ADMIN', true);
+if ($_SERVER['HTTP_X_FORWARDED_PROTO'] == 'https') $_SERVER['HTTPS']='on';
+</code></pre>
+
+<p>Additionally, run a search-and-replace tool like WP-CLI or Better Search Replace plugin to update any hardcoded <code>http://</code> links in your database to <code>https://</code>.</p>
+
+<h2>3. Fixing WooCommerce Cart Problems</h2>
+
+<p>The shopping cart is the bridge between browsing and buying. Cart issues often result in high abandonment rates. Here is how to handle the most common cart malfunctions without needing premium <strong>woocommerce support</strong>.</p>
+
+<h3>Cart Empties Randomly or Doesn't Update</h3>
+
+<p>If customers add items to their cart, navigate to another page, and find the cart empty, you are likely dealing with a session or cookie issue. WooCommerce uses PHP sessions to store cart data. If sessions are dropping, the cart will reset.</p>
+
+<p><strong>Solutions:</strong></p>
+<ul>
+  <li><strong>Check WordPress URLs:</strong> Go to <strong>Settings > General</strong>. The "WordPress Address (URL)" and "Site Address (URL)" must match exactly. If one has <code>www.</code> and the other does not, cookies will be rejected, and the cart will empty.</li>
+  <li><strong>Session Save Path:</strong> Ensure your server's PHP session save path is writable. You can check this under <strong>WooCommerce > Status</strong>. If it is not writable, contact your hosting provider.</li>
+  <li><strong>Cache Exclusions:</strong> Never cache the cart or checkout pages. In your caching plugin, add <code>/cart/</code> and <code>/checkout/</code> to the exclusion list.</li>
+</ul>
+
+<h3>"Cart is Empty" Even with Items Added</h3>
+
+<p>Sometimes the cart block or shortcode fails to render properly, displaying an empty cart message even when the cart widget in the header shows items. This is often due to outdated WooCommerce templates or conflicting AJAX settings.</p>
+
+<p><strong>Solution:</strong></p>
+<p>Go to <strong>WooCommerce > Settings > Products > General</strong>. Look for the "Add to cart" behavior settings. Try disabling "Redirect to the cart page after successful addition" and enabling "Enable AJAX add to cart buttons on archives" to see if behavior stabilizes. Also, check <strong>WooCommerce > Status > Template Overrides</strong> to ensure your theme's cart template is not outdated.</p>
+
+<h2>4. Solving Product Display Issues</h2>
+
+<p>When products disappear from your shop page or images break, it creates a poor user experience and hurts your SEO rankings. These issues are usually related to transient caching or database inconsistencies.</p>
+
+<h3>Products Not Showing Up on Shop Page</h3>
+
+<p>You publish a product, but it refuses to appear on the main shop page or in category listings. This is a common issue that prompts many store owners to seek <strong>woocommerce support</strong>.</p>
+
+<p><strong>Solutions:</strong></p>
+<ul>
+  <li><strong>Check Visibility Settings:</strong> Edit the product and look at the "Catalog visibility" meta box in the sidebar. Ensure it is set to "Shop and search results" and not "Hidden".</li>
+  <li><strong>Clear WooCommerce Transients:</strong> WooCommerce caches product queries using transients. Sometimes these get stuck. Go to <strong>WooCommerce > Status > Tools</strong> and click "Clear transients".</li>
+  <li><strong>Verify Stock Status:</strong> If a product is out of stock and your settings are configured to hide out-of-stock items, it will vanish from the shop page. Check <strong>WooCommerce > Settings > Products > Inventory</strong> for the "Hide out of stock items from the catalog" setting.</li>
+</ul>
+
+<h3>Incorrect Product Images or Broken Thumbnails</h3>
+
+<p>After migrating servers or changing themes, product images may appear blurry, cropped incorrectly, or completely broken. WooCommerce relies on specific image dimensions defined by your theme.</p>
+
+<p><strong>Solution:</strong></p>
+<p>When you switch themes, you must regenerate your thumbnails to match the new theme's image dimensions. You can do this using the "Regenerate Thumbnails" plugin, or if you have SSH access, use WP-CLI for a faster, server-side solution:</p>
+
+<pre><code>wp media regenerate --yes</code></pre>
+
+<p>This command will rebuild all image sizes across your WordPress installation, ensuring your WooCommerce product grids look crisp and properly aligned.</p>
+
+<h2>5. Boosting WooCommerce Performance and Speed</h2>
+
+<p>Performance is a critical component of eCommerce. A slow store leads to lower conversion rates and poor search engine rankings. Optimizing WooCommerce requires a mix of server tuning, database optimization, and strategic caching.</p>
+
+<h3>Slow Admin Dashboard and Frontend Load Times</h3>
+
+<p>If your WordPress admin dashboard takes forever to load orders or products, your database might be bloated with post meta, transients, and old order data.</p>
+
+<p><strong>Solutions:</strong></p>
+<ul>
+  <li><strong>Database Cleanup:</strong> Use a plugin like WP-Optimize to remove orphaned post meta, spam comments, and expired transients. A leaner database dramatically speeds up admin queries.</li>
+  <li><strong>Disable WooCommerce Cart Fragments:</strong> The <code>wc-cart-fragments.js</code> script runs on every page load to update the cart total in the header. It is notoriously slow. You can dequeue it on non-WooCommerce pages by adding the following to your theme's <code>functions.php</code> file:</li>
+</ul>
+
+<pre><code>add_action( 'wp_enqueue_scripts', 'dequeue_woocommerce_cart_fragments', 11 );
+function dequeue_woocommerce_cart_fragments() {
+  if ( ! is_woocommerce() && ! is_cart() && ! is_checkout() ) {
+    wp_dequeue_script( 'wc-cart-fragments' );
+  }
+}
+</code></pre>
+
+<h3>High Server Resource Usage During Sales</h3>
+
+<p>During flash sales or Black Friday events, server resources can max out, bringing your site down. WooCommerce relies on WordPress Cron (<code>wp-cron.php</code>) for tasks like sending order emails and deleting expired sessions. On high-traffic sites, <code>wp-cron.php</code> runs on every page load, causing massive CPU spikes.</p>
+
+<p><strong>Solution:</strong></p>
+<p>Disable default WP-Cron and set up a server-side cron job to run at regular intervals. First, disable WP-Cron in your <code>wp-config.php</code> file:</p>
+
+<pre><code>define('DISABLE_WP_CRON', true);
+</code></pre>
+
+<p>Next, set up a real cron job via your hosting control panel (cPanel, Plesk) or SSH crontab. The following cron job runs every 5 minutes:</p>
+
+<pre><code>*/5 * * * * wget -q -O - https://yourwebsite.com/wp-cron.php?doing_wp_cron &gt;/dev/null 2&gt;&amp;1</code></pre>
+
+<p>This simple change drastically reduces server load during traffic spikes and is a standard recommendation in professional <strong>woocommerce support</strong> circles.</p>
+
+<h2>When to Seek Professional WooCommerce Support</h2>
+
+<p>While the solutions above cover the majority of common issues, some problems require a deeper level of investigation. If you are experiencing recurring fatal errors, complex database corruption, or custom plugin conflicts that you cannot isolate, it is time to seek professional <strong>woocommerce support</strong>.</p>
+
+<p>Professional support can provide:</p>
+<ul>
+  <li><strong>Code-level debugging:</strong> an engineer who can read templates, hooks, and the database while the store is live, not a ticket queue that forwards screenshots.</li>
+  <li><strong>Infrastructure work:</strong> PHP version changes, object-cache deployment, and cache or CDN rules applied in an order that cannot make the store worse.</li>
+  <li><strong>A written scope and rollback note:</strong> every change reversible, and nothing experimental touching production data.</li>
+</ul>   
+  <!-- expand-w3:w3-p4-a -->
+<h2>A diagnostic pass that narrows any WooCommerce fault</h2>
+<p>Before trying any fix, spend the evidence budget where it pays: the same four observations separate most store faults into one actionable bucket. Work them in this order — later steps assume clean data from the earlier ones:</p>
+<ol>
+<li><strong>The Status page.</strong> WooCommerce → Status answers version, memory limit, writable session path, active plugin list, and template states in one screen. A memory limit already at its floor, a session directory that is not writable, or a listed template override are red flags worth reading before anything else.</li>
+<li><strong>Both log families.</strong> WooCommerce → Status → Logs shows store-level errors at the failure timestamp; the server's PHP error log shows what actually crashed. The two together explain faults that either alone makes ambiguous.</li>
+<li><strong>Queues.</strong> The Scheduled Actions screen, reached through WooCommerce → Status, lists recurring and pending jobs. A stack of failed or stuck entries explains most "emails stopped" and "sync stopped" complaints with no checkout symptom at all.</li>
+<li><strong>Isolation, on staging only.</strong> Theme swap, then plugin batches, then gateway toggles — the sequence from the conflict isolation tests above. Never deactivate a payment or shipping plugin on a live store during business hours: the cure can break checkout in a new way.</li>
+</ol>
+<p>One rule from experience carries most of the value here: the fault lives in the most recently changed layer until proven otherwise. A plugin update from yesterday, a gateway setting changed last week, a host change last month — sort suspects by change date before sorting them by complexity.</p>
+
+<h2>An update routine that does not cause outages</h2>
+<p>Updates break more store days than hacks do, mainly because they are applied casually. A boring routine prevents almost all of it:</p>
+<ul>
+<li><strong>Back up before each update window</strong>, and verify the backup exists — not just that the job ran.</li>
+<li><strong>Stage first.</strong> Clone, update there, run one test order and one page-load pass, then apply the same set to production the same day.</li>
+<li><strong>One category at a time.</strong> Plugins, then theme, then core — and read the changelog for anything the store depends on: the payment gateway, shipping integrations, checkout field tools.</li>
+<li><strong>Keep a rollback file.</strong> The previous version of whatever you are updating, downloaded before the update, so a regression is two minutes and not a support ticket.</li>
+<li><strong>Never parallel-update.</strong> Updating a theme and its dependent plugins simultaneously turns one fault into an unsolvable-looking tangle.</li>
+</ul>
+<p>Core minor releases are designed to be backward compatible and can run on a faster cadence than plugin upgrades — but still behind a fresh backup, always. The routine's value shows up precisely on the day something breaks: a narrow, recent, reversible change set turns a mystery into a rollback.</p>
+
+<h2>Sessions, carts, and the object cache</h2>
+<p>Cart data lives in a dedicated database table keyed by browser cookies. That design explains the two classic cart failures, and both fix at the layer that owns the symptom. First, cookie identity: if the site is reachable under two hostnames (with and without <code>www</code>), or the two configured site URLs disagree, cookies are set for one host and checked against another, and carts empty on the next page. Align the URLs, enforce one canonical form with redirects, and the fault disappears. Second, server-side eviction: a shared or under-provisioned cache with automatic eviction can silently drop sessions and in-flight orders mid-visit — review the object cache's persistence settings and its eviction policy before blaming cookies, plugins, or the theme.</p>
+<p>Last, hygiene: expired sessions accumulate and slow admin queries, so clear them from the tools screen under WooCommerce → Status on a schedule, and keep the scheduled-actions queue clean. A store whose background jobs run when they should is quietly more reliable on every front — carts, webhooks, and order mail all ride the same queues.</p>
+
+
+<div class="cta-box">
+   <h3 data-i18n="blog.ctaExpertTitle">Need Expert WordPress Help?</h3>
+   <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+   <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaGetFreeDiagnosis">Get Free Diagnosis →</a>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+</ul>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

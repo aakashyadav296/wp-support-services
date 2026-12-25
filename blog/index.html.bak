@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress & Marketing Automation Blog — 123 Guides | RelyStack</title>
+<meta name="description" content="123 practitioner guides on WordPress security, performance, migration, WooCommerce, SFMC, Braze, HubSpot, Pardot and n8n automation. Written by Aakash Yadav, Lead Marketing Automation Architect.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-flow.jpg">
+<meta name="twitter:image" content="https://akashyadav296.github.io/wp-support-services/img/hero-flow.jpg">
+<meta name="keywords" content="wordpress blog, wordpress security, wordpress speed, woocommerce, sfmc, braze, hubspot, pardot, n8n, marketing automation guides">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/">
+<link rel="alternate" hreflang="en" href="https://marketing.relystack.in/blog/index.html">
+<link rel="alternate" hreflang="hi" href="https://marketing.relystack.in/hi/">
+<link rel="alternate" hreflang="es" href="https://marketing.relystack.in/es/">
+<link rel="alternate" hreflang="ar" href="https://marketing.relystack.in/ar/">
+<link rel="alternate" hreflang="en-GB" href="https://marketing.relystack.in/blog/index.html?lang=en-GB">
+<link rel="alternate" hreflang="de-DE" href="https://marketing.relystack.in/blog/index.html?lang=de-DE">
+<link rel="alternate" hreflang="fr-FR" href="https://marketing.relystack.in/blog/index.html?lang=fr-FR">
+<link rel="alternate" hreflang="es-419" href="https://marketing.relystack.in/blog/index.html?lang=es-419">
+<link rel="alternate" hreflang="pt-BR" href="https://marketing.relystack.in/blog/index.html?lang=pt-BR">
+<link rel="alternate" hreflang="ja-JP" href="https://marketing.relystack.in/blog/index.html?lang=ja-JP">
+<link rel="alternate" hreflang="en-SG" href="https://marketing.relystack.in/blog/index.html?lang=en-SG">
+<link rel="alternate" hreflang="x-default" href="https://marketing.relystack.in/blog/index.html">
+<meta property="og:title" content="WordPress & Marketing Automation Blog — 123 Guides">
+<meta property="og:description" content="123 practitioner guides: WordPress security, performance, migration, WooCommerce, SFMC, Braze, HubSpot, Pardot, n8n.">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/img/logo/relystack-mark-32.png?v=20261205b" type="image/png"><link rel="apple-touch-icon" href="../img/img/logo/relystack-mark-180.png?v=20261205b">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/blog.css?v=20261208m">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Blog","name":"RelyStack Blog","url":"https://marketing.relystack.in/blog/","publisher":{"@type":"Organization","name": "RelyStack"},"blogPost":[{"@type": "BlogPosting", "headline": "Fix \u201cError Establishing a Database Connection\u201d in WordPress: Causes, Repairs & Prevention", "url": "https://marketing.relystack.in/blog/wordpress-error-establishing-database-connection.html", "datePublished": "December 09, 2026"},{"@type": "BlogPosting", "headline": "How to Remove Malware from Your WordPress Site: Step-by-Step", "url": "https://marketing.relystack.in/blog/how-to-remove-malware-from-your-wordpress-site-step-by-step.html", "datePublished": "December 09, 2026"},{"@type": "BlogPosting", "headline": "WordPress Malware Removal for Indian Businesses: Cleanup, Hardening & India-Specific Threats", "url": "https://marketing.relystack.in/blog/wordpress-malware-removal-india.html", "datePublished": "December 08, 2026"},{"@type": "BlogPosting", "headline": "Setting Up WooCommerce Payment Gateways: Complete Guide", "url": "https://marketing.relystack.in/blog/setting-up-woocommerce-payment-gateways-complete-guide.html", "datePublished": "December 08, 2026"},{"@type": "BlogPosting", "headline": "WordPress Backup Best Practices: Don't Lose Your Website", "url": "https://marketing.relystack.in/blog/wordpress-backup-best-practices-dont-lose-your-website.html", "datePublished": "December 07, 2026"},{"@type": "BlogPosting", "headline": "How to Diagnose and Fix WordPress Plugin Conflicts", "url": "https://marketing.relystack.in/blog/how-to-diagnose-and-fix-wordpress-plugin-conflicts.html", "datePublished": "December 06, 2026"},{"@type": "BlogPosting", "headline": "Uptime Monitoring and Alerting That Wakes You Before Clients Do", "url": "https://marketing.relystack.in/blog/uptime-monitoring-alerting.html", "datePublished": "2026-12-03"},{"@type": "BlogPosting", "headline": "A Repeatable WordPress Performance Audit Methodology", "url": "https://marketing.relystack.in/blog/performance-audit-methodology.html", "datePublished": "2026-12-03"},{"@type": "BlogPosting", "headline": "WordPress Speed Optimization for Indian Businesses: Local Hosting, CDN & Core Web Vitals Guide", "url": "https://marketing.relystack.in/blog/wordpress-speed-optimization-indian-businesses.html", "datePublished": "2026-12-03"},{
+{"@type":"BlogPosting","headline":"How to Secure Your WordPress Site Against Hackers in 2026","url":"https://marketing.relystack.in/blog/how-to-secure-your-wordpress-site-against-hackers-in-2026.html","datePublished":"November 30, 2026"},{"@type":"BlogPosting","headline":"WooCommerce Not Working? Common Issues and How to Fix Them","url":"https://marketing.relystack.in/blog/woocommerce-not-working-common-issues-and-how-to-fix-them.html","datePublished":"November 29, 2026"},{"@type":"BlogPosting","headline":"How to Migrate Your WordPress Site with Zero Downtime","url":"https://marketing.relystack.in/blog/how-to-migrate-your-wordpress-site-with-zero-downtime.html","datePublished":"November 26, 2026"},{"@type":"BlogPosting","headline":"How to Fix the WordPress White Screen of Death (WSOD)","url":"https://marketing.relystack.in/blog/how-to-fix-wordpress-white-screen-of-death.html","datePublished":"November 17, 2026"},{"@type":"BlogPosting","headline":"10 Essential WordPress Security Best Practices for 2026","url":"https://marketing.relystack.in/blog/wordpress-security-best-practices-2026.html","datePublished":"November 16, 2026"},{"@type":"BlogPosting","headline":"How to Fix Common WordPress Errors: A Complete Troubleshooting Guide","url":"https://marketing.relystack.in/blog/how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html","datePublished":"November 16, 2026"},{"@type":"BlogPosting","headline":"How to Speed Up Your WordPress Site: Complete Guide","url":"https://marketing.relystack.in/blog/how-to-speed-up-wordpress-site.html","datePublished":"November 15, 2026"},{"@type":"BlogPosting","headline":"Custom WordPress Development: When You Need It and What It Costs","url":"https://marketing.relystack.in/blog/custom-wordpress-development-when-you-need-it-and-what-it-costs.html","datePublished":"December 4, 2026"},{"@type":"BlogPosting","headline":"Connect Claude to WordPress with MCP in 2026: The Complete Guide","url":"https://marketing.relystack.in/blog/connect-claude-to-wordpress-mcp-guide-2026.html","datePublished":"December 3, 2026"},{"@type":"BlogPosting","headline":"Securing WordPress MCP for AI Agents in Production","url":"https://marketing.relystack.in/blog/securing-wordpress-mcp-ai-agents-production.html","datePublished":"December 3, 2026"},{"@type":"BlogPosting","headline":"Headless and Multi-CMS Content Workflows with Claude","url":"https://marketing.relystack.in/blog/headless-and-multi-cms-claude-workflows.html","datePublished":"December 3, 2026"}]}]}
+</script>
+<link rel="stylesheet" href="../css/i18n.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+
+<div class="page-header">
+ <div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a data-i18n="nav.home" href="../index.html">Home</a> <span aria-hidden="true">/</span> <span>Blog</span></nav>
+  <h1>WordPress & Marketing Automation Blog</h1>
+  <p>123 practitioner guides from live engagements — security, performance, migration, WooCommerce, SFMC, Braze, HubSpot, Pardot, and n8n automation. No filler.</p>
+ </div>
+</div>
+
+<section class="section">
+ <div class="container">
+  <div class="blog-controls">
+   <input type="search" id="blog-search" class="blog-search" placeholder="Search 113 guides&hellip;" aria-label="Search guides" autocomplete="off">
+   <div class="bpills" id="blog-pills">
+   <button type="button" class="bpill active" data-filter="all">All <span class="bcount">113</span></button>
+   <button type="button" class="bpill" data-filter="Security & Maintenance">Security & Maintenance <span class="bcount">17</span></button>
+   <button type="button" class="bpill" data-filter="Performance & Migration">Performance & Migration <span class="bcount">26</span></button>
+   <button type="button" class="bpill" data-filter="Troubleshooting & WooCommerce">Troubleshooting & WooCommerce <span class="bcount">15</span></button>
+   <button type="button" class="bpill" data-filter="CRM & CMS Sync">CRM & CMS Sync <span class="bcount">28</span></button>
+   <button type="button" class="bpill" data-filter="AI & Automation Ops">AI & Automation Ops <span class="bcount">12</span></button>
+   <button type="button" class="bpill" data-filter="WordPress Engineering">WordPress Engineering <span class="bcount">15</span></button>
+   </div>
+  </div>
+  <p class="blog-count" id="blog-count"></p>
+  <div class="blog-grid" id="blog-grid">
+      <article class="blog-card" data-group="Performance & Migration" data-search="wordpress admin-ajax.php overload why your cart and dashboard are slow and the 2026 fix guide woocommerce cart fragments heartbeat api shared hosting slow checkout performance  speed">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Speed</span><span class="blog-read">21 min read</span></div>
+     <h3><a href="wordpress-admin-ajax-overload-fix.html">WordPress admin-ajax.php Overload: Why Your Cart and Dashboard Are Slow (and the 2026 Fix Guide)</a></h3>
+     <p>WooCommerce cart fragments and the Heartbeat API can queue every pageview on shared hosting. Diagnose admin-ajax.php overload from the Network tab and apply the ranked fixes, code included.</p>
+     <div class="blog-foot"><span class="blog-date">December 10, 2026</span><a class="blog-link" href="wordpress-admin-ajax-overload-fix.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress debug log mastery read wp_debug and error_log to fix issues 3x faster wp_debug wp_debug_log debug.log fatal error query monitor white screen troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">21 min read</span></div>
+     <h3><a href="wordpress-debug-log-mastery.html">WordPress Debug Log Mastery: Read WP_DEBUG and error_log to Fix Issues 3x Faster</a></h3>
+     <p>Turn on WP_DEBUG safely, read debug.log like a runbook, trace white screens to the exact plugin line, and keep the log out of public reach. wp-config and .htaccess snippets included.</p>
+     <div class="blog-foot"><span class="blog-date">December 10, 2026</span><a class="blog-link" href="wordpress-debug-log-mastery.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+<article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="fix error establishing a database connection in wordpress causes repairs  prevention your whole site returns one white line and the admin panel is dead too the 8 causes ranked by frequency a 5-minute triage flow table repair that does not lose content and the prevention stack troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-error-establishing-database-connection.html">Fix “Error Establishing a Database Connection” in WordPress: Causes, Repairs & Prevention</a></h3>
+     <p>Your whole site returns one white line and the admin panel is dead too. The 8 causes ranked by frequency, a 5-minute triage flow, table repair that does not lose content, and the prevention stack.</p>
+     <div class="blog-foot"><span class="blog-date">December 09, 2026</span><a class="blog-link" href="wordpress-error-establishing-database-connection.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="how to remove malware from your wordpress site step-by-step if your wordpress site has been infected every minute matters malware can steal customer data destroy your seo rankings get your domain bla security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="how-to-remove-malware-from-your-wordpress-site-step-by-step.html">How to Remove Malware from Your WordPress Site: Step-by-Step</a></h3>
+     <p>If your WordPress site has been infected, every minute matters. Malware can steal customer data, destroy your SEO rankings, get your domain bla...</p>
+     <div class="blog-foot"><span class="blog-date">December 09, 2026</span><a class="blog-link" href="how-to-remove-malware-from-your-wordpress-site-step-by-step.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress malware removal for indian businesses cleanup hardening  india-specific threats india-specific wordpress malware removal guide cert-in advisories common attack vectors cleanup workflow on indian hosting prevention stack with local tools and expert rescue options security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">10 min read</span></div>
+     <h3><a href="wordpress-malware-removal-india.html">WordPress Malware Removal for Indian Businesses: Cleanup, Hardening & India-Specific Threats</a></h3>
+     <p>India-specific WordPress malware removal guide: CERT-In advisories, common attack vectors, cleanup workflow on Indian hosting, prevention stack with local tools, and expert rescue options.</p>
+     <div class="blog-foot"><span class="blog-date">December 08, 2026</span><a class="blog-link" href="wordpress-malware-removal-india.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="setting up woocommerce payment gateways complete guide running a successful online store requires more than just great products and a sleek theme at the heart of every e-commerce transaction sits your wooco troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">8 min read</span></div>
+     <h3><a href="setting-up-woocommerce-payment-gateways-complete-guide.html">Setting Up WooCommerce Payment Gateways: Complete Guide</a></h3>
+     <p>Running a successful online store requires more than just great products and a sleek theme. At the heart of every e-commerce transaction sits your wooco...</p>
+     <div class="blog-foot"><span class="blog-date">December 08, 2026</span><a class="blog-link" href="setting-up-woocommerce-payment-gateways-complete-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress backup best practices dont lose your website if you run a wordpress site you already know it powers more than 40 of the web but popularity comes with risk whether you manage a personal blog an e-comme security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-backup-best-practices-dont-lose-your-website.html">WordPress Backup Best Practices: Don't Lose Your Website</a></h3>
+     <p>If you run a WordPress site, you already know it powers more than 40% of the web. But popularity comes with risk. Whether you manage a personal blog, an e-comme...</p>
+     <div class="blog-foot"><span class="blog-date">December 07, 2026</span><a class="blog-link" href="wordpress-backup-best-practices-dont-lose-your-website.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="how to diagnose and fix wordpress plugin conflicts few things are more frustrating for a site owner than watching a perfectly functional wordpress website suddenly break after installing a new plugin in many ca troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="how-to-diagnose-and-fix-wordpress-plugin-conflicts.html">How to Diagnose and Fix WordPress Plugin Conflicts</a></h3>
+     <p>Few things are more frustrating for a site owner than watching a perfectly functional WordPress website suddenly break after installing a new plugin. In many ca...</p>
+     <div class="blog-foot"><span class="blog-date">December 06, 2026</span><a class="blog-link" href="how-to-diagnose-and-fix-wordpress-plugin-conflicts.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="uptime monitoring and alerting that wakes you before clients do uptime monitoring that catches failures first multi-region checks ssl and dns expiry transaction checks escalation rules and status pages security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">11 min read</span></div>
+     <h3><a href="uptime-monitoring-alerting.html">Uptime Monitoring and Alerting That Wakes You Before Clients Do</a></h3>
+     <p>Uptime monitoring that catches failures first: multi-region checks, SSL and DNS expiry, transaction checks, escalation rules and status pages.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="uptime-monitoring-alerting.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="a repeatable wordpress performance audit methodology a repeatable wordpress performance audit field and lab measurement ttfb and waterfall analysis impact-ranked changes one at a time re-measurement performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">11 min read</span></div>
+     <h3><a href="performance-audit-methodology.html">A Repeatable WordPress Performance Audit Methodology</a></h3>
+     <p>A repeatable WordPress performance audit: field and lab measurement, TTFB and waterfall analysis, impact-ranked changes, one at a time, re-measurement.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="performance-audit-methodology.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress speed optimization for indian businesses local hosting cdn  core web vitals guide  wordpress speed optimization india performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-speed-optimization-indian-businesses.html">WordPress Speed Optimization for Indian Businesses: Local Hosting, CDN & Core Web Vitals Guide</a></h3>
+     <p>** wordpress speed optimization india</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-speed-optimization-indian-businesses.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="how to secure your wordpress site against hackers in 2026 wordpress powers over 40 of the internet making it an incredibly popular target for malicious actors while the core wordpress software is highly secure and r wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">10 min read</span></div>
+     <h3><a href="how-to-secure-your-wordpress-site-against-hackers-in-2026.html">How to Secure Your WordPress Site Against Hackers in 2026</a></h3>
+     <p>WordPress powers over 40% of the internet, making it an incredibly popular target for malicious actors. While the core WordPress software is highly secure and r...</p>
+     <div class="blog-foot"><span class="blog-date">November 30, 2026</span><a class="blog-link" href="how-to-secure-your-wordpress-site-against-hackers-in-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+<article class="blog-card" data-group="WordPress Engineering" data-search="how to choose the best wordpress hosting for your website selecting the right wordpress hosting is one of the most consequential decisions you will make for your website. the host you choose directly impacts page load speed, uptime, security, search engine rankings, and even your conversion rates. wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">11 min read</span></div>
+     <h3><a href="how-to-choose-the-best-wordpress-hosting-for-your-website.html">How to Choose the Best WordPress Hosting for Your Website</a></h3>
+     <p>Selecting the right wordpress hosting is one of the most consequential decisions you will make for your website. The host you choose directly impacts page load speed, uptime, security, search engine rankings, and even your conversion rates....</p>
+     <div class="blog-foot"><span class="blog-date">December 05, 2026</span><a class="blog-link" href="how-to-choose-the-best-wordpress-hosting-for-your-website.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="woocommerce not working common issues and how to fix them woocommerce is the most popular ecommerce platform on the web powering millions of online stores however its flexibility and vast ecosystem of plugins and th troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">10 min read</span></div>
+     <h3><a href="woocommerce-not-working-common-issues-and-how-to-fix-them.html">WooCommerce Not Working? Common Issues and How to Fix Them</a></h3>
+     <p>WooCommerce is the most popular eCommerce platform on the web, powering millions of online stores. However, its flexibility and vast ecosystem of plugins and th...</p>
+     <div class="blog-foot"><span class="blog-date">November 29, 2026</span><a class="blog-link" href="woocommerce-not-working-common-issues-and-how-to-fix-them.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="how to migrate your wordpress site with zero downtime whether you are moving to a better host changing domain names or transitioning from a staging environment to production a wordpress migration performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">9 min read</span></div>
+     <h3><a href="how-to-migrate-your-wordpress-site-with-zero-downtime.html">How to Migrate Your WordPress Site with Zero Downtime</a></h3>
+     <p>Whether you are moving to a better host, changing domain names, or transitioning from a staging environment to production, a WordPress migration</p>
+     <div class="blog-foot"><span class="blog-date">November 26, 2026</span><a class="blog-link" href="how-to-migrate-your-wordpress-site-with-zero-downtime.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="how to fix the wordpress white screen of death wsod the white screen of death is one of the most frustrating wordpress errors learn what causes it and step-by-step methods to fix it troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">3 min read</span></div>
+     <h3><a href="how-to-fix-wordpress-white-screen-of-death.html">How to Fix the WordPress White Screen of Death (WSOD)</a></h3>
+     <p>The white screen of death is one of the most frustrating WordPress errors. Learn what causes it and step-by-step methods to fix it.</p>
+     <div class="blog-foot"><span class="blog-date">November 17, 2026</span><a class="blog-link" href="how-to-fix-wordpress-white-screen-of-death.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="10 essential wordpress security best practices for 2026 protect your wordpress site from hackers with these proven security measures  from firewalls to file permissions security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">3 min read</span></div>
+     <h3><a href="wordpress-security-best-practices-2026.html">10 Essential WordPress Security Best Practices for 2026</a></h3>
+     <p>Protect your WordPress site from hackers with these proven security measures — from firewalls to file permissions.</p>
+     <div class="blog-foot"><span class="blog-date">November 16, 2026</span><a class="blog-link" href="wordpress-security-best-practices-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="how to fix common wordpress errors a complete troubleshooting guide wordpress powers over 40 of the web but even the most reliable platform occasionally throws errors whether youre a beginner or a seasoned developer knowing wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">10 min read</span></div>
+     <h3><a href="how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">How to Fix Common WordPress Errors: A Complete Troubleshooting Guide</a></h3>
+     <p>WordPress powers over 40% of the web, but even the most reliable platform occasionally throws errors. Whether you're a beginner or a seasoned developer, knowing...</p>
+     <div class="blog-foot"><span class="blog-date">November 16, 2026</span><a class="blog-link" href="how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="how to speed up your wordpress site complete guide page speed affects seo conversions and user experience follow this comprehensive guide to make your wordpress site lightning fast performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">4 min read</span></div>
+     <h3><a href="how-to-speed-up-wordpress-site.html">How to Speed Up Your WordPress Site: Complete Guide</a></h3>
+     <p>Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast.</p>
+     <div class="blog-foot"><span class="blog-date">November 15, 2026</span><a class="blog-link" href="how-to-speed-up-wordpress-site.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="custom wordpress development when you need it and what it costs when custom wordpress development beats an off-the-shelf theme business logic integrations ownership cost drivers and the hire-vs-buy decision for 2026 wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">8 min read</span></div>
+     <h3><a href="custom-wordpress-development-when-you-need-it-and-what-it-costs.html">Custom WordPress Development: When You Need It and What It Costs</a></h3>
+     <p>When custom WordPress development beats an off-the-shelf theme: business logic, integrations, ownership, cost drivers, and the hire-vs-buy decision for 2026.</p>
+     <div class="blog-foot"><span class="blog-date">December 4, 2026</span><a class="blog-link" href="custom-wordpress-development-when-you-need-it-and-what-it-costs.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="connect claude to wordpress with mcp in 2026 the complete guide step-by-step setup of the wordpress abilities api mcp adapter so claude can search draft and stage content through scoped least-privilege tools wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">20 min read</span></div>
+     <h3><a href="connect-claude-to-wordpress-mcp-guide-2026.html">Connect Claude to WordPress with MCP in 2026: The Complete Guide</a></h3>
+     <p>Step-by-step setup of the WordPress Abilities API MCP Adapter so Claude can search, draft, and stage content through scoped, least-privilege tools.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="connect-claude-to-wordpress-mcp-guide-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="securing wordpress mcp for ai agents in production least-privilege users scoped oauth audit logging and staging-first publishing for wordpress mcp servers connected to claude ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">19 min read</span></div>
+     <h3><a href="securing-wordpress-mcp-ai-agents-production.html">Securing WordPress MCP for AI Agents in Production</a></h3>
+     <p>Least-privilege users, scoped OAuth, audit logging, and staging-first publishing for WordPress MCP servers connected to Claude.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="securing-wordpress-mcp-ai-agents-production.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="headless and multi-cms content workflows with claude run one claude workspace across wordpress sanity strapi webflow and ghost with unified slugs metadata and a single audit trail troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">19 min read</span></div>
+     <h3><a href="headless-and-multi-cms-claude-workflows.html">Headless and Multi-CMS Content Workflows with Claude</a></h3>
+     <p>Run one Claude workspace across WordPress, Sanity, Strapi, Webflow and Ghost with unified slugs, metadata, and a single audit trail.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="headless-and-multi-cms-claude-workflows.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="wordpress claude hubspot and salesforce crm integration bi-directional sync between wordpress forms claude hubspot and salesforce with consent checks and audit-logged writes crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">19 min read</span></div>
+     <h3><a href="wordpress-claude-hubspot-salesforce-crm-integration.html">WordPress, Claude, HubSpot and Salesforce: CRM Integration</a></h3>
+     <p>Bi-directional sync between WordPress forms, Claude, HubSpot and Salesforce with consent checks and audit-logged writes.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-claude-hubspot-salesforce-crm-integration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="how to get cited by chatgpt and perplexity a 2026 geo guide the ai-visibility audit method citability structure crawler access and citation tracking that shows up in llm answers wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="how-to-get-cited-by-chatgpt-perplexity.html">How to Get Cited by ChatGPT and Perplexity: A 2026 GEO Guide</a></h3>
+     <p>The AI-visibility audit method: citability structure, crawler access, and citation tracking that shows up in LLM answers.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="how-to-get-cited-by-chatgpt-perplexity.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="woocommerce hpos migration a zero-downtime playbook migrate a legacy woocommerce store to hpos without checkout risk audit staged cutover test suite rollback performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">16 min read</span></div>
+     <h3><a href="woocommerce-hpos-migration-playbook.html">WooCommerce HPOS Migration: A Zero-Downtime Playbook</a></h3>
+     <p>Migrate a legacy WooCommerce store to HPOS without checkout risk: audit, staged cutover, test suite, rollback.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="woocommerce-hpos-migration-playbook.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="classic to block theme migration the phased sequence convert a classic theme to a block theme with seo parity page-builder content rebuilds and a rollback path performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">18 min read</span></div>
+     <h3><a href="wordpress-block-theme-migration.html">Classic to Block Theme Migration: The Phased Sequence</a></h3>
+     <p>Convert a classic theme to a block theme with SEO parity, page-builder content rebuilds, and a rollback path.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-block-theme-migration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="wordpress care plans in 2026 what to include and what to charge tier design scope guardrails the monthly report that drives renewals and retention playbooks for maintenance plans wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">17 min read</span></div>
+     <h3><a href="wordpress-care-plans-2026.html">WordPress Care Plans in 2026: What to Include and What to Charge</a></h3>
+     <p>Tier design, scope guardrails, the monthly report that drives renewals, and retention playbooks for maintenance plans.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-care-plans-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="gmail and yahoo 2026 sender rules the deliverability checklist spf dkim and dmarc audit steps rfc 8058 unsubscribe implementation and reputation recovery under bulk-sender rules wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="email-deliverability-audit-2026.html">Gmail and Yahoo 2026 Sender Rules: The Deliverability Checklist</a></h3>
+     <p>SPF, DKIM and DMARC audit steps, RFC 8058 unsubscribe implementation, and reputation recovery under bulk-sender rules.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="email-deliverability-audit-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="the european accessibility act for wordpress sites eaa scope en 301 549 v411 the audit protocol and the fifteen wcag 22 criteria that fail small-business sites most wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">17 min read</span></div>
+     <h3><a href="eaa-wcag-22-wordpress-guide.html">The European Accessibility Act for WordPress Sites</a></h3>
+     <p>EAA scope, EN 301 549 v4.1.1, the audit protocol, and the fifteen WCAG 2.2 criteria that fail small-business sites most.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="eaa-wcag-22-wordpress-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="agentic ai workflows that actually pay for themselves agentic ai workflows that actually pay for themselves ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="agentic-ai-workflows.html">Agentic AI Workflows That Actually Pay for Themselves</a></h3>
+     <p>Agentic AI Workflows That Actually Pay for Themselves</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="agentic-ai-workflows.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="ai content workflows with a human review gate ai content workflows with a human review gate ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="ai-content-workflows-governance.html">AI Content Workflows with a Human Review Gate</a></h3>
+     <p>AI Content Workflows with a Human Review Gate</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="ai-content-workflows-governance.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="geoaeo measurement tracking citations not vanity metrics geoaeo measurement tracking citations not vanity metrics ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="ai-search-optimization-geo-part2.html">GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics</a></h3>
+     <p>GEO/AEO Measurement: Tracking Citations, Not Vanity Metrics</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="ai-search-optimization-geo-part2.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="how to add an ai support chatbot to wordpress 2026 runbook how to add an ai support chatbot to wordpress 2026 runbook ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">16 min read</span></div>
+     <h3><a href="ai-support-chatbot-for-wordpress.html">How to Add an AI Support Chatbot to WordPress (2026 Runbook)</a></h3>
+     <p>How to Add an AI Support Chatbot to WordPress (2026 Runbook)</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="ai-support-chatbot-for-wordpress.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="braze lifecycle canvas patterns for retention braze lifecycle canvas patterns for retention crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="braze-lifecycle-canvas-patterns.html">Braze Lifecycle Canvas Patterns for Retention</a></h3>
+     <p>Braze Lifecycle Canvas Patterns for Retention</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="braze-lifecycle-canvas-patterns.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress caching and cdn configuration complete guide wordpress caching and cdn configuration complete guide performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="caching-cdn-configuration.html">WordPress Caching and CDN Configuration: Complete Guide</a></h3>
+     <p>WordPress Caching and CDN Configuration: Complete Guide</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="caching-cdn-configuration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="cold email sequence automation that stays compliant cold email sequence automation that stays compliant wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="cold-email-sequence-automation.html">Cold Email Sequence Automation That Stays Compliant</a></h3>
+     <p>Cold Email Sequence Automation That Stays Compliant</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="cold-email-sequence-automation.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="crm data hygiene the quarterly audit that keeps automation safe crm data hygiene the quarterly audit that keeps automation safe wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="crm-data-hygiene-audit.html">CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe</a></h3>
+     <p>CRM Data Hygiene: The Quarterly Audit That Keeps Automation Safe</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="crm-data-hygiene-audit.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="building custom gpt-style assistants on your own infrastructure building custom gpt-style assistants on your own infrastructure wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="custom-gpt-style-assistants.html">Building Custom GPT-Style Assistants on Your Own Infrastructure</a></h3>
+     <p>Building Custom GPT-Style Assistants on Your Own Infrastructure</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="custom-gpt-style-assistants.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="backup automation for wordpress offsite tested recoverable backup automation for wordpress offsite tested recoverable security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="database-backup-automation.html">Backup Automation for WordPress: Offsite, Tested, Recoverable</a></h3>
+     <p>Backup Automation for WordPress: Offsite, Tested, Recoverable</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="database-backup-automation.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="dedicated ip warm-up and recovery playbook dedicated ip warm-up and recovery playbook wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="email-deliverability-warm-up.html">Dedicated IP Warm-Up and Recovery Playbook</a></h3>
+     <p>Dedicated IP Warm-Up and Recovery Playbook</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="email-deliverability-warm-up.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="hubspot workflows to crm sync without duplicate records hubspot workflows to crm sync without duplicate records crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="hubspot-workflows-to-crm-sync.html">HubSpot Workflows to CRM Sync Without Duplicate Records</a></h3>
+     <p>HubSpot Workflows to CRM Sync Without Duplicate Records</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="hubspot-workflows-to-crm-sync.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress malware incident response the first 60 minutes wordpress malware incident response the first 60 minutes security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="malware-incident-response.html">WordPress Malware Incident Response: The First 60 Minutes</a></h3>
+     <p>WordPress Malware Incident Response: The First 60 Minutes</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="malware-incident-response.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="marketo engage campaign operations checklist marketo engage campaign operations checklist crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="marketo-engage-campaign-ops.html">Marketo Engage Campaign Operations Checklist</a></h3>
+     <p>Marketo Engage Campaign Operations Checklist</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="marketo-engage-campaign-ops.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="account engagement pardot governance at scale account engagement pardot governance at scale performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="pardot-account-engagement-migration.html">Account Engagement (Pardot) Governance at Scale</a></h3>
+     <p>Account Engagement (Pardot) Governance at Scale</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="pardot-account-engagement-migration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="salesforce crm integration patterns that do not break salesforce crm integration patterns that do not break wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="salesforce-crm-integration-patterns.html">Salesforce CRM Integration Patterns That Do Not Break</a></h3>
+     <p>Salesforce CRM Integration Patterns That Do Not Break</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="salesforce-crm-integration-patterns.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="salesforce data cloud identity resolution for marketers salesforce data cloud identity resolution for marketers crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-data-cloud-identity-resolution.html">Salesforce Data Cloud Identity Resolution for Marketers</a></h3>
+     <p>Salesforce Data Cloud Identity Resolution for Marketers</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-data-cloud-identity-resolution.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress backup strategy 3-2-1 tested restores wordpress backup strategy 3-2-1 tested restores security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-backup-strategy-guide.html">WordPress Backup Strategy: 3-2-1, Tested Restores</a></h3>
+     <p>WordPress Backup Strategy: 3-2-1, Tested Restores</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-backup-strategy-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="core web vitals 2026 lcp inp and cls in field data core web vitals 2026 lcp inp and cls in field data performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-core-web-vitals-guide.html">Core Web Vitals 2026: LCP, INP and CLS in Field Data</a></h3>
+     <p>Core Web Vitals 2026: LCP, INP and CLS in Field Data</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-core-web-vitals-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress database optimization autoload revisions indexes wordpress database optimization autoload revisions indexes performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-database-optimization-guide.html">WordPress Database Optimization: Autoload, Revisions, Indexes</a></h3>
+     <p>WordPress Database Optimization: Autoload, Revisions, Indexes</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-database-optimization-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress file permissions the correct matrix wordpress file permissions the correct matrix security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-file-permissions-guide.html">WordPress File Permissions: The Correct Matrix</a></h3>
+     <p>WordPress File Permissions: The Correct Matrix</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-file-permissions-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress hosting migration checklist with zero data loss wordpress hosting migration checklist with zero data loss performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-hosting-migration-checklist.html">WordPress Hosting Migration Checklist with Zero Data Loss</a></h3>
+     <p>WordPress Hosting Migration Checklist with Zero Data Loss</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-hosting-migration-checklist.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress image optimization webp avif and responsive sizes wordpress image optimization webp avif and responsive sizes performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-image-optimization-guide.html">WordPress Image Optimization: WebP, AVIF and Responsive Sizes</a></h3>
+     <p>WordPress Image Optimization: WebP, AVIF and Responsive Sizes</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-image-optimization-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress login security and 2fa for teams wordpress login security and 2fa for teams security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-login-security-2fa-guide.html">WordPress Login Security and 2FA for Teams</a></h3>
+     <p>WordPress Login Security and 2FA for Teams</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-login-security-2fa-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress php version upgrade the safe sequence wordpress php version upgrade the safe sequence performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-php-version-upgrade-guide.html">WordPress PHP Version Upgrade: The Safe Sequence</a></h3>
+     <p>WordPress PHP Version Upgrade: The Safe Sequence</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-php-version-upgrade-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="redis object caching for wordpress multisite redis object caching for wordpress multisite performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-redis-object-caching-guide.html">Redis Object Caching for WordPress Multisite</a></h3>
+     <p>Redis Object Caching for WordPress Multisite</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-redis-object-caching-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="a wordpress staging environment that matches production a wordpress staging environment that matches production troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-staging-environment-guide.html">A WordPress Staging Environment That Matches Production</a></h3>
+     <p>A WordPress Staging Environment That Matches Production</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-staging-environment-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="woocommerce checkout not working 7 causes and fixes checkout stuck orders failing gateways timing out we diagnose ajax cache and gateway issues on live stores daily targeted fixes from 49hr troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="woocommerce-checkout-not-working-7-causes.html">WooCommerce Checkout Not Working: 7 Causes and Fixes</a></h3>
+     <p>Checkout stuck, orders failing, gateways timing out? We diagnose AJAX, cache and gateway issues on live stores daily. Targeted fixes from $49/hr.</p>
+     <div class="blog-foot"><span class="blog-date">December 1, 2026</span><a class="blog-link" href="woocommerce-checkout-not-working-7-causes.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress speed what actually moves core web vitals what moves core web vitals on wordpress lcp starts at ttfb inp is a js budget cls is reserved space field-first fixes with official thresholds performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="wordpress-speed-what-moved-core-web-vitals.html">WordPress Speed: What Actually Moves Core Web Vitals</a></h3>
+     <p>What moves Core Web Vitals on WordPress: LCP starts at TTFB, INP is a JS budget, CLS is reserved space. Field-first fixes with official thresholds.</p>
+     <div class="blog-foot"><span class="blog-date">December 1, 2026</span><a class="blog-link" href="wordpress-speed-what-moved-core-web-vitals.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="hacked wordpress site cleanup step-by-step checklist wordpress hacked isolate preserve evidence remove malware files and database injections rotate credentials delist and harden a working checklist wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="hacked-wordpress-site-cleanup-checklist.html">Hacked WordPress Site Cleanup: Step-by-Step Checklist</a></h3>
+     <p>WordPress hacked? Isolate, preserve evidence, remove malware files and database injections, rotate credentials, delist and harden. A working checklist.</p>
+     <div class="blog-foot"><span class="blog-date">December 1, 2026</span><a class="blog-link" href="hacked-wordpress-site-cleanup-checklist.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress white screen of death a 90-minute runbook a time-boxed wordpress white screen runbook causes wpdebug plugin isolation memory limits backup restore and when to call in help troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="wordpress-white-screen-of-death-90-minute-runbook.html">WordPress White Screen of Death: A 90-Minute Runbook</a></h3>
+     <p>A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.</p>
+     <div class="blog-foot"><span class="blog-date">December 1, 2026</span><a class="blog-link" href="wordpress-white-screen-of-death-90-minute-runbook.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="pardot shared instance governance for higher ed run one pardot org across colleges and schools without asset sprawl business units marketing data sharing naming standards ip warm-up and audits crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="higher-ed-pardot-shared-instance-governance.html">Pardot Shared Instance Governance for Higher Ed</a></h3>
+     <p>Run one Pardot org across colleges and schools without asset sprawl: business units, Marketing Data Sharing, naming standards, IP warm-up and audits.</p>
+     <div class="blog-foot"><span class="blog-date">December 1, 2026</span><a class="blog-link" href="higher-ed-pardot-shared-instance-governance.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="WordPress Engineering" data-search="wordpress seo how to rank higher on google in 2026 wordpress powers more than 40 of all websites on the internet but simply installing the platform is not enough to earn traffic search engines reward sites th wordpress engineering">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">WordPress Engineering</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="wordpress-seo-how-to-rank-higher-on-google-in-2026.html">WordPress SEO: How to Rank Higher on Google in 2026</a></h3>
+     <p>WordPress powers more than 40% of all websites on the internet, but simply installing the platform is not enough to earn traffic. Search engines reward sites th...</p>
+     <div class="blog-foot"><span class="blog-date">December 04, 2026</span><a class="blog-link" href="wordpress-seo-how-to-rank-higher-on-google-in-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress speed optimization 15 proven techniques that work effective wordpress speed optimization isnt a oneclick fix  its a systematic process that touches hosting caching images database health performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">7 min read</span></div>
+     <h3><a href="wordpress-speed-optimization-15-proven-techniques-that-work.html">WordPress Speed Optimization: 15 Proven Techniques That Work</a></h3>
+     <p>Effective wordpress speed optimization isn’t a one‑click fix — it’s a systematic process that touches hosting, caching, images, database health...</p>
+     <div class="blog-foot"><span class="blog-date">December 03, 2026</span><a class="blog-link" href="wordpress-speed-optimization-15-proven-techniques-that-work.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="the ultimate wordpress maintenance checklist for website owners wordpress maintenance is the ongoing process of monitoring updating securing and optimizing a wordpress website to ensure it remains fast f security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">3 min read</span></div>
+     <h3><a href="the-ultimate-wordpress-maintenance-checklist-for-website-owners.html">The Ultimate WordPress Maintenance Checklist for Website Owners</a></h3>
+     <p>WordPress maintenance is the ongoing process of monitoring, updating, securing, and optimizing a WordPress website to ensure it remains fast, f...</p>
+     <div class="blog-foot"><span class="blog-date">December 02, 2026</span><a class="blog-link" href="the-ultimate-wordpress-maintenance-checklist-for-website-owners.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="ai agents for marketing ops where they help and where they break ai agents for marketing ops a production framework for classification routing enrichment and content qa with guardrails fallbacks and cost budgets crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="ai-agents-for-marketing-ops.html">AI Agents for Marketing Ops: Where They Help and Where They Break</a></h3>
+     <p>AI agents for marketing ops: a production framework for classification, routing, enrichment, and content QA, with guardrails, fallbacks, and cost budgets.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="ai-agents-for-marketing-ops.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="ai content workflows in 2026 drafting review gates and brand voice control how to build ai content workflows in 2026 with human review gates brand voice controls and gates you can prove contain the risk ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="ai-content-workflows-2026.html">AI Content Workflows in 2026: Drafting, Review Gates, and Brand Voice Control</a></h3>
+     <p>How to build AI content workflows in 2026 with human review gates, brand voice controls, and gates you can prove contain the risk.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="ai-content-workflows-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="braze canvas lifecycle campaigns onboarding winback and re-engagement practitioner guide to braze canvas lifecycle campaigns onboarding winback and re-engagement with entry rules branching conversion tracking crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="braze-canvas-lifecycle-campaigns.html">Braze Canvas Lifecycle Campaigns: Onboarding, Winback, and Re-engagement</a></h3>
+     <p>Practitioner guide to Braze Canvas lifecycle campaigns: onboarding, winback and re-engagement with entry rules, branching, conversion tracking.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="braze-canvas-lifecycle-campaigns.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="braze cross-channel messaging push email in-app and content cards together how to coordinate braze push email in-app and content cards subscription states channel routing frequency caps and verification checks crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="braze-cross-channel-messaging.html">Braze Cross-Channel Messaging: Push, Email, In-App, and Content Cards Together</a></h3>
+     <p>How to coordinate Braze push, email, in-app and Content Cards: subscription states, channel routing, frequency caps and verification checks.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="braze-cross-channel-messaging.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="braze vs hubspot choosing by data volume not by feature list braze vs hubspot by data volume identity model and ownership not feature checklists  with decision thresholds cost modelling and verification steps crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="braze-vs-hubspot-comparison.html">Braze vs HubSpot: Choosing by Data Volume, Not by Feature List</a></h3>
+     <p>Braze vs HubSpot by data volume, identity model and ownership, not feature checklists — with decision thresholds, cost modelling and verification steps.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="braze-vs-hubspot-comparison.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="crm data quality automation dedupe enrichment and decay monitoring crm data quality automation done properly fuzzy match dedupe enrichment waterfalls decay monitoring consent merge rules crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="crm-data-quality-automation.html">CRM Data Quality Automation: Dedupe, Enrichment, and Decay Monitoring</a></h3>
+     <p>CRM data quality automation done properly: fuzzy match dedupe, enrichment waterfalls, decay monitoring, consent merge rules.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="crm-data-quality-automation.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="hubspot crm data hygiene deduplication lifecycle stages and owner rules hubspot crm data hygiene in practice deduplication rules conservative merges lifecycle stage governance owner assignment and verification crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="hubspot-crm-data-hygiene.html">HubSpot CRM Data Hygiene: Deduplication, Lifecycle Stages, and Owner Rules</a></h3>
+     <p>HubSpot CRM data hygiene in practice: deduplication rules, conservative merges, lifecycle stage governance, owner assignment and verification.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="hubspot-crm-data-hygiene.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="hubspot lead scoring a model that sales actually trusts build a hubspot lead scoring model sales trusts fit and engagement rules negative scoring decay mql thresholds and score-distribution verification crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="hubspot-lead-scoring-model.html">HubSpot Lead Scoring: A Model That Sales Actually Trusts</a></h3>
+     <p>Build a HubSpot lead scoring model sales trusts: fit and engagement rules, negative scoring, decay, MQL thresholds and score-distribution verification.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="hubspot-lead-scoring-model.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="hubspot workflows branching re-enrollment and data hygiene rules configure hubspot workflows correctly ifthen branching delays re-enrollment controls suppression lists and data hygiene actions that keep crm clean crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="hubspot-workflows-automation.html">HubSpot Workflows: Branching, Re-enrollment, and Data Hygiene Rules</a></h3>
+     <p>Configure HubSpot workflows correctly: if/then branching, delays, re-enrollment controls, suppression lists and data hygiene actions that keep CRM clean.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="hubspot-workflows-automation.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="lifecycle email journey design 9 journeys every edtech and e-commerce brand needs the nine lifecycle email journeys every edtech and e-commerce brand needs entry rules exits frequency budgets suppression matrix and verification crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="lifecycle-email-journey-design.html">Lifecycle Email Journey Design: 9 Journeys Every EdTech and E-commerce Brand Needs</a></h3>
+     <p>The nine lifecycle email journeys every EdTech and e-commerce brand needs: entry rules, exits, frequency budgets, suppression matrix and verification.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="lifecycle-email-journey-design.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="managed it services checklist what a real sla covers a managed it services checklist what a real sla covers response and resolution targets maintenance windows reporting and exit terms ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="managed-it-services-checklist.html">Managed IT Services Checklist: What a Real SLA Covers</a></h3>
+     <p>A managed IT services checklist: what a real SLA covers, response and resolution targets, maintenance windows, reporting, and exit terms.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="managed-it-services-checklist.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="marketing automation audit a 7-day diagnostic framework a marketing automation audit framework a structured seven-day diagnostic covering deliverability lifecycle data quality attribution and compliance ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="marketing-automation-audit-guide.html">Marketing Automation Audit: A 7-Day Diagnostic Framework</a></h3>
+     <p>A marketing automation audit framework: a structured seven-day diagnostic covering deliverability, lifecycle, data quality, attribution and compliance.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="marketing-automation-audit-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="marketing automation roi the metrics that survive a board review marketing automation roi measured by incrementality against a control group the metrics formulas and reporting discipline that survive a board crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="marketing-automation-roi-metrics.html">Marketing Automation ROI: The Metrics That Survive a Board Review</a></h3>
+     <p>Marketing automation ROI measured by incrementality against a control group: the metrics, formulas and reporting discipline that survive a board.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="marketing-automation-roi-metrics.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="marketing ops stack integration crm esp and automation on one data model how to integrate your marketing ops stack crm esp and automation on one data model with idempotent sync consent and replay safety crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="marketing-ops-stack-integration.html">Marketing Ops Stack Integration: CRM, ESP, and Automation on One Data Model</a></h3>
+     <p>How to integrate your marketing ops stack: CRM, ESP, and automation on one data model with idempotent sync, consent, and replay safety.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="marketing-ops-stack-integration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="n8n webhook integrations secure endpoints hmac validation and replay safety build n8n webhook integrations that hold up in production hmac validation idempotency replay protection rate limiting and secure endpoint setup ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="n8n-webhook-integration-guide.html">n8n Webhook Integrations: Secure Endpoints, HMAC Validation, and Replay Safety</a></h3>
+     <p>Build n8n webhook integrations that hold up in production: HMAC validation, idempotency, replay protection, rate limiting and secure endpoint setup.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="n8n-webhook-integration-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="n8n workflow patterns retries idempotency and error workflows n8n workflow patterns for production idempotency keys retry backoff error workflows dead-letter queues and execution retention that hold up under load ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">16 min read</span></div>
+     <h3><a href="n8n-workflow-automation-patterns.html">n8n Workflow Patterns: Retries, Idempotency, and Error Workflows</a></h3>
+     <p>n8n workflow patterns for production: idempotency keys, retry backoff, error workflows, dead-letter queues and execution retention that hold up under load.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="n8n-workflow-automation-patterns.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="pardot engagement studio nurture programs that score and route correctly build pardot engagement studio nurture programmes correctly entry rules behavioural branches scoring discipline completion actions and routing crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="pardot-engagement-studio.html">Pardot Engagement Studio: Nurture Programs That Score and Route Correctly</a></h3>
+     <p>Build Pardot Engagement Studio nurture programmes correctly: entry rules, behavioural branches, scoring discipline, completion actions and routing.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="pardot-engagement-studio.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="pardot8211salesforce sync architecture connector tuning and conflict rules how the pardot account engagement and salesforce connector works sync identity field-level sync direction conflict rules and verification steps crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="pardot-salesforce-sync-architecture.html">Pardot&#8211;Salesforce Sync Architecture: Connector Tuning and Conflict Rules</a></h3>
+     <p>How the Pardot (Account Engagement) and Salesforce connector works: sync identity, field-level sync direction, conflict rules and verification steps.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="pardot-salesforce-sync-architecture.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="ampscript patterns for sfmc lookups conditionals and error handling battle-tested ampscript patterns single-value lookups null-safe conditionals raiseerror guard rails and the pre-send checks that stop blank personalisation crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="sfmc-ampscript-guide.html">AMPScript Patterns for SFMC: Lookups, Conditionals, and Error Handling</a></h3>
+     <p>Battle-tested AMPScript patterns: single-value lookups, null-safe conditionals, RaiseError guard rails, and the pre-send checks that stop blank personalisation.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-ampscript-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc automation studio scheduling dependencies and failure alerts how to run sfmc automation studio operationally scheduled versus triggered automations step dependencies safe sql ordering and failure alerting crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-automation-studio-workflows.html">SFMC Automation Studio: Scheduling, Dependencies, and Failure Alerts</a></h3>
+     <p>How to run SFMC Automation Studio operationally: scheduled versus triggered automations, step dependencies, safe SQL ordering and failure alerting.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-automation-studio-workflows.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc data model best practices data extensions sendable relationships retention practitioner guide to sfmc data extensions sendable relationships 11 vs 1n design primary keys nullable fields and retention that keep sends clean crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="sfmc-data-model-best-practices.html">SFMC Data Model Best Practices: Data Extensions, Sendable Relationships, Retention</a></h3>
+     <p>Practitioner guide to SFMC data extensions: sendable relationships, 1:1 vs 1:N design, primary keys, nullable fields and retention that keep sends clean.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-data-model-best-practices.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc einstein ai send-time optimisation and predictive scoring in practice how sfmc einstein send-time optimisation and predictive scoring behave in production prerequisites holdout testing score bands and honest measurement crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-einstein-ai-features.html">SFMC Einstein AI: Send-Time Optimisation and Predictive Scoring in Practice</a></h3>
+     <p>How SFMC Einstein send-time optimisation and predictive scoring behave in production: prerequisites, holdout testing, score bands and honest measurement.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-einstein-ai-features.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc deliverability sap dedicated ips and warm-up schedules how sfmc deliverability actually works sap configuration dedicated vs shared ips a week-by-week warm-up schedule and bounce and complaint thresholds crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-email-deliverability.html">SFMC Deliverability: SAP, Dedicated IPs, and Warm-Up Schedules</a></h3>
+     <p>How SFMC deliverability actually works: SAP configuration, dedicated vs shared IPs, a week-by-week warm-up schedule, and bounce and complaint thresholds.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-email-deliverability.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc journey builder patterns that scale beyond 1 million contacts how to architect sfmc journeys for millions of contacts entry batching pre-joined data decision splits re-entry rules and monitorable exit criteria crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-journey-builder-patterns.html">SFMC Journey Builder Patterns That Scale Beyond 1 Million Contacts</a></h3>
+     <p>How to architect SFMC journeys for millions of contacts: entry batching, pre-joined data, decision splits, re-entry rules and monitorable exit criteria.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-journey-builder-patterns.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="migrating to sfmc from a legacy esp data consent and ip reputation how to migrate to sfmc from a legacy esp safely data keys consent remediation parallel run ip warm-up and a rollback plan that actually rolls back performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="sfmc-migration-from-legacy-esp.html">Migrating to SFMC from a Legacy ESP: Data, Consent, and IP Reputation</a></h3>
+     <p>How to migrate to SFMC from a legacy ESP safely: data keys, consent remediation, parallel run, IP warm-up and a rollback plan that actually rolls back.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-migration-from-legacy-esp.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="personalisation at scale in sfmc dynamic content without chaos how to run dynamic content in sfmc without variant sprawl rule inventories pre-joined attributes einstein asset discipline and preview verification crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="sfmc-personalisation-at-scale.html">Personalisation at Scale in SFMC: Dynamic Content Without Chaos</a></h3>
+     <p>How to run dynamic content in SFMC without variant sprawl: rule inventories, pre-joined attributes, Einstein asset discipline and preview verification.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-personalisation-at-scale.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc sql query library the 12 queries every admin needs the 12 sfmc sql queries every admin needs audience builds engagement splits suppression send logs and retention with verification steps for each crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="sfmc-sql-query-library.html">SFMC SQL Query Library: The 12 Queries Every Admin Needs</a></h3>
+     <p>The 12 SFMC SQL queries every admin needs: audience builds, engagement splits, suppression, send logs and retention, with verification steps for each.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-sql-query-library.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="CRM & CMS Sync" data-search="sfmc subscriber management status publication lists and compliance how sfmc subscriber status publication lists and auto-suppression work together for gdpr and pecr compliance with audit queries and verification steps crm  cms sync">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">CRM & CMS Sync</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="sfmc-subscriber-management.html">SFMC Subscriber Management: Status, Publication Lists, and Compliance</a></h3>
+     <p>How SFMC subscriber status, publication lists and auto-suppression work together for GDPR and PECR compliance, with audit queries and verification steps.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="sfmc-subscriber-management.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="uptime monitoring best practices alert fatigue escalation and status pages uptime monitoring best practices alert fatigue escalation ladders status pages false positives and verification steps you can implement ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="uptime-monitoring-best-practices.html">Uptime Monitoring Best Practices: Alert Fatigue, Escalation, and Status Pages</a></h3>
+     <p>Uptime monitoring best practices: alert fatigue, escalation ladders, status pages, false positives, and verification steps you can implement.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="uptime-monitoring-best-practices.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress backup strategy 3-2-1 offsite and tested restores wordpress backup strategy 3-2-1 copies correct file and database scope retention windows offsite storage and quarterly restore drills security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-backup-strategy.html">WordPress Backup Strategy: 3-2-1, Offsite, and Tested Restores</a></h3>
+     <p>WordPress backup strategy: 3-2-1 copies, correct file and database scope, retention windows, offsite storage, and quarterly restore drills.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-backup-strategy.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress brute force protection xmlrpc rest and credential stuffing wordpress brute force protection edge and server rate limits disabling xmlrpcphp rest user enumeration fixes fail2ban and log monitoring security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-brute-force-protection.html">WordPress Brute Force Protection: xmlrpc, REST, and Credential Stuffing</a></h3>
+     <p>WordPress brute force protection: edge and server rate limits, disabling xmlrpc.php, REST user enumeration fixes, fail2ban, and log monitoring.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-brute-force-protection.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress cdn setup cache rules images purge strategy set up a cdn for wordpress correctly cache rules image offloading cache-busting and purge strategy includes cloudflare and bunnycdn configuration examples performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-cdn-setup-guide.html">WordPress CDN Setup: Cache Rules, Images, Purge Strategy</a></h3>
+     <p>Set up a CDN for WordPress correctly: cache rules, image offloading, cache-busting and purge strategy. Includes Cloudflare and BunnyCDN configuration examples.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-cdn-setup-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="core web vitals in 2026 lcp inp  cls for wordpress a technical guide to core web vitals in 2026 lcp inp and cls targets how google measures them and practical wordpress fixes with real numbers performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-core-web-vitals-2026.html">Core Web Vitals in 2026: LCP, INP & CLS for WordPress</a></h3>
+     <p>A technical guide to Core Web Vitals in 2026: LCP, INP and CLS targets, how Google measures them, and practical WordPress fixes with real numbers.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-core-web-vitals-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress database optimization revisions  indexes clean wordpress revisions expired transients and bloated indexes sql commands wp-cli scripts and safe schedules for trimming a large database performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-database-optimization.html">WordPress Database Optimization: Revisions & Indexes</a></h3>
+     <p>Clean WordPress revisions, expired transients and bloated indexes. SQL commands, wp-cli scripts and safe schedules for trimming a large database.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-database-optimization.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress file permissions the hardening guide for wp-content and uploads wordpress file permissions ownership and group strategy 750640 vs 755644 wp-config protection and blocking php in uploads security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-file-permissions-hardening.html">WordPress File Permissions: The Hardening Guide for wp-content and uploads</a></h3>
+     <p>WordPress file permissions: ownership and group strategy, 750/640 vs 755/644, wp-config protection, and blocking PHP in uploads.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-file-permissions-hardening.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress hosting migration complete step-by-step guide migrate wordpress to new hosting step by step inventory backups transfer methods url replacement verification and go-live includes wp-cli and rsync commands performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-hosting-migration-guide.html">WordPress Hosting Migration: Complete Step-by-Step Guide</a></h3>
+     <p>Migrate WordPress to new hosting step by step: inventory, backups, transfer methods, URL replacement, verification and go-live. Includes wp-cli and rsync commands.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-hosting-migration-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress image optimization webpavif and lazy loading optimise wordpress images for core web vitals webp and avif delivery responsive srcset sizes and lazy loading that protects lcp instead of delaying it performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-image-optimization.html">WordPress Image Optimization: WebP/AVIF and Lazy Loading</a></h3>
+     <p>Optimise WordPress images for Core Web Vitals: WebP and AVIF delivery, responsive srcset sizes, and lazy loading that protects LCP instead of delaying it.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-image-optimization.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress login security 2fa passkeys and limiting login attempts wordpress login security totp 2fa webauthn passkeys login rate limits at edge and server and verification steps that prove they work security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-login-security-2fa.html">WordPress Login Security: 2FA, Passkeys, and Limiting Login Attempts</a></h3>
+     <p>WordPress login security: TOTP 2FA, WebAuthn passkeys, login rate limits at edge and server, and verification steps that prove they work.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-login-security-2fa.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress malware removal a complete recovery guide wordpress malware removal runbook contain scan with wp-cli clean files and database rotate credentials then close the entry point security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-malware-removal-guide.html">WordPress Malware Removal: A Complete Recovery Guide</a></h3>
+     <p>WordPress malware removal runbook: contain, scan with WP-CLI, clean files and database, rotate credentials, then close the entry point.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-malware-removal-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress multisite at scale 200 sites without chaos how to manage wordpress multisite networks of 200 sites infrastructure staging user governance plugin rollout update strategy and monitoring performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">11 min read</span></div>
+     <h3><a href="wordpress-multisite-management.html">WordPress Multisite at Scale: 200+ Sites Without Chaos</a></h3>
+     <p>How to manage WordPress multisite networks of 200+ sites: infrastructure, staging, user governance, plugin rollout, update strategy, and monitoring.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-multisite-management.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress php version upgrades compatibility and rollback upgrade wordpress php safely test on staging audit plugin and theme compatibility php 83 performance gains and a rollback plan that takes minutes performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">11 min read</span></div>
+     <h3><a href="wordpress-php-version-upgrade.html">WordPress PHP Version Upgrades: Compatibility and Rollback</a></h3>
+     <p>Upgrade WordPress PHP safely: test on staging, audit plugin and theme compatibility, PHP 8.3 performance gains, and a rollback plan that takes minutes.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-php-version-upgrade.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="redis object caching for wordpress setup and hit-rate tuning configure redis object caching for wordpress and tune the hit rate installation persistent connections eviction policy key prefixes groups and monitoring performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-redis-object-caching.html">Redis Object Caching for WordPress: Setup and Hit-Rate Tuning</a></h3>
+     <p>Configure Redis object caching for WordPress and tune the hit rate: installation, persistent connections, eviction policy, key prefixes, groups, and monitoring.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-redis-object-caching.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress security checklist for 2026 34 checks that actually matter the 2026 wordpress security checklist that matters 34 concrete checks across core files server and network with commands thresholds and verification security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">18 min read</span></div>
+     <h3><a href="wordpress-security-checklist-2026.html">WordPress Security Checklist for 2026: 34 Checks That Actually Matter</a></h3>
+     <p>The 2026 WordPress security checklist that matters: 34 concrete checks across core, files, server and network, with commands, thresholds and verification.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-security-checklist-2026.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress security plugins compared wordfence vs sucuri vs solid security wordpress security plugins compared wordfence vs sucuri vs solid security on firewall type virtual patching 2fa passkeys and 2026 pricing security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-security-plugins-compared.html">WordPress Security Plugins Compared: Wordfence vs Sucuri vs Solid Security</a></h3>
+     <p>WordPress security plugins compared: Wordfence vs Sucuri vs Solid Security on firewall type, virtual patching, 2FA, passkeys and 2026 pricing.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-security-plugins-compared.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="sql injection in wordpress how it happens and how to prevent it sql injection in wordpress plugins and themes the wpdb-prepare patterns that stop it capability checks and least-privilege database grants security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-sql-injection-prevention.html">SQL Injection in WordPress: How It Happens and How to Prevent It</a></h3>
+     <p>SQL injection in WordPress plugins and themes: the $wpdb->prepare patterns that stop it, capability checks, and least-privilege database grants.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-sql-injection-prevention.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="AI & Automation Ops" data-search="wordpress support slas explained response vs resolution vs restoration wordpress support slas explained response vs resolution vs restoration severity tiers clock-pause rules and what the fine print excludes ai  automation ops">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">AI & Automation Ops</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-support-sla-explained.html">WordPress Support SLAs Explained: Response vs Resolution vs Restoration</a></h3>
+     <p>WordPress support SLAs explained: response vs resolution vs restoration, severity tiers, clock-pause rules, and what the fine print excludes.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-support-sla-explained.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="wordpress ttfb optimization fix slow server response fix slow wordpress ttfb measure it find the server-side and wordpress-specific causes then apply nginx php-fpm redis and database fixes tier by tier performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">18 min read</span></div>
+     <h3><a href="wordpress-ttfb-optimization.html">WordPress TTFB Optimization: Fix Slow Server Response</a></h3>
+     <p>Fix slow WordPress TTFB: measure it, find the server-side and WordPress-specific causes, then apply nginx, PHP-FPM, Redis and database fixes tier by tier.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-ttfb-optimization.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress update management staging rollback and zero-downtime patching wordpress update management done properly staging first security patching within 24-72 hours wp-cli rollback commands and zero-downtime deploy steps security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-update-management.html">WordPress Update Management: Staging, Rollback, and Zero-Downtime Patching</a></h3>
+     <p>WordPress update management done properly: staging first, security patching within 24-72 hours, WP-CLI rollback commands, and zero-downtime deploy steps.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-update-management.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Security & Maintenance" data-search="wordpress waf setup cloudflare rules rate limiting and bot protection wordpress waf setup step by step cloudflare custom rules rate limiting bot protection origin lock-down and the curl checks that prove the rules fire security  maintenance">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Security & Maintenance</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-waf-setup-guide.html">WordPress WAF Setup: Cloudflare Rules, Rate Limiting, and Bot Protection</a></h3>
+     <p>WordPress WAF setup step by step: Cloudflare custom rules, rate limiting, bot protection, origin lock-down, and the curl checks that prove the rules fire.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-waf-setup-guide.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="zero-downtime wordpress migration dns cutover rollback how to migrate wordpress with zero downtime pre-stage the new host ttl strategy database cutover traffic draining and a rollback path that actually works performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">12 min read</span></div>
+     <h3><a href="wordpress-zero-downtime-migration.html">Zero-Downtime WordPress Migration: DNS, Cutover, Rollback</a></h3>
+     <p>How to migrate WordPress with zero downtime: pre-stage the new host, TTL strategy, database cutover, traffic draining, and a rollback path that actually works.</p>
+     <div class="blog-foot"><span class="blog-date">December 3, 2026</span><a class="blog-link" href="wordpress-zero-downtime-migration.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="woocommerce checkout optimization fewer fields fewer abandoned carts woocommerce checkout optimization fewer fields guest checkout inline validation faster payment real code measured abandonment fixes that convert troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="woocommerce-checkout-optimization.html">WooCommerce Checkout Optimization: Fewer Fields, Fewer Abandoned Carts</a></h3>
+     <p>WooCommerce checkout optimization: fewer fields, guest checkout, inline validation, faster payment. Real code, measured abandonment, fixes that convert.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="woocommerce-checkout-optimization.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Performance & Migration" data-search="woocommerce performance tuning for 1000 order stores woocommerce performance tuning at 1000 ordersweek hpos action scheduler autoloaded options postmeta bloat sessions table and real sql diagnostics performance  migration">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Performance & Migration</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="woocommerce-performance-tuning.html">WooCommerce Performance Tuning for 1000+ Order Stores</a></h3>
+     <p>WooCommerce performance tuning at 1000+ orders/week: HPOS, Action Scheduler, autoloaded options, postmeta bloat, sessions table, and real SQL diagnostics.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="woocommerce-performance-tuning.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="woocommerce subscriptions renewals dunning and failed-payment recovery woocommerce subscriptions how renewals are scheduled retries and dunning that recover failed payments card updaters and the sql that reports true mrr troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="woocommerce-subscription-management.html">WooCommerce Subscriptions: Renewals, Dunning, and Failed-Payment Recovery</a></h3>
+     <p>WooCommerce subscriptions: how renewals are scheduled, retries and dunning that recover failed payments, card updaters, and the SQL that reports true MRR.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="woocommerce-subscription-management.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress accessibility a wcag 22 audit checklist for site owners wordpress accessibility audit checklist for wcag 22 what to test manually the new 22 criteria theme and editor traps and a repeatable weekly routine troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-accessibility-wcag.html">WordPress Accessibility: A WCAG 2.2 Audit Checklist for Site Owners</a></h3>
+     <p>WordPress accessibility audit checklist for WCAG 2.2: what to test manually, the new 2.2 criteria, theme and editor traps, and a repeatable weekly routine.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-accessibility-wcag.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress custom plugin development hooks settings api and testing how custom wordpress plugin development works hooks the settings api custom tables security checks and phpunit testing on the wp test suite troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-custom-plugin-development.html">WordPress Custom Plugin Development: Hooks, Settings API, and Testing</a></h3>
+     <p>How custom WordPress plugin development works: hooks, the Settings API, custom tables, security checks, and PHPUnit testing on the WP test suite.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-custom-plugin-development.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="gutenberg block development custom blocks without page-builder bloat gutenberg block development that ships lean blockjson scaffolding dynamic render callbacks deprecations the interactivity api testing troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-gutenberg-block-development.html">Gutenberg Block Development: Custom Blocks Without Page-Builder Bloat</a></h3>
+     <p>Gutenberg block development that ships lean: block.json scaffolding, dynamic render callbacks, deprecations, the Interactivity API, testing.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-gutenberg-block-development.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="headless wordpress with nextjs when it makes sense and when it does not headless wordpress with nextjs the honest trade-offs when it makes sense when it does not and the hidden costs troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">13 min read</span></div>
+     <h3><a href="wordpress-headless-nextjs.html">Headless WordPress with Next.js: When It Makes Sense (and When It Does Not)</a></h3>
+     <p>Headless WordPress with Next.js: the honest trade-offs, when it makes sense, when it does not, and the hidden costs.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-headless-nextjs.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress rest api development authentication endpoints and rate limits wordpress rest api development registerrestroute permission callbacks application passwords rate limits and verification steps troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">15 min read</span></div>
+     <h3><a href="wordpress-rest-api-development.html">WordPress REST API Development: Authentication, Endpoints, and Rate Limits</a></h3>
+     <p>WordPress REST API development: register_rest_route, permission callbacks, application passwords, rate limits, and verification steps.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-rest-api-development.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress staging environments pushpull workflows that never leak to production wordpress staging environments done safely environment guards email interception noindex anonymised data and pushpull rules troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-staging-environment.html">WordPress Staging Environments: Push/Pull Workflows That Never Leak to Production</a></h3>
+     <p>WordPress staging environments done safely: environment guards, email interception, noindex, anonymised data, and push/pull rules.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-staging-environment.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+   <article class="blog-card" data-group="Troubleshooting & WooCommerce" data-search="wordpress theme development best practices in 2026 wordpress theme development best practices in 2026 block themes themejson proper enqueuing escaping child themes and theme testing before handover troubleshooting  woocommerce">
+    <div class="blog-body">
+     <div class="blog-meta-row"><span class="blog-tag">Troubleshooting & WooCommerce</span><span class="blog-read">14 min read</span></div>
+     <h3><a href="wordpress-theme-development-best-practices.html">WordPress Theme Development Best Practices in 2026</a></h3>
+     <p>WordPress theme development best practices in 2026: block themes, theme.json, proper enqueuing, escaping, child themes, and theme testing before handover.</p>
+     <div class="blog-foot"><span class="blog-date">December 2, 2026</span><a class="blog-link" href="wordpress-theme-development-best-practices.html">Read more &rarr;</a></div>
+    </div>
+   </article>
+  </div>
+  <div class="blog-pager" id="blog-pager" hidden>
+   <button type="button" class="bpage" id="bpage-prev">&larr; Previous</button>
+   <span class="bpage-nums" id="bpage-nums"></span>
+   <button type="button" class="bpage" id="bpage-next">Next &rarr;</button>
+  </div>
+  <p class="blog-empty" id="blog-empty" hidden>No guides match that search. Try a broader term — or <a href="../contact.html">ask us directly</a>.</p>
+ </div>
+</section>
+
+<div class="cta-banner container">
+ <h2>Need WordPress Help?</h2>
+ <p>Our engineers are available 24/7. Get a free diagnosis today — from $29/30-minute, support plans from $195.</p>
+ <a href="../contact.html" class="btn">Get Free Diagnosis &rarr;</a>
+</div>
+
+<div class="cta-box">
+ <h3>Reading about it is step one. Get the actual problem fixed.</h3>
+ <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $29/30-minute; support plans from $195. Projects start with a written scope: 20% on signature, balance on completion.</p>
+ <p style="margin:14px 0;">
+   <a href="../contact.html" class="btn btn-primary">Get a free diagnosis &rarr;</a>
+   <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn">Chat on Teams</a>
+   <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary">Book a 15-min call</a>
+ </p>
+ <p style="font-size:13px;color:#515154;">GDPR-compliant: your details are used only to answer your request. <a href="../privacy-policy.html">Privacy</a> · <a href="../gdpr.html">Your rights</a></p>
+</div>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div><a href="../index.html" class="footer-brand" aria-label="RelyStack home"><img class="footer-brand-logo" src="../img/logo/relystack-logo.png?v=20261205b" alt="RelyStack" width="132" height="37" loading="lazy"></a><p>24/7 expert WordPress and IT services for businesses worldwide.</p></div>
+   <div class="footer-col"><h5>Services</h5><a href="../services/troubleshooting.html">Troubleshooting</a><a href="../services/migration.html">Migration</a><a href="../services/woocommerce.html">WooCommerce</a><a href="../services/security.html">Security</a><a href="../services/maintenance.html">Maintenance</a></div>
+   <div class="footer-col"><h5>More</h5><a href="../services/performance.html">Performance</a><a href="../site-check.html">Free site check</a><a href="../services/development.html">Development</a><a data-i18n="nav.pricing" href="../pricing.html">Pricing</a></div>
+   <div class="footer-col"><h5>Company</h5><a data-i18n="nav.contact" href="../contact.html">Contact</a><a href="../blog/">Blog</a><a data-i18n="nav.about" href="../author.html">About</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 RelyStack. All rights reserved. 30-day money-back guarantee.</div>
+ </div>
+</footer>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261201f"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+<script src="../js/blog.js?v=20261203d"></script>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;"><a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a></div>
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

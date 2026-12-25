@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress Multisite: When to Use It and How to Set It Up | The People Meet</title>
+<meta name="description" content="<strong>WordPress Multisite</strong> is a core feature that allows you to run multiple websites from a single WordPress installation. Instead of managing separa...">
+<meta name="keywords" content="wordpress multisite, wordpress support, wordpress help, wordpress guide">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://aakashyadav296.github.io/wp-support-services/blog/wordpress-multisite-when-to-use-it-and-how-to-set-it-up.html">
+<meta property="og:title" content="WordPress Multisite: When to Use It and How to Set It Up">
+<meta property="og:description" content="<strong>WordPress Multisite</strong> is a core feature that allows you to run multiple websites from a single WordPress installation. Instead of managing separa...">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-22">
+<link rel="stylesheet" href="/wp-support/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "WordPress Multisite: When to Use It and How to Set It Up",
+  "description": "<strong>WordPress Multisite</strong> is a core feature that allows you to run multiple websites from a single WordPress installation. Instead of managing separa...",
+  "datePublished": "2026-12-22",
+  "author": {"@type": "Organization", "name": "The People Meet"},
+  "publisher": {"@type": "Organization", "name": "The People Meet"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://aakashyadav296.github.io/wp-support-services/blog/wordpress-multisite-when-to-use-it-and-how-to-set-it-up.html"},
+  "keywords": "wordpress multisite"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aakashyadav296.github.io/wp-support-services/"},
+    {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://aakashyadav296.github.io/wp-support-services/blog/"},
+    {"@type": "ListItem", "position": 3, "name": "WordPress Multisite: When to Use It and How to Set It Up", "item": "https://aakashyadav296.github.io/wp-support-services/blog/wordpress-multisite-when-to-use-it-and-how-to-set-it-up.html"}
+  ]
+}
+</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="/wp-support/" class="nav-logo">WP<span>Support</span>Pro</a>
+    <div class="nav-links" id="navLinks">
+      <a href="/wp-support/">Home</a>
+      <a href="/wp-support/services.html">Services</a>
+      <a href="/wp-support/pricing.html">Pricing</a>
+      <a href="/wp-support/blog/">Blog</a>
+      <a href="/wp-support/contact.html">Contact</a>
+      <a href="/wp-support/contact.html" class="nav-cta">Get Help Now</a>
+    </div>
+    <button class="nav-burger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+<section class="section">
+  <div class="container">
+    <div class="article">
+      <a href="/wp-support/blog/" style="color:var(--text-muted);font-size:.85rem;">&larr; Back to Blog</a>
+      <h1 style="margin-top:12px;">WordPress Multisite: When to Use It and How to Set It Up</h1>
+      <div class="meta">By The People Meet &middot; December 22, 2026 &middot; <span class="blog-tag">Development</span></div>
+      <h2>What Is WordPress Multisite?</h2>
+<p><strong>WordPress Multisite</strong> is a core feature that allows you to run multiple websites from a single WordPress installation. Instead of managing separate WordPress instances for each site — each with its own database, plugins, themes, and updates — Multisite lets you create a <em>network</em> of sites sharing one codebase, one database (with prefixed tables), and one administrative dashboard.</p>
+
+<p>Introduced in WordPress 3.0 (2010), Multisite evolved from the older WordPress MU (Multi-User) project. Today, it powers everything from university department sites and enterprise intranets to blog networks like WordPress.com (which runs a heavily customized version).</p>
+
+<p>Each site in a Multisite network is called a <strong>subsite</strong>. Subsites can use either:</p>
+<ul>
+  <li><strong>Subdomains</strong> — e.g., <code>site1.example.com</code>, <code>site2.example.com</code></li>
+  <li><strong>Subdirectories</strong> — e.g., <code>example.com/site1</code>, <code>example.com/site2</code></li>
+</ul>
+
+<p>With domain mapping (covered later), you can also assign unique domains like <code>clientproject.com</code> to individual subsites.</p>
+
+<h2>When to Use WordPress Multisite</h2>
+<p>Multisite isn’t for every project. Use it when:</p>
+
+<ul>
+  <li><strong>You manage multiple sites for the same organization</strong> — e.g., a university with departmental sites, a corporation with regional branches, or a media company with niche publications.</li>
+  <li><strong>You need centralized control</strong> — One super admin can update core, plugins, and themes across all sites instantly.</li>
+  <li><strong>Users need shared accounts</strong> — A single login works across the network (with proper role assignment per site).</li>
+  <li><strong>You’re building a platform</strong> — Like a SaaS where customers get their own site (e.g., a school giving teachers class blogs).</li>
+  <li><strong>Content sharing is needed</strong> — Plugins like <em>Multisite Content Copier</em> or <em>Broadcast</em> let you push posts across sites.</li>
+</ul>
+
+<p><strong>Avoid Multisite when:</strong></p>
+<ul>
+  <li>Sites have vastly different plugin/theme needs or PHP versions.</li>
+  <li>You need isolated databases (for security, compliance, or backup granularity).</li>
+  <li>Clients require full admin access — they’d get network-wide capabilities.</li>
+  <li>You’re hosting unrelated client sites — use separate installs or a managed hosting panel instead.</li>
+</ul>
+
+<h2>Pros and Cons of WordPress Multisite</h2>
+
+<h3>Pros</h3>
+<ul>
+  <li><strong>Centralized updates</strong> — Update WordPress core, plugins, and themes once for the entire network.</li>
+  <li><strong>Shared resources</strong> — One codebase, one database server, one SSL certificate (wildcard for subdomains).</li>
+  <li><strong>User management</strong> — Create a user once; assign roles per site. Great for SSO-like workflows.</li>
+  <li><strong>Economies of scale</strong> — Lower hosting costs vs. dozens of standalone installs.</li>
+  <li><strong>Rapid provisioning</strong> — Spin up a new site in seconds via the Network Admin → Sites → Add New.</li>
+  <li><strong>Consistent branding/governance</strong> — Enforce parent themes, required plugins, or security policies network-wide.</li>
+</ul>
+
+<h3>Cons</h3>
+<ul>
+  <li><strong>Single point of failure</strong> — Core crash, DB corruption, or hack affects all sites.</li>
+  <li><strong>Plugin/theme compatibility</strong> — Not all plugins support Multisite; some break network activation.</li>
+  <li><strong>Complex troubleshooting</strong> — Debugging a subsite issue often requires network-level access.</li>
+  <li><strong>Resource contention</strong> — One high-traffic subsite can starve others on shared hosting.</li>
+  <li><strong>Limited isolation</strong> — No per-site <code>wp-config.php</code>, <code>.htaccess</code>, or PHP settings.</li>
+  <li><strong>Migration complexity</strong> — Moving one subsite out requires database surgery or specialized tools.</li>
+  <li><strong>Learning curve</strong> — Network Admin UI differs from single-site; roles (Super Admin vs. Admin) confuse newcomers.</li>
+</ul>
+
+<h2>How to Set Up WordPress Multisite</h2>
+<p>Follow these steps on a fresh or existing WordPress install. <strong>Always backup first.</strong></p>
+
+<h3>Step 1: Backup Your Site</h3>
+<p>Use a reliable backup plugin (UpdraftPlus, BlogVault) or your host’s snapshot tool. Export the database and all files.</p>
+
+<h3>Step 2: Enable Multisite in wp-config.php</h3>
+<p>Edit <code>wp-config.php</code> (above the <code>/* That's all, stop editing! */</code> line):</p>
+
+<pre><code>/* Multisite */
+define( 'WP_ALLOW_MULTISITE', true );</code></pre>
+
+<p>Save and refresh your dashboard.</p>
+
+<h3>Step 3: Configure Network Settings</h3>
+<p>Go to <strong>Tools → Network Setup</strong>. Choose <strong>Subdomains</strong> or <strong>Subdirectories</strong> (cannot change later easily). Enter network title and admin email. Click <strong>Install</strong>.</p>
+
+<p><strong>Note:</strong> If using subdomains, you need a wildcard DNS record (<code>*.example.com</code>) and wildcard SSL.</p>
+
+<h3>Step 4: Update .htaccess and wp-config.php</h3>
+<p>WordPress provides code snippets. For Apache (subdirectory example):</p>
+
+<pre><code># BEGIN WordPress Multisite
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+
+# Add a trailing slash to /wp-admin
+RewriteRule ^wp-admin$ wp-admin/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^(wp-(content|admin|includes).*) $1 [L]
+RewriteRule ^(.*\.php)$ $1 [L]
+RewriteRule . index.php [L]
+# END WordPress Multisite</code></pre>
+
+<p>Add to <code>wp-config.php</code> (replace existing WP_DEBUG etc.):</p>
+
+<pre><code>define( 'MULTISITE', true );
+define( 'SUBDOMAIN_INSTALL', false ); // true for subdomains
+define( 'DOMAIN_CURRENT_SITE', 'example.com' );
+define( 'PATH_CURRENT_SITE', '/' );
+define( 'SITE_ID_CURRENT_SITE', 1 );
+define( 'BLOG_ID_CURRENT_SITE', 1 );</code></pre>
+
+<p>For Nginx, use this config (adjust paths):</p>
+
+<pre><code>server {
+    server_name example.com *.example.com;
+    root /var/www/example.com;
+
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ /index.php?$args;
+    }
+
+    # Directives for multisite
+    location ~ ^/files/(.*)$ {
+        try_files /wp-content/blogs.dir/$blogid/$uri /wp-includes/ms-files.php?file=$1;
+        access_log off; log_not_found off; expires max;
+    }
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/run/php/php8.2-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+}</code></pre>
+
+<h3>Step 5: Log In Again</h3>
+<p>After saving both files, log out and back in. You’ll now see <strong>My Sites → Network Admin</strong> in the admin bar.</p>
+
+<h2>Domain Mapping in WordPress Multisite</h2>
+<p>Domain mapping lets subsites use custom domains (e.g., <code>clientproject.com</code>) instead of subdomains/subdirectories. Since WordPress 4.5, core supports this natively — no plugin required for basic mapping.</p>
+
+<h3>Using a Plugin for Domain Mapping (Recommended for Most)</h3>
+<p>Plugins like <strong>WP Ultimo</strong>, <strong>Multisite Domain Mapping</strong> (by Human Made), or <strong>WPMU DEV Domain Mapping</strong> add UI, SSL automation, and edge-case handling.</p>
+
+<p>Example with <em>Multisite Domain Mapping</em>:</p>
+<ol>
+  <li>Install &amp; network-activate the plugin.</li>
+  <li>Go to <strong>Network Admin → Settings → Domain Mapping</strong>.</li>
+  <li>Enter your server IP or configure DNS verification.</li>
+  <li>On each subsite’s dashboard: <strong>Tools → Domain Mapping</strong> → add custom domain.</li>
+  <li>Point the domain’s A/AAAA/CNAME record to your server.</li>
+  <li>Plugin handles SSL via Let’s Encrypt (if configured).</li>
+</ol>
+
+<h3>Manual Domain Mapping (Core Only)</h3>
+<p>For simple setups without a plugin:</p>
+<ol>
+  <li>Ensure <code>define('COOKIE_DOMAIN', '');</code> is in <code>wp-config.php</code> (empty string lets WordPress set it per site).</li>
+  <li>In <strong>Network Admin → Sites → Edit (subsite)</strong>, change <strong>Siteurl</strong> and <strong>Home</strong> to the custom domain (e.g., <code>https://clientproject.com</code>).</li>
+  <li>Add the domain to your server’s vhost as an alias (ServerAlias) or separate vhost pointing to same DocumentRoot.</li>
+  <li>Obtain SSL cert covering the new domain (Let’s Encrypt: <code>certbot --apache -d clientproject.com</code>).</li>
+</ol>
+
+<p><strong>Caution:</strong> Manual mapping breaks if <code>wp-config.php</code> has hardcoded <code>WP_HOME</code>/<code>WP_SITEURL</code> or <code>COOKIE_DOMAIN</code> set incorrectly.</p>
+
+<h2>Plugin Management in WordPress Multisite</h2>
+<p>Plugins behave differently in Multisite. Understanding the three activation modes is critical.</p>
+
+<h3>Network-Activated Plugins</h3>
+<p>Activated via <strong>Network Admin → Plugins → Network Activate</strong>. Runs on <em>every</em> site. Cannot be deactivated by site admins.</p>
+
+<p><strong>Use for:</strong> Security (Wordfence, Sucuri), backups, SEO (Yoast SEO network mode), performance (WP Rocket), required functionality (Gravity Forms license).</p>
+
+<p><strong>Code example — force network activation via mu-plugin:</strong></p>
+
+<pre><code>&lt;?php
+// mu-plugins/force-network-plugins.php
+function force_network_plugins() {
+    $required = [ 'wordfence', 'wp-rocket', 'yoast-seo' ];
+    $active = get_site_option( 'active_sitewide_plugins', [] );
+    foreach ( $required as $plugin ) {
+        if ( ! isset( $active[ $plugin . '/' . $plugin . '.php' ] ) ) {
+            activate_plugin( $plugin . '/' . $plugin . '.php', '', true ); // true = network-wide
+        }
+    }
+}
+add_action( 'network_admin_init', 'force_network_plugins' );</code></pre>
+
+<h3>Per-Site Plugin Activation</h3>
+<p>Site admins activate plugins on their own dashboard (<strong>Plugins → Installed Plugins</strong>). Only affects that subsite.</p>
+
+<p><strong>Use for:</strong> Site-specific features — WooCommerce, event calendars, page builders, contact forms.</p>
+
+<p><strong>Restrict plugin access</strong> by removing <code>activate_plugins</code> capability from site admins (via a network-activated plugin):</p>
+
+<pre><code>&lt;?php
+// mu-plugins/restrict-plugin-activation.php
+function restrict_site_admins_plugin_activation( $allcaps, $caps, $args, $user ) {
+    if ( ! is_super_admin() && isset( $allcaps['activate_plugins'] ) ) {
+        unset( $allcaps['activate_plugins'] );
+    }
+    return $allcaps;
+}
+add_filter( 'user_has_cap', 'restrict_site_admins_plugin_activation', 10, 4 );</code></pre>
+
+<h3>Must-Use Plugins (mu-plugins)</h3>
+<p>Place PHP files in <code>wp-content/mu-plugins/</code> (create folder). They load automatically on every site, cannot be deactivated via UI, and run before regular plugins.</p>
+
+<p><strong>Use for:</strong> Critical network-wide logic — custom tables, SSO, API integrations, security headers.</p>
+
+<p><strong>Example mu-plugin — add security headers network-wide:</strong></p>
+
+<pre><code>&lt;?php
+// mu-plugins/security-headers.php
+add_action( 'send_headers', function () {
+    header( 'X-Content-Type-Options: nosniff' );
+    header( 'X-Frame-Options: SAMEORIGIN' );
+    header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+    header( 'Permissions-Policy: geolocation=(), microphone=()' );
+} );</code></pre>
+
+<h2>Common Issues and Troubleshooting</h2>
+
+<h3>Issue 1: Cookies Error — "Cookies are blocked or not supported by your browser"</h3>
+<p>Common after domain mapping or SSL changes. Fix by ensuring <code>COOKIE_DOMAIN</code> is unset or correct in <code>wp-config.php</code>:</p>
+
+<pre><code>// Good for most setups
+define( 'COOKIE_DOMAIN', '' );</code></pre>
+
+<p>If using subdomains with mapped domains, try:</p>
+
+<pre><code>define( 'COOKIE_DOMAIN', $_SERVER['HTTP_HOST'] );</code></pre>
+
+<p>Clear browser cookies, then test.</p>
+
+<h3>Issue 2: Subdirectory vs Subdomain Conflicts</h3>
+<p>If you chose subdirectories but want subdomains (or vice versa), you <strong>cannot</strong> toggle <code>SUBDOMAIN_INSTALL</code> without a full reinstall. Workaround:</p>
+<ul>
+  <li>Export/import content to a new network.</li>
+  <li>Use domain mapping to simulate the other structure (e.g., map <code>site1.example.com</code> to <code>example.com/site1</code>).</li>
+</ul>
+
+<h3>Issue 3: Plugin Compatibility</h3>
+<p>Symptoms: White screen, fatal errors, settings not saving on subsites.</p>
+<p><strong>Debug steps:</strong></p>
+<ol>
+  <li>Enable <code>WP_DEBUG</code> and <code>WP_DEBUG_LOG</code> in <code>wp-config.php</code>.</li>
+  <li>Check <code>wp-content/
+      
+    <div class="cta-box">
+      <h3>Need Expert WordPress Help?</h3>
+      <p>Our team is available 24/7. Get a free diagnosis from our WordPress specialists. Response within 30 minutes.</p>
+      <a href="/wp-support/contact.html" class="btn btn-primary">Get Free Diagnosis →</a>
+    </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div><div class="footer-brand">WP<span>Support</span>Pro</div><p>24/7 expert WordPress support services for businesses worldwide.</p></div>
+      <div class="footer-col"><h5>Services</h5><a href="/wp-support/services/troubleshooting.html">Troubleshooting</a><a href="/wp-support/services/migration.html">Migration</a><a href="/wp-support/services/woocommerce.html">WooCommerce</a><a href="/wp-support/services/security.html">Security</a><a href="/wp-support/services/maintenance.html">Maintenance</a></div>
+      <div class="footer-col"><h5>More</h5><a href="/wp-support/services/performance.html">Performance</a><a href="/wp-support/services/seo-evaluation.html">SEO Evaluation</a><a href="/wp-support/services/development.html">Development</a><a href="/wp-support/services/hosting-integrations.html">Hosting</a><a href="/wp-support/pricing.html">Pricing</a></div>
+      <div class="footer-col"><h5>Company</h5><a href="/wp-support/contact.html">Contact</a><a href="/wp-support/blog/">Blog</a><a href="/wp-support/contact.html">Get Help Now</a></div>
+    </div>
+    <div class="footer-bottom">© 2026 The People Meet · <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Connect on Teams</a></div>
+  </div>
+</footer>
+<script src="/wp-support/js/main.js"></script>
+</body>
+</html>

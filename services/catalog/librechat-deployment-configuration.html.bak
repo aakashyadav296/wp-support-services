@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>LibreChat Deployment &amp; Configuration | RelyStack</title>
+
+<meta name="description" content="LibreChat Deployment &amp; Configuration - expert ai chat, rag &amp; librechat services. Connect on Microsoft Teams for a free diagnosis.">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-dark-automation.jpg?v=20261221b">
+
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-dark-automation.jpg?v=20261221b">
+
+<link rel="stylesheet" href="../../css/style.css?v=20261222a">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="../../css/support.css?v=20261214g1"><link rel="stylesheet" href="../../css/animations.css?v=20261214g1">
+
+<link rel="icon" href="../../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../../img/logo/relystack-mark-180.png?v=20261203n">
+
+<link rel="stylesheet" href="../../css/apple.css?v=20261214g1">
+
+<link rel="stylesheet" href="../../css/art.css?v=20261222a">
+
+<link rel="stylesheet" href="../../css/tech3d.css?v=20261201f">
+
+<link rel="stylesheet" href="../../css/cookie.css?v=20261205i">
+
+<link rel="stylesheet" href="../../css/popup.css?v=20261222a">
+
+<link rel="stylesheet" href="../../css/nav.css?v=20261214g1"><link rel="stylesheet" href="../../css/icons.css?v=20261201f"><link rel="stylesheet" href="../../css/catalog.css?v=20261201f">
+
+<script type="application/ld+json" id="svc-faq-ld">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does a typical engagement start?", "acceptedAnswer": {"@type": "Answer", "text": "With a free 15-minute review of the real symptom \u2014 the page or record involved, what you expected, and what happened instead. You then get a written scope and price before any billable work starts."}}, {"@type": "Question", "name": "What do you need from us to diagnose properly?", "acceptedAnswer": {"@type": "Answer", "text": "Access to the affected system (or a screenshot and error text if access is not yet possible), when the problem started, and the last change made. One real example of the failing case beats a general description."}}, {"@type": "Question", "name": "Are changes tested before they go live?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every change is built and verified in a staging or sandbox environment first, with a backup and a documented rollback path before anything touches production."}}, {"@type": "Question", "name": "What happens after delivery?", "acceptedAnswer": {"@type": "Answer", "text": "You get the documentation of what changed and why, verification evidence against the original symptom, and 24/7 support on the engagement afterwards \u2014 if the fix stops working, that is covered."}}]}</script>
+
+<link rel="stylesheet" href="../../css/footer.css?v=20261214g1">
+
+<link rel="stylesheet" href="../../css/craft.css?v=20261222a" />
+
+<link rel="stylesheet" href="../../css/hallmark.css?v=20261213a" />
+
+<link rel="stylesheet" href="../../css/creative-light.css?v=20261222a" />
+
+<link rel="stylesheet" href="../../css/ink-enforce.css?v=20261214a">
+
+<script src="../../js/analytics.js?v=20261222a" defer></script>
+
+<style>
+
+/* ==========================================================================
+
+   DESIGN SYSTEM IMPROVEMENTS — Applied from Linear/Stripe/Vercel patterns
+
+   Adapted to RelyStack teal/forest brand colors
+
+   ========================================================================== */
+
+
+
+:root {
+
+  /* Brand colors (existing) */
+
+  --brand-teal: #0D9488;
+
+  --brand-teal-dark: #0B7A70;
+
+  --brand-forest: #0F5132;
+
+  --brand-forest-dark: #0A3622;
+
+  --brand-slate: #0F172A;
+
+  --brand-mist: #F8FAFC;
+
+  
+
+  /* Design system additions */
+
+  --ds-text-primary: #0F172A;
+
+  --ds-text-secondary: #334155;
+
+  --ds-text-muted: #64748B;
+
+  --ds-text-inverse: #F8FAFC;
+
+  
+
+  --ds-bg-primary: #FFFFFF;
+
+  --ds-bg-secondary: #F8FAFC;
+
+  --ds-bg-tertiary: #F1F5F9;
+
+  --ds-bg-dark: #0F172A;
+
+  
+
+  --ds-border-subtle: rgba(15, 23, 42, 0.06);
+
+  --ds-border-standard: rgba(15, 23, 42, 0.12);
+
+  --ds-border-strong: rgba(15, 23, 42, 0.20);
+
+  --ds-border-brand: rgba(13, 148, 136, 0.30);
+
+  
+
+  /* Shadow system (adapted from Stripe's blue-tinted + Vercel's layered approach) */
+
+  --ds-shadow-ring: 0 0 0 1px rgba(15, 23, 42, 0.06);
+
+  --ds-shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  --ds-shadow-card: 0 4px 12px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --ds-shadow-elevated: 0 12px 28px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  --ds-shadow-deep: 0 20px 40px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(15, 23, 42, 0.04);
+
+  
+
+  /* Brand shadow (teal-tinted, adapted from Stripe's blue-tinted) */
+
+  --ds-shadow-brand: 0 12px 28px rgba(13, 148, 136, 0.15), 0 0 0 1px rgba(13, 148, 136, 0.10);
+
+  --ds-shadow-brand-hover: 0 16px 36px rgba(13, 148, 136, 0.20), 0 0 0 1px rgba(13, 148, 136, 0.15);
+
+  
+
+  /* Typography (adapted from Linear/Vercel/Stripe) */
+
+  --ds-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+  
+
+  /* Spacing (8px base from all three systems) */
+
+  --ds-space-1: 4px;
+
+  --ds-space-2: 8px;
+
+  --ds-space-3: 12px;
+
+  --ds-space-4: 16px;
+
+  --ds-space-5: 20px;
+
+  --ds-space-6: 24px;
+
+  --ds-space-7: 28px;
+
+  --ds-space-8: 32px;
+
+  --ds-space-10: 40px;
+
+  --ds-space-12: 48px;
+
+  --ds-space-16: 64px;
+
+  --ds-space-20: 80px;
+
+  --ds-space-24: 96px;
+
+  
+
+  /* Border radius */
+
+  --ds-radius-sm: 4px;
+
+  --ds-radius-md: 6px;
+
+  --ds-radius-lg: 8px;
+
+  --ds-radius-xl: 12px;
+
+  --ds-radius-2xl: 16px;
+
+  --ds-radius-pill: 9999px;
+
+}
+
+
+
+/* ==========================================================================
+
+   TYPOGRAPHY — Adapted from Linear (510 weight), Stripe (300 weight), Vercel (400/500/600)
+
+   ========================================================================== */
+
+
+
+h1 {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 700;
+
+  line-height: 1.1;
+
+  letter-spacing: -0.03em;
+
+  color: var(--ds-text-primary);
+
+}
+
+
+
+h2 {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  letter-spacing: -0.02em;
+
+  color: var(--ds-text-primary);
+
+}
+
+
+
+h3 {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  letter-spacing: -0.01em;
+
+  color: var(--ds-text-primary);
+
+}
+
+
+
+h4, h5, h6 {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 500;
+
+  line-height: 1.4;
+
+  color: var(--ds-text-secondary);
+
+}
+
+
+
+p, li, td, th {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  color: var(--ds-text-secondary);
+
+  font-size: 16px;
+
+}
+
+
+
+.small, .muted, .caption {
+
+  font-size: 14px;
+
+  line-height: 1.5;
+
+  color: var(--ds-text-muted);
+
+}
+
+
+
+.lead {
+
+  font-size: 18px;
+
+  line-height: 1.65;
+
+  color: var(--ds-text-secondary);
+
+  font-weight: 400;
+
+}
+
+
+
+/* Display headlines with negative tracking (adapted from Linear/Vercel) */
+
+.display-hero, .hero h1, .page-header h1 {
+
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+
+  font-weight: 700;
+
+  line-height: 1.05;
+
+  letter-spacing: -0.04em;
+
+}
+
+
+
+.display-large, .section h2 {
+
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+
+  font-weight: 600;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.025em;
+
+}
+
+
+
+/* ==========================================================================
+
+   BUTTON SYSTEM — Adapted from Linear (translucent), Stripe (purple primary), Vercel (shadow-bordered)
+
+   ========================================================================== */
+
+
+
+.btn, .btn-primary, .btn-secondary, .btn-ghost, .teams-btn, .cta, .ads-hero-cta {
+
+  font-family: var(--ds-font-sans);
+
+  font-weight: 600;
+
+  font-size: 14px;
+
+  line-height: 1.4;
+
+  border-radius: var(--ds-radius-md);
+
+  padding: 12px 24px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  border: none;
+
+  transition: all 150ms ease;
+
+  white-space: nowrap;
+
+}
+
+
+
+/* Primary - Brand teal (adapted from Stripe's purple primary) */
+
+.btn-primary, .cta, .ads-hero-cta, .teams-btn {
+
+  background: linear-gradient(135deg, var(--brand-teal), var(--brand-teal-dark));
+
+  color: var(--ds-text-inverse);
+
+  border: none;
+
+  box-shadow: var(--ds-shadow-brand);
+
+}
+
+
+
+.btn-primary:hover, .cta:hover, .ads-hero-cta:hover, .teams-btn:hover {
+
+  background: linear-gradient(135deg, var(--brand-teal-dark), var(--brand-forest));
+
+  box-shadow: var(--ds-shadow-brand-hover);
+
+  transform: translateY(-1px);
+
+}
+
+
+
+.btn-primary:active, .cta:active {
+
+  transform: translateY(0);
+
+  box-shadow: var(--ds-shadow-brand);
+
+}
+
+
+
+/* Ghost - Translucent white (adapted from Linear's ghost buttons) */
+
+.btn-ghost, .teams-btn.secondary {
+
+  background: rgba(255, 255, 255, 0.02);
+
+  color: var(--ds-text-primary);
+
+  border: 1px solid var(--ds-border-standard);
+
+  backdrop-filter: blur(8px);
+
+}
+
+
+
+.btn-ghost:hover, .teams-btn.secondary:hover {
+
+  background: rgba(255, 255, 255, 0.05);
+
+  border-color: var(--ds-border-brand);
+
+  color: var(--brand-teal);
+
+}
+
+
+
+/* Secondary - Outlined brand (adapted from Stripe's ghost) */
+
+.btn-secondary {
+
+  background: transparent;
+
+  color: var(--brand-teal);
+
+  border: 1px solid var(--ds-border-brand);
+
+}
+
+
+
+.btn-secondary:hover {
+
+  background: rgba(13, 148, 136, 0.05);
+
+  border-color: var(--brand-teal);
+
+}
+
+
+
+/* Pill badge (adapted from Vercel/Linear) */
+
+.pill, .art-chip, .art-chip *, .lp-badge, .cat-tag, .tag {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  padding: 4px 12px;
+
+  border-radius: var(--ds-radius-pill);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  border: 1px solid var(--ds-border-standard);
+
+  background: var(--ds-bg-primary);
+
+  color: var(--ds-text-secondary);
+
+  white-space: nowrap;
+
+}
+
+
+
+/* ==========================================================================
+
+   CARD SYSTEM — Adapted from Linear (translucent), Stripe (blue-tinted shadows), Vercel (shadow-as-border)
+
+   ========================================================================== */
+
+
+
+.card, .service-card, .pain-card, .lp-card, .lp-panel, .lp-price, .lp-step, .adv-tool-card, .proof-stat {
+
+  background: var(--ds-bg-primary);
+
+  border-radius: var(--ds-radius-lg);
+
+  border: 1px solid var(--ds-border-standard);
+
+  box-shadow: var(--ds-shadow-card);
+
+  transition: box-shadow 200ms ease, transform 200ms ease, border-color 200ms ease;
+
+}
+
+
+
+.card:hover, .service-card:hover, .pain-card:hover, .lp-card:hover, .lp-panel:hover, .lp-price:hover, .lp-step:hover {
+
+  box-shadow: var(--ds-shadow-elevated);
+
+  border-color: var(--ds-border-brand);
+
+  transform: translateY(-2px);
+
+}
+
+
+
+/* Pain cards specific (adapted from catalog pattern) */
+
+.pain-cards {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: var(--ds-space-6);
+
+  margin-top: var(--ds-space-8);
+
+}
+
+
+
+.pain-card {
+
+  padding: var(--ds-space-7);
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+
+
+.pain-card h3 {
+
+  font-size: 1.1rem;
+
+  font-weight: 700;
+
+  color: var(--brand-teal-dark);
+
+  margin: 0 0 var(--ds-space-3);
+
+  flex-shrink: 0;
+
+}
+
+
+
+.pain-card p {
+
+  font-size: 0.95rem;
+
+  line-height: 1.6;
+
+  color: var(--ds-text-secondary);
+
+  flex: 1;
+
+  margin: 0;
+
+}
+
+
+
+/* Proof line (catalog pattern) */
+
+.proof-line {
+
+  display: grid;
+
+  grid-template-columns: repeat(4, 1fr);
+
+  gap: var(--ds-space-6);
+
+  text-align: center;
+
+  padding: var(--ds-space-8) 0;
+
+}
+
+
+
+.proof-stat {
+
+  padding: var(--ds-space-4);
+
+}
+
+
+
+.proof-stat .num {
+
+  font-size: 2.5rem;
+
+  font-weight: 800;
+
+  color: var(--brand-teal);
+
+  line-height: 1.1;
+
+  margin-bottom: var(--ds-space-2);
+
+}
+
+
+
+.proof-stat .lbl {
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+
+  color: var(--ds-text-muted);
+
+}
+
+
+
+/* ==========================================================================
+
+   FORM SYSTEM — Adapted from Linear (translucent inputs), Stripe (focus states), Vercel (focus rings)
+
+   ========================================================================== */
+
+
+
+input, select, textarea {
+
+  font-family: var(--ds-font-sans);
+
+  font-size: 16px;
+
+  line-height: 1.5;
+
+  color: var(--ds-text-primary);
+
+  background: var(--ds-bg-primary);
+
+  border: 1px solid var(--ds-border-standard);
+
+  border-radius: var(--ds-radius-md);
+
+  padding: 12px 16px;
+
+  width: 100%;
+
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+
+}
+
+
+
+input:focus, select:focus, textarea:focus {
+
+  outline: none;
+
+  border-color: var(--brand-teal);
+
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+
+}
+
+
+
+input::placeholder, select::placeholder, textarea::placeholder {
+
+  color: var(--ds-text-muted);
+
+}
+
+
+
+label {
+
+  font-family: var(--ds-font-sans);
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  color: var(--ds-text-primary);
+
+  margin-bottom: 6px;
+
+  display: block;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.05em;
+
+}
+
+
+
+/* ==========================================================================
+
+   LAYOUT & SPACING — 8px base grid from all three systems
+
+   ========================================================================== */
+
+
+
+.section {
+
+  padding: var(--ds-space-16) 0;
+
+}
+
+
+
+.container {
+
+  max-width: 1200px;
+
+  margin: 0 auto;
+
+  padding: 0 var(--ds-space-6);
+
+}
+
+
+
+.split {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: var(--ds-space-12);
+
+  align-items: center;
+
+}
+
+
+
+@media (max-width: 900px) {
+
+  .split {
+
+    grid-template-columns: 1fr;
+
+    gap: var(--ds-space-8);
+
+  }
+
+}
+
+
+
+.art-frame {
+
+  aspect-ratio: 16/10;
+
+  border-radius: var(--ds-radius-xl);
+
+  overflow: hidden;
+
+  box-shadow: var(--ds-shadow-elevated);
+
+}
+
+
+
+.art-frame img {
+
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+
+  display: block;
+
+}
+
+
+
+.art-chips {
+
+  display: flex;
+
+  gap: var(--ds-space-2);
+
+  margin-top: var(--ds-space-4);
+
+}
+
+
+
+/* ==========================================================================
+
+   HEADER & NAV — Adapted from Linear (dark sticky), Stripe (clean), Vercel (sticky white)
+
+   ========================================================================== */
+
+
+
+.page-header {
+
+  padding: var(--ds-space-16) 0 var(--ds-space-10);
+
+  text-align: center;
+
+  background: radial-gradient(ellipse at top, rgba(13, 148, 136, 0.08), transparent 60%);
+
+}
+
+
+
+.page-header .container {
+
+  max-width: 800px;
+
+}
+
+
+
+.page-header h1 {
+
+  margin-bottom: var(--ds-space-3);
+
+}
+
+
+
+.page-header .lead {
+
+  max-width: 640px;
+
+  margin: 0 auto var(--ds-space-7);
+
+}
+
+
+
+.teams-actions {
+
+  display: flex;
+
+  justify-content: center;
+
+  gap: var(--ds-space-4);
+
+  flex-wrap: wrap;
+
+}
+
+
+
+/* ==========================================================================
+
+   FOOTER — Consistent across all pages
+
+   ========================================================================== */
+
+
+
+.footer {
+
+  background: var(--ds-bg-dark);
+
+  border-top: 1px solid var(--ds-border-standard);
+
+  padding: var(--ds-space-12) 0 var(--ds-space-6);
+
+  margin-top: var(--ds-space-16);
+
+}
+
+
+
+.footer-brand-logo {
+
+  height: 34px;
+
+  width: auto;
+
+  display: block;
+
+}
+
+
+
+.footer-tagline {
+
+  color: var(--ds-text-muted);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+
+  max-width: 42ch;
+
+  margin-top: var(--ds-space-4);
+
+}
+
+
+
+.footer-nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+
+}
+
+
+
+.footer-nav a {
+
+  color: var(--ds-text-muted);
+
+  font-size: 14px;
+
+  text-decoration: none;
+
+  transition: color 150ms ease;
+
+}
+
+
+
+.footer-nav a:hover {
+
+  color: var(--brand-teal);
+
+}
+
+
+
+.footer-bottom {
+
+  text-align: center;
+
+  font-size: 13px;
+
+  color: var(--ds-text-muted);
+
+  border-top: 1px solid var(--ds-border-standard);
+
+  padding-top: var(--ds-space-5);
+
+  margin-top: var(--ds-space-8);
+
+}
+
+
+
+/* ==========================================================================
+
+   UTILITIES
+
+   ========================================================================== */
+
+
+
+.visually-hidden {
+
+  position: absolute;
+
+  width: 1px;
+
+  height: 1px;
+
+  padding: 0;
+
+  margin: -1px;
+
+  overflow: hidden;
+
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+
+  border: 0;
+
+}
+
+
+
+.skip-link {
+
+  position: absolute;
+
+  left: -9999px;
+
+  top: auto;
+
+  width: 1px;
+
+  height: 1px;
+
+  overflow: hidden;
+
+}
+
+
+
+.skip-link:focus {
+
+  left: 0;
+
+  top: 0;
+
+  width: auto;
+
+  height: auto;
+
+  overflow: visible;
+
+  padding: 12px 18px;
+
+  background: var(--brand-teal);
+
+  color: var(--ds-text-inverse);
+
+  font: 600 14px/1.4 var(--ds-font-sans);
+
+  z-index: 10000;
+
+  border-radius: 0 0 8px 8px;
+
+  text-decoration: none;
+
+}
+
+
+
+/* ==========================================================================
+
+   RESPONSIVE — Breakpoints from all three systems
+
+   ========================================================================== */
+
+
+
+@media (max-width: 900px) {
+
+  .split { grid-template-columns: 1fr; gap: var(--ds-space-8); }
+
+  .pain-cards { grid-template-columns: 1fr; gap: var(--ds-space-4); }
+
+  .proof-line { grid-template-columns: repeat(2, 1fr); gap: var(--ds-space-4); }
+
+  .lp-grid, .lp-prices, .lp-steps, .lp-two { grid-template-columns: 1fr; }
+
+  .page-header { padding: var(--ds-space-10) 0 var(--ds-space-6); }
+
+}
+
+
+
+@media (max-width: 640px) {
+
+  :root {
+
+    --ds-space-16: 48px;
+
+    --ds-space-12: 32px;
+
+    --ds-space-8: 24px;
+
+  }
+
+  .container { padding: 0 var(--ds-space-4); }
+
+  .page-header h1 { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+
+  .display-hero { font-size: clamp(1.75rem, 6vw, 2.5rem); }
+
+  .btn, .btn-primary, .btn-secondary, .btn-ghost { padding: 14px 20px; font-size: 16px; min-height: 48px; }
+
+  .pain-card { padding: var(--ds-space-5); }
+
+  .proof-stat .num { font-size: 1.75rem; }
+
+}
+
+
+
+/* ==========================================================================
+
+   ACCESSIBILITY — Focus states, reduced motion
+
+   ========================================================================== */
+
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+
+  }
+
+}
+
+
+
+*:focus-visible {
+
+  outline: 2px solid var(--brand-teal);
+
+  outline-offset: 2px;
+
+}
+
+
+
+/* ==========================================================================
+
+   PRINT
+
+   ========================================================================== */
+
+
+
+@media print {
+
+  .btn, .teams-btn, .cta, .ads-hero-cta, .skip-link, .footer-nav a { display: none !important; }
+
+  .section { page-break-inside: avoid; }
+
+}
+
+
+
+</style>
+
+<link rel="stylesheet" href="../../css/form-spacing.css">
+
+</head>
+
+<body><svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+
+<symbol id="i-shield" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+
+<symbol id="i-bolt" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></g></symbol>
+
+<symbol id="i-cart" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></g></symbol>
+
+<symbol id="i-chart" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9M13 17V5M8 17v-3"/></g></symbol>
+
+<symbol id="i-gear" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+
+<symbol id="i-cloud" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></g></symbol>
+
+<symbol id="i-code" viewBox="0 0 48 48"><g transform="scale(2)"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></g></symbol>
+
+<symbol id="i-mail" viewBox="0 0 48 48"><g transform="scale(2)"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+
+<symbol id="i-clock" viewBox="0 0 48 48"><g transform="scale(2)"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+
+<symbol id="i-check" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M20 6 9 17l-5-5"/></g></symbol>
+
+<symbol id="i-wrench" viewBox="0 0 48 48"><g transform="scale(2)"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 0-3 3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></g></symbol>
+
+</defs></svg>
+
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+
+<script src="../../js/nav.js?v=20261214h6"></script>
+
+<div class="page-header"><div class="container"><p style="color:var(--accent,#0B7A70);font-size:.85rem;letter-spacing:.08em;">AI Chat, RAG &amp; LibreChat</p>
+
+<h1>LibreChat Deployment &amp; Configuration</h1><p data-i18n="cat.header.lead">Expert help, delivered fast by a specialist team.</p>
+
+<div class="teams-actions" style="justify-content:center;margin-top:24px;">
+
+<a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-i18n="cat.cta.scheduleTeams">Schedule a Meeting - Teams Chat</a>
+
+<a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" data-i18n="cat.cta.callTeams">Call on Microsoft Teams</a>
+
+<button type="button" class="teams-btn secondary wps-open-chat" data-i18n="cat.cta.liveChat">Live Chat</button></div></div></div>
+
+
+
+<section class="section">
+
+  <div class="container">
+
+    <div class="split">
+
+      <div>
+
+        <p style="color:var(--accent,#0B7A70);font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;">What we do</p>
+
+        <h2 style="font-size:1.55rem;font-weight:700;color:#1d1d1f;letter-spacing:-.02em;margin:0 0 10px;">Specialist services that respond</h2>
+
+        <p class="lead" style="color:#515154;font-size:1rem;line-height:1.6;margin:0 0 18px;max-width:640px;">Managed WordPress and web services: diagnosis, repair, maintenance, security, and performance for a stable site.</p>
+
+        <ul class="list" style="margin:0 0 22px;padding-left:20px;color:#3a3a3c;font-size:.95rem;line-height:1.6;">
+
+          <li>Diagnosis and repair</li>
+
+          <li>Maintenance and updates</li>
+
+          <li>Security hardening</li>
+
+          <li>Performance tuning</li>
+
+        </ul>
+
+        <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="btn" style="display:inline-block;background:#0D9488;color:#fff;border-radius:980px;padding:12px 24px;font-weight:600;text-decoration:none;font-size:.95rem;">Chat on Teams</a>
+
+      </div>
+
+      <div class="art-frame on-light" style="aspect-ratio:16/10;">
+
+        <picture><source media="(max-width:768px)" srcset="../../img/hero-dark-automation-v.jpg"><source media="(max-width:480px)" srcset="../../img/hero-dark-automation-sq.jpg"><img src="../../img/hero-dark-automation.jpg"</picture> alt="Specialist services that respond" width="1200" height="675" loading="lazy" decoding="async">
+
+        <div class="art-chips"><span class="art-chip">Specialist</span><span class="art-chip">Fixed scope</span></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<section class="section"><div class="container" style="max-width:820px;">
+
+<h2 data-i18n="cat.h.whatThisServiceCovers">What this service covers</h2><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span data-i18n="cat.tag.focusedDelivery">Fast, focused delivery by a specialist</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span data-i18n="cat.tag.transparentPricing">Transparent scope and fixed pricing</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span data-i18n="cat.tag.supportAfterDelivery">24/7 support after delivery</span></span></div>
+
+<div class="flow-note" style="margin-top:28px;"><strong data-i18n="cat.flow.connectOnTeams">Connect directly on Microsoft Teams.</strong>
+
+<span data-i18n="cat.flow.chatLabel">Chat:</span> <a data-i18n="cat.flow.teamsChat" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a><br>
+
+<span data-i18n="cat.flow.callLabel">Call:</span> <a data-i18n="cat.flow.teamsCall" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a><br>
+
+<span data-i18n="cat.flow.emailLabel">Email:</span> <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a></div>
+
+<div style="margin-top:24px;"><a href="../../services.html" class="btn" data-i18n="cat.breadcrumb.allServices">← All services</a></div>
+
+</div></section>
+
+
+
+<section class="section service-detail"><div class="container" style="max-width:900px;">
+
+<h2><span data-i18n="cat.h.whatPrefix">What</span> LibreChat Deployment & Configuration <span data-i18n="cat.h.coversSuffix">covers</span></h2>
+
+<p class="cat-intro">LibreChat Deployment & Configuration is for teams that need the underlying cause fixed, not a generic reset. The work covers LibreChat or agent interfaces, local model routing, embeddings, vector retrieval, tool permissions, grounding, review gates, and fallback behavior. I start from the actual symptom and the smallest reproducible example, so the repair is tied to evidence rather than guesswork.</p>
+
+<h3 data-i18n="cat.h.typicalSituations">Typical situations I handle</h3><div class="cat-tags"><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wrench"/></svg><span>librechat-deployment-configuration</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg><span>LibreChat or agent interfaces</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-cart"/></svg><span>local model routing</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg><span>embeddings</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg><span>vector retrieval</span></span><span class="cat-tag"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg><span>tool permissions</span></span></div>
+
+<h2 data-i18n="cat.h.howWorkDelivered">How the work is delivered</h2>
+
+<p>I reproduce the issue in a safe environment, isolate the component responsible, make the smallest safe change, and test the original scenario again. For librechat deployment & configuration, that may mean checking an irrelevant retrieval, a missing document, a model timeout, an ungrounded answer, a tool permission, or a quota fallback. If a change touches production data or a live workflow, a backup and rollback path come first.</p>
+
+<h3 data-i18n="cat.h.whatYouGetAtHandover">What you get at handover</h3><div class="cat-deliver"><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong data-i18n="cat.deliver.testedChange">A tested change or implementation</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong data-i18n="cat.deliver.configNotes">Configuration and dependency notes</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong data-i18n="cat.deliver.verificationEvidence">Verification evidence for the requested scenario</strong></span></div><div class="cat-d-item"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span><strong data-i18n="cat.deliver.handoverSteps">A concise handover with next recommended steps</strong></span></div></div>
+
+<h2><span data-i18n="cat.h.approachPrefix">How I approach</span> LibreChat Deployment &amp; Configuration</h2>
+
+<p>This engagement is treated as an engineering problem with evidence, not a guess: reproduce the symptom in a safe environment, isolate the component responsible, make the smallest safe change, and prove the original scenario works again. Where the issue sits outside what we can control — hosting limits, third-party account restrictions, platform bugs — you get that conclusion in writing with the exact next action, so time is never spent billing for work that cannot help.</p>
+
+<h2 data-i18n="cat.h.clientQuestions">Questions clients ask about this work</h2>
+
+<h3 data-i18n="cat.faq.qStart">How does a typical engagement start?</h3><p data-i18n="cat.faq.aStart">With a free 15-minute review of the real symptom — the page or record involved, what you expected, and what happened instead. You then get a written scope and price before any billable work starts.</p><h3 data-i18n="cat.faq.qDiagnose">What do you need from us to diagnose properly?</h3><p data-i18n="cat.faq.aDiagnose">Access to the affected system (or a screenshot and error text if access is not yet possible), when the problem started, and the last change made. One real example of the failing case beats a general description.</p><h3 data-i18n="cat.faq.qTested">Are changes tested before they go live?</h3><p data-i18n="cat.faq.aTested">Yes. Every change is built and verified in a staging or sandbox environment first, with a backup and a documented rollback path before anything touches production.</p><h3 data-i18n="cat.faq.qAfterDelivery">What happens after delivery?</h3><p data-i18n="cat.faq.aAfterDelivery">You get the documentation of what changed and why, verification evidence against the original symptom, and 24/7 support on the engagement afterwards — if the fix stops working, that is covered.</p>
+
+<h2 data-i18n="cat.h.goodFitBoundaries">Good fit and clear boundaries</h2><div class="cat-notes"><div class="cat-n-card"><h3 data-i18n="cat.h.goodFit"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>Good fit</h3><p>This is a good fit when you have a concrete problem or a defined process to automate and want a working result with documentation. It is not a promise of an instant fix before diagnosis. If the evidence points to a hosting, third-party, or account restriction, I say so and give you the exact next action.</p></div>
+
+<div class="cat-n-card"><h3 data-i18n="cat.h.startWithRealExample"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg>Start with a real example</h3><p>Send the page URL, the error or behavior you saw, when it started, and the last change you made. For automation work, include the trigger, the destination system, and one example of the data that should move. That is enough for a useful first review.</p></div></div>
+
+<div class="teams-actions" style="margin-top:26px;"><a class="teams-btn" href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener"><span data-i18n="cat.cta.discussPrefix">Discuss</span> LibreChat Deployment & Configuration <span data-i18n="cat.cta.onTeamsSuffix">on Teams</span></a><a class="teams-btn secondary" href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Call an engineer</a></div>
+
+</div></section>
+
+<script src="../../js/support.js?v=20261212e"></script><script src="../../js/mega.js?v=20261203g"></script>
+
+<script src="../../js/motion.js?v=20261201f"></script>
+
+<script src="../../js/finder.js?v=20261201f"></script>
+
+<script src="../../js/art.js?v=20261201f"></script>
+
+<script src="../../js/three.min.js?v=20261201f"></script>
+
+<script src="../../js/tech3d.js?v=20261205b"></script>
+
+
+
+<script src="../../js/popup.js?v=20261208c"></script>
+
+<script src="../../js/cookie.js?v=20261201f"></script>
+
+<footer class="footer">
+
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div class="footer-col footer-brand-col">
+
+    <a href="../../index.html" class="footer-brand" aria-label="RelyStack home">
+
+     <img src="../../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+
+    </a>
+
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+
+    </p>
+
+   </div>
+
+   <div class="footer-col">
+
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+
+    <nav class="footer-nav" aria-label="Explore">
+
+     <a href="../../services.html">All services</a>
+
+     <a href="../../n8n.html">n8n automation</a>
+
+     <a href="../../agentic-ai.html">Agentic AI</a>
+
+     <a href="../../reference.html">Help articles</a>
+
+     <a href="../../tickets.html">Track a request</a>
+
+    </nav>
+
+   </div>
+
+   <div class="footer-col">
+
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+
+    <nav class="footer-nav" aria-label="Connect">
+
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+
+     <a href="../../contact.html">Contact form</a>
+
+    
+
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+
+    </nav>
+
+   </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+
+   <a href="../../">https://marketing.relystack.in/</a>
+
+  </div>
+
+ </div>
+
+</footer>
+
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+
+ <a href="../../privacy-policy.html">Privacy Policy</a> · <a href="../../terms.html">Terms</a> · <a href="../../disclaimer.html">Disclaimer</a> · <a href="../../cookie-policy.html">Cookie Policy</a> · <a href="../../gdpr.html">GDPR</a> · <a href="../../author.html">About</a> · <a href="../../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../../hi/index.html">हिन्दी</a> · <a href="../../es/index.html">Español</a> · <a href="../../ar/index.html">العربية</a>
+
+</div>
+
+<script src="../../js/logo-3d.js?v=20261222a" defer></script>
+
+<script src="../../js/i18n-engine.js?v=20261206a" defer></script>
+
+<script src="../../js/lang.js?v=20261208f" defer></script>
+
+
+
+<script src="../../js/contact-pref.js" defer></script>
+
+<link rel="stylesheet" href="../../css/ai-scroll.css">
+
+<script src="../../js/ai-scroll.js?v=20261214f9" defer></script>
+
+</body></html>

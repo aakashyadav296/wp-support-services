@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordPress White Screen of Death: A 90-Minute Runbook | RelyStack</title>
+<meta name="description" content="A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="wordpress white screen fix">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/wordpress-white-screen-of-death-90-minute-runbook.html">
+<meta property="og:title" content="WordPress White Screen of Death: A 90-Minute Runbook | RelyStack">
+<meta property="og:description" content="A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-01">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "WordPress White Screen of Death: A 90-Minute Runbook",
+ "description": "A time-boxed WordPress white screen runbook: causes, WP_DEBUG, plugin isolation, memory limits, backup restore, and when to call in help.",
+ "datePublished": "2026-12-01",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://marketing.relystack.in/blog/wordpress-white-screen-of-death-90-minute-runbook.html"}
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">WordPress White Screen of Death: A 90-Minute Runbook</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · December 1, 2026 · <span class="blog-tag" data-i18n="blog.tag.troubleshooting">Troubleshooting</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+<p><strong>The WordPress white screen of death is a PHP fatal error or memory exhaustion, and a disciplined 90-minute sequence — triage, debug logging, plugin/theme isolation, memory and core checks, restore, verify — recovers most sites without losing a single post.</strong> The white page is scary; the fix is not. The reason teams stay white-screened for days is poking at plugins in a random order, on production, with no notes. Minute-box the repair, and timestamp everything as you go.</p>
+
+<h2>Minutes 0-10: triage scope before touching anything</h2>
+<p>First, establish what still works. Does wp-admin load while the front end is white? Does one page break while others render? Does the site work on mobile data but not your office network (a CDN or DNS story, not PHP)?</p>
+<p>Check three things in the first ten minutes. One: what changed last — a plugin update, a new theme, a host migration, an expired certificate, a cron import? A recent change list is usually the culprit list. Two: can you reach the server over SFTP, and do you know where wp-config.php sits? Three: when did the last backup run? Do not restore yet — restoring early can destroy the evidence you need to prevent the next one. WordPress 5.2 and later print "There has been a critical error on this website" with an email link — if you see that instead of white, the recovery email often names the exact file.</p>
+
+<h2>Minutes 10-25: turn on WP_DEBUG and read the truth</h2>
+<p>White screens hide the error; debugging prints it. Edit wp-config.php and set:</p>
+<pre><code>define( 'WP_DEBUG', true );
+define( 'WP_DEBUG_LOG', true );
+define( 'WP_DEBUG_DISPLAY', false );</code></pre>
+<p>With display off, errors land in wp-content/debug.log instead of the visitor's screen — safer on a live site. Reload the broken page twice, then open debug.log and read the last lines. You are looking for one line — "PHP Fatal error: ... in /path/wp-content/plugins/&lt;name&gt;/file.php on line N" — which usually names the culprit outright.</p>
+<p>"Cannot redeclare ..." means a duplicate function across plugins; "Allowed memory size exhausted" means limits, treated later. If debug.log stays empty after two reloads, check the host's PHP error log — some hosts route fatals there. Turn display back off when done; error text on a public page is a security gift to attackers.</p>
+
+<h2>Minutes 25-45: isolate plugins and theme</h2>
+<p>The error named a folder in wp-content? Fix that plugin specifically first: rename its directory over SFTP (for example <code>plugins/seo-plug</code> to <code>seo-plug-off</code>) and reload. Renaming is better than deleting; it disables the code and preserves it for post-mortem.</p>
+<p>If no plugin was named, do the bulk test: rename the whole <code>plugins</code> folder to <code>plugins-off</code> and reload. If the site renders, the conflict was inside plugins. Rename it back, then bisect — rename half the plugins inside, reload, repeat. Five rounds of halving isolates one plugin from a hundred in minutes. While you are in there, check mu-plugins (must-use plugins load before everything and often hide here), and drop-ins like advanced-cache.php or object-cache.php in wp-content — a stale Redis or Memcached drop-in from a host migration whitescreens entire installs because it still points at a cache that no longer exists.</p>
+<p>If plugins test clean, rename the active theme folder over SFTP so WordPress falls back to a default theme; a broken theme functions file whitescreens both front end and admin.</p>
+
+<h2>Minutes 45-60: memory limits and a corrupted-core rebuild</h2>
+<p>Raise the limit in wp-config.php — <code>define( 'WP_MEMORY_LIMIT', '256M' );</code> — and in the host's php.ini panel where allowed. The honest caveat: a raise buys service, not a fix. If a plugin burns 512M, the log keeps pointing at it; raising limits is the stabilizer, isolation is the cure.</p>
+<p>If memory was not the issue and isolation failed, rebuild core the clean way. Download a fresh WordPress archive for your major version, unzip locally, delete the wp-content folder and wp-config.php sample from your copy, then upload wp-includes and wp-admin over the server's copies. This replaces potentially corrupted or modified core files without touching your content, themes, or plugins. This documented practice does not reset your site and resolves the modified-core-file failures that resurface during updates.</p>
+
+<h2>Minutes 60-75: restore from the last known-good backup, carefully</h2>
+<p>If the site is still down and production pressure is rising, restore — but restore with a plan. Restore to staging or a temporary subdomain first, and verify it boots cleanly: admin login, front page, one product, one form submission.</p>
+<p>Only then promote to production: either point the domain or copy files and database forward. Staging-first is what separates a restore that works from one that reveals a second broken layer at the worst moment. If the white screen appeared during a migration or update batch, a pre-failure backup usually boots fine on staging.</p>
+
+<h2>Minutes 75-90: verify, harden and close the loop</h2>
+<p>Recovery is not the last step; prevention is. Before closing: update plugins/themes one release at a time with debugging still on so the next failure names its file; back up the healthy state; write five lines in your notes — cause, fix, detection gap, owner, next check.</p>
+<p>Harden the patterns that caused this: add a staging environment for update testing if every incident starts at update time, install a lightweight uptime monitor so failures page within minutes instead of days, and cap risky plugins (page-builders-on-every-page is the classic).</p>
+
+<p><strong><h2>What the fatal log lines actually tell you</h2>
+<p>Debug log entries sort recovery into classes, and each class has a default next step. Read the last lines of debug.log and match:</p>
+<ul>
+<li><strong><code>Call to undefined function X() in /plugins/&lt;name&gt;/...</code></strong> — code called a function that no longer exists, usually a partially updated plugin or a removed vendor library. Reinstall that plugin fresh from its official source; do not hand-patch the file.</li>
+<li><strong><code>Cannot redeclare function X</code> / <code>class X</code></strong> — the same name defined twice, typically two plugins shipping the same helper, or an old copy left behind in mu-plugins. Grep the codebase for the name and leave exactly one owner.</li>
+<li><strong><code>Allowed memory size of N bytes exhausted</code></strong> — the memory story from minutes 45-60: raise the limit to stabilize, then find the consumer to cure. The line names the script that was holding the bag.</li>
+<li><strong><code>Maximum execution time of N seconds exceeded</code></strong> — a loop that never finished: a stuck import, a cron hook, a template with a self-referencing query. Check what was scheduled to run at that timestamp.</li>
+<li><strong><code>Unexpected end of file</code> / syntax errors</strong> — a file truncated mid-transfer after a failed update or an interrupted copy. Re-upload it from the original package; the log names the file and line.</li>
+</ul>
+<p>Each class maps to a short, specific action. If the log names none of these — or nothing at all — stop improvising and move to the isolation step with the timestamps you have. That is what the sequence is for: it keeps momentum from turning into damage.</p>
+
+<h2>Guard the background machinery during the repair</h2>
+<p>By default, WordPress triggers its cron on page loads. During a white-screen repair that means scheduled jobs can fire against a half-working state: an import resuming mid-recovery, an auto-update running while you bisect plugins, an email queue flushing partial data. Two clean options. If your host runs server-side cron against <code>wp-cron.php</code>, set <code>define( 'DISABLE_WP_CRON', true );</code> in wp-config.php for the duration of the repair — the internal page-load trigger stands down while the server's own schedule continues. If the host does not, pause the heavy recurring jobs at their own level — imports, mass mailers, bulk optimizers — so nothing resumes into a moving floor.</p>
+<p>Then verify the machinery came back after recovery. Re-enable what you paused and confirm one full cycle of the recurring work: backups actually run, the cache preload finishes, the import completes and logs its done line. A restore that brings pages back but quietly stops the nightly backup fails again in a month, in a slower and more expensive way — which is exactly the failure mode a runbook exists to prevent.</p>
+<h2>Escalation: the signals that it is beyond your runbook</h2>
+<p>The 90-minute sequence is bounded, and knowing its boundary is part of the skill. Escalate rather than improvise when any of these appear:</p>
+<ul>
+<li>The debug log stays empty after two reloads, and plugin and theme isolation leave the site white — no named culprit means no cheap next step.</li>
+<li>Fatals originate in mu-plugins or drop-ins you did not knowingly deploy, or in core files despite a clean <code>wp core verify-checksums</code> — treat that as hostile or corrupted state, not a bug you patch by hand.</li>
+<li>Your restore fails on staging: a bad backup chain or corruption deeper than the files. Specialist territory.</li>
+<li>The same failure mode appears across several sites on one hosting account — that is one incident with one source, not five incidents to bisect in parallel.</li>
+<li>The host reports instability: FPM pools restarting, segmentation faults in the system log, disk errors. Runtime problems are not debugging problems.</li>
+</ul>
+<p>Hand over with a packet, not a conversation: the debug-log excerpt, the change list, what you tried with timestamps, hosting panel and SFTP access, and where the backups live. Ten minutes of assembling that packet routinely saves the first hour of any engagement, because the specialist starts at your last verified fact instead of re-deriving it.</p>
+
+<h2>Communicate while you work, not after</h2>
+<p>During the outage window, three short notes beat one heroic retrospective. One to stakeholders the moment triage is done — cause as far as you know it, service target as far as you trust it. One when service is restored. One with the five-line post-mortem: cause, fix, detection gap, owner, next check. The notes interrupt the stream of "any update?" messages that make incidents longer, and they leave a timestamped trail that turns the next post-mortem from archaeology into transcription.</p>
+
+<h2>Rehearse before you need it</h2>
+<p>The 90-minute target holds only for hands that have walked the sequence before. Quarterly, run a drill on a staging clone: restore the latest backup, deliberately break a plugin on the clone — roll it back to an older version, or drop in an obsolete PHP snippet — and work the runbook end to end while timing it. The drill doubles as maintenance for every perishable asset the runbook depends on: SFTP credentials still valid, backups recent and actually restorable, staging still standing, debug-log paths unchanged, the runbook itself still matching your current stack. A runbook untested for a year is a document; a runbook drilled quarterly is a recovery.</p>
+<h2>Promote a restore with a migration-grade checklist</h2>
+<p>Restores fail during promotion, not during the restore itself. The backup boots on staging — good — but pushing files and database between environments reintroduces environment differences that were never part of the incident. Work the checklist:</p>
+<ul>
+<li><strong>Run a URL search-replace</strong> if staging ran under a different domain. Serialized PHP structures break under a naive find-and-replace, so use a tool built for it — <code>wp search-replace</code> handles serialization correctly.</li>
+<li><strong>Match the runtimes.</strong> Staging proved the site on the staging PHP version; production should run that version or newer, not an older handler the last staging test never saw.</li>
+<li><strong>Audit the web-server configs.</strong> Compare .htaccess or nginx blocks against the pre-incident state — leftover rules written during the repair belong in version control or nowhere.</li>
+<li><strong>Purge and re-warm caches.</strong> Flush the CDN and the object cache after promotion; stale cached pages will mask the fix and poison your verification.</li>
+<li><strong>Verify with real journeys.</strong> Admin login, one post, one product, one form submission — then watch the error logs for the next hour with WP_DEBUG still on.</li>
+</ul>
+<p>None of this is deep, and all of it has to happen while the staging environment is still standing. The difference between a restore that sticks and a restore that bounces two days later is usually this list, executed the same afternoon.</p>
+Keep reading on the site:</strong> our <a href="../services/catalog/wordpress-emergency-support.html">WordPress emergency support</a> page explains same-day response; the <a href="./how-to-fix-common-wordpress-errors-a-complete-troubleshooting-guide.html">full error troubleshooting guide</a> covers the database-connection and 500 class of errors; and <a href="../services/catalog/staging-environment-setup-cloning.html">staging environment setup</a> is the habit that prevents most update-day WSODs.</p>
+
+<p><strong>Site white right now?</strong> Message us on Microsoft Teams or email aakashyadav2963@gmail.com — we triage on a short call and usually hand you back a live site, targeted fixes at $49/hr.</p>
+
+<h2>FAQ</h2>
+<h3>Q1: Why turn on debugging instead of just reinstalling WordPress first?</h3>
+<p>Because reinstalling deletes the error message you need. WP_DEBUG_LOG writes the exact file and line into wp-content/debug.log; five minutes of reading replaces hours of blind reinstalling.</p>
+<h3>Q2: Is raising the memory limit cheating?</h3>
+<p>It is a stabilizer, not a cure. Exhaustion is frequently a symptom of a runaway plugin, a huge import, or a cache drop-in pointing at a dead service. Raise the limit to restore service, then read the log again to find what was consuming it.</p>
+<h3>Q3: Can I test this on production without a staging site?</h3>
+<p>Partially. Debug logging and renaming plugin folders are low-risk; bulk-installing themes and restoring databases are not. If you have no staging clone, do the safe subset, and schedule the risky part for a quiet window with a fresh backup and a rollback note.</p>
+
+<h2>Sources</h2>
+<ul>
+<li>kinsta.com/blog/wordpress-white-screen-of-death — WSOD causes and WP_DEBUG walkthrough</li>
+<li>wpengine.com/blog/wordpress-white-screen-of-death — debug constants, memory exhaustion, HTTP 500 context</li>
+<li>fixed.net/blog/how-to-fix-the-wordpress-white-screen-of-death — memory limits, fatal error protection (WordPress 5.2+)</li>
+<li>docs.vultr.com/troubleshooting-the-wordpress-white-screen-of-death — server-side debug and memory-limit steps</li>
+<li>wordpress.org/documentation/article/debugging-in-wordpress — official WP_DEBUG / WP_DEBUG_LOG reference</li>
+</ul>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>

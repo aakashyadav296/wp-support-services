@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Speed Up Your WordPress Site: Complete Guide | RelyStack</title>
+<meta name="description" content="Complete guide to speed up WordPress: caching, image optimization, CDN, database cleanup, Core Web Vitals. Make your site load in under 2 seconds.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="twitter:image" content="https://marketing.relystack.in/img/hero-monitor.jpg?v=20261205a">
+<meta name="keywords" content="wordpress speed optimization, speed up wordpress, wordpress performance, core web vitals, wordpress caching, wordpress cdn, wordpress page speed">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marketing.relystack.in/blog/how-to-speed-up-wordpress-site.html">
+<meta property="og:title" content="How to Speed Up Your WordPress Site: Complete Guide | RelyStack">
+<meta property="og:description" content="Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast.">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-11-17">
+<link rel="stylesheet" href="../css/style.css?v=20261222a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "How to Speed Up Your WordPress Site: Complete Guide",
+ "description": "Page speed affects SEO, conversions, and user experience. Follow this comprehensive guide to make your WordPress site lightning fast.",
+ "datePublished": "2026-11-17",
+ "author": {"@type":"Person","name":"Aakash Yadav","url":"https://marketing.relystack.in/author.html"},
+ "publisher": {"@type":"Organization","name":"RelyStack"},
+ "mainEntityOfPage": {"@type":"WebPage","@id":"https://marketing.relystack.in/blog/how-to-speed-up-wordpress-site.html"}
+}
+</script>
+<link rel="stylesheet" href="../css/animations.css?v=20261214g1">
+<link rel="stylesheet" href="../css/support.css?v=20261214g1">
+<link rel="icon" href="../img/logo/relystack-mark-32.png?v=20261203n" type="image/png"><link rel="apple-touch-icon" href="../img/logo/relystack-mark-180.png?v=20261203n">
+<link rel="stylesheet" href="../css/apple.css?v=20261214g1">
+<link rel="stylesheet" href="../css/art.css?v=20261222a">
+<link rel="stylesheet" href="../css/tech3d.css?v=20261201f">
+<link rel="stylesheet" href="../css/cookie.css?v=20261205i">
+<link rel="stylesheet" href="../css/popup.css?v=20261222a">
+<link rel="stylesheet" href="../css/nav.css?v=20261214g1">
+<link rel="stylesheet" href="../css/footer.css?v=20261214g1">
+<link rel="stylesheet" href="../css/craft.css?v=20261222a" />
+<link rel="stylesheet" href="../css/hallmark.css?v=20261213a" />
+<link rel="stylesheet" href="../css/creative-light.css?v=20261214h4" />
+<link rel="stylesheet" href="../css/ink-enforce.css?v=20261214a">
+<script src="../js/analytics.js?v=20261222a" defer></script>
+<link rel="stylesheet" href="../css/form-spacing.css">
+</head>
+<body>
+<nav id="tpm-nav" class="tpm-nav" aria-label="Main navigation"></nav>
+<script src="../js/nav.js?v=20261214h6"></script>
+<section class="section">
+ <div class="container">
+  <div class="article">
+   <a href="../blog/" style="color:var(--text-muted);font-size:.85rem;" data-i18n="blog.backToPost">← Back to Blog</a>
+   <h1 style="margin-top:12px;">How to Speed Up Your WordPress Site: Complete Guide</h1>
+   <div class="meta"><span data-i18n="blog.metaBy">By</span> RelyStack Team · November 15, 2026 · <span class="blog-tag" data-i18n="blog.tag.performance">Performance</span></div>
+<p class="byline"><span data-i18n="blog.metaBy">By</span> Aakash Yadav · <a href="../author.html" data-i18n="blog.aboutAuthor">About the author</a></p>
+   <h2>Why WordPress Page Speed Matters</h2>
+<p>Google research shows that 53% of mobile users abandon sites that take more than 3 seconds to load. Page speed is a confirmed Google ranking factor and directly impacts conversion rates. A 1-second delay can reduce conversions by 7%.</p>
+
+<h2>1. Choose Quality Hosting</h2>
+<p>Your hosting is the foundation of site speed. Shared hosting may be cheap, but it's slow. Consider:</p>
+<ul>
+<li><strong>Managed WordPress hosting</strong> - server-level caching, optimized stack (Kinsta, WP Engine, SiteGround)</li>
+<li><strong>VPS hosting</strong> - dedicated resources, full control</li>
+<li>Ensure your host uses PHP 8.1+ and HTTP/2 or HTTP/3</li>
+</ul>
+
+<h2>2. Implement Caching</h2>
+<p>Caching stores pre-rendered pages so they don't need to be generated from scratch on each visit. Use a caching plugin:</p>
+<ul>
+<li><strong>WP Rocket</strong> (premium) - easiest to configure, excellent results</li>
+<li><strong>W3 Total Cache</strong> (free) - powerful but complex</li>
+<li><strong>WP Super Cache</strong> (free) - simple and reliable</li>
+</ul>
+<p>Configure page caching, browser caching, and Gzip compression. If your host offers server-level caching (like LiteSpeed), use that instead of a plugin.</p>
+
+<h2>3. Optimize Images</h2>
+<p>Images are typically the largest files on a web page. Optimize them by:</p>
+<ul>
+<li>Compressing images before upload (TinyPNG, ImageOptim)</li>
+<li>Using a plugin like Smush or ShortPixel for automatic compression</li>
+<li>Converting to WebP format (30-50% smaller than JPEG/PNG)</li>
+<li>Enabling lazy loading (native in WordPress since 5.5)</li>
+<li>Serving appropriately sized images (don't upload 4000px images for a 400px display)</li>
+</ul>
+
+<h2>4. Use a Content Delivery Network (CDN)</h2>
+<p>A CDN serves your static assets from servers closest to each visitor, dramatically reducing load time for global audiences. Top choices:</p>
+<ul>
+<li><strong>Cloudflare</strong> - free plan, DNS-level caching, DDoS protection</li>
+<li><strong>BunnyCDN</strong> - very affordable, excellent performance</li>
+<li><strong>KeyCDN</strong> - pay-as-you-go pricing</li>
+</ul>
+
+<div class="conversion-bridge" style="margin:28px 0;padding:16px 20px;border:1px solid #e5e5ea;border-left:4px solid #0B7A70;border-radius:10px;background:#f5f9ff;">
+<p style="margin:0 0 6px;font-weight:600;" data-i18n="blog.bridgeTitle">Need this handled end to end?</p>
+<p style="margin:0 0 6px;">Our <a href="../services/performance.html">WordPress performance</a> team fixes exactly this, and for universities and large estates the <a href="../services/enterprise-higher-ed-managed-services.html">Enterprise &amp; Higher-Ed Managed Services</a> page covers the full estate.</p>
+<p style="margin:0;font-size:13px;color:#515154;" data-i18n="blog.bridgeNote">30-minute response, 24/7 · from $49/hour.</p>
+</div>
+<h2>5. Optimize Your Database</h2>
+<p>Over time, your WordPress database accumulates post revisions, spam comments, and transient data. Clean it up with:</p>
+<ul>
+<li>WP-Optimize plugin - removes unnecessary data, optimizes tables</li>
+<li>Limit post revisions in wp-config.php: <code>define('WP_POST_REVISIONS', 5);</code></li>
+<li>Delete spam comments and unused tags regularly</li>
+</ul>
+
+<h2>6. Minify CSS and JavaScript</h2>
+<p>Minification removes whitespace, comments, and unnecessary characters from code files. Most caching plugins include this feature. Also combine files to reduce HTTP requests.</p>
+
+<h2>7. Eliminate Render-Blocking Resources</h2>
+<p>CSS and JavaScript in the <code>&lt;head&gt;</code> can block page rendering. Solutions:</p>
+<ul>
+<li>Defer JavaScript loading (<code>defer</code> attribute)</li>
+<li>Load non-critical CSS asynchronously</li>
+<li>Inline critical CSS above the fold</li>
+<li>Reduce external scripts (Google Fonts, analytics, chat widgets)</li>
+</ul>
+
+<h2>8. Pass Core Web Vitals</h2>
+<p>Google's Core Web Vitals measure real-world user experience:</p>
+<ul>
+<li><strong>LCP (Largest Contentful Paint):</strong> &lt; 2.5 seconds - optimize your largest above-the-fold element</li>
+<li><strong>FID (First Input Delay) / INP:</strong> &lt; 100ms - reduce JavaScript execution time</li>
+<li><strong>CLS (Cumulative Layout Shift):</strong> &lt; 0.1 - set dimensions on images and ads</li>
+</ul>
+
+<h2>9. Limit Plugins</h2>
+<p>Every plugin adds code that must load. Audit your plugins regularly - remove what you don't need, and replace multiple single-purpose plugins with one comprehensive one where possible.</p>
+
+<h2>10. Use Gzip Compression</h2>
+<p>Gzip compresses your web pages and CSS files before sending them to the browser, reducing transfer size by 60-80%. Most caching plugins handle this, or add to .htaccess:</p>
+<pre><code>&lt;IfModule mod_deflate.c&gt;
+ AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript
+&lt;/IfModule&gt;</code></pre>
+
+<h2>Measure Before You Fix Anything</h2>
+<p>Speed work fails in a predictable way: a caching plugin gets installed, the lab score barely moves, and nobody can say why. The cure is a baseline. Before touching a single setting, run a lab test on your five most important pages — the home page, the two or three top landing pages, and the cart or lead form — and write down four numbers for each: TTFB, full load time, total page weight, and request count. Note which element the report names as the LCP element and which scripts own the longest tasks. Those names are your target list; without them, every optimization is a guess with a budget attached.</p>
+<p>Re-test after each change and log the result next to the baseline. A change that does not move its own metric gets reverted. The spreadsheet that builds up along the way is the history you will want when something regresses later.</p>
+<h3>The repeat-visit test most sites fail</h3>
+<p>One diagnostic catches more WordPress sites than any plugin audit: request the same URL twice and compare. A page cache that actually works turns the second visit's TTFB from a database round trip into a static file serve, and the response headers say so:</p>
+<pre><code>curl -so /dev/null -w 'ttfb=%{time_starttransfer}s total=%{time_total}s\n' https://example.com/
+curl -sI https://example.com/ | grep -iE 'x-cache|age:|cache-control'
+# run both again a minute later — a HIT on the second pass means the cache works</code></pre>
+<p>If the second visit is exactly as slow as the first, the cache is being bypassed: cookies, query strings, overly broad skip rules, or a cache that only stores static assets while HTML re-renders on every visit. Fix cache correctness before anything else on this page — it is the highest-leverage change here and it costs minutes, not days.</p>
+<h2>Server Stack Settings Sites Forget</h2>
+<p>Caching plugins sit on top of the server stack. When the stack is misconfigured, every plugin inherits the problem.</p>
+<h3>PHP and OPcache</h3>
+<p>Confirm the runtime first: a supported PHP version and OPcache actually enabled — OPcache ships with PHP, but hosting panels sometimes switch it off. Reasonable production values:</p>
+<pre><code>opcache.enable=1
+opcache.memory_consumption=192
+opcache.interned_strings_buffer=16
+opcache.max_accelerated_files=10000
+opcache.validate_timestamps=1
+opcache.revalidate_freq=60</code></pre>
+<p>Then confirm the effect with numbers, not vibes: load a dynamic page (search results, checkout) before and after the change and compare TTFB on both visits against your baseline spreadsheet. Each PHP version step is effectively free speed for PHP-heavy routes like WooCommerce checkout, but the proof belongs to your measurement, not to the upgrade notes.</p>
+<h3>Database fundamentals</h3>
+<p>Most slow database problems are query-shape problems, not tuning problems — but two fundamentals first: turn the slow query log on, then keep it on. In <code>my.cnf</code>:</p>
+<pre><code>slow_query_log = 1
+long_query_time = 1   # log anything that takes more than one second</code></pre>
+<p>Whatever shows up in that log repeatedly after a few days is a specific query to fix at its source — usually a plugin loop or a missing index. That is precisely why the log stays on between audits: it tells you which query regressed instead of leaving you to guess which plugin did it.</p>
+
+<h2>Object Caching and Database Health</h2>
+<p>Page caching hides PHP from anonymous visitors. Object caching does the same work for every request a page cache legally cannot serve — logged-in users, WooCommerce cart and checkout, admin-ajax calls, search. Two caches, two different problems; most sites past the brochure stage need both.</p>
+<h3>Redis as the object cache</h3>
+<p>When Redis runs on the same host, wire it in through <code>wp-config.php</code>:</p>
+<pre><code>define('WP_REDIS_HOST', '127.0.0.1');
+define('WP_REDIS_PORT', 6379);    // default port
+define('WP_REDIS_DATABASE', 0);   // one numeric database per site</code></pre>
+<p>Then install the object-cache drop-in into <code>wp-content/</code> and verify it loads: <code>wp cache flush</code> should complete without errors from the command line, and a second page load should stop re-running identical database queries. Hosting without access to a resident Redis instance skips this step — a page cache still works everywhere; object caching needs a host that allows the service.</p>
+<h3>Database cleanup that does not break anything</h3>
+<p>Order of operations matters: full backup first, then the queries in staging, then production once the staging copy proves they run clean. Adjust the table prefix to your install:</p>
+<pre><code>-- how much is autoloaded (loads on every single request):
+SELECT ROUND(SUM(LENGTH(option_value)) / 1024) AS autoload_kb
+FROM wp_options WHERE autoload = 'yes';
+
+-- expired transients are safe to delete:
+DELETE a, b FROM wp_options a
+  INNER JOIN wp_options b
+    ON b.option_name = CONCAT('_transient_timeout_', SUBSTRING(a.option_name, 12))
+ WHERE a.option_name LIKE '_transient_%'
+   AND b.option_value &lt; UNIX_TIMESTAMP();
+
+-- reclaim the space (briefly locks the table; run off-peak):
+OPTIMIZE TABLE wp_options;</code></pre>
+<p>If the autoload figure comes back in the megabytes, the biggest rows are almost always dead plugin leftovers and expired transients. Delete with intent — one row at a time, after checking what loads it — and re-run the SELECT as the finish line, not the starting point.</p>
+<h3>Constants that stop the refill</h3>
+<p>Three <code>wp-config.php</code> constants keep the database from refilling as fast as you can clean it:</p>
+<pre><code>define('WP_POST_REVISIONS', 5);    // cap stored revisions per post
+define('AUTOSAVE_INTERVAL', 120);  // seconds; WordPress default is 60
+define('EMPTY_TRASH_DAYS', 7);     // days; WordPress default is 30</code></pre>
+<p>On low-traffic sites, wp-cron's hitchhiking model — its work riding on whichever visitor arrives next — also slows real requests. Move it onto a real schedule and disable the visitor-triggered run:</p>
+<pre><code>define('DISABLE_WP_CRON', true);
+# then from the system crontab, every 5 minutes:
+# */5 * * * * curl -fsS 'https://example.com/wp-cron.php?doing_wp_cron' &gt;/dev/null 2&gt;&amp;1</code></pre>
+
+<h2>Speed Rules That Only Apply to WooCommerce</h2>
+<p>Shops break the blog playbook in specific places, and the fixes are specific too:</p>
+<ul>
+<li><strong>Never page-cache the dynamic pages.</strong> Cart, checkout, and my-account change per visitor by design. WooCommerce marks those templates no-cache, and page-cache plugins honor the marker — make sure every skip rule in front of WordPress lists those paths too.</li>
+<li><strong>The cart-fragment tax.</strong> The mini-cart widget fires an <code>admin-ajax</code> request on every pageload of every page it appears on. A sitewide cart widget makes the whole site pay for one corner of the shop. Restrict the widget to shop pages, or remove it and use a plain link to the cart page instead.</li>
+<li><strong>Product imagery is the payload.</strong> Multi-angle galleries turn every product page into a media download. Serve gallery images right-sized through <code>srcset</code>, lazy-load every gallery image except the first product photo, and reserve layout space so late thumbnails do not shift the buy button.</li>
+<li><strong>Checkout scripts stay.</strong> Payment gateway scripts must load on checkout. Everything else on that page is a candidate for removal — audit it separately from the rest of the site, page by page.</li>
+</ul>
+<pre><code># Nginx: bypass the page cache where WooCommerce is dynamic
+map $request_uri $skip_cache {
+    /cart/        1;
+    /checkout/    1;
+    /my-account/  1;
+}</code></pre>
+<h2>A Maintenance Rhythm That Keeps the Speed</h2>
+<p>Performance decays by update, not by announcement. A plugin swap, one new widget, a campaign landing page carrying three analytics tags — each can hand back a month of measured work. The rhythm that holds:</p>
+<ul>
+<li><strong>Weekly:</strong> repeat-visit header check (the cache is still serving), plugin and core updates applied on staging before production.</li>
+<li><strong>Monthly:</strong> lab test of the five key pages against the baseline spreadsheet, expired transients removed, slow query log reviewed, plugin list pruned.</li>
+<li><strong>After every plugin change:</strong> reload the two heaviest pages and compare TTFB against the pre-change numbers.</li>
+</ul>
+<h2>The Speed Audit Checklist</h2>
+<p>Work down the list; a pass on every line is a site that stays fast between audits:</p>
+<ul>
+<li>[ ] Repeat-visit test passes — cache headers show a stored-page hit on popular posts and pages</li>
+<li>[ ] PHP runs a supported version with OPcache enabled and tuned</li>
+<li>[ ] Object cache active wherever the host allows a resident service</li>
+<li>[ ] Autoloaded options checked; expired transients cleared on a schedule</li>
+<li>[ ] Post revisions capped, trash emptied on schedule, wp-cron on a real cron</li>
+<li>[ ] Images right-sized, modern formats where the pipeline supports them, lazy-loaded except the LCP image</li>
+<li>[ ] Render-blocking assets minimized; below-the-fold scripts deferred in order</li>
+<li>[ ] WooCommerce cart, checkout, and account pages excluded from the page cache</li>
+<li>[ ] Baseline spreadsheet current; lab tests re-run monthly against it</li>
+</ul>
+<h2>When To Stop</h2>
+<p>Stop when the money pages pass on their own metrics and stay passing. Chasing a perfect score after the conversions page is healthy means maintaining an optimization process to impress a dashboard. Keep the baseline, keep the rhythm above, and spend the recovered hours running the business the faster site was supposed to help with.</p>
+
+<h2>Two Tests Worth Automating</h2>
+<p>Of everything on this page, two checks are cheap enough to automate and reliable enough to run forever: the repeat-visit header test from the measurement section, and the monthly lab test of the five key pages. The first answers "is the cache still working" in seconds; the second answers "did anything else drift." Both feed the baseline spreadsheet, and both turn speed from a project into a state the site stays in.</p>
+
+<h2>The Triage Order in Five Lines</h2>
+<p>When budget or attention is short, this is the whole page compressed: first, cache correctness — a page cache that provably serves HTML on repeat visits. Second, images — right-sized, modern formats, lazy-loaded except the LCP image. Third, scripts — subtract before deferring, and keep payment scripts on checkout. Fourth, layout reservations — dimensions, aspect-ratio boxes, preloaded fonts. Fifth, database and server hygiene — autoload, revisions, slow query log, OPcache. Each line only matters once the line above it holds; that is the order the field data rewards, and the order that reverting becomes painless, because each step is measured against the baseline spreadsheet on its own.</p>
+
+<div class="cta-box">
+<h3>Want Expert Speed Optimization?</h3>
+<p>Our performance specialists can optimize your WordPress site to load in under 2 seconds. From $49/hour.</p>
+<a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaSpeedAudit">Get Speed Audit →</a>
+</div>
+  </div>
+ </div>
+</section>
+
+<!-- Free diagnosis CTA (lead pattern: content -> direct lead, per Semrush/Patel reference) -->
+<div class="cta-box">
+  <h3 data-i18n="blog.ctaLeadTitle">Reading about it is step one. Get the actual problem fixed.</h3>
+  <p>Send us your URL and what broke. We diagnose the exact failing component — 30-minute response, 24/7, 30-day money-back guarantee. From $49/hour; plans from $195/6mo (Basic) or $499/yr (Silver).</p>
+  <p style="margin:14px 0;">
+    <a href="../contact.html" class="btn btn-primary" data-i18n="blog.ctaFreeDiagnosis">Get a free diagnosis →</a>
+    <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn" data-i18n="blog.ctaChatTeams">Chat on Teams</a>
+    <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener" class="teams-btn secondary" data-i18n="blog.ctaBookCall">Book a 15-min call</a>
+  </p>
+  <p style="font-size:13px;color:#515154;"><span data-i18n="blog.ctaGdprNote">GDPR-compliant: your details are used only to answer your request.</span> <a href="../privacy-policy.html" data-i18n="blog.ctaPrivacy">Privacy</a> · <a href="../gdpr.html" data-i18n="blog.ctaYourRights">Your rights</a></p>
+</div>
+<script src="../js/main.js?v=20261212b"></script>
+<script src="../js/mega.js?v=20261203g"></script>
+<script src="../js/motion.js?v=20261201f"></script>
+<script src="../js/support.js?v=20261212e"></script>
+<script src="../js/finder.js?v=20261201f"></script>
+<script src="../js/art.js?v=20261201f"></script>
+<script src="../js/three.min.js?v=20261201f"></script>
+<script src="../js/tech3d.js?v=20261205b"></script>
+
+<script src="../js/popup.js?v=20261208c"></script>
+<script src="../js/cookie.js?v=20261201f"></script>
+<footer class="footer">
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-col footer-brand-col">
+    <a href="../index.html" class="footer-brand" aria-label="RelyStack home">
+     <img src="../img/logo/relystack-logo.png?v=20261204c" alt="RelyStack" width="132" height="37" loading="lazy" class="footer-brand-logo">
+    </a>
+    <p class="footer-tagline" style="margin-top:14px;max-width:42ch;color:var(--muted);font-size:14px;line-height:1.6;">
+     WordPress, IT services, self-hosted automation, and agentic AI. Real engineering, clear evidence, no paid API lock-in.
+    </p>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Explore</h5>
+    <nav class="footer-nav" aria-label="Explore">
+     <a href="../services.html">All services</a>
+     <a href="../n8n.html">n8n automation</a>
+     <a href="../agentic-ai.html">Agentic AI</a>
+     <a href="../reference.html">Help articles</a>
+     <a href="../tickets.html">Track a request</a>
+    </nav>
+   </div>
+   <div class="footer-col">
+    <h5 style="font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink);">Connect</h5>
+    <nav class="footer-nav" aria-label="Connect">
+     <a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams chat</a>
+     <a href="https://teams.microsoft.com/l/call/0/0?users=aakashyadav2963@gmail.com" target="_blank" rel="noopener">Teams call</a>
+     <a href="mailto:aakashyadav2963@gmail.com">aakashyadav2963@gmail.com</a>
+     <a href="../contact.html">Contact form</a>
+    
+          <a href="https://x.com/Aakash2963" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.24-2.6 2.73L11.09 20.803l-8.502-9.24 8.502-9.24 2.6 2.73L2.244 2.25h3.308l7.227 8.26-8.502 9.24 2.6-2.73L12.91 3.197l8.502 9.24-2.6 2.73L21.756 2.25z"/></svg></a>
+     <a href="https://www.linkedin.com/in/aakash-yadav-a27573170/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.622v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+    </nav>
+   </div>
+  </div>
+  <div class="footer-bottom">
+   © 2026 RelyStack. Self-hosted WordPress and IT services. 
+   <a href="../">https://marketing.relystack.in/</a>
+  </div>
+ </div>
+</footer>
+<div class="legal-bar" style="text-align:center;padding:12px;font-size:13px;background:#f5f5f7;">
+ <a href="../privacy-policy.html">Privacy Policy</a> · <a href="../terms.html">Terms</a> · <a href="../disclaimer.html">Disclaimer</a> · <a href="../cookie-policy.html">Cookie Policy</a> · <a href="../gdpr.html">GDPR</a> · <a href="../author.html">About</a> · <a href="../archive.html">Site Archive</a> · <span style="color:#6e6e73">Language:</span> <a href="../hi/index.html">हिन्दी</a> · <a href="../es/index.html">Español</a> · <a href="../ar/index.html">العربية</a>
+</div>
+<script src="../js/logo-3d.js?v=20261222a" defer></script>
+<script src="../js/i18n-engine.js?v=20261206a" defer></script>
+<script src="../js/lang.js?v=20261208f" defer></script>
+
+<script src="../js/contact-pref.js" defer></script>
+<link rel="stylesheet" href="../css/ai-scroll.css">
+<script src="../js/ai-scroll.js?v=20261214f9" defer></script>
+</body>
+</html>
