@@ -1,0 +1,171 @@
+/* ==========================
+   Agentic AI – Full Site Redesign (30‑year futuristic)
+   Overrides the default RelyStack styling.
+   All selectors are highly specific to avoid cascading issues.
+   ========================== */
+
+/* 1. Page root */
+html.agentic-theme {
+  --bg-base: #050508;
+  --bg-card: #0e0e14;
+  --bg-hover: #1a1a24;
+  --text-primary: #f0f0f6;
+  --text-muted: #a0a0b0;
+  --border-default: #1e1e2e;
+  --brand-teal: #00d4e1;
+  --brand-forest: #00a86b;
+  --brand-accent: #ff6b6b;
+}
+
+/* 2. Body */
+body.agentic-theme {
+  font-family: "Roboto", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+
+/* 3. Navigation */
+nav.tpm-nav.agentic-theme {
+  background: var(--bg-card) !important;
+  border-bottom: 2px solid var(--brand-teal) !important;
+}
+nav.tpm-nav.agentic-theme .brand {
+  color: var(--brand-teal) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.05em !important;
+}
+nav.tpm-nav.agentic-theme a {
+  color: var(--text-muted) !important;
+  transition: color 0.2s !important;
+}
+nav.tpm-nav.agentic-theme a:hover,
+nav.tpm-nav.agentic-theme a:focus {
+  color: var(--brand-teal) !important;
+  text-shadow: 0 0 8px rgba(0,212,225,0.6) !important;
+}
+
+/* 4. Agent status pill */
+.agent-status-pill.agentic-theme {
+  background: var(--brand-forest) !important;
+  color: #fff !important;
+  border: 2px solid var(--brand-teal) !important;
+  box-shadow: 0 0 10px rgba(0,212,225,0.5) !important;
+  padding: 0.4rem 0.8rem !important;
+  font-weight: 600 !important;
+}
+
+/* 5. Run Agent button */
+.small-agent-btn.agentic-theme {
+  background: var(--brand-forest) !important;
+  color: #fff !important;
+  border: 2px solid var(--brand-teal) !important;
+  box-shadow: 0 0 8px rgba(0,212,225,0.4) !important;
+  padding: 0.4rem 1rem !important;
+  font-weight: 600 !important;
+  transition: background 0.2s, box-shadow 0.2s !important;
+}
+.small-agent-btn.agentic-theme:hover,
+.small-agent-btn.agentic-theme:focus {
+  background: var(--brand-teal) !important;
+  color: #000 !important;
+  box-shadow: 0 0 20px rgba(0,212,225,0.8) !important;
+}
+
+/* 6. Service tiles */
+.tile.agentic-theme,
+.pain-card.agentic-theme,
+.service-card.agentic-theme {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-default) !important;
+  transition: box-shadow 0.2s !important;
+}
+.tile.agentic-theme:hover,
+.pain-card.agentic-theme:hover,
+.service-card.agentic-theme:hover {
+  box-shadow: 0 0 20px rgba(0,168,107,0.4) !important;
+}
+
+/* 7. Headings */
+h1.agentic-theme,
+h2.agentic-theme,
+h3.agentic-theme,
+h4.agentic-theme,
+h5.agentic-theme,
+h6.agentic-theme {
+  font-family: "Orbitron", "Roboto Mono", monospace !important;
+  letter-spacing: 0.04em !important;
+  color: var(--brand-teal) !important;
+  margin-top: 1.5em !important;
+  margin-bottom: 0.8em !important;
+}
+
+/* 8. Tables */
+table.agentic-theme {
+  width: 100%;
+  border-collapse: collapse !important;
+}
+table.agentic-theme th,
+table.agentic-theme td {
+  border: 1px solid var(--border-default) !important;
+  padding: 0.6rem !important;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+table.agentic-theme th {
+  color: var(--brand-teal) !important;
+  background: var(--bg-hover) !important;
+}
+
+/* 9. Forms */
+input.agentic-theme,
+select.agentic-theme,
+textarea.agentic-theme {
+  background: var(--bg-base) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: 4px !important;
+}
+input.agentic-theme:focus,
+select.agentic-theme:focus,
+textarea.agentic-theme:focus {
+  outline: none !important;
+  border-color: var(--brand-teal) !important;
+  box-shadow: 0 0 8px rgba(0,212,225,0.4) !important;
+}
+
+/* 10. Focus ring */
+*:focus-visible.agentic-theme {
+  outline: 2px solid var(--brand-teal) !important;
+  outline-offset: 2px !important;
+}
+
+/* 11. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* 12. Optional dark‑theme override */
+html.agentic-theme.dark {
+  --bg-base: #0a0a12;
+  --bg-card: #14141e;
+}
+
+/* 13. Generic safety net – !important on core colours */
+.agentic-theme [class*="brand"] { color: var(--brand-teal) !important; }
+.agentic-theme [class*="forest"] { background: var(--brand-forest) !important; }
+.agentic-theme [class*="teal"] { color: var(--brand-teal) !important; }
+
+/* 14. To transient agent toast */
+.agent-toast.agentic-theme {
+  background: rgba(0,212,225,0.9) !important;
+  color: #000 !important;
+  border-radius: 6px !important;
+  box-shadow: 0 0 12px rgba(0,212,225,0.5) !important;
+  padding: 0.6rem 1rem !important;
+  font-size: 0.95rem !important;
+}

@@ -1,0 +1,150 @@
+/* ==========================
+   Agentic AI – Image Glow Effect
+   Applies to every img on the site with futuristic neon effects
+   ========================== */
+
+:root {
+  --agentic-glow-color: #00d4e1;
+  --agentic-forest: #00a86b;
+  --agentic-accent: #ff6b6b;
+  --agentic-bg: #05050a;
+  --agentic-bg-card: #0d0d14;
+  --agentic-text: #e0e0f0;
+  --agentic-text-muted: #8a8aa8;
+  --agentic-border: #1e1e35;
+}
+
+/* Image glow on hover */
+.agentic-glow {
+  filter: drop-shadow(0 0 4px var(--agentic-glow-color))
+          drop-shadow(0 0 8px var(--agentic-glow-color));
+  transition: filter 0.3s, transform 0.3s;
+}
+.agentic-glow:hover {
+  filter: drop-shadow(0 0 6px var(--agentic-glow-color))
+          drop-shadow(0 0 16px var(--agentic-glow-color))
+          drop-shadow(0 0 24px var(--agentic-glow-color));
+  transform: scale(1.02);
+}
+
+/* Neon pulse animation for hero and key visuals */
+@keyframes neon-pulse {
+  0%   { filter: drop-shadow(0 0 6px var(--agentic-glow-color))
+               drop-shadow(0 0 12px var(--agentic-glow-color)); }
+  50%  { filter: drop-shadow(0 0 10px var(--agentic-glow-color))
+               drop-shadow(0 0 22px var(--agentic-glow-color)); }
+  100% { filter: drop-shadow(0 0 6px var(--agentic-glow-color))
+               drop-shadow(0 0 12px var(--agentic-glow-color)); }
+}
+.agentic-pulse {
+  animation: neon-pulse 4s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px var(--agentic-glow-color))
+          drop-shadow(0 0 16px var(--agentic-glow-color));
+}
+
+/* AI Tools thumbnails – 3‑D tilt effect */
+.ai-tool-thumb {
+  perspective: 800px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.3s;
+}
+.ai-tool-thumb:hover {
+  transform: perspective(800px) rotateY(8deg) rotateX(2deg) scale(1.03);
+  box-shadow: 0 0 30px rgba(0,212,225,0.6);
+}
+
+/* Hero images – full-width with subtle parallax */
+.hero-img {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+}
+.hero-img img {
+  transition: transform 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.hero-img:hover img {
+  transform: scale(1.06);
+}
+
+/* Agentic badge for AI tools */
+.agentic-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--agentic-forest);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(0,168,107,0.5);
+  animation: neon-pulse 3s ease-in-out infinite;
+}
+
+/* Service catalog grid – futuristic layout */
+.cat-grid, .tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.cat-card, .tool-card {
+  background: var(--agentic-bg-card);
+  border: 1px solid var(--agentic-border);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: all 0.3s;
+}
+.cat-card:hover, .tool-card:hover {
+  box-shadow: 0 0 20px rgba(0,212,225,0.3);
+  transform: translateY(-4px);
+}
+.cat-name, .tool-name {
+  color: var(--agentic-glow-color);
+  font-family: 'Orbitron', 'Roboto Mono', monospace;
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+/* AI Directory hero section */
+#ai-hero {
+  background: linear-gradient(135deg, var(--agentic-bg) 0%, var(--agentic-bg-card) 100%);
+  padding: 60px 0;
+  text-align: center;
+  border-bottom: 2px solid var(--agentic-glow-color);
+}
+#ai-hero h1 {
+  color: var(--agentic-glow-color);
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+/* All images get the agentic treatment */
+img.agentic-glow,
+img[data-src*="agentic"],
+.hero img,
+.ai-tool-thumb img {
+  filter: drop-shadow(0 0 4px var(--agentic-glow-color));
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+img.agentic-glow:hover {
+  filter: drop-shadow(0 0 8px var(--agentic-glow-color))
+          drop-shadow(0 0 16px var(--agentic-glow-color));
+  transform: scale(1.03);
+}
+
+/* Futuristic button styles for agentic tools */
+.btn-agentic {
+  background: linear-gradient(135deg, var(--agentic-glow-color) 0%, var(--agentic-forest) 100%);
+  color: #000;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 0 12px rgba(0,212,225,0.4);
+  transition: all 0.2s;
+}
+.btn-agentic:hover {
+  box-shadow: 0 0 24px rgba(0,212,225,0.7);
+  transform: translateY(-2px);
+}
