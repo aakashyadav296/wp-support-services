@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting...</title>
+  <script>
+    // Single Page Apps for GitHub Pages
+    // https://github.com/rafgraph/spa-github-pages
+    (function(l) {
+      if (l.search[1] === '/') {
+        var decoded = l.search.slice(1).split('&').map(function(s) {
+          return s.replace(/~and~/g, '&')
+        }).join('?');
+        window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+        );
+      }
+    }(window.location))
+  </script>
+<link rel="stylesheet" href="css/ink-enforce.css?v=20261214a">
+<link rel="stylesheet" href="css/form-spacing.css">
+</head>
+<body>
+  Redirecting...
+    <!-- Lead generation form in hero section -->
+    <div data-m2f-hero></div>
+    <script src="js/multi-step-form.js" defer></script>
+</body>
+</html>

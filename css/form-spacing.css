@@ -16,6 +16,9 @@ section > form,
 .adv-token-form {
   margin-left: clamp(16px, 4vw, 48px);
   margin-right: clamp(16px, 4vw, 48px);
+  /* Light black background with transparency .6 per spec */
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
 }
 @media (min-width: 1024px) {
   body > form, main > form, section > form, .section > form, .sec > form,
