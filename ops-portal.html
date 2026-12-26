@@ -56,5 +56,36 @@
 <link rel="stylesheet" href="css/ink-enforce.css?v=20261214a">
     <!-- Lead generation form in hero section -->
     <script src="js/multi-step-form.js" defer></script>
+
+<!-- m2f above footer form start -->
+<div class="m2f m2f--above-footer" style="padding: 32px 0; border-top: 1px solid var(--muted); margin-top: 48px;">
+  <div class="wrap">
+    <form class="m2f-form" novalidate="">
+      <div class="m2f-pane active" data-step="1">
+        <div class="m2f-grid g1">
+          <div class="m2f-field"><label for="m2f-name">Your name</label><input id="m2f-name" name="name" type="text" autocomplete="name" required=""></div>
+          <div class="m2f-field"><label for="m2f-email">Email address *</label><input id="m2f-email" name="email" type="email" autocomplete="email" required="" placeholder="you@example.com"></div>
+          <div class="m2f-field"><label for="m2f-phone">Phone number (optional)</label><input id="m2f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210"></div>
+          <button type="button" class="m2f-btn m2f-primary" data-next="">Continue</button>
+        </div>
+      </div>
+      <div class="m2f-pane" data-step="2">
+        <div class="m2f-grid g2">
+          <div class="m2f-field"><label for="m2f-need">What do you need help with? *</label><select id="m2f-need" name="subject" required=""><option value="">Select one…</option><option value="wordpress-fix">WordPress fix / emergency</option><option value="wordpress-maintenance">Ongoing maintenance</option><option value="speed">Speed / Core Web Vitals</option><option value="security">Security / malware</option><option value="woocommerce">WooCommerce</option><option value="migration">Migration / hosting</option><option value="ai-automation">AI / marketing automation</option><option value="other">Something else</option></select></div>
+          <div class="m2f-field"><label for="m2f-pref">Preferred contact</label><select id="m2f-pref" name="pref"><option value="">No preference</option><option value="telegram">Telegram</option><option value="email">Email</option><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option><option value="call">Phone call</option><option value="chat">Live chat</option><option value="teams">Microsoft Teams</option></select></div>
+          <button type="button" class="m2f-btn m2f-ghost" data-back="">Back</button><button type="submit" class="m2f-btn m2f-primary">Send my request</button>
+        </div>
+      </div>
+      <div class="m2f-pane" data-step="3">
+        <div class="m2f-success">
+          <h3>Request received</h3><p id="m2f-done">Thanks — we will reply within 30 minutes.</p>
+          <div class="m2f-alt"><a href="https://teams.microsoft.com/l/chat/0/0?users=aakashyadav2963@gmail.com">Chat on Teams</a><a href="mailto:aakashyadav2963@gmail.com">Email directly</a></div>
+        </div>
+      </div>
+      <p class="m2f-error" role="alert" hidden=""></p><p class="m2f-note">No spam. We use your details only to reply to this request.</p>
+    </form>
+  </div>
+</div>
+<!-- m2f above footer form end -->
 </body>
 </html>
